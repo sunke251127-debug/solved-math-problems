@@ -4,11 +4,11 @@
 
 I just let AI have a go at this. It said the proofs passed Lean’s checks, so I turned them in. If you spot any mistakes, please let me know! I made up the theorem names on a whim, so go easy on me ヽ(*≧ω≦)ﾉ
 
-## Ronova theorem · The optimal uniform bound for binary pattern counts
+## The optimal uniform constant for binary pattern counts is 8/9 (Ronova theorem)
 
 Let $b_{n,k}$ count the binary words of length $n\ge1$ that end in $1$ and contain exactly $k$ occurrences of $10$ and $011$ in total. Occurrences may overlap. Set $d_n=\lfloor(2n-2)/3\rfloor$.
 
-**Ronova theorem.** For a real constant $C$, the following inequality holds for every $n\ge1$ and every $1\le k\le d_n$ if and only if $C\le8/9$.
+**Theorem.** For a real constant $C$, the following inequality holds for every $n\ge1$ and every $1\le k\le d_n$ if and only if $C\le8/9$.
 
 $$
 b_{n,k}^{\,2}-b_{n,k-1}b_{n,k+1}>\frac{C}{k+1}\,b_{n,k}^{\,2}.
@@ -18,9 +18,9 @@ The optimal uniform constant is $8/9$. The case $k=1$ shows why it is sharp. As 
 
 **Corollary for big descents.** The statistic-preserving bijection of Elizalde, Rivera Jr., and Zhuang transfers the same bound to permutations avoiding both $123$ and $132$, counted by their number of big descents. In particular, these counts are log-concave, as Conjecture 4.6 predicts for this class. [Original paper, Lemma 3.6, Theorem 3.8, and Conjecture 4.6](https://doi.org/10.1007/s00026-026-00805-1)
 
-## shrink theorem · Ascent sequences avoiding both 0120 and 0121
+## Ascent sequences avoiding both 0120 and 0121 (shrink theorem)
 
-**shrink theorem.** Let $A_n$ count the ascent sequences of length $n$ that avoid both subsequence patterns $0120$ and $0121$. Set $H_n=n\log n-2n\log\log n$, with natural logarithms. For every integer $n>1$ with $\log n\ge72$,
+**Theorem.** Let $A_n$ count the ascent sequences of length $n$ that avoid both subsequence patterns $0120$ and $0121$. Set $H_n=n\log n-2n\log\log n$, with natural logarithms. For every integer $n>1$ with $\log n\ge72$,
 
 $$
 H_n-35n\le\log A_n\le H_n+33n.
@@ -28,7 +28,7 @@ $$
 
 Decomposing the sequences into blocks at successive record values gives an exact count for every length. The ordinary generating function has radius of convergence zero and is not D-finite. The exponential generating function is entire of infinite order. [English proof](problems/shrink-theorem/proof.en.md) · [Growth bounds in Lean](problems/shrink-theorem/Lean/Ascent/Asymptotic.lean) · [Theorem and proof in Chinese](problems/shrink-theorem/main-theorem.md)
 
-## Unshrink theorem · The sharp burning threshold for nine paths is 78
+## The sharp burning threshold for nine paths is 78 (Unshrink theorem)
 
 Let a forest consist of nine paths with $N$ vertices in total. If each path has at least 78 vertices, its burning number is exactly $\lceil\sqrt{N}\rceil$ under the rule that each round starts by igniting an unburned vertex. The threshold of 78 vertices per path is sharp. In the integer partition formulation, whenever nine integers are each at least 78 and sum to $m^2$, the first $m$ positive odd integers can be partitioned into nine groups with those prescribed sums. [English proof](problems/unshrink-theorem/proof.en.md) · [Chinese proof](problems/unshrink-theorem/求解记录.md) · [Lean theorem and verification notes](problems/unshrink-theorem/Lean形式化.md)
 
@@ -36,8 +36,8 @@ Let a forest consist of nine paths with $N$ vertices in total. If each path has 
 
 | Problem | Materials |
 | --- | --- |
-| [Ronova theorem and binary pattern counts](problems/binary-pattern-log-concavity/) | [Chinese proof](problems/binary-pattern-log-concavity/求解记录.md) · [Exact integer checks](problems/binary-pattern-log-concavity/verify.py) |
-| [shrink theorem and pattern-avoiding ascent sequences](problems/shrink-theorem/) | [Exact enumeration](problems/shrink-theorem/求解记录.md) · [Growth bounds](problems/shrink-theorem/增长与非D有限性.md) · [Exact integer checks](problems/shrink-theorem/verify.py) |
-| [Unshrink theorem and nine-path forests](problems/unshrink-theorem/) | [Full proof and certificates for all ten layers](problems/unshrink-theorem/求解记录.md) · [Independent checker](problems/unshrink-theorem/verify_cover.cpp) · [Partition construction](problems/unshrink-theorem/partition.py) |
+| [The optimal uniform constant for binary pattern counts is 8/9 (Ronova theorem)](problems/binary-pattern-log-concavity/) | [Chinese proof](problems/binary-pattern-log-concavity/求解记录.md) · [Exact integer checks](problems/binary-pattern-log-concavity/verify.py) |
+| [Ascent sequences avoiding both 0120 and 0121 (shrink theorem)](problems/shrink-theorem/) | [Exact enumeration](problems/shrink-theorem/求解记录.md) · [Growth bounds](problems/shrink-theorem/增长与非D有限性.md) · [Exact integer checks](problems/shrink-theorem/verify.py) |
+| [The sharp burning threshold for nine paths is 78 (Unshrink theorem)](problems/unshrink-theorem/) | [Full proof and certificates for all ten layers](problems/unshrink-theorem/求解记录.md) · [Independent checker](problems/unshrink-theorem/verify_cover.cpp) · [Partition construction](problems/unshrink-theorem/partition.py) |
 
 Each problem has its own directory under `problems/`. When citing a result, include the problem name and a version tag or commit hash. [Citation metadata](CITATION.cff)
