@@ -5,9 +5,9 @@ authors:
   - name: "sunke251127-debug"
     website: "https://github.com/sunke251127-debug"
 repository-code: "https://github.com/sunke251127-debug/solved-math-problems"
-version: "0.1.1"
+version: "0.2.0"
 date-released: "2026-12-07"
-abstract: "A collection of mathematical results with proofs and reproducible verification materials. The first entry gives an explicit lower bound for the relative log-concavity gap of the combined counts of 10 and 011 in binary words ending in 1, together with exact support and equality conditions."
+abstract: "A collection of mathematical results with proofs and reproducible verification materials. For the combined counts of 10 and 011 in binary words ending in 1, the optimal uniform constant in the relative log-concavity bound C/(k+1) is 8/9. The lower bound, its optimality, and the exact support and equality conditions are formalized in Lean."
 keywords:
   - combinatorics
   - formal-verification

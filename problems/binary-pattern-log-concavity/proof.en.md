@@ -1,17 +1,19 @@
-# A quantitative log-concavity bound for 10 and 011 in binary words
+# A sharp log-concavity bound for 10 and 011 in binary words
 
 Let $b_{n,k}$ count binary words of length $n$ ending in $1$ that contain a total of $k$ occurrences of $10$ and $011$. Each starting position is counted, including overlapping occurrences. For example, $1011$ contains one occurrence of each pattern. We extend each row by zeros beyond its support.
 
-## Main theorem. A lower bound for the log-concavity gap
+## Main theorem. The best uniform constant is $8/9$
 
 For every $n\ge1$, set $d_n=\lfloor(2n-2)/3\rfloor$. The coefficient $b_{n,k}$ is positive exactly for $0\le k\le d_n$. Write $\Delta_{n,k}=b_{n,k}^2-b_{n,k-1}b_{n,k+1}$ for $k\ge1$. At every positive index through the right endpoint, the gap satisfies
 
 $$
-\Delta_{n,k}>\frac{2}{3(k+1)}\,b_{n,k}^2
+\frac{\Delta_{n,k}}{b_{n,k}^2}>\frac{8}{9(k+1)}
 \qquad (1\le k\le d_n).
 $$
 
-Thus the gap is strictly positive at every interior index and at the last positive index when $d_n\ge1$. The equality cases of ordinary log-concavity are exactly $k>d_n$, where $b_{n,k}=b_{n,k+1}=0$. [Formal theorem](Lean/Patterns.lean)
+Among all real constants $C$ for which $\Delta_{n,k}/b_{n,k}^2>C/(k+1)$ holds throughout this range, $8/9$ is the largest. Already at $k=1$, the scaled gap $2\Delta_{n,1}/b_{n,1}^2$ tends to $8/9$ as $n$ grows. [Formal lower bound](Lean/Patterns/OptimalBound.lean) · [Formal sharpness witness](Lean/Patterns/SharpWitness.lean)
+
+For $k\ge1$, the gap vanishes exactly when $k>d_n$. At the last positive index $k=d_n\ge1$, the relative gap equals $1$.
 
 ## Corollary. The big-descent conjecture for this class
 
@@ -95,22 +97,56 @@ $$
 R(x)=\frac{A+x}{A+1-x}\,\frac{X+2x}{X+1-2x}.
 $$
 
-Both factors are nonnegative increasing convex functions throughout this interval, with denominators at least one. Their product is convex. Thus the even convex function $R(x)+R(-x)$ is nondecreasing in $|x|$. Outside the interval $c_{ij}\le0$ directly. All positive coefficients therefore lie closer to the center than all negative coefficients. Log-concavity and interval support give $a_{i-1}a_{j+1}\le a_i a_j$ for $1\le i\le j$. The largest weights on this antidiagonal are consequently at its center. Weighting the zero-sum coefficients by $a_i a_j$ gives a nonnegative sum, since every positive coefficient receives at least as much weight as every negative coefficient. Summing over $L$ proves the lemma.
+Both factors are nonnegative increasing convex functions throughout this interval, with denominators at least one. Their product is convex. Thus the even convex function $R(x)+R(-x)$ is nondecreasing as $|x|$ grows. Outside the interval $c_{ij}\le0$ directly. All positive coefficients therefore lie closer to the center than all negative coefficients. Log-concavity and interval support give $a_{i-1}a_{j+1}\le a_i a_j$ for $1\le i\le j$. The largest weights on this antidiagonal are consequently at its center. Weighting the zero-sum coefficients by $a_i a_j$ gives a nonnegative sum, since every positive coefficient receives at least as much weight as every negative coefficient. Summing over $L$ proves the lemma.
 
-## Finishing the proof
+## The uniform lower bound
 
-Take $a_m=\binom{n-m}{s}$. Its support is $[0,n-s]$, and $a_{m+1}/a_m=(n-m-s)/(n-m)$ is nonincreasing on adjacent positive terms. The lemma applies with $U_r=U$. Write $R=b_{n,k-1}b_{n,k+1}/b_{n,k}^2$, so $R\le HV$. For even $k$, $r=k+2$ is even and the lemma gives $H\le1$. The Newton bound yields $R\le ke/((k+1)(e+1))<k/(k+1)$.
+Take $a_m=\binom{n-m}{s}$. Its support is $[0,n-s]$, and $a_{m+1}/a_m=(n-m-s)/(n-m)$ is nonincreasing on adjacent positive terms. The lemma applies with $U_r=U$. Write $R=b_{n,k-1}b_{n,k+1}/b_{n,k}^2$, so $R\le HV$. For even $k$, $r=k+2$ is even and the lemma gives $H\le1$. The Newton bound yields $R\le\frac{k}{k+1}\frac{e}{e+1}<\frac{k}{k+1}$.
 
-For odd $k=2h-3$, we have $r=2h-1$ and $D=n-h=e+k$. The $m=h$ term gives $U\ge h a_h>0$. Since $a_{h-1}/a_h=(D+1)/(e+1)$, the lemma gives $H\le1+(D+1)/(h^2(e+1))$. Set $u=1/(e+1)$. Multiplication by the Newton bound now gives
+For odd $k=2h-3$, we have $h\ge2$, $r=2h-1$ and $D=n-h=e+k$. Put $L=U/a_h$, $B=\binom{h+1}{3}$ and $q=e/(e+k)$. The terms $m=h,h+1$ have respective tiling coefficients $h,B$. Since $a_{h+1}/a_h=q$, these two terms give $L\ge h+Bq$.
+
+We first bound this last affine function of $q$. For $h\ge2$, one has $B\ge2h-3$. Indeed, equality holds at $h=2$, and increasing $h$ by one adds $\binom{h+1}{2}\ge3$ to $B$. Thus $h+Bq\ge(h-1)(1+2q)$ at $q=0,1$ and hence throughout $[0,1]$. Using $(h-1)^2-k=(h-2)^2$ and the identity
 
 $$
-R\le\frac{k}{k+1}(1-u)\left(1+\frac{1+ku}{h^2}\right)
-<\frac{k}{k+1}\left(1+\frac{1}{h^2}\right).
+(1+2q)^2(9-8q)=9+4q(1-q)(8q+7)\ge9,
 $$
 
-On expansion, the difference between $1+1/h^2$ and $(1-u)(1+(1+ku)/h^2)$ is $u(h^2+1-k+ku)/h^2>0$, since $h^2+1-k=(h-1)^2+3$. Also $h^2-3k=(h-3)^2\ge0$. Combining the two parities yields $R<(3k+1)/(3(k+1))$ throughout the interior. Subtracting from one proves the claimed bound for $\Delta_{n,k}/b_{n,k}^2$.
+we obtain $L^2\ge9k/(9-8q)=9k(e+k)/(e+9k)$.
 
-At $k=d_n\ge1$ one has $\Delta_{n,k}=b_{n,k}^2>0$ because $b_{n,k+1}=0$. This satisfies the same quantitative bound since $3(k+1)>2$. For $k>d_n$ the support formula gives $\Delta_{n,k}=0$.
+## Combining the odd-index estimates
+
+The Cassini lemma gives $H\le1+(e+k+1)/(L^2(e+1))$ because $a_{h-1}/a_h=(e+k+1)/(e+1)$. Multiplication by the Newton bound yields
+
+$$
+R\le\frac{k}{k+1}\left(\frac{e}{e+1}
+ +\frac{e(e+k+1)}{L^2(e+1)^2}\right).
+$$
+
+The expression in parentheses is strictly less than $1+1/(9k)$ precisely when
+
+$$
+L^2>\frac{9k\,e(e+k+1)}{(e+1)(e+1+9k)}.
+$$
+
+Our lower bound for $L^2$ implies this because $e(e+k+1)<(e+1)(e+k)$ and $e+9k<e+1+9k$. Hence $R<(9k+1)/(9(k+1))$. The even case satisfies the same inequality. Subtracting $R$ from one gives the claimed bound on the interior. At $k=d_n\ge1$, the right neighbor vanishes, so $\Delta_{n,k}/b_{n,k}^2=1$. For $k>d_n$, both $b_{n,k}$ and $b_{n,k+1}$ vanish.
+
+## Why the constant cannot be increased
+
+Set $k=1$. For $n\ge4$, the run formula gives $b_{n,0}=2$ and $b_{n,1}=2(n-2)+(n-3)=3n-7$. The terms $m=2,3,4$ give
+
+$$
+b_{n,2}=\binom{n-2}{2}+3\binom{n-3}{2}+\binom{n-4}{2}
+=\frac{5n^2-35n+62}{2}.
+$$
+
+Consequently the scaled gap satisfies
+
+$$
+\frac{2\Delta_{n,1}}{b_{n,1}^2}
+=\frac{8n^2-14n-26}{(3n-7)^2}\longrightarrow\frac89.
+$$
+
+For every $C>8/9$, some $n\ge4$ therefore satisfies $2\Delta_{n,1}/b_{n,1}^2<C$. This supplies a counterexample to the proposed uniform lower bound $C/(k+1)$ and proves optimality.
 
 ## Source of the permutation problem
 

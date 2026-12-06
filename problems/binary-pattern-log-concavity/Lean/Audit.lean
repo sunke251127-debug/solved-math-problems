@@ -7,3 +7,6 @@ import Patterns
 #print axioms Patterns.wordCount_strict_log_concave_iff
 #print axioms Patterns.wordCount_log_concave_eq_iff
 #print axioms Patterns.wordCount_quantitative_log_concave
+#print axioms Patterns.wordCount_optimal_bound
+#print axioms Patterns.wordCount_larger_constant_fails
+#print axioms Patterns.wordCount_uniform_constant_iff

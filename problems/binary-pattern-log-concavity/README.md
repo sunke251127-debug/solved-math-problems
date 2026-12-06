@@ -2,15 +2,15 @@
 
 设 $b_{n,k}$ 是长度为 $n$、以 1 结尾、恰有 $k$ 次模式 `10` 或 `011` 的二进制串数。按起始位置计数，允许重叠。例如，`1011` 的前两位和末三位各贡献一次。
 
-## 加强主定理
+## 主定理 · 常数 $8/9$ 的下界与最优性
 
 令 $d_n=\lfloor(2n-2)/3\rfloor$。对每个 $n\ge1$，计数的正支撑恰为 $0\le k\le d_n$。对所有 $1\le k\le d_n$，相对对数凹差满足
 
 $$
-\frac{b_{n,k}^2-b_{n,k-1}b_{n,k+1}}{b_{n,k}^2}>\frac{2}{3(k+1)}.
+\frac{b_{n,k}^2-b_{n,k-1}b_{n,k+1}}{b_{n,k}^2}>\frac{8}{9(k+1)}.
 $$
 
-因此，在全部 $k\ge1$ 中，对数凹差恰在 $1\le k\le d_n$ 时为正，恰在 $k>d_n$ 时为零。若 $k=d_n\ge1$，相对差恰为 1。[单独列出的主定理与定量下界证明](main-theorem.md)
+**在形如 $C/(k+1)$ 的统一下界中，$8/9$ 是最大常数。** 给定任何实数 $C>8/9$，只要固定 $k=1$，就能找到使下界失效的 $n$。普通对数凹差恰在 $1\le k\le d_n$ 时为正，恰在 $k>d_n$ 时为零。若 $k=d_n\ge1$，相对差恰为 1。[主定理、下界证明与最优性证明](main-theorem.md)
 
 ## 推论 · 大下降数的普通对数凹性
 
@@ -21,8 +21,8 @@ $$
 | 材料 | 内容 |
 | --- | --- |
 | [中文证明与求解记录](求解记录.md) · [English proof](proof.en.md) | 游程计数、二阶子式、带权 Cassini 不等式和两个方向估计的合并 |
-| [计数定义](Lean/Patterns/WordModel.lean) · [定量估计](Lean/Patterns/Quantitative.lean) · [Lean 主定理](Lean/Patterns.lean) | 显式下界、正支撑、严格不等号与等号的完整范围 |
-| [公理审计](Lean/Audit.lean) | 列出计数公式以及六条关于分布的定理实际依赖的公理 |
+| [计数定义](Lean/Patterns/WordModel.lean) · [下界](Lean/Patterns/OptimalBound.lean) · [最优性上界](Lean/Patterns/SharpWitness.lean) · [最优常数定理](Lean/Patterns/Optimal.lean) | 从逐位计数证明 $8/9$ 的下界，并刻画所有可行的实常数 |
+| [分布的其他性质](Lean/Patterns.lean) · [公理审计](Lean/Audit.lean) | 正支撑、严格与取等的完整范围，以及十条公开定理的公理依赖 |
 | [整数验证程序](verify.py) | 用字符串枚举、显式公式和递推交叉复核 |
 
 ## 复算
@@ -32,7 +32,7 @@ $$
 ```sh
 python verify.py
 cd Lean
-lake exe cache get Mathlib.Data.Nat.Choose.Sum Mathlib.Tactic.Positivity Mathlib.Tactic.FieldSimp Mathlib.Tactic.LinearCombination Mathlib.Data.Rat.Cast.Order Mathlib.Algebra.Polynomial.Eval.Degree Mathlib.Data.Finset.Max
+lake exe cache get Mathlib.Data.Nat.Choose.Sum Mathlib.Tactic.Positivity Mathlib.Tactic.FieldSimp Mathlib.Tactic.LinearCombination Mathlib.Data.Rat.Cast.Order Mathlib.Data.Real.Archimedean Mathlib.Algebra.Polynomial.Eval.Degree Mathlib.Data.Finset.Max
 lake build
 lake env lean Audit.lean
 ```

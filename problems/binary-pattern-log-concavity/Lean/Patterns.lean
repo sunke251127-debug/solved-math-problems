@@ -3,6 +3,7 @@ import Patterns.Diagonal
 import Patterns.Newton
 import Patterns.Cassini
 import Patterns.Quantitative
+import Patterns.Optimal
 
 namespace Patterns
 

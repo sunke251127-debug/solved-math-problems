@@ -60,7 +60,7 @@ def check_rows(limit):
             right = padded[k + 1] if k < n else 0
             gap = center_sq - padded[k - 1] * right
             if k <= degree:
-                assert 3 * (k + 1) * gap > 2 * center_sq, ("quantitative", n, k)
+                assert 9 * (k + 1) * gap > 8 * center_sq, ("optimal bound", n, k)
                 quantitative_cases += 1
             else:
                 assert gap == 0, ("equality", n, k)
@@ -69,9 +69,12 @@ def check_rows(limit):
             assert literal_counts(n) == padded, ("words", n)
         if n <= 80:
             assert [entry(n, k + 2, k) for k in range(n + 1)] == padded, ("sum", n)
+        if n >= 4:
+            assert row[0] == 2 and row[1] == 3 * n - 7, ("sharpness", n)
+            assert 2 * row[2] == 5 * n**2 - 35 * n + 62, ("sharpness", n)
     print(f"Literal word counts through n={min(15, limit)}")
     print(f"Single-sum formula through n={min(80, limit)}")
-    print(f"Quantitative log-concavity through n={limit}: {quantitative_cases} positive-support cases")
+    print(f"Sharp 8/9 bound through n={limit}: {quantitative_cases} positive-support cases")
     print(f"Equality beyond the support through k=n: {equality_cases} cases")
 
 
