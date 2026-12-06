@@ -10,14 +10,11 @@ from pathlib import Path
 import re
 import struct
 import subprocess
-import sys
 from tempfile import NamedTemporaryFile
-import time
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 SOURCES = ROOT / ".lake" / "gpu-replay" / "src" / "GPUReplay"
-DISPATCH = ROOT / ".lake" / "gpu-replay" / "dispatch.json"
 BLOCK = 1024 * 1024
 TRANSLATE = bytes.maketrans(bytes(range(18)), b"ABCDEFGHIJKLMNOPQR")
 LEGACY = {54, 56, 58}
@@ -228,26 +225,24 @@ end GPUReplay
     return label
 
 
+def published_jobs():
+    registry = ROOT / "replay" / "MatrixReplay" / "Resolved.lean"
+    imports = re.findall(r"^import (GPUReplay|MatrixReplay|CatalogueReplay)\.J(\d{3})$",
+                         registry.read_text("utf-8"), re.MULTILINE)
+    if [int(index) for _, index in imports] != list(range(123)):
+        raise ValueError("The matrix proof must cover each of the 123 jobs exactly once")
+    return [int(index) for backend, index in imports if backend == "GPUReplay"]
+
+
 def parse_jobs(spec):
-    if spec is None:
-        return None
     if spec == "all":
-        return set(range(123))
-    if spec == "dispatched":
-        jobs = json.loads(DISPATCH.read_text(encoding="utf-8-sig"))["gpu_jobs"]
-        if not isinstance(jobs, list) or any(type(i) is not int or not 0 <= i < 123 for i in jobs):
-            raise ValueError("invalid job IDs in frozen dispatch")
-        return set(jobs)
-    if spec == "remaining":
-        from run_remote import parse_jobs as remote_jobs
-        return set(remote_jobs("remaining"))
+        return set(published_jobs())
     ids = set()
     for part in spec.split(","):
-        m = re.fullmatch(r"J?(\d{1,3})(?:-J?(\d{1,3}))?", part.strip(), re.I)
-        if not m:
+        match = re.fullmatch(r"J?(\d{1,3})(?:-J?(\d{1,3}))?", part.strip(), re.I)
+        if not match:
             raise ValueError(f"unknown job selection {part}")
-        lo = int(m[1])
-        hi = int(m[2] or m[1])
+        lo, hi = int(match[1]), int(match[2] or match[1])
         if lo > hi or hi >= 123:
             raise ValueError(f"job index outside range: {part}")
         ids.update(range(lo, hi + 1))
@@ -257,52 +252,27 @@ def parse_jobs(spec):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--certificates", type=Path, default=HERE / "certificates")
-    parser.add_argument("--jobs", help="dispatched, all, remaining, or job IDs and inclusive ranges")
+    parser.add_argument("--jobs", default="all", help="all published jobs, or a list such as 12-24,57")
     parser.add_argument("--chunk-bytes", type=int, default=4 * BLOCK)
-    parser.add_argument("--watch", action="store_true", help="wait for incoming receipts")
     args = parser.parse_args()
     if args.chunk_bytes < 1:
         parser.error("--chunk-bytes must be positive")
-    selection = args.jobs
-    if args.watch and selection is None and DISPATCH.is_file():
-        selection = "dispatched"
-    wanted = parse_jobs(selection)
-    finished, rejected = set(), {}
     env = {**os.environ, "LEAN_NUM_THREADS": "1"}
-    priority = [32, 35, 37, 49, 51, 114, 115, 116, 117, 118, 120]
-    rank = {i: at for at, i in enumerate(priority)}
-    while True:
-        receipts = sorted(args.certificates.glob("J[0-9][0-9][0-9]/receipt.json"))
-        receipts.sort(key=lambda p: rank.get(int(p.parent.name[1:]), len(rank)))
-        for receipt in receipts:
-            job = int(receipt.parent.name[1:])
-            if job >= 123 or job in finished or (wanted is not None and job not in wanted):
-                continue
-            signature = digest(receipt)
-            if rejected.get(job) == signature:
-                continue
-            try:
-                label = emit(receipt, job, args.chunk_bytes)
-                print(f"Checking GPUReplay.{label}", flush=True)
-                subprocess.run(["lake", "build", "GPUReplay." + label], cwd=ROOT, env=env, check=True)
-            except (ValueError, OSError, KeyError, EOFError, TypeError, subprocess.CalledProcessError) as e:
-                rejected[job] = signature
-                print(f"J{job:03} rejected: {e}", file=sys.stderr, flush=True)
-            else:
-                finished.add(job)
-                rejected.pop(job, None)
-                print(f"Lean checked GPUReplay.{label}.", flush=True)
-        if wanted is not None and wanted <= finished | set(rejected):
-            break
-        if not args.watch:
-            if wanted is not None and (missing := wanted - finished - set(rejected)):
-                parser.exit(1, f"Missing receipts: {sorted(missing)}\n")
-            break
-        if wanted is None and len(finished) == 123:
-            break
-        time.sleep(15)
-    if rejected:
-        parser.exit(1, f"Failed local proof jobs: {sorted(rejected)}\n")
+    lib = str(ROOT / ".lake" / "build" / "lib" / "lean")
+    for key in (["PATH"] if os.name == "nt" else ["LD_LIBRARY_PATH", "DYLD_LIBRARY_PATH"]):
+        env[key] = lib + (os.pathsep + env[key] if env.get(key) else "")
+    try:
+        selected = sorted(parse_jobs(args.jobs))
+        for job in selected:
+            receipt = args.certificates / f"J{job:03}" / "receipt.json"
+            if not receipt.is_file():
+                raise ValueError(f"Missing certificate receipt: {receipt}")
+            label = emit(receipt, job, args.chunk_bytes)
+            print(f"Checking GPUReplay.{label}", flush=True)
+            subprocess.run(["lake", "build", "GPUReplay." + label], cwd=ROOT, env=env, check=True)
+        print(f"Lean checked {len(selected)} matrix certificate(s).", flush=True)
+    except (ValueError, OSError, KeyError, EOFError, TypeError, subprocess.CalledProcessError) as e:
+        parser.exit(1, f"Verification failed: {e}\n")
 
 
 if __name__ == "__main__":

@@ -12,20 +12,11 @@ from gpu import replay_gpu
 
 
 ROOT = Path(__file__).resolve().parent
-REGISTRY = ROOT / "replay" / "MatrixReplay" / "Resolved.lean"
 CERTIFICATES = ROOT / "gpu" / "certificates"
 SMOKE_JOB = 57
 EXPECTED_AXIOMS = {
     "propext", "Classical.choice", "Lean.ofReduceBool", "Lean.trustCompiler", "Quot.sound"
 }
-
-
-def published_jobs():
-    imports = re.findall(r"^import (GPUReplay|MatrixReplay|CatalogueReplay)\.J(\d{3})$",
-                         REGISTRY.read_text("utf-8"), re.MULTILINE)
-    if [int(index) for _, index in imports] != list(range(123)):
-        raise ValueError("The matrix proof must cover each of the 123 jobs exactly once")
-    return [int(index) for backend, index in imports if backend == "GPUReplay"]
 
 
 def prepare(jobs):
@@ -97,7 +88,7 @@ def main():
     if args.threads < 1:
         parser.error("--threads must be positive")
     try:
-        jobs = [SMOKE_JOB] if args.smoke else published_jobs()
+        jobs = [SMOKE_JOB] if args.smoke else replay_gpu.published_jobs()
         prepare(jobs)
         if args.smoke:
             write_smoke_test()
