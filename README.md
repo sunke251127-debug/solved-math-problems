@@ -1,39 +1,41 @@
-# Solved Math Problems · 数学问题与证明
+# Solved Math Problems
 
-## Ronova 定理 · 二进制串模式计数的最优统一常数
+**English** · [简体中文](README.zh-CN.md)
 
-在长度为 $n\ge1$、以 1 结尾的二进制串中，记模式 10 和 011 合计恰好出现 $k$ 次的串数为 $b_{n,k}$，允许重叠。令 $d_n=\lfloor(2n-2)/3\rfloor$。
+## Ronova theorem · The optimal uniform bound for binary pattern counts
 
-**Ronova 定理。** 对给定实数 $C$，下式对所有 $n\ge1$ 和 $1\le k\le d_n$ 成立，当且仅当 $C\le8/9$。
+Let $b_{n,k}$ count the binary words of length $n\ge1$ that end in $1$ and contain exactly $k$ occurrences of $10$ and $011$ in total. Occurrences may overlap. Set $d_n=\lfloor(2n-2)/3\rfloor$.
+
+**Ronova theorem.** For a real constant $C$, the following inequality holds for every $n\ge1$ and every $1\le k\le d_n$ if and only if $C\le8/9$.
 
 $$
 b_{n,k}^{\,2}-b_{n,k-1}b_{n,k+1}>\frac{C}{k+1}\,b_{n,k}^{\,2}.
 $$
 
-最佳统一常数为 $8/9$。决定常数的是 $k=1$ 这一列，其中相对差的两倍随 $n\to\infty$ 趋于 $8/9$。正支撑恰为 $0\le k\le d_n$，普通对数凹不等式在 $k\ge1$ 中恰在 $k>d_n$ 时取等号。[中文主定理与证明](problems/binary-pattern-log-concavity/main-theorem.md) · [Ronova 定理的 Lean 证明](problems/binary-pattern-log-concavity/Lean/Patterns/Optimal.lean) · [English proof](problems/binary-pattern-log-concavity/proof.en.md)
+The optimal uniform constant is $8/9$. The case $k=1$ shows why it is sharp. As $n\to\infty$, the scaled gap $2(b_{n,1}^2-b_{n,0}b_{n,2})/b_{n,1}^2$ tends to $8/9$. The coefficients are positive exactly for $0\le k\le d_n$. For $k\ge1$, equality in the ordinary log-concavity inequality holds exactly when $k>d_n$. [English proof](problems/binary-pattern-log-concavity/proof.en.md) · [Lean proof](problems/binary-pattern-log-concavity/Lean/Patterns/Optimal.lean) · [Theorem and proof in Chinese](problems/binary-pattern-log-concavity/main-theorem.md)
 
-**原猜想的推论。** 由 Elizalde、Rivera Jr. 和 Zhuang 的保统计量双射，同时避免 123 和 132 的排列按大下降数计数时也满足上述下界。取其弱不等式，就得到猜想 4.6 对这一等价类要求的普通对数凹性。[原论文，引理 3.6、定理 3.8 和猜想 4.6](https://doi.org/10.1007/s00026-026-00805-1)
+**Corollary for big descents.** The statistic-preserving bijection of Elizalde, Rivera Jr., and Zhuang transfers the same bound to permutations avoiding both $123$ and $132$, counted by their number of big descents. In particular, these counts are log-concave, as Conjecture 4.6 predicts for this class. [Original paper, Lemma 3.6, Theorem 3.8, and Conjecture 4.6](https://doi.org/10.1007/s00026-026-00805-1)
 
-## shrink 定理 · 同时避免 0120 和 0121 的上升序列
+## shrink theorem · Ascent sequences avoiding both 0120 and 0121
 
-**shrink 定理。** 令 $A_n$ 为同时避免子序列模式 $0120$ 和 $0121$ 的长度 $n$ 上升序列数，令 $H_n=n\log n-2n\log\log n$。对所有 $n>1$ 且 $\log n\ge72$，有
+**shrink theorem.** Let $A_n$ count the ascent sequences of length $n$ that avoid both subsequence patterns $0120$ and $0121$. Set $H_n=n\log n-2n\log\log n$, with natural logarithms. For every integer $n>1$ with $\log n\ge72$,
 
 $$
 H_n-35n\le\log A_n\le H_n+33n.
 $$
 
-纪录分块给出任意长度的精确计数。普通生成函数的收敛半径为零且非 D 有限，指数生成函数是无限阶整函数。[中文主定理与证明](problems/shrink-theorem/main-theorem.md) · [English proof](problems/shrink-theorem/proof.en.md) · [Lean 增长界](problems/shrink-theorem/Lean/Ascent/Asymptotic.lean)
+Decomposing the sequences into blocks at successive record values gives an exact count for every length. The ordinary generating function has radius of convergence zero and is not D-finite. The exponential generating function is entire of infinite order. [English proof](problems/shrink-theorem/proof.en.md) · [Growth bounds in Lean](problems/shrink-theorem/Lean/Ascent/Asymptotic.lean) · [Theorem and proof in Chinese](problems/shrink-theorem/main-theorem.md)
 
-## Unshrink 定理 · 九条路径的精确燃烧阈值为 78
+## Unshrink theorem · The sharp burning threshold for nine paths is 78
 
-九条路径各有至少 78 个顶点，总顶点数为 $N$ 时，按每轮选择一个尚未燃烧顶点的规则，恰好需要 $\lceil\sqrt N\rceil$ 轮烧完全图。78 是最小的统一下界。整数分组表述中，只要九个目标均至少为 78、总和为 $m^2$，前 $m$ 个正奇数就能恰好分给这九组。[中文证明](problems/unshrink-theorem/求解记录.md) · [English proof](problems/unshrink-theorem/proof.en.md) · [Lean 定理与复算](problems/unshrink-theorem/Lean形式化.md)
+Let a forest consist of nine paths with $N$ vertices in total. If each path has at least 78 vertices, its burning number is exactly $\lceil\sqrt{N}\rceil$ under the rule that each round starts by igniting an unburned vertex. The threshold of 78 vertices per path is sharp. In the integer partition formulation, whenever nine integers are each at least 78 and sum to $m^2$, the first $m$ positive odd integers can be partitioned into nine groups with those prescribed sums. [English proof](problems/unshrink-theorem/proof.en.md) · [Chinese proof](problems/unshrink-theorem/求解记录.md) · [Lean theorem and verification notes](problems/unshrink-theorem/Lean形式化.md)
 
-## 题目目录
+## Problem index
 
-| 题目 | 材料 |
+| Problem | Materials |
 | --- | --- |
-| [Ronova 定理与二进制串模式计数](problems/binary-pattern-log-concavity/) | [中文证明](problems/binary-pattern-log-concavity/求解记录.md) · [整数复核](problems/binary-pattern-log-concavity/verify.py) |
-| [shrink 定理与双模式避免上升序列](problems/shrink-theorem/) | [精确计数](problems/shrink-theorem/求解记录.md) · [增长界](problems/shrink-theorem/增长与非D有限性.md) · [整数复核](problems/shrink-theorem/verify.py) |
-| [Unshrink 定理与九条路径森林](problems/unshrink-theorem/) | [完整证明与十层证书](problems/unshrink-theorem/求解记录.md) · [独立检查器](problems/unshrink-theorem/verify_cover.cpp) · [分组构造](problems/unshrink-theorem/partition.py) |
+| [Ronova theorem and binary pattern counts](problems/binary-pattern-log-concavity/) | [Chinese proof](problems/binary-pattern-log-concavity/求解记录.md) · [Exact integer checks](problems/binary-pattern-log-concavity/verify.py) |
+| [shrink theorem and pattern-avoiding ascent sequences](problems/shrink-theorem/) | [Exact enumeration](problems/shrink-theorem/求解记录.md) · [Growth bounds](problems/shrink-theorem/增长与非D有限性.md) · [Exact integer checks](problems/shrink-theorem/verify.py) |
+| [Unshrink theorem and nine-path forests](problems/unshrink-theorem/) | [Full proof and certificates for all ten layers](problems/unshrink-theorem/求解记录.md) · [Independent checker](problems/unshrink-theorem/verify_cover.cpp) · [Partition construction](problems/unshrink-theorem/partition.py) |
 
-每个题目在 `problems/` 下独立收录。引用时可注明题目、版本标签或提交号。[引用元数据](CITATION.cff)
+Each problem has its own directory under `problems/`. When citing a result, include the problem name and a version tag or commit hash. [Citation metadata](CITATION.cff)
