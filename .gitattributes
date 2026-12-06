@@ -1,1 +1,4 @@
 * text=auto eol=lf
+# Each published certificate is checksummed byte for byte, including its CRLFs.
+problems/unshrink-theorem/cover-*.txt -text whitespace=trailing-space,space-before-tab,cr-at-eol
+problems/unshrink-theorem/*.pdf binary

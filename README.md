@@ -24,11 +24,16 @@ $$
 
 纪录分块给出任意长度的精确计数。普通生成函数的收敛半径为零且非 D 有限，指数生成函数是无限阶整函数。[中文主定理与证明](problems/shrink-theorem/main-theorem.md) · [English proof](problems/shrink-theorem/proof.en.md) · [Lean 增长界](problems/shrink-theorem/Lean/Ascent/Asymptotic.lean)
 
+## Unshrink 定理 · 九条路径的精确燃烧阈值为 78
+
+九条路径各有至少 78 个顶点，总顶点数为 $N$ 时，按每轮选择一个尚未燃烧顶点的规则，恰好需要 $\lceil\sqrt N\rceil$ 轮烧完全图。78 是最小的统一下界。整数分组表述中，只要九个目标均至少为 78、总和为 $m^2$，前 $m$ 个正奇数就能恰好分给这九组。[中文证明](problems/unshrink-theorem/求解记录.md) · [English proof](problems/unshrink-theorem/proof.en.md) · [Lean 定理与复算](problems/unshrink-theorem/Lean形式化.md)
+
 ## 题目目录
 
 | 题目 | 材料 |
 | --- | --- |
 | [Ronova 定理与二进制串模式计数](problems/binary-pattern-log-concavity/) | [中文证明](problems/binary-pattern-log-concavity/求解记录.md) · [整数复核](problems/binary-pattern-log-concavity/verify.py) |
 | [shrink 定理与双模式避免上升序列](problems/shrink-theorem/) | [精确计数](problems/shrink-theorem/求解记录.md) · [增长界](problems/shrink-theorem/增长与非D有限性.md) · [整数复核](problems/shrink-theorem/verify.py) |
+| [Unshrink 定理与九条路径森林](problems/unshrink-theorem/) | [完整证明与十层证书](problems/unshrink-theorem/求解记录.md) · [独立检查器](problems/unshrink-theorem/verify_cover.cpp) · [分组构造](problems/unshrink-theorem/partition.py) |
 
 每个题目在 `problems/` 下独立收录。引用时可注明题目、版本标签或提交号。[引用元数据](CITATION.cff)

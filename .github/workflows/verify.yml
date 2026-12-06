@@ -26,6 +26,10 @@ jobs:
             directory: problems/shrink-theorem/Lean
             library: Ascent
             minutes: 75
+          - name: Unshrink theorem
+            directory: problems/unshrink-theorem/Lean
+            library: Nine
+            minutes: 120
     defaults:
       run:
         shell: bash
@@ -38,6 +42,7 @@ jobs:
           persist-credentials: false
 
       - name: Run independent integer checks
+        if: matrix.library != 'Nine'
         working-directory: ${{ matrix.directory }}
         run: |
           if [[ "$LEAN_LIBRARY" == Ascent ]]; then
@@ -45,6 +50,15 @@ jobs:
           else
             python3 ../verify.py
           fi
+
+      - name: Replay all ten Unshrink certificates and construct a partition
+        if: matrix.library == 'Nine'
+        working-directory: problems/unshrink-theorem
+        run: |
+          sed 's/\r$//' SHA256SUMS | sha256sum --strict --check -
+          g++ -O3 -std=c++17 verify_cover.cpp -o "$RUNNER_TEMP/verify_cover"
+          "$RUNNER_TEMP/verify_cover"
+          python3 partition.py 196 79 150 96 248 117 145 130 208
 
       - name: Free space for the analysis and matrix dependencies
         if: matrix.library == 'Ascent'
@@ -71,6 +85,12 @@ jobs:
           mapfile -t modules < <(awk '/^import Mathlib\./ {print $2}' "$LEAN_LIBRARY"/*.lean | sort -u)
           (( ${#modules[@]} > 0 ))
           lake exe cache get "${modules[@]}"
+          if [[ "$LEAN_LIBRARY" == Nine ]]; then
+            # Limit simultaneous evaluations of the large certificate layers.
+            for ((m=27; m<=36; m+=2)); do
+              lake build "Nine.Layers.L$m" "Nine.Layers.L$((m+1))"
+            done
+          fi
           lake build
 
       - name: Check the eleven declarations in the Ronova theorem audit
@@ -97,3 +117,35 @@ jobs:
             "${declarations[@]}" > "$RUNNER_TEMP/expected-axioms.txt"
           lake env lean Audit.lean | tee "$RUNNER_TEMP/axioms.txt"
           diff -u "$RUNNER_TEMP/expected-axioms.txt" "$RUNNER_TEMP/axioms.txt"
+
+      - name: Check the Unshrink theorem and its exact axiom dependencies
+        if: matrix.library == 'Nine'
+        working-directory: ${{ matrix.directory }}
+        run: |
+          lake env lean Audit.lean | tee "$RUNNER_TEMP/axioms.txt"
+          python3 - "$RUNNER_TEMP/axioms.txt" <<'PY'
+          import re
+          import sys
+          from pathlib import Path
+
+          standard = {"propext", "Classical.choice", "Quot.sound"}
+          native = standard | {"Lean.ofReduceBool", "Lean.trustCompiler"}
+          expected = {
+              "checkLayer_sound": standard,
+              "universal_of_core": standard,
+              "not_partition_77": {"propext", "Quot.sound"},
+              "legallyBurnableBy_iff": standard,
+              "verified_cores": native,
+              "partition_nine": native,
+              "threshold_iff": native,
+              "burnsIn_iff_rounds": native,
+              "path_threshold_iff": native,
+              "legal_threshold_iff": native,
+              "unshrink_theorem": native,
+          }
+          output = Path(sys.argv[1]).read_text(encoding="utf-8")
+          entries = re.findall(r"^'Nine\.(\w+)' depends on axioms:\s*\[([^\]]*)\]", output, re.M)
+          actual = {name: {s.strip() for s in axioms.split(",")} for name, axioms in entries}
+          if len(entries) != len(expected) or actual != expected:
+              raise SystemExit(f"Unexpected Lean axiom audit.\nExpected {expected}\nReceived {actual}")
+          PY

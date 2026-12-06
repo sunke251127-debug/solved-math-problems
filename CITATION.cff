@@ -5,7 +5,7 @@ authors:
   - name: "sunke251127-debug"
     website: "https://github.com/sunke251127-debug"
 repository-code: "https://github.com/sunke251127-debug/solved-math-problems"
-version: "0.3.1"
+version: "0.4.0"
 date-released: "2026-12-07"
 abstract: >-
   A collection of mathematical results with proofs and reproducible verification
@@ -15,7 +15,10 @@ abstract: >-
   For ascent sequences avoiding both 0120 and 0121, the shrink theorem gives
   log A_n = n log n - 2n log log n + O(n). The repository includes Lean proofs
   of both results, an exact enumeration of the ascent sequences, and a proof
-  that their ordinary generating function is not D-finite.
+  that their ordinary generating function is not D-finite. The Unshrink Theorem
+  establishes 78 as the sharp universal minimum path order for well-burnability
+  of nine-path forests. Its Lean formalization and independently checkable
+  partition certificates are included.
 keywords:
   - combinatorics
   - formal-verification
@@ -23,3 +26,5 @@ keywords:
   - log-concavity
   - ascent sequences
   - pattern avoidance
+  - graph burning
+  - path forests
