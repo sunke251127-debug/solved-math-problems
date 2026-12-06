@@ -4,6 +4,7 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
+- **The largest six-symbol ternary single-edit-correcting code has 35 words.** With unit-cost insertion, deletion and substitution, 35 words can have pairwise distance at least 3, and every set of 36 contains a closer pair. [Proof and CPU reproduction](problems/ternary-edit-code/) · [Lean theorem](problems/ternary-edit-code/Lean/Exact.lean)
 - **Ascent-sequence enumeration.** An exact recurrence counts ascent sequences avoiding both 0120 and 0121 at every length $n$. Their count $A_n$ satisfies $\log A_n=n\log n-2n\log\log n+O(n)$. [Exact recurrence (in Chinese)](problems/shrink-theorem/求解记录.md) · [English proof](problems/shrink-theorem/proof.en.md)
 - **Log-concavity of binary pattern counts.** For binary words ending in 1, grouped by the total number of occurrences of 10 and 011, **8/9** is the optimal uniform constant in the log-concavity bound. [Proof of the bound and its sharpness](problems/binary-pattern-log-concavity/proof.en.md)
 - **Graph burning on nine paths.** If each path has at least **78 vertices**, a nine-path forest with $N$ vertices has burning number $\lceil\sqrt{N}\rceil$. The threshold of 78 is sharp. [Proof of the threshold](problems/unshrink-theorem/proof.en.md)
@@ -42,6 +43,7 @@ Let a forest consist of nine paths with $N$ vertices in total. If each path has 
 
 | Problem | Materials |
 | --- | --- |
+| [Ternary single-edit-correcting codes of length six](problems/ternary-edit-code/) | [Two 35-word witnesses and an independent exhaustive check](problems/ternary-edit-code/verify_full.py) · [Lean replay](problems/ternary-edit-code/Lean/reproduce.py) |
 | [Ascent sequences avoiding both 0120 and 0121 (shrink theorem)](problems/shrink-theorem/) | [Exact enumeration](problems/shrink-theorem/求解记录.md) · [Growth bounds](problems/shrink-theorem/增长与非D有限性.md) · [Exact integer checks](problems/shrink-theorem/verify.py) |
 | [The optimal uniform constant for binary pattern counts is 8/9 (Ronova theorem)](problems/binary-pattern-log-concavity/) | [Chinese proof](problems/binary-pattern-log-concavity/求解记录.md) · [Exact integer checks](problems/binary-pattern-log-concavity/verify.py) |
 | [The sharp burning threshold for nine paths is 78 (Unshrink theorem)](problems/unshrink-theorem/) | [Full proof and certificates for all ten layers](problems/unshrink-theorem/求解记录.md) · [Independent checker](problems/unshrink-theorem/verify_cover.cpp) · [Partition construction](problems/unshrink-theorem/partition.py) |

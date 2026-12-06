@@ -1,0 +1,69 @@
+name: Verify the ternary edit code
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'problems/ternary-edit-code/**'
+      - '.github/workflows/ternary-edit-code.yml'
+  pull_request:
+    paths:
+      - 'problems/ternary-edit-code/**'
+      - '.github/workflows/ternary-edit-code.yml'
+  workflow_dispatch:
+    inputs:
+      full_lean:
+        description: Rebuild the complete Lean theorem and audit its axioms
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  independent:
+    name: Exhaust all cases on a CPU
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: problems/ternary-edit-code
+    steps:
+      - uses: actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0 # v6.0.3
+        with:
+          persist-credentials: false
+      - run: python3 verify_full.py --workers 4
+
+  lean:
+    name: ${{ inputs.full_lean && 'Full Lean rebuild and axiom audit' || 'Check witnesses and a matrix certificate in Lean' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    defaults:
+      run:
+        working-directory: problems/ternary-edit-code/Lean
+    steps:
+      - uses: actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0 # v6.0.3
+        with:
+          persist-credentials: false
+      - name: Check the finite input and certificate parser
+        run: |
+          python3 gpu/export_jobs.py --check-only
+          python3 -m unittest discover -s gpu -p 'test_*.py'
+      - name: Install elan
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl --fail --silent --show-error --location --retry 3 \
+            https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz \
+            --output elan.tar.gz
+          echo '797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan.tar.gz' | sha256sum --check
+          tar -xzf elan.tar.gz elan-init
+          ./elan-init -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Install the checksummed certificates
+        run: python3 gpu/install_certificates.py
+      - name: Check the witnesses and one nonempty tree
+        if: ${{ !inputs.full_lean }}
+        run: python3 reproduce.py --smoke
+      - name: Rebuild Exact from source and check its type and axioms
+        if: ${{ inputs.full_lean }}
+        run: python3 reproduce.py --threads 2

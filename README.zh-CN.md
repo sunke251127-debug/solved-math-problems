@@ -4,6 +4,7 @@
 
 [English](README.md) · **简体中文**
 
+- **六位三元单编辑纠错码最多有 35 个码字。** 插入、删除、替换各计一步。可以取到 35 个两两编辑距离至少为 3 的六位串，而任取 36 个六位串，必有一对距离小于 3。[证明与 CPU 复算](problems/ternary-edit-code/README.zh-CN.md) · [Lean 定理](problems/ternary-edit-code/Lean/Exact.lean)
 - **上升序列计数。** 对同时避免 0120 和 0121 的上升序列，递推式可以精确计算任意长度 $n$ 的序列数 $A_n$，其增长满足 $\log A_n=n\log n-2n\log\log n+O(n)$。[精确递推](problems/shrink-theorem/求解记录.md) · [增长界证明](problems/shrink-theorem/main-theorem.md)
 - **二进制串计数的对数凹性。** 把以 1 结尾的二进制串按模式 10 和 011 出现的总次数分组，所得计数的对数凹不等式中，最优统一常数为 **8/9**。[不等式及最优性证明](problems/binary-pattern-log-concavity/main-theorem.md)
 - **九条路径森林的燃烧数。** 若每条路径至少有 **78 个顶点**，总顶点数为 $N$ 的九条路径森林的燃烧数恰为 $\lceil\sqrt{N}\rceil$。78 是保证这一结论的最小阈值。[阈值证明](problems/unshrink-theorem/求解记录.md)
@@ -42,6 +43,7 @@ b_{n,k}^{\,2}-b_{n,k-1}b_{n,k+1}>\frac{C}{k+1}\,b_{n,k}^{\,2}.
 
 | 题目 | 材料 |
 | --- | --- |
+| [六位三元单编辑纠错码的最大大小](problems/ternary-edit-code/README.zh-CN.md) | [两个 35 词构造与独立穷举](problems/ternary-edit-code/verify_full.py) · [Lean 全量复算](problems/ternary-edit-code/Lean/reproduce.py) |
 | [同时避免 0120 和 0121 的上升序列（shrink 定理）](problems/shrink-theorem/) | [精确计数](problems/shrink-theorem/求解记录.md) · [增长界](problems/shrink-theorem/增长与非D有限性.md) · [整数复核](problems/shrink-theorem/verify.py) |
 | [二进制串模式计数的最优统一常数是 8/9（Ronova 定理）](problems/binary-pattern-log-concavity/) | [中文证明](problems/binary-pattern-log-concavity/求解记录.md) · [整数复核](problems/binary-pattern-log-concavity/verify.py) |
 | [九条路径的精确燃烧阈值为 78（Unshrink 定理）](problems/unshrink-theorem/) | [完整证明与十层证书](problems/unshrink-theorem/求解记录.md) · [独立检查器](problems/unshrink-theorem/verify_cover.cpp) · [分组构造](problems/unshrink-theorem/partition.py) |
