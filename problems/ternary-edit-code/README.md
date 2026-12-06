@@ -6,14 +6,16 @@
 
 ## Reproduce the result on a CPU
 
-From a clone of this repository, enter `problems/ternary-edit-code`. These commands use Python 3.9 or newer. The exhaustive command also requires `g++` on your PATH with C++17 support.
+To reproduce the published version, start with a fresh checkout. The CPU commands below use Python 3.9 or newer. Use `python3` on systems where that is the interpreter name. The exhaustive command also requires `g++` on your PATH with C++17 support.
 
 ```sh
+git clone --depth 1 --branch v0.5.0 https://github.com/sunke251127-debug/solved-math-problems.git
+cd solved-math-problems/problems/ternary-edit-code
 python verify_full.py --witness-only
 python verify_full.py --workers 4
 ```
 
-The first command checks all 595 distances in each of two explicit codes. The second rebuilds two C++ programs in a temporary directory and exhausts the cases for a putative 36-word code. It needs neither the certificate download nor a Lean installation. A successful run ends with `All cases passed. E_3(6,3) = 35.` [CPU verifier](verify_full.py) · [First-symbol search](prefix.cpp) · [Endpoint-matrix search](symmetry_balanced.cpp)
+The witness check computes all 595 distances in each of two explicit codes. The exhaustive check rebuilds two C++ programs in a temporary directory and exhausts the cases for a putative 36-word code. It needs neither the certificate download nor a Lean installation. A successful run ends with `All cases passed. E_3(6,3) = 35.` [CPU verifier](verify_full.py) · [First-symbol search](prefix.cpp) · [Endpoint-matrix search](symmetry_balanced.cpp)
 
 ## Rebuild the formal proof
 

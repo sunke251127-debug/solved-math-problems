@@ -6,14 +6,16 @@
 
 ## 用普通 CPU 独立复算
 
-克隆仓库后进入 `problems/ternary-edit-code`。下面的命令使用 Python 3.9 或以上版本。第二条还需要支持 C++17 的 `g++`，并要求可以在命令行调用它。
+从发布标签克隆即可取得复算对应的源码。下面的命令使用 Python 3.9 或以上版本，部分系统需要将 `python` 写作 `python3`。完整穷举还需要支持 C++17 的 `g++`，并要求可以在命令行调用它。
 
 ```sh
+git clone --depth 1 --branch v0.5.0 https://github.com/sunke251127-debug/solved-math-problems.git
+cd solved-math-problems/problems/ternary-edit-code
 python verify_full.py --witness-only
 python verify_full.py --workers 4
 ```
 
-第一条命令验证两份构造，每份都计算全部 595 对码字的编辑距离。第二条在临时目录重新编译两个 C++ 程序，排除全部 36 词码。该路线可离线运行，无需下载证书或安装 Lean。成功时最后一行是 `All cases passed. E_3(6,3) = 35.`。[独立复算程序](verify_full.py) · [首位组搜索](prefix.cpp) · [首末矩阵搜索](symmetry_balanced.cpp)
+带 `--witness-only` 的命令验证两份构造，每份都计算全部 595 对码字的编辑距离。带 `--workers 4` 的命令在临时目录重新编译两个 C++ 程序，排除全部 36 词码。取得源码后该路线可离线运行，无需下载证书或安装 Lean。成功时最后一行是 `All cases passed. E_3(6,3) = 35.`。[独立复算程序](verify_full.py) · [首位组搜索](prefix.cpp) · [首末矩阵搜索](symmetry_balanced.cpp)
 
 ## 从源码重建 Lean 证明
 

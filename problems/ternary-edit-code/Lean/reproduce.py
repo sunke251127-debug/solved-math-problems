@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import sys
 
 from gpu import replay_gpu
 
@@ -72,7 +73,9 @@ example :
     run = subprocess.run([lake, "env", "lean", "--stdin"], input=proof, text=True,
                          cwd=ROOT, env=env, encoding="utf-8", stdout=subprocess.PIPE,
                          stderr=subprocess.STDOUT)
-    print(run.stdout, flush=True)
+    # A redirected Windows console may use a code page without Lean's symbols.
+    encoding = sys.stdout.encoding or "utf-8"
+    print(run.stdout.encode(encoding, errors="backslashreplace").decode(encoding), flush=True)
     run.check_returncode()
     match = re.search(r"'EditCode\.maximum_thirty_five' depends on axioms:\s*\[([^\]]*)\]",
                       run.stdout)
