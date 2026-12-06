@@ -2,9 +2,9 @@
 
 设 $a_1,\ldots,a_n$ 为非负整数。称它为上升序列，如果 $a_1=0$，且对 $2\le i\le n$ 有
 
-$$
-a_i\le 1+\#\{j:1\le j<i-1,\ a_j<a_{j+1}\}.
-$$
+```math
+a_i\le 1+\#\{j:1\le j\lt i-1,\ a_j\lt a_{j+1}\}.
+```
 
 对任意 $u<v<w$，若 $(u,v,w,u)$ 与 $(u,v,w,v)$ 都不作为子序列出现，就称这个词同时避免 0120 和 0121。记这样的长度 $n$ 的词数为 $A_n$，取 $A_0=1$。
 
@@ -14,7 +14,7 @@ $$
 \boxed{\ H_n-35n\le\log A_n\le H_n+33n\ }.
 $$
 
-特别地，$\log A_n=n\log n-2n\log\log n+O(n)$。把两边减去 $n\log n$，再除以 $n\log\log n$，所得极限为 $-2$。[显式双边界的 Lean 定理](Lean/Ascent/Asymptotic.lean)
+特别地，$`\log A_n=n\log n-2n\log\log n+O(n)`$。把两边减去 $n\log n$，再除以 $n\log\log n$，所得极限为 $-2$。[显式双边界的 Lean 定理](Lean/Ascent/Asymptotic.lean)
 
 ## 下界 · 构造有足够多种续接的词
 
@@ -26,7 +26,7 @@ $$
 A_n\ge\binom{m}{k}^{m}\ge(m/k)^{km}.
 $$
 
-取 $k=\lceil\log n\rceil$、$m=\lfloor n/(k+4)\rfloor$。当 $\log n\ge72$ 时有 $m\ge k$。这时 $mk=n-O(n/\log n)$，而 $\log(m/k)=\log n-2\log\log n+O(1)$。将取整造成的误差逐项估计，即得 $\log A_n\ge H_n-35n$。[构造与计数](Lean/Ascent/Lower.lean) · [取整与常数估计](Lean/Ascent/Growth.lean)
+取 $k=\lceil\log n\rceil$、$`m=\lfloor n/(k+4)\rfloor`$。当 $\log n\ge72$ 时有 $m\ge k$。这时 $mk=n-O(n/\log n)$，而 $\log(m/k)=\log n-2\log\log n+O(1)$。将取整造成的误差逐项估计，即得 $\log A_n\ge H_n-35n$。[构造与计数](Lean/Ascent/Lower.lean) · [取整与常数估计](Lean/Ascent/Growth.lean)
 
 ## 上界 · 给递增游程编码
 
@@ -52,7 +52,7 @@ $$
 
 压缩词的二元前缀只能交替。其后按严格刷新最大值的位置分块，每个纪录只需保留两个参数，即尚未用过的较小可选值数和上界超过纪录值的幅度。固定二元前缀的上升数后，块间转移只有有限个状态。对每一层求矩阵逆，再作形式代入 $X=z/(1-z)$，就得到普通生成函数逐系数有限的有理函数展开。[精确递推与矩阵公式 (5)](求解记录.md) · [形式化矩阵等式](Lean/Ascent/MatrixGF.lean)
 
-由 shrink 定理，$A_n^{1/n}\to\infty$，而 $(A_n/n!)^{1/n}\to0$。所以普通生成函数收敛半径为零，指数生成函数 $E(z)=\sum_{n\ge0}A_nz^n/n!$ 在整个复平面收敛。若 $E$ 有有限阶，则充分大的 $r$ 满足 $\max_{|z|=r}|E(z)|\le\exp(Cr^D)$，其中 $C,D>0$。在 $r=n^{1/D}$ 处用柯西估计便有 $\log A_n\le(1-1/D)n\log n+Cn$，与 $\log A_n/(n\log n)\to1$ 矛盾。于是 $E$ 为无限阶整函数。[复收敛域](Lean/Ascent/AnalyticRadius.lean) · [无限阶定理](Lean/Ascent/Entire.lean)
+由 shrink 定理，$`A_n^{1/n}\to\infty`$，而 $(A_n/n!)^{1/n}\to0$。所以普通生成函数收敛半径为零，指数生成函数 $E(z)=\sum_{n\ge0}A_nz^n/n!$ 在整个复平面收敛。若 $E$ 有有限阶，则充分大的 $r$ 满足 $\max_{|z|=r}|E(z)|\le\exp(Cr^D)$，其中 $C,D>0$。在 $r=n^{1/D}$ 处用柯西估计便有 $\log A_n\le(1-1/D)n\log n+Cn$，与 $\log A_n/(n\log n)\to1$ 矛盾。于是 $E$ 为无限阶整函数。[复收敛域](Lean/Ascent/AnalyticRadius.lean) · [无限阶定理](Lean/Ascent/Entire.lean)
 
 若 $(A_n)$ 满足最终成立的非平凡实多项式系数线性递推，除以 $n!$，就得到 $(A_n/n!)$ 的同类递推。于是 $E$ 满足多项式系数线性微分方程，而满足这类方程的整函数只有有限阶。这排除了 $(A_n)$ 的此类递推，也给出普通生成函数非 D 有限。Lean 证明通过考察 $(A_m/m!)R^m$ 的最大项直接排除递推，允许任意起始下标。[解析证明](增长与非D有限性.md) · [离散证明与形式化说明](Lean形式化.md) · [Lean 中的两个排除定理](Lean/Ascent/Nonrecurrence.lean)
 

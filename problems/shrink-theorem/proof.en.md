@@ -1,6 +1,6 @@
 # The shrink theorem for ascent sequences avoiding 0120 and 0121
 
-An ascent sequence is a word of nonnegative integers starting with $0$ in which each subsequent letter is at most one plus the number of adjacent ascents in the preceding prefix. Let $A_n$ count the length-$n$ ascent sequences that avoid both $0120$ and $0121$, and set $A_0=1$. An occurrence uses four indices in increasing order. For some $a<b<c$ the letters at those indices are $a,b,c,a$ or $a,b,c,b$. Liu, Kitaev and Zhang give the first eleven counts in Table 1 and leave the enumeration of this pair open. [Source of the enumeration problem](https://doi.org/10.46298/dmtcs.17977)
+An ascent sequence is a word of nonnegative integers starting with $0$ in which each subsequent letter is at most one plus the number of adjacent ascents in the preceding prefix. Let $A_n$ count the ascent sequences of length $n$ that avoid both $0120$ and $0121$, and set $A_0=1$. An occurrence uses four indices in increasing order. For some $a<b<c$ the letters at those indices are $a,b,c,a$ or $a,b,c,b$. Liu, Kitaev and Zhang give the first eleven counts in Table 1 and leave the enumeration of this pair open. [Source of the enumeration problem](https://doi.org/10.46298/dmtcs.17977)
 
 ## The shrink theorem
 
@@ -52,10 +52,10 @@ The last inequality follows from $\log x\le x/4+2$ for $x>0$. This proves the st
 
 For integers $1\le k\le m$, start with $(01)^{2m}$. There are $2m$ unused letters between $2$ and the current cap $2m+1$. Append $m$ blocks of length $k$. In each block choose $k$ currently available unused letters and write them in increasing order. A block consumes $k$ letters but raises the cap by at least $k-1$, so the pool shrinks by at most one. Each block starts with at least $m$ choices of letter. Every appended letter is new and hence cannot complete a forbidden pattern. The fixed block lengths recover the choices from the resulting word. Repeating the last letter then embeds this family into every larger length. Consequently
 
-$$
+```math
 A_n\ge\binom mk^{\,m}\ge(m/k)^{mk}
 \quad\text{whenever}\quad m(k+4)\le n .
-$$
+```
 
 The second inequality follows by comparing each factor $(m-j)/(k-j)$ with $m/k$ for $0\le j<k$. [Pool construction](Lean/Ascent/Lower.lean) · [Padding injection](Lean/Ascent/Padding.lean)
 
