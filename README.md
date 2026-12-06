@@ -1,22 +1,14 @@
-# Solved Math Problems
+<a name="solved-math-problems"></a>
+
+# Combinatorics proofs and Lean formalizations
 
 **English** · [简体中文](README.zh-CN.md)
 
+- **Ascent-sequence enumeration.** An exact recurrence counts ascent sequences avoiding both 0120 and 0121 at every length $n$. Their count $A_n$ satisfies $\log A_n=n\log n-2n\log\log n+O(n)$. [Exact recurrence (in Chinese)](problems/shrink-theorem/求解记录.md) · [English proof](problems/shrink-theorem/proof.en.md)
+- **Log-concavity of binary pattern counts.** For binary words ending in 1, grouped by the total number of occurrences of 10 and 011, **8/9** is the optimal uniform constant in the log-concavity bound. [Proof of the bound and its sharpness](problems/binary-pattern-log-concavity/proof.en.md)
+- **Graph burning on nine paths.** If each path has at least **78 vertices**, a nine-path forest with $N$ vertices has burning number $\lceil\sqrt{N}\rceil$. The threshold of 78 is sharp. [Proof of the threshold](problems/unshrink-theorem/proof.en.md)
+
 I just let AI have a go at this. It said the proofs passed Lean’s checks, so I turned them in. If you spot any mistakes, please let me know! I made up the theorem names on a whim, so go easy on me ヽ(*≧ω≦)ﾉ
-
-## The optimal uniform constant for binary pattern counts is 8/9 (Ronova theorem)
-
-Let $b_{n,k}$ count the binary words of length $n\ge1$ that end in $1$ and contain exactly $k$ occurrences of $10$ and $011$ in total. Occurrences may overlap. Set $d_n=\lfloor(2n-2)/3\rfloor$.
-
-**Theorem.** For a real constant $C$, the following inequality holds for every $n\ge1$ and every $1\le k\le d_n$ if and only if $C\le8/9$.
-
-$$
-b_{n,k}^{\,2}-b_{n,k-1}b_{n,k+1}>\frac{C}{k+1}\,b_{n,k}^{\,2}.
-$$
-
-The optimal uniform constant is $8/9$. The case $k=1$ shows why it is sharp. As $n\to\infty$, the scaled gap $2(b_{n,1}^2-b_{n,0}b_{n,2})/b_{n,1}^2$ tends to $8/9$. The coefficients are positive exactly for $0\le k\le d_n$. For $k\ge1$, equality in the ordinary log-concavity inequality holds exactly when $k>d_n$. [English proof](problems/binary-pattern-log-concavity/proof.en.md) · [Lean proof](problems/binary-pattern-log-concavity/Lean/Patterns/Optimal.lean) · [Theorem and proof in Chinese](problems/binary-pattern-log-concavity/main-theorem.md)
-
-**Corollary for big descents.** The statistic-preserving bijection of Elizalde, Rivera Jr., and Zhuang transfers the same bound to permutations avoiding both $123$ and $132$, counted by their number of big descents. In particular, these counts are log-concave, as Conjecture 4.6 predicts for this class. [Original paper, Lemma 3.6, Theorem 3.8, and Conjecture 4.6](https://doi.org/10.1007/s00026-026-00805-1)
 
 ## Ascent sequences avoiding both 0120 and 0121 (shrink theorem)
 
@@ -28,6 +20,20 @@ $$
 
 Decomposing the sequences into blocks at successive record values gives an exact count for every length. The ordinary generating function has radius of convergence zero and is not D-finite. The exponential generating function is entire of infinite order. [English proof](problems/shrink-theorem/proof.en.md) · [Growth bounds in Lean](problems/shrink-theorem/Lean/Ascent/Asymptotic.lean) · [Theorem and proof in Chinese](problems/shrink-theorem/main-theorem.md)
 
+## The optimal uniform constant for binary pattern counts is 8/9 (Ronova theorem)
+
+Let $b_{n,k}$ count the binary words of length $n\ge1$ that end in $1$ and contain exactly $k$ occurrences of $10$ and $011$ in total. Occurrences may overlap. Set $d_n=\lfloor(2n-2)/3\rfloor$.
+
+**Theorem.** For a real constant $C$, the following inequality holds for every $n\ge1$ and every $1\le k\le d_n$ if and only if $C\le8/9$.
+
+```math
+b_{n,k}^{\,2}-b_{n,k-1}b_{n,k+1}>\frac{C}{k+1}\,b_{n,k}^{\,2}.
+```
+
+The optimal uniform constant is $8/9$. The case $k=1$ shows why it is sharp. As $n\to\infty$, the scaled gap $2(b_{n,1}^2-b_{n,0}b_{n,2})/b_{n,1}^2$ tends to $8/9$. The coefficients are positive exactly for $0\le k\le d_n$. For $k\ge1$, equality in the ordinary log-concavity inequality holds exactly when $k>d_n$. [English proof](problems/binary-pattern-log-concavity/proof.en.md) · [Lean proof](problems/binary-pattern-log-concavity/Lean/Patterns/Optimal.lean) · [Theorem and proof in Chinese](problems/binary-pattern-log-concavity/main-theorem.md)
+
+**Corollary for big descents.** The statistic-preserving bijection of Elizalde, Rivera Jr., and Zhuang transfers the same bound to permutations avoiding both $123$ and $132$, counted by their number of big descents. In particular, these counts are log-concave, as Conjecture 4.6 predicts for this class. [Original paper, Lemma 3.6, Theorem 3.8, and Conjecture 4.6](https://doi.org/10.1007/s00026-026-00805-1)
+
 ## The sharp burning threshold for nine paths is 78 (Unshrink theorem)
 
 Let a forest consist of nine paths with $N$ vertices in total. If each path has at least 78 vertices, its burning number is exactly $\lceil\sqrt{N}\rceil$ under the rule that each round starts by igniting an unburned vertex. The threshold of 78 vertices per path is sharp. In the integer partition formulation, whenever nine integers are each at least 78 and sum to $m^2$, the first $m$ positive odd integers can be partitioned into nine groups with those prescribed sums. [English proof](problems/unshrink-theorem/proof.en.md) · [Chinese proof](problems/unshrink-theorem/求解记录.md) · [Lean theorem and verification notes](problems/unshrink-theorem/Lean形式化.md)
@@ -36,8 +42,8 @@ Let a forest consist of nine paths with $N$ vertices in total. If each path has 
 
 | Problem | Materials |
 | --- | --- |
-| [The optimal uniform constant for binary pattern counts is 8/9 (Ronova theorem)](problems/binary-pattern-log-concavity/) | [Chinese proof](problems/binary-pattern-log-concavity/求解记录.md) · [Exact integer checks](problems/binary-pattern-log-concavity/verify.py) |
 | [Ascent sequences avoiding both 0120 and 0121 (shrink theorem)](problems/shrink-theorem/) | [Exact enumeration](problems/shrink-theorem/求解记录.md) · [Growth bounds](problems/shrink-theorem/增长与非D有限性.md) · [Exact integer checks](problems/shrink-theorem/verify.py) |
+| [The optimal uniform constant for binary pattern counts is 8/9 (Ronova theorem)](problems/binary-pattern-log-concavity/) | [Chinese proof](problems/binary-pattern-log-concavity/求解记录.md) · [Exact integer checks](problems/binary-pattern-log-concavity/verify.py) |
 | [The sharp burning threshold for nine paths is 78 (Unshrink theorem)](problems/unshrink-theorem/) | [Full proof and certificates for all ten layers](problems/unshrink-theorem/求解记录.md) · [Independent checker](problems/unshrink-theorem/verify_cover.cpp) · [Partition construction](problems/unshrink-theorem/partition.py) |
 
 Each problem has its own directory under `problems/`. When citing a result, include the problem name and a version tag or commit hash. [Citation metadata](CITATION.cff)
