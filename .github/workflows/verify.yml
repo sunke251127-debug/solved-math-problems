@@ -1,0 +1,55 @@
+name: Verify mathematical results
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  binary-pattern-log-concavity:
+    name: Binary pattern log-concavity
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+        working-directory: problems/binary-pattern-log-concavity/Lean
+    env:
+      MATHLIB_NO_CACHE_ON_UPDATE: "1"
+    steps:
+      - uses: actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0 # v6.0.3
+        with:
+          persist-credentials: false
+
+      - name: Run independent integer checks
+        run: python3 ../verify.py
+
+      - name: Install elan
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl --fail --silent --show-error --location --retry 3 \
+            https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz \
+            --output elan.tar.gz
+          echo "797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan.tar.gz" | sha256sum --check
+          tar -xzf elan.tar.gz elan-init
+          ./elan-init -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch the imported mathlib modules and build the proof
+        run: |
+          lean --version
+          mapfile -t modules < <(awk '/^import Mathlib\./ {print $2}' Patterns/*.lean | sort -u)
+          lake exe cache get "${modules[@]}"
+          lake build
+
+      - name: Check the axioms of the four published theorems
+        run: |
+          lake env lean Audit.lean | tee "$RUNNER_TEMP/axioms.txt"
+          printf "'Patterns.%s' depends on axioms: [propext, Classical.choice, Quot.sound]\n" \
+            wordCount_eq_M wordCount_pos_iff wordCount_strict_log_concave wordCount_log_concave \
+            > "$RUNNER_TEMP/expected-axioms.txt"
+          diff -u "$RUNNER_TEMP/expected-axioms.txt" "$RUNNER_TEMP/axioms.txt"

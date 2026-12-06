@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite the relevant problem directory and include the release tag or commit used."
+title: "Solved Math Problems: proofs and reproducible verifications"
+authors:
+  - name: "sunke251127-debug"
+    website: "https://github.com/sunke251127-debug"
+repository-code: "https://github.com/sunke251127-debug/solved-math-problems"
+version: "0.1.0"
+date-released: "2026-12-07"
+abstract: "A collection of mathematical results, with proofs and reproducible verification materials. The first entry formalizes strict log-concavity for the combined counts of 10 and 011 in binary words ending in 1."
+keywords:
+  - combinatorics
+  - formal-verification
+  - Lean
+  - log-concavity

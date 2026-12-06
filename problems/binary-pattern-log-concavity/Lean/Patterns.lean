@@ -1,0 +1,39 @@
+import Patterns.Words
+import Patterns.Diagonal
+import Patterns.Newton
+import Patterns.Cassini
+
+namespace Patterns
+
+/-- The statistic counts overlapping occurrences of 10 and 011 in length-n words ending in 1. -/
+theorem wordCount_pos_iff (n k : ℕ) (hn : 1 ≤ n) :
+    0 < wordCount n k ↔ k ≤ (2*n-2)/3 := by
+  rw [wordCount_eq_M n k hn, diagonal_pos_iff]
+  omega
+
+/-- Strict log-concavity at every interior index of the positive support. -/
+theorem wordCount_strict_log_concave (n k : ℕ) (hn : 1 ≤ n)
+    (hk : 1 ≤ k) (hi : k < (2*n-2)/3) :
+    wordCount n (k-1) * wordCount n (k+1) < wordCount n k ^ 2 := by
+  have htop : 3*(k+1)+2 ≤ 2*n := by omega
+  rw [wordCount_eq_M n (k-1) hn, wordCount_eq_M n (k+1) hn,
+      wordCount_eq_M n k hn, show k-1+2=k+1 by omega]
+  apply diagonal_of_bounds n k hk htop
+  · exact M_newton n (k+2) k (by omega) hk (by omega)
+  · intro h heq
+    exact Cassini.even_bound n h k (by omega) (by omega)
+  · intro h heq hh
+    exact Cassini.odd_bound n h k hh (by omega)
+
+/-- Log-concavity of the entire zero-padded row, including the upper tail. -/
+theorem wordCount_log_concave (n k : ℕ) (hn : 1 ≤ n) (hk : 1 ≤ k) :
+    wordCount n (k-1) * wordCount n (k+1) ≤ wordCount n k ^ 2 := by
+  by_cases hi : k < (2*n-2)/3
+  · exact (wordCount_strict_log_concave n k hn hk hi).le
+  · have h : wordCount n (k+1) = 0 := by
+      by_contra hne
+      have := (wordCount_pos_iff n (k+1) hn).mp (Nat.pos_of_ne_zero hne)
+      omega
+    simp [h]
+
+end Patterns
