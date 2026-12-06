@@ -13,10 +13,21 @@ $$
 
 **原猜想的推论。** 由 Elizalde、Rivera Jr. 和 Zhuang 的保统计量双射，同时避免 123 和 132 的排列按大下降数计数时也满足上述下界。取其弱不等式，就得到猜想 4.6 对这一等价类要求的普通对数凹性。[原论文，引理 3.6、定理 3.8 和猜想 4.6](https://doi.org/10.1007/s00026-026-00805-1)
 
+## shrink 定理 · 同时避免 0120 和 0121 的上升序列
+
+**shrink 定理。** 令 $A_n$ 为同时避免子序列模式 $0120$ 和 $0121$ 的长度 $n$ 上升序列数，令 $H_n=n\log n-2n\log\log n$。对所有 $n>1$ 且 $\log n\ge72$，有
+
+$$
+H_n-35n\le\log A_n\le H_n+33n.
+$$
+
+纪录分块给出任意长度的精确计数。普通生成函数的收敛半径为零且非 D 有限，指数生成函数是无限阶整函数。[中文主定理与证明](problems/shrink-theorem/main-theorem.md) · [English proof](problems/shrink-theorem/proof.en.md) · [Lean 增长界](problems/shrink-theorem/Lean/Ascent/Asymptotic.lean)
+
 ## 题目目录
 
 | 题目 | 材料 |
 | --- | --- |
 | [二进制串中 10 与 011 的总出现次数](problems/binary-pattern-log-concavity/) | [中文证明](problems/binary-pattern-log-concavity/求解记录.md) · [整数复核](problems/binary-pattern-log-concavity/verify.py) |
+| [shrink 定理与双模式避免上升序列](problems/shrink-theorem/) | [精确计数](problems/shrink-theorem/求解记录.md) · [增长界](problems/shrink-theorem/增长与非D有限性.md) · [整数复核](problems/shrink-theorem/verify.py) |
 
 每个题目在 `problems/` 下独立收录。引用时可注明题目、版本标签或提交号。[引用元数据](CITATION.cff)

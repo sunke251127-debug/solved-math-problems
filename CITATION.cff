@@ -5,11 +5,20 @@ authors:
   - name: "sunke251127-debug"
     website: "https://github.com/sunke251127-debug"
 repository-code: "https://github.com/sunke251127-debug/solved-math-problems"
-version: "0.2.0"
+version: "0.3.0"
 date-released: "2026-12-07"
-abstract: "A collection of mathematical results with proofs and reproducible verification materials. For the combined counts of 10 and 011 in binary words ending in 1, the optimal uniform constant in the relative log-concavity bound C/(k+1) is 8/9. The lower bound, its optimality, and the exact support and equality conditions are formalized in Lean."
+abstract: >-
+  A collection of mathematical results with proofs and reproducible verification
+  materials. The optimal uniform constant in the relative log-concavity bound for
+  the combined counts of 10 and 011 in binary words ending in 1 is 8/9.
+  For ascent sequences avoiding both 0120 and 0121, the shrink theorem gives
+  log A_n = n log n - 2n log log n + O(n). The repository includes Lean proofs
+  of both results, an exact enumeration of the ascent sequences, and a proof
+  that their ordinary generating function is not D-finite.
 keywords:
   - combinatorics
   - formal-verification
   - Lean
   - log-concavity
+  - ascent sequences
+  - pattern avoidance

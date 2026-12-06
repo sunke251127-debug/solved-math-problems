@@ -10,23 +10,48 @@ permissions:
   contents: read
 
 jobs:
-  binary-pattern-log-concavity:
-    name: Binary pattern log-concavity
+  verify:
+    name: ${{ matrix.name }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: ${{ matrix.minutes }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Binary pattern log-concavity
+            directory: problems/binary-pattern-log-concavity/Lean
+            library: Patterns
+            minutes: 45
+          - name: shrink theorem
+            directory: problems/shrink-theorem/Lean
+            library: Ascent
+            minutes: 75
     defaults:
       run:
         shell: bash
-        working-directory: problems/binary-pattern-log-concavity/Lean
     env:
       MATHLIB_NO_CACHE_ON_UPDATE: "1"
+      LEAN_LIBRARY: ${{ matrix.library }}
     steps:
       - uses: actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0 # v6.0.3
         with:
           persist-credentials: false
 
       - name: Run independent integer checks
-        run: python3 ../verify.py
+        working-directory: ${{ matrix.directory }}
+        run: |
+          if [[ "$LEAN_LIBRARY" == Ascent ]]; then
+            python3 ../verify.py -n 50 --brute 13 --active 40
+          else
+            python3 ../verify.py
+          fi
+
+      - name: Free space for the analysis and matrix dependencies
+        if: matrix.library == 'Ascent'
+        run: |
+          if (( $(df -Pk "$GITHUB_WORKSPACE" | awk 'END {print $4}') < 16*1024*1024 )); then
+            sudo rm -rf /usr/local/lib/android/sdk
+          fi
 
       - name: Install elan
         working-directory: ${{ runner.temp }}
@@ -40,13 +65,17 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
       - name: Fetch the imported mathlib modules and build the proof
+        working-directory: ${{ matrix.directory }}
         run: |
           lean --version
-          mapfile -t modules < <(awk '/^import Mathlib\./ {print $2}' Patterns/*.lean | sort -u)
+          mapfile -t modules < <(awk '/^import Mathlib\./ {print $2}' "$LEAN_LIBRARY"/*.lean | sort -u)
+          (( ${#modules[@]} > 0 ))
           lake exe cache get "${modules[@]}"
           lake build
 
       - name: Check the axioms of the ten published theorems
+        if: matrix.library == 'Patterns'
+        working-directory: ${{ matrix.directory }}
         run: |
           lake env lean Audit.lean | tee "$RUNNER_TEMP/axioms.txt"
           printf "'Patterns.%s' depends on axioms: [propext, Classical.choice, Quot.sound]\n" \
@@ -55,4 +84,16 @@ jobs:
             wordCount_quantitative_log_concave wordCount_optimal_bound \
             wordCount_larger_constant_fails wordCount_uniform_constant_iff \
             > "$RUNNER_TEMP/expected-axioms.txt"
+          diff -u "$RUNNER_TEMP/expected-axioms.txt" "$RUNNER_TEMP/axioms.txt"
+
+      - name: Check the 37 declarations in the shrink theorem audit
+        if: matrix.library == 'Ascent'
+        working-directory: ${{ matrix.directory }}
+        run: |
+          mapfile -t declarations < <(awk '$1 == "#print" && $2 == "axioms" {print $3}' Audit.lean)
+          (( ${#declarations[@]} == 37 ))
+          [[ $(printf '%s\n' "${declarations[@]}" | sort -u | wc -l) -eq 37 ]]
+          printf "'%s' depends on axioms: [propext, Classical.choice, Quot.sound]\n" \
+            "${declarations[@]}" > "$RUNNER_TEMP/expected-axioms.txt"
+          lake env lean Audit.lean | tee "$RUNNER_TEMP/axioms.txt"
           diff -u "$RUNNER_TEMP/expected-axioms.txt" "$RUNNER_TEMP/axioms.txt"
