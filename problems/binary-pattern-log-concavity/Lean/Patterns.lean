@@ -2,6 +2,7 @@ import Patterns.Words
 import Patterns.Diagonal
 import Patterns.Newton
 import Patterns.Cassini
+import Patterns.Quantitative
 
 namespace Patterns
 
@@ -35,5 +36,46 @@ theorem wordCount_log_concave (n k : ℕ) (hn : 1 ≤ n) (hk : 1 ≤ k) :
       have := (wordCount_pos_iff n (k+1) hn).mp (Nat.pos_of_ne_zero hne)
       omega
     simp [h]
+
+/-- In the zero-padded row, strictness holds precisely at positive indices in the support. -/
+theorem wordCount_strict_log_concave_iff (n k : ℕ) (hn : 1 ≤ n) (hk : 1 ≤ k) :
+    wordCount n (k-1) * wordCount n (k+1) < wordCount n k ^ 2 ↔ k ≤ (2*n-2)/3 := by
+  constructor
+  · intro h
+    apply (wordCount_pos_iff n k hn).mp
+    by_contra! hz
+    have hzero : wordCount n k = 0 := by omega
+    simp [hzero] at h
+  · intro h
+    by_cases hi : k < (2*n-2)/3
+    · exact wordCount_strict_log_concave n k hn hk hi
+    · have hnext : wordCount n (k+1) = 0 := by
+        by_contra hne
+        have := (wordCount_pos_iff n (k+1) hn).mp (Nat.pos_of_ne_zero hne)
+        omega
+      rw [hnext, Nat.mul_zero]
+      exact Nat.pow_pos ((wordCount_pos_iff n k hn).mpr h)
+
+/-- Equality in the log-concavity inequality occurs exactly beyond the positive support. -/
+theorem wordCount_log_concave_eq_iff (n k : ℕ) (hn : 1 ≤ n) (hk : 1 ≤ k) :
+    wordCount n (k-1) * wordCount n (k+1) = wordCount n k ^ 2 ↔ (2*n-2)/3 < k := by
+  have hle := wordCount_log_concave n k hn hk
+  have hlt := wordCount_strict_log_concave_iff n k hn hk
+  omega
+
+/-- Uniform quantitative log-concavity up to and including the last positive coefficient. -/
+theorem wordCount_quantitative_log_concave (n k : ℕ) (hn : 1 ≤ n) (hk : 1 ≤ k)
+    (hi : k ≤ (2*n-2)/3) :
+    3*(k+1)*(wordCount n (k-1)*wordCount n (k+1)) < (3*k+1)*wordCount n k^2 := by
+  by_cases hint : k < (2*n-2)/3
+  · rw [wordCount_eq_M n (k-1) hn, wordCount_eq_M n (k+1) hn,
+        wordCount_eq_M n k hn, show k-1+2=k+1 by omega]
+    exact diagonal_quantitative n k hk (by omega)
+  · have hnext : wordCount n (k+1) = 0 := by
+      by_contra hne
+      have := (wordCount_pos_iff n (k+1) hn).mp (Nat.pos_of_ne_zero hne)
+      omega
+    simp only [hnext, Nat.mul_zero]
+    exact Nat.mul_pos (by omega) (Nat.pow_pos ((wordCount_pos_iff n k hn).mpr hi))
 
 end Patterns

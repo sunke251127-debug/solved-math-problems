@@ -1,14 +1,21 @@
-# Strict log-concavity for occurrences of 10 and 011 in binary words
+# A quantitative log-concavity bound for 10 and 011 in binary words
 
-Let $b_{n,k}$ count binary words of length $n$ ending in $1$ that contain a total of $k$ occurrences of $10$ and $011$. Each starting position is counted, including overlapping occurrences. For example, $1011$ contains one occurrence of each pattern.
+Let $b_{n,k}$ count binary words of length $n$ ending in $1$ that contain a total of $k$ occurrences of $10$ and $011$. Each starting position is counted, including overlapping occurrences. For example, $1011$ contains one occurrence of each pattern. We extend each row by zeros beyond its support.
 
-**Theorem.** For every $n\ge 1$, the positive support of $b_{n,k}$ is the integer interval from $0$ to $d_n=\lfloor(2n-2)/3\rfloor$. For $1\le k<d_n$,
+## Main theorem. A lower bound for the log-concavity gap
+
+For every $n\ge1$, set $d_n=\lfloor(2n-2)/3\rfloor$. The coefficient $b_{n,k}$ is positive exactly for $0\le k\le d_n$. Write $\Delta_{n,k}=b_{n,k}^2-b_{n,k-1}b_{n,k+1}$ for $k\ge1$. At every positive index through the right endpoint, the gap satisfies
 
 $$
-b_{n,k-1}b_{n,k+1}<b_{n,k}^{\,2}.
+\Delta_{n,k}>\frac{2}{3(k+1)}\,b_{n,k}^2
+\qquad (1\le k\le d_n).
 $$
 
-By Lemma 3.6 of Elizalde, Rivera Jr. and Zhuang, this proves the case of their Conjecture 4.6 represented by permutations avoiding both $123$ and $132$. Their bijection sends the number of big descents to the sum of the two word statistics above. The proof in Lean starts with the binary words themselves. [Original paper, §§3.3, 4.2](https://doi.org/10.1007/s00026-026-00805-1) · [Formal theorem](Lean/Patterns.lean)
+Thus the gap is strictly positive at every interior index and at the last positive index when $d_n\ge1$. The equality cases of ordinary log-concavity are exactly $k>d_n$, where $b_{n,k}=b_{n,k+1}=0$. [Formal theorem](Lean/Patterns.lean)
+
+## Corollary. The big-descent conjecture for this class
+
+The numbers of permutations of length $n$ avoiding both $123$ and $132$, grouped by their number of big descents, form a log-concave sequence. This gives the corresponding case of Conjecture 4.6 of Elizalde, Rivera Jr. and Zhuang. Their Lemma 3.6 identifies each coefficient with $b_{n,k}$, so the quantitative gap and the equality classification above hold for these permutations as well. [Original paper, §§3.3, 4.2](https://doi.org/10.1007/s00026-026-00805-1)
 
 ## Counting the runs
 
@@ -92,18 +99,18 @@ Both factors are nonnegative increasing convex functions throughout this interva
 
 ## Finishing the proof
 
-Take $a_m=\binom{n-m}{s}$. Its support is $[0,n-s]$, and $a_{m+1}/a_m=(n-m-s)/(n-m)$ is nonincreasing on adjacent positive terms. The lemma applies with $U_r=U$. For even $r$ it gives $H\le1$, so $HV<1$.
+Take $a_m=\binom{n-m}{s}$. Its support is $[0,n-s]$, and $a_{m+1}/a_m=(n-m-s)/(n-m)$ is nonincreasing on adjacent positive terms. The lemma applies with $U_r=U$. Write $R=b_{n,k-1}b_{n,k+1}/b_{n,k}^2$, so $R\le HV$. For even $k$, $r=k+2$ is even and the lemma gives $H\le1$. The Newton bound yields $R\le ke/((k+1)(e+1))<k/(k+1)$.
 
-For odd $r=2h-1$ we have $s=2h-3$ and $D=n-h$. The $m=h$ term gives $U\ge h a_h>0$. Since $a_{h-1}/a_h=(D+1)/(e+1)$, the lemma yields
+For odd $k=2h-3$, we have $r=2h-1$ and $D=n-h=e+k$. The $m=h$ term gives $U\ge h a_h>0$. Since $a_{h-1}/a_h=(D+1)/(e+1)$, the lemma gives $H\le1+(D+1)/(h^2(e+1))$. Set $u=1/(e+1)$. Multiplication by the Newton bound now gives
 
 $$
-H\le 1+\frac{a_{h-1}a_h}{U^2}
-\le 1+\frac{D+1}{h^2(e+1)}
-< 1+\frac{D+1}{se}
-=\frac{(s+1)(e+1)}{se}.
+R\le\frac{k}{k+1}(1-u)\left(1+\frac{1+ku}{h^2}\right)
+<\frac{k}{k+1}\left(1+\frac{1}{h^2}\right).
 $$
 
-The strict comparison uses $0<s=2h-3<h^2$ and $e>0$. Multiplication by the Newton bound gives $HV<1$ for odd $r$ as well. This proves the stated strict inequality on the interior of the support. The interval support gives ordinary log-concavity after adjoining zeros.
+On expansion, the difference between $1+1/h^2$ and $(1-u)(1+(1+ku)/h^2)$ is $u(h^2+1-k+ku)/h^2>0$, since $h^2+1-k=(h-1)^2+3$. Also $h^2-3k=(h-3)^2\ge0$. Combining the two parities yields $R<(3k+1)/(3(k+1))$ throughout the interior. Subtracting from one proves the claimed bound for $\Delta_{n,k}/b_{n,k}^2$.
+
+At $k=d_n\ge1$ one has $\Delta_{n,k}=b_{n,k}^2>0$ because $b_{n,k+1}=0$. This satisfies the same quantitative bound since $3(k+1)>2$. For $k>d_n$ the support formula gives $\Delta_{n,k}=0$.
 
 ## Source of the permutation problem
 

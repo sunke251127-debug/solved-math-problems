@@ -4,3 +4,6 @@ import Patterns
 #print axioms Patterns.wordCount_pos_iff
 #print axioms Patterns.wordCount_strict_log_concave
 #print axioms Patterns.wordCount_log_concave
+#print axioms Patterns.wordCount_strict_log_concave_iff
+#print axioms Patterns.wordCount_log_concave_eq_iff
+#print axioms Patterns.wordCount_quantitative_log_concave

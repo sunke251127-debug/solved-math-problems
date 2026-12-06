@@ -48,20 +48,31 @@ def recurrence_rows(limit):
 
 
 def check_rows(limit):
-    total_minors = 0
+    quantitative_cases = 0
+    equality_cases = 0
     for n, row in enumerate(recurrence_rows(limit), 1):
+        degree = (2 * n - 2) // 3
+        assert len(row) == degree + 1, ("support", n)
         assert all(x > 0 for x in row) and sum(row) == 2 ** (n - 1), n
-        for k in range(1, len(row) - 1):
-            assert row[k] ** 2 > row[k - 1] * row[k + 1], (n, k)
-            total_minors += 1
         padded = row + [0] * (n + 1 - len(row))
+        for k in range(1, n + 1):
+            center_sq = padded[k] ** 2
+            right = padded[k + 1] if k < n else 0
+            gap = center_sq - padded[k - 1] * right
+            if k <= degree:
+                assert 3 * (k + 1) * gap > 2 * center_sq, ("quantitative", n, k)
+                quantitative_cases += 1
+            else:
+                assert gap == 0, ("equality", n, k)
+                equality_cases += 1
         if n <= 15:
             assert literal_counts(n) == padded, ("words", n)
         if n <= 80:
             assert [entry(n, k + 2, k) for k in range(n + 1)] == padded, ("sum", n)
     print(f"Literal word counts through n={min(15, limit)}")
     print(f"Single-sum formula through n={min(80, limit)}")
-    print(f"Strict log-concavity through n={limit}: {total_minors} interior minors")
+    print(f"Quantitative log-concavity through n={limit}: {quantitative_cases} positive-support cases")
+    print(f"Equality beyond the support through k=n: {equality_cases} cases")
 
 
 def check_shells(max_r):

@@ -46,10 +46,12 @@ jobs:
           lake exe cache get "${modules[@]}"
           lake build
 
-      - name: Check the axioms of the four published theorems
+      - name: Check the axioms of the seven published theorems
         run: |
           lake env lean Audit.lean | tee "$RUNNER_TEMP/axioms.txt"
           printf "'Patterns.%s' depends on axioms: [propext, Classical.choice, Quot.sound]\n" \
             wordCount_eq_M wordCount_pos_iff wordCount_strict_log_concave wordCount_log_concave \
+            wordCount_strict_log_concave_iff wordCount_log_concave_eq_iff \
+            wordCount_quantitative_log_concave \
             > "$RUNNER_TEMP/expected-axioms.txt"
           diff -u "$RUNNER_TEMP/expected-axioms.txt" "$RUNNER_TEMP/axioms.txt"
