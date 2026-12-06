@@ -10,3 +10,4 @@ import Patterns
 #print axioms Patterns.wordCount_optimal_bound
 #print axioms Patterns.wordCount_larger_constant_fails
 #print axioms Patterns.wordCount_uniform_constant_iff
+#print axioms Patterns.ronova_theorem

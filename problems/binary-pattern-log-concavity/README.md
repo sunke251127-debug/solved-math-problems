@@ -2,7 +2,7 @@
 
 设 $b_{n,k}$ 是长度为 $n$、以 1 结尾、恰有 $k$ 次模式 `10` 或 `011` 的二进制串数。按起始位置计数，允许重叠。例如，`1011` 的前两位和末三位各贡献一次。
 
-## 主定理 · 常数 $8/9$ 的下界与最优性
+## Ronova 定理 · 最优统一常数
 
 令 $d_n=\lfloor(2n-2)/3\rfloor$。对每个 $n\ge1$，计数的正支撑恰为 $0\le k\le d_n$。对所有 $1\le k\le d_n$，相对对数凹差满足
 
@@ -10,7 +10,7 @@ $$
 \frac{b_{n,k}^2-b_{n,k-1}b_{n,k+1}}{b_{n,k}^2}>\frac{8}{9(k+1)}.
 $$
 
-**在形如 $C/(k+1)$ 的统一下界中，$8/9$ 是最大常数。** 给定任何实数 $C>8/9$，只要固定 $k=1$，就能找到使下界失效的 $n$。普通对数凹差恰在 $1\le k\le d_n$ 时为正，恰在 $k>d_n$ 时为零。若 $k=d_n\ge1$，相对差恰为 1。[主定理、下界证明与最优性证明](main-theorem.md)
+**Ronova 定理的充要条件。** 对实数 $C$，相对差严格大于 $C/(k+1)$ 对所有上述 $n,k$ 成立，当且仅当 $C\le8/9$。 给定任何实数 $C>8/9$，只要固定 $k=1$，就能找到使下界失效的 $n$。普通对数凹差恰在 $1\le k\le d_n$ 时为正，恰在 $k>d_n$ 时为零。若 $k=d_n\ge1$，相对差恰为 1。[Ronova 定理及其证明](main-theorem.md)
 
 ## 推论 · 大下降数的普通对数凹性
 
@@ -21,8 +21,8 @@ $$
 | 材料 | 内容 |
 | --- | --- |
 | [中文证明与求解记录](求解记录.md) · [English proof](proof.en.md) | 游程计数、二阶子式、带权 Cassini 不等式和两个方向估计的合并 |
-| [计数定义](Lean/Patterns/WordModel.lean) · [下界](Lean/Patterns/OptimalBound.lean) · [最优性上界](Lean/Patterns/SharpWitness.lean) · [最优常数定理](Lean/Patterns/Optimal.lean) | 从逐位计数证明 $8/9$ 的下界，并刻画所有可行的实常数 |
-| [分布的其他性质](Lean/Patterns.lean) · [公理审计](Lean/Audit.lean) | 正支撑、严格与取等的完整范围，以及十条公开定理的公理依赖 |
+| [计数定义](Lean/Patterns/WordModel.lean) · [下界](Lean/Patterns/OptimalBound.lean) · [最优性上界](Lean/Patterns/SharpWitness.lean) · [Ronova 定理的 Lean 证明](Lean/Patterns/Optimal.lean) | 从逐位计数证明 $8/9$ 的下界，并刻画所有可行的实常数 |
+| [分布的其他性质](Lean/Patterns.lean) · [公理审计](Lean/Audit.lean) | 正支撑、严格与取等的完整范围，以及十一个公开声明的公理依赖（含原定理名） |
 | [整数验证程序](verify.py) | 用字符串枚举、显式公式和递推交叉复核 |
 
 ## 复算

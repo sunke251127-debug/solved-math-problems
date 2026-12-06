@@ -1,17 +1,16 @@
-# A sharp log-concavity bound for 10 and 011 in binary words
+# The Ronova theorem for 10 and 011 in binary words
 
 Let $b_{n,k}$ count binary words of length $n$ ending in $1$ that contain a total of $k$ occurrences of $10$ and $011$. Each starting position is counted, including overlapping occurrences. For example, $1011$ contains one occurrence of each pattern. We extend each row by zeros beyond its support.
 
-## Main theorem. The best uniform constant is $8/9$
+## Ronova theorem
 
-For every $n\ge1$, set $d_n=\lfloor(2n-2)/3\rfloor$. The coefficient $b_{n,k}$ is positive exactly for $0\le k\le d_n$. Write $\Delta_{n,k}=b_{n,k}^2-b_{n,k-1}b_{n,k+1}$ for $k\ge1$. At every positive index through the right endpoint, the gap satisfies
+For $n\ge1$, set $d_n=\lfloor(2n-2)/3\rfloor$. The coefficient $b_{n,k}$ is positive exactly for $0\le k\le d_n$. Write $\Delta_{n,k}=b_{n,k}^2-b_{n,k-1}b_{n,k+1}$ for $k\ge1$. For a real constant $C$, the strict bound
 
 $$
-\frac{\Delta_{n,k}}{b_{n,k}^2}>\frac{8}{9(k+1)}
-\qquad (1\le k\le d_n).
+\frac{\Delta_{n,k}}{b_{n,k}^2}>\frac{C}{k+1}
 $$
 
-Among all real constants $C$ for which $\Delta_{n,k}/b_{n,k}^2>C/(k+1)$ holds throughout this range, $8/9$ is the largest. Already at $k=1$, the scaled gap $2\Delta_{n,1}/b_{n,1}^2$ tends to $8/9$ as $n$ grows. [Formal lower bound](Lean/Patterns/OptimalBound.lean) · [Formal sharpness witness](Lean/Patterns/SharpWitness.lean)
+holds for every $n\ge1$ and every $1\le k\le d_n$ **if and only if** $C\le8/9$. The largest admissible constant is therefore $8/9$. Already at $k=1$, the scaled gap $2\Delta_{n,1}/b_{n,1}^2$ tends to $8/9$ as $n$ grows. [Patterns.ronova_theorem](Lean/Patterns/Optimal.lean) · [Formal lower bound](Lean/Patterns/OptimalBound.lean) · [Formal sharpness witness](Lean/Patterns/SharpWitness.lean)
 
 For $k\ge1$, the gap vanishes exactly when $k>d_n$. At the last positive index $k=d_n\ge1$, the relative gap equals $1$.
 

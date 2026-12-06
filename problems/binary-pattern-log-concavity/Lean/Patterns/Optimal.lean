@@ -3,8 +3,8 @@ import Patterns.SharpWitness
 
 namespace Patterns
 
-/-- A real constant works in the strict uniform gap bound exactly when it is at most 8/9. -/
-theorem wordCount_uniform_constant_iff (c : ℝ) :
+/-- Ronova theorem. A real constant works in the strict uniform gap bound exactly when it is at most 8/9. -/
+theorem ronova_theorem (c : ℝ) :
     (∀ n k : ℕ, 1 ≤ n → 1 ≤ k → k ≤ (2*n-2)/3 →
       c * (wordCount n k : ℝ)^2 <
         ((k : ℝ) + 1) * ((wordCount n k : ℝ)^2 -
@@ -23,5 +23,7 @@ theorem wordCount_uniform_constant_iff (c : ℝ) :
       exact_mod_cast wordCount_optimal_bound n k hn hk hi
     have hscaled := mul_le_mul_of_nonneg_right hc (sq_nonneg (wordCount n k : ℝ))
     nlinarith only [hreal, hscaled]
+
+alias wordCount_uniform_constant_iff := ronova_theorem
 
 end Patterns

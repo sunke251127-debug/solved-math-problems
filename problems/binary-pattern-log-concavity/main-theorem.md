@@ -1,4 +1,4 @@
-# 主定理 · 相对对数凹差的最优统一常数
+# Ronova 定理 · 相对对数凹差的最优统一常数
 
 设 $b_{n,k}$ 是长度为 $n\ge1$、以 1 结尾的二进制串中，模式 10 与 011 合计恰好出现 $k$ 次的串数。按起始位置计数，允许重叠。令
 
@@ -7,7 +7,9 @@ d_n=\left\lfloor\frac{2n-2}{3}\right\rfloor,\qquad
 \Delta_{n,k}=b_{n,k}^{\,2}-b_{n,k-1}b_{n,k+1}\quad(k\ge1).
 $$
 
-**定理。** 恰在 $0\le k\le d_n$ 时有 $b_{n,k}>0$。对实数 $C$，下列两条等价：
+恰在 $0\le k\le d_n$ 时有 $b_{n,k}>0$。
+
+**Ronova 定理。** 对任意实数 $C$，下列两个条件等价。
 
 1. 对所有 $n\ge1$ 及 $1\le k\le d_n$，都有 $\Delta_{n,k}/b_{n,k}^{\,2}>C/(k+1)$。
 2. $C\le 8/9$。
@@ -92,6 +94,6 @@ $$
 
 | Lean 定理 | 数学陈述 |
 | --- | --- |
-| [`wordCount_uniform_constant_iff`](Lean/Patterns/Optimal.lean) | 对所有合法 $n,k$ 都成立的实常数 $C$ 恰为 $C\le8/9$ |
+| [`Patterns.ronova_theorem`](Lean/Patterns/Optimal.lean) | 对所有合法 $n,k$ 都成立的实常数 $C$ 恰为 $C\le8/9$ |
 | [`wordCount_optimal_bound`](Lean/Patterns/OptimalBound.lean) | 整数形式 $9(k+1)b_{n,k-1}b_{n,k+1}<(9k+1)b_{n,k}^2$ |
 | [`wordCount_larger_constant_fails`](Lean/Patterns/SharpWitness.lean) | 给定任一实数 $C>8/9$，存在满足条件的长度 $n$，使下界在 $k=1$ 时失效 |
