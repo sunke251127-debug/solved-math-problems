@@ -49,6 +49,7 @@ def recurrence_rows(limit):
 
 def check_rows(limit):
     quantitative_cases = 0
+    even_cases = 0
     equality_cases = 0
     for n, row in enumerate(recurrence_rows(limit), 1):
         degree = (2 * n - 2) // 3
@@ -62,6 +63,9 @@ def check_rows(limit):
             if k <= degree:
                 assert 9 * (k + 1) * gap > 8 * center_sq, ("optimal bound", n, k)
                 quantitative_cases += 1
+                if k % 2 == 0:
+                    assert (k + 1) * gap > center_sq, ("even-index bound", n, k)
+                    even_cases += 1
             else:
                 assert gap == 0, ("equality", n, k)
                 equality_cases += 1
@@ -75,6 +79,7 @@ def check_rows(limit):
     print(f"Literal word counts through n={min(15, limit)}")
     print(f"Single-sum formula through n={min(80, limit)}")
     print(f"Sharp 8/9 bound through n={limit}: {quantitative_cases} positive-support cases")
+    print(f"Stronger even-index bound through n={limit}: {even_cases} cases")
     print(f"Equality beyond the support through k=n: {equality_cases} cases")
 
 

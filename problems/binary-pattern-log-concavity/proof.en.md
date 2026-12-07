@@ -1,24 +1,31 @@
-# The Ronova theorem for 10 and 011 in binary words
+# The sharp 8/9 log-concavity bound for 10 and 011 in binary words
 
 Let $b_{n,k}$ count binary words of length $n$ ending in $1$ that contain a total of $k$ occurrences of $10$ and $011$. Each starting position is counted, including overlapping occurrences. For example, $1011$ contains one occurrence of each pattern. We extend each row by zeros beyond its support.
 
 ## Ronova theorem
 
-For $n\ge1$, set $d_n=\lfloor(2n-2)/3\rfloor$. The coefficient $b_{n,k}$ is positive exactly for $0\le k\le d_n$. Write $\Delta_{n,k}=b_{n,k}^2-b_{n,k-1}b_{n,k+1}$ for $k\ge1$. For a real constant $C$, the strict bound
+For $n\ge1$, set $d_n=\lfloor(2n-2)/3\rfloor$. The coefficient $b_{n,k}$ is positive exactly for $0\le k\le d_n$. For $1\le k\le d_n$, define the scaled gap
 
 $$
-\frac{\Delta_{n,k}}{b_{n,k}^2}>\frac{C}{k+1}
+G_{n,k}=(k+1)\frac{\Delta_{n,k}}{b_{n,k}^2},
+\qquad \Delta_{n,k}=b_{n,k}^2-b_{n,k-1}b_{n,k+1}.
 $$
 
-holds for every $n\ge1$ and every $1\le k\le d_n$ **if and only if** $C\le8/9$. The largest admissible constant is therefore $8/9$. Already at $k=1$, the scaled gap $2\Delta_{n,1}/b_{n,1}^2$ tends to $8/9$ as $n$ grows. [Patterns.ronova_theorem](Lean/Patterns/Optimal.lean) · [Formal lower bound](Lean/Patterns/OptimalBound.lean) · [Formal sharpness witness](Lean/Patterns/SharpWitness.lean)
+**Theorem.** Every $n\ge1$ and every $1\le k\le d_n$ satisfy $G_{n,k}>8/9$. The proof gives the stronger $G_{n,k}>1$ at every positive even index. At $k=1$, $G_{n,1}$ tends to $8/9$ as $n$ grows. Thus $G_{n,k}>C$ holds throughout this range **if and only if** $C\le8/9$.
 
-For $k\ge1$, the gap vanishes exactly when $k>d_n$. At the last positive index $k=d_n\ge1$, the relative gap equals $1$.
+The proof controls the diagonal of a two-parameter array. Newton's inequalities bound the change along a row. A weighted Cassini inequality bounds the change between rows and identifies the sign that distinguishes odd and even $k$. The Lean development starts with literal pattern occurrences in words, proves the uniform lower bound, and uses the first column with $k>0$ to rule out larger constants. [Word-count model](Lean/Patterns/WordModel.lean) · [Uniform bound](Lean/Patterns/OptimalBound.lean) · [Sharpness](Lean/Patterns/SharpWitness.lean) · [Ronova theorem](Lean/Patterns/Optimal.lean)
 
-On 1 December 2026, FlareZ123/sniper gave the same support and proved strict log-concavity at every interior index. Its fixed-index asymptotics give $b_{n,0}\sim2$, $b_{n,1}\sim3n$ and $b_{n,2}\sim5n^2/2$, so $2\Delta_{n,1}/b_{n,1}^2\to8/9$. We prove the matching lower bound for every admissible $n,k$. [Earlier strict log-concavity proof](https://github.com/FlareZ123/sniper/blob/76f7a25d8d44fad282408a9b6483424069c1fff0/problems/erz-big-descents/im-results/exceptional-lc-tiling-agent14.md) · [Fixed-index asymptotics](https://github.com/FlareZ123/sniper/blob/3d562aaa807a0b89c119c58796b32be65540994b/problems/erz-big-descents/im-results/exceptional-lc-agent4.md#lower-edge)
+## Relation to earlier work
+
+Elizalde, Rivera Jr. and Zhuang introduced the word model and gave its bivariate generating function in their 2024 preprint. Extracting the first three coefficient columns already gives the limit $G_{n,1}\to8/9$ and the resulting upper bound on any uniform constant. The exact column formulas appear below in the sharpness argument. [2024 preprint, Theorem 3.5 and Lemma 3.6](https://arxiv.org/html/2408.15111v1#S3.SS3)
+
+In September 2026 Xiaojian Zeng proved conditional inequalities for the same events by fixing all but at most four event indicators, with an extension to separated blocks. The sharp factor $2$ in the two-free-position inequality concerns words with prescribed event sets. The coefficients $b_{n,k}$ here sum over all event sets of size $k$. [Zeng, *Conditional Schur positivity for binary-word events with at most four free positions*](https://github.com/ArtificialZeng/AI-Has-Taste/blob/f3ae144b74f238f22c2b84b5283cb14ce912fd33/reproducible_source_code/BigWIN2/BW2-PR20260914-bigdescent_logconcavity/source/manuscript/main.tex)
+
+On 1 December 2026, the FlareZ123/sniper project gave the positive support, the binomial sum used below, and an all-length proof of ordinary strict log-concavity. Its proof also uses adjacent-row comparison and Newton's inequalities. In our reading, the companion uniform asymptotic estimate and edge formulas together imply the $8/9$ bound for all sufficiently large $n$. The accompanying second proof retains the Newton factor in the negative cross products of the earlier tiling recursion and obtains the same sharp bound. The contribution established here is the explicit sharp inequality for **every** length and index, with a weighted Cassini proof and a Lean formalization. In the public sources located through 7 December 2026, we found no earlier statement of this full inequality. [Second proof via a scaled tiling recursion](tiling-proof.md) · [All-length proof, (R), (N), (1)–(2) and §4](https://github.com/FlareZ123/sniper/blob/76f7a25d8d44fad282408a9b6483424069c1fff0/problems/erz-big-descents/im-results/exceptional-lc-tiling-agent14.md) · [Uniform estimate (9)](https://github.com/FlareZ123/sniper/blob/8dd85ec1696a6860856434f0ff2d1d095d57f20c/problems/erz-big-descents/im-results/exceptional-eventual-lc-agent4.md) · [Edge formulas](https://github.com/FlareZ123/sniper/blob/3d562aaa807a0b89c119c58796b32be65540994b/problems/erz-big-descents/im-results/exceptional-lc-agent4.md)
 
 ## Corollary for big descents
 
-The numbers of permutations of length $n$ avoiding both $123$ and $132$, grouped by their number of big descents, form a log-concave sequence. This gives the corresponding case of Conjecture 4.6 of Elizalde, Rivera Jr. and Zhuang. Their Lemma 3.6 identifies each coefficient with $b_{n,k}$, so the quantitative gap and the equality classification above hold for these permutations as well. [Original paper, §§3.3, 4.2](https://doi.org/10.1007/s00026-026-00805-1)
+For permutations avoiding both $123$ and $132$, count the positions where an entry exceeds the next by at least two. Lemma 3.6 of Elizalde, Rivera Jr. and Zhuang identifies the resulting coefficient at $k$ with $b_{n,k}$. The same sharp gap bound therefore holds for this distribution, strengthening the ordinary log-concavity asked for in this case of Conjecture 4.6. [Original paper, §§3.3, 4.2](https://doi.org/10.1007/s00026-026-00805-1)
 
 ## Counting the runs
 

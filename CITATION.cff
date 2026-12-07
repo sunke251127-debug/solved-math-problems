@@ -5,15 +5,63 @@ authors:
   - name: "sunke251127-debug"
     website: "https://github.com/sunke251127-debug"
 repository-code: "https://github.com/sunke251127-debug/solved-math-problems"
+version: "0.3.2"
+date-released: "2026-12-07"
 abstract: >-
-  For binary words ending in 1, group the words by the combined number of
-  occurrences of 10 and 011. This repository proves that 8/9 is the optimal
-  uniform constant in a quantitative log-concavity bound for these counts.
-  It includes the proof in English and Chinese, a Lean formalization and
-  independent integer checks.
+  For length-n binary words ending in 1, group words by their total number
+  of occurrences of 10 and 011. The scaled log-concavity gap is strictly
+  greater than 8/9 at every positive index in the support, exceeds 1 at
+  positive even indices, and tends to 8/9 in the first positive column.
+  The main proof uses a weighted Cassini inequality and Newton's inequalities.
+  The repository includes its Lean formalization and a second derivation
+  using the earlier tiling recursion.
 keywords:
   - combinatorics
   - formal-verification
   - Lean
   - log-concavity
   - pattern avoidance
+
+references:
+  - type: article
+    authors:
+      - family-names: Elizalde
+        given-names: Sergi
+      - family-names: Rivera
+        given-names: Johnny
+        name-suffix: Jr.
+      - family-names: Zhuang
+        given-names: Yan
+    title: "Counting Pattern-Avoiding Permutations by Big Descents"
+    journal: "Annals of Combinatorics"
+    year: 2026
+    volume: 30
+    start: 1121
+    end: 1158
+    doi: "10.1007/s00026-026-00805-1"
+    url: "https://arxiv.org/abs/2408.15111v1"
+  - type: unpublished
+    authors:
+      - family-names: Zeng
+        given-names: Xiaojian
+    title: "Conditional Schur positivity for binary-word events with at most four free positions"
+    year: 2026
+    url: "https://github.com/ArtificialZeng/AI-Has-Taste/blob/f3ae144b74f238f22c2b84b5283cb14ce912fd33/reproducible_source_code/BigWIN2/BW2-PR20260914-bigdescent_logconcavity/source/manuscript/main.tex"
+  - type: unpublished
+    authors:
+      - name: "FlareZ123/sniper (Agent 14)"
+    title: "All-size strict log-concavity in the exceptional ERZ big-descent class"
+    date-published: "2026-12-01"
+    url: "https://github.com/FlareZ123/sniper/blob/76f7a25d8d44fad282408a9b6483424069c1fff0/problems/erz-big-descents/im-results/exceptional-lc-tiling-agent14.md"
+  - type: unpublished
+    authors:
+      - name: "FlareZ123/sniper (Agent 4)"
+    title: "Exceptional ERZ log-concavity: all-order endpoint certificates"
+    date-published: "2026-12-01"
+    url: "https://github.com/FlareZ123/sniper/blob/3d562aaa807a0b89c119c58796b32be65540994b/problems/erz-big-descents/im-results/exceptional-lc-agent4.md"
+  - type: unpublished
+    authors:
+      - name: "FlareZ123/sniper (Agent 4)"
+    title: "Eventual log-concavity throughout the exceptional ERZ row"
+    date-published: "2026-12-01"
+    url: "https://github.com/FlareZ123/sniper/blob/8dd85ec1696a6860856434f0ff2d1d095d57f20c/problems/erz-big-descents/im-results/exceptional-eventual-lc-agent4.md"

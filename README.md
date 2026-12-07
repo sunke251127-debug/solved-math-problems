@@ -4,22 +4,26 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-Let $b_{n,k}$ count the binary words of length $n\ge1$ that end in $1$ and contain exactly $k$ occurrences of $10$ and $011$ in total. Occurrences may overlap. Set $d_n=\lfloor(2n-2)/3\rfloor$.
+**The Ronova theorem gives a sharp lower bound at every word length and every positive index in the support.** Let $b_{n,k}$ count length-$n$ binary words ending in $1$ with exactly $k$ occurrences of the consecutive patterns $10$ and $011$ in total. Occurrences may overlap. For $n\ge1$ and $1\le k\le\lfloor(2n-2)/3\rfloor$, the scaled gap satisfies
 
-**Theorem.** For a real constant $C$, the following inequality holds for every $n\ge1$ and every $1\le k\le d_n$ if and only if $C\le8/9$.
+$$
+G_{n,k}=(k+1)\left(1-\frac{b_{n,k-1}b_{n,k+1}}{b_{n,k}^2}\right)>\frac{8}{9}.
+$$
 
-```math
-b_{n,k}^{\,2}-b_{n,k-1}b_{n,k+1}>\frac{C}{k+1}\,b_{n,k}^{\,2}.
-```
+Every finite pair satisfies the strict bound. The column $k=1$ approaches $8/9$ as $n$ grows, so the infimum equals $8/9$. **At every positive even index the stronger inequality $G_{n,k}>1$ holds.**
 
-The optimal uniform constant is $8/9$. The case $k=1$ shows why it is sharp. As $n\to\infty$, the scaled gap $2(b_{n,1}^2-b_{n,0}b_{n,2})/b_{n,1}^2$ tends to $8/9$. The coefficients are positive exactly for $0\le k\le d_n$. For $k\ge1$, equality in the ordinary log-concavity inequality holds exactly when $k>d_n$. [English proof](problems/binary-pattern-log-concavity/proof.en.md) · [Lean proof](problems/binary-pattern-log-concavity/Lean/Patterns/Optimal.lean) · [Theorem and proof in Chinese](problems/binary-pattern-log-concavity/main-theorem.md)
+## Proof and formalization
 
-**Corollary for big descents.** The statistic-preserving bijection of Elizalde, Rivera Jr., and Zhuang transfers the same bound to permutations avoiding both $123$ and $132$, counted by their number of big descents. In particular, these counts are log-concave, as Conjecture 4.6 predicts for this class. [Original paper, Lemma 3.6, Theorem 3.8, and Conjecture 4.6](https://doi.org/10.1007/s00026-026-00805-1)
+The proof separates the change in two directions of a binomial array. Newton's inequalities control consecutive entries in a row. A weighted Cassini inequality controls the other direction and explains the stronger even-index bound. Lean verifies the sharp theorem from the definition of pattern occurrences in a word. A second proof retains the degree factor in an earlier tiling recursion and derives the same bound. [English proof](problems/binary-pattern-log-concavity/proof.en.md) · [Tiling proof](problems/binary-pattern-log-concavity/tiling-proof.md) · [Lean theorem](problems/binary-pattern-log-concavity/Lean/Patterns/Optimal.lean) · [Paper (PDF)](https://github.com/sunke251127-debug/solved-math-problems/releases/download/v0.3.2/binary-pattern-log-concavity.pdf)
 
-## Earlier results
+## Relation to earlier work
 
-On December 1, 2026, FlareZ123/sniper gave the positive support and proved strict log-concavity in its interior. Their fixed-index coefficient asymptotics also give the $k=1$ limit of $8/9$, ruling out every larger constant. This repository proves that $C=8/9$ satisfies the strict inequality at every length and every positive index in the support. [Earlier proof of strict log-concavity](https://github.com/FlareZ123/sniper/blob/76f7a25d8d44fad282408a9b6483424069c1fff0/problems/erz-big-descents/im-results/exceptional-lc-tiling-agent14.md) · [Fixed-index asymptotics](https://github.com/FlareZ123/sniper/blob/3d562aaa807a0b89c119c58796b32be65540994b/problems/erz-big-descents/im-results/exceptional-lc-agent4.md)
+The 2024 generating function of Elizalde, Rivera Jr. and Zhuang already implies the $k=1$ limit and rules out larger constants. Their bijection transfers our quantitative bound to big descents in permutations avoiding both $123$ and $132$. In September 2026, Xiaojian Zeng obtained a sharp factor of $2$ in a conditional inequality for two free event positions. [Elizalde, Rivera Jr. and Zhuang, Theorem 3.5 and Lemma 3.6](https://arxiv.org/html/2408.15111v1#S3.SS3) · [Zeng's manuscript](https://github.com/ArtificialZeng/AI-Has-Taste/blob/f3ae144b74f238f22c2b84b5283cb14ce912fd33/reproducible_source_code/BigWIN2/BW2-PR20260914-bigdescent_logconcavity/source/manuscript/main.tex)
 
-[Reproduction instructions and integer checks](problems/binary-pattern-log-concavity/README.md) · [Citation metadata](CITATION.cff)
+On 1 December 2026, FlareZ123/sniper gave the support, the binomial sum and strict log-concavity at every interior index. Its published asymptotic formulas also imply the $8/9$ bound for all sufficiently large lengths. The result proved here covers every length, including all possible finite exceptions. The linked tiling proof identifies the additional estimates needed to recover that result from the earlier recursion. [Strict log-concavity and the tiling recursion](https://github.com/FlareZ123/sniper/blob/76f7a25d8d44fad282408a9b6483424069c1fff0/problems/erz-big-descents/im-results/exceptional-lc-tiling-agent14.md) · [Endpoint formulas](https://github.com/FlareZ123/sniper/blob/3d562aaa807a0b89c119c58796b32be65540994b/problems/erz-big-descents/im-results/exceptional-lc-agent4.md) · [Uniform asymptotic estimate, Eq. (9)](https://github.com/FlareZ123/sniper/blob/8dd85ec1696a6860856434f0ff2d1d095d57f20c/problems/erz-big-descents/im-results/exceptional-eventual-lc-agent4.md)
+
+Among the public sources examined through 7 December 2026, we found no proof stating this sharp inequality for every length and positive support index that predates this project’s v0.2.0 release. [First project release with the sharp bound](https://github.com/sunke251127-debug/solved-math-problems/releases/tag/v0.2.0)
+
+[Reproduction instructions](problems/binary-pattern-log-concavity/README.md) · [Citation metadata](CITATION.cff)
 
 I just let AI have a go at this. It said the proofs passed Lean’s checks, so I turned them in. If you spot any mistakes, please let me know! I made up the theorem names on a whim, so go easy on me ヽ(*≧ω≦)ﾉ

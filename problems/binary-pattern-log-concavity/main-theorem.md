@@ -22,7 +22,26 @@ $$
 
 在右端点 $k=d_n\ge1$，相对差恰为 1。在所有 $k\ge1$ 中，普通对数凹不等式恰在 $k>d_n$ 时取等号。
 
-2026 年 12 月 1 日，FlareZ123/sniper 已给出上述支撑和正支撑内部的严格对数凹性。其固定下标系数公式给出 $b_{n,0}\sim2$、$b_{n,1}\sim3n$、$b_{n,2}\sim5n^2/2$，从而 $2\Delta_{n,1}/b_{n,1}^2\to8/9$。下文证明与该上限相匹配的统一下界。[严格对数凹的在先证明](https://github.com/FlareZ123/sniper/blob/76f7a25d8d44fad282408a9b6483424069c1fff0/problems/erz-big-descents/im-results/exceptional-lc-tiling-agent14.md) · [固定下标的渐近式](https://github.com/FlareZ123/sniper/blob/3d562aaa807a0b89c119c58796b32be65540994b/problems/erz-big-descents/im-results/exceptional-lc-agent4.md#lower-edge)
+**本文的贡献。** 令 $G_{n,k}=(k+1)\Delta_{n,k}/b_{n,k}^2$。本文证明 $G_{n,k}>8/9$ 对每个长度及其正支撑中的每个正下标成立。其中每个正偶数下标满足 $G_{n,k}>1$，而 $G_{n,1}$ 随 $n$ 增大趋于 $8/9$。因此 $8/9$ 是这组数的下确界，每个有限长度均有严格余量。证明用二阶子式将对角线上的系数比拆成行、列两个因子，再以牛顿不等式和带权 Cassini 不等式分别控制。Lean 从逐位统计两个模式的定义证明了统一下界、偶指标加强界和最优性。[带权引理与对角线估计](求解记录.md) · [形式化主定理](Lean/Patterns/Optimal.lean)
+
+## 与已有工作的关系
+
+Elizalde、Rivera Jr. 与 Zhuang 在 2024 年预印本的定理 3.5 给出生成函数，引理 3.6 建立与二进制串的双射。提取生成函数中统计变量的零次、一次和二次项，即得下节的三个显式系数，因而能推出统一常数至多为 $8/9$。Xiaojian Zeng 在 2026 年 9 月研究相同模式的出现位置，固定其余事件指示量后得到至多四个自由位置的条件对数凹性，其中两个自由位置的不等式有锐因子 $2$。[2024 年原稿，定理 3.5 与引理 3.6](https://arxiv.org/html/2408.15111v1#S3.SS3) · [Zeng 的条件不等式](https://github.com/ArtificialZeng/AI-Has-Taste/blob/f3ae144b74f238f22c2b84b5283cb14ce912fd33/reproducible_source_code/BigWIN2/BW2-PR20260914-bigdescent_logconcavity/source/manuscript/main.tex)
+
+2026 年 12 月 1 日，FlareZ123/sniper 给出了相同的游程求和式、正支撑及其内部的严格对数凹性。该稿也使用辅助行的牛顿不等式和相邻行之比的比较。本文附证在其铺砖分解中保留牛顿因子，并另估奇数下标的余项，由此重得全范围锐界。正文使用带权 Cassini 引理证明同一结论。[先行证明，第 1 至 4 节](https://github.com/FlareZ123/sniper/blob/76f7a25d8d44fad282408a9b6483424069c1fff0/problems/erz-big-descents/im-results/exceptional-lc-tiling-agent14.md) · [本文的铺砖附证](tiling-proof.md)
+
+由同项目另一稿的式 (9) 和端点公式，还可推出对所有充分大的 $n$，整行都满足 $G_{n,k}>8/9$。具体地，当 $k$ 和 $d_n-k$ 同时趋于无穷时，式 (9) 给出 $\liminf G_{n,k}\ge1$。对固定 $k\ge2$，端点公式给出的极限严格大于 $8/9$。对固定的右端点距离，$G_{n,k}$ 趋于无穷。余下的 $k=1$ 由下节的显式算式处理。这是本文根据先行估计作出的推论，原稿未给出可供逐一核验的起始长度。[一致渐近式，第 3 节式 (9)](https://github.com/FlareZ123/sniper/blob/8dd85ec1696a6860856434f0ff2d1d095d57f20c/problems/erz-big-descents/im-results/exceptional-eventual-lc-agent4.md) · [两端的系数公式](https://github.com/FlareZ123/sniper/blob/3d562aaa807a0b89c119c58796b32be65540994b/problems/erz-big-descents/im-results/exceptional-lc-agent4.md)
+
+<details>
+<summary>如何从在先估计推出充分大长度的界</summary>
+
+固定左端下标 $k$ 时，先行稿给出 $b_{n,k}$ 的首项系数 $F_{k+3}/k!$，其中 $F_0=0,F_1=1$。代入并用 Fibonacci 数的 Cassini 恒等式，得 $G_{n,k}\to 1+(-1)^k k/F_{k+3}^2$。对 $k\ge2$ 有 $F_{k+3}>3\sqrt{k}$，可从 $F_5=5$ 及相邻项至少增长 $3/2$ 倍归纳得到。故这些列的极限严格超过 $8/9$。固定右端距离和 $n$ 的模 3 余数时，置 $\delta=2n-3k-2$。在内部，邻项乘积与中心项平方之比趋于 $(\delta!)^2/[(\delta-3)!(\delta+3)!]<1$，而 $k\to\infty$，故 $G_{n,k}\to\infty$。右端点本身有 $G_{n,k}=k+1$。[端点公式](https://github.com/FlareZ123/sniper/blob/3d562aaa807a0b89c119c58796b32be65540994b/problems/erz-big-descents/im-results/exceptional-lc-agent4.md)
+
+在两端距离同时发散时，式 (9) 的主项为 $(a_1+3)^2/(k a_2)$，其相对误差趋于零，且主项趋于零。因此 $G_{n,k}=(1+o(1))(a_1+3)^2/a_2$。为检查常数，按原稿记鞍点为 $0<r<1$，置 $u=2r^2/(1-r^2)$ 和 $v=r/\sqrt{4+r^2}$。此时 $a_1=u+v$，$a_2=u^2+2u+v(1-v^2)$，故 $(a_1+3)^2-a_2=2uv+4u+(v+3)^2-v+v^3>0$。这给出 $\liminf G_{n,k}\ge1$。若无穷多个长度有反例，其下标必有子列落入固定左端距离、固定右端距离或两端距离同时发散这三种情况之一。再结合下文 $k=1$ 的精确式，即可排除这三种可能。[一致渐近式 (2)、(8)、(9)](https://github.com/FlareZ123/sniper/blob/8dd85ec1696a6860856434f0ff2d1d095d57f20c/problems/erz-big-descents/im-results/exceptional-eventual-lc-agent4.md)
+
+</details>
+
+截至 2026 年 12 月 7 日，在我们查阅的公开材料中，未见早于本项目 v0.2.0、对每个长度和每个合法正下标明确给出上述 $8/9$ 锐界的证明。[本项目首次发布锐界的版本](https://github.com/sunke251127-debug/solved-math-problems/releases/tag/v0.2.0)
 
 ## 为什么 $8/9$ 不能再大
 
@@ -98,4 +117,5 @@ $$
 | --- | --- |
 | [`Patterns.ronova_theorem`](Lean/Patterns/Optimal.lean) | 对所有合法 $n,k$ 都成立的实常数 $C$ 恰为 $C\le8/9$ |
 | [`wordCount_optimal_bound`](Lean/Patterns/OptimalBound.lean) | 整数形式 $9(k+1)b_{n,k-1}b_{n,k+1}<(9k+1)b_{n,k}^2$ |
+| [`wordCount_even_gap`](Lean/Patterns/OptimalBound.lean) | 正偶数下标（含支撑右端点）满足 $(k+1)b_{n,k-1}b_{n,k+1}<k b_{n,k}^2$ |
 | [`wordCount_larger_constant_fails`](Lean/Patterns/SharpWitness.lean) | 给定任一实数 $C>8/9$，存在满足条件的长度 $n$，使下界在 $k=1$ 时失效 |

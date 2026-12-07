@@ -5,20 +5,25 @@ import Patterns.Cassini
 
 namespace Patterns
 
+private theorem weighted_diagonal_product {x l u a b v w t k e : ℕ}
+    (hu : 0 < u) (ha : l*u ≤ a*v) (hb : u*x ≤ b*w)
+    (hhor : a*b ≤ u^2+t) (hver : v*w*(k+1)*(e+1) ≤ u^2*k*e) :
+    l*x*(k+1)*(e+1) ≤ (u^2+t)*k*e := by
+  have hrect := Nat.mul_le_mul ha hb
+  have hbound := Nat.mul_le_mul hhor hver
+  apply Nat.le_of_mul_le_mul_right (c := u^2) _ (Nat.pow_pos hu)
+  calc
+    _ ≤ (a*b)*(v*w*(k+1)*(e+1)) := by
+      have := Nat.mul_le_mul_right ((k+1)*(e+1)) hrect
+      nlinarith only [this]
+    _ ≤ _ := by nlinarith only [hbound]
+
 private theorem optimal_combine {x l u a b v w t k e : ℕ}
     (hu : 0 < u) (ha : l*u ≤ a*v) (hb : u*x ≤ b*w)
     (hhor : a*b ≤ u^2+t) (hver : v*w*(k+1)*(e+1) ≤ u^2*k*e)
     (ht : 9*k*e*t ≤ u^2*(e+9*k)) :
     9*(k+1)*(l*x) < (9*k+1)*u^2 := by
-  have hrect := Nat.mul_le_mul ha hb
-  have hbound := Nat.mul_le_mul hhor hver
-  have h : l*x*(k+1)*(e+1) ≤ (u^2+t)*k*e := by
-    apply Nat.le_of_mul_le_mul_right (c := u^2) _ (Nat.pow_pos hu)
-    calc
-      _ ≤ (a*b)*(v*w*(k+1)*(e+1)) := by
-        have := Nat.mul_le_mul_right ((k+1)*(e+1)) hrect
-        nlinarith only [this]
-      _ ≤ _ := by nlinarith only [hbound]
+  have h := weighted_diagonal_product hu ha hb hhor hver
   by_contra! hneg
   have hne := Nat.mul_le_mul_right (e+1) hneg
   nlinarith only [hne, h, ht, Nat.pow_pos (n := 2) hu]
@@ -158,5 +163,33 @@ theorem wordCount_optimal_bound (n k : ℕ) (hn : 1 ≤ n) (hk : 1 ≤ k)
       omega
     rw [hz, Nat.mul_zero, Nat.mul_zero]
     exact Nat.mul_pos (by omega) (Nat.pow_pos ((diagonal_pos_iff n k).2 (by omega)))
+
+/-- At each positive even index in the support, the normalized gap is strictly greater than one. -/
+theorem wordCount_even_gap (n k : ℕ) (hn : 1 ≤ n) (hk : 1 ≤ k)
+    (hi : k ≤ (2*n-2)/3) (heven : k%2 = 0) :
+    (k+1)*(wordCount n (k-1)*wordCount n (k+1)) < k*wordCount n k^2 := by
+  rw [wordCount_eq_M n (k-1) hn, wordCount_eq_M n (k+1) hn, wordCount_eq_M n k hn,
+      show k-1+2=k+1 by omega]
+  have hu : 0 < M n (k+2) k := (diagonal_pos_iff n k).2 (by omega)
+  by_cases hint : 3*(k+1)+2 ≤ 2*n
+  · let h := (k+2)/2
+    let e := n-(k+3)/2-k
+    have hk2 : k+2 = 2*h := by dsimp [h]; omega
+    have hhor := Cassini.even_bound n h k (by omega) (by omega)
+    rw [← hk2, show k+2-1=k+1 by omega] at hhor
+    have ha : M n (k+1) (k-1)*M n (k+2) k ≤ M n (k+1) k*M n (k+2) (k-1) := by
+      simpa only [show k-1+1=k by omega] using M_minor n (k+1) (k-1)
+    have hb : M n (k+2) k*M n (k+3) (k+1) ≤ M n (k+3) k*M n (k+2) (k+1) := by
+      simpa only [Nat.mul_comm] using M_minor n (k+2) k
+    have hver := M_newton n (k+2) k (by omega) hk (by omega)
+    have hbound := weighted_diagonal_product (t := 0) (e := e) hu ha hb (by simpa using hhor) hver
+    by_contra! hneg
+    have hmul := Nat.mul_le_mul_right (e+1) hneg
+    nlinarith only [hmul, hbound, Nat.mul_pos hk (Nat.pow_pos (n := 2) hu)]
+  · have hz : M n (k+1+2) (k+1) = 0 := by
+      have := diagonal_pos_iff n (k+1)
+      omega
+    rw [hz, Nat.mul_zero, Nat.mul_zero]
+    exact Nat.mul_pos hk (Nat.pow_pos hu)
 
 end Patterns
