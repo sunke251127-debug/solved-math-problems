@@ -11,6 +11,20 @@
 
 随便让AI做的，AI说通过Lean验证后就交了，如果有错误还请多多指正，定理的命名纯粹瞎命名的，不要骂我ヽ(*≧ω≦)ﾉ。
 
+## 六位三元单编辑纠错码
+
+**定理。** 从字母表 $\{0,1,2\}$ 上的六位串中选取码字，要求任意两个码字的 Levenshtein 距离至少为 3。满足条件的最大码字数为 **$E_3(6,3)=35$**。仓库给出了两组达到上界的构造，每组 35 个码字的全部 595 对距离均已逐对核验。[第一组码字](problems/ternary-edit-code/local_seed35.txt) · [第二组码字](problems/ternary-edit-code/prefix35.txt)
+
+为证明上界，只需排除 36 词码，因为任何更大的码都含有 36 词子码。证明先推出，在这样的子码中，三个符号作为首符号必须各出现 12 次，作为末符号也必须各出现 12 次。按首、末符号统计码字得到一个 $3\times3$ 矩阵。穷举证明，每一种候选矩阵都无法由 36 个两两相容的码字实现。Lean 定理 `EditCode.maximum_thirty_five` 同时给出了 35 词构造和对任意合法码的上界。[中文证明思路与枚举计数](problems/ternary-edit-code/README.zh-CN.md#证明思路) · [Lean 定理](problems/ternary-edit-code/Lean/Exact.lean)
+
+**用 CPU 独立复算。** 在仓库根目录运行以下命令，需要 Python 3.9 或以上版本以及支持 C++17 的 `g++`。成功时最后一行是 `All cases passed. E_3(6,3) = 35.`
+
+```sh
+python problems/ternary-edit-code/verify_full.py --workers 4
+```
+
+完整的 Lean 4.28.0 证明也可在 CPU 上重建，矩阵分片由 Lean 读取公开证书并逐一核验。[Lean 完整复算步骤](problems/ternary-edit-code/README.zh-CN.md#从源码重建-lean-证明) · [v0.5.0 证书下载](https://github.com/sunke251127-debug/solved-math-problems/releases/tag/v0.5.0)
+
 ## 同时避免 0120 和 0121 的上升序列（shrink 定理）
 
 **定理。** 令 $A_n$ 为同时避免子序列模式 $0120$ 和 $0121$ 的长度 $n$ 上升序列数，令 $H_n=n\log n-2n\log\log n$。对所有 $n>1$ 且 $\log n\ge72$，有

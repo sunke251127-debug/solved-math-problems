@@ -4,12 +4,26 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-- **The largest six-symbol ternary single-edit-correcting code has 35 words.** With unit-cost insertion, deletion and substitution, 35 words can have pairwise distance at least 3, and every set of 36 contains a closer pair. [Proof and CPU reproduction](problems/ternary-edit-code/) · [Lean theorem](problems/ternary-edit-code/Lean/Exact.lean)
+- **The largest ternary single-edit-correcting code of length six has 35 codewords.** With unit-cost insertion, deletion and substitution, 35 words can have pairwise distance at least 3, and every set of 36 contains a closer pair. [Proof and CPU reproduction](problems/ternary-edit-code/) · [Lean theorem](problems/ternary-edit-code/Lean/Exact.lean)
 - **Ascent-sequence enumeration.** An exact recurrence counts ascent sequences avoiding both 0120 and 0121 at every length $n$. Their count $A_n$ satisfies $\log A_n=n\log n-2n\log\log n+O(n)$. [Exact recurrence (in Chinese)](problems/shrink-theorem/求解记录.md) · [English proof](problems/shrink-theorem/proof.en.md)
 - **Log-concavity of binary pattern counts.** For binary words ending in 1, grouped by the total number of occurrences of 10 and 011, **8/9** is the optimal uniform constant in the log-concavity bound. [Proof of the bound and its sharpness](problems/binary-pattern-log-concavity/proof.en.md)
 - **Graph burning on nine paths.** If each path has at least **78 vertices**, a nine-path forest with $N$ vertices has burning number $\lceil\sqrt{N}\rceil$. The threshold of 78 is sharp. [Proof of the threshold](problems/unshrink-theorem/proof.en.md)
 
 I just let AI have a go at this. It said the proofs passed Lean’s checks, so I turned them in. If you spot any mistakes, please let me know! I made up the theorem names on a whim, so go easy on me ヽ(*≧ω≦)ﾉ
+
+## Ternary single-edit-correcting codes of length six
+
+**Theorem.** Let $E_3(6,3)$ be the maximum number of length-six words over the alphabet $\{0,1,2\}$ with pairwise Levenshtein distance at least three. Then **$E_3(6,3)=35$**. Two explicit 35-word codes attain the bound. The distance check covers all 595 unordered pairs in each code. [First code](problems/ternary-edit-code/local_seed35.txt) · [Second code](problems/ternary-edit-code/prefix35.txt)
+
+For the upper bound it suffices to rule out 36 words, since every larger code contains a 36-word subset. The proof shows that in such a subset each symbol would have to occur exactly 12 times as the first symbol and exactly 12 times as the last. Counting words by their first and last symbols gives a $3\times3$ matrix. The search proves that none of the possible matrices can be realized by 36 pairwise compatible words. The Lean declaration `EditCode.maximum_thirty_five` combines this upper bound with a 35-word witness. [Proof and enumeration counts](problems/ternary-edit-code/proof.en.md) · [Lean theorem](problems/ternary-edit-code/Lean/Exact.lean)
+
+**Reproduce on a CPU.** From the repository root, run the independent exhaustive check with Python 3.9+ and a C++17-capable `g++`. The expected final line is `All cases passed. E_3(6,3) = 35.`
+
+```sh
+python problems/ternary-edit-code/verify_full.py --workers 4
+```
+
+The full Lean 4.28.0 replay also runs on a CPU. It uses the published search certificates to check the matrix cases. [Lean replay instructions](problems/ternary-edit-code/README.md#rebuild-the-formal-proof) · [v0.5.0 certificates](https://github.com/sunke251127-debug/solved-math-problems/releases/tag/v0.5.0)
 
 ## Ascent sequences avoiding both 0120 and 0121 (shrink theorem)
 
