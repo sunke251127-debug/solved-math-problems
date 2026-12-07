@@ -22,6 +22,8 @@ $$
 
 在右端点 $k=d_n\ge1$，相对差恰为 1。在所有 $k\ge1$ 中，普通对数凹不等式恰在 $k>d_n$ 时取等号。
 
+2026 年 12 月 1 日，FlareZ123/sniper 已给出上述支撑和正支撑内部的严格对数凹性。其固定下标系数公式给出 $b_{n,0}\sim2$、$b_{n,1}\sim3n$、$b_{n,2}\sim5n^2/2$，从而 $2\Delta_{n,1}/b_{n,1}^2\to8/9$。下文证明与该上限相匹配的统一下界。[严格对数凹的在先证明](https://github.com/FlareZ123/sniper/blob/76f7a25d8d44fad282408a9b6483424069c1fff0/problems/erz-big-descents/im-results/exceptional-lc-tiling-agent14.md) · [固定下标的渐近式](https://github.com/FlareZ123/sniper/blob/3d562aaa807a0b89c119c58796b32be65540994b/problems/erz-big-descents/im-results/exceptional-lc-agent4.md#lower-edge)
+
 ## 为什么 $8/9$ 不能再大
 
 固定 $k=1$。把 $0,1,2$ 分别代入游程计数公式，当 $n\ge4$ 时，有

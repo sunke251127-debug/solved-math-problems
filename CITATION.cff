@@ -1,35 +1,19 @@
 cff-version: 1.2.0
-message: "Please cite the relevant problem directory and include the release tag or commit used."
-title: "Solved Math Problems: proofs and reproducible verifications"
+message: "Please cite the version tag or commit used."
+title: "The optimal uniform constant for log-concavity of binary pattern counts"
 authors:
   - name: "sunke251127-debug"
     website: "https://github.com/sunke251127-debug"
 repository-code: "https://github.com/sunke251127-debug/solved-math-problems"
-version: "0.5.0"
-date-released: "2026-12-07"
 abstract: >-
-  A collection of mathematical results with proofs and reproducible verification
-  materials. The Ronova theorem characterizes the uniform constants in the
-  relative log-concavity bound for the combined counts of 10 and 011 in binary
-  words ending in 1. The largest such constant is 8/9.
-  For ascent sequences avoiding both 0120 and 0121, the shrink theorem gives
-  log A_n = n log n - 2n log log n + O(n). The repository includes Lean proofs
-  of both results, an exact enumeration of the ascent sequences, and a proof
-  that their ordinary generating function is not D-finite. The Unshrink Theorem
-  establishes 78 as the sharp universal minimum path order for well-burnability
-  of nine-path forests. Its Lean formalization and independently checkable
-  partition certificates are included. For fixed-length ternary codes with
-  minimum Levenshtein distance three, the optimum at length six is 35. This
-  release includes two witnesses, a CPU enumeration, and a Lean proof with
-  downloadable search certificates.
+  For binary words ending in 1, group the words by the combined number of
+  occurrences of 10 and 011. This repository proves that 8/9 is the optimal
+  uniform constant in a quantitative log-concavity bound for these counts.
+  It includes the proof in English and Chinese, a Lean formalization and
+  independent integer checks.
 keywords:
   - combinatorics
   - formal-verification
   - Lean
   - log-concavity
-  - ascent sequences
   - pattern avoidance
-  - graph burning
-  - path forests
-  - error-correcting codes
-  - Levenshtein distance

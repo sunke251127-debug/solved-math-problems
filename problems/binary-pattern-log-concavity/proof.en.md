@@ -14,7 +14,9 @@ holds for every $n\ge1$ and every $1\le k\le d_n$ **if and only if** $C\le8/9$. 
 
 For $k\ge1$, the gap vanishes exactly when $k>d_n$. At the last positive index $k=d_n\ge1$, the relative gap equals $1$.
 
-## Corollary. The big-descent conjecture for this class
+On 1 December 2026, FlareZ123/sniper gave the same support and proved strict log-concavity at every interior index. Its fixed-index asymptotics give $b_{n,0}\sim2$, $b_{n,1}\sim3n$ and $b_{n,2}\sim5n^2/2$, so $2\Delta_{n,1}/b_{n,1}^2\to8/9$. We prove the matching lower bound for every admissible $n,k$. [Earlier strict log-concavity proof](https://github.com/FlareZ123/sniper/blob/76f7a25d8d44fad282408a9b6483424069c1fff0/problems/erz-big-descents/im-results/exceptional-lc-tiling-agent14.md) · [Fixed-index asymptotics](https://github.com/FlareZ123/sniper/blob/3d562aaa807a0b89c119c58796b32be65540994b/problems/erz-big-descents/im-results/exceptional-lc-agent4.md#lower-edge)
+
+## Corollary for big descents
 
 The numbers of permutations of length $n$ avoiding both $123$ and $132$, grouped by their number of big descents, form a log-concave sequence. This gives the corresponding case of Conjecture 4.6 of Elizalde, Rivera Jr. and Zhuang. Their Lemma 3.6 identifies each coefficient with $b_{n,k}$, so the quantitative gap and the equality classification above hold for these permutations as well. [Original paper, §§3.3, 4.2](https://doi.org/10.1007/s00026-026-00805-1)
 

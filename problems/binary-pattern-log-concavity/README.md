@@ -12,7 +12,9 @@ $$
 
 **Ronova 定理的充要条件。** 对实数 $C$，相对差严格大于 $C/(k+1)$ 对所有上述 $n,k$ 成立，当且仅当 $C\le8/9$。 给定任何实数 $C>8/9$，只要固定 $k=1$，就能找到使下界失效的 $n$。普通对数凹差恰在 $1\le k\le d_n$ 时为正，恰在 $k>d_n$ 时为零。若 $k=d_n\ge1$，相对差恰为 1。[Ronova 定理及其证明](main-theorem.md)
 
-## 推论 · 大下降数的普通对数凹性
+2026 年 12 月 1 日，FlareZ123/sniper 已给出相同的正支撑，并证明各行在正支撑内部严格对数凹。其固定下标的系数渐近式在 $k=0,1,2$ 时推出统一常数至多为 $8/9$。本定理证明 $C=8/9$ 对所有上述 $n,k$ 都成立。[严格对数凹的在先证明](https://github.com/FlareZ123/sniper/blob/76f7a25d8d44fad282408a9b6483424069c1fff0/problems/erz-big-descents/im-results/exceptional-lc-tiling-agent14.md) · [固定下标的渐近式](https://github.com/FlareZ123/sniper/blob/3d562aaa807a0b89c119c58796b32be65540994b/problems/erz-big-descents/im-results/exceptional-lc-agent4.md#lower-edge)
+
+## 推论 · 排列大下降数的定量下界
 
 由 Elizalde、Rivera Jr. 与 Zhuang 的引理 3.6，上述下界同样适用于同时避免 123 和 132 的排列按大下降数的计数。由此得到其猜想 4.6 对这一等价类要求的普通对数凹性。排列与二进制串之间的双射引用原论文，Lean 证明从二进制串逐位计数的定义出发。[期刊论文](https://doi.org/10.1007/s00026-026-00805-1) · [开放预印本](https://arxiv.org/abs/2408.15111)
 
