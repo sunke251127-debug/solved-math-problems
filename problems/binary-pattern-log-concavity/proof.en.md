@@ -1,4 +1,4 @@
-# The sharp 8/9 log-concavity bound for 10 and 011 in binary words
+# Sharp log-concavity bounds for 10 and 011 in binary words
 
 Let $b_{n,k}$ count binary words of length $n$ ending in $1$ that contain a total of $k$ occurrences of $10$ and $011$. Each starting position is counted, including overlapping occurrences. For example, $1011$ contains one occurrence of each pattern. We extend each row by zeros beyond its support.
 
@@ -11,17 +11,25 @@ G_{n,k}=(k+1)\frac{\Delta_{n,k}}{b_{n,k}^2},
 \qquad \Delta_{n,k}=b_{n,k}^2-b_{n,k-1}b_{n,k+1}.
 $$
 
-**Theorem.** Every $n\ge1$ and every $1\le k\le d_n$ satisfy $G_{n,k}>8/9$. The proof gives the stronger $G_{n,k}>1$ at every positive even index. At $k=1$, $G_{n,1}$ tends to $8/9$ as $n$ grows. Thus $G_{n,k}>C$ holds throughout this range **if and only if** $C\le8/9$.
+**Theorem.** For every length $n\ge1$, the following bounds hold on the support.
 
-The proof controls the diagonal of a two-parameter array. Newton's inequalities bound the change along a row. A weighted Cassini inequality bounds the change between rows and identifies the sign that distinguishes odd and even $k$. The Lean development starts with literal pattern occurrences in words, proves the uniform lower bound, and uses the first column with $k>0$ to rule out larger constants. [Word-count model](Lean/Patterns/WordModel.lean) · [Uniform bound](Lean/Patterns/OptimalBound.lean) · [Sharpness](Lean/Patterns/SharpWitness.lean) · [Ronova theorem](Lean/Patterns/Optimal.lean)
+| Indices | Strict lower bound | Sharpness as $n\to\infty$ |
+| --- | --- | --- |
+| $1\le k\le d_n$ | $G_{n,k}>8/9$ | $G_{n,1}\to8/9$ |
+| $2\le k\le d_n$ | $G_{n,k}>61/64$ | $G_{n,3}\to61/64$ |
+| Even $k\ge2$ | $G_{n,k}>1$ | Fixed even columns have limit $1+k/F_{k+3}^{\,2}$, which tends to $1$ as the even index grows. |
+
+The first two constants are therefore the exact infima over their respective ranges. Removing the first positive index raises the best uniform constant from $8/9$ to $61/64$.
+
+The proof controls the diagonal of a two-parameter array. Newton's inequalities bound the change along a row. A weighted Cassini inequality bounds the change between rows and identifies the sign that distinguishes odd and even $k$. The Lean development starts with literal pattern occurrences in words, proves both strict uniform lower bounds, and uses the columns $k=1$ and $k=3$ to rule out larger constants on the respective domains. [Word-count model](Lean/Patterns/WordModel.lean) · [Uniform bound](Lean/Patterns/OptimalBound.lean) · [Sharpness at $k=1$](Lean/Patterns/SharpWitness.lean) · [Sharpness at $k=3$](Lean/Patterns/ThirdColumn.lean) · [Ronova theorem](Lean/Patterns/Optimal.lean)
 
 ## Relation to earlier work
 
-Elizalde, Rivera Jr. and Zhuang introduced the word model and gave its bivariate generating function in their 2024 preprint. Extracting the first three coefficient columns already gives the limit $G_{n,1}\to8/9$ and the resulting upper bound on any uniform constant. The exact column formulas appear below in the sharpness argument. [2024 preprint, Theorem 3.5 and Lemma 3.6](https://arxiv.org/html/2408.15111v1#S3.SS3)
+Elizalde, Rivera Jr. and Zhuang introduced the word model and gave its bivariate generating function in their 2024 preprint. Its fixed-column coefficients already determine both limits in the table, and hence upper bounds on the two best constants. The finite-length inequalities require bounds uniform in the moving index $k$. [2024 preprint, Theorem 3.5 and Lemma 3.6](https://arxiv.org/html/2408.15111v1#S3.SS3)
 
 In September 2026 Xiaojian Zeng proved conditional inequalities for the same events by fixing all but at most four event indicators, with an extension to separated blocks. The sharp factor $2$ in the two-free-position inequality concerns words with prescribed event sets. The coefficients $b_{n,k}$ here sum over all event sets of size $k$. [Zeng, *Conditional Schur positivity for binary-word events with at most four free positions*](https://github.com/ArtificialZeng/AI-Has-Taste/blob/f3ae144b74f238f22c2b84b5283cb14ce912fd33/reproducible_source_code/BigWIN2/BW2-PR20260914-bigdescent_logconcavity/source/manuscript/main.tex)
 
-On 1 December 2026, the FlareZ123/sniper project gave the positive support, the binomial sum used below, and an all-length proof of ordinary strict log-concavity. Its proof also uses adjacent-row comparison and Newton's inequalities. In our reading, the companion uniform asymptotic estimate and edge formulas together imply the $8/9$ bound for all sufficiently large $n$. The accompanying second proof retains the Newton factor in the negative cross products of the earlier tiling recursion and obtains the same sharp bound. The contribution established here is the explicit sharp inequality for **every** length and index, with a weighted Cassini proof and a Lean formalization. In the public sources located through 7 December 2026, we found no earlier statement of this full inequality. [Second proof via a scaled tiling recursion](tiling-proof.md) · [All-length proof, (R), (N), (1)–(2) and §4](https://github.com/FlareZ123/sniper/blob/76f7a25d8d44fad282408a9b6483424069c1fff0/problems/erz-big-descents/im-results/exceptional-lc-tiling-agent14.md) · [Uniform estimate (9)](https://github.com/FlareZ123/sniper/blob/8dd85ec1696a6860856434f0ff2d1d095d57f20c/problems/erz-big-descents/im-results/exceptional-eventual-lc-agent4.md) · [Edge formulas](https://github.com/FlareZ123/sniper/blob/3d562aaa807a0b89c119c58796b32be65540994b/problems/erz-big-descents/im-results/exceptional-lc-agent4.md)
+On 1 December 2026, the FlareZ123/sniper project gave the positive support, the binomial sum used below, and an all-length proof of ordinary strict log-concavity. Its proof uses adjacent-row comparison and Newton's inequalities. In our reading, the companion uniform asymptotic estimate and edge formulas together imply the $8/9$ bound for all sufficiently large $n$. The same argument yields the eventual $61/64$ bound for $k\ge2$ once the old binomial formula is expanded at $k=3$ to determine the direction of convergence. Our second proof retains the Newton factor in the negative cross products of the earlier tiling recursion. The contribution established here is the pair of sharp inequalities for **every finite length** and every index in the specified range, including the improvement after omitting $k=1$. We found no earlier statement of either full inequality in the public sources located through 7 December 2026. [Second proof via a scaled tiling recursion](tiling-proof.md) · [All-length proof, (R), (N), (1)–(2) and §4](https://github.com/FlareZ123/sniper/blob/76f7a25d8d44fad282408a9b6483424069c1fff0/problems/erz-big-descents/im-results/exceptional-lc-tiling-agent14.md) · [Uniform estimate (9)](https://github.com/FlareZ123/sniper/blob/8dd85ec1696a6860856434f0ff2d1d095d57f20c/problems/erz-big-descents/im-results/exceptional-eventual-lc-agent4.md) · [Edge formulas](https://github.com/FlareZ123/sniper/blob/3d562aaa807a0b89c119c58796b32be65540994b/problems/erz-big-descents/im-results/exceptional-lc-agent4.md)
 
 ## Corollary for big descents
 
@@ -82,6 +90,8 @@ $$
 
 ## A weighted Cassini inequality for $H$
 
+The sign argument for this lemma comes from Johnson, Kontoyiannis and Madiman's 2008 preprint on compound Poisson measures. In their equation (32), take $Q(1)=Q(2)=1/2$. In the notation below, $Q^{*i}(r)=2^{-i}T(r,i)$. On the antidiagonal $i+j=L$, their symmetrized difference is our $c_{ij}$ multiplied by $\binom{L}{i}/\binom{L}{2r-L}$, a positive factor symmetric in $i,j$. Thus the single change of sign proved in their Lemma 4.3 applies here. The polynomial Cassini identity below supplies the unweighted sum on each antidiagonal. Combining it with that sign pattern gives the stated form for arbitrary log-concave weights. We include the direct argument to make both steps explicit. [Johnson, Kontoyiannis and Madiman, equation (32) and proof of Lemma 4.3](https://arxiv.org/pdf/0805.4112v1#page=18)
+
 **Lemma.** Let $(a_m)_{m\ge0}$ be a nonnegative log-concave sequence with interval support, and put $U_r=\sum_m T(r,m)a_m$. For $r\ge1$,
 
 $$
@@ -137,6 +147,46 @@ L^2>\frac{9k\,e(e+k+1)}{(e+1)(e+1+9k)}.
 $$
 
 Our lower bound for $L^2$ implies this because $e(e+k+1)<(e+1)(e+k)$ and $e+9k<e+1+9k$. Hence $R<(9k+1)/(9(k+1))$. The even case satisfies the same inequality. Subtracting $R$ from one gives the claimed bound on the interior. At $k=d_n\ge1$, the right neighbor vanishes, so $\Delta_{n,k}/b_{n,k}^2=1$. For $k>d_n$, both $b_{n,k}$ and $b_{n,k+1}$ vanish.
+
+## The sharp improvement after removing the first index
+
+Even indices already have $G_{n,k}>1$, and right endpoints have $G_{n,k}=k+1$. For an interior odd index $k\ge5$, keep $h=(k+3)/2\ge4$, $B=\binom{h+1}{3}$ and put $W=h(e+k)+Be$. The first two terms in the run formula give $L\ge W/(e+k)$. We have $(h+1)^2-4k=(h-3)^2+4>0$ and $B\ge2h+2$. The latter holds at $h=4$ and its left side increases by $\binom{h+1}{2}$ when $h$ increases by one. Consequently
+
+$$
+2W-(h+1)(5e+k)=(2B-3h-5)e+(h-1)k\ge0.
+$$
+
+Squaring and using
+
+$$
+(5e+k)^2(e+25k)-25(e+k)^3
+=560e^2k+176ek^2\ge0
+$$
+
+gives $L^2\ge 25k(e+k)/(e+25k)$. Since $e(e+k+1)<(e+1)(e+k)$, we obtain
+
+$$
+L^2>\frac{25k\,e(e+k+1)}{(e+1)(e+1+25k)}.
+$$
+
+Substitution in the preceding bound on $R$ gives $R<(25k+1)/[25(k+1)]$, or $G_{n,k}>24/25>61/64$. Thus among $k\ge2$, only the third column can approach $61/64$.
+
+It remains to treat $k=3$, whose support starts at $n=6$. Put $t=n-6\ge0$ and abbreviate $b_j=b_{n,j}$. Substituting $j=2,3,4$ into the binomial sum and collecting powers of $t$ gives
+
+$$
+\begin{aligned}
+3(195b_3^2-256b_2b_4)
+={}&2440t^5+16689t^4+38416t^3\\
+&+38718t^2+24424t+5265>0 .
+\end{aligned}
+$$
+
+Thus $G_{n,3}>61/64$ for every $n\ge6$. The leading coefficients of $b_2,b_3,b_4$ in degrees $2,3,4$ are $5/2$, $8/6$, $13/24$ respectively, obtained by summing the tiling coefficients and dividing by $j!$. Hence
+
+$$
+\lim_{n\to\infty}G_{n,3}
+=4\left(1-\frac{(5/2)(13/24)}{(8/6)^2}\right)=\frac{61}{64}.
+$$
 
 ## Why the constant cannot be increased
 

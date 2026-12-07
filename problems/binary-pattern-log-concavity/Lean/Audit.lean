@@ -12,3 +12,7 @@ import Patterns
 #print axioms Patterns.wordCount_larger_constant_fails
 #print axioms Patterns.wordCount_uniform_constant_iff
 #print axioms Patterns.ronova_theorem
+#print axioms Patterns.wordCount_third_bound
+#print axioms Patterns.wordCount_tail_bound
+#print axioms Patterns.wordCount_tail_larger_constant_fails
+#print axioms Patterns.wordCount_tail_uniform_constant_iff

@@ -1,20 +1,21 @@
 cff-version: 1.2.0
 message: "Please cite the version tag or commit used."
-title: "The optimal uniform constant for log-concavity of binary pattern counts"
+title: "Sharp uniform log-concavity bounds for binary pattern counts"
 authors:
   - name: "sunke251127-debug"
     website: "https://github.com/sunke251127-debug"
 repository-code: "https://github.com/sunke251127-debug/solved-math-problems"
-version: "0.3.2"
+version: "0.3.3"
 date-released: "2026-12-07"
 abstract: >-
   For length-n binary words ending in 1, group words by their total number
   of occurrences of 10 and 011. The scaled log-concavity gap is strictly
-  greater than 8/9 at every positive index in the support, exceeds 1 at
-  positive even indices, and tends to 8/9 in the first positive column.
-  The main proof uses a weighted Cassini inequality and Newton's inequalities.
-  The repository includes its Lean formalization and a second derivation
-  using the earlier tiling recursion.
+  greater than 8/9 at all positive indices in the support. After excluding
+  the first positive index, it exceeds 61/64 at every remaining index.
+  The two bounds are sharp as the word length grows at k=1 and k=3,
+  respectively. At positive even indices the gap exceeds 1. The proof
+  combines Newton's inequalities with a weighted Cassini estimate derived
+  from an earlier sign-change argument. The repository includes Lean proofs.
 keywords:
   - combinatorics
   - formal-verification
@@ -23,6 +24,18 @@ keywords:
   - pattern avoidance
 
 references:
+  - type: unpublished
+    authors:
+      - family-names: Johnson
+        given-names: Oliver
+      - family-names: Kontoyiannis
+        given-names: Ioannis
+      - family-names: Madiman
+        given-names: Mokshay
+    title: "On the entropy and log-concavity of compound Poisson measures"
+    year: 2008
+    doi: "10.48550/arXiv.0805.4112"
+    url: "https://arxiv.org/abs/0805.4112v1"
   - type: article
     authors:
       - family-names: Elizalde

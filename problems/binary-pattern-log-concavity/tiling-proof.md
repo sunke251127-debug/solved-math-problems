@@ -1,4 +1,4 @@
-# A second proof of the sharp 8/9 bound by tiling recursion
+# Sharp log-concavity bounds by tiling recursion
 
 Let $b_{n,k}$ count length-$n$ binary words ending in $1$ with $k$ occurrences of $10$ and $011$ in total, allowing overlaps. Write $d_n=\lfloor(2n-2)/3\rfloor$. For $1\le k\le d_n$ put
 
@@ -6,7 +6,7 @@ $$
 R=\frac{b_{n,k-1}b_{n,k+1}}{b_{n,k}^2},\qquad G_{n,k}=(k+1)(1-R).
 $$
 
-We prove $G_{n,k}>8/9$ at every such index and $G_{n,k}>1$ at even indices. The 1 December 2026 FlareZ123/sniper manuscript gives the tiling recursion and the row inequalities (R) and (N), and uses them to prove strict log-concavity. The derivation below adds a factor $c$ to the neighboring product throughout the recursion. The repository's Lean proof follows the separate weighted Cassini argument in the main text. [Earlier tiling proof, §§1–2](https://github.com/FlareZ123/sniper/blob/76f7a25d8d44fad282408a9b6483424069c1fff0/problems/erz-big-descents/im-results/exceptional-lc-tiling-agent14.md) · [Weighted Cassini proof](proof.en.md) · [Lean theorem](Lean/Patterns/Optimal.lean)
+We prove $G_{n,k}>8/9$ at every such index, $G_{n,k}>61/64$ for $k\ge2$ and $G_{n,k}>1$ at even indices. The 1 December 2026 FlareZ123/sniper manuscript gives the tiling recursion and the row inequalities (R) and (N), and uses them to prove strict log-concavity. The derivation below adds a factor $c$ to the neighboring product throughout the recursion. The repository's Lean proof follows the separate weighted Cassini argument in the main text. [Earlier tiling proof, §§1–2](https://github.com/FlareZ123/sniper/blob/76f7a25d8d44fad282408a9b6483424069c1fff0/problems/erz-big-descents/im-results/exceptional-lc-tiling-agent14.md) · [Weighted Cassini proof](proof.en.md) · [Lean theorem](Lean/Patterns/Optimal.lean)
 
 ## Two comparisons from the tiling array
 
@@ -100,4 +100,16 @@ $$
 
 The strict comparison follows from $(k+d-1)(d+1)>(k+d)(d-1)$ and $9k+d-1<9k+d$. Thus $G_{n,k}>8/9$ for odd interior indices as well.
 
-At $k=d_n\ge1$ the right neighbor is zero, giving $G_{n,k}=k+1$. The limit $G_{n,1}\to8/9$ rules out every larger uniform constant. [Endpoint calculation](proof.en.md#why-the-constant-cannot-be-increased)
+For odd $k\ge5$, the stronger bound follows from the same two terms. Here $a\ge4$ and $B=\binom{a+1}{3}\ge2k$ since $6(B-2k)=(a-4)(a^2+4a-9)\ge0$. Hence $f\ge a+Bq\ge\sqrt{k}(1+4q)$, using $a\ge\sqrt{k}$ and $2k\ge4\sqrt{k}$. The identity
+
+$$
+(1+4q)^2(64-61q)-64=q[11+(1-q)(976q+440)]\ge0
+$$
+
+gives $f^2\ge64k(k+d-1)/(64k+3(d-1))$. As above $(k+d-1)(d+1)>(k+d)(d-1)$, so
+
+$$
+f^2>\frac{64k(k+d)(d-1)}{(d+1)(3d+64k)}.
+$$
+
+Inserting this in the recursion bound on $R$ gives $G_{n,k}>61/64$. At $k=3$ the exact coefficient expansion in the main proof gives $195b_{n,3}^2-256b_{n,2}b_{n,4}>0$ for all $n\ge6$, which is the same strict inequality. At $k=d_n\ge1$ the right neighbor is zero, giving $G_{n,k}=k+1$. Finally, the limits in the columns $k=1$ and $k=3$ prove sharpness on the two ranges. [Column $k=3$](proof.en.md#the-sharp-improvement-after-removing-the-first-index) · [Column $k=1$](proof.en.md#why-the-constant-cannot-be-increased)
