@@ -14,7 +14,7 @@ $$
 
 例如，取 $r=1$ 时得到 $8/9$，取 $r=2,3$ 时得到 $61/64$，取 $r=4,5$ 时得到 $1-5/F_8^2=436/441$。三组截断的极值列分别为 $k=1,3,5$。
 
-**证明的贡献。** 先行稿的固定列公式给出各截断的常数上限。本版解析证明给出所有有限长度的严格下界。对奇数 $k$，牛顿不等式与带权 Cassini 估计把问题归结为一个铺砖加权和的下界。结合正偶数下标的 $G_{n,k}>1$ 和奇数列下界的严格递增性，即得通式。Lean 已验证 $8/9$、$61/64$ 以及偶数下标加强界。[解析证明](main-theorem.md#all-cutoffs) · [先行固定列公式](https://github.com/FlareZ123/sniper/blob/3d562aaa807a0b89c119c58796b32be65540994b/problems/erz-big-descents/im-results/exceptional-lc-agent4.md#lower-edge) · [Lean 定理](Lean/Patterns/Optimal.lean)
+**证明的贡献。** 先行稿的固定列公式给出各截断的常数上限。本版解析证明给出所有有限长度的严格下界。对奇数 $k$，牛顿不等式与带权 Cassini 估计把问题归结为一个铺砖加权和的下界。结合正偶数下标的 $G_{n,k}>1$ 和奇数列下界的严格递增性，即得通式。Lean 从原始串计数证明了全部正整数截断的严格下界和最优性。[解析证明](main-theorem.md#all-cutoffs) · [先行固定列公式](https://github.com/FlareZ123/sniper/blob/3d562aaa807a0b89c119c58796b32be65540994b/problems/erz-big-descents/im-results/exceptional-lc-agent4.md#lower-edge) · [Lean 截断定理](Lean/Patterns/CutoffOptimal.lean)
 
 $8/9$ 的常数上限可由 Elizalde、Rivera Jr. 与 Zhuang 在 2024 年的生成函数推出。Zeng 在 2026 年 9 月给出按事件位置条件化的不等式。FlareZ123/sniper 在 12 月 1 日给出各长度的普通严格对数凹性。主定理页逐项对照了这些结论和本文的定量加强。[原生成函数](https://arxiv.org/html/2408.15111v1#S3.SS3) · [Zeng 的条件不等式](https://github.com/ArtificialZeng/AI-Has-Taste/blob/f3ae144b74f238f22c2b84b5283cb14ce912fd33/reproducible_source_code/BigWIN2/BW2-PR20260914-bigdescent_logconcavity/source/manuscript/main.tex) · [先行严格对数凹证明](https://github.com/FlareZ123/sniper/blob/76f7a25d8d44fad282408a9b6483424069c1fff0/problems/erz-big-descents/im-results/exceptional-lc-tiling-agent14.md)
 
@@ -28,7 +28,8 @@ $8/9$ 的常数上限可由 Elizalde、Rivera Jr. 与 Zhuang 在 2024 年的生�
 | --- | --- |
 | [中文主定理](main-theorem.md#all-cutoffs) · [English proof](proof.en.md#all-cutoffs) · [求解记录](求解记录.md) | 任意截断的最佳常数与唯一极值列，以及游程计数、二阶子式和带权 Cassini 估计 |
 | [计数定义](Lean/Patterns/WordModel.lean) · [下界](Lean/Patterns/OptimalBound.lean) · [最优性上界](Lean/Patterns/SharpWitness.lean) · [第三列与 $61/64$ 的最优性](Lean/Patterns/ThirdColumn.lean) · [统一常数的 Lean 证明](Lean/Patterns/Optimal.lean) | 从逐位计数证明 $8/9$ 与 $61/64$ 的下界，并刻画两个范围内所有可行的实常数 |
-| [分布的其他性质](Lean/Patterns.lean) · [公理审计](Lean/Audit.lean) | 正支撑、严格与取等的完整范围，以及十六个公开声明的公理依赖（含原定理名） |
+| [任意截断](Lean/Patterns/CutoffOptimal.lean) · [固定列极限](Lean/Patterns/CutoffLimit.lean) | 有限长度严格界、奇数列极限及实数下确界 |
+| [分布的其他性质](Lean/Patterns.lean) · [公理审计](Lean/Audit.lean) | 正支撑、严格与取等的完整范围，以及原有定理和新增截断定理的逐项公理依赖 |
 | [整数验证程序](verify.py) | 用字符串枚举、显式公式和递推交叉复核，并逐点检查斐波那契通式 |
 
 ## 复算
@@ -39,9 +40,10 @@ $8/9$ 的常数上限可由 Elizalde、Rivera Jr. 与 Zhuang 在 2024 年的生�
 python verify.py --max-n 200
 python verify.py
 cd Lean
-lake exe cache get Mathlib.Data.Nat.Choose.Sum Mathlib.Tactic.Positivity Mathlib.Tactic.FieldSimp Mathlib.Tactic.LinearCombination Mathlib.Data.Rat.Cast.Order Mathlib.Data.Real.Archimedean Mathlib.Algebra.Polynomial.Eval.Degree Mathlib.Data.Finset.Max
+lake exe cache get $(awk '/^import Mathlib\./ {print $2}' Patterns/*.lean | sort -u)
 lake build
 lake env lean Audit.lean
+lake env lean CutoffTest.lean
 ```
 
 Python 默认枚举到 $n=15$，把显式公式与递推核对到 $n=80$。每个正支撑下标 $k$ 取该处最强的截断 $r=k$，以整数交叉相乘验证 $G_{n,k}>C_k$。截至 $n=200$ 共有 13,200 个这样的 $(n,k)$，默认上限 $n=1000$ 共有 332,667 个。后一次核对还包括 167,833 个支撑外等号、166,167 个正偶数下标的加强界，以及 331,669 个 $k\ge2$ 的 $61/64$ 不等式。

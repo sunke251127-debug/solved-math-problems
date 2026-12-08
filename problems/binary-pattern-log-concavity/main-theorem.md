@@ -22,7 +22,7 @@ $$
 | $2,3$ | $3$ | $1-3/F_6^2=61/64$ |
 | $4,5$ | $5$ | $1-5/F_8^2=436/441$ |
 
-固定列的极限可由先行稿的 Fibonacci 首项公式直接计算。下面证明全体有限参数的严格下界。任意截断的通式在本版给出解析证明。现有 Lean 工程已验证全域 $8/9$、去掉第一列后的 $61/64$ 及正偶数下标的加强界。[先行稿的固定列公式](https://github.com/FlareZ123/sniper/blob/3d562aaa807a0b89c119c58796b32be65540994b/problems/erz-big-descents/im-results/exceptional-lc-agent4.md#lower-edge) · [Lean 定理](Lean/Patterns/Optimal.lean)
+固定列的极限可由先行稿的 Fibonacci 首项公式直接计算。下面证明全体有限参数的严格下界。v0.3.4 给出了任意截断的解析证明。当前 Lean 工程已从二进制串计数证明该严格下界、首个奇数列的极限和全体合法参数上的下确界。[先行稿的固定列公式](https://github.com/FlareZ123/sniper/blob/3d562aaa807a0b89c119c58796b32be65540994b/problems/erz-big-descents/im-results/exceptional-lc-agent4.md#lower-edge) · [Lean 截断定理](Lean/Patterns/CutoffOptimal.lean)
 
 <a id="all-cutoffs"></a>
 
@@ -199,6 +199,11 @@ $$
 
 | Lean 定理 | 数学陈述 |
 | --- | --- |
+| [`wordCount_cutoff_bound`](Lean/Patterns/CutoffOptimal.lean) | 所有 $r\le k\le d_n$ 上的有限长度严格界 $G_{n,k}>C_r$ |
+| [`wordCount_fixedColumn_leading`](Lean/Patterns/CutoffLimit.lean) | 对任意固定 $k$，有 $b_{n,k}/n^k\to F_{k+3}/k!$ |
+| [`wordCount_cutoff_tendsto`](Lean/Patterns/CutoffOptimal.lean) | 固定首个奇数列 $j$，有 $G_{n,j}\to C_r$ |
+| [`wordCount_cutoff_sInf`](Lean/Patterns/CutoffOptimal.lean) | 所有合法参数的缩放差在实数中的下确界等于 $C_r$ |
+| [`wordCount_cutoff_extremizing_sequence`](Lean/Patterns/CutoffExtremizers.lean) | 合法参数序列逼近 $C_r$ 当且仅当最终固定在列 $j$ 且串长趋于无穷 |
 | [`Patterns.ronova_theorem`](Lean/Patterns/Optimal.lean) | 对所有合法 $n,k$ 都成立的实常数 $C$ 恰为 $C\le8/9$ |
 | [`wordCount_optimal_bound`](Lean/Patterns/OptimalBound.lean) | 整数形式 $9(k+1)b_{n,k-1}b_{n,k+1}<(9k+1)b_{n,k}^2$ |
 | [`wordCount_even_gap`](Lean/Patterns/OptimalBound.lean) | 正偶数下标（含支撑右端点）满足 $(k+1)b_{n,k-1}b_{n,k+1}<k b_{n,k}^2$ |

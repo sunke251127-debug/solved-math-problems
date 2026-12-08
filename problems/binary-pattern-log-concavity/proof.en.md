@@ -28,7 +28,7 @@ Every finite admissible pair satisfies $G_{n,k}>C_r$, and $G_{n,j}\to C_r$ as $n
 
 The finite-length proof compares neighboring entries in a two-parameter array by Newton's inequalities and a weighted Cassini inequality. At odd $k$ it bounds the gap strictly above its own fixed-column limit. At even $k$ the gap exceeds $1$. [Proof for arbitrary cutoffs](#proof-for-arbitrary-cutoffs)
 
-The Lean development verifies the $8/9$ result for $r=1$, the $61/64$ result for $r=2$ and the stronger bound at all even positive indices, starting from pattern occurrences in the word. The argument for general $r$ is an analytic proof. [Word-count model](Lean/Patterns/WordModel.lean) · [Uniform bounds](Lean/Patterns/OptimalBound.lean) · [Sharpness at $k=1$](Lean/Patterns/SharpWitness.lean) · [Sharpness at $k=3$](Lean/Patterns/ThirdColumn.lean) · [Formalized optimal constants](Lean/Patterns/Optimal.lean)
+Starting from pattern occurrences in the word, Lean proves the finite strict bound for every positive cutoff, the limit in its first odd column and the infimum over all supported pairs. The earlier $8/9$, $61/64$ and even-column theorems are also available. [Word-count model](Lean/Patterns/WordModel.lean) · [Uniform bounds](Lean/Patterns/OptimalBound.lean) · [Sharpness at $k=1$](Lean/Patterns/SharpWitness.lean) · [Sharpness at $k=3$](Lean/Patterns/ThirdColumn.lean) · [Fixed-column asymptotic](Lean/Patterns/CutoffLimit.lean) · [Formalized cutoff theorem](Lean/Patterns/CutoffOptimal.lean)
 
 ## Relation to earlier work
 
