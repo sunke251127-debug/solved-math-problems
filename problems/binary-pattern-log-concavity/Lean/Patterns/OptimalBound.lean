@@ -6,7 +6,7 @@ import Patterns.ThirdColumn
 
 namespace Patterns
 
-private theorem weighted_diagonal_product {x l u a b v w t k e : ℕ}
+theorem weighted_diagonal_product {x l u a b v w t k e : ℕ}
     (hu : 0 < u) (ha : l*u ≤ a*v) (hb : u*x ≤ b*w)
     (hhor : a*b ≤ u^2+t) (hver : v*w*(k+1)*(e+1) ≤ u^2*k*e) :
     l*x*(k+1)*(e+1) ≤ (u^2+t)*k*e := by
@@ -62,7 +62,7 @@ private theorem odd_coefficient {h k B : ℕ} (e : ℕ)
     _ ≤ _ := Nat.mul_le_mul_right _ (Nat.pow_le_pow_left hw _)
 
 /-- The first two nonzero tiling weights on an odd row control the Cassini error. -/
-private theorem odd_weight_bound {n h k e D slack : ℕ} (hh : 2 ≤ h) (hk : 0 < k)
+theorem odd_weight_bound {n h k e D slack : ℕ} (hh : 2 ≤ h) (hk : 0 < k)
     (hr : k+3=2*h) (he : e+k+h=n) (hepos : 0 < e)
     (hpoly : D*k*(e+k)^3 ≤ (h*(e+k)+(h+1).choose 3*e)^2*slack) :
     D*k*e*((n-(h-1)).choose k*(n-h).choose k) ≤ (M n (k+2) k)^2*slack := by

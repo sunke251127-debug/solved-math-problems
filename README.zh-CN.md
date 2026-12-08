@@ -22,7 +22,7 @@ $$
 
 ## 证明与形式化
 
-证明把计数写成一个二项系数数组的对角线。牛顿不等式估计同一行上相邻系数的变化。带权 Cassini 不等式控制另一方向，并解释偶数下标为什么能得到更强的界。Lean 从逐位计数的定义验证了 $8/9$、$61/64$ 两个锐界和偶数下标加强界。任意截断通式由解析证明给出，并以精确整数逐点核对了 $n\le200$ 的 13,200 个正支撑下标及 $n\le1000$ 的 332,667 个正支撑下标。铺砖附证从先行递推给出此前两个锐界的另一证明。[中文证明](problems/binary-pattern-log-concavity/main-theorem.md) · [铺砖附证](problems/binary-pattern-log-concavity/tiling-proof.md) · [Lean 定理](problems/binary-pattern-log-concavity/Lean/Patterns/Optimal.lean) · [论文 PDF](https://github.com/sunke251127-debug/solved-math-problems/releases/download/v0.3.4/binary-pattern-log-concavity.pdf)
+证明把计数写成一个二项系数数组的对角线。牛顿不等式估计同一行上相邻系数的变化。带权 Cassini 不等式控制另一方向，并解释偶数下标为什么能得到更强的界。Lean 从逐位计数的定义证明了任意正整数截断的严格下界、首个保留奇数列的极限及所有合法参数上的下确界。配套程序以精确整数逐点核对了 $n\le200$ 的 13,200 个正支撑下标及 $n\le1000$ 的 332,667 个正支撑下标。铺砖附证从先行递推给出此前两个锐界的另一证明。[中文证明](problems/binary-pattern-log-concavity/main-theorem.md) · [铺砖附证](problems/binary-pattern-log-concavity/tiling-proof.md) · [Lean 截断定理](problems/binary-pattern-log-concavity/Lean/Patterns/CutoffOptimal.lean) · [论文 PDF](https://github.com/sunke251127-debug/solved-math-problems/releases/download/v0.3.4/binary-pattern-log-concavity.pdf)
 
 带权 Cassini 引理可由 Johnson、Kontoyiannis、Madiman 于 2008 年证明的系数变号性质与经典 Cassini 恒等式推出。本文用它控制奇数下标处的对数凹差。 [2008 年原文，式 (32) 与引理 4.3](https://arxiv.org/pdf/0805.4112v1#page=19)
 
