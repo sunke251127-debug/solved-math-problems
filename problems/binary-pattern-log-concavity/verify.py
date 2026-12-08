@@ -28,6 +28,41 @@ def literal_counts(n):
     return counts
 
 
+def word_rows(limit):
+    """Append one bit, retaining the suffix needed to detect 10 and 011."""
+    ends_zero = [1, 0]
+    ends_zero_one = [0, 0]
+    other_ends_one = [1, 0]
+    for _ in range(limit):
+        ends_one = [a + b for a, b in zip(ends_zero_one, other_ends_one)]
+        yield ends_one
+        next_zero = ends_zero + [0]
+        next_other_one = other_ends_one + [0]
+        for k, count in enumerate(ends_one):
+            next_zero[k + 1] += count  # Appending 0 completes 10.
+            next_other_one[k + 1] += ends_zero_one[k]  # Appending 1 completes 011.
+        ends_zero_one = ends_zero + [0]
+        ends_zero, other_ends_one = next_zero, next_other_one
+
+
+def truncation_bounds(max_index):
+    """Return the numerator and denominator of the sharp bound for each cutoff."""
+    fib = [0, 1]
+    while len(fib) <= max_index + 4:
+        fib.append(fib[-1] + fib[-2])
+    bounds = {}
+    for r in range(1, max_index + 1):
+        j = r if r % 2 else r + 1
+        denominator = fib[j + 3] ** 2
+        numerator = denominator - j
+        if r > 1:
+            prev_numerator, prev_denominator = bounds[r - 1]
+            increase = numerator * prev_denominator - prev_numerator * denominator
+            assert increase >= 0 and (increase == 0) == (r % 2 == 1), ("cutoff ordering", r)
+        bounds[r] = numerator, denominator
+    return bounds
+
+
 def recurrence_rows(limit):
     older, previous, current = [1], [2], [2, 2]
     yield from (older, previous, current)[:limit]
@@ -48,6 +83,11 @@ def recurrence_rows(limit):
 
 
 def check_rows(limit):
+    bounds = truncation_bounds(max(5, (2 * limit - 2) // 3))
+    assert bounds[1] == (8, 9)
+    assert bounds[2] == bounds[3] == (61, 64)
+    assert bounds[4] == bounds[5] == (436, 441)
+    bit_counts = word_rows(min(limit, 200))
     quantitative_cases = 0
     tail_cases = 0
     even_cases = 0
@@ -57,11 +97,16 @@ def check_rows(limit):
         assert len(row) == degree + 1, ("support", n)
         assert all(x > 0 for x in row) and sum(row) == 2 ** (n - 1), n
         padded = row + [0] * (n + 1 - len(row))
+        if n <= 200:
+            assert next(bit_counts) == padded, ("bit recurrence", n)
         for k in range(1, n + 1):
             center_sq = padded[k] ** 2
             right = padded[k + 1] if k < n else 0
             gap = center_sq - padded[k - 1] * right
             if k <= degree:
+                # Every cutoff r <= k has a bound at most the one at r = k.
+                numerator, denominator = bounds[k]
+                assert denominator * (k + 1) * gap > numerator * center_sq, ("cutoff bound", n, k)
                 assert 9 * (k + 1) * gap > 8 * center_sq, ("optimal bound", n, k)
                 quantitative_cases += 1
                 if k >= 2:
@@ -91,7 +136,9 @@ def check_rows(limit):
                            + 38718 * t**2 + 24424 * t + 5265)
             assert residual == certificate, ("third-column certificate", n)
     print(f"Literal word counts through n={min(15, limit)}")
+    print(f"Bit-by-bit counts through n={min(200, limit)}")
     print(f"Single-sum formula through n={min(80, limit)}")
+    print(f"All Fibonacci cutoff bounds through n={limit}: {quantitative_cases} positive-support cases")
     print(f"Sharp 8/9 bound through n={limit}: {quantitative_cases} positive-support cases")
     print(f"Sharp 61/64 bound through n={limit}: {tail_cases} cases with k >= 2")
     print(f"Stronger even-index bound through n={limit}: {even_cases} cases")

@@ -1,4 +1,4 @@
-# Sharp log-concavity bounds for 10 and 011 in binary words
+# Sharp log-concavity constants for every truncation of the binary pattern counts
 
 Let $b_{n,k}$ count binary words of length $n$ ending in $1$ that contain a total of $k$ occurrences of $10$ and $011$. Each starting position is counted, including overlapping occurrences. For example, $1011$ contains one occurrence of each pattern. We extend each row by zeros beyond its support.
 
@@ -11,25 +11,32 @@ G_{n,k}=(k+1)\frac{\Delta_{n,k}}{b_{n,k}^2},
 \qquad \Delta_{n,k}=b_{n,k}^2-b_{n,k-1}b_{n,k+1}.
 $$
 
-**Theorem.** For every length $n\ge1$, the following bounds hold on the support.
+**Theorem.** Fix an integer $r\ge1$ and let $j$ be the smallest odd integer at least $r$. Write $F_0=0$, $F_1=1$ and $F_{m+2}=F_{m+1}+F_m$. Then
 
-| Indices | Strict lower bound | Sharpness as $n\to\infty$ |
+$$
+C_r=\inf_{\substack{n\ge1\\r\le k\le d_n}}G_{n,k}
+=1-\frac{j}{F_{j+3}^2}.
+$$
+
+Every finite admissible pair satisfies $G_{n,k}>C_r$, and $G_{n,j}\to C_r$ as $n\to\infty$. Any sequence of admissible pairs for which the gaps tend to $C_r$ must eventually have $k=j$ and must have $n\to\infty$.
+
+| Cutoff $r$ | Extremal column $j$ | Best uniform constant $C_r$ |
 | --- | --- | --- |
-| $1\le k\le d_n$ | $G_{n,k}>8/9$ | $G_{n,1}\to8/9$ |
-| $2\le k\le d_n$ | $G_{n,k}>61/64$ | $G_{n,3}\to61/64$ |
-| Even $k\ge2$ | $G_{n,k}>1$ | Fixed even columns have limit $1+k/F_{k+3}^{\,2}$, which tends to $1$ as the even index grows. |
+| $1$ | $1$ | $1-1/F_4^2=8/9$ |
+| $2$ or $3$ | $3$ | $1-3/F_6^2=61/64$ |
+| $4$ or $5$ | $5$ | $1-5/F_8^2=436/441$ |
 
-The first two constants are therefore the exact infima over their respective ranges. Removing the first positive index raises the best uniform constant from $8/9$ to $61/64$.
+The finite-length proof compares neighboring entries in a two-parameter array by Newton's inequalities and a weighted Cassini inequality. At odd $k$ it bounds the gap strictly above its own fixed-column limit. At even $k$ the gap exceeds $1$. [Proof for arbitrary cutoffs](#proof-for-arbitrary-cutoffs)
 
-The proof controls the diagonal of a two-parameter array. Newton's inequalities bound the change along a row. A weighted Cassini inequality bounds the change between rows and identifies the sign that distinguishes odd and even $k$. The Lean development starts with literal pattern occurrences in words, proves both strict uniform lower bounds, and uses the columns $k=1$ and $k=3$ to rule out larger constants on the respective domains. [Word-count model](Lean/Patterns/WordModel.lean) · [Uniform bound](Lean/Patterns/OptimalBound.lean) · [Sharpness at $k=1$](Lean/Patterns/SharpWitness.lean) · [Sharpness at $k=3$](Lean/Patterns/ThirdColumn.lean) · [Ronova theorem](Lean/Patterns/Optimal.lean)
+The Lean development verifies the $8/9$ result for $r=1$, the $61/64$ result for $r=2$ and the stronger bound at all even positive indices, starting from pattern occurrences in the word. The argument for general $r$ is an analytic proof. [Word-count model](Lean/Patterns/WordModel.lean) · [Uniform bounds](Lean/Patterns/OptimalBound.lean) · [Sharpness at $k=1$](Lean/Patterns/SharpWitness.lean) · [Sharpness at $k=3$](Lean/Patterns/ThirdColumn.lean) · [Formalized optimal constants](Lean/Patterns/Optimal.lean)
 
 ## Relation to earlier work
 
-Elizalde, Rivera Jr. and Zhuang introduced the word model and gave its bivariate generating function in their 2024 preprint. Its fixed-column coefficients already determine both limits in the table, and hence upper bounds on the two best constants. The finite-length inequalities require bounds uniform in the moving index $k$. [2024 preprint, Theorem 3.5 and Lemma 3.6](https://arxiv.org/html/2408.15111v1#S3.SS3)
+Elizalde, Rivera Jr. and Zhuang introduced the word model and gave its bivariate generating function in their 2024 preprint. Its generating function determines the coefficients in each fixed column, and their leading terms give upper bounds on the best constants. The finite-length inequalities require bounds uniform in the moving index $k$. [2024 preprint, Theorem 3.5 and Lemma 3.6](https://arxiv.org/html/2408.15111v1#S3.SS3)
 
 In September 2026 Xiaojian Zeng proved conditional inequalities for the same events by fixing all but at most four event indicators, with an extension to separated blocks. The sharp factor $2$ in the two-free-position inequality concerns words with prescribed event sets. The coefficients $b_{n,k}$ here sum over all event sets of size $k$. [Zeng, *Conditional Schur positivity for binary-word events with at most four free positions*](https://github.com/ArtificialZeng/AI-Has-Taste/blob/f3ae144b74f238f22c2b84b5283cb14ce912fd33/reproducible_source_code/BigWIN2/BW2-PR20260914-bigdescent_logconcavity/source/manuscript/main.tex)
 
-On 1 December 2026, the FlareZ123/sniper project gave the positive support, the binomial sum used below, and an all-length proof of ordinary strict log-concavity. Its proof uses adjacent-row comparison and Newton's inequalities. In our reading, the companion uniform asymptotic estimate and edge formulas together imply the $8/9$ bound for all sufficiently large $n$. The same argument yields the eventual $61/64$ bound for $k\ge2$ once the old binomial formula is expanded at $k=3$ to determine the direction of convergence. Our second proof retains the Newton factor in the negative cross products of the earlier tiling recursion. The contribution established here is the pair of sharp inequalities for **every finite length** and every index in the specified range, including the improvement after omitting $k=1$. We found no earlier statement of either full inequality in the public sources located through 7 December 2026. [Second proof via a scaled tiling recursion](tiling-proof.md) · [All-length proof, (R), (N), (1)–(2) and §4](https://github.com/FlareZ123/sniper/blob/76f7a25d8d44fad282408a9b6483424069c1fff0/problems/erz-big-descents/im-results/exceptional-lc-tiling-agent14.md) · [Uniform estimate (9)](https://github.com/FlareZ123/sniper/blob/8dd85ec1696a6860856434f0ff2d1d095d57f20c/problems/erz-big-descents/im-results/exceptional-eventual-lc-agent4.md) · [Edge formulas](https://github.com/FlareZ123/sniper/blob/3d562aaa807a0b89c119c58796b32be65540994b/problems/erz-big-descents/im-results/exceptional-lc-agent4.md)
+On 1 December 2026, the FlareZ123/sniper project gave the positive support, the binomial sum used below, and an all-length proof of ordinary strict log-concavity. Its proof uses adjacent-row comparison and Newton's inequalities. In our reading, the companion uniform asymptotic estimate and edge formulas together imply the $8/9$ bound for all sufficiently large $n$. The same argument yields the eventual $61/64$ bound for $k\ge2$ once the old binomial formula is expanded at $k=3$ to determine the direction of convergence. Our second proof retains the Newton factor in the negative cross products of the earlier tiling recursion. The fixed-column leading terms and their Cassini calculation in the endpoint paper give all the limiting values used here. This paper proves the matching strict inequality at every finite length for each odd column and obtains the optimum for every cutoff. [Second proof via a scaled tiling recursion](tiling-proof.md) · [All-length proof, (R), (N), (1)–(2) and §4](https://github.com/FlareZ123/sniper/blob/76f7a25d8d44fad282408a9b6483424069c1fff0/problems/erz-big-descents/im-results/exceptional-lc-tiling-agent14.md) · [Uniform estimate (9)](https://github.com/FlareZ123/sniper/blob/8dd85ec1696a6860856434f0ff2d1d095d57f20c/problems/erz-big-descents/im-results/exceptional-eventual-lc-agent4.md) · [Edge formulas](https://github.com/FlareZ123/sniper/blob/3d562aaa807a0b89c119c58796b32be65540994b/problems/erz-big-descents/im-results/exceptional-lc-agent4.md)
 
 ## Corollary for big descents
 
@@ -117,13 +124,59 @@ $$
 
 Both factors are nonnegative increasing convex functions throughout this interval, with denominators at least one. Their product is convex. Thus the even convex function $R(x)+R(-x)$ is nondecreasing as $|x|$ grows. Outside the interval $c_{ij}\le0$ directly. All positive coefficients therefore lie closer to the center than all negative coefficients. Log-concavity and interval support give $a_{i-1}a_{j+1}\le a_i a_j$ for $1\le i\le j$. The largest weights on this antidiagonal are consequently at its center. Weighting the zero-sum coefficients by $a_i a_j$ gives a nonnegative sum, since every positive coefficient receives at least as much weight as every negative coefficient. Summing over $L$ proves the lemma.
 
-## The uniform lower bound
+## The even bound and the first two odd-row terms
 
 Take $a_m=\binom{n-m}{s}$. Its support is $[0,n-s]$, and $a_{m+1}/a_m=(n-m-s)/(n-m)$ is nonincreasing on adjacent positive terms. The lemma applies with $U_r=U$. Write $R=b_{n,k-1}b_{n,k+1}/b_{n,k}^2$, so $R\le HV$. For even $k$, $r=k+2$ is even and the lemma gives $H\le1$. The Newton bound yields $R\le\frac{k}{k+1}\frac{e}{e+1}<\frac{k}{k+1}$.
 
 For odd $k=2h-3$, we have $h\ge2$, $r=2h-1$ and $D=n-h=e+k$. Put $L=U/a_h$, $B=\binom{h+1}{3}$ and $q=e/(e+k)$. The terms $m=h,h+1$ have respective tiling coefficients $h,B$. Since $a_{h+1}/a_h=q$, these two terms give $L\ge h+Bq$.
 
-We first bound this last affine function of $q$. For $h\ge2$, one has $B\ge2h-3$. Indeed, equality holds at $h=2$, and increasing $h$ by one adds $\binom{h+1}{2}\ge3$ to $B$. Thus $h+Bq\ge(h-1)(1+2q)$ at $q=0,1$ and hence throughout $[0,1]$. Using $(h-1)^2-k=(h-2)^2$ and the identity
+<a id="all-cutoffs"></a>
+
+## Proof for arbitrary cutoffs
+
+For each odd $k$ we will prove $G_{n,k}>1-k/F_{k+3}^2$. At the right endpoint $k=d_n\ge1$, $b_{n,k+1}=0$ and $G_{n,k}=k+1$. In the interior retain the notation $k=2h-3$, $e=n-h-k\ge1$ and $L=U/a_h$ from the preceding section, and write $T=F_{k+3}$ for the total number of tilings of a board of length $k+2$. The Cassini lemma gives $H\le1+(e+k+1)/[(e+1)L^2]$, since $a_{h-1}/a_h=(e+k+1)/(e+1)$. Multiplying by the Newton bound yields
+
+$$
+R\le\frac{k}{k+1}\left(\frac{e}{e+1}
+    +\frac{e(e+k+1)}{(e+1)^2L^2}\right).
+$$
+
+To make the expression in parentheses strictly less than $1+1/T^2$, it suffices to prove
+
+$$
+L^2\ge\frac{T^2(e+k)}{e+T^2}
+>\frac{T^2e(e+k+1)}{(e+1)(e+1+T^2)}.
+$$
+
+The strict comparison follows from $(e+1)(e+k)-e(e+k+1)=k>0$. To prove the first inequality, put $p=h-1=(k+1)/2$ and $A=kp$. We use $B=\binom{h+1}{3}\ge2k-2=4h-8$. This holds at $h=2,3$, and as $h$ increases from $3$ onward, $B$ increases by $\binom{h+1}{2}\ge6$. For $h\ge3$ the first two tiling counts give $T\ge h+B\ge2k+1$, and for $h=2$ one has $T=F_4=3$. Thus $T\ge2k+1$ in all cases.
+
+- If $e\le k$, then $L^2\ge h^2\ge 2k\ge e+k$, since $h^2-2k=(h-2)^2+2$.
+- If $k\le e\le 3A$, then $e/(e+k)\ge1/2$ and $L\ge h+B/2\ge(3k+1)/2$. Now $(3k+1)^2-4(k+3A)=(3k-1)(k-1)\ge0$, so $L^2\ge e+k$ in this range as well.
+- Suppose $e\ge3A$. Let $t_i=\binom{h+i}{k+2-h-i}$ count tilings with $h+i$ tiles, for $0\le i\le p$. Then $\sum_i t_i=T$ and
+
+  $$
+  L=\sum_{i=0}^{p}t_i\frac{\binom{e+k-i}{k}}{\binom{e+k}{k}}.
+  $$
+
+  The ratio is the probability that a uniformly chosen $k$-subset of $e+k$ positions avoids $i$ specified positions. The union bound gives a probability at least $1-ik/(e+k)$. Consequently $L/T\ge1-A/e\ge2/3$, so $L^2/T^2\ge1-2A/e$. Since $T^2\ge(2k+1)^2\ge6A+3k$ and $e\ge3A$, we have $e(T^2-k-2A)\ge2AT^2$. Thus $2A/e\le(T^2-k)/(e+T^2)$, as required.
+
+In the first two ranges, $e+k\ge T^2(e+k)/(e+T^2)$. This proves $R<k(1+1/T^2)/(k+1)$ and hence the strict odd-column bound.
+
+For sharpness, the fixed-column binomial sum has leading term $F_{k+3}n^k/k!$. Substituting the leading terms of three adjacent columns and using the Fibonacci Cassini identity gives
+
+$$
+\lim_{n\to\infty}G_{n,k}
+=(k+1)-k\frac{F_{k+2}F_{k+4}}{F_{k+3}^2}
+=1+(-1)^k\frac{k}{F_{k+3}^2}.
+$$
+
+Both the leading coefficient and its Cassini calculation appear in the earlier endpoint analysis. [Fixed-column calculation](https://github.com/FlareZ123/sniper/blob/3d562aaa807a0b89c119c58796b32be65540994b/problems/erz-big-descents/im-results/exceptional-lc-agent4.md#lower-edge)
+
+For odd $k\ge1$, the deficits $k/F_{k+3}^2$ strictly decrease with $k$ in steps of two, since $F_{k+5}\ge2F_{k+3}$ and $4k>k+2$. For a cutoff $r$, every odd $k>j$ therefore has $G_{n,k}>1-(j+2)/F_{j+5}^2>C_r$, uniformly in $k,n$. Every even positive $k$ satisfies $G_{n,k}>1$. Only the column $k=j$ can approach $C_r$, and its fixed-column limit does so. Within this column any bounded range of lengths has only finitely many values, each strictly above $C_r$. Thus approaching the infimum forces $n\to\infty$.
+
+## Direct proof for the first cutoff
+
+For a direct proof of the $8/9$ bound, return to $L\ge h+Bq$ with $q=e/(e+k)$. For $h\ge2$, one has $B\ge2h-3$. Indeed, equality holds at $h=2$, and increasing $h$ by one adds $\binom{h+1}{2}\ge3$ to $B$. Thus $h+Bq\ge(h-1)(1+2q)$ at $q=0,1$ and hence throughout $[0,1]$. Using $(h-1)^2-k=(h-2)^2$ and the identity
 
 $$
 (1+2q)^2(9-8q)=9+4q(1-q)(8q+7)\ge9,

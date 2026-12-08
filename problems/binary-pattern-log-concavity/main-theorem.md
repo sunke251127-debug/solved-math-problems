@@ -1,36 +1,72 @@
-# Ronova 定理 · 全支撑与排除首列后的最优统一常数
+# Ronova 定理 · 任意截断的最优统一常数
 
-设 $b_{n,k}$ 是长度为 $n\ge1$、以 1 结尾的二进制串中，模式 10 与 011 合计恰好出现 $k$ 次的串数。按起始位置计数，允许重叠。令
-
-$$
-d_n=\left\lfloor\frac{2n-2}{3}\right\rfloor,\qquad
-\Delta_{n,k}=b_{n,k}^{\,2}-b_{n,k-1}b_{n,k+1}\quad(k\ge1).
-$$
-
-恰在 $0\le k\le d_n$ 时有 $b_{n,k}>0$。
-
-**Ronova 定理。** 对任意实数 $C$，下列两个条件等价。
-
-1. 对所有 $n\ge1$ 及 $1\le k\le d_n$，都有 $\Delta_{n,k}/b_{n,k}^{\,2}>C/(k+1)$。
-2. $C\le 8/9$。
-
-特别地，对所有这些 $n,k$，都有严格不等式
+设 $b_{n,k}$ 是长度为 $n\ge1$、以 1 结尾、连续模式 10 与 011 合计恰好出现 $k$ 次的二进制串数。允许重叠。令 $d_n=\lfloor(2n-2)/3\rfloor$，正支撑为 $0\le k\le d_n$。对 $1\le k\le d_n$，记
 
 $$
-\boxed{\displaystyle \frac{\Delta_{n,k}}{b_{n,k}^{\,2}}>\frac{8}{9(k+1)}.}
+\Delta_{n,k}=b_{n,k}^2-b_{n,k-1}b_{n,k+1},\qquad
+G_{n,k}=(k+1)\frac{\Delta_{n,k}}{b_{n,k}^2}.
 $$
 
-在右端点 $k=d_n\ge1$，相对差恰为 1。在所有 $k\ge1$ 中，普通对数凹不等式恰在 $k>d_n$ 时取等号。
-
-**排除 $k=1$ 后的锐界。** 记 $G_{n,k}=(k+1)\Delta_{n,k}/b_{n,k}^2$。对每个 $n\ge1$ 和 $2\le k\le d_n$，有
+**Ronova 截断定理。** 任取正整数 $r$，设 $j$ 是不小于 $r$ 的最小奇数，$F_0=0,F_1=1$，$F_{m+2}=F_{m+1}+F_m$。对所有 $n\ge1$ 和 $r\le k\le d_n$，都有
 
 $$
-\boxed{G_{n,k}>\frac{61}{64}.}
+G_{n,k}> C_r,\qquad
+\boxed{\displaystyle C_r=1-\frac{j}{F_{j+3}^{\,2}}.}
 $$
 
-固定 $k=3$，令 $n\to\infty$，有 $G_{n,3}\to61/64$。因此删去首个正下标后，最佳统一常数从 $8/9$ 升至 $61/64$。这两个下确界都不在任何有限长度取到。[下界与最优性证明](#tail-bound)
+固定 $k=j$ 令 $n\to\infty$，即有 $G_{n,j}\to C_r$。因此 $C_r$ 是全体这些参数的下确界，也是使严格不等式处处成立的最大常数。任何逼近该下确界的参数序列最终都满足 $k=j$。在正支撑右端点 $k=d_n\ge1$ 有 $G_{n,k}=k+1$。
 
-**本文的贡献。** 两个锐界都覆盖各自范围内的每个有限长度。与其余列的统一分离说明了为什么删去 $k=1$ 后由 $k=3$ 决定最优常数。正偶数列满足 $G_{n,k}>1$，而所有奇数列 $k\ge5$ 满足 $G_{n,k}>24/25$。证明用二阶子式将对角线上的系数比拆成行、列两个因子，再以牛顿不等式和带权 Cassini 不等式分别控制。Lean 从逐位统计两个模式的定义证明了统一下界、偶指标加强界和最优性。[带权引理与对角线估计](求解记录.md) · [形式化主定理](Lean/Patterns/Optimal.lean)
+| 截断起点 $r$ | 逼近下确界的列 $j$ | 最佳统一常数 $C_r$ |
+| --- | --- | --- |
+| $1$ | $1$ | $1-1/F_4^2=8/9$ |
+| $2,3$ | $3$ | $1-3/F_6^2=61/64$ |
+| $4,5$ | $5$ | $1-5/F_8^2=436/441$ |
+
+固定列的极限可由先行稿的 Fibonacci 首项公式直接计算。下面证明全体有限参数的严格下界。任意截断的通式在本版给出解析证明。现有 Lean 工程已验证全域 $8/9$、去掉第一列后的 $61/64$ 及正偶数下标的加强界。[先行稿的固定列公式](https://github.com/FlareZ123/sniper/blob/3d562aaa807a0b89c119c58796b32be65540994b/problems/erz-big-descents/im-results/exceptional-lc-agent4.md#lower-edge) · [Lean 定理](Lean/Patterns/Optimal.lean)
+
+<a id="all-cutoffs"></a>
+
+## 任意截断的证明
+
+**奇数列的有限长度下界。** 固定正奇数 $k$。右端点由 $G_{n,k}=k+1$ 处理。以下设 $k<d_n$，记
+$h=(k+3)/2$，$e=n-h-k\ge1$，$F=F_{k+3}$，$A=k(h-1)$。
+令 $a_h=\binom{e+k}{k}$，$L=b_{n,k}/a_h$，$R=b_{n,k-1}b_{n,k+1}/b_{n,k}^2$。带权 Cassini 不等式与牛顿不等式给出
+
+$$
+R\le \frac{k}{k+1}\left(\frac{e}{e+1}+
+        \frac{e(e+k+1)}{(e+1)^2 L^2}\right).
+$$
+
+要使 $G_{n,k}>1-k/F^2$，只需括号内的量严格小于 $1+1/F^2$。为此证明
+
+$$
+L^2\ \ge\ \frac{F^2(e+k)}{e+F^2}
+\ >\ \frac{F^2 e(e+k+1)}{(e+1)(e+1+F^2)}.
+\tag{1}
+$$
+
+第二个不等号严格，因为 $(e+1)(e+k)-e(e+k+1)=k>0$，且 $e+1+F^2>e+F^2$。下面只需证第一个不等号。[游程和、带权 Cassini 与牛顿估计](求解记录.md) · [合并两项估计的推导](proof.en.md#combining-the-odd-index-estimates)
+
+铺满长为 $k+2=2h-1$ 的板，每块的长度为 1 或 2。记使用 $h+i$ 块的铺法数为 $w_i=\binom{h+i}{h-1-i}$，其中 $0\le i\le h-1$。按最后一块的长度递推可得 $\sum_i w_i=F_{k+3}=F$。前两项分别为 $w_0=h$ 和 $w_1=B=\binom{h+1}{3}$。游程公式给出
+
+$$
+L=\sum_{i=0}^{h-1} w_i
+    \frac{\binom{e+k-i}{k}}{\binom{e+k}{k}}
+\ \ge\ h+B\frac{e}{e+k}.
+\tag{2}
+$$
+
+1. **当 $e\le k$ 时，** $L^2\ge h^2\ge2k\ge e+k$，这里 $h^2-2k=(h-2)^2+2$。而 (1) 的中间量至多为 $e+k$。
+2. **当 $k\le e\le3A$ 时，** (2) 给出 $L\ge h+B/2$。要证 $B\ge2k-2=4h-8$，可在 $h=2,3$ 时直接核对，此后 $h$ 每增加 1，$B$ 增加 $\binom{h+1}{2}\ge6$。所以 $L\ge(3k+1)/2$。又因 $(3k+1)^2-4(k+3A)=(3k-1)(k-1)\ge0$，得 $L^2\ge k+3A\ge e+k$。
+3. **当 $e\ge3A$ 时，** 从 $e+k$ 个位置中等概率选取 $k$ 个，(2) 中的比值是避开 $i$ 个指定位置的概率。每个指定位置被选中的概率为 $k/(e+k)$。并集界给出比值至少为 $1-ik/(e+k)$。于是 $L\ge F(1-A/(e+k))\ge F(1-A/e)>0$，平方得 $L^2\ge F^2(1-2A/e)$。由 $F_4=3$ 及 $F_{k+4}-F_{k+3}=F_{k+2}\ge2$，有 $F\ge2k+1$。又 $(2k+1)^2-(6A+3k)=(k-1)^2$，故 $2A\le F^2/3-k$。结合 $2A\le2e/3$，可得
+   $2A(e+F^2)\le (F^2/3-k)e+2eF^2/3=(F^2-k)e$。
+   移项便有 $1-2A/e\ge(e+k)/(e+F^2)$，证毕。
+
+**从逐列下界到最优统一常数。** 对奇数列记 $c_k=1-k/F_{k+3}^2$。由 $F_{k+5}\ge2F_{k+3}$ 以及 $k+2<4k$，得 $c_{k+2}>c_k$。正偶数列已知有 $G_{n,k}>1$。因此在 $k\ge r$ 中，列 $j$ 处处严格超过 $c_j$，其余奇数列严格超过更强的下界 $c_{j+2}>c_j$，偶数列也与 $c_j$ 保持正距离。
+
+对固定的 $k$，先行稿给出 $b_{n,k}\sim F_{k+3}n^k/k!$。代入 $G_{n,k}$ 后，由 Fibonacci 数的 Cassini 恒等式得
+$\lim_{n\to\infty}G_{n,k}=1+(-1)^k k/F_{k+3}^2$。
+取 $k=j$ 即得极限 $c_j$。由于每个有限长度的值严格大于 $c_j$，且其余列有统一正距离，逼近该值只能最终固定 $k=j$ 并让 $n\to\infty$。[固定列的首项与 Cassini 计算](https://github.com/FlareZ123/sniper/blob/3d562aaa807a0b89c119c58796b32be65540994b/problems/erz-big-descents/im-results/exceptional-lc-agent4.md#lower-edge)
 
 ## 与已有工作的关系
 
@@ -38,7 +74,7 @@ $$
 
 Elizalde、Rivera Jr. 与 Zhuang 在 2024 年预印本的定理 3.5 给出生成函数，引理 3.6 建立与二进制串的双射。提取生成函数中统计变量的零次、一次和二次项，即得下节的三个显式系数，因而能推出统一常数至多为 $8/9$。Xiaojian Zeng 在 2026 年 9 月研究相同模式的出现位置，固定其余事件指示量后得到至多四个自由位置的条件对数凹性，其中两个自由位置的不等式有锐因子 $2$。[2024 年原稿，定理 3.5 与引理 3.6](https://arxiv.org/html/2408.15111v1#S3.SS3) · [Zeng 的条件不等式](https://github.com/ArtificialZeng/AI-Has-Taste/blob/f3ae144b74f238f22c2b84b5283cb14ce912fd33/reproducible_source_code/BigWIN2/BW2-PR20260914-bigdescent_logconcavity/source/manuscript/main.tex)
 
-2026 年 12 月 1 日，FlareZ123/sniper 给出了相同的游程求和式、正支撑及其内部的严格对数凹性。该稿也使用辅助行的牛顿不等式和相邻行之比的比较。本文附证在其铺砖分解中保留牛顿因子，并另估奇数下标的余项，由此重得全范围锐界。正文使用带权 Cassini 引理证明同一结论。[先行证明，第 1 至 4 节](https://github.com/FlareZ123/sniper/blob/76f7a25d8d44fad282408a9b6483424069c1fff0/problems/erz-big-descents/im-results/exceptional-lc-tiling-agent14.md) · [本文的铺砖附证](tiling-proof.md)
+2026 年 12 月 1 日，FlareZ123/sniper 给出了相同的游程求和式、正支撑及其内部的严格对数凹性。该稿也使用辅助行的牛顿不等式和相邻行之比的比较。本文的铺砖附证在其分解中保留牛顿因子，并另估奇数下标的余项，重得 $8/9$ 与 $61/64$ 的全长度锐界。正文使用带权 Cassini 引理证明同一结论。[先行证明，第 1 至 4 节](https://github.com/FlareZ123/sniper/blob/76f7a25d8d44fad282408a9b6483424069c1fff0/problems/erz-big-descents/im-results/exceptional-lc-tiling-agent14.md) · [本文的铺砖附证](tiling-proof.md)
 
 由同项目另一稿的式 (9) 和端点公式，还可推出对所有充分大的 $n$，整行都满足 $G_{n,k}>8/9$。具体地，当 $k$ 和 $d_n-k$ 同时趋于无穷时，式 (9) 给出 $\liminf G_{n,k}\ge1$。对固定 $k\ge2$，端点公式给出的极限严格大于 $8/9$。对固定的右端点距离，$G_{n,k}$ 趋于无穷。余下的 $k=1$ 由下节的显式算式处理。这是本文根据先行估计作出的推论，原稿未给出可供逐一核验的起始长度。[一致渐近式，第 3 节式 (9)](https://github.com/FlareZ123/sniper/blob/8dd85ec1696a6860856434f0ff2d1d095d57f20c/problems/erz-big-descents/im-results/exceptional-eventual-lc-agent4.md) · [两端的系数公式](https://github.com/FlareZ123/sniper/blob/3d562aaa807a0b89c119c58796b32be65540994b/problems/erz-big-descents/im-results/exceptional-lc-agent4.md)
 

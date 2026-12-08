@@ -4,19 +4,19 @@
 
 ## Ronova 定理 · 最优统一常数
 
-令 $d_n=\lfloor(2n-2)/3\rfloor$。对每个 $n\ge1$，计数的正支撑恰为 $0\le k\le d_n$。对所有 $1\le k\le d_n$，相对对数凹差满足
+令 $d_n=\lfloor(2n-2)/3\rfloor$。对每个 $n\ge1$，计数的正支撑恰为 $0\le k\le d_n$。取任意正整数 $r$，令 $j$ 为不小于 $r$ 的最小奇数，$F_m$ 为从 $F_0=0,F_1=1$ 开始的斐波那契数。对所有 $r\le k\le d_n$，归一化对数凹差满足
 
 $$
-\frac{b_{n,k}^2-b_{n,k-1}b_{n,k+1}}{b_{n,k}^2}>\frac{8}{9(k+1)}.
+G_{n,k}=(k+1)\frac{b_{n,k}^2-b_{n,k-1}b_{n,k+1}}{b_{n,k}^2}>C_r=1-\frac{j}{F_{j+3}^2}.
 $$
 
-**Ronova 定理的充要条件。** 对实数 $C$，相对差严格大于 $C/(k+1)$ 对所有上述 $n,k$ 成立，当且仅当 $C\le8/9$。给定任何实数 $C>8/9$，只要固定 $k=1$，就能找到使下界失效的 $n$。普通对数凹差恰在 $1\le k\le d_n$ 时为正，恰在 $k>d_n$ 时为零。若 $k=d_n\ge1$，相对差恰为 1。[Ronova 定理及其证明](main-theorem.md)
+每个有限长度都满足严格不等式。固定 $k=j$、让 $n$ 趋于无穷，$G_{n,j}$ 趋于 $C_r$，其他列与 $C_r$ 之间有统一的正间距。因此 $G_{n,k}>C$ 对所有上述 $n,k$ 成立，当且仅当 $C\le C_r$。当 $k=d_n\ge1$ 时相对差恰为 1，$k>d_n$ 时普通对数凹差为零。[任意截断的证明](main-theorem.md#all-cutoffs)
 
-**去掉 $k=1$ 后的最优统一常数为 $61/64$。** 对所有 $2\le k\le d_n$，归一化差 $(k+1)\Delta_{n,k}/b_{n,k}^2$ 严格超过 $61/64$，其中 $\Delta_{n,k}=b_{n,k}^2-b_{n,k-1}b_{n,k+1}$。固定 $k=3$、让 $n$ 增大可任意逼近该值。[有限长度的下界与最优性](main-theorem.md#tail-bound)
+例如，取 $r=1$ 时得到 $8/9$，取 $r=2,3$ 时得到 $61/64$，取 $r=4,5$ 时得到 $1-5/F_8^2=436/441$。三组截断的极值列分别为 $k=1,3,5$。
 
-**证明的贡献。** 上述锐界涵盖每个有限长度和每个合法正下标。对所有正偶数 $k$，右侧还可提高到 $1/(k+1)$。证明将二维计数数组的对角线比拆成两个因子，用牛顿不等式和带权 Cassini 估计同时控制它们。Lean 从逐位计数的定义验证了全范围 $8/9$ 下界、偶指标加强界以及任何更大统一常数的失效。[证明与奇偶估计](main-theorem.md) · [Lean 定理](Lean/Patterns/Optimal.lean)
+**证明的贡献。** 先行稿的固定列公式给出各截断的常数上限。本版解析证明给出所有有限长度的严格下界。对奇数 $k$，牛顿不等式与带权 Cassini 估计把问题归结为一个铺砖加权和的下界。结合正偶数下标的 $G_{n,k}>1$ 和奇数列下界的严格递增性，即得通式。Lean 已验证 $8/9$、$61/64$ 以及偶数下标加强界。[解析证明](main-theorem.md#all-cutoffs) · [先行固定列公式](https://github.com/FlareZ123/sniper/blob/3d562aaa807a0b89c119c58796b32be65540994b/problems/erz-big-descents/im-results/exceptional-lc-agent4.md#lower-edge) · [Lean 定理](Lean/Patterns/Optimal.lean)
 
-该统一常数的上限可由 Elizalde、Rivera Jr. 与 Zhuang 在 2024 年的生成函数推出。Zeng 在 2026 年 9 月给出按事件位置条件化的不等式。FlareZ123/sniper 在 12 月 1 日给出各长度的普通严格对数凹性。主定理页逐项对照了这些结论和本文的定量加强。[原生成函数](https://arxiv.org/html/2408.15111v1#S3.SS3) · [Zeng 的条件不等式](https://github.com/ArtificialZeng/AI-Has-Taste/blob/f3ae144b74f238f22c2b84b5283cb14ce912fd33/reproducible_source_code/BigWIN2/BW2-PR20260914-bigdescent_logconcavity/source/manuscript/main.tex) · [先行严格对数凹证明](https://github.com/FlareZ123/sniper/blob/76f7a25d8d44fad282408a9b6483424069c1fff0/problems/erz-big-descents/im-results/exceptional-lc-tiling-agent14.md)
+$8/9$ 的常数上限可由 Elizalde、Rivera Jr. 与 Zhuang 在 2024 年的生成函数推出。Zeng 在 2026 年 9 月给出按事件位置条件化的不等式。FlareZ123/sniper 在 12 月 1 日给出各长度的普通严格对数凹性。主定理页逐项对照了这些结论和本文的定量加强。[原生成函数](https://arxiv.org/html/2408.15111v1#S3.SS3) · [Zeng 的条件不等式](https://github.com/ArtificialZeng/AI-Has-Taste/blob/f3ae144b74f238f22c2b84b5283cb14ce912fd33/reproducible_source_code/BigWIN2/BW2-PR20260914-bigdescent_logconcavity/source/manuscript/main.tex) · [先行严格对数凹证明](https://github.com/FlareZ123/sniper/blob/76f7a25d8d44fad282408a9b6483424069c1fff0/problems/erz-big-descents/im-results/exceptional-lc-tiling-agent14.md)
 
 ## 推论 · 排列大下降数的定量下界
 
@@ -26,16 +26,17 @@ $$
 
 | 材料 | 内容 |
 | --- | --- |
-| [中文证明与求解记录](求解记录.md) · [English proof](proof.en.md) | 游程计数、二阶子式、带权 Cassini 不等式和两个方向估计的合并 |
+| [中文主定理](main-theorem.md#all-cutoffs) · [English proof](proof.en.md#all-cutoffs) · [求解记录](求解记录.md) | 任意截断的最佳常数与唯一极值列，以及游程计数、二阶子式和带权 Cassini 估计 |
 | [计数定义](Lean/Patterns/WordModel.lean) · [下界](Lean/Patterns/OptimalBound.lean) · [最优性上界](Lean/Patterns/SharpWitness.lean) · [第三列与 $61/64$ 的最优性](Lean/Patterns/ThirdColumn.lean) · [统一常数的 Lean 证明](Lean/Patterns/Optimal.lean) | 从逐位计数证明 $8/9$ 与 $61/64$ 的下界，并刻画两个范围内所有可行的实常数 |
 | [分布的其他性质](Lean/Patterns.lean) · [公理审计](Lean/Audit.lean) | 正支撑、严格与取等的完整范围，以及十六个公开声明的公理依赖（含原定理名） |
-| [整数验证程序](verify.py) | 用字符串枚举、显式公式和递推交叉复核 |
+| [整数验证程序](verify.py) | 用字符串枚举、显式公式和递推交叉复核，并逐点检查斐波那契通式 |
 
 ## 复算
 
 在本题目录运行以下命令。Python 程序仅使用标准库。Lean 项目通过 `lean-toolchain` 和 `lake-manifest.json` 固定 Lean 4.28.0 和 mathlib 的提交版本。
 
 ```sh
+python verify.py --max-n 200
 python verify.py
 cd Lean
 lake exe cache get Mathlib.Data.Nat.Choose.Sum Mathlib.Tactic.Positivity Mathlib.Tactic.FieldSimp Mathlib.Tactic.LinearCombination Mathlib.Data.Rat.Cast.Order Mathlib.Data.Real.Archimedean Mathlib.Algebra.Polynomial.Eval.Degree Mathlib.Data.Finset.Max
@@ -43,6 +44,6 @@ lake build
 lake env lean Audit.lean
 ```
 
-Python 默认枚举到 $n=15$，把显式公式与递推核对到 $n=80$，并在 $1\le k\le n\le1000$ 上检查 332,667 个正支撑下标上的锐界与 167,833 个等号，并对其中 166,167 个正偶数下标核对更强的界。去掉 $k=1$ 后，另核对 331,669 个 $61/64$ 严格不等式。Lean 定理覆盖所有 $n\ge1$。
+Python 默认枚举到 $n=15$，把显式公式与递推核对到 $n=80$。每个正支撑下标 $k$ 取该处最强的截断 $r=k$，以整数交叉相乘验证 $G_{n,k}>C_k$。截至 $n=200$ 共有 13,200 个这样的 $(n,k)$，默认上限 $n=1000$ 共有 332,667 个。后一次核对还包括 167,833 个支撑外等号、166,167 个正偶数下标的加强界，以及 331,669 个 $k\ge2$ 的 $61/64$ 不等式。
 
 本题的证明推导、代码和形式化工作在 OpenAI Codex 辅助下完成。

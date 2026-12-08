@@ -1,21 +1,24 @@
 cff-version: 1.2.0
 message: "Please cite the version tag or commit used."
-title: "Sharp uniform log-concavity bounds for binary pattern counts"
+title: "Sharp uniform log-concavity bounds for binary pattern counts at every cutoff"
 authors:
   - name: "sunke251127-debug"
     website: "https://github.com/sunke251127-debug"
 repository-code: "https://github.com/sunke251127-debug/solved-math-problems"
-version: "0.3.3"
-date-released: "2026-12-07"
+version: "0.3.4"
+date-released: "2026-12-08"
 abstract: >-
   For length-n binary words ending in 1, group words by their total number
-  of occurrences of 10 and 011. The scaled log-concavity gap is strictly
-  greater than 8/9 at all positive indices in the support. After excluding
-  the first positive index, it exceeds 61/64 at every remaining index.
-  The two bounds are sharp as the word length grows at k=1 and k=3,
-  respectively. At positive even indices the gap exceeds 1. The proof
-  combines Newton's inequalities with a weighted Cassini estimate derived
-  from an earlier sign-change argument. The repository includes Lean proofs.
+  of occurrences of 10 and 011. For each positive cutoff r, let j be the
+  smallest odd integer at least r. The infimum of the scaled log-concavity
+  gap over support indices k >= r is 1 - j/F_(j+3)^2, where F denotes the
+  Fibonacci sequence. Every finite pair satisfies the strict inequality.
+  Only the column k = j approaches the infimum as n grows. The earlier
+  fixed-column asymptotic gives the upper bound on the best constant.
+  This version proves the matching lower bound for every word length.
+  The general formula has an analytic proof and exact integer checks.
+  Lean verifies the sharp constants 8/9 and 61/64 and the stronger
+  even-index bound. The cutoffs r = 4 and r = 5 both give 436/441.
 keywords:
   - combinatorics
   - formal-verification
