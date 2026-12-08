@@ -4,6 +4,7 @@ import Patterns.Newton
 import Patterns.Cassini
 import Patterns.Quantitative
 import Patterns.Optimal
+import Patterns.Cutoff
 
 namespace Patterns
 
