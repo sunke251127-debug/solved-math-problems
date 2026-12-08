@@ -145,6 +145,20 @@ def check_rows(limit):
     print(f"Equality beyond the support through k=n: {equality_cases} cases")
 
 
+def check_cutoff_weights(max_h):
+    fib = [0, 1]
+    for _ in range(2 * max_h):
+        fib.append(fib[-1] + fib[-2])
+    for h in range(1, max_h + 1):
+        weights = [choose(h + i, h - 1 - i) for i in range(h)]
+        assert sum(weights) == fib[2 * h], ("odd tiling row", h)
+        if h >= 2:
+            k = 2 * h - 3
+            # The leading coefficients in three adjacent columns give the odd-column limit.
+            assert fib[k + 2] * fib[k + 4] == fib[k + 3] ** 2 + 1, ("odd-column Cassini", k)
+    print(f"Odd tiling weights and fixed-column Cassini identities through h={max_h}")
+
+
 def check_shells(max_r):
     for r in range(1, max_r + 1):
         for length in range(2 * r + 1):
@@ -190,5 +204,6 @@ if __name__ == "__main__":
     if args.max_n < 1:
         parser.error("--max-n must be positive")
     check_rows(args.max_n)
+    check_cutoff_weights(100)
     check_shells(80)
     check_matrix(35)

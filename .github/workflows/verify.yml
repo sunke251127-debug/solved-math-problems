@@ -47,17 +47,30 @@ jobs:
           lake exe cache get "${modules[@]}"
           lake build
 
+      - name: Test the cutoff constants, uniform bound and infimum
+        run: lake env lean CutoffTest.lean
+
       - name: Check the public theorem declarations in the Ronova theorem audit
         run: |
           lake env lean Audit.lean | tee "$RUNNER_TEMP/axioms.txt"
-          printf "'Patterns.%s' depends on axioms: [propext, Classical.choice, Quot.sound]\n" \
-            wordCount_eq_M wordCount_pos_iff wordCount_strict_log_concave wordCount_log_concave \
-            wordCount_strict_log_concave_iff wordCount_log_concave_eq_iff \
-            wordCount_quantitative_log_concave wordCount_optimal_bound wordCount_even_gap \
-            wordCount_larger_constant_fails wordCount_uniform_constant_iff ronova_theorem \
-            wordCount_third_bound wordCount_tail_bound \
-            wordCount_tail_larger_constant_fails wordCount_tail_uniform_constant_iff \
-            firstOddAtLeast_pos firstOddAtLeast_odd le_firstOddAtLeast \
-            firstOddAtLeast_le_of_odd odd_sequence_minimum_on_cutoff firstOddAtLeast_pair \
-            > "$RUNNER_TEMP/expected-axioms.txt"
+          standard() { printf "'Patterns.%s' depends on axioms: [propext, Classical.choice, Quot.sound]\n" "$@"; }
+          without_choice() { printf "'Patterns.%s' depends on axioms: [propext, Quot.sound]\n" "$@"; }
+          {
+            standard wordCount_eq_M wordCount_pos_iff wordCount_strict_log_concave wordCount_log_concave \
+              wordCount_strict_log_concave_iff wordCount_log_concave_eq_iff \
+              wordCount_quantitative_log_concave wordCount_optimal_bound wordCount_even_gap \
+              wordCount_larger_constant_fails wordCount_uniform_constant_iff ronova_theorem \
+              wordCount_third_bound wordCount_tail_bound \
+              wordCount_tail_larger_constant_fails wordCount_tail_uniform_constant_iff
+            without_choice firstOddAtLeast_pos firstOddAtLeast_odd le_firstOddAtLeast firstOddAtLeast_le_of_odd
+            standard odd_sequence_minimum_on_cutoff
+            without_choice firstOddAtLeast_pair
+            standard weighted_diagonal_product odd_weight_bound sum_tilingRow sum_odd_tiling_weights \
+              cutoff_large_tiling_lower oddColumnConstant_lt_one oddColumnConstant_step scaledGap_even_gt_one \
+              wordCount_odd_fibonacci_bound wordCount_fixedColumn_leading wordCount_odd_gap_tendsto \
+              scaledGap_odd_gt wordCount_cutoff_bound wordCount_cutoff_tendsto \
+              wordCount_cutoff_larger_constant_fails wordCount_cutoff_uniform_constant_iff wordCount_cutoff_sInf \
+              wordCount_cutoff_extremizing_sequence
+            without_choice choose_avoid_union
+          } > "$RUNNER_TEMP/expected-axioms.txt"
           diff -u "$RUNNER_TEMP/expected-axioms.txt" "$RUNNER_TEMP/axioms.txt"
