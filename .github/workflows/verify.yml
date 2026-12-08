@@ -47,7 +47,7 @@ jobs:
           lake exe cache get "${modules[@]}"
           lake build
 
-      - name: Check the sixteen declarations in the Ronova theorem audit
+      - name: Check the public theorem declarations in the Ronova theorem audit
         run: |
           lake env lean Audit.lean | tee "$RUNNER_TEMP/axioms.txt"
           printf "'Patterns.%s' depends on axioms: [propext, Classical.choice, Quot.sound]\n" \
@@ -57,5 +57,7 @@ jobs:
             wordCount_larger_constant_fails wordCount_uniform_constant_iff ronova_theorem \
             wordCount_third_bound wordCount_tail_bound \
             wordCount_tail_larger_constant_fails wordCount_tail_uniform_constant_iff \
+            firstOddAtLeast_pos firstOddAtLeast_odd le_firstOddAtLeast \
+            firstOddAtLeast_le_of_odd odd_sequence_minimum_on_cutoff firstOddAtLeast_pair \
             > "$RUNNER_TEMP/expected-axioms.txt"
           diff -u "$RUNNER_TEMP/expected-axioms.txt" "$RUNNER_TEMP/axioms.txt"
