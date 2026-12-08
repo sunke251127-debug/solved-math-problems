@@ -56,9 +56,9 @@ theorem odd_sequence_minimum_on_cutoff
   intro k hrk hkodd
   exact hjk k (firstOddAtLeast_le_of_odd hrk hkodd) hkodd
 
-/-- The first retained odd index is unchanged when the cutoff is advanced by
-one from an odd integer to the following even integer. -/
-theorem firstOddAtLeast_pair (r : ℕ) (hr : r % 2 = 1) :
+/-- The first retained odd index is unchanged when an even cutoff is advanced
+by one to the following odd integer. -/
+theorem firstOddAtLeast_pair (r : ℕ) (hr : r % 2 = 0) :
     firstOddAtLeast r = firstOddAtLeast (r + 1) := by
   unfold firstOddAtLeast
   simp [hr]
