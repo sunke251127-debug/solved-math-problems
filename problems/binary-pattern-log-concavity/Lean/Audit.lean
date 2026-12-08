@@ -16,3 +16,10 @@ import Patterns
 #print axioms Patterns.wordCount_tail_bound
 #print axioms Patterns.wordCount_tail_larger_constant_fails
 #print axioms Patterns.wordCount_tail_uniform_constant_iff
+
+#print axioms Patterns.firstOddAtLeast_pos
+#print axioms Patterns.firstOddAtLeast_odd
+#print axioms Patterns.le_firstOddAtLeast
+#print axioms Patterns.firstOddAtLeast_le_of_odd
+#print axioms Patterns.odd_sequence_minimum_on_cutoff
+#print axioms Patterns.firstOddAtLeast_pair
