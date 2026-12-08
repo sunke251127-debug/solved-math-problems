@@ -52,6 +52,8 @@ theorem odd_sequence_minimum_on_cutoff
         have hprevOdd : (k - 2) % 2 = 1 := by omega
         have hprev := ih (k - 2) (by omega) hjk' hprevOdd
         have hnext := hstep (k - 2) (by omega) hprevOdd
+        have hidx : k - 2 + 2 = k := by omega
+        rw [hidx] at hnext
         linarith
   intro k hrk hkodd
   exact hjk k (firstOddAtLeast_le_of_odd hrk hkodd) hkodd
@@ -60,7 +62,8 @@ theorem odd_sequence_minimum_on_cutoff
 by one to the following odd integer. -/
 theorem firstOddAtLeast_pair (r : ℕ) (hr : r % 2 = 0) :
     firstOddAtLeast r = firstOddAtLeast (r + 1) := by
+  have hr' : (r + 1) % 2 = 1 := by omega
   unfold firstOddAtLeast
-  simp [hr]
+  simp [hr, hr']
 
 end Patterns
