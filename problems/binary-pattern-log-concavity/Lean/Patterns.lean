@@ -5,6 +5,7 @@ import Patterns.Cassini
 import Patterns.Quantitative
 import Patterns.Optimal
 import Patterns.CutoffExtremizers
+import Patterns.TwoRunReduction
 
 namespace Patterns
 
