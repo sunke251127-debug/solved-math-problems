@@ -26,6 +26,10 @@ The proof separates the change in two directions of a binomial array. Newton's i
 
 The weighted Cassini lemma follows by combining the coefficient sign change proved by Johnson, Kontoyiannis and Madiman in 2008 with the classical polynomial Cassini identity. We use it to control the gap at odd indices. [2008 preprint, Eq. (32) and proof of Lemma 4.3](https://arxiv.org/pdf/0805.4112v1#page=19)
 
+## Extension to two-run factors
+
+For $10$ paired with $0^a1^b$ at any positive exponents, the [computer-assisted proof](problems/binary-pattern-log-concavity/two-run/README.md) gives sharp column and cutoff constants depending only on $a+b$. Lean proves the counting formula, fixed-column limits and the obstruction to any larger uniform constant for every length. [The remaining finite inequality](problems/binary-pattern-log-concavity/Lean/Patterns/TwoRunReduction.lean) concerns interior columns where $4\le a+b\le n$.
+
 ## Relation to earlier work
 
 The 2024 generating function of Elizalde, Rivera Jr. and Zhuang already implies the $k=1$ limit and rules out constants greater than $8/9$ when $r=1$. Their bijection transfers our quantitative bound to big descents in permutations avoiding both $123$ and $132$. In September 2026, Xiaojian Zeng obtained a sharp factor of $2$ in a conditional inequality for two free event positions. [Elizalde, Rivera Jr. and Zhuang, Theorem 3.5 and Lemma 3.6](https://arxiv.org/html/2408.15111v1#S3.SS3) · [Zeng's manuscript](https://github.com/ArtificialZeng/AI-Has-Taste/blob/f3ae144b74f238f22c2b84b5283cb14ce912fd33/reproducible_source_code/BigWIN2/BW2-PR20260914-bigdescent_logconcavity/source/manuscript/main.tex)

@@ -26,7 +26,9 @@ jobs:
           persist-credentials: false
 
       - name: Run independent integer checks
-        run: python3 ../verify.py
+        run: |
+          python3 ../verify.py
+          python3 ../two-run/check_proof.py
 
       - name: Install elan
         working-directory: ${{ runner.temp }}
@@ -48,13 +50,16 @@ jobs:
           lake build
 
       - name: Test the cutoff constants, uniform bound and infimum
-        run: lake env lean CutoffTest.lean
+        run: |
+          lake env lean CutoffTest.lean
+          lake env lean TwoRunTest.lean
 
-      - name: Check the public theorem declarations in the Ronova theorem audit
+      - name: Check the exact axiom dependencies for both word models
         run: |
           lake env lean Audit.lean | tee "$RUNNER_TEMP/axioms.txt"
           standard() { printf "'Patterns.%s' depends on axioms: [propext, Classical.choice, Quot.sound]\n" "$@"; }
           without_choice() { printf "'Patterns.%s' depends on axioms: [propext, Quot.sound]\n" "$@"; }
+          only_propext() { printf "'Patterns.%s' depends on axioms: [propext]\n" "$@"; }
           {
             standard wordCount_eq_M wordCount_pos_iff wordCount_strict_log_concave wordCount_log_concave \
               wordCount_strict_log_concave_iff wordCount_log_concave_eq_iff \
@@ -72,5 +77,26 @@ jobs:
               wordCount_cutoff_larger_constant_fails wordCount_cutoff_uniform_constant_iff wordCount_cutoff_sInf \
               wordCount_cutoff_extremizing_sequence
             without_choice choose_avoid_union
+            standard shifted_choose_leading normalized_ratio wordCount_even_fibonacci_bound \
+               scaledGap_even_fibonacci_bound TwoRun.C_pos
+            without_choice TwoRun.C_zero TwoRun.C_one
+            only_propext TwoRun.C_double
+            standard TwoRun.C_cassini TwoRun.cutoff_one TwoRun.column_firstOdd TwoRun.odd_column_step \
+               TwoRun.cutoff_le_column
+            only_propext TwoRun.factor_length
+            without_choice TwoRun.score_zero TwoRun.score_one TwoRun.score_one_two TwoRun.count_one_two \
+               TwoRun.score_hit_tail TwoRun.score_hit TwoRun.count_split TwoRun.part_one TwoRun.part_zero \
+               TwoRun.part_eq_of_add_eq TwoRun.count_eq_of_add_eq TwoRun.count_two_one TwoRun.weights_length
+            standard TwoRun.weights_min TwoRun.coeff_pos_iff
+            without_choice TwoRun.row_true_zero TwoRun.row_false_zero
+            standard TwoRun.row_true_succ TwoRun.row_false_succ TwoRun.count_eq_rows
+            without_choice TwoRun.weights_sum_tiled TwoRun.coeff_eq_rows
+            standard TwoRun.coeff_leading TwoRun.gap_tendsto TwoRun.count_eq_coeff TwoRun.count_pos_iff \
+               TwoRun.scaled_eq_gap TwoRun.count_leading TwoRun.scaled_tendsto TwoRun.scaled_cutoff_tendsto \
+               TwoRun.larger_fails TwoRun.uniform_le_cutoff TwoRun.coeff_zero_param TwoRun.gap_zero_param \
+               TwoRun.gap_zero_param_gt_column TwoRun.three_scaledGap_bound TwoRun.count_short \
+               TwoRun.sparse_gap TwoRun.column_le_five_fourths TwoRun.last_column_bound \
+               TwoRun.small_column_bound TwoRun.small_cutoff_bound TwoRun.small_cutoff_sInf \
+               TwoRun.short_column_bound TwoRun.gap_gt_iff TwoRun.remaining_iff
           } > "$RUNNER_TEMP/expected-axioms.txt"
           diff -u "$RUNNER_TEMP/expected-axioms.txt" "$RUNNER_TEMP/axioms.txt"

@@ -1,0 +1,44 @@
+# 文献核对与贡献边界
+
+核对日期为 2026 年 12 月 12 日。这里的第二个模式限定为 $0^a1^b$，$a,b\ge1$。结论没有涵盖任意形状的二进制模式。
+
+## 核对的是哪条命题
+
+令 $p=a+b-2$，$C_{-1}=1,\ C_0=p+1,\ C_{k+1}=pC_k+C_{k-1}$。在固定末位为 1 的串上，令 $b_{n,k}$ 记录两种模式 $10$ 与 $0^a1^b$ 合计出现 $k$ 次的串数。核心问题是对每个有限长度和全部内点证明
+
+$$
+C_k^2(k+1)b_{n,k-1}b_{n,k+1}
+< k C_{k-1}C_{k+1}b_{n,k}^2.
+$$
+
+这等价于 $k!b_{n,k}/C_k$ 严格对数凹，也就是相对于参考序列 $C_k/k!$ 的严格对数凹。结合 $C_k^2-C_{k-1}C_{k+1}=(-1)^kp$，可得到[逐列界与任意截断公式](任意长度的最优常数.md)。普通对数凹和固定列极限分别缺少归一化因子和对所有有限长度的方向控制。
+
+## 计数有明确先例
+
+[Inoue 与 Aki（2005），命题 2.2、2.3 及式 (2.8)](https://www.ism.ac.jp/editsec/aism/pdf/057_2_0353.pdf#page=5) 给出了多种阈值游程计数的联合生成函数。下面说明如何接到本题。
+
+取 $m=a+b\ge3$。按[块长计数](计数模型.md)先把第二个模式换成 $0^{m-1}1$。对全部长为 $N$ 的二进制串，令 $P_N(u,v)$ 为按零游程总数和长度至少 $m-1$ 的零游程数标记的计数多项式。把 0 当作成功，在公平模型下对 Type II 取阈值 $1,m-1$，将概率生成函数乘 $2^N$ 即得 $P_N$。
+
+对本题长为 $n\ge2$ 的串，删除末位 1。原串的第二个模式次数等于余串的长零游程数。若首位为 1，则每个零游程都贡献一次 $10$；若首位为 0，则少一次。于是，另用 $w$ 标记首位为 1 的事件，联合计数多项式为
+
+$$
+wP_{n-2}(u,v)+u^{-1}\big(P_{n-1}(u,v)-P_{n-2}(u,v)\big).
+$$
+
+取 $w=1,\ u=v=t$ 即得所需分布。$n=1$ 单独给出常数 1。这一归约说明计数本身已在已有游程理论的覆盖范围内。
+
+[Bassino、Clément 与 Nicodème，第 4.3 节](https://lipn.univ-paris13.fr/~nicodeme/Publications/BaClNi2011.pdf#page=10) 的多模式簇方法也能处理重叠计数。两个模式各自都没有非空真前后缀重合，彼此在两个方向各有一位重合。末位条件仍需处理。[Amdeberhan、Chen、Moll 与 Sagan](https://arxiv.org/abs/1306.6511) 给出广义 Fibonacci 多项式的 Euler–Cassini 恒等式。这里不主张通用游程计数、铺砖递推或 Cassini 恒等式的优先权。
+
+## 三位特例及相关工作
+
+- [Elizalde、Rivera Jr. 与 Zhuang，定理 3.5、引理 3.6](https://arxiv.org/html/2408.15111v1#S3.SS3) 给出 $10,011$ 与排列大下降数的联系及生成函数。
+- [Zeng 的手稿](https://github.com/ArtificialZeng/AI-Has-Taste/blob/572809f57aca1ff5c9cfc781db1a0d71a574abfc/reproducible_source_code/BigWIN2/BW2-PR20260914-bigdescent_logconcavity/source/manuscript/main.tex) 研究固定部分事件条件下的局部不等式。该条件与整行归一化不同。
+- FlareZ123/sniper 已有三位情形的[全长普通严格对数凹](https://github.com/FlareZ123/sniper/blob/733c4cc7a00182540f02c6fa315406fce43f4a97/problems/erz-big-descents/im-results/exceptional-lc-tiling-agent14.md)与[固定列渐近式](https://github.com/FlareZ123/sniper/blob/733c4cc7a00182540f02c6fa315406fce43f4a97/problems/erz-big-descents/im-results/exceptional-lc-agent4.md#lower-edge)。其[游程与实根分析](https://github.com/FlareZ123/sniper/blob/733c4cc7a00182540f02c6fa315406fce43f4a97/problems/erz-big-descents/im-results/run-real-rooted-agent14.md)中一般参数的单模式结果与同时统计 $10$ 的模型需区分。
+- [8BitsOneByte 的端点研究](https://github.com/8BitsOneByte/big-descent-edges/blob/f4c3d33399c3b5e0eb32c67e703be2cf13f8ef90/big-descent-edges.tex) 涉及三位情形下固定距端点的渐近对数凹性。
+- 本仓库[此前的 Lean 证明](https://github.com/sunke251127-debug/solved-math-problems/blob/5068492e5faf16bf42d5312f96e1bd723774c376/problems/binary-pattern-log-concavity/Lean/Patterns/CutoffOptimal.lean)已给出三位情形任意截断的下确界。这次还从原带权估计推出并[形式化偶数列的严格极限界](../Lean/Patterns/EvenLimitBound.lean)。
+
+## 检索范围与结论
+
+核对了公开论文、预印本和 GitHub 证明稿。检索词涉及 consecutive binary patterns、joint run counts、runs of length at least、relative log-concavity、ultra log-concavity、big descents、Fibonacci/Cassini，以及具体模式和常数。按游程、连续因子、归一化和截断公式分别比对。[子序列模式](https://arxiv.org/abs/2306.07870)允许跳位，不能直接替换这里的连续因子。
+
+在核对的资料中，尚未找到覆盖全部 $m\ge4$ 和所有有限支撑位置的上述归一化严格不等式或等价结果。值得单独报告的是这个有限长度估计及其推出的统一截断常数。固定列的极限可以从已有计数工具推导，单独给出它不足以确定下确界。检索无法排除异名表述、尚未索引的论文、未公开手稿或更一般定理的推论。
