@@ -82,6 +82,11 @@ $$
 $$
 [总分截断定理](sums.md)还给出所有充分大 $K$ 的精确公式。最坏总分是 $K$，用约 $1.40382K$ 条等长串、令共同长度趋于无穷即可逼近。该定理覆盖四方向的有限类型混合，并分别处理是否允许各串独立调权。尚无使取整公式成立的显式起点。
 
+**总分出现新的奇偶分界。** 对 $01$ 配 $100$ 或 $110$，单串所有正奇数列都严格高于 1。改为两条等长串相加后，单位权重下，第 7、9 列第一次低于 1 的长度分别为 246127、178726。第一条不利的奇数列反而转折更晚。[两条串定理](sums-critical.md)及其 Lean 证明给出精确权重条件。额外模式为任意下降两段时，所有充分大的固定奇数列最终低于 1，当且仅当 $p=1,\ z>3/4$。
+
+* [条数、类型、长度比例固定](sums-fixed.md)时，合并相等指数后可决定哪些奇偶类最终低于 1，求出转折长度的渐近式，以及充分大截断的精确答案。允许四个方向混合。
+* [条数与长度不限，只有第二类](sums-even.md)时，充分大的截断由最小保留偶数列决定。一条串就能逼近。只看充分大的奇数列，临界点及以下的下确界为 1，超过临界点时两条等长串可以逼近最优值。
+
 ## 5. 拿到一组新模式怎样检查
 
 1. 能否等价替换为已知模型？[联合分布算法](equivalence.md)允许两组任意有限模式，能给出不等价的具体见证。
@@ -100,6 +105,7 @@ $$
 | [任意嵌套阈值](nested-lean.md) | [联合等分布](../Lean/Patterns/NestedTransfer.lean)。至少两个额外模式时，允许长度跳级，[固定列极限及排除更大的常数](../Lean/Patterns/NestedLimit.lean) |
 | 逐级链 | [精确支撑](../Lean/Patterns/NestedSupport.lean)、[截断零游程等价](../Lean/Patterns/CappedRuns.lean)、[单模式全部截断](../Lean/Patterns/NestedBase.lean)、[两、三模式的八个反例和三模式的最小位置取值](../Lean/Patterns/NestedEval.lean) |
 | 独立计分 | [逐系数卷积与余量下界](convolution-lean.md)，[逐串截断的最优值与固定条数的 $8/9$](../Lean/Patterns/ConvFibonacci.lean)，[总分 4 的反例](../Lean/Patterns/ConvWitness.lean)，[八组模式混合](../Lean/Patterns/ConvPattern.lean) |
+| 两条等长串，基础 $01$ 与下降两段 | [固定列卷积首项](../Lean/Patterns/ConvLeading.lean)、[临界权重](../Lean/Patterns/ConvDownLimit.lean)、[单位权重有限转折](../Lean/Patterns/ConvDownWords.lean)、[第 7 列的极限和奇数列分类](../Lean/Patterns/ConvDownUnit.lean) |
 | 其他多模式替换、三模式的全局下界与截断、$q\ge4$ 的全长严格不等式、一般判据、独立和的大截断渐近最优性 | 解析证明和可重建的整数或有理数计算，未在 Lean 中形式化 |
 
 [文献及贡献边界](PRIOR_ART.md) · [英文导读](README.md) · [公理清单](../Lean/Audit.lean)
@@ -113,6 +119,8 @@ python3 ../verify.py
 python3 check_proof.py
 python3 check_extensions.py
 python3 verify_sums.py --cutoff 100
+python3 verify_sum_even.py
+python3 verify_sum_fixed.py
 python3 triple/columns.py --model 2 --cutoff 5
 python3 bulk_test.py 01 001 101
 cd ../Lean
@@ -123,6 +131,7 @@ lake env lean TwoRunTest.lean
 lake env lean WeightedTest.lean
 lake env lean NestedTest.lean
 lake env lean ConvolutionTest.lean
+lake env lean DownwardTest.lean
 ~~~
 
-[持续集成](../../../.github/workflows/verify.yml)逐项核对 353 条 Lean 声明的公理依赖。整数验证和 Lean 公理审计分别执行。
+[持续集成](../../../.github/workflows/verify.yml)逐项核对 418 条 Lean 声明的公理依赖。整数验证和 Lean 公理审计分别执行。

@@ -66,3 +66,11 @@ $$
 同均值下相对对数凹推出凸序，可参见 [Marsiglietti 与 Melbourne 定理 2.3 及其中对 Whitt 的引述](https://arxiv.org/pdf/2205.08293#page=5)。[总分分析](sums.md)将它用于单串与固定列极限的比较，另行证明方差损失下界、不同长度和条数下的统一傅里叶估计、同组均值的严格改进以及最优条数的取整规则。
 
 另以 double LC-positivity、convolution closure、relative log-concavity、interpolation、Poisson、generalized Pascal triangles、binary pattern sums 和相邻系数渐近等词组交叉检索。所查资料中未找到含上述连续常数及实偏移的同一逐系数不等式，也未找到允许任意条数和长度的这些总分最优值。此处只记录已核对的来源和独立推导，不作首创断言。
+
+## 两条等长串与奇偶分界
+
+[Fibonacci 型二项卷积的语法构造，Liang、Yang 与 Zhang](https://www.mdpi.com/2227-7390/14/20/3690)讨论二项卷积和多因子推广。[Adegoke 的预印本](https://arxiv.org/abs/2507.04179)讨论二项卷积与二项变换的关系，并应用到 Fibonacci 数等数列。固定列首项出现二项卷积、两个特征根的幂展开，以及利用二项式定理求卷积，都属于已有方法。对于单位权重的两条串，固定列极限的分子可由这些基础恒等式计算。
+
+本目录[另行证明](sums-critical.md)相邻三项行列式的符号、临界条件 $4z>3p^2$ 在二进制串模型中的作用、各奇数列的临界权重，以及第 7、9 列在所有有限长度上的转折。[固定组合](sums-fixed.md)将各符号项按指数绝对值合并，并用有限长度的方差损失确定唯一转折。[条数不限时的最优性](sums-even.md)还要证明，接近最优且低于 1 的组合在同均值替换后至多保留两个大分量。此步不能直接由二项卷积的闭式得到。
+
+补查涉及 Fibonacci-type binomial convolution、Turán inequalities、Lucas numbers、ultra log-concavity、binary words、连续模式组合和具体转折长度。已核对的材料中未见这些有限长度转折或任意条数下的同一优化结论。此判断仅限上面列出的检索范围。

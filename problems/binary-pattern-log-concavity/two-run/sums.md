@@ -66,6 +66,10 @@ r=\max_{\rm types}\sup_{y>0} h(y),\qquad \gamma_*=1/r.
 $$
 则 $C_K^\Sigma\to\gamma_*$。II 的上确界为 1。I、III、IV 均在唯一的正点达到大于 1 的最大值，二阶导数严格为负。
 
+**只有 II 时的精确公式。** [第二类证明](sums-even.md)进一步说明，当 $K$ 充分大时，总分最优值仍由一条串的第一个保留偶数列决定。若只看固定的充分大奇数列，则集合中是否包含 $p=1,z>3/4$ 的类型决定下确界是两条等长串的极限，还是 1。见[临界权重、有限转折和 Lean 证明](sums-critical.md)。
+
+**固定组合。** 若条数、各自类型、长度比例和正倾斜固定，只允许改变共同的长度参数，[任意混合组合的判据](sums-fixed.md)给出充分大时的精确截断、低于 1 的奇偶类和转折长度。以上两组结论都用到[方差的严格估计](sums-variance.md)。
+
 若有唯一一种类型达到 $r>1$，则式 (1)、(2) 的结论原样成立，使用该类型的 $W$ 和下列常数。特别地，可只取任意一种 I、III 或 IV。写 $y_*$ 为最大点，$\mu_*=\mu(y_*)$，$h_j=(\partial^j h)(y_*)$，则
 $$
 \begin{aligned}
@@ -181,6 +185,8 @@ $$
 python3 verify_sums.py
 python3 verify_sums.py --cutoff 100
 python3 verify_sum_expansion.py
+python3 verify_sum_even.py
+python3 verify_sum_fixed.py
 ~~~
 还会给出指定列的候选有理数和[独立展开检查](verify_sum_expansion.py)。例如 $K=100$ 的两个候选中 $m=140$ 给出较小值，约为 $0.972643112889$。它是该列下确界的一个可验证上界。这里没有宣称 $K=100$ 已经超过式 (2) 的未知起点。
 

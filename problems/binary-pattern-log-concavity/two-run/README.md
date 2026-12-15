@@ -40,6 +40,10 @@ $$
 $$
 For every sufficiently large $K$, the worst total is $K$ and the exact infimum is the smaller of two rational gaps for powers of $\sum F_{j+3}x^j/j!$. The exponents bracket $K/\mu_*+\eta$, where $1/\mu_*=1.40381782879\ldots$ and $\eta=0.01085520250\ldots$. The [total-score theorem](sums.md) treats finite mixtures of all four orientations with fixed positive weights up to 1. Its [uniform estimates](sums-analytic.md), [rounding proof](sums-rounding.md) and [ties](sums-ties.md) do not give an explicit starting cutoff. The large-cutoff analysis uses written proofs with independent arithmetic checks.
 
+[Two equal lengths in type II](sums-critical.md) exhibit a sharp weight threshold. For $01$ with a downward extra of length $p+2$, all sufficiently large odd scores have limiting gap below 1 exactly when $p=1$ and $z>3/4$. At unit weight, scores 7 and 9 first drop below 1 at lengths 246127 and 178726. The [weight criterion](../Lean/Patterns/ConvDownLimit.lean), [finite switches](../Lean/Patterns/ConvDownWords.lean) and [unit-weight limit](../Lean/Patterns/ConvDownUnit.lean) have Lean proofs.
+
+For [any fixed combination](sums-fixed.md), a finite sum of powers gives the eventually unfavorable parities and the leading asymptotic of the transition lengths. This uses a [strict variance estimate](sums-variance.md). For an [unrestricted number of type II words](sums-even.md), the eventual sharp cutoff comes from the first retained even score of one type. If only odd scores are considered, the eventual infimum is 1 below or at the weight threshold and the two-word limit above it.
+
 **Lean coverage for these extensions.** [WeightedFamily](../Lean/Patterns/WeightedFamily.lean) proves the exact count, asymptotic constant and obstruction to a larger bound for all four orientations, all $p\ge1$ and every $z\in[0,1]$. [WeightedThree](../Lean/Patterns/WeightedThree.lean) proves the finite bound and the infimum at every cutoff for all eight pairs with $p=z=1$. [Multiple](../Lean/Patterns/Multiple.lean) proves the first-column failure and unbounded negative gap for $10,001,011$. [SharpWitness](../Lean/Patterns/SharpWitness.lean) proves the original first-column transition at $n=25$. For [nested chains](nested-lean.md), Lean proves the joint counting identity, support for consecutive thresholds, and the complete base-only case. For any nested list with at least two extras, even with gaps between lengths, it proves the fixed-column leading terms and limits and excludes larger uniform constants. For two and three patterns Lean checks all eight finite witnesses in the four orientations, including the values at the triple minimizers. The global lower bounds for the triples and the strict finite inequality for $q\ge4$ use written proofs with exact certificates. The [reduction](../Lean/Patterns/NestedReduction.lean) states the outstanding finite hypothesis explicitly.
 
 ## Lean coverage for the original two-run family
@@ -71,6 +75,8 @@ From this directory, run the following with Python 3.10 or newer and the project
 python3 check_proof.py
 python3 check_extensions.py
 python3 verify_sums.py --cutoff 100
+python3 verify_sum_even.py
+python3 verify_sum_fixed.py
 python3 ../verify.py
 cd ../Lean
 lake exe cache get $(awk '/^import Mathlib\./ {print $2}' Patterns/*.lean | sort -u)
@@ -79,6 +85,7 @@ lake env lean TwoRunTest.lean
 lake env lean WeightedTest.lean
 lake env lean NestedTest.lean
 lake env lean ConvolutionTest.lean
+lake env lean DownwardTest.lean
 lake env lean CutoffTest.lean
 lake env lean Audit.lean
 ```
