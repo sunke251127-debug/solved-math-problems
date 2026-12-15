@@ -56,6 +56,7 @@ jobs:
           lake env lean TwoRunTest.lean
           lake env lean WeightedTest.lean
           lake env lean NestedTest.lean
+          lake env lean ConvolutionTest.lean
 
       - name: Check the exact axiom dependencies
         run: |
@@ -143,5 +144,39 @@ jobs:
                Nested.Chain.plain_limit Nested.plain_mono Nested.plain_gt_one Nested.Chain.plain_sInf \
                Nested.Chain.plain_degree_gt_one Nested.Chain.cutoff_bound_of_strict \
                Nested.Chain.cutoff_sInf_of_strict Nested.Chain.strict_requires_length
+            standard Conv.Geometry.rpos Conv.Geometry.tpos Conv.Geometry.rnn Conv.Geometry.tnn \
+               Conv.Geometry.det_pos Conv.Geometry.stop_pos Conv.Geometry.stop_right Conv.Geometry.go_mem \
+               Conv.Geometry.go_left Conv.Geometry.go_right Conv.Geometry.go_fst Conv.Geometry.go_snd \
+               Conv.Geometry.secant Conv.Geometry.stop_fst Conv.Geometry.stop_snd \
+               Conv.Geometry.curve_right Conv.Geometry.curve_pos Conv.Geometry.curve_fst \
+               Conv.Geometry.curve_snd Conv.Geometry.curve_eq Conv.Geometry.square_pos \
+               Conv.Geometry.square_right Conv.Geometry.square_mono Conv.Geometry.square_balance \
+               Conv.Geometry.right_col Conv.Geometry.split_first Conv.Geometry.split_last \
+               Conv.Geometry.flow Conv.flat_flow Conv.reference_profile Conv.Profile.tail \
+               Conv.Profile.score_step Conv.Profile.rate_step Conv.Profile.rate_pos \
+               Conv.Profile.rate_mono Conv.Profile.rate_strict Conv.Profile.rate_flat \
+               Conv.Profile.rate_concave Conv.Profile.geometry Conv.Profile.cross Conv.Profile.row_pos \
+               Conv.Profile.row_r Conv.Profile.row_t Conv.Profile.has_flow Conv.Flow.split_row \
+               Conv.Flow.transport Conv.Profile.score_sum Conv.Profile.flux_eq Conv.Profile.edge_mono \
+               Conv.Flow.flux_sub Conv.Flow.slack_eq Conv.Flow.slack_ge Conv.Flow.piece_nn \
+               Conv.Flow.remainder_nn Conv.Flow.remainder_pos Conv.slack_zero Conv.Profile.slack_nonneg \
+               Conv.Profile.slack_pos Conv.layer_succ Conv.Balanced.outer Conv.Balanced.peeled \
+               Conv.Balanced.layer_nn Conv.Balanced.odd_layer Conv.bracket_swap Conv.slack_swap \
+               Conv.slack_peel Conv.slack_weight_zero Conv.Valid.extend Conv.Valid.layer_le \
+               Conv.Profile.shift_by Conv.Profile.valid Conv.Profile.valid_weight \
+               Conv.Profile.positive_test Conv.Profile.two_layers Conv.Profile.center_gain \
+               Conv.Profile.odd_gain Conv.defect_pos_iff Conv.defect_nn_iff Conv.Strict.defect_pos \
+               Conv.Profile.defect_eq Conv.Bound.defect_nn Conv.Bound.balanced Conv.Profile.table_weight \
+               Conv.slack_add Conv.Bound.test Conv.Bound.center Conv.Bound.odd_strict \
+               Conv.Bound.defect_test Conv.convolve_nn Conv.convolve_pos_iff Conv.convolve_interval \
+               Conv.bracket_one Conv.slack_one Conv.Bound.defect_convolve Conv.Bound.convolve_bound \
+               Conv.Bound.strict_of_strict Conv.Bound.strict_of_diverse Conv.gap_iff Conv.Strict.gap_gt \
+               Conv.bound_of_strict Conv.convolve_point Conv.batch_offset Conv.batch_controlled \
+               Conv.trim_gap Conv.trim_controlled Conv.tuples_cons Conv.tupleRow_cons Conv.tuples_one \
+               Conv.tupling_one Conv.counts_pos Conv.cutoff_first Conv.cutoff_range Conv.controlled_words \
+               Conv.batch_words Conv.tuple_controlled Conv.tuple_gap_gt Conv.tuple_gap_one \
+               Conv.tuple_gap_sInf Conv.fixed_tuple_sInf Conv.Pair.offset_nn Conv.Pair.support \
+               Conv.Pair.interval Conv.Pair.nn Conv.Pair.gap_eq Conv.Pair.controlled \
+               Conv.Component.combine Conv.Component.gap_gt Conv.three_counts Conv.three_below_cutoff
           } > "$RUNNER_TEMP/expected-axioms.txt"
           diff -u "$RUNNER_TEMP/expected-axioms.txt" "$RUNNER_TEMP/axioms.txt"

@@ -9,6 +9,8 @@ import Patterns.TwoRunReduction
 import Patterns.Multiple
 import Patterns.WeightedThree
 import Patterns.NestedReduction
+import Patterns.ConvPattern
+import Patterns.ConvWitness
 
 namespace Patterns
 
