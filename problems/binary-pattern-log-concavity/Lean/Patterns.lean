@@ -11,6 +11,7 @@ import Patterns.WeightedThree
 import Patterns.NestedReduction
 import Patterns.ConvPattern
 import Patterns.ConvWitness
+import Patterns.ConvDownUnit
 
 namespace Patterns
 

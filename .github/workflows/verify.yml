@@ -57,6 +57,7 @@ jobs:
           lake env lean WeightedTest.lean
           lake env lean NestedTest.lean
           lake env lean ConvolutionTest.lean
+          lake env lean DownwardTest.lean
 
       - name: Check the exact axiom dependencies
         run: |
@@ -178,5 +179,29 @@ jobs:
                Conv.tuple_gap_sInf Conv.fixed_tuple_sInf Conv.Pair.offset_nn Conv.Pair.support \
                Conv.Pair.interval Conv.Pair.nn Conv.Pair.gap_eq Conv.Pair.controlled \
                Conv.Component.combine Conv.Component.gap_gt Conv.three_counts Conv.three_below_cutoff
+            without_choice Conv.Differences.Degree.const Conv.Differences.Degree.add \
+               Conv.Differences.Degree.scale Conv.Differences.Degree.shift Conv.Differences.Degree.raise \
+               Conv.Differences.Degree.mul
+            standard Conv.Differences.Degree.sum
+            without_choice Conv.Differences.Degree.choose Conv.Differences.rising_succ \
+               Conv.Differences.Degree.positive
+            standard Conv.Differences.Degree.falling Conv.Differences.Degree.tail \
+               Conv.Differences.Degree.switch Conv.TwoDown.pair_eq Conv.TwoDown.pair_degree \
+               Conv.TwoDown.delta_degree Conv.TwoDown.positive1 Conv.TwoDown.positive3 \
+               Conv.TwoDown.positive5 Conv.TwoDown.transition₇ Conv.TwoDown.transition₉ \
+               Conv.TwoDown.words_eq Conv.TwoDown.support Conv.TwoDown.gap_sign Conv.TwoDown.small_odd \
+               Conv.TwoDown.seven Conv.TwoDown.nine Conv.Leading.words Conv.Leading.supported \
+               Conv.Leading.product Conv.Leading.gap_tendsto Conv.Leading.below Conv.Leading.above \
+               Conv.square_powers Conv.turan_square_powers Conv.TwoDown.Roots.exists_of_weight \
+               Conv.TwoDown.Roots.hd Conv.TwoDown.Roots.denom Conv.TwoDown.Roots.H_pos \
+               Conv.TwoDown.Roots.mass_eq Conv.TwoDown.Roots.turan_formula Conv.TwoDown.Roots.u_pos \
+               Conv.TwoDown.Roots.v_pos Conv.TwoDown.Roots.v_lt Conv.TwoDown.Roots.critical \
+               Conv.TwoDown.Roots.S_pos Conv.TwoDown.Roots.even_column Conv.TwoDown.Roots.odd_column \
+               Conv.TwoDown.Roots.below_critical Conv.TwoDown.Roots.decrease Conv.TwoDown.Roots.persists \
+               Conv.TwoDown.Roots.above_critical Conv.TwoDown.Match.leading Conv.TwoDown.Match.limit \
+               Conv.TwoDown.Match.over_of_neg Conv.TwoDown.Match.under_of_pos Conv.TwoDown.Match.even \
+               Conv.TwoDown.Match.low Conv.TwoDown.Match.high Conv.TwoDown.Match.criterion \
+               Conv.TwoDown.Match.length_three Conv.TwoDown.Match.after Conv.TwoDown.match_unit \
+               Conv.TwoDown.seven_limit Conv.TwoDown.odd_iff
           } > "$RUNNER_TEMP/expected-axioms.txt"
           diff -u "$RUNNER_TEMP/expected-axioms.txt" "$RUNNER_TEMP/axioms.txt"
