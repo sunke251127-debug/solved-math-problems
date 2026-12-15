@@ -30,6 +30,12 @@ $$
 
 将 $011$ 换成 $0^a1^b$，其中 $a,b\ge1$。[逐列锐界与截断公式](problems/binary-pattern-log-concavity/two-run/任意长度的最优常数.md)由解析论证和整数证书给出。Lean 已从字面计数推出任意长度的固定列极限，并证明任何更大的常数必然失效。长度至少为四时仍有[有限长度下界](problems/binary-pattern-log-concavity/Lean/Patterns/TwoRunReduction.lean)待形式化。[文献核对](problems/binary-pattern-log-concavity/two-run/PRIOR_ART.md)
 
+## 多模式与带权计数
+
+[多模式研究总览](problems/binary-pattern-log-concavity/two-run/overview.zh-CN.md)给出四种方向、连续权重和任意截断的统一公式。长度三的额外两段模式与 $10$ 或 $01$ 组成的八组计数，在单位权重下已由 [Lean 证明全部截断的最优常数](problems/binary-pattern-log-concavity/Lean/Patterns/WeightedThree.lean)。
+
+增加第三个模式后，$10,011,0111$ 的[最小值](problems/binary-pattern-log-concavity/two-run/triple-sharp.md)为 $500025/528529$，仅在 $n=29,k=2$ 取到。$10,001,011$ 的第一列则[下无界](problems/binary-pattern-log-concavity/Lean/Patterns/Multiple.lean)。[任意模式集合判据](problems/binary-pattern-log-concavity/two-run/bulk-laws.md)处理远离两端的列。三模式最小值和一般判据采用解析论证与精确核验，未在 Lean 中形式化。
+
 ## 与已有结果的关系
 
 Elizalde、Rivera Jr. 和 Zhuang 在 2024 年给出的生成函数已能推出 $k=1$ 的极限，从而排除 $r=1$ 时一切大于 $8/9$ 的常数。他们的双射还把本文的定量下界转移到同时避免 $123$ 和 $132$ 的排列的大下降数分布。2026 年 9 月，Xiaojian Zeng 对同一组事件研究了固定其余位置的条件计数，在两个自由位置的情形得到了锐因子 $2$。[原论文定理 3.5 与引理 3.6](https://arxiv.org/html/2408.15111v1#S3.SS3) · [Zeng 的手稿](https://github.com/ArtificialZeng/AI-Has-Taste/blob/f3ae144b74f238f22c2b84b5283cb14ce912fd33/reproducible_source_code/BigWIN2/BW2-PR20260914-bigdescent_logconcavity/source/manuscript/main.tex)

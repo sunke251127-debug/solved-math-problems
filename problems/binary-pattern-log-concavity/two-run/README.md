@@ -1,6 +1,8 @@
-# Sharp cutoff constants for two-run binary factors
+# Sharp cutoff constants for binary pattern counts
 
-[中文证明](任意长度的最优常数.md) · [计数模型](计数模型.md) · [文献核对与贡献边界](PRIOR_ART.md) · [Lean reduction](../Lean/Patterns/TwoRunReduction.lean)
+[多模式总览](overview.zh-CN.md) · [两段模式证明](任意长度的最优常数.md) · [计数模型](计数模型.md) · [文献核对与贡献边界](PRIOR_ART.md) · [Lean reduction](../Lean/Patterns/TwoRunReduction.lean)
+
+## The original two-run family
 
 Fix $a,b\ge1$. Count overlapping occurrences of $10$ and $0^a1^b$ together in binary words ending in 1. Let $b_{n,k}$ count the words of length $n$ and score $k$. The distribution depends on the two exponents only through $m=a+b$. Set $p=m-2$ and define
 
@@ -17,7 +19,19 @@ $$
 
 Equivalently, $k!b_{n,k}/C_k$ is strictly log-concave on the interior of the support. For each positive cutoff $r$, the infimum of $G_{n,k}$ over all supported $k\ge r$ and all lengths is $1-pj/C_j^2$, where $j$ is the least odd integer at least $r$. For example, $0001$, $0011$ and $0111$ all give $47/49$ at $r=1$ and $1675/1681$ at $r=2,3$.
 
-## What Lean proves
+## Extensions to weighted patterns and larger sets
+
+The [Chinese overview](overview.zh-CN.md) collects the precise domains and the verification commands. All occurrences overlap freely, including hits of different patterns at the same position. The word ends in 1.
+
+* [Four orientations](pattern-families.md) allow either base factor, $10$ or $01$, and either direction of an additional two-run factor of length $p+2\ge3$. Give each extra hit a weight $0\le z\le1$. The recurrence becomes $f_{i+2}=p f_{i+1}+z f_i$. The sharp constant for a cutoff $K$ is the smaller of the limiting scaled gaps in columns $K$ and $K+1$. The [finite inequality](weighted-kernel.md) uses exact integer certificates. [Thresholds](weighted-transition.md) and [exact rounding](exact-transition.md) track the change of sign relative to 1.
+* [Joint equidistribution](equivalence.md) and a [run-based criterion](run-criterion.md) let several factors replace a single one. [Fixed-column optimization](fixed-column.md) treats more general sets when the zero-score graph has only simple cyclic components.
+* For [16 nested triples](triple-sharp.md), the sharp bound is attained at **finite length**. The minimum for $10,011,0111$ is $500025/528529$ at $(n,k)=(29,2)$ alone. The [cutoff theorem](triple-cutoffs.md) locates the worst column and gives the exact rational answer at every cutoff. The limiting minimum as the cutoff grows is $0.991819019\ldots$.
+* For $10,011,0111$, [the number of columns with $G\le1$](triple-phase.md) is $0.0397125903820069\ldots\,n+O(1)$. For $10,011$ it is [logarithmic](edge-laws.md). After adding $01111$ and continuing the [nested chain](chains.md) to any fixed length it is eventually zero.
+* For arbitrary finite sets of patterns, [the middle-column criterion](bulk-laws.md) decides eventual strict log-concavity with full support on each closed subinterval of the open density range. At unit weights it reduces to a finite polynomial divisibility test. It does not address the two edges. For example, $10,001,011$ passes the middle-column test and fails ordinary log-concavity at $k=1$ for every $n\ge5$.
+
+**Lean coverage for these extensions.** [WeightedFamily](../Lean/Patterns/WeightedFamily.lean) proves the exact count, asymptotic constant and obstruction to a larger bound for all four orientations, all $p\ge1$ and every $z\in[0,1]$. [WeightedThree](../Lean/Patterns/WeightedThree.lean) proves the finite bound and the infimum at every cutoff for all eight pairs with $p=z=1$. [Multiple](../Lean/Patterns/Multiple.lean) proves the first-column failure and unbounded negative gap for $10,001,011$. [SharpWitness](../Lean/Patterns/SharpWitness.lean) proves the original first-column transition at $n=25$. The remaining extensions use written proofs and exact checks outside Lean.
+
+## Lean coverage for the original two-run family
 
 All names below are under `Patterns.TwoRun`. The function `count a b n k` uses the actual exponents. Theorems written for `count (a+1) (b+1) n k` use $p=a+b$.
 
@@ -44,11 +58,13 @@ From this directory, run the following with Python 3.10 or newer and the project
 
 ```sh
 python3 check_proof.py
+python3 check_extensions.py
 python3 ../verify.py
 cd ../Lean
 lake exe cache get $(awk '/^import Mathlib\./ {print $2}' Patterns/*.lean | sort -u)
 lake build
 lake env lean TwoRunTest.lean
+lake env lean WeightedTest.lean
 lake env lean CutoffTest.lean
 lake env lean Audit.lean
 ```

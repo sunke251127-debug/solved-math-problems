@@ -29,6 +29,7 @@ jobs:
         run: |
           python3 ../verify.py
           python3 ../two-run/check_proof.py
+          python3 ../two-run/check_extensions.py
 
       - name: Install elan
         working-directory: ${{ runner.temp }}
@@ -53,8 +54,9 @@ jobs:
         run: |
           lake env lean CutoffTest.lean
           lake env lean TwoRunTest.lean
+          lake env lean WeightedTest.lean
 
-      - name: Check the exact axiom dependencies for both word models
+      - name: Check the exact axiom dependencies
         run: |
           lake env lean Audit.lean | tee "$RUNNER_TEMP/axioms.txt"
           standard() { printf "'Patterns.%s' depends on axioms: [propext, Classical.choice, Quot.sound]\n" "$@"; }
@@ -98,5 +100,19 @@ jobs:
                TwoRun.sparse_gap TwoRun.column_le_five_fourths TwoRun.last_column_bound \
                TwoRun.small_column_bound TwoRun.small_cutoff_bound TwoRun.small_cutoff_sInf \
                TwoRun.short_column_bound TwoRun.gap_gt_iff TwoRun.remaining_iff
+            standard wordCount_first_transition Cassini.even_square Multiple.first_three \
+               Multiple.fails_iff Multiple.unbounded_below Shifted.odd_slack Shifted.M_pos Shifted.M_zero \
+               Shifted.M_one Shifted.M_succ Shifted.matrix_gap Weighted.mass_pos Weighted.mass_step \
+               Weighted.mass_two Weighted.cassini Weighted.det_eq Weighted.cutoff_step \
+               Weighted.cutoff_le_column Weighted.cutoff_isLeast Weighted.row_leading \
+               Weighted.entry_leading Weighted.gap_tendsto Weighted.cutoff_tendsto Weighted.larger_fails \
+               Weighted.row_pascal Weighted.row_shift Weighted.row_decomp Weighted.plain_init \
+               Weighted.plain_pascal Weighted.plain_step Weighted.part_initial Weighted.other_step \
+               Weighted.start_step Weighted.count_reverse Weighted.balance Weighted.count_up \
+               Weighted.count_down Weighted.Family.words_eq_entry Weighted.Family.words_leading \
+               Weighted.Family.gap_tendsto Weighted.Family.best_isLeast Weighted.Family.best_tendsto \
+               Weighted.Family.larger_fails Weighted.Family.three_count Weighted.Family.three_gamma \
+               Weighted.Family.three_column_bound Weighted.Family.three_cutoff_bound \
+               Weighted.Family.three_uniform_iff Weighted.Family.three_sInf
           } > "$RUNNER_TEMP/expected-axioms.txt"
           diff -u "$RUNNER_TEMP/expected-axioms.txt" "$RUNNER_TEMP/axioms.txt"

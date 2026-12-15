@@ -36,6 +36,10 @@ $8/9$ 的常数上限可由 Elizalde、Rivera Jr. 与 Zhuang 在 2024 年的生�
 
 [统一定理及证明](two-run/任意长度的最优常数.md)研究 $10$ 和 $0^a1^b$，其中 $a,b\ge1$。例如 $0001,0011,0111$ 的最优统一常数都是 $47/49$。完整论证使用解析估计与四份整数证书。[Lean 已证明的步骤和剩余不等式](two-run/README.md) · [文献与贡献边界](two-run/PRIOR_ART.md)
 
+## 多模式的定量理论
+
+[中文总览](two-run/overview.zh-CN.md)给出[四种方向的最优常数](two-run/pattern-families.md)、[嵌套三模式的全部截断](two-run/triple-cutoffs.md)、[任意长嵌套链](two-run/chains.md)与[中间列的判定算法](two-run/bulk-laws.md)。其中单位权重、额外长度为三的八组两段模式已经[完成 Lean 证明](Lean/Patterns/WeightedThree.lean)。还有一个[第一列下无界的反例](Lean/Patterns/Multiple.lean)。公理审计逐项检查 150 条声明。
+
 ## 复算
 
 在本题目录运行以下命令。Python 程序仅使用标准库。Lean 项目通过 `lean-toolchain` 和 `lake-manifest.json` 固定 Lean 4.28.0 和 mathlib 的提交版本。
@@ -44,12 +48,14 @@ $8/9$ 的常数上限可由 Elizalde、Rivera Jr. 与 Zhuang 在 2024 年的生�
 python verify.py --max-n 200
 python verify.py
 python two-run/check_proof.py
+python two-run/check_extensions.py
 cd Lean
 lake exe cache get $(awk '/^import Mathlib\./ {print $2}' Patterns/*.lean | sort -u)
 lake build
 lake env lean Audit.lean
 lake env lean CutoffTest.lean
 lake env lean TwoRunTest.lean
+lake env lean WeightedTest.lean
 ```
 
 Python 默认枚举到 $n=15$，把显式公式与递推核对到 $n=80$。每个正支撑下标 $k$ 取该处最强的截断 $r=k$，以整数交叉相乘验证 $G_{n,k}>C_k$。截至 $n=200$ 共有 13,200 个这样的 $(n,k)$，默认上限 $n=1000$ 共有 332,667 个。后一次核对还包括 167,833 个支撑外等号、166,167 个正偶数下标的加强界，以及 331,669 个 $k\ge2$ 的 $61/64$ 不等式。

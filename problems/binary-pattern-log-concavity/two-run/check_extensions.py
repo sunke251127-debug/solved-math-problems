@@ -1,0 +1,22 @@
+"""Rebuild the integer certificates and test the multi-pattern extensions."""
+
+from pathlib import Path
+import subprocess
+import sys
+
+
+if __name__ == "__main__":
+    if sys.version_info < (3, 10):
+        raise SystemExit("Use Python 3.10 or newer.")
+    folder = Path(__file__).resolve().parent
+    for script in ("verify_transition.py", "exact_transition.py", "verify_kernel.py",
+                   "verify_weighted_transition.py", "verify_families.py",
+                   "verify_run_equivalence.py", "verify_fixed_column.py", "verify_edge.py",
+                   "verify_bulk.py",
+                   "triple/edges.py", "triple/bulk.py", "triple/refined.py",
+                   "triple/columns.py", "triple/check_counts.py", "triple/phase.py",
+                   "triple/chains.py"):
+        print(f"\n== {script} ==", flush=True)
+        subprocess.run([sys.executable, "-B", "-E", "-S", str(folder / script)],
+                       cwd=folder, check=True)
+    print("\nAll transition, weighted-kernel and multi-pattern checks passed.")

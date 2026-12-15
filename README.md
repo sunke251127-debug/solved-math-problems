@@ -30,6 +30,12 @@ The weighted Cassini lemma follows by combining the coefficient sign change prov
 
 For $10$ paired with $0^a1^b$ at any positive exponents, the [computer-assisted proof](problems/binary-pattern-log-concavity/two-run/README.md) gives sharp column and cutoff constants depending only on $a+b$. Lean proves the counting formula, fixed-column limits and the obstruction to any larger uniform constant for every length. [The remaining finite inequality](problems/binary-pattern-log-concavity/Lean/Patterns/TwoRunReduction.lean) concerns interior columns where $4\le a+b\le n$.
 
+## Multiple patterns and weights
+
+The [extension guide](problems/binary-pattern-log-concavity/two-run/README.md) treats both orientations, overlapping hits, and continuous weights. For the eight pairs formed from $10$ or $01$ and a two-run factor of length three, [Lean proves the sharp constants at every cutoff](problems/binary-pattern-log-concavity/Lean/Patterns/WeightedThree.lean).
+
+Adding a third factor can change the nature of the bound. For $10,011,0111$ the [sharp minimum](problems/binary-pattern-log-concavity/two-run/triple-sharp.md) is $500025/528529$, attained only at $n=29,k=2$. For $10,001,011$ the gap is [unbounded below](problems/binary-pattern-log-concavity/Lean/Patterns/Multiple.lean). The [general criterion](problems/binary-pattern-log-concavity/two-run/bulk-laws.md) addresses densities away from both edges. The triple minimum and general criterion use written proofs with exact checks outside Lean.
+
 ## Relation to earlier work
 
 The 2024 generating function of Elizalde, Rivera Jr. and Zhuang already implies the $k=1$ limit and rules out constants greater than $8/9$ when $r=1$. Their bijection transfers our quantitative bound to big descents in permutations avoiding both $123$ and $132$. In September 2026, Xiaojian Zeng obtained a sharp factor of $2$ in a conditional inequality for two free event positions. [Elizalde, Rivera Jr. and Zhuang, Theorem 3.5 and Lemma 3.6](https://arxiv.org/html/2408.15111v1#S3.SS3) · [Zeng's manuscript](https://github.com/ArtificialZeng/AI-Has-Taste/blob/f3ae144b74f238f22c2b84b5283cb14ce912fd33/reproducible_source_code/BigWIN2/BW2-PR20260914-bigdescent_logconcavity/source/manuscript/main.tex)
