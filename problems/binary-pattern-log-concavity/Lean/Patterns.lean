@@ -6,6 +6,8 @@ import Patterns.Quantitative
 import Patterns.Optimal
 import Patterns.CutoffExtremizers
 import Patterns.TwoRunReduction
+import Patterns.Multiple
+import Patterns.WeightedThree
 
 namespace Patterns
 
