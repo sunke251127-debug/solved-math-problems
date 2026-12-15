@@ -55,6 +55,7 @@ jobs:
           lake env lean CutoffTest.lean
           lake env lean TwoRunTest.lean
           lake env lean WeightedTest.lean
+          lake env lean NestedTest.lean
 
       - name: Check the exact axiom dependencies
         run: |
@@ -62,6 +63,7 @@ jobs:
           standard() { printf "'Patterns.%s' depends on axioms: [propext, Classical.choice, Quot.sound]\n" "$@"; }
           without_choice() { printf "'Patterns.%s' depends on axioms: [propext, Quot.sound]\n" "$@"; }
           only_propext() { printf "'Patterns.%s' depends on axioms: [propext]\n" "$@"; }
+          no_axioms() { printf "'Patterns.%s' does not depend on any axioms\n" "$@"; }
           {
             standard wordCount_eq_M wordCount_pos_iff wordCount_strict_log_concave wordCount_log_concave \
               wordCount_strict_log_concave_iff wordCount_log_concave_eq_iff \
@@ -114,5 +116,32 @@ jobs:
                Weighted.Family.larger_fails Weighted.Family.three_count Weighted.Family.three_gamma \
                Weighted.Family.three_column_bound Weighted.Family.three_cutoff_bound \
                Weighted.Family.three_uniform_iff Weighted.Family.three_sInf
+            standard Weighted.sw_add Weighted.sw_zero Weighted.sw_mul Weighted.pref_cons \
+               Weighted.pref_strip Weighted.pref_split
+            no_axioms Weighted.occ_cons
+            without_choice Weighted.pref_short Weighted.drop_first
+            only_propext Weighted.drop_second
+            without_choice Nested.Chain.extra_cons
+            only_propext Nested.Chain.extra_other
+            without_choice Nested.Chain.at_trigger
+            standard Nested.Chain.side_zero Nested.Chain.opposite_step Nested.Chain.start_step \
+               Nested.Chain.side_congr Nested.Chain.joint_succ Nested.Chain.joint_congr \
+               Nested.Chain.count_congr Nested.Chain.count_packed Nested.Lead.congr Nested.Lead.zero \
+               Nested.Lead.add Nested.Lead.sub Nested.Lead.scale Nested.Lead.delay Nested.Lead.raise \
+               Nested.Lead.weaken Nested.Lead.diff_delay Nested.Lead.tendsto
+            without_choice Nested.capped_score
+            standard Nested.capped_count Nested.Chain.B_succ Nested.Chain.B_zero Nested.Chain.A_succ \
+               Nested.Chain.A_zero Nested.Chain.count_opposite Nested.Chain.count_up \
+               Nested.Chain.count_down Weighted.gap_value Nested.Chain.AB_lead Nested.Chain.mass_pos \
+               Nested.Chain.count_difference Nested.Chain.count_leading Nested.Chain.gap_degree \
+               Nested.Chain.gap_tendsto Nested.Chain.cutoff_mono Nested.Chain.cutoff_le_column \
+               Nested.Chain.cutoff_isLeast Nested.Chain.cutoff_tendsto Nested.Chain.eventually_pos \
+               Nested.Chain.larger_fails Nested.Chain.side_nonneg Nested.Chain.A_init Nested.Chain.B_init \
+               Nested.staircase_step Nested.jump_nonneg Nested.tailB_nonneg Nested.Chain.count_pos_iff \
+               Nested.entries_eq Nested.Chain.sample_counts Nested.Chain.small_failure \
+               Nested.Chain.triple_value Nested.Chain.plain_count Nested.Chain.plain_strict \
+               Nested.Chain.plain_limit Nested.plain_mono Nested.plain_gt_one Nested.Chain.plain_sInf \
+               Nested.Chain.plain_degree_gt_one Nested.Chain.cutoff_bound_of_strict \
+               Nested.Chain.cutoff_sInf_of_strict Nested.Chain.strict_requires_length
           } > "$RUNNER_TEMP/expected-axioms.txt"
           diff -u "$RUNNER_TEMP/expected-axioms.txt" "$RUNNER_TEMP/axioms.txt"

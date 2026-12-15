@@ -34,9 +34,9 @@ $$
 
 [多模式研究总览](problems/binary-pattern-log-concavity/two-run/overview.zh-CN.md)给出四种方向、连续权重和任意截断的统一公式。长度三的额外两段模式与 $10$ 或 $01$ 组成的八组计数，在单位权重下已由 [Lean 证明全部截断的最优常数](problems/binary-pattern-log-concavity/Lean/Patterns/WeightedThree.lean)。
 
-增加第三个模式后，$10,011,0111$ 的[最小值](problems/binary-pattern-log-concavity/two-run/triple-sharp.md)为 $500025/528529$，仅在 $n=29,k=2$ 取到。$10,001,011$ 的第一列则[下无界](problems/binary-pattern-log-concavity/Lean/Patterns/Multiple.lean)。[任意模式集合判据](problems/binary-pattern-log-concavity/two-run/bulk-laws.md)处理远离两端的列。三模式最小值和一般判据采用解析论证与精确核验，未在 Lean 中形式化。
+增加第三个模式后，$10,011,0111$ 的[最小值](problems/binary-pattern-log-concavity/two-run/triple-sharp.md)为 $500025/528529$，仅在 $n=29,k=2$ 取到。$10,001,011$ 的第一列则[下无界](problems/binary-pattern-log-concavity/Lean/Patterns/Multiple.lean)。[任意模式集合判据](problems/binary-pattern-log-concavity/two-run/bulk-laws.md)处理远离两端的列。[Lean 已核验三模式最小位置的取值](problems/binary-pattern-log-concavity/Lean/Patterns/NestedEval.lean)，全局下界和一般判据采用解析论证与精确核验。
 
-继续增加模式时，$10,011,0111,01111,\ldots,01^q$ 在 $q\ge4$ 时每个有限串长的正支撑位置都满足 $G>1$，且每个正截断的下确界都为 1。[完整分类](problems/binary-pattern-log-concavity/two-run/chains-uniform.md)覆盖四个方向和任意嵌套阈值，由解析证明、整数差分和区间证书给出，未在 Lean 中形式化。
+继续增加模式时，$10,011,0111,01111,\ldots,01^q$ 在 $q\ge4$ 时每个有限串长的正支撑位置都满足 $G>1$，且每个正截断的下确界都为 1。[完整分类](problems/binary-pattern-log-concavity/two-run/chains-uniform.md)覆盖四个方向和任意长的逐级嵌套阈值。[Lean 已证明](problems/binary-pattern-log-concavity/two-run/nested-lean.md)联合计数、支撑、固定列极限和对更大常数的排除。全长严格不等式由解析证明、整数差分和区间证书给出。
 
 ## 与已有结果的关系
 

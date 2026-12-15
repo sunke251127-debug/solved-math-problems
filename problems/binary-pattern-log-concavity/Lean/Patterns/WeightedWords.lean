@@ -19,7 +19,7 @@ def sumWords : ℕ → (List Bool → ℝ) → ℝ
   | 0, f => f []
   | n+1, f => sumWords n (fun w => f (false :: w) + f (true :: w))
 
-private theorem sw_add (n : ℕ) (f g : List Bool → ℝ) :
+theorem sw_add (n : ℕ) (f g : List Bool → ℝ) :
     sumWords n (fun p => f p + g p) = sumWords n f + sumWords n g := by
   induction n generalizing f g with
   | zero => rfl
@@ -30,25 +30,25 @@ private theorem sw_add (n : ℕ) (f g : List Bool → ℝ) :
     funext p
     ring
 
-private theorem sw_zero (n : ℕ) : sumWords n (fun _ => 0) = 0 := by
+theorem sw_zero (n : ℕ) : sumWords n (fun _ => 0) = 0 := by
   induction n with
   | zero => rfl
   | succ n ih => simpa only [sumWords, zero_add] using ih
 
-private theorem sw_mul (n : ℕ) (z : ℝ) (f : List Bool → ℝ) :
+theorem sw_mul (n : ℕ) (z : ℝ) (f : List Bool → ℝ) :
     sumWords n (fun p => z*f p) = z*sumWords n f := by
   induction n generalizing f with
   | zero => rfl
   | succ n ih => simp only [sumWords, ← mul_add, ih]
 
-private def pref (r : List Bool) (n : ℕ) (f : List Bool → ℝ) :=
+def pref (r : List Bool) (n : ℕ) (f : List Bool → ℝ) :=
   sumWords n (fun p => if r.isPrefixOf (p ++ [true]) then f (p ++ [true]) else 0)
 
-private theorem pref_cons (x : Bool) (r : List Bool) (n : ℕ) (f : List Bool → ℝ) :
+theorem pref_cons (x : Bool) (r : List Bool) (n : ℕ) (f : List Bool → ℝ) :
     pref (x :: r) (n+1) f = pref r n (fun w => f (x :: w)) := by
   cases x <;> simp [pref, sumWords, List.isPrefixOf_cons₂]
 
-private theorem pref_strip (r : List Bool) (x : Bool) (n : ℕ) (f : List Bool → ℝ) :
+theorem pref_strip (r : List Bool) (x : Bool) (n : ℕ) (f : List Bool → ℝ) :
     pref (r ++ [x]) n f =
       if r.length ≤ n then pref [x] (n-r.length) (fun w => f (r ++ w)) else 0 := by
   induction r generalizing n f with
@@ -60,7 +60,7 @@ private theorem pref_strip (r : List Bool) (x : Bool) (n : ℕ) (f : List Bool �
       simp [pref, sumWords, List.isPrefixOf_cons₂, ht]
     | succ n => simp [pref_cons, ih]
 
-private theorem pref_split (u : Bool) (n : ℕ) (f : List Bool → ℝ) :
+theorem pref_split (u : Bool) (n : ℕ) (f : List Bool → ℝ) :
     sumWords n (fun p => f (p ++ [true])) = pref [u] n f + pref [!u] n f := by
   unfold pref
   rw [← sw_add]
@@ -70,11 +70,11 @@ private theorem pref_split (u : Bool) (n : ℕ) (f : List Bool → ℝ) :
   | nil => cases u <;> simp
   | cons y ys => cases u <;> cases y <;> simp [List.isPrefixOf_cons₂]
 
-private theorem occ_cons (r : List Bool) (u : Bool) (w : List Bool) :
+theorem occ_cons (r : List Bool) (u : Bool) (w : List Bool) :
     occurrences r (u :: w) = (if r.isPrefixOf (u :: w) then 1 else 0) + occurrences r w := by
   rw [occurrences]
 
-private theorem pref_short (u : Bool) (a b i : ℕ) (hi : i ≤ a) (xs : List Bool) :
+theorem pref_short (u : Bool) (a b i : ℕ) (hi : i ≤ a) (xs : List Bool) :
     (block u (a+1) b).isPrefixOf (List.replicate i u ++ (!u) :: xs) = false := by
   induction i generalizing a with
   | zero => cases u <;> rfl
@@ -85,7 +85,7 @@ private theorem pref_short (u : Bool) (a b i : ℕ) (hi : i ≤ a) (xs : List Bo
       simpa only [block, List.replicate_succ, List.cons_append, List.isPrefixOf_cons₂_self]
         using ih a (by omega)
 
-private theorem drop_first (u : Bool) (a b i : ℕ) (hi : i ≤ a) (xs : List Bool) :
+theorem drop_first (u : Bool) (a b i : ℕ) (hi : i ≤ a) (xs : List Bool) :
     occurrences [!u,u] (List.replicate i u ++ (!u) :: xs) = occurrences [!u,u] ((!u) :: xs) ∧
     occurrences (block u (a+1) (b+1)) (List.replicate i u ++ (!u) :: xs) =
       occurrences (block u (a+1) (b+1)) ((!u) :: xs) := by
@@ -98,7 +98,7 @@ private theorem drop_first (u : Bool) (a b i : ℕ) (hi : i ≤ a) (xs : List Bo
     rw [occurrences, occ_cons (block u (a+1) (b+1)) u _]
     simp [h, h1, h2, List.isPrefixOf_cons₂]
 
-private theorem drop_second (u : Bool) (a b i : ℕ) (xs : List Bool) :
+theorem drop_second (u : Bool) (a b i : ℕ) (xs : List Bool) :
     occurrences [!u,u] (List.replicate i (!u) ++ (!u) :: xs) = occurrences [!u,u] ((!u) :: xs) ∧
     occurrences (block u (a+1) (b+1)) (List.replicate i (!u) ++ (!u) :: xs) =
       occurrences (block u (a+1) (b+1)) ((!u) :: xs) := by

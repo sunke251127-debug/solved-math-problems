@@ -8,6 +8,7 @@ import Patterns.CutoffExtremizers
 import Patterns.TwoRunReduction
 import Patterns.Multiple
 import Patterns.WeightedThree
+import Patterns.NestedReduction
 
 namespace Patterns
 

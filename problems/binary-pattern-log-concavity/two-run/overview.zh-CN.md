@@ -87,7 +87,9 @@ $$
 | 四个方向，任意两段长度，$0\le z\le1$ | [Lean 字面计数、固定列首项、极限和对更大常数的排除](../Lean/Patterns/WeightedFamily.lean)。完整有限界使用[整数证书](weighted-kernel.md) |
 | 四个方向，额外长度三，$z=1$ | [Lean 全部八组的严格逐列界和任意截断下确界](../Lean/Patterns/WeightedThree.lean) |
 | $10,001,011$ | [Lean 证明第一列失效当且仅当 $n\ge5$，并且下无界](../Lean/Patterns/Multiple.lean) |
-| 其他多模式替换、三模式的锐界与截断、阶乘分界、一般判据 | 解析证明和可重建的整数或有理数计算，未在 Lean 中形式化 |
+| [任意嵌套阈值](nested-lean.md) | [联合等分布](../Lean/Patterns/NestedTransfer.lean)。至少两个额外模式时，允许长度跳级，[固定列极限及排除更大的常数](../Lean/Patterns/NestedLimit.lean) |
+| 逐级链 | [精确支撑](../Lean/Patterns/NestedSupport.lean)、[截断零游程等价](../Lean/Patterns/CappedRuns.lean)、[单模式全部截断](../Lean/Patterns/NestedBase.lean)、[两、三模式的八个反例和三模式的最小位置取值](../Lean/Patterns/NestedEval.lean) |
+| 其他多模式替换、三模式的全局下界与截断、$q\ge4$ 的全长严格不等式、一般判据 | 解析证明和可重建的整数或有理数计算，未在 Lean 中形式化 |
 
 [文献及贡献边界](PRIOR_ART.md) · [英文导读](README.md) · [公理清单](../Lean/Audit.lean)
 
@@ -107,6 +109,7 @@ lake env lean Audit.lean
 lake env lean CutoffTest.lean
 lake env lean TwoRunTest.lean
 lake env lean WeightedTest.lean
+lake env lean NestedTest.lean
 ~~~
 
-[持续集成](../../../.github/workflows/verify.yml)逐项核对 150 条 Lean 声明的公理依赖。整数验证和 Lean 公理审计分别执行。
+[持续集成](../../../.github/workflows/verify.yml)逐项核对 224 条 Lean 声明的公理依赖。整数验证和 Lean 公理审计分别执行。

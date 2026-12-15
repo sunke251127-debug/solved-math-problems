@@ -76,7 +76,7 @@ def gap (p a : ℕ) (c : ℝ) (n k : ℕ) : ℝ :=
   scale c k * ((((k+m.degreeShift : ℕ) : ℝ)+1) *
     (1 - entry m p a n (k-1) * entry m p a n (k+1) / entry m p a n k^2))
 
-private theorem gap_value (a b c t u : ℝ) (hb : b ≠ 0)
+theorem gap_value (a b c t u : ℝ) (hb : b ≠ 0)
     (ht : 0 < t) (hu : 0 < u) :
     (t+1)*(1 - (a/u)*(c/((t+1)*(t*u))) / (b/(t*u))^2) =
       1+t*(b^2-a*c)/b^2 := by
