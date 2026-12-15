@@ -6,7 +6,7 @@ from itertools import product
 from math import factorial
 
 from edges import access, polynomials, require, BOUNDS, WITNESSES
-from radical import NUMS, AMPS
+from radical import system
 
 
 def spellings(j):
@@ -72,7 +72,8 @@ def pair_at(f, y, w):
             + w*sum(b*y**j for j, b in f.b.items()))
 
 
-def test_differentiation():
+def test_differentiation(q=3):
+    _, _, _, nums, ampl, _ = system(q)
     # Compare Taylor coefficients modulo the fifth power of the variable.
     # W is chosen by enumeration. No numerical derivative or CAS is needed.
     prime, length = 1009, 5
@@ -104,13 +105,16 @@ def test_differentiation():
     one = [1]+[0]*(length-1)
     roots = {i*i % prime: i for i in range(1, prime)}
     for y in range(1, prime):
-        a = ((1+y+y*y)**2+4*y) % prime
+        a = (sum(y**i for i in range(q))**2+4*y**(q-2)) % prime
         if a not in roots:
             continue
         for w in (roots[a], -roots[a]):
             Y = [y*pow(factorial(k), -1, prime) % prime for k in range(length)]
-            Q = add(one, Y, times(Y, Y))
-            W = root(add(times(Q, Q), scale(Y, 4)), w)
+            powers = [one]
+            for _ in range(1, q):
+                powers.append(times(Y, powers[-1]))
+            Q = add(*powers)
+            W = root(add(times(Q, Q), scale(powers[-2], 4)), w)
             lam = add(one, scale(times(Y, add(Q, W)), pow(2, -1, prime)))
             if not lam[0]:
                 continue
@@ -119,21 +123,22 @@ def test_differentiation():
             ell = 2*lam[0]
             for j in range(1, length):
                 d = 2**j*w**(2*j-1)*ell**j
-                require((pair_at(NUMS[j], y, w)-logarithm[j-1]*factorial(j-1)*d)
+                require((pair_at(nums[j], y, w)-logarithm[j-1]*factorial(j-1)*d)
                         % prime == 0, j, y, w)
             delta = times(Y, W)
             p = divide(add(lam, scale(one, -1)), delta)
             t = divide(lam, delta)
-            amps = [add(p, divide(add(times(add(one, Y), p), times(times(Y, Y), t)), lam)),
+            first = add(times(add(*powers[:-1]), p), times(powers[-1], t))
+            amps = [add(p, divide(first, lam)),
                     add(p, times(Y, t)), p, t]
-            for (F, b, e), A in zip(AMPS, amps, strict=True):
+            for (F, b, e), A in zip(ampl, amps, strict=True):
                 for j in range(3):
                     d = 2**(j+1)*w**(2*j+1)*ell**(b+j)*y**e
                     require((pair_at(F[j], y, w)-A[j]*factorial(j)*d) % prime == 0,
                             j, y, w, b, e)
             count += 1
-    require(count > 900, count)
-    print(f"Independent Taylor checks over F_{prime}: {count:,} points on both branches.")
+    require(count > (900 if q == 3 else 600), q, count)
+    print(f"Taylor checks over F_{prime}, q={q}: {count:,} points on both branches.")
 
 
 def test_large():

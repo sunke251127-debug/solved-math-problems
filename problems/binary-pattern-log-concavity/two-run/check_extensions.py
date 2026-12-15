@@ -15,7 +15,8 @@ if __name__ == "__main__":
                    "verify_bulk.py",
                    "triple/edges.py", "triple/bulk.py", "triple/refined.py",
                    "triple/columns.py", "triple/check_counts.py", "triple/phase.py",
-                   "triple/chains.py"):
+                   "triple/chains.py", "triple/chain_low.py", "triple/chain_edges.py",
+                   "triple/chain_bulk.py", "triple/chain_checks.py"):
         print(f"\n== {script} ==", flush=True)
         subprocess.run([sys.executable, "-B", "-E", "-S", str(folder / script)],
                        cwd=folder, check=True)
