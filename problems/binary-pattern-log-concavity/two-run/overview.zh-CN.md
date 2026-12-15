@@ -74,7 +74,7 @@ $$
 
 ## 4. 多条串分别计分再相加
 
-只在每条串内部计分，各自长度、类型都可以不同。写 $R_k=b_{k-1}b_{k+1}/b_k^2$。[逐系数卷积定理](convolution.md)给出一条合并法则。若各分量在正支撑上满足 $(k+s_i+1)(1-R_k)\ge c$，其中 $s_i\ge0$，$0\le c\le1$，那么独立和仍满足同一不等式，偏移变为 $\sum s_i$。例如先删掉每条 Fibonacci 串的零分，再把 $m$ 条串相加，总分 $k\ge m+1$ 时有 $G>61/64$。
+只在每条串内部计分，各自长度、类型都可以不同。写 $R_k=b_{k-1}b_{k+1}/b_k^2$。[逐系数卷积定理](convolution.md)及其 [Lean 证明](convolution-lean.md)给出一条合并法则。若各分量在正支撑上满足 $(k+s_i+1)(1-R_k)\ge c$，其中 $s_i\ge0$，$0\le c\le1$，那么独立和仍满足同一不等式，偏移变为 $\sum s_i$。把每项不等式的差除以中项平方前的系数，则独立和的余量至少为各分量余量的卷积。例如先删掉每条 Fibonacci 串的零分，再把 $m$ 条串相加，总分 $k\ge m+1$ 时有 $G>61/64$。
 
 若只对**总分**设下限，单串的低分仍会影响答案。对 $10,011$，三条长 400 的串在总分 4 处已有 $G<436/441$。允许条数、长度都自由选择时，
 $$
@@ -99,7 +99,8 @@ $$
 | $10,001,011$ | [Lean 证明第一列失效当且仅当 $n\ge5$，并且下无界](../Lean/Patterns/Multiple.lean) |
 | [任意嵌套阈值](nested-lean.md) | [联合等分布](../Lean/Patterns/NestedTransfer.lean)。至少两个额外模式时，允许长度跳级，[固定列极限及排除更大的常数](../Lean/Patterns/NestedLimit.lean) |
 | 逐级链 | [精确支撑](../Lean/Patterns/NestedSupport.lean)、[截断零游程等价](../Lean/Patterns/CappedRuns.lean)、[单模式全部截断](../Lean/Patterns/NestedBase.lean)、[两、三模式的八个反例和三模式的最小位置取值](../Lean/Patterns/NestedEval.lean) |
-| 其他多模式替换、三模式的全局下界与截断、$q\ge4$ 的全长严格不等式、一般判据、独立和 | 解析证明和可重建的整数或有理数计算，未在 Lean 中形式化 |
+| 独立计分 | [逐系数卷积与余量下界](convolution-lean.md)，[逐串截断的最优值与固定条数的 $8/9$](../Lean/Patterns/ConvFibonacci.lean)，[总分 4 的反例](../Lean/Patterns/ConvWitness.lean)，[八组模式混合](../Lean/Patterns/ConvPattern.lean) |
+| 其他多模式替换、三模式的全局下界与截断、$q\ge4$ 的全长严格不等式、一般判据、独立和的大截断渐近最优性 | 解析证明和可重建的整数或有理数计算，未在 Lean 中形式化 |
 
 [文献及贡献边界](PRIOR_ART.md) · [英文导读](README.md) · [公理清单](../Lean/Audit.lean)
 
@@ -121,6 +122,7 @@ lake env lean CutoffTest.lean
 lake env lean TwoRunTest.lean
 lake env lean WeightedTest.lean
 lake env lean NestedTest.lean
+lake env lean ConvolutionTest.lean
 ~~~
 
-[持续集成](../../../.github/workflows/verify.yml)逐项核对 224 条 Lean 声明的公理依赖。整数验证和 Lean 公理审计分别执行。
+[持续集成](../../../.github/workflows/verify.yml)逐项核对 353 条 Lean 声明的公理依赖。整数验证和 Lean 公理审计分别执行。

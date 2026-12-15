@@ -32,13 +32,13 @@ The [Chinese overview](overview.zh-CN.md) collects the precise domains and the v
 
 ## Independent words
 
-A [coefficientwise convolution theorem](convolution.md) gives a way to combine different models. If both score rows have $(k+s+1)(1-R_k)\ge c$, with their own nonnegative offsets $s$ and a common $0\le c\le1$, their independent sum has the same bound with offsets added. Here $R_k$ is the ratio of the product of the two neighboring coefficients to the square of the central coefficient. This includes truncating each input before adding the scores.
+A [coefficientwise convolution theorem](convolution.md) with a [Lean proof](convolution-lean.md) gives a way to combine different models. If both score rows have $(k+s+1)(1-R_k)\ge c$, with their own nonnegative offsets $s$ and a common $0\le c\le1$, their independent sum has the same bound with offsets added. Here $R_k$ is the ratio of the product of the two neighboring coefficients to the square of the central coefficient. The normalized difference in the output inequality dominates the convolution of the input differences. This includes truncating each input before adding the scores. For any fixed positive number of independent Fibonacci words, the [literal tuple theorem](../Lean/Patterns/ConvFibonacci.lean) gives sharp constant $8/9$ when all scores are allowed.
 
-If only the **total** is truncated, low scores in individual words still count. Even for three Fibonacci words of length 400, the gap at total score 4 falls below $436/441$. Allow arbitrarily many words of any lengths. Then the best constant for total score at least $K$ is
+If only the **total** is truncated, low scores in individual words still count. Even for three Fibonacci words of length 400, [Lean verifies](../Lean/Patterns/ConvWitness.lean) that the gap at total score 4 falls below $436/441$. Allow arbitrarily many words of any lengths. Then the best constant for total score at least $K$ is
 $$
 0.97277777728\ldots - \frac{0.01340374631\ldots}{K}+O(K^{-2}).
 $$
-For every sufficiently large $K$, the worst total is $K$ and the exact infimum is the smaller of two rational gaps for powers of $\sum F_{j+3}x^j/j!$. The exponents bracket $K/\mu_*+\eta$, where $1/\mu_*=1.40381782879\ldots$ and $\eta=0.01085520250\ldots$. The [total-score theorem](sums.md) treats finite mixtures of all four orientations with fixed positive weights up to 1. Its [uniform estimates](sums-analytic.md), [rounding proof](sums-rounding.md) and [ties](sums-ties.md) do not give an explicit starting cutoff. These are written proofs with independent arithmetic checks.
+For every sufficiently large $K$, the worst total is $K$ and the exact infimum is the smaller of two rational gaps for powers of $\sum F_{j+3}x^j/j!$. The exponents bracket $K/\mu_*+\eta$, where $1/\mu_*=1.40381782879\ldots$ and $\eta=0.01085520250\ldots$. The [total-score theorem](sums.md) treats finite mixtures of all four orientations with fixed positive weights up to 1. Its [uniform estimates](sums-analytic.md), [rounding proof](sums-rounding.md) and [ties](sums-ties.md) do not give an explicit starting cutoff. The large-cutoff analysis uses written proofs with independent arithmetic checks.
 
 **Lean coverage for these extensions.** [WeightedFamily](../Lean/Patterns/WeightedFamily.lean) proves the exact count, asymptotic constant and obstruction to a larger bound for all four orientations, all $p\ge1$ and every $z\in[0,1]$. [WeightedThree](../Lean/Patterns/WeightedThree.lean) proves the finite bound and the infimum at every cutoff for all eight pairs with $p=z=1$. [Multiple](../Lean/Patterns/Multiple.lean) proves the first-column failure and unbounded negative gap for $10,001,011$. [SharpWitness](../Lean/Patterns/SharpWitness.lean) proves the original first-column transition at $n=25$. For [nested chains](nested-lean.md), Lean proves the joint counting identity, support for consecutive thresholds, and the complete base-only case. For any nested list with at least two extras, even with gaps between lengths, it proves the fixed-column leading terms and limits and excludes larger uniform constants. For two and three patterns Lean checks all eight finite witnesses in the four orientations, including the values at the triple minimizers. The global lower bounds for the triples and the strict finite inequality for $q\ge4$ use written proofs with exact certificates. The [reduction](../Lean/Patterns/NestedReduction.lean) states the outstanding finite hypothesis explicitly.
 
@@ -78,6 +78,7 @@ lake build
 lake env lean TwoRunTest.lean
 lake env lean WeightedTest.lean
 lake env lean NestedTest.lean
+lake env lean ConvolutionTest.lean
 lake env lean CutoffTest.lean
 lake env lean Audit.lean
 ```

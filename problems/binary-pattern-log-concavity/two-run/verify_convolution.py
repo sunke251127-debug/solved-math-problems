@@ -169,6 +169,7 @@ def pattern_tests():
         for n in range(1, nmax+1):
             d = deficit(a+[0]*(n+2), b+[0]*(n+2), n, c, s, t)
             assert min(d) >= 0 and sum(d) > 0
+            verify_defect(a+[0]*(n+2), b+[0]*(n+2), n, c, s, t, d)
             hits += len(d)
     return hits
 
@@ -189,6 +190,47 @@ def fibonacci_row(n):
     return [sum(v for (_, k), v in state.items() if k == j) for j in range(6)]
 
 
+
+def local_defect(a, i, c, s):
+    if i == 0:
+        return a[0]**2
+    return a[i]**2-Q(i+s+1, i+s+1-c)*a[i-1]*a[i+1]
+
+
+def verify_defect(a, b, n, c, s, t, polynomial):
+    """Check every even coefficient after removing the two input defects."""
+    for i in range(n+1):
+        x = local_defect(a, i, c, s)
+        y = local_defect(b, n-i, c, t)
+        assert x >= 0 and y >= 0
+        assert polynomial[2*i] >= (n+s+t+1-c)*x*y
+    assert sum(polynomial) == (n+s+t+1-c)*local_defect(times(a[:n+2], b[:n+2]), n, c, s+t)
+    return n+1
+
+
+def extra_defects():
+    """Inputs with independent support offsets and nonintegral shifts."""
+    rng = Random(281)
+    hits = 0
+    for c, s, t in product((Q(0), Q(3, 11), Q(1)), (Q(0), Q(5, 8)), (Q(0), Q(4, 3))):
+        for _ in range(6):
+            rows = []
+            for u in (s, t):
+                x = weights(c, u, 12)
+                lo, hi = rng.randrange(5), rng.randrange(5, 13)
+                ratios = sorted([rng.randrange(1, 6) for _ in x], reverse=True)
+                y = [Q(1)]
+                for r in ratios:
+                    y.append(y[-1]*r)
+                rows.append([x[i]*y[i] if lo <= i <= hi else 0 for i in range(len(x))])
+            a, b = rows
+            for n in range(1, 12):
+                coeffs = deficit(a, b, n, c, s, t)
+                assert min(coeffs) >= 0
+                hits += verify_defect(a, b, n, c, s, t, coeffs)
+    return hits
+
+
 def order_test():
     # Truncation of the total score does not impose individual cutoffs.
     a = fibonacci_row(400)
@@ -202,6 +244,7 @@ def order_test():
 
 if __name__ == "__main__":
     order_test()
+    print(f"{extra_defects():,} extra even-degree bounds with shifted, truncated rows.")
     checks = 0
     for n, c, s, t in product(range(1, 13),
                                (Q(0), Q(1, 19), Q(1, 2), Q(8, 9), Q(1)),

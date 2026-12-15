@@ -26,6 +26,22 @@ $$
 $$
 Thus $G_{s+t}(a*b,n)\ge c$ on the positive support. If both input inequalities are strict at every supported positive index, the output inequality is strict there. For $0<c<1$ and two supports of size at least two, the output has strict inequality even if the input bounds are weak. These strict conclusions concern evaluation at $x>0$.
 
+**Quantitative form.** Define the normalized difference
+$$
+D_{s,c}(a,0)=a_0^2,\qquad
+D_{s,c}(a,i)=a_i^2-\frac{i+s+1}{i+s+1-c}a_{i-1}a_{i+1}\quad(i\ge1).
+$$
+At the same shifts and gap parameter as in (2),
+$$
+\boxed{\displaystyle
+\sum_{i=0}^n D_{s,c}(a,i)D_{t,c}(b,n-i)x^{2i}
+\preceq D_{s+t,c}(H(x),n).}
+\tag{2a}
+$$
+Here $D_{s+t,c}$ is applied to the sequence of polynomials in the total index. At $x=1$, the output difference dominates the convolution of the two input differences. Applying this repeatedly gives a quantitative lower bound for every finite number of factors. At $n=0$ we have equality by definition, including $c=1,\ s=t=0$.
+
+[Lean 4.28](convolution-lean.md) proves (2), (2a), both strictness statements and the applications to literal Fibonacci tuples below. The [algebraic induction](../Lean/Patterns/ConvCurve.lean) used there also gives a probability-free proof of the array lemma.
+
 Three consequences explain the role of the constants.
 
 * Positive exponential tilts of either input preserve (1). Applying (2) repeatedly allows an arbitrary finite number of independent scores with different lengths, factors, weights and shifts.
@@ -168,6 +184,14 @@ n'=n-p-q,\quad s'=s+p,\quad t'=t+q,\quad
 A'_i=A_{i+p},\quad B'_i=B_{i+q}.
 $$
 The scalar $n+s+t+1$ is unchanged. Both translated profiles have equality with the new shifts. When $n'=0$, only degree zero occurs and the product involving $H_{-1}$ vanishes. All terms of the expansion are therefore nonnegative. This proves (2).
+
+To get (2a), take $L=2i$, $j=n-i$ and retain only the term $p=i,\ q=j$ in (9). Here $n'=0$. For $i>0$ the equality recurrence gives
+$$
+A_i^2 d_i
+=a_i^2-\frac{A_i^2}{A_{i-1}A_{i+1}}a_{i-1}a_{i+1}
+=D_{s,c}(a,i).
+$$
+This also holds at $i=0$ by the left boundary convention. The other factor is $B_j^2 e_j=D_{t,c}(b,j)$. The retained contribution to the coefficient in (2) is therefore $(n+s+t+1-c)D_{s,c}(a,i)D_{t,c}(b,j)$. Division by the positive common factor proves the assertion for even degrees. The odd degrees already satisfy (2).
 
 If both inputs are strict and $a_i b_j>0$ with $i+j=n$, use $L=2i$ in (9). The coefficient $d_i$ is strictly positive by strictness or the zero boundary, and so is $e_j$. Their term has $n'=0$ and is positive. If instead $0<c<1$ and $n$ is interior to the sum of two nonsingleton intervals, there are adjacent splittings $(i,j)$ and $(i+1,j-1)$ with all four entries positive. Choose $L=2i+1$, $M=2j-1$. Both expansions have positive terms. For each such pair the translated degrees $L-2p$ and $M-2q$ are positive odd integers. Hence the strict part of (8) applies. Support endpoints are immediate. This completes the proof.
 
