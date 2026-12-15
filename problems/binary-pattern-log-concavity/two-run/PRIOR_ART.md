@@ -58,3 +58,11 @@ $$
 **截短游程。** 在 [Inoue 与 Aki 的联合游程分布](https://www.ism.ac.jp/editsec/aism/pdf/057_2_0353.pdf#page=5)中，取 Type II 和全部阈值 $1,\ldots,q$，各变量都设为同一个得分变量。这样每段长度 $\ell$ 的零游程给出 $\min(\ell,q)$ 分，直接覆盖全长分类的模型 III。由超对数凹性推出 Poisson 集中界也是已有定理，见 [Aravinda、Marsiglietti 与 Melbourne](https://arxiv.org/pdf/2104.05054)。按截短游程、各阈值的联合计数和相对于 Poisson 的对数凹性补查时，尚未找到对这些分布给出 $q=1$ 或 $q\ge4$ 全长分类及四种端点下锐截断值的证明。
 
 本次查阅的材料中没有找到同时给出上述具体模型的锐常数、任意截断取等位置和权重分界的现成证明。对于一般矩阵的判据，已有工作已经涵盖周期和局部极限方法，单行整除检验还要使用二进制后缀矩阵在单位权重下的秩。上述核对无法确认全球首次发现。各文的数学结论依赖文内证明和核验代码，不依赖检索结论。
+
+## 独立和的卷积与总分截断
+
+普通对数凹列的卷积和相对于 Poisson 的超对数凹列的卷积都是经典结论，见 [Saumard 与 Wellner 定理 4.1](https://arxiv.org/pdf/1404.5886#page=21)。它们对应无偏移的 $c=0,1$。[Wang 与 Yeh 命题 2.4、定理 2.5](https://arxiv.org/pdf/math/0504164#page=6)的双重 LC 正性给出了用对称区间和逐系数比较证明保持性的框架。[卷积证明](convolution.md)在此基础上处理 $0\le c\le1$ 的全部中间值与可相加的实偏移。主要步骤是构造具有两个坐标单调性的递推数组，并保留两个边界补偿项。
+
+同均值下相对对数凹推出凸序，可参见 [Marsiglietti 与 Melbourne 定理 2.3 及其中对 Whitt 的引述](https://arxiv.org/pdf/2205.08293#page=5)。[总分分析](sums.md)将它用于单串与固定列极限的比较，另行证明方差损失下界、不同长度和条数下的统一傅里叶估计、同组均值的严格改进以及最优条数的取整规则。
+
+另以 double LC-positivity、convolution closure、relative log-concavity、interpolation、Poisson、generalized Pascal triangles、binary pattern sums 和相邻系数渐近等词组交叉检索。所查资料中未找到含上述连续常数及实偏移的同一逐系数不等式，也未找到允许任意条数和长度的这些总分最优值。此处只记录已核对的来源和独立推导，不作首创断言。

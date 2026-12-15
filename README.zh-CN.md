@@ -38,6 +38,8 @@ $$
 
 继续增加模式时，$10,011,0111,01111,\ldots,01^q$ 在 $q\ge4$ 时每个有限串长的正支撑位置都满足 $G>1$，且每个正截断的下确界都为 1。[完整分类](problems/binary-pattern-log-concavity/two-run/chains-uniform.md)覆盖四个方向和任意长的逐级嵌套阈值。[Lean 已证明](problems/binary-pattern-log-concavity/two-run/nested-lean.md)联合计数、支撑、固定列极限和对更大常数的排除。全长严格不等式由解析证明、整数差分和区间证书给出。
 
+若多条串独立计分再相加，[卷积定理](problems/binary-pattern-log-concavity/two-run/convolution.md)可保留 $[0,1]$ 内的共同下界。只在总分上做截断时，Fibonacci 模型有另一条[最优常数公式](problems/binary-pattern-log-concavity/two-run/sums.md)。当条数不限、截断 $K$ 趋于无穷，最优常数趋于 $0.97277777728\ldots$。所有充分大的 $K$ 只需比较两个有理数，尚无显式起点。
+
 ## 与已有结果的关系
 
 Elizalde、Rivera Jr. 和 Zhuang 在 2024 年给出的生成函数已能推出 $k=1$ 的极限，从而排除 $r=1$ 时一切大于 $8/9$ 的常数。他们的双射还把本文的定量下界转移到同时避免 $123$ 和 $132$ 的排列的大下降数分布。2026 年 9 月，Xiaojian Zeng 对同一组事件研究了固定其余位置的条件计数，在两个自由位置的情形得到了锐因子 $2$。[原论文定理 3.5 与引理 3.6](https://arxiv.org/html/2408.15111v1#S3.SS3) · [Zeng 的手稿](https://github.com/ArtificialZeng/AI-Has-Taste/blob/f3ae144b74f238f22c2b84b5283cb14ce912fd33/reproducible_source_code/BigWIN2/BW2-PR20260914-bigdescent_logconcavity/source/manuscript/main.tex)

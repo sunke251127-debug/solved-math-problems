@@ -30,6 +30,16 @@ The [Chinese overview](overview.zh-CN.md) collects the precise domains and the v
 * [All-length classification](chains-uniform.md). Start with run thresholds $(1,1)$ and raise either coordinate by one at each successive step. At unit weight, $(k+e)!\,b_{n,k}$ is strictly log-concave for every $n$ exactly when the total number of patterns $q$ is 1 or at least 4. Here $e=1$ for $10$ with downward extras and $e=0$ otherwise. For $q\ge4$, every positive cutoff $K$ has sharp infimum $(K+1)/(K+1+e)$ for $G$. The proof covers [four to eight patterns](chains-finite.md) and [all larger chains](chains-bounds.md). In particular it classifies the sum of the lengths of zero runs, each capped at $q$, in fair coin tosses. For [fixed positive weights up to 1](chains.md) the longer-chain result holds for all sufficiently large lengths.
 * For arbitrary finite sets of patterns, [the middle-column criterion](bulk-laws.md) decides eventual strict log-concavity with full support on each closed subinterval of the open density range. At unit weights it reduces to a finite polynomial divisibility test. It does not address the two edges. For example, $10,001,011$ passes the middle-column test and fails ordinary log-concavity at $k=1$ for every $n\ge5$.
 
+## Independent words
+
+A [coefficientwise convolution theorem](convolution.md) gives a way to combine different models. If both score rows have $(k+s+1)(1-R_k)\ge c$, with their own nonnegative offsets $s$ and a common $0\le c\le1$, their independent sum has the same bound with offsets added. Here $R_k$ is the ratio of the product of the two neighboring coefficients to the square of the central coefficient. This includes truncating each input before adding the scores.
+
+If only the **total** is truncated, low scores in individual words still count. Even for three Fibonacci words of length 400, the gap at total score 4 falls below $436/441$. Allow arbitrarily many words of any lengths. Then the best constant for total score at least $K$ is
+$$
+0.97277777728\ldots - \frac{0.01340374631\ldots}{K}+O(K^{-2}).
+$$
+For every sufficiently large $K$, the worst total is $K$ and the exact infimum is the smaller of two rational gaps for powers of $\sum F_{j+3}x^j/j!$. The exponents bracket $K/\mu_*+\eta$, where $1/\mu_*=1.40381782879\ldots$ and $\eta=0.01085520250\ldots$. The [total-score theorem](sums.md) treats finite mixtures of all four orientations with fixed positive weights up to 1. Its [uniform estimates](sums-analytic.md), [rounding proof](sums-rounding.md) and [ties](sums-ties.md) do not give an explicit starting cutoff. These are written proofs with independent arithmetic checks.
+
 **Lean coverage for these extensions.** [WeightedFamily](../Lean/Patterns/WeightedFamily.lean) proves the exact count, asymptotic constant and obstruction to a larger bound for all four orientations, all $p\ge1$ and every $z\in[0,1]$. [WeightedThree](../Lean/Patterns/WeightedThree.lean) proves the finite bound and the infimum at every cutoff for all eight pairs with $p=z=1$. [Multiple](../Lean/Patterns/Multiple.lean) proves the first-column failure and unbounded negative gap for $10,001,011$. [SharpWitness](../Lean/Patterns/SharpWitness.lean) proves the original first-column transition at $n=25$. For [nested chains](nested-lean.md), Lean proves the joint counting identity, support for consecutive thresholds, and the complete base-only case. For any nested list with at least two extras, even with gaps between lengths, it proves the fixed-column leading terms and limits and excludes larger uniform constants. For two and three patterns Lean checks all eight finite witnesses in the four orientations, including the values at the triple minimizers. The global lower bounds for the triples and the strict finite inequality for $q\ge4$ use written proofs with exact certificates. The [reduction](../Lean/Patterns/NestedReduction.lean) states the outstanding finite hypothesis explicitly.
 
 ## Lean coverage for the original two-run family
@@ -60,6 +70,7 @@ From this directory, run the following with Python 3.10 or newer and the project
 ```sh
 python3 check_proof.py
 python3 check_extensions.py
+python3 verify_sums.py --cutoff 100
 python3 ../verify.py
 cd ../Lean
 lake exe cache get $(awk '/^import Mathlib\./ {print $2}' Patterns/*.lean | sort -u)
