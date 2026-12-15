@@ -36,6 +36,8 @@ The [extension guide](problems/binary-pattern-log-concavity/two-run/README.md) t
 
 Adding a third factor can change the nature of the bound. For $10,011,0111$ the [sharp minimum](problems/binary-pattern-log-concavity/two-run/triple-sharp.md) is $500025/528529$, attained only at $n=29,k=2$. For $10,001,011$ the gap is [unbounded below](problems/binary-pattern-log-concavity/Lean/Patterns/Multiple.lean). The [general criterion](problems/binary-pattern-log-concavity/two-run/bulk-laws.md) addresses densities away from both edges. The triple minimum and general criterion use written proofs with exact checks outside Lean.
 
+For $10,011,0111,01111,\ldots,01^q$ with $q\ge4$, every supported positive column has $G>1$. The sharp infimum is 1 at every positive cutoff. The [all-length classification](problems/binary-pattern-log-concavity/two-run/chains-uniform.md) covers four orientations and arbitrary nested run thresholds. This proof uses exact integer and interval certificates outside Lean.
+
 ## Relation to earlier work
 
 The 2024 generating function of Elizalde, Rivera Jr. and Zhuang already implies the $k=1$ limit and rules out constants greater than $8/9$ when $r=1$. Their bijection transfers our quantitative bound to big descents in permutations avoiding both $123$ and $132$. In September 2026, Xiaojian Zeng obtained a sharp factor of $2$ in a conditional inequality for two free event positions. [Elizalde, Rivera Jr. and Zhuang, Theorem 3.5 and Lemma 3.6](https://arxiv.org/html/2408.15111v1#S3.SS3) · [Zeng's manuscript](https://github.com/ArtificialZeng/AI-Has-Taste/blob/f3ae144b74f238f22c2b84b5283cb14ce912fd33/reproducible_source_code/BigWIN2/BW2-PR20260914-bigdescent_logconcavity/source/manuscript/main.tex)

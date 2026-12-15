@@ -52,7 +52,9 @@ $$
 |---|---|---|
 | 多种计数与自动机 | 上述联合游程和簇方法。[Kiefer 的加权自动机讲义](https://arxiv.org/pdf/2009.01217#page=4)讨论有限维等价判据 | [特定方向的替换分类](equivalence.md)、[按游程数的有限检验](run-criterion.md)和[固定列最优值](fixed-column.md) |
 | 归一化与列比较 | 广义 Fibonacci 的 Cassini 恒等式。[Gurvits 对 Liggett 卷积定理的证明](https://arxiv.org/pdf/0804.1181#page=1)涉及归一化对数凹性 | [四方向和连续权重下全长的有限不等式](weighted-kernel.md)、[单次变号](weighted-transition.md)和截断常数 |
-| 相邻系数与多极点 | [De Angelis](https://vdeangel.xula.edu/Publications/asy.pdf) 研究解析函数大幂系数、渐近展开和正性 | [保留次项的系数比估计](edge-expansion.md)、[嵌套三模式的有限最小值](triple-sharp.md)、[截断取整](triple-cutoffs.md)、[临界密度](triple-phase.md)和[任意长度链的最终严格性](chains.md)、[四至八个模式的全长严格性](chains-finite.md) |
+| 相邻系数与多极点 | [De Angelis](https://vdeangel.xula.edu/Publications/asy.pdf) 研究解析函数大幂系数、渐近展开和正性 | [保留次项的系数比估计](edge-expansion.md)、[嵌套三模式的有限最小值](triple-sharp.md)、[截断取整](triple-cutoffs.md)、[临界密度](triple-phase.md)和[任意长度链的最终严格性](chains.md)、[四至八个模式](chains-finite.md)和[任意长嵌套链的全长分类](chains-uniform.md) |
 | 矩阵周期与极限 | [Bertoni 等](https://doi.org/10.1007/s00224-005-1265-8) 引入多项式矩阵的符号周期并研究局部极限。[Goldwurm 与 Vignati](https://arxiv.org/abs/2306.07877) 研究本原有理模型的主特征值和大偏差 | [倾斜后所有余数类的振幅与相邻比值](bulk-laws.md)，以及单位权重下只用一个有限行的整除判据 |
+
+**截短游程。** 在 [Inoue 与 Aki 的联合游程分布](https://www.ism.ac.jp/editsec/aism/pdf/057_2_0353.pdf#page=5)中，取 Type II 和全部阈值 $1,\ldots,q$，各变量都设为同一个得分变量。这样每段长度 $\ell$ 的零游程给出 $\min(\ell,q)$ 分，直接覆盖全长分类的模型 III。由超对数凹性推出 Poisson 集中界也是已有定理，见 [Aravinda、Marsiglietti 与 Melbourne](https://arxiv.org/pdf/2104.05054)。按截短游程、各阈值的联合计数和相对于 Poisson 的对数凹性补查时，尚未找到对这些分布给出 $q=1$ 或 $q\ge4$ 全长分类及四种端点下锐截断值的证明。
 
 本次查阅的材料中没有找到同时给出上述具体模型的锐常数、任意截断取等位置和权重分界的现成证明。对于一般矩阵的判据，已有工作已经涵盖周期和局部极限方法，单行整除检验还要使用二进制后缀矩阵在单位权重下的秩。上述核对无法确认全球首次发现。各文的数学结论依赖文内证明和核验代码，不依赖检索结论。

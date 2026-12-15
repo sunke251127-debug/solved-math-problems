@@ -38,7 +38,7 @@ $8/9$ 的常数上限可由 Elizalde、Rivera Jr. 与 Zhuang 在 2024 年的生�
 
 ## 多模式的定量理论
 
-[中文总览](two-run/overview.zh-CN.md)给出[四种方向的最优常数](two-run/pattern-families.md)、[嵌套三模式的全部截断](two-run/triple-cutoffs.md)、[任意长嵌套链](two-run/chains.md)与[中间列的判定算法](two-run/bulk-laws.md)。其中单位权重、额外长度为三的八组两段模式已经[完成 Lean 证明](Lean/Patterns/WeightedThree.lean)。还有一个[第一列下无界的反例](Lean/Patterns/Multiple.lean)。公理审计逐项检查 150 条声明。
+[中文总览](two-run/overview.zh-CN.md)给出[四种方向的最优常数](two-run/pattern-families.md)、[嵌套三模式的全部截断](two-run/triple-cutoffs.md)、[任意长嵌套链的全长分类](two-run/chains-uniform.md)与[中间列的判定算法](two-run/bulk-laws.md)。其中单位权重、额外长度为三的八组两段模式已经[完成 Lean 证明](Lean/Patterns/WeightedThree.lean)。还有一个[第一列下无界的反例](Lean/Patterns/Multiple.lean)。公理审计逐项检查 150 条声明。
 
 ## 复算
 
