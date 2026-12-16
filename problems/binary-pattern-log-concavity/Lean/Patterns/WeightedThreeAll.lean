@@ -1,4 +1,5 @@
 import Patterns.PathBound
+import Patterns.PathCorrection
 import Patterns.PathWords
 
 /-! All eight length-three pairs at every real hit weight in [0,1],
@@ -34,6 +35,38 @@ private theorem path_shape (k : ℕ) :
     unfold index
     cases hb : w.base <;> cases hs : w.start <;>
       simp [model, offset, hb, hs] at h ⊢
+
+/-- Retain the finite-length improvement at every supported long path
+of the eight length-three pairs, including zero weight and the endpoint. -/
+theorem weighted_three_correction (hp : w.a+w.b=1) (useDegree : Bool)
+    (n k e : ℕ) (hn : 1 ≤ n) (hk : 1 ≤ k) (hu : 0 < w.words n k)
+    (hr : 9 ≤ w.index k) (he : n=(w.index k+1)/2+(k+w.model.degreeShift)+e) :
+    column w.model (w.correction useDegree) k +
+        scale (w.correction useDegree) k * (((k:ℝ)+w.model.degreeShift-4)/((e:ℝ)+1)) ≤
+      w.gap useDegree n k := by
+  have hs : 1 ≤ k+w.model.degreeShift := by omega
+  rw [w.weighted_path_count hp n k hn (Or.inl hs)] at hu
+  have h := w.degree_bounds k
+  have hN := w.pathLaw.entry_range _ _ _ hs hu
+  have h₀ : w.index (k-1) ≤ n := by
+    rw [show w.index (k-1)=w.index k-1 by unfold index; omega]
+    omega
+  have hmat := w.pathLaw.corrected_gap n (w.index k) (k+w.model.degreeShift) e
+    hr hs h.1 h.2 (w.path_shape k) he hu
+  have hc : 0 < scale (w.correction useDegree) k := by
+    unfold scale correction
+    split <;> positivity
+  have hv := mul_le_mul_of_nonneg_left hmat hc.le
+  rw [mul_add,← mul_assoc _ (_+1) (1-_), path_multiplier] at hv
+  rw [column, w.weighted_path_gamma hp k hk, gap,
+    w.weighted_path_count hp n (k-1) hn (Or.inr h₀),
+    w.weighted_path_count hp n (k+1) hn (Or.inl (by omega)),
+    w.weighted_path_count hp n k hn (Or.inl hs),
+    show w.index (k-1) = w.index k - 1 by unfold index; omega,
+    show w.index (k+1) = w.index k + 1 by unfold index; omega,
+    show k-1+w.model.degreeShift = k+w.model.degreeShift-1 by omega,
+    show k+1+w.model.degreeShift = k+w.model.degreeShift+1 by omega]
+  simpa only [Nat.cast_add] using hv
 
 /-- The sharp finite gap along all four diagonals, including zero weight. -/
 theorem weighted_three_column_bound (hp : w.a+w.b=1) (useDegree : Bool)

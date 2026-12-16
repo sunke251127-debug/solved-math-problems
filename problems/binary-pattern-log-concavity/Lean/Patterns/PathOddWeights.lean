@@ -114,5 +114,49 @@ theorem odd_cross (h s : ℕ) (hh : 1 ≤ h) (hk : s ≤ 2*h+4)
     have hh₃ : (s:ℝ) ≤ 2*h+2 := by exact_mod_cast hs
     nlinarith only [hb,mul_le_mul_of_nonneg_right hh₃ (show 0 ≤ (h:ℝ)+1 by positivity)]
 
+private theorem bin_large (h : ℕ) (hh : 3 ≤ h) :
+    (h+2)*(h+1) ≤ (h+3).choose 3 := by
+  induction h, hh using Nat.le_induction with
+  | base => decide
+  | succ h hh ih =>
+    have h₂ := Nat.choose_succ_right_eq (h+3) 1
+    rw [Nat.choose_one_right, show h+3-1=h+2 by omega] at h₂
+    rw [show h+1+3=h+3+1 by omega, Nat.choose_succ_succ']
+    nlinarith only [h₂, ih, hh]
+
+/-- The first two weights absorb an extra factor s/4 once the path
+has at least nine vertices. -/
+theorem odd_amplified (h s : ℕ) (hh : 3 ≤ h) (hk : s ≤ 2*h+4)
+    (hd : w.c=w.z ∨ s ≤ 2*h+2) :
+    (s:ℝ)*(s*w.loss h/4) ≤ w.tile (2*h+3) (h+2)^2 ∧
+    (s:ℝ)*((h:ℝ)+1)*(s*w.loss h/4) ≤
+      w.tile (2*h+3) (h+2)*w.tile (2*h+3) (h+3) := by
+  have ht : ((s:ℝ)/2)^2*w.loss h ≤ w.tile (2*h+3) (h+2)^2 := by
+    rcases hd with he | hs
+    · apply le_trans _ (w.first_plain h he)
+      apply mul_le_mul_of_nonneg_right _ (w.loss_nn h)
+      have ha : (s:ℝ) ≤ 2*h+4 := by exact_mod_cast hk
+      exact pow_le_pow_left₀ (by positivity) (by linarith) _
+    · apply le_trans _ (w.first_general h)
+      apply mul_le_mul_of_nonneg_right _ (w.loss_nn h)
+      have ha : (s:ℝ) ≤ 2*h+2 := by exact_mod_cast hs
+      have hb := pow_le_pow_left₀ (show (0:ℝ) ≤ s/2 by positivity)
+        (show (s:ℝ)/2 ≤ h+1 by linarith) 2
+      nlinarith only [hb,Nat.cast_nonneg (α:=ℝ) h]
+  let B : ℝ := (h+3).choose 3
+  have hb : ((h:ℝ)+2)*(h+1) ≤ B := by unfold B; exact_mod_cast bin_large h hh
+  have hn : 0 ≤ B := Nat.cast_nonneg _
+  have hv : B^2*w.loss h ≤ w.tile (2*h+3) (h+3)^2 := by
+    apply le_trans (mul_le_mul_of_nonneg_left (w.loss_le h) (sq_nonneg B))
+    rw [← mul_pow]
+    exact pow_le_pow_left₀ (mul_nonneg hn (pow_nonneg w.hz _)) (w.second_odd h) _
+  refine ⟨by linarith only [ht],?_⟩
+  rw [show (s:ℝ)*((h:ℝ)+1)*(s*w.loss h/4)=
+    (s/2*(s/2*((h:ℝ)+1)))*w.loss h by ring]
+  apply multiply_terms (w.tile_nn _ _) (w.tile_nn _ _) (w.loss_nn h) ht hv
+  apply mul_le_mul_of_nonneg_left _ (by positivity)
+  have ha : (s:ℝ) ≤ 2*h+4 := by exact_mod_cast hk
+  exact le_trans (mul_le_mul_of_nonneg_right (by linarith) (by positivity)) hb
+
 end Law
 end Patterns.EdgePath

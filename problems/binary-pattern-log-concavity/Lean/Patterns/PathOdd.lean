@@ -74,20 +74,46 @@ private theorem scaled_cross (h s : ℕ) (hk : s ≤ 2*h+4)
     exact (mul_le_mul_of_nonneg_right h₁ (sub_nonneg.mpr h₀)).trans
       (by nlinarith only [mul_nonneg h₂ (w.tile_nn (2*h+3) (h+2))])
 
+private theorem slack_from_weights (n h s e : ℕ) (hs : 1 ≤ s)
+    (hn : n=h+2+s+e) (he : 1 ≤ e) (hN : 2*h+3 ≤ n)
+    (q : ℝ) (hq : 0 ≤ q)
+    (hw₁ : (s:ℝ)*q ≤ w.tile (2*h+3) (h+2)^2)
+    (hw₂ : (s:ℝ)*(h+1:ℝ)*q*(w.total (2*h+3)-w.tile (2*h+3) (h+2)) ≤
+      w.total (2*h+3)*(w.tile (2*h+3) (h+2)*w.tile (2*h+3) (h+3))) :
+    q*w.total (2*h+3)^2*e*(test n s (h+1)*test n s (h+2)) ≤
+      w.entry n (2*h+3) s ^ 2 * (w.total (2*h+3)^2+(e:ℝ)*q) := by
+  have hw := couple (X:=w.entry n (2*h+3) s) (w.total_pos (2*h+3)).le
+    (test_nn n s (h+2)) (test_nn n s (h+3)) (w.tile_nn (2*h+3) (h+2))
+    (w.tile_nn (2*h+3) (h+3)) hq (Nat.cast_nonneg e)
+    (w.upper _ _ (by omega) (by omega) _ (test_anti n s))
+    (w.two_terms h _ (test_nn n s)) (w.union_avoid n h s hs hN)
+    (step_test hn he) hw₁ hw₂
+  apply le_trans _ hw
+  have hp := step_prev (n:=n) (m:=h+1) (e:=e) (s:=s) (by omega)
+  nlinarith only [mul_le_mul_of_nonneg_left hp
+    (mul_nonneg (mul_nonneg hq (sq_nonneg (w.total (2*h+3)))) (test_nn n s (h+2)))]
+
 theorem odd_slack (n h s e : ℕ) (hs : 1 ≤ s) (hk : s ≤ 2*h+4)
     (hd : w.c=w.z ∨ s ≤ 2*h+2) (hn : n=h+2+s+e) (he : 1 ≤ e) (hN : 2*h+3 ≤ n) :
     w.loss h*w.total (2*h+3)^2*e*(test n s (h+1)*test n s (h+2)) ≤
       w.entry n (2*h+3) s ^ 2 * (w.total (2*h+3)^2+(e:ℝ)*w.loss h) := by
-  have hw := couple (X:=w.entry n (2*h+3) s) (w.total_pos (2*h+3)).le
-    (test_nn n s (h+2)) (test_nn n s (h+3)) (w.tile_nn (2*h+3) (h+2))
-    (w.tile_nn (2*h+3) (h+3)) (w.loss_nn h) (Nat.cast_nonneg e)
-    (w.upper _ _ (by omega) (by omega) _ (test_anti n s))
-    (w.two_terms h _ (test_nn n s)) (w.union_avoid n h s hs hN)
-    (step_test hn he) (w.odd_square h s hk hd) (w.scaled_cross h s hk hd)
-  apply le_trans _ hw
-  have hp := step_prev (n:=n) (m:=h+1) (e:=e) (s:=s) (by omega)
-  nlinarith only [mul_le_mul_of_nonneg_left hp
-    (mul_nonneg (mul_nonneg (w.loss_nn h) (sq_nonneg (w.total (2*h+3)))) (test_nn n s (h+2)))]
+  exact w.slack_from_weights n h s e hs hn he hN _ (w.loss_nn h)
+    (w.odd_square h s hk hd) (w.scaled_cross h s hk hd)
+
+/-- Retain all but four units of the Newton correction on a long odd row. -/
+theorem odd_slack_large (n h s e : ℕ) (hs : 1 ≤ s) (hk : s ≤ 2*h+4)
+    (hd : w.c=w.z ∨ s ≤ 2*h+2) (hn : n=h+2+s+e) (he : 1 ≤ e)
+    (hN : 2*h+3 ≤ n) (hh : 3 ≤ h) :
+    (s:ℝ)*w.loss h*w.total (2*h+3)^2*e*(test n s (h+1)*test n s (h+2)) ≤
+      w.entry n (2*h+3) s ^ 2 * (4*w.total (2*h+3)^2+(e:ℝ)*s*w.loss h) := by
+  obtain ⟨ha,hb⟩ := w.odd_amplified h s hh hk hd
+  have ht := w.tile_le_total (2*h+3) (h+2) (by omega)
+  have hu := w.slack_from_weights n h s e hs hn he hN _
+    (div_nonneg (mul_nonneg (Nat.cast_nonneg s) (w.loss_nn h)) (by norm_num)) ha
+    ((mul_le_mul_of_nonneg_right hb (sub_nonneg.mpr ht)).trans
+      (by nlinarith only [mul_nonneg (mul_nonneg (w.tile_nn (2*h+3) (h+2))
+        (w.tile_nn (2*h+3) (h+3))) (w.tile_nn (2*h+3) (h+2))]))
+  linarith only [hu]
 
 end Law
 end Patterns.EdgePath

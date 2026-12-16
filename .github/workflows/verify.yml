@@ -61,6 +61,7 @@ jobs:
           lake env lean LocalConvolutionTest.lean
           lake env lean WeightedThreeAllTest.lean
           lake env lean SwitchTest.lean
+          lake env lean IVSwitchTest.lean
 
       - name: Check the exact axiom dependencies
         run: |
@@ -271,5 +272,16 @@ jobs:
                Weighted.Family.weighted_three_zero_bounds Weighted.Family.regular_iff \
                Weighted.Family.weighted_three_zero_limit Weighted.Family.weighted_three_zero_best \
                Weighted.Family.weighted_three_zero_moving
+            standard Conv.Differences.Degree.sign_switch Weighted.Down.words_eq \
+               Weighted.Down.coeff_degree Weighted.Down.delta_degree Weighted.Down.gap_sign \
+               Weighted.Down.three_at_2 Weighted.Down.three_at_4 Weighted.Down.three_at_6 \
+               Weighted.Down.three_at_8 Weighted.Down.four_at_2 Weighted.Down.three_support \
+               Weighted.Down.unit_switch FastMatrix.count_eq FastMatrix.count_degree \
+               FastMatrix.denom_degree FastMatrix.numer_degree FastMatrix.cross_degree \
+               Weighted.Down.low_odd Weighted.Down.upper_nine Weighted.Down.short_odd \
+               Weighted.Down.nine_envelope EdgePath.Law.corrected_gap Weighted.Down.even_tail_limit \
+               Weighted.Down.even_tail Weighted.Down.unit_odd Weighted.Down.unit_winner \
+               EdgePath.Law.odd_amplified EdgePath.Law.odd_slack_large \
+               Weighted.Family.weighted_three_correction
           } > "$RUNNER_TEMP/expected-axioms.txt"
           diff -u "$RUNNER_TEMP/expected-axioms.txt" "$RUNNER_TEMP/axioms.txt"

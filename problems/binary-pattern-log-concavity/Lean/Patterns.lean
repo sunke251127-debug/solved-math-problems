@@ -17,6 +17,7 @@ import Patterns.WeightedThreeRows
 import Patterns.WeightedMixtures
 import Patterns.SwitchStable
 import Patterns.ZeroMoving
+import Patterns.IVGlobal
 
 namespace Patterns
 
