@@ -630,3 +630,15 @@ import Patterns
 #print axioms Patterns.Weighted.FiniteRow.jump_down01
 #print axioms Patterns.Weighted.FiniteRow.jump_up01
 #print axioms Patterns.Weighted.FiniteRow.jump_down10
+#print axioms Patterns.FibRow.corrected
+#print axioms Patterns.FibRow.tail
+#print axioms Patterns.FibRow.compare
+#print axioms Patterns.FibRow.large
+#print axioms Patterns.FibRow.step
+#print axioms Patterns.FibRow.switch_sign
+#print axioms Patterns.FibRow.odd_wins
+#print axioms Patterns.FibRow.finite_winner
+#print axioms Patterns.FibRow.stable_round
+#print axioms Patterns.FibRow.switch_round
+#print axioms Patterns.FibRow.small_switch
+#print axioms Patterns.FibRow.original_row

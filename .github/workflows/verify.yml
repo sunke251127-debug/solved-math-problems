@@ -63,6 +63,7 @@ jobs:
           lake env lean SwitchTest.lean
           lake env lean IVSwitchTest.lean
           lake env lean FiniteRowTest.lean
+          lake env lean FibRowTest.lean
 
       - name: Check the exact axiom dependencies
         run: |
@@ -287,5 +288,10 @@ jobs:
             standard Weighted.FiniteRow.score_eq Weighted.FiniteRow.winner \
                Weighted.FiniteRow.jump_up10 Weighted.FiniteRow.jump_down01 \
                Weighted.FiniteRow.jump_up01 Weighted.FiniteRow.jump_down10
+            standard FibRow.corrected FibRow.tail FibRow.compare FibRow.large FibRow.step \
+               FibRow.switch_sign FibRow.odd_wins FibRow.finite_winner FibRow.stable_round \
+               FibRow.switch_round
+            without_choice FibRow.small_switch
+            standard FibRow.original_row
           } > "$RUNNER_TEMP/expected-axioms.txt"
           diff -u "$RUNNER_TEMP/expected-axioms.txt" "$RUNNER_TEMP/axioms.txt"

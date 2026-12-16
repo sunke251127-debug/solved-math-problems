@@ -19,6 +19,7 @@ import Patterns.SwitchStable
 import Patterns.ZeroMoving
 import Patterns.IVGlobal
 import Patterns.TiltJumps
+import Patterns.FibTrace
 
 namespace Patterns
 
