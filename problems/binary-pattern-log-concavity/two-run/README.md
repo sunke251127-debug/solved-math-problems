@@ -50,7 +50,7 @@ For every sufficiently large $K$, the worst total is $K$ and the exact infimum i
 
 For [any fixed combination](sums-fixed.md), a finite sum of powers gives the eventually unfavorable parities and the leading asymptotic of the transition lengths. This uses a [strict variance estimate](sums-variance.md). For an [unrestricted number of type II words](sums-even.md), the eventual sharp cutoff comes from the first retained even score of one type. If only odd scores are considered, the eventual infimum is 1 below or at the weight threshold and the two-word limit above it.
 
-**When does the original Fibonacci model change column for good?** For every positive even cutoff $K$, a [Fibonacci and Lucas formula](fibonacci-rows.md) gives the first length from which $K+1$ is the unique minimizer in every row. The first five lengths are 26, 77, 329, 1690 and 9339. The proof uses explicit error bounds and integer certificates. [Lean proves the full row rule](../Lean/Patterns/FibTrace.lean) for $1\le K\le11$ and a rounding criterion for arbitrary input size.
+**Which score minimizes the original Fibonacci gap in a given row?** For any nonempty cutoff, the minimum is unique. Odd $K$ always wins at $K$. Even $K$ wins at $K$ until a single switch to $K+1$. A [Fibonacci and Lucas formula](fibonacci-rows.md) gives the exact switch length, starting with 26, 77, 329, 1690 and 9339. These lengths are strictly log-convex. The [finite-length proof](fibonacci-middle.md) includes [rational enclosures of four integrals](fibonacci-integrals.md) to rule out earlier changes. [Lean proves the full row rule](../Lean/Patterns/FibTrace.lean) for $1\le K\le11$ and a rounding criterion for arbitrary input size.
 
 **Can the worst finite score be far from the cutoff?** Yes. For length 100 and weight 1/1000, retaining scores from 48 gives the unique minimizers 56, 56, 57 and 56 in the four orientations. [Lean checks the full rows](../Lean/Patterns/TiltJumps.lean). For fixed positive weight and sufficiently large cutoffs, a [common finite-row profile](row-profile.md) needs at most four candidate scores. At weights below 0.008793740607228… the distance from the cutoff can be proportional to the length. At the critical weight it can grow like its square root. Above it, only the first two retained scores are needed. These are analytic results with no explicit starting cutoff. The [threshold at finite length](row-critical.md) has a second-order oscillation due to rounding.
 
@@ -83,7 +83,7 @@ This last inequality throughout the stated region, hence the matching general fi
 
 ## Checking the proof
 
-From this directory, run the following with Python 3.10 or newer and the project's pinned Lean 4.28.0 toolchain.
+From this directory, run the following with Python 3.10 or newer and the project's pinned Lean 4.28.0 toolchain. The Fibonacci integral certificate in `check_extensions.py` also uses GNU C++17 with `__int128` support. It builds in a temporary directory and uses only integer arithmetic.
 
 ```sh
 python3 check_proof.py
@@ -104,6 +104,11 @@ lake env lean NestedTest.lean
 lake env lean ConvolutionTest.lean
 lake env lean DownwardTest.lean
 lake env lean LocalConvolutionTest.lean
+lake env lean WeightedThreeAllTest.lean
+lake env lean SwitchTest.lean
+lake env lean IVSwitchTest.lean
+lake env lean FiniteRowTest.lean
+lake env lean FibRowTest.lean
 lake env lean CutoffTest.lean
 lake env lean Audit.lean
 ```

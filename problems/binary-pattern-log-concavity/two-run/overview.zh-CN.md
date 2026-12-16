@@ -108,7 +108,7 @@ $$
 |---|---|
 | 原问题 $10,011$ | [Lean 全部截断和最优性](../Lean/Patterns/CutoffOptimal.lean)，含 [偶数列加强界](../Lean/Patterns/EvenLimitBound.lean)及[第一列的完整变号](../Lean/Patterns/SharpWitness.lean) |
 | 四个方向，任意两段长度，$0\le z\le1$ | [Lean 字面计数、固定列首项、极限和对更大常数的排除](../Lean/Patterns/WeightedFamily.lean)。完整有限界使用[整数证书](weighted-kernel.md) |
-| 原 Fibonacci 模型哪一行起永久换列 | [整数公式](fibonacci-rows.md)对每个正偶数截断给出永久换列长度。[Lean 逐行定理](../Lean/Patterns/FibTrace.lean)覆盖前 11 个截断，[舍入准则](../Lean/Patterns/FibRound.lean)适用于任意正分母 |
+| 原 Fibonacci 模型每行的唯一最小列 | [逐行定理与整数公式](fibonacci-rows.md)覆盖任意截断和任意有支撑长度。奇数截断永不换列，偶数截断只换一次，[短行比较](fibonacci-middle.md)排除了提前换列。[Lean 逐行定理](../Lean/Patterns/FibTrace.lean)覆盖前 11 个截断，[舍入准则](../Lean/Patterns/FibRound.lean)适用于任意正分母 |
 | 最小列能离截断多远 | [固定行四候选定理](row-profile.md)。八组长度三模式共用一个 14 次临界权重，低于它可跳过线性多个分数，恰在临界处可跳过平方根多个分数。一般结论是解析渐近，另有 [Lean 整行见证](../Lean/Patterns/TiltJumps.lean) |
 | 临界值随长度如何变化 | [有限行的二阶漂移](row-critical.md)。给出取整波动的极限分布、阈值上升的自然密度和所有可能反复上升的间隔 |
 | 固定串长何时换列 | [五种有限行换列](switches-finite.md)，单位权重首次换列在 9、18、62、2308 和 68，临界权重的二阶展开及有理数精确算法 |
@@ -126,7 +126,7 @@ $$
 
 ## 7. 复现
 
-在本目录运行。Python 3.10 或更新版本，只用标准库。Lean 和 Mathlib 固定为 4.28.0。
+在本目录运行。Python 3.10 或更新版本，Python 部分只用标准库。[积分核验器](fibonacci-integrals.md)另需支持 128 位整数的 GNU C++17 编译器。Lean 和 Mathlib 固定为 4.28.0。
 
 ~~~sh
 python3 ../verify.py
@@ -150,6 +150,11 @@ lake env lean NestedTest.lean
 lake env lean ConvolutionTest.lean
 lake env lean DownwardTest.lean
 lake env lean LocalConvolutionTest.lean
+lake env lean WeightedThreeAllTest.lean
+lake env lean SwitchTest.lean
+lake env lean IVSwitchTest.lean
+lake env lean FiniteRowTest.lean
+lake env lean FibRowTest.lean
 ~~~
 
 [持续集成](../../../.github/workflows/verify.yml)逐项核对 633 条 Lean 声明的公理依赖。整数验证和 Lean 公理审计分别执行。

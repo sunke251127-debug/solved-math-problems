@@ -114,6 +114,9 @@ def verify(last=199, high=500):
         a, b = rows[last][n]
         upper.append(((n-N+1)*(t-high-1)+(high-4)*t)*b-(n-N+1)*t*a)
     triangle(upper)
+    for j in range(2, last, 2):
+        assert switch(j)*switch(j+4) > switch(j+2)**2
+    print(f"Checked {last//2} strict log-convexity comparisons for the thresholds.")
     print(f"Checked {tests+len(upper):,} initial differences and {last//2} transitions.")
 
 
