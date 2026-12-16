@@ -12,6 +12,7 @@ import Patterns.NestedReduction
 import Patterns.ConvPattern
 import Patterns.ConvWitness
 import Patterns.ConvDownUnit
+import Patterns.ConvPowerRange
 
 namespace Patterns
 

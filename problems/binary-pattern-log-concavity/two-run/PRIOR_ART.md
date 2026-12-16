@@ -67,6 +67,14 @@ $$
 
 另以 double LC-positivity、convolution closure、relative log-concavity、interpolation、Poisson、generalized Pascal triangles、binary pattern sums 和相邻系数渐近等词组交叉检索。所查资料中未找到含上述连续常数及实偏移的同一逐系数不等式，也未找到允许任意条数和长度的这些总分最优值。此处只记录已核对的来源和独立推导，不作首创断言。
 
+## 双端卷积、局部余量与二项式幂
+
+对容量 $M$ 的有限行除以 $\binom Mi$ 后对数凹，这一性质在卷积下封闭，容量相加。它是 Liggett 的有限阶超对数凹定理，见 [Gurvits 定理 1.1](https://arxiv.org/pdf/0804.1181#page=1) 的混合体积证明。对于给定参考测度，[Marsiglietti 与 Melbourne 推论 3.2](https://arxiv.org/pdf/2004.12005#page=10)已把卷积封闭性化成对数仿射分布的检验。[高维超对数凹性的卷积定理 E.9](https://arxiv.org/pdf/2609.23994#page=83)也提供了相关背景。这些已有结果及局部化思路不列为这里的贡献。
+
+本仓库[局部不等式](local-convolution.md)在固定总分处分别使用上下相邻两行的实际拆分概率，给出平方余量及分量达到满分时的边界项。[双端定理](power-convolution.md)允许两端分别使用非增的距离函数，并证明两个阶乘幂的完整参数范围。两个指数相等时给出任意实数幂的二项式归一化判据。该证明对标量卷积成立。双端加强式在一般情形不能逐系数成立。
+
+本次检索交叉使用了 finite order ultra log-concavity、Liggett convolution、fractional binomial powers、relative log-concavity、power weights、COM-binomial、local curvature、discrete localization 和 harmonic mean 等词。在已核对的资料中没有找到上述同一双行余量公式或同一双指数分类。这项检索不能排除其他名称下的等价结果。
+
 ## 两条等长串与奇偶分界
 
 [Fibonacci 型二项卷积的语法构造，Liang、Yang 与 Zhang](https://www.mdpi.com/2227-7390/14/20/3690)讨论二项卷积和多因子推广。[Adegoke 的预印本](https://arxiv.org/abs/2507.04179)讨论二项卷积与二项变换的关系，并应用到 Fibonacci 数等数列。固定列首项出现二项卷积、两个特征根的幂展开，以及利用二项式定理求卷积，都属于已有方法。对于单位权重的两条串，固定列极限的分子可由这些基础恒等式计算。

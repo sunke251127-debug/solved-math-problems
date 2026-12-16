@@ -38,6 +38,8 @@ $$
 | 问题 | 数学结果与证明 | Lean 覆盖范围 |
 |---|---|---|
 | 一般卷积 | [逐系数不等式](two-run/convolution.md)。区间支撑、偏移非负、共同下界 $0\le c\le1$。卷积保留 $c$，偏移相加。归一化余量至少是输入余量的卷积 | 全部。[`Patterns.Conv.Bound.defect_test`](Lean/Patterns/ConvCoefficients.lean) 和 [`Patterns.Conv.Bound.convolve_bound`](Lean/Patterns/ConvSum.lean) |
+| 相邻两行的局部余量 | [双行估计](two-run/local-convolution.md)同时按总分 $k-1$ 与 $k+1$ 的拆分概率加权。两条长度 400 的 Fibonacci 串在 $k=3$ 得到下界 $0.9913597699\ldots$ | 两个输入的 [`Patterns.Conv.weighted_convolve`](Lean/Patterns/ConvLocal.lean)。文末任意条数的迭代为解析证明 |
+| 归一化后卷积何时保留对数凹性 | [双端定理](two-run/power-convolution.md)。乘 $(i!)^\alpha((M-i)!)^\beta$ 的可行范围恰为 $[0,1]^2$。等幂对应除以二项式系数的幂 | [`Patterns.Conv.PairedLaw.convolve`](Lean/Patterns/ConvProfilePair.lean)、[`Patterns.Conv.powerClosed_iff`](Lean/Patterns/ConvPowerSharp.lean) 和 [`Patterns.Conv.binomial_convolution_iff`](Lean/Patterns/ConvPowerRange.lean) |
 | 每条 Fibonacci 串先删去低于 $d$ 的分数，合并后只看总分大于 $md$ 的列 | [逐串截断](two-run/convolution-lean.md)。条数 $m$ 可变时最佳常数为单串截断 $d+1$ 的常数。$d=0$ 时每个固定 $m\ge1$ 都有 $8/9$ | 全部。[`Patterns.Conv.tuple_gap_sInf`](Lean/Patterns/ConvFibonacci.lean) 和 [`Patterns.Conv.fixed_tuple_sInf`](Lean/Patterns/ConvFibonacci.lean) |
 | 保留每条串的所有分数，仅要求总分 $\ge K$ | [总分截断](two-run/sums.md)。条数和长度可变，Fibonacci 情形的最优常数趋于 $0.97277777728\ldots$。充分大 $K$ 的取整公式尚无显式起点 | [`Patterns.Conv.three_below_cutoff`](Lean/Patterns/ConvWitness.lean) 证明三条长度 400 的串在总分 4 处低于 $436/441$。一般渐近公式用解析证明 |
 | 两条等长串，同权、同额外长度，$01$ 配下降模式 | [奇数列临界点](two-run/sums-critical.md)。所有充分大的固定奇数列最终低于 1 当且仅当额外长度为三且 $z>3/4$ | [`Patterns.Conv.TwoDown.Match.length_three`](Lean/Patterns/ConvDownLimit.lean)。长度三、单位权重下，第 7、9 列的有限转折见 [`Patterns.Conv.TwoDown.seven`](Lean/Patterns/ConvDownWords.lean) 和 [`Patterns.Conv.TwoDown.nine`](Lean/Patterns/ConvDownWords.lean) |

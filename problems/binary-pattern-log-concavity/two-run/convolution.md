@@ -1,5 +1,7 @@
 # A coefficientwise convolution theorem for scaled log-concavity
 
+For bounds that depend on the individual columns, see the [two-row inequality](local-convolution.md) and the [sharp classification for powers of binomial weights](power-convolution.md).
+
 ## 1. Statement
 
 Let $a=(a_i)_{i\ge0}$ be nonnegative with interval support. We allow a finite interval, a singleton or an infinite interval, and extend by zero to negative indices. For a real shift $s\ge0$, write

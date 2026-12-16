@@ -42,6 +42,8 @@ $$
 
 对 $01$ 配 $100$ 或 $110$，单串在所有正奇数列都有 $G>1$。两条等长串相加后，单位权重下第 7、9 列第一次低于 1 的长度分别为 246127、178726。[Lean 证明](problems/binary-pattern-log-concavity/two-run/sums-critical.md)还给出奇数列的临界权重 $3/4$。[固定组合](problems/binary-pattern-log-concavity/two-run/sums-fixed.md)与[此类模式条数不限](problems/binary-pattern-log-concavity/two-run/sums-even.md)分别有大截断公式。
 
+[局部卷积不等式](problems/binary-pattern-log-concavity/two-run/local-convolution.md)还适用于任意具有区间支撑的非负序列。将容量为 $M$ 的行除以 $\binom Mi^\alpha$ 后，所得对数凹性对所有输入都能在卷积下保留，当且仅当 $0\le\alpha\le1$。见[双端定理](problems/binary-pattern-log-concavity/two-run/power-convolution.md)和 [Lean 充要条件](problems/binary-pattern-log-concavity/Lean/Patterns/ConvPowerRange.lean)。
+
 ## 与已有结果的关系
 
 Elizalde、Rivera Jr. 和 Zhuang 在 2024 年给出的生成函数已能推出 $k=1$ 的极限，从而排除 $r=1$ 时一切大于 $8/9$ 的常数。他们的双射还把本文的定量下界转移到同时避免 $123$ 和 $132$ 的排列的大下降数分布。2026 年 9 月，Xiaojian Zeng 对同一组事件研究了固定其余位置的条件计数，在两个自由位置的情形得到了锐因子 $2$。[原论文定理 3.5 与引理 3.6](https://arxiv.org/html/2408.15111v1#S3.SS3) · [Zeng 的手稿](https://github.com/ArtificialZeng/AI-Has-Taste/blob/f3ae144b74f238f22c2b84b5283cb14ce912fd33/reproducible_source_code/BigWIN2/BW2-PR20260914-bigdescent_logconcavity/source/manuscript/main.tex)

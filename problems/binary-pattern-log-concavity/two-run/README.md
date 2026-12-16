@@ -34,6 +34,8 @@ The [Chinese overview](overview.zh-CN.md) collects the precise domains and the v
 
 A [coefficientwise convolution theorem](convolution.md) with a [Lean proof](convolution-lean.md) gives a way to combine different models. If both score rows have $(k+s+1)(1-R_k)\ge c$, with their own nonnegative offsets $s$ and a common $0\le c\le1$, their independent sum has the same bound with offsets added. Here $R_k$ is the ratio of the product of the two neighboring coefficients to the square of the central coefficient. The normalized difference in the output inequality dominates the convolution of the input differences. This includes truncating each input before adding the scores. For any fixed positive number of independent Fibonacci words, the [literal tuple theorem](../Lean/Patterns/ConvFibonacci.lean) gives sharp constant $8/9$ when all scores are allowed.
 
+The [local bound](local-convolution.md) uses both neighboring score rows. A [two-sided consequence](power-convolution.md) gives a sharp classification for arbitrary interval-supported rows of finite capacity $M$. Multiplying entry $i$ by $(i!)^\alpha((M-i)!)^\beta$ gives a log-concavity condition preserved under convolution at all capacities exactly for $(\alpha,\beta)\in[0,1]^2$. The common-exponent case is [formalized directly with binomial coefficients](../Lean/Patterns/ConvPowerRange.lean).
+
 If only the **total** is truncated, low scores in individual words still count. Even for three Fibonacci words of length 400, [Lean verifies](../Lean/Patterns/ConvWitness.lean) that the gap at total score 4 falls below $436/441$. Allow arbitrarily many words of any lengths. Then the best constant for total score at least $K$ is
 $$
 0.97277777728\ldots - \frac{0.01340374631\ldots}{K}+O(K^{-2}).
@@ -86,6 +88,7 @@ lake env lean WeightedTest.lean
 lake env lean NestedTest.lean
 lake env lean ConvolutionTest.lean
 lake env lean DownwardTest.lean
+lake env lean LocalConvolutionTest.lean
 lake env lean CutoffTest.lean
 lake env lean Audit.lean
 ```

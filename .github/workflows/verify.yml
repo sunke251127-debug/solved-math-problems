@@ -58,6 +58,7 @@ jobs:
           lake env lean NestedTest.lean
           lake env lean ConvolutionTest.lean
           lake env lean DownwardTest.lean
+          lake env lean LocalConvolutionTest.lean
 
       - name: Check the exact axiom dependencies
         run: |
@@ -203,5 +204,15 @@ jobs:
                Conv.TwoDown.Match.low Conv.TwoDown.Match.high Conv.TwoDown.Match.criterion \
                Conv.TwoDown.Match.length_three Conv.TwoDown.Match.after Conv.TwoDown.match_unit \
                Conv.TwoDown.seven_limit Conv.TwoDown.odd_iff
+            standard Conv.exists_split Conv.Split.first Conv.Split.last Conv.parallelSum_nonneg \
+               Conv.parallelSum_sq Conv.parallelSum_max Conv.split_quadratic Conv.normRatio_anti \
+               Conv.linearGauge_valid Conv.Split.outer_le Conv.weighted_convolve Conv.local_convolve \
+               Conv.local_floor Conv.reserve_nonneg Conv.Step.ratio_iff Conv.cap_convolve \
+               Conv.two_sided_at Conv.TwoSided.convolve Conv.PairedLaw.convolve \
+               Conv.powerDeficit_anti Conv.powerLaw_factor Conv.powers_iff Conv.Powers.convolve \
+               Conv.binomial_iff Conv.BinomialBound.convolve Conv.Powers.reflect_twice \
+               Conv.Powers.reverse Conv.reflect_convolve Conv.PowerClosed.swap \
+               Conv.PowerClosed.nonneg Conv.PowerClosed.le_one Conv.powerClosed_iff \
+               Conv.binomial_convolution_iff
           } > "$RUNNER_TEMP/expected-axioms.txt"
           diff -u "$RUNNER_TEMP/expected-axioms.txt" "$RUNNER_TEMP/axioms.txt"
