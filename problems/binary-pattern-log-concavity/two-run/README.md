@@ -38,6 +38,8 @@ The [rectangle inequality](../Lean/Patterns/LengthRectangle.lean), [slope classi
 
 ## Independent words
 
+**Two elementary counts.** On separate words ending in 1, choose one of $01,10$ per word and add the scores. With cutoff 1 the sharp constants for $01+01,01+10,10+10$ are $4/3,5/4,6/5$. In the mixed case the length ratio tends to $1/\sqrt5$ with the $01$ word shorter. For any cutoff $K$, the first retained column gives the infimum. The constants rise strictly to 2. The [proof and formulas](parity.md) include [all minimizing sequences](../Lean/Patterns/ParityRigidity.lean) and [first-order asymptotics](../Lean/Patterns/ParityRate.lean).
+
 **Relative log-concavity.** Given finite positive references $F,G$, suppose their forward and backward adjacent ratios are convex, with a zero at the outside endpoint. For each score, the [single-parameter test](tilts.md) gives the exact worst adjacent ratio over all inputs log-concave relative to these references. It suffices to tilt $F_i$ by $t^i$ on its entire interval, for $t>0$, and use $G$ unchanged. Inputs in the original problem may be supported on any subinterval. For output reference $F*G$, preservation forces $(F(X)/F_0)^n=(G(X)/G_0)^m$ at capacities $m,n$, even without convexity of the reference ratios. [Lean criterion](../Lean/Patterns/TiltCriterion.lean) · [power obstruction](../Lean/Patterns/TiltPowers.lean) · [prior work](PRIOR_ART.md).
 
 **Infinite references.** A [finite completion argument](bessel.md) extends the one-parameter test to positive sequences on the nonnegative integers. For the discrete Bessel weights $u_i=t^i/(i!(a)_i)$ and $v_i=s^i/(i!(b)_i)$, closure relative to $u*v$ holds for all relative log-concave inputs exactly when $a=b\ge3/2$ and $t=s$. Below the threshold with equal references, the second column already fails for a prescribed tilt. Poisson references allow different scales. [Lean classification](../Lean/Patterns/BesselMixed.lean) · [Bessel form](../Lean/Patterns/BesselPair.lean).
@@ -142,6 +144,7 @@ lake env lean LengthTest.lean
 lake env lean AvoidTest.lean
 lake env lean TiltTest.lean
 lake env lean BesselTest.lean
+lake env lean ParityTest.lean
 lake env lean CutoffTest.lean
 lake env lean Audit.lean
 ```

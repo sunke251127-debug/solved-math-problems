@@ -35,6 +35,8 @@ import Patterns.AvoidLiteral
 import Patterns.TiltPowers
 import Patterns.TiltNecessity
 import Patterns.BesselPair
+import Patterns.ParityRate
+import Patterns.ParityExamples
 
 namespace Patterns
 

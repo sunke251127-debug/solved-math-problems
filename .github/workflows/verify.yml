@@ -73,6 +73,7 @@ jobs:
           lake env lean AvoidTest.lean
           lake env lean TiltTest.lean
           lake env lean BesselTest.lean
+          lake env lean ParityTest.lean
 
       - name: Check the exact axiom dependencies
         run: |
@@ -484,5 +485,30 @@ jobs:
                Relative.law_bessel Relative.law_self Relative.poisson_ref Relative.poisson_closed \
                Relative.quadratic_rigidity Relative.quadratic_iff Relative.bweight_law \
                Relative.bessel_pair_iff Relative.bessel_sequence_iff
+            standard Parity.literal Parity.mass_pos Parity.mass_bessel Parity.mass_ref \
+               Parity.transition_closed_iff Parity.Strong.logRow Parity.Strong.change \
+               Parity.falling_pos Parity.falling_step Parity.strong_falling Parity.weighted_word \
+               Parity.word_product Parity.strict_bound Parity.word_strict Parity.length_large \
+               Parity.length_ratio Parity.one_limit Parity.one_scaled Parity.leading_pos \
+               Parity.two_limit Parity.support_large Parity.ratio_limit Parity.tight_iff \
+               Parity.expansion Parity.contrast_range Parity.fraction_pos Parity.contrast_fraction \
+               Parity.leading_formula Parity.base_pos Parity.leading_ratio Parity.word_iff_contrast \
+               Parity.boost_nn Parity.boost_pos Parity.continuous_boost Parity.peak_nn \
+               Parity.boost_le Parity.penalty_pos Parity.peak_lt Parity.peak_pos Parity.chosen_range \
+               Parity.signed_eq Parity.worst_pos Parity.test_worst Parity.lengthRatio_pos \
+               Parity.ratio_optimal Parity.equation_strict Parity.equation_of_max \
+               Parity.equation_peak Parity.peak_iff Parity.peak_zero Parity.penalty_zero \
+               Parity.max_iff Parity.penalty_decreases Parity.sharp_strictMono Parity.pairs_eq \
+               Parity.bound_increasing Parity.cutoff_strict Parity.supported Parity.cutoff_limit \
+               Parity.cutoff_sInf Parity.peak_one Parity.peak_two Parity.penalty_one \
+               Parity.penalty_two Parity.first_values Parity.mixed_first_ratio Parity.one_compact \
+               Parity.two_compact Parity.profile_pos Parity.profile_zero Parity.profile_limit \
+               Parity.base_increasing Parity.profile_edge Parity.profile_eq_iff Parity.pairs_swap \
+               Parity.gap_swap Parity.direction_swap Parity.target_swap Parity.bound_swap \
+               Parity.lengths_iff Parity.minimizing_iff Parity.residual_strict Parity.residual_root \
+               Parity.root_range Parity.root_iff Parity.trial_pow Parity.degree_top \
+               Parity.trial_limit Parity.trial_scaled Parity.trial_equation Parity.peak_scaled \
+               Parity.peak_limit Parity.short_ratio_limit Parity.penalty_identity \
+               Parity.penalty_scaled Parity.bound_scaled Parity.bound_limit Parity.short_scaled
           } > "$RUNNER_TEMP/expected-axioms.txt"
           diff -u "$RUNNER_TEMP/expected-axioms.txt" "$RUNNER_TEMP/axioms.txt"

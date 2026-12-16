@@ -134,3 +134,11 @@ $$
 [分类定理](bessel.md)采用 $B_i(a,t)=t^i/(i!(a)_i)$。归一后的分布见 [Yuan 与 Kalbfleisch (2000)](https://www.ism.ac.jp/editsec/aism/52/438.html)。在 $z\ne1$ 时，文中的 $V_j(z)$ 可写成 $(1-z)^j$ 乘以在 $(1+z)/(1-z)$ 处取值的首一 Jacobi 多项式，参数均为 $a-1$。这一点可与 [NIST DLMF 18.5.8](https://dlmf.nist.gov/18.5.E8) 的二项和及[经典递推](https://dlmf.nist.gov/18.9#i)对照。单调递推系数与 Turán 不等式的联系见 [Krasikov 的推论 1](https://arxiv.org/pdf/1101.3204#page=9)及[对称情形的说明](https://arxiv.org/pdf/1101.3204#page=11)。非严格单调和临界常系数在本文直接用二阶行列式的递推处理。Poisson 边界是已知的超对数凹卷积封闭，参见 [Yu 的定理 2](https://arxiv.org/pdf/1010.2043#page=4)。
 
 补查词包括 discrete Bessel distribution、relative log-concavity、quadratic death rates、convolution closure、Jacobi、Gegenbauer、Turán 和 shifted factorials。需要区分权重对应的全区间等比检验与所有相对对数凹输入的保持性。已核对的资料没有给出同一有限延拓论证和双参考分类。本文的主张限于写明的参考和卷积命题，不把分布名称、正交多项式递推或传统 Turán 方法列作原创结果。
+
+## 两条独立串分别统计一个转移
+
+[两串定理](parity.md)的基本行是二项式系数的奇部或偶部。这两种行以及它们的卷积具有实根性，可以从经典 Pólya 频率序列理论推出。具体地，分别在二项式系数的 Toeplitz 矩阵中取行 $2i+u$ 和列 $2j$，所有子式仍非负，再对生成多项式取乘积。有限非负序列的实根刻画见 [Brändén 综述，定理 1.3 之后](https://arxiv.org/pdf/1410.6601#page=4)。因此普通对数凹以及由实根性得到的 Newton 界都有经典依据。单串计数、等比参数的奇偶分解也有直接的二项式解释。
+
+大截断出现的方程 $y\tanh(y/2)=2$ 在其他问题里已知。例如 [Reeb 与 Wolf，注 9](https://arxiv.org/pdf/1304.0036#page=8) 的方程取维数 2，再令 $r=(1+e^y)^{-1}$ 就得到它。本文使用的是这一根在两条串的最坏长度比及最优常数一阶项中的具体系数。
+
+另查了 even/odd binomial coefficients、independent binary words、crossings、number of runs、convolution、ultra log-concavity、Turán 和 parity sections。已核对资料中未见同时给出对两个自由串长的逐列精确上确界、任意总分截断的严格递增性、所有逼近序列的充要条件及其大截断系数的同一结论。这个范围的核对不能证明绝对首创。

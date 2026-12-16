@@ -84,6 +84,8 @@ $$
 
 [无限参考的判别与分类](bessel.md)进一步覆盖 $F_i=t^i/(i!(a)_i)$、$G_i=s^i/(i!(b)_i)$，其中 $(a)_i$ 为上升阶乘。对任意相对对数凹的输入，卷积相对于 $F*G$ 对数凹，当且仅当 $a=b\ge3/2$ 且 $t=s$。同一参考在阈值以下时，只需第二列就能构造反例。临界参考与奇数阶乘的倒数只相差一个等比因子。
 
+[两条串的最优结果](parity.md)给出一个能确定全部逼近方式的例子。每条串任选 $01$ 或 $10$ 计分。截断为 1 时，按 $01+01,01+10,10+10$ 的顺序，最佳常数分别为 $4/3,5/4,6/5$。混合时计 $01$ 与计 $10$ 的最坏长度比为 $1/\sqrt5$。任意截断 $K$ 都由第 $K$ 列决定，常数严格增至 2。除两条都计 $10$ 外，最坏短长比随 $K$ 增大渐近于 $0.59983932\ldots/K$。
+
 若只对**总分**设下限，单串的低分仍会影响答案。对 $10,011$，三条长 400 的串在总分 4 处已有 $G<436/441$。允许条数、长度都自由选择时，
 $$
 \inf_{k\ge K}G=0.97277777728\ldots-\frac{0.01340374631\ldots}{K}+O(K^{-2}).
@@ -136,6 +138,7 @@ $$
 | $10,001,011$ | [Lean 证明第一列失效当且仅当 $n\ge5$，并且下无界](../Lean/Patterns/Multiple.lean) |
 | [任意嵌套阈值](nested-lean.md) | [联合等分布](../Lean/Patterns/NestedTransfer.lean)。至少两个额外模式时，允许长度跳级，[固定列极限及排除更大的常数](../Lean/Patterns/NestedLimit.lean) |
 | 逐级链 | [精确支撑](../Lean/Patterns/NestedSupport.lean)、[截断零游程等价](../Lean/Patterns/CappedRuns.lean)、[单模式全部截断](../Lean/Patterns/NestedBase.lean)、[两、三模式的八个反例和三模式的最小位置取值](../Lean/Patterns/NestedEval.lean) |
+| 两串转移 | [任意截断](../Lean/Patterns/ParityCutoff.lean)、[逼近判别](../Lean/Patterns/ParityRigidity.lean)与[大截断](../Lean/Patterns/ParityRate.lean) |
 | 无限参考 | [有限延拓](../Lean/Patterns/TiltTail.lean)、[Bessel 分界点](../Lean/Patterns/BesselThreshold.lean)和[双参数分类](../Lean/Patterns/BesselPair.lean) |
 | 相对对数凹 | [单参数判别](tilts.md)、[区间反例](../Lean/Patterns/TiltNecessity.lean)、[条件均值](../Lean/Patterns/TiltMean.lean)及[卷积幂限制](../Lean/Patterns/TiltPowers.lean) |
 | 独立计分 | [逐系数卷积与余量下界](convolution-lean.md)，[逐串截断的最优值与固定条数的 $8/9$](../Lean/Patterns/ConvFibonacci.lean)，[总分 4 的反例](../Lean/Patterns/ConvWitness.lean)，[八组模式独立选权混合](../Lean/Patterns/WeightedMixtures.lean) |
@@ -169,6 +172,7 @@ lake env lean LengthTest.lean
 lake env lean AvoidTest.lean
 lake env lean TiltTest.lean
 lake env lean BesselTest.lean
+lake env lean ParityTest.lean
 lake env lean TwoRunTest.lean
 lake env lean WeightedTest.lean
 lake env lean NestedTest.lean
@@ -184,4 +188,4 @@ lake env lean LongRowTest.lean
 lake env lean RunLongTest.lean
 ~~~
 
-[持续集成](../../../.github/workflows/verify.yml)逐项核对 1,144 条 Lean 声明的公理依赖。整数验证和 Lean 公理审计分别执行。
+[持续集成](../../../.github/workflows/verify.yml)逐项核对 1,242 条 Lean 声明的公理依赖。整数验证和 Lean 公理审计分别执行。

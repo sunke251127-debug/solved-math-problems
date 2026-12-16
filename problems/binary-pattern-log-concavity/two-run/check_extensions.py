@@ -20,7 +20,7 @@ if __name__ == "__main__":
                    "verify_long_walk.py",
                    "verify_first.py", "verify_window.py", "verify_open_length.py",
                    "verify_compositions.py", "verify_avoidance.py", "verify_tilts.py",
-                   "verify_bessel.py",
+                   "verify_bessel.py", "verify_parity.py",
                    "verify_run_equivalence.py", "verify_fixed_column.py", "verify_edge.py",
                    "verify_bulk.py", "verify_convolution.py", "verify_local_convolution.py",
                    "verify_sums.py", "verify_sum_expansion.py",
