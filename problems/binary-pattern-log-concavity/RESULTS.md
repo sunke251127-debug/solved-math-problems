@@ -1,0 +1,58 @@
+# 研究结果与证明索引
+
+在末位为 1 的二进制串中，按连续模式的总命中数计分，允许重叠。对计数行 $b$ 的正列 $k\ge1$，写
+
+$$
+R_k=\frac{b_{k-1}b_{k+1}}{b_k^2},\qquad G_k=(k+1)(1-R_k),\qquad
+G_k^{(s)}=(k+s+1)(1-R_k).
+$$
+
+截断 $K$ 只限制比较位置 $k\ge K$，仍用原行的 $k-1,k,k+1$ 三项。$G>0$ 等价于普通严格对数凹，$G^{(s)}>1$ 对应 $(k+s)!\,b_k$ 的严格对数凹（整数 $s\ge0$）。
+
+先读[中文导读](two-run/overview.zh-CN.md)或[英文导读](two-run/README.md)了解推导。[文献对照](two-run/PRIOR_ART.md)列出已知结果与这里的推广。下表中 Lean 链接指向具体证明，**解析**包括文中明确列出的有限整数或有理数证书。**取值**仅核实指定位置，**极限**可排除更大的统一下界，二者都需要另证全局下界才能得到最优常数。
+
+## 一条串
+
+| 问题 | 数学结果与证明 | Lean 覆盖范围 |
+|---|---|---|
+| $10,011$，任意 $K\ge1$ | [严格下界与最优性](proof.en.md)。$j$ 为首个保留奇数，$\inf G=1-j/F_{j+3}^2$。趋近下确界当且仅当最终固定 $k=j$ 且 $n\to\infty$ | 全部。[`Patterns.wordCount_cutoff_sInf`](Lean/Patterns/CutoffOptimal.lean) 和 [`Patterns.wordCount_cutoff_extremizing_sequence`](Lean/Patterns/CutoffExtremizers.lean) |
+| 基础 $10$ 或 $01$，另计 $0^a1^b$ 或 $1^a0^b$，$a+b\ge3$ | [四方向定理](two-run/pattern-families.md)及[加权证明](two-run/weighted-kernel.md)。每次额外命中乘 $0\le z\le1$。最佳常数取第 $K,K+1$ 列极限的较小者 | 任意长度的[`Patterns.Weighted.Family.gap_tendsto`](Lean/Patterns/WeightedFamily.lean) 和 [`Patterns.Weighted.Family.larger_fails`](Lean/Patterns/WeightedFamily.lean)。长度三且 $z=1$ 的八组有完整[`Patterns.Weighted.Family.three_sInf`](Lean/Patterns/WeightedThree.lean) |
+| 何时越过 $G^{(s)}=1$ | [带权单次变号](two-run/weighted-transition.md)、[精确取整](two-run/exact-transition.md)。原问题的第一列在 $n=25$ 取等 | 原问题第一列[`Patterns.wordCount_first_transition`](Lean/Patterns/SharpWitness.lean)。一般变号用解析证明 |
+| $10,001,011$ | 同一串同时计三种模式。$k=1$ 当且仅当 $n\ge5$ 时违反对数凹性，且下无界 | 全部。[`Patterns.Multiple.fails_iff`](Lean/Patterns/Multiple.lean) 和 [`Patterns.Multiple.unbounded_below`](Lean/Patterns/Multiple.lean) |
+
+## 多个额外模式
+
+逐级嵌套链从 $(1,1)$ 开始，每次将一个坐标加一，加入对应的两段模式，直至共 $q-1$ 个额外模式。$s=1$ 仅用于基础 $10$ 配下降方向，其余 $s=0$。
+
+| 问题 | 数学结果与证明 | Lean 覆盖范围 |
+|---|---|---|
+| 两个及以上嵌套的额外模式 | [联合分布与固定列极限](two-run/nested-lean.md)允许长度跳级。固定正列的 $G^{(s)}$ 趋于 1，唯独 $01$ 配下降方向的第一列趋于 $1+1/(p+1)$，其中 $p$ 为首个额外模式的长度减二 | [`Patterns.Nested.Chain.joint_congr`](Lean/Patterns/NestedTransfer.lean) 和 [`Patterns.Nested.Chain.gap_tendsto`](Lean/Patterns/NestedLimit.lean) |
+| $q=3$，单位权重 | 16 组的[全局最小值](two-run/triple-sharp.md)与[任意截断](two-run/triple-cutoffs.md)。例如 $10,011,0111$ 仅在 $(29,2)$ 取 $500025/528529$ | [`Patterns.Nested.Chain.triple_value`](Lean/Patterns/NestedEval.lean) 核实四种方向的取值。排除其他位置用解析证明 |
+| 全部 $q$，单位权重 | [全长分类](two-run/chains-uniform.md)。每一行的 $G^{(s)}>1$ 当且仅当 $q=1$ 或 $q\ge4$。$q\ge4$ 时 $\inf G=(K+1)/(K+1+s)$ | [`Patterns.Nested.Chain.plain_sInf`](Lean/Patterns/NestedBase.lean) 处理 $q=1$，[`Patterns.Nested.Chain.strict_requires_length`](Lean/Patterns/NestedReduction.lean) 排除 $q=2,3$。$q\ge4$ 的全长严格界用解析证明 |
+| 任意有限模式集合 | [等价替换](two-run/equivalence.md)、[固定列算法](two-run/fixed-column.md)（对零分图有条件）、[中间密度判据](two-run/bulk-laws.md) | 解析与[穷举检查](two-run/verify_bulk.py)。中间密度判据不覆盖两端或所有短行 |
+
+## 独立计分再相加
+
+各串内部计分，串间没有跨界命中。卷积定理还适用于与二进制串无关的非负序列。
+
+| 问题 | 数学结果与证明 | Lean 覆盖范围 |
+|---|---|---|
+| 一般卷积 | [逐系数不等式](two-run/convolution.md)。区间支撑、偏移非负、共同下界 $0\le c\le1$。卷积保留 $c$，偏移相加。归一化余量至少是输入余量的卷积 | 全部。[`Patterns.Conv.Bound.defect_test`](Lean/Patterns/ConvCoefficients.lean) 和 [`Patterns.Conv.Bound.convolve_bound`](Lean/Patterns/ConvSum.lean) |
+| 每条 Fibonacci 串先删去低于 $d$ 的分数，合并后只看总分大于 $md$ 的列 | [逐串截断](two-run/convolution-lean.md)。条数 $m$ 可变时最佳常数为单串截断 $d+1$ 的常数。$d=0$ 时每个固定 $m\ge1$ 都有 $8/9$ | 全部。[`Patterns.Conv.tuple_gap_sInf`](Lean/Patterns/ConvFibonacci.lean) 和 [`Patterns.Conv.fixed_tuple_sInf`](Lean/Patterns/ConvFibonacci.lean) |
+| 保留每条串的所有分数，仅要求总分 $\ge K$ | [总分截断](two-run/sums.md)。条数和长度可变，Fibonacci 情形的最优常数趋于 $0.97277777728\ldots$。充分大 $K$ 的取整公式尚无显式起点 | [`Patterns.Conv.three_below_cutoff`](Lean/Patterns/ConvWitness.lean) 证明三条长度 400 的串在总分 4 处低于 $436/441$。一般渐近公式用解析证明 |
+| 两条等长串，同权、同额外长度，$01$ 配下降模式 | [奇数列临界点](two-run/sums-critical.md)。所有充分大的固定奇数列最终低于 1 当且仅当额外长度为三且 $z>3/4$ | [`Patterns.Conv.TwoDown.Match.length_three`](Lean/Patterns/ConvDownLimit.lean)。长度三、单位权重下，第 7、9 列的有限转折见 [`Patterns.Conv.TwoDown.seven`](Lean/Patterns/ConvDownWords.lean) 和 [`Patterns.Conv.TwoDown.nine`](Lean/Patterns/ConvDownWords.lean) |
+
+## 复现与审计
+
+在本目录运行。Python 检查只需标准库。Lean 与 Mathlib 均为 4.28.0。
+
+~~~sh
+python3 verify.py
+python3 two-run/check_proof.py
+python3 two-run/check_extensions.py
+cd Lean
+lake build
+lake env lean Audit.lean
+~~~
+
+[CI](../../.github/workflows/verify.yml) 还执行独立 Lean 测试，逐项核对[公理依赖](Lean/Audit.lean)。[索引检查](two-run/check_index.py)核对本页文件链接和审计名单中的定理名称。数值对照、有限证书与 Lean 证明各自独立。

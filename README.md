@@ -2,7 +2,7 @@
 
 # Sharp constants for binary pattern counts at every cutoff (Ronova theorem)
 
-**English** · [简体中文](README.zh-CN.md)
+**English** · [简体中文](README.zh-CN.md) · [Results and Lean coverage (中文)](problems/binary-pattern-log-concavity/RESULTS.md)
 
 Let $b_{n,k}$ count length-$n$ binary words ending in $1$ with exactly $k$ occurrences of the consecutive patterns $10$ and $011$ in total, allowing overlaps. The support ends at $d_n=\lfloor(2n-2)/3\rfloor$. The Ronova theorem gives the best uniform lower bound for the scaled log-concavity gap when only indices $k\ge r$ are retained.
 

@@ -2,7 +2,7 @@
 
 # 二进制串模式计数在任意截断下的最优常数（Ronova 定理）
 
-[English](README.md) · **简体中文**
+[English](README.md) · **简体中文** · [研究结果与 Lean 证明索引](problems/binary-pattern-log-concavity/RESULTS.md)
 
 记 $b_{n,k}$ 为长度 $n$、以 $1$ 结尾，且连续模式 $10$ 和 $011$ 合计出现 $k$ 次的二进制串数，出现位置允许重叠。支撑的右端点为 $d_n=\lfloor(2n-2)/3\rfloor$。给定正整数 $r$，只保留 $k\ge r$ 的下标，Ronova 定理给出归一化对数凹差的最佳统一下界。
 
