@@ -75,6 +75,12 @@ $$
 
 本次检索交叉使用了 finite order ultra log-concavity、Liggett convolution、fractional binomial powers、relative log-concavity、power weights、COM-binomial、local curvature、discrete localization 和 harmonic mean 等词。在已核对的资料中没有找到上述同一双行余量公式或同一双指数分类。这项检索不能排除其他名称下的等价结果。
 
+## 条数上限和不等长的极值
+
+[限制条数的分析](sums-budget.md)使用同均值下的方差比较、凹上界、傅里叶反演和解析隐函数定理。这些一般方法不作为新发现。固定长度比时，二项卷积计算仍可沿用已有的特征根表示。这里另证允许每个长度独立变化后，I、III 的最优组合只须比较等长与一条较长，给出转折的平方根项及常数项，并算出固定条数时的最优比例和三阶系数。
+
+补查了 Fibonacci binomial convolution、Turán inequalities for products、relative log-concavity、exponential tilting、coefficient ratios 和带有个数限制的方差优化。未在已核对的材料中找到同一条数限制下的精确降维与转折公式。这项检索不排除其他表述下的等价结论。
+
 ## 两条等长串与奇偶分界
 
 [Fibonacci 型二项卷积的语法构造，Liang、Yang 与 Zhang](https://www.mdpi.com/2227-7390/14/20/3690)讨论二项卷积和多因子推广。[Adegoke 的预印本](https://arxiv.org/abs/2507.04179)讨论二项卷积与二项变换的关系，并应用到 Fibonacci 数等数列。固定列首项出现二项卷积、两个特征根的幂展开，以及利用二项式定理求卷积，都属于已有方法。对于单位权重的两条串，固定列极限的分子可由这些基础恒等式计算。

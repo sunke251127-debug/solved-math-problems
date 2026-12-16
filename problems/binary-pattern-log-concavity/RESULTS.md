@@ -42,6 +42,7 @@ $$
 | 归一化后卷积何时保留对数凹性 | [双端定理](two-run/power-convolution.md)。乘 $(i!)^\alpha((M-i)!)^\beta$ 的可行范围恰为 $[0,1]^2$。等幂对应除以二项式系数的幂 | [`Patterns.Conv.PairedLaw.convolve`](Lean/Patterns/ConvProfilePair.lean)、[`Patterns.Conv.powerClosed_iff`](Lean/Patterns/ConvPowerSharp.lean) 和 [`Patterns.Conv.binomial_convolution_iff`](Lean/Patterns/ConvPowerRange.lean) |
 | 每条 Fibonacci 串先删去低于 $d$ 的分数，合并后只看总分大于 $md$ 的列 | [逐串截断](two-run/convolution-lean.md)。条数 $m$ 可变时最佳常数为单串截断 $d+1$ 的常数。$d=0$ 时每个固定 $m\ge1$ 都有 $8/9$ | 全部。[`Patterns.Conv.tuple_gap_sInf`](Lean/Patterns/ConvFibonacci.lean) 和 [`Patterns.Conv.fixed_tuple_sInf`](Lean/Patterns/ConvFibonacci.lean) |
 | 保留每条串的所有分数，仅要求总分 $\ge K$ | [总分截断](two-run/sums.md)。条数和长度可变，Fibonacci 情形的最优常数趋于 $0.97277777728\ldots$。充分大 $K$ 的取整公式尚无显式起点 | [`Patterns.Conv.three_below_cutoff`](Lean/Patterns/ConvWitness.lean) 证明三条长度 400 的串在总分 4 处低于 $436/441$。一般渐近公式用解析证明 |
+| 最多 $M$ 条串，长度任意 | [混合类型的统一首项](two-run/sums-budget.md)。对单一 I 或 III，充分大时只须比较等长与一条较长。Fibonacci 的分界为 $K=1.45381\ldots M+1.46196\ldots\sqrt M-0.51976\ldots+O(M^{-1/2})$ | 解析证明。[有理数区间](two-run/verify_sum_budget.py)与[符号展开](two-run/verify_budget_series.py)核对候选及三阶系数，未指定有效起点 |
 | 两条等长串，同权、同额外长度，$01$ 配下降模式 | [奇数列临界点](two-run/sums-critical.md)。所有充分大的固定奇数列最终低于 1 当且仅当额外长度为三且 $z>3/4$ | [`Patterns.Conv.TwoDown.Match.length_three`](Lean/Patterns/ConvDownLimit.lean)。长度三、单位权重下，第 7、9 列的有限转折见 [`Patterns.Conv.TwoDown.seven`](Lean/Patterns/ConvDownWords.lean) 和 [`Patterns.Conv.TwoDown.nine`](Lean/Patterns/ConvDownWords.lean) |
 
 ## 复现与审计

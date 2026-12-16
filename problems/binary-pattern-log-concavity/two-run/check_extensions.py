@@ -14,6 +14,7 @@ if __name__ == "__main__":
                    "verify_run_equivalence.py", "verify_fixed_column.py", "verify_edge.py",
                    "verify_bulk.py", "verify_convolution.py", "verify_local_convolution.py",
                    "verify_sums.py", "verify_sum_expansion.py",
+                   "verify_sum_budget.py", "verify_budget_series.py",
                    "verify_sum_even.py", "verify_sum_fixed.py",
                    "triple/edges.py", "triple/bulk.py", "triple/refined.py",
                    "triple/columns.py", "triple/check_counts.py", "triple/phase.py",
