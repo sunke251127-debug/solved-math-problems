@@ -88,6 +88,8 @@ $$
 
 **最多 $M$ 条，长度仍可自由选择。** 对 Fibonacci 串，固定 $M\ge2$ 时最优常数为 $1-0.02972448535\ldots(M-1)/K+O_M(K^{-2})$。这时一条串与其余每条的最佳长度比约为 $0.68094K$。当 $M,K$ 一起增大，等长与一条较长的分界在 $K=1.45381\ldots M+1.46196\ldots\sqrt M-0.51976\ldots+O(M^{-1/2})$。[条数受限定理](sums-budget.md)还给出四方向混合的统一首项及固定条数的高阶展开。
 
+**允许 $10$ 配下降模式时。** [含第四类的定理](sums-budget-iv.md)证明，充分大 $K$、至多 $M\ge3$ 条时，最坏组合只需选一种类型的等长串。只有两条时会出现[混合更差的例子](sums-budget-pair.md)。同样计 $10,100$，允许两种额外权重 $44/49,161/256$。奇数总分最终选两条第一种，偶数总分最终两种各用一次，最佳长度比趋于 $7/8$。
+
 **总分出现新的奇偶分界。** 对 $01$ 配 $100$ 或 $110$，单串所有正奇数列都严格高于 1。改为两条等长串相加后，单位权重下，第 7、9 列第一次低于 1 的长度分别为 246127、178726。第一条不利的奇数列反而转折更晚。[两条串定理](sums-critical.md)及其 Lean 证明给出精确权重条件。额外模式为任意下降两段时，所有充分大的固定奇数列最终低于 1，当且仅当 $p=1,\ z>3/4$。
 
 * [条数、类型、长度比例固定](sums-fixed.md)时，合并相等指数后可决定哪些奇偶类最终低于 1，求出转折长度的渐近式，以及充分大截断的精确答案。允许四个方向混合。
@@ -130,6 +132,7 @@ python3 verify_sum_even.py
 python3 verify_sum_fixed.py
 python3 verify_sum_budget.py --score 105 --budget 64
 python3 verify_budget_series.py
+python3 verify_budget_iv.py
 python3 triple/columns.py --model 2 --cutoff 5
 python3 bulk_test.py 01 001 101
 cd ../Lean

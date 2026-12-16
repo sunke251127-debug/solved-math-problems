@@ -79,6 +79,8 @@ $$
 
 [限制条数的分析](sums-budget.md)使用同均值下的方差比较、凹上界、傅里叶反演和解析隐函数定理。这些一般方法不作为新发现。固定长度比时，二项卷积计算仍可沿用已有的特征根表示。这里另证允许每个长度独立变化后，I、III 的最优组合只须比较等长与一条较长，给出转折的平方根项及常数项，并算出固定条数时的最优比例和三阶系数。
 
+当允许 $10$ 配下降模式时，[IV 的条数分类](sums-budget-iv.md)还需在平均分很高时比较指数小的差距。特别是[两条串的例外](sums-budget-pair.md)，长度比和两个权重共同决定三个指数底数，选择异权可使最小底数上界严格优于任何同权选择。
+
 补查了 Fibonacci binomial convolution、Turán inequalities for products、relative log-concavity、exponential tilting、coefficient ratios 和带有个数限制的方差优化。未在已核对的材料中找到同一条数限制下的精确降维与转折公式。这项检索不排除其他表述下的等价结论。
 
 ## 两条等长串与奇偶分界
