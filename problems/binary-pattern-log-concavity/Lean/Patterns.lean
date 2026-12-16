@@ -25,6 +25,7 @@ import Patterns.RunOriginal
 import Patterns.RunRate
 import Patterns.FirstClass
 import Patterns.FirstOriginal
+import Patterns.WindowAll
 
 namespace Patterns
 

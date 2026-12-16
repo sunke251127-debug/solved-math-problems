@@ -67,6 +67,7 @@ jobs:
           lake env lean LongRowTest.lean
           lake env lean RunLongTest.lean
           lake env lean FirstTest.lean
+          lake env lean WindowTest.lean
 
       - name: Check the exact axiom dependencies
         run: |
@@ -353,5 +354,28 @@ jobs:
                TwoRun.first_column_bound TwoRun.remaining_after_first_iff Weighted.Family.first_floor \
                Weighted.Family.first_third Weighted.Family.first_third_sInf \
                Weighted.Family.first_reversal_iff
+            standard Weighted.Window.plain_nonneg Weighted.Window.edge_nonneg \
+               Weighted.Window.plain_step Weighted.Window.edge_step Weighted.Window.consecutive \
+               Weighted.Window.step_mono Weighted.Window.step_sq Weighted.Window.mass_mono \
+               Weighted.Window.scaled_mass Weighted.Window.plain_length Weighted.Window.edge_length \
+               Weighted.Window.pair_high Weighted.Window.pair_one Weighted.Window.four_one \
+               Weighted.Window.plain_weight Weighted.Window.edge_weight \
+               Weighted.Window.edge_weight_pair Weighted.Window.edge_weight_large \
+               Weighted.Window.Box.clip_mem Weighted.Window.Box.clip_toward \
+               Weighted.Window.Box.weight_mem Weighted.Window.Box.near_mem \
+               Weighted.Window.Box.far_mem Weighted.Window.Box.shifts Weighted.Window.Box.boundary \
+               Weighted.Window.Box.low_p Weighted.Window.Box.high_p Weighted.Window.Box.p_bounds \
+               Weighted.Window.Box.plain_min Weighted.Window.Box.plain_max \
+               Weighted.Window.Box.edge_max Weighted.Window.Box.factor_pos \
+               Weighted.Window.Box.factor_next Weighted.Window.Box.plain_formula \
+               Weighted.Window.Box.edge_formula Weighted.Window.Box.edge_best \
+               Weighted.Window.Box.edge_choice Weighted.Window.Box.plain_choices \
+               Weighted.Window.Box.plain_both Weighted.Window.Box.plain_single \
+               Weighted.Window.Box.le_best Weighted.Window.Box.attained Weighted.Window.Box.isLeast \
+               Weighted.Window.Box.accepts_of_contains Weighted.Window.Box.far_zero \
+               Weighted.Window.Box.open_le Weighted.Window.Box.strict Weighted.Window.Box.witness \
+               Weighted.Window.Box.words_sInf Weighted.Window.allFrom_iff \
+               Weighted.Window.allFrom_sInf Weighted.Window.three_up Weighted.Window.three_down \
+               Weighted.Window.four_all
           } > "$RUNNER_TEMP/expected-axioms.txt"
           diff -u "$RUNNER_TEMP/expected-axioms.txt" "$RUNNER_TEMP/axioms.txt"

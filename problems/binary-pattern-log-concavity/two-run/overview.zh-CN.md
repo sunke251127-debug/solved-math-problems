@@ -107,6 +107,7 @@ $$
 | 范围 | 已完成的证明 |
 |---|---|
 | 原问题 $10,011$ | [Lean 全部截断和最优性](../Lean/Patterns/CutoffOptimal.lean)，含 [偶数列加强界](../Lean/Patterns/EvenLimitBound.lean)及[第一列的完整变号](../Lean/Patterns/SharpWitness.lean) |
+| 模式长度和权重都允许变化 | [区间最优常数](parameter-window.md)只查一至两个参数点。Lean 证明[选择规则](../Lean/Patterns/WindowMinimum.lean)与[字面串逼近](../Lean/Patterns/WindowWords.lean)，一般有限下界沿用下行的证明范围 |
 | 四个方向，任意两段长度，$0\le z\le1$ | [Lean 字面计数、固定列首项、极限和对更大常数的排除](../Lean/Patterns/WeightedFamily.lean)。[长串](long-walk.md)在 $p\ge2,\ N\ge2ps(s+1)$ 时已有 [Lean 严格界和精确下确界](../Lean/Patterns/RunFamily.lean)以及[有限修正和一阶收敛速度](../Lean/Patterns/RunRate.lean)。[第一列](first-score.md)已在 Lean 中证明到任意串长，$p\ge2$ 时跨四方向的共同下确界为 $1/3$。其余一般有限界使用[整数证书](weighted-kernel.md) |
 | 额外模式长度会改变选列吗 | [分界恰为长度 27](length-profile.md)。对充分大的截断，长度 4 至 26 只比前两列。从长度 27 起，普通计数也能跳过线性多个分数。[至多三个候选](length-growing.md)适用于长度和权重一起变化的情形，统一起点至少为 11，尚无有效上界。Lean 给出[计数](../Lean/Patterns/LongLayers.lean)、[支撑](../Lean/Patterns/LongSupport.lean)和[四个单位权重整行例子](../Lean/Patterns/LongJumps.lean) |
 | 原 Fibonacci 模型每行的唯一最小列 | [逐行定理与整数公式](fibonacci-rows.md)覆盖任意截断和任意有支撑长度。奇数截断永不换列，偶数截断只换一次，[短行比较](fibonacci-middle.md)排除了提前换列。[Lean 逐行定理](../Lean/Patterns/FibTrace.lean)覆盖前 11 个截断，[舍入准则](../Lean/Patterns/FibRound.lean)适用于任意正分母 |
@@ -160,4 +161,4 @@ lake env lean LongRowTest.lean
 lake env lean RunLongTest.lean
 ~~~
 
-[持续集成](../../../.github/workflows/verify.yml)逐项核对 773 条 Lean 声明的公理依赖。整数验证和 Lean 公理审计分别执行。
+[持续集成](../../../.github/workflows/verify.yml)逐项核对 827 条 Lean 声明的公理依赖。整数验证和 Lean 公理审计分别执行。

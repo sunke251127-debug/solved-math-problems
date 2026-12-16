@@ -77,6 +77,8 @@ All names below are under `Patterns.TwoRun`. The function `count a b n k` uses t
 | Strict finite bounds and exact cutoff infima for $01,001,011$ | [small_column_bound and small_cutoff_sInf](../Lean/Patterns/TwoRunBounds.lean), [even Fibonacci estimate](../Lean/Patterns/EvenLimitBound.lean) |
 | Right endpoint for all patterns and the range $n<m$ | [last_column_bound](../Lean/Patterns/TwoRunBounds.lean), [count_short](../Lean/Patterns/TwoRunShort.lean), [short_column_bound](../Lean/Patterns/TwoRunReduction.lean) |
 
+**Unknown length and weight.** The [parameter theorem](parameter-window.md) reduces the uniform optimum for an integer interval of extra lengths and a real interval of hit weights to one parameter point, with a second possible point for type IV at even cutoffs on the original scale. If weight zero is included, no upper length bound is needed. In types I and II the interior weight $2/3$ can be decisive. See the [minimum over parameters](../Lean/Patterns/WindowMinimum.lean) and [word-level witnesses](../Lean/Patterns/WindowWords.lean). The lower bound uses the existing analytic proof outside the finite regions covered by Lean.
+
 **Score one in Lean.** The [full first-column theorem](first-score.md) covers every length, split and real weight in $[0,1]$. The [infimum over the four orientations together](../Lean/Patterns/FirstClass.lean), allowing any extra length of at least four, is $1/3$ on the original scale. The pair $10,1100$ at unit weight approaches it. All negative first minors are classified, including zero-padded rows.
 
 **Long rows in Lean.** For $p\ge2$, [the coupled walk](long-walk.md) proves the strict finite bound and the exact infimum for all four orientations and every real weight in $[0,1]$ when $N\ge2ps(s+1)$. Here $s=k$ except in type IV, where $s=k+1$. Take $N=n-1$ in I and II, $N=n$ in III and IV. See [the finite comparison](../Lean/Patterns/RunLong.lean), [the theorem from literal words](../Lean/Patterns/RunFamily.lean), and [the original unweighted specialization](../Lean/Patterns/RunOriginal.lean). A [finite correction and exact first-order limit](../Lean/Patterns/RunRate.lean) give the speed of convergence. For the first score of $10,0011$ at unit weight the gap is $47/49+1311/(343n)+o(1/n)$.
@@ -120,6 +122,7 @@ lake env lean FibRowTest.lean
 lake env lean LongRowTest.lean
 lake env lean RunLongTest.lean
 lake env lean FirstTest.lean
+lake env lean WindowTest.lean
 lake env lean CutoffTest.lean
 lake env lean Audit.lean
 ```
