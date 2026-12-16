@@ -72,4 +72,11 @@ theorem winner (w : Family) (hp : w.a+w.b=1) (n d c a b K j m : ℕ)
   exact compare f j k (pos _ hj hjw) (pos _ hk hv)
     (beats_all f j K m hw k hk (by omega) hne)
 
+/-- A successful integer test proves each strict comparison at positive scores. -/
+theorem wins_strict (f : ℕ → ℕ) (j K m k : ℕ) (h : wins f j K m=true)
+    (hj : 0 < f j) (hk : 0 < f k) (hl : K ≤ k) (hr : k < K+m) (hne : k ≠ j) :
+    ((j:ℝ)+1)*(1-(f (j-1):ℝ)*f (j+1)/(f j:ℝ)^2) <
+    ((k:ℝ)+1)*(1-(f (k-1):ℝ)*f (k+1)/(f k:ℝ)^2) :=
+  compare f j k hj hk (beats_all f j K m h k hl hr hne)
+
 end Patterns.Weighted.FiniteRow

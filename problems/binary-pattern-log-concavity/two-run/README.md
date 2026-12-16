@@ -52,6 +52,10 @@ For [any fixed combination](sums-fixed.md), a finite sum of powers gives the eve
 
 **Which score minimizes the original Fibonacci gap in a given row?** For any nonempty cutoff, the minimum is unique. Odd $K$ always wins at $K$. Even $K$ wins at $K$ until a single switch to $K+1$. A [Fibonacci and Lucas formula](fibonacci-rows.md) gives the exact switch length, starting with 26, 77, 329, 1690 and 9339. These lengths are strictly log-convex. The [finite-length proof](fibonacci-middle.md) includes [rational enclosures of four integrals](fibonacci-integrals.md) to rule out earlier changes. [Lean proves the full row rule](../Lean/Patterns/FibTrace.lean) for $1\le K\le11$ and a rounding criterion for arbitrary input size.
 
+**What changes at length 27?** For an extra pattern with two runs of total length $p+2\ge4$ and any weight in $[0,1]$, the [finite-row theorem](length-profile.md) has a sharp boundary. Up to length 26, every sufficiently large cutoff needs only its first two scores. From length 27 on, even at unit weight the minimizer can jump a distance proportional to the word length. For $n=6400$, extra length 27 and $K=448$, the four orientations have unique minimizers 501, 503, 503 and 495. [Lean proves the counting formula](../Lean/Patterns/LongLayers.lean), the [support](../Lean/Patterns/LongSupport.lean), and [four unit-weight jumps](../Lean/Patterns/LongJumps.lean) at $n=420$ from literal words.
+
+A [uniform list of at most three scores](length-growing.md) works even when lengths and weights vary with the word. The common starting cutoff is unknown and is at least 11. When $p,n/p$ both grow, crossing a limiting value of $Kp/n$ between 0.83175 and 0.83176 moves the minimizer from $K$ to a score asymptotically much larger than $K$. The proof uses a [uniform coefficient expansion](length-saddle.md) and [42,284 rational interval boxes](length-shape.md).
+
 **Can the worst finite score be far from the cutoff?** Yes. For length 100 and weight 1/1000, retaining scores from 48 gives the unique minimizers 56, 56, 57 and 56 in the four orientations. [Lean checks the full rows](../Lean/Patterns/TiltJumps.lean). For fixed positive weight and sufficiently large cutoffs, a [common finite-row profile](row-profile.md) needs at most four candidate scores. At weights below 0.008793740607228… the distance from the cutoff can be proportional to the length. At the critical weight it can grow like its square root. Above it, only the first two retained scores are needed. These are analytic results with no explicit starting cutoff. The [threshold at finite length](row-critical.md) has a second-order oscillation due to rounding.
 
 **What happens at a fixed finite length?** At all [five type IV switches](switches-finite.md) the critical weight decreases strictly to its limiting value. Even at the limiting tie every nonempty finite row prefers the earlier column. The first lengths at weight one are 9, 18, 62, 2308 for a length-three extra and 68 for a length-four extra. Lean checks the [five adjacent comparisons](../Lean/Patterns/IVWords.lean), the [length-three row minima at weight one](../Lean/Patterns/IVGlobal.lean) for cutoffs through nine, and a [finite correction for all eight pairs](../Lean/Patterns/WeightedThreeAll.lean). The moving thresholds also have a two-term analytic expansion and an [integer checker](verify_switch_finite.py).
@@ -109,6 +113,7 @@ lake env lean SwitchTest.lean
 lake env lean IVSwitchTest.lean
 lake env lean FiniteRowTest.lean
 lake env lean FibRowTest.lean
+lake env lean LongRowTest.lean
 lake env lean CutoffTest.lean
 lake env lean Audit.lean
 ```

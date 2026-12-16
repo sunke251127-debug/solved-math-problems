@@ -642,3 +642,15 @@ import Patterns
 #print axioms Patterns.FibRow.switch_round
 #print axioms Patterns.FibRow.small_switch
 #print axioms Patterns.FibRow.original_row
+#print axioms Patterns.Weighted.LongRow.layer_step
+#print axioms Patterns.Weighted.LongRow.bare_eq_table
+#print axioms Patterns.Weighted.LongRow.words_table
+#print axioms Patterns.Weighted.LongRow.plain_support
+#print axioms Patterns.Weighted.LongRow.words_support
+#print axioms Patterns.Weighted.LongRow.unit_count
+#print axioms Patterns.Weighted.FiniteRow.wins_strict
+#print axioms Patterns.Weighted.LongRow.unit_winner
+#print axioms Patterns.Weighted.LongRow.jump_up10
+#print axioms Patterns.Weighted.LongRow.jump_down01
+#print axioms Patterns.Weighted.LongRow.jump_up01
+#print axioms Patterns.Weighted.LongRow.jump_down10

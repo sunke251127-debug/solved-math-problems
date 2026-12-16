@@ -20,6 +20,7 @@ import Patterns.ZeroMoving
 import Patterns.IVGlobal
 import Patterns.TiltJumps
 import Patterns.FibTrace
+import Patterns.LongJumps
 
 namespace Patterns
 
