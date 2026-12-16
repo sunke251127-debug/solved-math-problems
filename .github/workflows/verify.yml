@@ -68,6 +68,7 @@ jobs:
           lake env lean RunLongTest.lean
           lake env lean FirstTest.lean
           lake env lean WindowTest.lean
+          lake env lean OpenTest.lean
 
       - name: Check the exact axiom dependencies
         run: |
@@ -377,5 +378,20 @@ jobs:
                Weighted.Window.Box.words_sInf Weighted.Window.allFrom_iff \
                Weighted.Window.allFrom_sInf Weighted.Window.three_up Weighted.Window.three_down \
                Weighted.Window.four_all
+            standard Weighted.Switch.oddTerm_strict Weighted.Switch.oddTerm_continuous \
+               Weighted.Switch.oddTerm_tail Weighted.Switch.OpenRoot.unique \
+               Weighted.Switch.OpenRoot.sign Weighted.Switch.three_open_roots \
+               Weighted.Switch.open_location Weighted.Switch.oddTerm_small \
+               Weighted.Switch.baseline_pos Weighted.Switch.baseline_strict \
+               Weighted.Switch.lower_mono Weighted.Switch.upper_anti Weighted.Switch.base_lower \
+               Weighted.Switch.base_le Weighted.Switch.test_identity Weighted.Switch.test_iff \
+               Weighted.Switch.Band.pick_mem Weighted.Switch.Band.pick_value \
+               Weighted.Switch.Band.effective_bound Weighted.Switch.Band.endpoint_range \
+               Weighted.Switch.Band.consecutive Weighted.Switch.Band.best_le \
+               Weighted.Switch.Band.word_strict Weighted.Switch.Band.strict \
+               Weighted.Switch.Band.pick_approx Weighted.Switch.Band.near \
+               Weighted.Switch.Band.words_sInf Weighted.Switch.Band.later Weighted.Switch.Band.capped \
+               Weighted.Switch.Band.escape Weighted.LongRow.first_three Weighted.LongRow.sweep_strict \
+               Weighted.LongRow.rounding_example
           } > "$RUNNER_TEMP/expected-axioms.txt"
           diff -u "$RUNNER_TEMP/expected-axioms.txt" "$RUNNER_TEMP/axioms.txt"

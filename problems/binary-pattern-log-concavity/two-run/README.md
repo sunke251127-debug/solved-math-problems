@@ -77,6 +77,8 @@ All names below are under `Patterns.TwoRun`. The function `count a b n k` uses t
 | Strict finite bounds and exact cutoff infima for $01,001,011$ | [small_column_bound and small_cutoff_sInf](../Lean/Patterns/TwoRunBounds.lean), [even Fibonacci estimate](../Lean/Patterns/EvenLimitBound.lean) |
 | Right endpoint for all patterns and the range $n<m$ | [last_column_bound](../Lean/Patterns/TwoRunBounds.lean), [count_short](../Lean/Patterns/TwoRunShort.lean), [short_column_bound](../Lean/Patterns/TwoRunReduction.lean) |
 
+**No upper length cap.** The [unbounded type IV theorem](open-length.md) allows a positive lower weight as well. Three thresholds decide whether the worst extra length must diverge. In the growing regime its leading term is $(2K l^K n)^{1/(2K+1)}$. The proof gives the next two switch terms and the asymptotic number of nearest-integer errors. Lean covers the [thresholds](../Lean/Patterns/OpenThreshold.lean), the [infimum](../Lean/Patterns/OpenInfimum.lean) and [divergence](../Lean/Patterns/OpenEscape.lean) in the proved regions, and the [rounding counterexample at score two](../Lean/Patterns/OpenExample.lean). The moving-length asymptotics use an analytic proof.
+
 **Unknown length and weight.** The [parameter theorem](parameter-window.md) reduces the uniform optimum for an integer interval of extra lengths and a real interval of hit weights to one parameter point, with a second possible point for type IV at even cutoffs on the original scale. If weight zero is included, no upper length bound is needed. In types I and II the interior weight $2/3$ can be decisive. See the [minimum over parameters](../Lean/Patterns/WindowMinimum.lean) and [word-level witnesses](../Lean/Patterns/WindowWords.lean). The lower bound uses the existing analytic proof outside the finite regions covered by Lean.
 
 **Score one in Lean.** The [full first-column theorem](first-score.md) covers every length, split and real weight in $[0,1]$. The [infimum over the four orientations together](../Lean/Patterns/FirstClass.lean), allowing any extra length of at least four, is $1/3$ on the original scale. The pair $10,1100$ at unit weight approaches it. All negative first minors are classified, including zero-padded rows.
@@ -123,6 +125,7 @@ lake env lean LongRowTest.lean
 lake env lean RunLongTest.lean
 lake env lean FirstTest.lean
 lake env lean WindowTest.lean
+lake env lean OpenTest.lean
 lake env lean CutoffTest.lean
 lake env lean Audit.lean
 ```
