@@ -13,6 +13,8 @@ import Patterns.ConvPattern
 import Patterns.ConvWitness
 import Patterns.ConvDownUnit
 import Patterns.ConvPowerRange
+import Patterns.WeightedThreeRows
+import Patterns.WeightedMixtures
 
 namespace Patterns
 

@@ -108,11 +108,11 @@ $$
 |---|---|
 | 原问题 $10,011$ | [Lean 全部截断和最优性](../Lean/Patterns/CutoffOptimal.lean)，含 [偶数列加强界](../Lean/Patterns/EvenLimitBound.lean)及[第一列的完整变号](../Lean/Patterns/SharpWitness.lean) |
 | 四个方向，任意两段长度，$0\le z\le1$ | [Lean 字面计数、固定列首项、极限和对更大常数的排除](../Lean/Patterns/WeightedFamily.lean)。完整有限界使用[整数证书](weighted-kernel.md) |
-| 四个方向，额外长度三，$z=1$ | [Lean 全部八组的严格逐列界和任意截断下确界](../Lean/Patterns/WeightedThree.lean) |
+| 四个方向，额外长度三，$0\le z\le1$ | [Lean 全部八组的严格逐列界和任意截断下确界](../Lean/Patterns/WeightedThreeAll.lean)，[首个普通对数凹反例的精确取整](weighted-three.md) |
 | $10,001,011$ | [Lean 证明第一列失效当且仅当 $n\ge5$，并且下无界](../Lean/Patterns/Multiple.lean) |
 | [任意嵌套阈值](nested-lean.md) | [联合等分布](../Lean/Patterns/NestedTransfer.lean)。至少两个额外模式时，允许长度跳级，[固定列极限及排除更大的常数](../Lean/Patterns/NestedLimit.lean) |
 | 逐级链 | [精确支撑](../Lean/Patterns/NestedSupport.lean)、[截断零游程等价](../Lean/Patterns/CappedRuns.lean)、[单模式全部截断](../Lean/Patterns/NestedBase.lean)、[两、三模式的八个反例和三模式的最小位置取值](../Lean/Patterns/NestedEval.lean) |
-| 独立计分 | [逐系数卷积与余量下界](convolution-lean.md)，[逐串截断的最优值与固定条数的 $8/9$](../Lean/Patterns/ConvFibonacci.lean)，[总分 4 的反例](../Lean/Patterns/ConvWitness.lean)，[八组模式混合](../Lean/Patterns/ConvPattern.lean) |
+| 独立计分 | [逐系数卷积与余量下界](convolution-lean.md)，[逐串截断的最优值与固定条数的 $8/9$](../Lean/Patterns/ConvFibonacci.lean)，[总分 4 的反例](../Lean/Patterns/ConvWitness.lean)，[八组模式独立选权混合](../Lean/Patterns/WeightedMixtures.lean) |
 | 一般非负行 | [上下两列的余量界](../Lean/Patterns/ConvLocal.lean)、[两端可变参数](../Lean/Patterns/ConvProfilePair.lean)、[双指数分类](../Lean/Patterns/ConvPowerSharp.lean)和[二项式幂的充要条件](../Lean/Patterns/ConvPowerRange.lean) |
 | 两条等长串，基础 $01$ 与下降两段 | [固定列卷积首项](../Lean/Patterns/ConvLeading.lean)、[临界权重](../Lean/Patterns/ConvDownLimit.lean)、[单位权重有限转折](../Lean/Patterns/ConvDownWords.lean)、[第 7 列的极限和奇数列分类](../Lean/Patterns/ConvDownUnit.lean) |
 | 其他多模式替换、三模式的全局下界与截断、$q\ge4$ 的全长严格不等式、一般判据、独立和的大截断渐近最优性 | 解析证明和可重建的整数或有理数计算，未在 Lean 中形式化 |
@@ -147,4 +147,4 @@ lake env lean DownwardTest.lean
 lake env lean LocalConvolutionTest.lean
 ~~~
 
-[持续集成](../../../.github/workflows/verify.yml)逐项核对 451 条 Lean 声明的公理依赖。整数验证和 Lean 公理审计分别执行。
+[持续集成](../../../.github/workflows/verify.yml)逐项核对 545 条 Lean 声明的公理依赖。整数验证和 Lean 公理审计分别执行。

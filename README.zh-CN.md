@@ -32,7 +32,7 @@ $$
 
 ## 多模式与带权计数
 
-[多模式研究总览](problems/binary-pattern-log-concavity/two-run/overview.zh-CN.md)给出四种方向、连续权重和任意截断的统一公式。长度三的额外两段模式与 $10$ 或 $01$ 组成的八组计数，在单位权重下已由 [Lean 证明全部截断的最优常数](problems/binary-pattern-log-concavity/Lean/Patterns/WeightedThree.lean)。
+[多模式研究总览](problems/binary-pattern-log-concavity/two-run/overview.zh-CN.md)给出四种方向、连续权重和任意截断的统一公式。长度三的额外两段模式与 $10$ 或 $01$ 组成的八组计数，现已由 [Lean 证明全部实权重 $0\le z\le1$ 下任意截断的最优常数](problems/binary-pattern-log-concavity/Lean/Patterns/WeightedThreeAll.lean)。唯一会破坏普通对数凹性的是 $10$ 配 $100$ 或 $110$ 且 $z>1/2$。由[精确取整公式](problems/binary-pattern-log-concavity/two-run/weighted-three.md)只需比较一次就能确定首个反例，单位权重时恰从长度 9 起失效。
 
 增加第三个模式后，$10,011,0111$ 的[最小值](problems/binary-pattern-log-concavity/two-run/triple-sharp.md)为 $500025/528529$，仅在 $n=29,k=2$ 取到。$10,001,011$ 的第一列则[下无界](problems/binary-pattern-log-concavity/Lean/Patterns/Multiple.lean)。[任意模式集合判据](problems/binary-pattern-log-concavity/two-run/bulk-laws.md)处理远离两端的列。[Lean 已核验三模式最小位置的取值](problems/binary-pattern-log-concavity/Lean/Patterns/NestedEval.lean)，全局下界和一般判据采用解析论证与精确核验。
 

@@ -32,7 +32,7 @@ For $10$ paired with $0^a1^b$ at any positive exponents, the [computer-assisted 
 
 ## Multiple patterns and weights
 
-The [extension guide](problems/binary-pattern-log-concavity/two-run/README.md) treats both orientations, overlapping hits, and continuous weights. For the eight pairs formed from $10$ or $01$ and a two-run factor of length three, [Lean proves the sharp constants at every cutoff](problems/binary-pattern-log-concavity/Lean/Patterns/WeightedThree.lean).
+The [extension guide](problems/binary-pattern-log-concavity/two-run/README.md) treats both orientations, overlapping hits, and continuous weights. For the eight pairs formed from $10$ or $01$ and a two-run factor of length three, [Lean proves the sharp constants at every cutoff](problems/binary-pattern-log-concavity/Lean/Patterns/WeightedThreeAll.lean) for every real hit weight in $[0,1]$. For $10$ with $100$ or $110$, an [exact rounding rule](problems/binary-pattern-log-concavity/two-run/weighted-three.md) gives the first failure of log-concavity. At unit weight this occurs precisely from length 9.
 
 Adding a third factor can change the nature of the bound. For $10,011,0111$ the [sharp minimum](problems/binary-pattern-log-concavity/two-run/triple-sharp.md) is $500025/528529$, attained only at $n=29,k=2$. For $10,001,011$ the gap is [unbounded below](problems/binary-pattern-log-concavity/Lean/Patterns/Multiple.lean). The [general criterion](problems/binary-pattern-log-concavity/two-run/bulk-laws.md) addresses densities away from both edges. Lean checks the [finite values at the triple minimizers](problems/binary-pattern-log-concavity/Lean/Patterns/NestedEval.lean). The global lower bounds for triples and the general criterion use written proofs with exact checks.
 

@@ -59,6 +59,7 @@ jobs:
           lake env lean ConvolutionTest.lean
           lake env lean DownwardTest.lean
           lake env lean LocalConvolutionTest.lean
+          lake env lean WeightedThreeAllTest.lean
 
       - name: Check the exact axiom dependencies
         run: |
@@ -214,5 +215,41 @@ jobs:
                Conv.Powers.reverse Conv.reflect_convolve Conv.PowerClosed.swap \
                Conv.PowerClosed.nonneg Conv.PowerClosed.le_one Conv.powerClosed_iff \
                Conv.binomial_convolution_iff
+            standard EdgePath.Law.c_nn EdgePath.Law.z_le EdgePath.Law.plain_nn EdgePath.Law.tile_nn \
+               EdgePath.Law.plain_zero EdgePath.Law.tile_zero EdgePath.Law.tile_start \
+               EdgePath.Law.tile_last EdgePath.Law.plain_step EdgePath.Law.tile_step \
+               EdgePath.Law.tile_two EdgePath.Law.tile_minor EdgePath.Law.value_nn \
+               EdgePath.Law.extend EdgePath.Law.value_zero EdgePath.Law.value_one \
+               EdgePath.Law.value_two EdgePath.Law.value_step EdgePath.Law.value_minor \
+               EdgePath.Law.total_pos EdgePath.Law.total_zero EdgePath.Law.total_one \
+               EdgePath.Law.total_two EdgePath.Law.total_step EdgePath.Law.total_mono \
+               EdgePath.Law.tile_factor EdgePath.Law.zero_support EdgePath.Law.seed_nn \
+               EdgePath.Law.seed_le EdgePath.Law.even_defect EdgePath.Law.odd_defect \
+               EdgePath.Law.test_nn EdgePath.Law.test_anti EdgePath.Law.entry_nn \
+               EdgePath.Law.entry_range EdgePath.Law.test_ordered EdgePath.Law.entry_minor \
+               EdgePath.Law.core_next EdgePath.Law.linear_pos EdgePath.Law.normalized_nn \
+               EdgePath.Law.normalized_factor EdgePath.Law.normalized_ordered EdgePath.Law.newton \
+               EdgePath.Law.total_det EdgePath.Law.total_even EdgePath.Law.total_odd \
+               EdgePath.Law.tile_min_even EdgePath.Law.first_mass_le_half EdgePath.Law.tail_upper \
+               EdgePath.Law.upper EdgePath.Law.even_horizontal EdgePath.Law.loss_nn \
+               EdgePath.Law.loss_le EdgePath.Law.first_odd EdgePath.Law.second_odd \
+               EdgePath.Law.odd_square EdgePath.Law.odd_cross EdgePath.Law.tile_le_total \
+               EdgePath.Law.two_terms EdgePath.Law.union_avoid EdgePath.Law.odd_slack \
+               EdgePath.Law.rectangle EdgePath.Law.first_comparison EdgePath.Law.path_bound \
+               EdgePath.Law.path_gap Weighted.Family.weighted_path_count \
+               Weighted.Family.weighted_path_gamma Weighted.Family.weighted_three_column_bound \
+               Weighted.Family.weighted_three_cutoff_bound Weighted.Family.weighted_three_uniform_iff \
+               Weighted.Family.weighted_three_sInf EdgePath.Law.entry_positive_iff \
+               Weighted.Family.weighted_three_support Weighted.Family.weighted_three_best \
+               Weighted.Family.weighted_three_positive_tail Weighted.Family.weighted_three_zero_iff \
+               Weighted.Family.weighted_three_all_lengths_iff Weighted.Family.weighted_three_tail \
+               Weighted.Family.weighted_three_first_counts Weighted.Family.weighted_three_first_minor \
+               Weighted.Family.weighted_three_first_sign Weighted.Family.criticalWeight_window \
+               Weighted.Family.criticalWeight_strict Weighted.Family.firstViolation_iff \
+               Weighted.Family.firstViolation_bounds Weighted.Family.weighted_three_first_violation \
+               Weighted.Family.weighted_three_unit_transition \
+               Weighted.Family.weighted_three_reversal_iff Weighted.Family.weighted_three_row_iff
+            standard Weighted.Family.words_nn Weighted.Family.weighted_three_interval \
+               Conv.ScoredWord.controlled Conv.ScoredWord.combine Conv.ScoredWord.gap_gt
           } > "$RUNNER_TEMP/expected-axioms.txt"
           diff -u "$RUNNER_TEMP/expected-axioms.txt" "$RUNNER_TEMP/axioms.txt"

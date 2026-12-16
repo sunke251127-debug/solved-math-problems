@@ -28,7 +28,7 @@ Lean 中所有名称带前缀 `Patterns.Conv`。用任意非负函数 $f$ 作用
 | 任意非负测试函数下的弱界和加强式 | [Bound.test、Bound.defect_test](../Lean/Patterns/ConvCoefficients.lean) |
 | 余量卷积下界、区间支撑与两种严格性 | [Bound.defect_convolve、convolve_interval、Bound.strict_of_strict、Bound.strict_of_diverse](../Lean/Patterns/ConvSum.lean) |
 | 任意有限条数、实数正倾斜、逐个删掉低分 | [batch_controlled、trim_controlled](../Lean/Patterns/ConvBatch.lean) |
-| 长度三、单位命中权重的八组模式任意混合 | [Pair.controlled、Component.gap_gt](../Lean/Patterns/ConvPattern.lean) |
+| 八组长度三模式，允许每条串独立选 $z\in[0,1]$ | [ScoredWord.controlled、ScoredWord.gap_gt](../Lean/Patterns/WeightedMixtures.lean)。[单位权重接口](../Lean/Patterns/ConvPattern.lean)仍保留 |
 
 ## 2. 有限代数证明
 
@@ -61,7 +61,7 @@ $$
 
 [ConvWitness](../Lean/Patterns/ConvWitness.lean) 中的 `three_counts` 与 `three_below_cutoff` 从同一枚举定义验证三条长度 400 的串。先证明快速自然数求和等于原计数，再由内核计算。总分 4 的间隙严格小于 $436/441$，所以不能把单串的总分截断直接搬到独立和上。
 
-对[八组模式的混用](../Lean/Patterns/ConvPattern.lean)，每一项可单独取方向、两段长度分配、倾斜、删去的低分数和是否使用次数偏移。要求 $c\in[0,1]$ 且不超过每项相应的单串常数。有负常数的情形不能省去这条条件。分量内部每次额外命中的权重固定为 1，正倾斜作用于总得分。
+对[八组模式的混用](../Lean/Patterns/WeightedMixtures.lean)，每一项可单独取方向、两段长度分配、额外命中权重 $z\in[0,1]$、倾斜、删去的低分数和是否使用次数偏移。要求 $c\in[0,1]$ 且不超过每项相应的单串常数。有负常数的情形不能省去这条条件。额外命中权重只作用于第二种模式，正倾斜作用于总得分。[独立测试](../Lean/WeightedThreeAllTest.lean)把额外命中权重 $2/3$ 和 0、倾斜 2 与 $1/2$ 组合起来，得到共同下界 $7/8$。
 
 ## 4. 复现
 

@@ -40,7 +40,7 @@ $8/9$ 的常数上限可由 Elizalde、Rivera Jr. 与 Zhuang 在 2024 年的生�
 
 ## 多模式的定量理论
 
-[中文总览](two-run/overview.zh-CN.md)给出[四种方向的最优常数](two-run/pattern-families.md)、[嵌套三模式的全部截断](two-run/triple-cutoffs.md)、[任意长嵌套链的全长分类](two-run/chains-uniform.md)与[中间列的判定算法](two-run/bulk-laws.md)。其中单位权重、额外长度为三的八组两段模式已经[完成 Lean 证明](Lean/Patterns/WeightedThree.lean)。还有一个[第一列下无界的反例](Lean/Patterns/Multiple.lean)。[嵌套链的 Lean 证明](two-run/nested-lean.md)包括联合计数、逐级链的精确支撑、固定列极限与八个有限见证。[逐系数卷积与余量下界](two-run/convolution-lean.md)把多个独立计分合在一起。Lean 已核验固定条数的最优值、逐个截断及总分 4 的反例。[总分大截断的极值分析](two-run/sums.md)采用解析证明。对两条等长串，[权重分界和第 7、9 列的有限转折](two-run/sums-critical.md)已在 Lean 中验证。另有[固定组合的转折分析](two-run/sums-fixed.md)与[第二类任意条数的最优截断](two-run/sums-even.md)。公理审计逐项检查 418 条声明。
+[中文总览](two-run/overview.zh-CN.md)给出[四种方向的最优常数](two-run/pattern-families.md)、[嵌套三模式的全部截断](two-run/triple-cutoffs.md)、[任意长嵌套链的全长分类](two-run/chains-uniform.md)与[中间列的判定算法](two-run/bulk-laws.md)。其中额外长度为三的八组两段模式已在 $0\le z\le1$ 上[完成 Lean 证明](Lean/Patterns/WeightedThreeAll.lean)，包括[首个反例的取整公式](two-run/weighted-three.md)。还有一个[第一列下无界的反例](Lean/Patterns/Multiple.lean)。[嵌套链的 Lean 证明](two-run/nested-lean.md)包括联合计数、逐级链的精确支撑、固定列极限与八个有限见证。[逐系数卷积与余量下界](two-run/convolution-lean.md)把多个独立计分合在一起。Lean 已核验固定条数的最优值、逐个截断及总分 4 的反例。[总分大截断的极值分析](two-run/sums.md)采用解析证明。对两条等长串，[权重分界和第 7、9 列的有限转折](two-run/sums-critical.md)已在 Lean 中验证。另有[固定组合的转折分析](two-run/sums-fixed.md)与[第二类任意条数的最优截断](two-run/sums-even.md)。公理审计逐项检查 418 条声明。
 
 [局部卷积不等式](two-run/local-convolution.md)还适用于任意具有区间支撑的非负序列。将容量为 $M$ 的行除以 $\binom Mi^\alpha$ 后，所得对数凹性对所有输入都能在卷积下保留，当且仅当 $0\le\alpha\le1$。见[双端定理](two-run/power-convolution.md)和 [Lean 充要条件](Lean/Patterns/ConvPowerRange.lean)。
 
