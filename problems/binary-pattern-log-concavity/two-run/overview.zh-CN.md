@@ -82,6 +82,8 @@ $$
 
 也可以指定参考序列来控制相邻比。若两个正的有限参考 $F,G$ 的正反向相邻比都凸，所有相对于它们对数凹的输入在卷积后的逐列最佳界，只需让 $F_i$ 乘 $t^i$ 并保持 $G$ 不变，对所有 $t>0$ 作[单参数检验](tilts.md)。输入原本允许截断到任意区间。若要求输出相对于 $F*G$ 对数凹，还有一条无需凸性的必要条件。把常数项归一到 1 后，容量为 $m,n$ 的生成多项式必须满足 $F(X)^n=G(X)^m$。
 
+[无限参考的判别与分类](bessel.md)进一步覆盖 $F_i=t^i/(i!(a)_i)$、$G_i=s^i/(i!(b)_i)$，其中 $(a)_i$ 为上升阶乘。对任意相对对数凹的输入，卷积相对于 $F*G$ 对数凹，当且仅当 $a=b\ge3/2$ 且 $t=s$。同一参考在阈值以下时，只需第二列就能构造反例。临界参考与奇数阶乘的倒数只相差一个等比因子。
+
 若只对**总分**设下限，单串的低分仍会影响答案。对 $10,011$，三条长 400 的串在总分 4 处已有 $G<436/441$。允许条数、长度都自由选择时，
 $$
 \inf_{k\ge K}G=0.97277777728\ldots-\frac{0.01340374631\ldots}{K}+O(K^{-2}).
@@ -134,6 +136,7 @@ $$
 | $10,001,011$ | [Lean 证明第一列失效当且仅当 $n\ge5$，并且下无界](../Lean/Patterns/Multiple.lean) |
 | [任意嵌套阈值](nested-lean.md) | [联合等分布](../Lean/Patterns/NestedTransfer.lean)。至少两个额外模式时，允许长度跳级，[固定列极限及排除更大的常数](../Lean/Patterns/NestedLimit.lean) |
 | 逐级链 | [精确支撑](../Lean/Patterns/NestedSupport.lean)、[截断零游程等价](../Lean/Patterns/CappedRuns.lean)、[单模式全部截断](../Lean/Patterns/NestedBase.lean)、[两、三模式的八个反例和三模式的最小位置取值](../Lean/Patterns/NestedEval.lean) |
+| 无限参考 | [有限延拓](../Lean/Patterns/TiltTail.lean)、[Bessel 分界点](../Lean/Patterns/BesselThreshold.lean)和[双参数分类](../Lean/Patterns/BesselPair.lean) |
 | 相对对数凹 | [单参数判别](tilts.md)、[区间反例](../Lean/Patterns/TiltNecessity.lean)、[条件均值](../Lean/Patterns/TiltMean.lean)及[卷积幂限制](../Lean/Patterns/TiltPowers.lean) |
 | 独立计分 | [逐系数卷积与余量下界](convolution-lean.md)，[逐串截断的最优值与固定条数的 $8/9$](../Lean/Patterns/ConvFibonacci.lean)，[总分 4 的反例](../Lean/Patterns/ConvWitness.lean)，[八组模式独立选权混合](../Lean/Patterns/WeightedMixtures.lean) |
 | 一般非负行 | [上下两列的余量界](../Lean/Patterns/ConvLocal.lean)、[两端可变参数](../Lean/Patterns/ConvProfilePair.lean)、[双指数分类](../Lean/Patterns/ConvPowerSharp.lean)和[二项式幂的充要条件](../Lean/Patterns/ConvPowerRange.lean) |
@@ -165,6 +168,7 @@ lake env lean CutoffTest.lean
 lake env lean LengthTest.lean
 lake env lean AvoidTest.lean
 lake env lean TiltTest.lean
+lake env lean BesselTest.lean
 lake env lean TwoRunTest.lean
 lake env lean WeightedTest.lean
 lake env lean NestedTest.lean
@@ -180,4 +184,4 @@ lake env lean LongRowTest.lean
 lake env lean RunLongTest.lean
 ~~~
 
-[持续集成](../../../.github/workflows/verify.yml)逐项核对 1,082 条 Lean 声明的公理依赖。整数验证和 Lean 公理审计分别执行。
+[持续集成](../../../.github/workflows/verify.yml)逐项核对 1,144 条 Lean 声明的公理依赖。整数验证和 Lean 公理审计分别执行。

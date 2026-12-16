@@ -59,6 +59,7 @@ $$
 
 | 问题 | 数学结果与证明 | Lean 覆盖范围 |
 |---|---|---|
+| 无限参考和离散 Bessel 权重 | [有限延拓与完整分类](two-run/bessel.md)。对 $t^i/(i!(a)_i),s^i/(i!(b)_i)$，相对于参考卷积的保持性等价于 $a=b\ge3/2$ 且 $s=t$。Poisson 参考允许不同尺度 | 全部。[`Patterns.Relative.global_iff_test`](Lean/Patterns/TiltInfinite.lean)、[`Patterns.Relative.bessel_single`](Lean/Patterns/BesselThreshold.lean)、[`Patterns.Relative.bessel_pair_iff`](Lean/Patterns/BesselPair.lean)、[`Patterns.Relative.quadratic_iff`](Lean/Patterns/BesselMixed.lean) |
 | 参考序列能否合并 | [单参数判别](two-run/tilts.md)。两向相邻比凸时，任意截断的最坏比值只需检验全区间等比权重。若输出参考取 $F*G$，无需凸性即有条件均值和卷积幂限制 | 全部。[`Patterns.Relative.universal_iff_test`](Lean/Patterns/TiltCriterion.lean)、[`Patterns.Relative.compatible_iff`](Lean/Patterns/TiltOutput.lean)、[`Patterns.Relative.Closed.powers`](Lean/Patterns/TiltPowers.lean) |
 | 一般卷积 | [逐系数不等式](two-run/convolution.md)。区间支撑、偏移非负、共同下界 $0\le c\le1$。卷积保留 $c$，偏移相加。归一化余量至少是输入余量的卷积 | 全部。[`Patterns.Conv.Bound.defect_test`](Lean/Patterns/ConvCoefficients.lean) 和 [`Patterns.Conv.Bound.convolve_bound`](Lean/Patterns/ConvSum.lean) |
 | 相邻两行的局部余量 | [双行估计](two-run/local-convolution.md)同时按总分 $k-1$ 与 $k+1$ 的拆分概率加权。两条长度 400 的 Fibonacci 串在 $k=3$ 得到下界 $0.9913597699\ldots$ | 两个输入的 [`Patterns.Conv.weighted_convolve`](Lean/Patterns/ConvLocal.lean)。文末任意条数的迭代为解析证明 |

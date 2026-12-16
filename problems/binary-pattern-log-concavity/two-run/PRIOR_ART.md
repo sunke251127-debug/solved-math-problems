@@ -128,3 +128,9 @@ $$
 [单参数判别](tilts.md)处理任意正的有限参考 $F,G,H$。问题来自 [Yu (2010) 式 (2.9)](https://arxiv.org/pdf/1010.2043#page=8)，其中输出参考取 $F*G$。对固定参考，普通对数凹和二项参考下的卷积封闭已有经典结果。等比权重上的极值化简也有直接来源。[Marsiglietti 与 Melbourne 的定理 3.1](https://arxiv.org/pdf/2004.12005#page=9)给出四函数方法，[推论 3.2](https://arxiv.org/pdf/2004.12005#page=10)应用于同一参考下的卷积。对两个输入分别使用该方法就可比较不同参考。等比乘数的正支撑允许是任意子区间，合并共同公比并不会消除这两个区间的选择。
 
 这里进一步证明，在两向相邻比凸性下，逐列最佳界只需用两个**完整区间**和一个正实参数检验。证明利用最大点两侧不同的端点变化，并控制解除严格凸性时整条正半轴上的误差。另由保持性推出条件均值线性和相反次数的卷积幂相等。线性回归到生成函数的换算是标准代数步骤。Lean 自行证明从取极值到解除截断的各步。检索同时涵盖 relative log-concavity、convolution、localization、log-affine sequences、convex adjacent ratios 和 conditional means。已核对资料中没有找到同一去截断定理。这里不声称绝对优先，也未把凸性假设说成必要条件。
+
+## 无限延拓与离散 Bessel 参考
+
+[分类定理](bessel.md)采用 $B_i(a,t)=t^i/(i!(a)_i)$。归一后的分布见 [Yuan 与 Kalbfleisch (2000)](https://www.ism.ac.jp/editsec/aism/52/438.html)。在 $z\ne1$ 时，文中的 $V_j(z)$ 可写成 $(1-z)^j$ 乘以在 $(1+z)/(1-z)$ 处取值的首一 Jacobi 多项式，参数均为 $a-1$。这一点可与 [NIST DLMF 18.5.8](https://dlmf.nist.gov/18.5.E8) 的二项和及[经典递推](https://dlmf.nist.gov/18.9#i)对照。单调递推系数与 Turán 不等式的联系见 [Krasikov 的推论 1](https://arxiv.org/pdf/1101.3204#page=9)及[对称情形的说明](https://arxiv.org/pdf/1101.3204#page=11)。非严格单调和临界常系数在本文直接用二阶行列式的递推处理。Poisson 边界是已知的超对数凹卷积封闭，参见 [Yu 的定理 2](https://arxiv.org/pdf/1010.2043#page=4)。
+
+补查词包括 discrete Bessel distribution、relative log-concavity、quadratic death rates、convolution closure、Jacobi、Gegenbauer、Turán 和 shifted factorials。需要区分权重对应的全区间等比检验与所有相对对数凹输入的保持性。已核对的资料没有给出同一有限延拓论证和双参考分类。本文的主张限于写明的参考和卷积命题，不把分布名称、正交多项式递推或传统 Turán 方法列作原创结果。

@@ -72,6 +72,7 @@ jobs:
           lake env lean LengthTest.lean
           lake env lean AvoidTest.lean
           lake env lean TiltTest.lean
+          lake env lean BesselTest.lean
 
       - name: Check the exact axiom dependencies
         run: |
@@ -464,5 +465,24 @@ jobs:
                Relative.Closed.split Relative.Closed.balance Relative.Closed.powers \
                Relative.Closed.same Relative.ones_base Relative.ones_row Relative.ones_curve \
                Relative.ones_test Relative.ones_miss
+            standard Relative.curve_iff Relative.rev_ratio Relative.ref_of_ratios \
+               Relative.ratio_inverse Relative.InfiniteRef.decreasing Relative.InfiniteRef.complete \
+               Relative.LogRow.clip Relative.Row.logRow Relative.geometric_row \
+               Relative.GlobalBound.test Relative.poly_agree Relative.global_iff_test \
+               Relative.positive_conv Relative.global_compatible_iff Relative.global_closed_iff \
+               Relative.bessel_pos Relative.bessel_step Relative.bessel_right Relative.bessel_left \
+               Relative.bessel_ref Relative.bweight_pos Relative.bweight_step Relative.bweight_one \
+               Relative.bessel_recurrence Relative.bmass_pos Relative.bmass_step Relative.jacobi_pos \
+               Relative.tilted_zero Relative.tilted_one Relative.tilted_recurrence \
+               Relative.bessel_tilt_iff Relative.jacobi_zero Relative.jacobi_succ \
+               Relative.jacobi_first Relative.jacobi_difference Relative.jacobi_mono \
+               Relative.turan_zero Relative.turan_next Relative.turan_pos Relative.bessel_closed \
+               Relative.jacobi_critical Relative.turan_critical Relative.turan_second \
+               Relative.bessel_witness Relative.bessel_iff Relative.bessel_single \
+               Relative.GlobalClosed.swap Relative.GlobalClosed.mean Relative.common_tilt \
+               Relative.law_pos Relative.law_first Relative.law_second Relative.law_third \
+               Relative.law_bessel Relative.law_self Relative.poisson_ref Relative.poisson_closed \
+               Relative.quadratic_rigidity Relative.quadratic_iff Relative.bweight_law \
+               Relative.bessel_pair_iff Relative.bessel_sequence_iff
           } > "$RUNNER_TEMP/expected-axioms.txt"
           diff -u "$RUNNER_TEMP/expected-axioms.txt" "$RUNNER_TEMP/axioms.txt"

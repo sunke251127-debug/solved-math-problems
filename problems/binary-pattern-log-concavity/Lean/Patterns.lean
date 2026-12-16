@@ -34,6 +34,7 @@ import Patterns.LengthFailure
 import Patterns.AvoidLiteral
 import Patterns.TiltPowers
 import Patterns.TiltNecessity
+import Patterns.BesselPair
 
 namespace Patterns
 
