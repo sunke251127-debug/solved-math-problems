@@ -71,6 +71,7 @@ jobs:
           lake env lean OpenTest.lean
           lake env lean LengthTest.lean
           lake env lean AvoidTest.lean
+          lake env lean TiltTest.lean
 
       - name: Check the exact axiom dependencies
         run: |
@@ -441,5 +442,27 @@ jobs:
                Weighted.Family.avoid_best Weighted.Family.avoid_sInf_formula \
                Weighted.Family.avoid_degree Weighted.Avoid.track_support \
                Weighted.Family.avoid_support Weighted.Family.avoid_interval Weighted.Family.avoid_lc
+            standard Relative.Row.inside Relative.Row.interval Relative.Row.adj Relative.of_adj \
+               Relative.Base.nn Relative.Base.weight Relative.Base.nonneg Relative.Base.interval \
+               Relative.mix_comm Relative.mix_nn Relative.mix_interval Relative.mix_pos_iff \
+               Relative.closed_rows Relative.continuous_mix Relative.Row.tip Relative.mix_tip \
+               Relative.normalize_split Relative.Hit.low Relative.Hit.high Relative.Hit.swap \
+               Relative.Universal.swap Relative.maximum Relative.variation Relative.Row.le_total \
+               Relative.select_flat Relative.Hit.slopes Relative.Hit.localize Relative.geometric \
+               Relative.max_geo Relative.mix_bump Relative.edge_variations Relative.edge_signs \
+               Relative.row_band Relative.Geo.band Relative.band_interval Relative.mix_mono \
+               Relative.Hit.raise Relative.Row.mul Relative.lower_edge Relative.rev_val \
+               Relative.rev_rev Relative.rev_mul Relative.Base.rev Relative.Row.rev Relative.Geo.rev \
+               Relative.mix_rev Relative.Universal.rev Relative.Hit.rev Relative.upper_edge \
+               Relative.central_support Relative.Geo.fill Relative.bands Relative.Universal.test \
+               Relative.strict_iff Relative.arch_rev Relative.Row.arch Relative.Ref.strict \
+               Relative.poly_nn Relative.Test.arch Relative.universal_iff_test \
+               Relative.universal_iff_bands Relative.Forward.strict Relative.ref_of_curves \
+               Relative.Base.conv Relative.quotient_iff Relative.compatible_iff_all \
+               Relative.Base.ratio_pos Relative.compatible_iff Relative.closed_iff \
+               Relative.Closed.swap Relative.split_sum Relative.Closed.affine Relative.split_top \
+               Relative.Closed.split Relative.Closed.balance Relative.Closed.powers \
+               Relative.Closed.same Relative.ones_base Relative.ones_row Relative.ones_curve \
+               Relative.ones_test Relative.ones_miss
           } > "$RUNNER_TEMP/expected-axioms.txt"
           diff -u "$RUNNER_TEMP/expected-axioms.txt" "$RUNNER_TEMP/axioms.txt"

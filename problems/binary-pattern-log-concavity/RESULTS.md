@@ -59,6 +59,7 @@ $$
 
 | 问题 | 数学结果与证明 | Lean 覆盖范围 |
 |---|---|---|
+| 参考序列能否合并 | [单参数判别](two-run/tilts.md)。两向相邻比凸时，任意截断的最坏比值只需检验全区间等比权重。若输出参考取 $F*G$，无需凸性即有条件均值和卷积幂限制 | 全部。[`Patterns.Relative.universal_iff_test`](Lean/Patterns/TiltCriterion.lean)、[`Patterns.Relative.compatible_iff`](Lean/Patterns/TiltOutput.lean)、[`Patterns.Relative.Closed.powers`](Lean/Patterns/TiltPowers.lean) |
 | 一般卷积 | [逐系数不等式](two-run/convolution.md)。区间支撑、偏移非负、共同下界 $0\le c\le1$。卷积保留 $c$，偏移相加。归一化余量至少是输入余量的卷积 | 全部。[`Patterns.Conv.Bound.defect_test`](Lean/Patterns/ConvCoefficients.lean) 和 [`Patterns.Conv.Bound.convolve_bound`](Lean/Patterns/ConvSum.lean) |
 | 相邻两行的局部余量 | [双行估计](two-run/local-convolution.md)同时按总分 $k-1$ 与 $k+1$ 的拆分概率加权。两条长度 400 的 Fibonacci 串在 $k=3$ 得到下界 $0.9913597699\ldots$ | 两个输入的 [`Patterns.Conv.weighted_convolve`](Lean/Patterns/ConvLocal.lean)。文末任意条数的迭代为解析证明 |
 | 归一化后卷积何时保留对数凹性 | [双端定理](two-run/power-convolution.md)。乘 $(i!)^\alpha((M-i)!)^\beta$ 的可行范围恰为 $[0,1]^2$。等幂对应除以二项式系数的幂 | [`Patterns.Conv.PairedLaw.convolve`](Lean/Patterns/ConvProfilePair.lean)、[`Patterns.Conv.powerClosed_iff`](Lean/Patterns/ConvPowerSharp.lean) 和 [`Patterns.Conv.binomial_convolution_iff`](Lean/Patterns/ConvPowerRange.lean) |

@@ -32,6 +32,8 @@ import Patterns.LengthSharp
 import Patterns.LengthDirection
 import Patterns.LengthFailure
 import Patterns.AvoidLiteral
+import Patterns.TiltPowers
+import Patterns.TiltNecessity
 
 namespace Patterns
 
