@@ -15,6 +15,8 @@ import Patterns.ConvDownUnit
 import Patterns.ConvPowerRange
 import Patterns.WeightedThreeRows
 import Patterns.WeightedMixtures
+import Patterns.SwitchStable
+import Patterns.ZeroMoving
 
 namespace Patterns
 

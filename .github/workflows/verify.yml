@@ -60,6 +60,7 @@ jobs:
           lake env lean DownwardTest.lean
           lake env lean LocalConvolutionTest.lean
           lake env lean WeightedThreeAllTest.lean
+          lake env lean SwitchTest.lean
 
       - name: Check the exact axiom dependencies
         run: |
@@ -251,5 +252,24 @@ jobs:
                Weighted.Family.weighted_three_reversal_iff Weighted.Family.weighted_three_row_iff
             standard Weighted.Family.words_nn Weighted.Family.weighted_three_interval \
                Conv.ScoredWord.controlled Conv.ScoredWord.combine Conv.ScoredWord.gap_gt
+            standard Weighted.Switch.pol_pos Weighted.Switch.compare_continuous \
+               Weighted.Switch.loss_strict Weighted.Switch.compare_strict \
+               Weighted.Switch.compare_decay Weighted.Switch.compare_tail Weighted.Switch.Root.unique \
+               Weighted.Switch.Root.sign Weighted.Switch.four_roots Weighted.Switch.root_location \
+               Weighted.Switch.Root.irrational Weighted.Family.effective_range \
+               Weighted.Family.descending_limit Weighted.Family.descending_difference \
+               Weighted.Family.descending_even Weighted.Family.descending_odd \
+               Weighted.Separation.step Weighted.Family.best_strict_two \
+               Weighted.Family.minimizing_iff Weighted.Family.minimizing_cases \
+               Weighted.Family.descending_default Weighted.Family.descending_switch \
+               Weighted.Family.descending_long Weighted.Family.descending_rational_ne \
+               Weighted.Family.descending_rational_unique Weighted.Family.weighted_three_extremizers \
+               Weighted.Family.degree_parity Weighted.Family.parity_minimizer \
+               Weighted.Family.eventual_winner Weighted.Family.descending_eventual \
+               Weighted.Avoid.Fits.add Weighted.Avoid.binomial Weighted.Avoid.Fits.bounds \
+               EdgePath.Law.zero_row Weighted.Family.zero_counts Weighted.Family.zero_support \
+               Weighted.Family.weighted_three_zero_bounds Weighted.Family.regular_iff \
+               Weighted.Family.weighted_three_zero_limit Weighted.Family.weighted_three_zero_best \
+               Weighted.Family.weighted_three_zero_moving
           } > "$RUNNER_TEMP/expected-axioms.txt"
           diff -u "$RUNNER_TEMP/expected-axioms.txt" "$RUNNER_TEMP/axioms.txt"
