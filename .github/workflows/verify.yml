@@ -66,6 +66,7 @@ jobs:
           lake env lean FibRowTest.lean
           lake env lean LongRowTest.lean
           lake env lean RunLongTest.lean
+          lake env lean FirstTest.lean
 
       - name: Check the exact axiom dependencies
         run: |
@@ -337,5 +338,20 @@ jobs:
                Weighted.Family.shifts Weighted.Family.process_size Weighted.Family.factorization \
                Weighted.Family.slopeFactor_pos Weighted.Family.slopeFactor_eq \
                Weighted.Family.gain_lower Weighted.Family.long_correction Weighted.Family.long_rate
+            standard Weighted.First.low_words Weighted.First.s1 Weighted.First.s2 Weighted.First.s3 \
+               Weighted.First.s4 Weighted.First.s5 Weighted.First.t0 Weighted.First.t1 \
+               Weighted.First.t2 Weighted.First.t3 Weighted.First.up_short Weighted.First.up_one \
+               Weighted.First.up_band Weighted.First.up_two Weighted.First.up_second_band \
+               Weighted.First.up_long Weighted.First.base_short Weighted.First.base_one \
+               Weighted.First.base_band Weighted.First.base_tail Weighted.First.down_short \
+               Weighted.First.down_one Weighted.First.down_band Weighted.First.down_tail \
+               Weighted.First.dual_short Weighted.First.dual_one Weighted.First.dual_band \
+               Weighted.First.dual_tail Weighted.First.middle_zero Weighted.First.middle_one \
+               Weighted.First.right_sign Weighted.First.full_sign Weighted.First.up_det \
+               Weighted.First.down_det Weighted.First.base_det Weighted.First.dual_det \
+               Weighted.First.positive Weighted.Family.first_bound Weighted.Family.first_sInf \
+               TwoRun.first_column_bound TwoRun.remaining_after_first_iff Weighted.Family.first_floor \
+               Weighted.Family.first_third Weighted.Family.first_third_sInf \
+               Weighted.Family.first_reversal_iff
           } > "$RUNNER_TEMP/expected-axioms.txt"
           diff -u "$RUNNER_TEMP/expected-axioms.txt" "$RUNNER_TEMP/axioms.txt"

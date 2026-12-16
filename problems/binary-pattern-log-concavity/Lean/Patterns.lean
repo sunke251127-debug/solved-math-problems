@@ -23,6 +23,8 @@ import Patterns.FibTrace
 import Patterns.LongJumps
 import Patterns.RunOriginal
 import Patterns.RunRate
+import Patterns.FirstClass
+import Patterns.FirstOriginal
 
 namespace Patterns
 
