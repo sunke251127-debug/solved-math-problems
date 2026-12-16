@@ -89,6 +89,8 @@ All names below are under `Patterns.TwoRun`. The function `count a b n k` uses t
 
 **Score one in Lean.** The [full first-column theorem](first-score.md) covers every length, split and real weight in $[0,1]$. The [infimum over the four orientations together](../Lean/Patterns/FirstClass.lean), allowing any extra length of at least four, is $1/3$ on the original scale. The pair $10,1100$ at unit weight approaches it. All negative first minors are classified, including zero-padded rows.
 
+**All word lengths when the extra pattern is forbidden.** The [weight-zero theorem](avoidance.md) gives the exact support, a finite correction and every sharp cutoff in all four orientations. The proof identifies the three adjacent counts with products of positive-length factors. It uses [the mixed composition inequality](compositions.md) and accounts for the first-column boundary separately. The [support](../Lean/Patterns/AvoidLiteral.lean), [finite inequality](../Lean/Patterns/AvoidBridge.lean) and [infima](../Lean/Patterns/AvoidFormula.lean) are all formalized.
+
 **Long rows in Lean.** For $p\ge2$, [the coupled walk](long-walk.md) proves the strict finite bound and the exact infimum for all four orientations and every real weight in $[0,1]$ when $N\ge2ps(s+1)$. Here $s=k$ except in type IV, where $s=k+1$. Take $N=n-1$ in I and II, $N=n$ in III and IV. See [the finite comparison](../Lean/Patterns/RunLong.lean), [the theorem from literal words](../Lean/Patterns/RunFamily.lean), and [the original unweighted specialization](../Lean/Patterns/RunOriginal.lean). A [finite correction and exact first-order limit](../Lean/Patterns/RunRate.lean) give the speed of convergence. For the first score of $10,0011$ at unit weight the gap is $47/49+1311/(343n)+o(1/n)$.
 
 **Open Lean obligation.** [remaining_after_first_iff](../Lean/Patterns/FirstOriginal.lean) reduces the original finite column bound to the following integer inequality for $p\ge2$, $k\ge2$, $\max(p+2,2k+3)\le n\le 2pk(k+1)$, with $b_k$ given by [coeff](../Lean/Patterns/TwoRunWeights.lean) at fixed $p,n$.
@@ -133,6 +135,7 @@ lake env lean FirstTest.lean
 lake env lean WindowTest.lean
 lake env lean OpenTest.lean
 lake env lean LengthTest.lean
+lake env lean AvoidTest.lean
 lake env lean CutoffTest.lean
 lake env lean Audit.lean
 ```

@@ -70,6 +70,7 @@ jobs:
           lake env lean WindowTest.lean
           lake env lean OpenTest.lean
           lake env lean LengthTest.lean
+          lake env lean AvoidTest.lean
 
       - name: Check the exact axiom dependencies
         run: |
@@ -425,5 +426,20 @@ jobs:
                Length.Kernel.grid_tp Length.Kernel.rectangle Length.Kernel.line Length.linear_kernel \
                Length.parts_double Length.linear_formula Length.linear_normalized \
                Length.linear_failure Length.directions_iff
+            standard Weighted.Avoid.step_kernel Weighted.Avoid.step_value Weighted.Avoid.edge_value \
+               Weighted.Avoid.edge_zero Weighted.Avoid.edge_kernel Weighted.Avoid.unit_edge \
+               Weighted.Avoid.edge_step Weighted.Avoid.unit_step_order Weighted.Avoid.step_dominated \
+               Weighted.Avoid.start Weighted.Avoid.unrestricted Weighted.Avoid.restricted \
+               Weighted.Avoid.advance_step Weighted.Avoid.track_zero Weighted.Avoid.track_succ \
+               Weighted.Avoid.track_one Weighted.Avoid.initial Weighted.Avoid.track_step \
+               Weighted.Avoid.zero_factors Weighted.Avoid.factors Weighted.Avoid.track_bound \
+               Weighted.Family.track_words Weighted.Family.avoid_cross Weighted.Family.slope_identity \
+               Weighted.Family.gap_margin Weighted.Family.finite_column \
+               Weighted.Family.avoid_column_bound Weighted.Family.avoid_cutoff_bound \
+               Weighted.Family.avoid_uniform_iff Weighted.Family.avoid_sInf \
+               Weighted.Family.avoid_after_first Weighted.Family.avoid_gamma \
+               Weighted.Family.avoid_best Weighted.Family.avoid_sInf_formula \
+               Weighted.Family.avoid_degree Weighted.Avoid.track_support \
+               Weighted.Family.avoid_support Weighted.Family.avoid_interval Weighted.Family.avoid_lc
           } > "$RUNNER_TEMP/expected-axioms.txt"
           diff -u "$RUNNER_TEMP/expected-axioms.txt" "$RUNNER_TEMP/axioms.txt"

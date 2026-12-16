@@ -31,6 +31,7 @@ import Patterns.OpenExample
 import Patterns.LengthSharp
 import Patterns.LengthDirection
 import Patterns.LengthFailure
+import Patterns.AvoidLiteral
 
 namespace Patterns
 
