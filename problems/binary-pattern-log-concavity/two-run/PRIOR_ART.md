@@ -90,3 +90,11 @@ $$
 本目录[另行证明](sums-critical.md)相邻三项行列式的符号、临界条件 $4z>3p^2$ 在二进制串模型中的作用、各奇数列的临界权重，以及第 7、9 列在所有有限长度上的转折。[固定组合](sums-fixed.md)将各符号项按指数绝对值合并，并用有限长度的方差损失确定唯一转折。[条数不限时的最优性](sums-even.md)还要证明，接近最优且低于 1 的组合在同均值替换后至多保留两个大分量。此步不能直接由二项卷积的闭式得到。
 
 补查涉及 Fibonacci-type binomial convolution、Turán inequalities、Lucas numbers、ultra log-concavity、binary words、连续模式组合和具体转折长度。已核对的材料中未见这些有限长度转折或任意条数下的同一优化结论。此判断仅限上面列出的检索范围。
+
+## 固定行的最小列和临界权重
+
+[Flajolet 与 Sedgewick 的《Analytic Combinatorics》第八章](https://sedgewick.io/books/analytic-combinatorics/)介绍鞍点法。[Hwang 的局部大偏差定理](https://doi.org/10.1214/aoap/1027961038)处理组合分布的局部渐近。[固定列的既有工作](https://github.com/FlareZ123/sniper/blob/3d562aaa807a0b89c119c58796b32be65540994b/problems/erz-big-descents/im-results/exceptional-lc-agent4.md#lower-edge)已给出了原 Fibonacci 行的左端渐近。鞍点展开、用几何级数证明无理旋转的均匀分布、判别式消元和不可约性检验本身都是通用方法。
+
+本目录[固定行的选列问题](row-profile.md)要求在分数随长度增长时比较局部比值。为此[一致估计](row-saddle.md)在两个端点分别保留指数小的交替项和固定右边距的首项。由同一个有理函数的导数得到四个方向共用的 14 次临界权重，并在[有限阈值的二阶项](row-critical.md)保留到最近整数的距离。这一步影响可出现反向上升的全部间隔。另有 [IV 型五个小截断](switches-finite.md)的首次换列和单调阈值，所比较的是指定的两列。
+
+检索覆盖原问题及二进制模式重叠计数、triangular arrays、局部比值、加权对数凹、saddle point、近似临界数值和已知排列编码。在核对的材料中没有找到相同的选列规则和临界公式。检索不能排除其他命名或等价表述下的先行结果。

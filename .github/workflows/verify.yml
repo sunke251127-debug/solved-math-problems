@@ -62,6 +62,7 @@ jobs:
           lake env lean WeightedThreeAllTest.lean
           lake env lean SwitchTest.lean
           lake env lean IVSwitchTest.lean
+          lake env lean FiniteRowTest.lean
 
       - name: Check the exact axiom dependencies
         run: |
@@ -283,5 +284,8 @@ jobs:
                Weighted.Down.even_tail Weighted.Down.unit_odd Weighted.Down.unit_winner \
                EdgePath.Law.odd_amplified EdgePath.Law.odd_slack_large \
                Weighted.Family.weighted_three_correction
+            standard Weighted.FiniteRow.score_eq Weighted.FiniteRow.winner \
+               Weighted.FiniteRow.jump_up10 Weighted.FiniteRow.jump_down01 \
+               Weighted.FiniteRow.jump_up01 Weighted.FiniteRow.jump_down10
           } > "$RUNNER_TEMP/expected-axioms.txt"
           diff -u "$RUNNER_TEMP/expected-axioms.txt" "$RUNNER_TEMP/axioms.txt"

@@ -108,6 +108,8 @@ $$
 |---|---|
 | 原问题 $10,011$ | [Lean 全部截断和最优性](../Lean/Patterns/CutoffOptimal.lean)，含 [偶数列加强界](../Lean/Patterns/EvenLimitBound.lean)及[第一列的完整变号](../Lean/Patterns/SharpWitness.lean) |
 | 四个方向，任意两段长度，$0\le z\le1$ | [Lean 字面计数、固定列首项、极限和对更大常数的排除](../Lean/Patterns/WeightedFamily.lean)。完整有限界使用[整数证书](weighted-kernel.md) |
+| 最小列能离截断多远 | [固定行四候选定理](row-profile.md)。八组长度三模式共用一个 14 次临界权重，低于它可跳过线性多个分数，恰在临界处可跳过平方根多个分数。一般结论是解析渐近，另有 [Lean 整行见证](../Lean/Patterns/TiltJumps.lean) |
+| 临界值随长度如何变化 | [有限行的二阶漂移](row-critical.md)。给出取整波动的极限分布、阈值上升的自然密度和所有可能反复上升的间隔 |
 | 固定串长何时换列 | [五种有限行换列](switches-finite.md)，单位权重首次换列在 9、18、62、2308 和 68，临界权重的二阶展开及有理数精确算法 |
 | 最坏列会随权重变化吗 | [四个无理临界值](switches.md)，任意模式长度的严格选列规则，额外长度三的极小序列充要条件和零权重移动列 |
 | 四个方向，额外长度三，$0\le z\le1$ | [Lean 全部八组的严格逐列界和任意截断下确界](../Lean/Patterns/WeightedThreeAll.lean)，[首个普通对数凹反例的精确取整](weighted-three.md) |
@@ -149,4 +151,4 @@ lake env lean DownwardTest.lean
 lake env lean LocalConvolutionTest.lean
 ~~~
 
-[持续集成](../../../.github/workflows/verify.yml)逐项核对 615 条 Lean 声明的公理依赖。整数验证和 Lean 公理审计分别执行。
+[持续集成](../../../.github/workflows/verify.yml)逐项核对 621 条 Lean 声明的公理依赖。整数验证和 Lean 公理审计分别执行。

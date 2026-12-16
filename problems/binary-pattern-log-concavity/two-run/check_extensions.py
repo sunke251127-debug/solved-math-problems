@@ -12,6 +12,7 @@ if __name__ == "__main__":
     for script in ("check_index.py", "verify_transition.py", "exact_transition.py", "verify_kernel.py",
                    "verify_weighted_transition.py", "verify_families.py", "verify_weighted_three.py",
                    "verify_switches.py", "verify_switch_finite.py",
+                   "verify_row_profile.py", "verify_row_degree.py",
                    "verify_run_equivalence.py", "verify_fixed_column.py", "verify_edge.py",
                    "verify_bulk.py", "verify_convolution.py", "verify_local_convolution.py",
                    "verify_sums.py", "verify_sum_expansion.py",

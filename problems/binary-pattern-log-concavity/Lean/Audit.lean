@@ -624,3 +624,9 @@ import Patterns
 #print axioms Patterns.EdgePath.Law.odd_amplified
 #print axioms Patterns.EdgePath.Law.odd_slack_large
 #print axioms Patterns.Weighted.Family.weighted_three_correction
+#print axioms Patterns.Weighted.FiniteRow.score_eq
+#print axioms Patterns.Weighted.FiniteRow.winner
+#print axioms Patterns.Weighted.FiniteRow.jump_up10
+#print axioms Patterns.Weighted.FiniteRow.jump_down01
+#print axioms Patterns.Weighted.FiniteRow.jump_up01
+#print axioms Patterns.Weighted.FiniteRow.jump_down10

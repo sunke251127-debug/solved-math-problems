@@ -18,6 +18,7 @@ import Patterns.WeightedMixtures
 import Patterns.SwitchStable
 import Patterns.ZeroMoving
 import Patterns.IVGlobal
+import Patterns.TiltJumps
 
 namespace Patterns
 
