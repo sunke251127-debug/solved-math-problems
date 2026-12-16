@@ -30,6 +30,12 @@ The [Chinese overview](overview.zh-CN.md) collects the precise domains and the v
 * [All-length classification](chains-uniform.md). Start with run thresholds $(1,1)$ and raise either coordinate by one at each successive step. At unit weight, $(k+e)!\,b_{n,k}$ is strictly log-concave for every $n$ exactly when the total number of patterns $q$ is 1 or at least 4. Here $e=1$ for $10$ with downward extras and $e=0$ otherwise. For $q\ge4$, every positive cutoff $K$ has sharp infimum $(K+1)/(K+1+e)$ for $G$. The proof covers [four to eight patterns](chains-finite.md) and [all larger chains](chains-bounds.md). In particular it classifies the sum of the lengths of zero runs, each capped at $q$, in fair coin tosses. For [fixed positive weights up to 1](chains.md) the longer-chain result holds for all sufficiently large lengths.
 * For arbitrary finite sets of patterns, [the middle-column criterion](bulk-laws.md) decides eventual strict log-concavity with full support on each closed subinterval of the open density range. At unit weights it reduces to a finite polynomial divisibility test. It does not address the two edges. For example, $10,001,011$ passes the middle-column test and fails ordinary log-concavity at $k=1$ for every $n\ge5$.
 
+## Weighted compositions
+
+The [composition theorem](compositions.md) is independent of the alphabet. For log-concave part weights with interval support, divide the weight of all ordered decompositions of $n$ into $s$ positive parts by $\binom{n-1}{s-1}$. The average is log-concave along every arithmetic progression with step $(u,v)$ in part count and total length, for all such weights, exactly when $v\le u$ for $u>0$. Beyond that range the single weight law $m_i=i$ reverses the inequality at $(u,v),(2u,2v),(3u,3v)$.
+
+The [rectangle inequality](../Lean/Patterns/LengthRectangle.lean), [slope classification](../Lean/Patterns/LengthDirection.lean), [minimum-part equality criterion](../Lean/Patterns/LengthSharp.lean), [tail characterization](../Lean/Patterns/LengthCharacter.lean) and [different boundary factors](../Lean/Patterns/LengthPower.lean) are proved in Lean. Run [the exact checks](verify_compositions.py) for an independent comparison.
+
 ## Independent words
 
 A [coefficientwise convolution theorem](convolution.md) with a [Lean proof](convolution-lean.md) gives a way to combine different models. If both score rows have $(k+s+1)(1-R_k)\ge c$, with their own nonnegative offsets $s$ and a common $0\le c\le1$, their independent sum has the same bound with offsets added. Here $R_k$ is the ratio of the product of the two neighboring coefficients to the square of the central coefficient. The normalized difference in the output inequality dominates the convolution of the input differences. This includes truncating each input before adding the scores. For any fixed positive number of independent Fibonacci words, the [literal tuple theorem](../Lean/Patterns/ConvFibonacci.lean) gives sharp constant $8/9$ when all scores are allowed.
@@ -126,6 +132,7 @@ lake env lean RunLongTest.lean
 lake env lean FirstTest.lean
 lake env lean WindowTest.lean
 lake env lean OpenTest.lean
+lake env lean LengthTest.lean
 lake env lean CutoffTest.lean
 lake env lean Audit.lean
 ```

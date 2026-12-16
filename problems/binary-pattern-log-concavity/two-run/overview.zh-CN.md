@@ -102,11 +102,22 @@ $$
 3. 当 $k/n$ 与支撑两端保持正距离时会怎样？[中间列判据](bulk-laws.md)用一次多项式整除检验决定单位权重下最终是否无空列且严格对数凹。对长度 2、3 的全部 4,095 个非空集合，有 3,850 组通过，178 组有中间列使 $G\to-\infty$，12 组缺失余数类，55 组得分宽度有界。
 4. 中间列通过后，仍需补两端和所有较短的行。不能用有限样本代替这一步。
 
+### 把总长度也当作变量
+
+[加权有序拆分](compositions.md)给出一个适用于多种边界条件的工具。把 $n$ 拆成 $s$ 个正整数，分别赋权再相乘。每段的长度权重对数凹且支撑无空档时，全部拆分的平均权重 $A_s(n)$ 满足
+
+$$
+ A_s(n) A_{s+2u}(n+2v) \le A_{s+u}(n+v)^2\qquad (u\ge1,\ v\le u).
+$$
+
+三个位置都要能拆成正整数。若 $v>u$，同一个权重 $m_i=i$ 就在 $(s,n)=(u,v)$ 给出严格反例。固定总长还可精确刻画等号，任意最短段长下都成立。
+
 ## 6. 哪些结论已经通过 Lean
 
 | 范围 | 已完成的证明 |
 |---|---|
 | 原问题 $10,011$ | [Lean 全部截断和最优性](../Lean/Patterns/CutoffOptimal.lean)，含 [偶数列加强界](../Lean/Patterns/EvenLimitBound.lean)及[第一列的完整变号](../Lean/Patterns/SharpWitness.lean) |
+| 加权有序拆分 | [斜率的充要条件](../Lean/Patterns/LengthDirection.lean)、[最短段长的等号条件](../Lean/Patterns/LengthSharp.lean)、[尾序列判别](../Lean/Patterns/LengthCharacter.lean)均已完成 |
 | IV 型允许无限多种额外长度 | [三条临界线与最坏长度的取整](open-length.md)。单位权重、最短额外长度为 4、截断 2 时最坏长度的主项为 $(4n)^{1/5}$。Lean 验证[阈值](../Lean/Patterns/OpenThreshold.lean)和[取整反例](../Lean/Patterns/OpenExample.lean)等，逐行最优长度渐近为解析证明 |
 | 模式长度和权重都允许变化 | [区间最优常数](parameter-window.md)只查一至两个参数点。Lean 证明[选择规则](../Lean/Patterns/WindowMinimum.lean)与[字面串逼近](../Lean/Patterns/WindowWords.lean)，一般有限下界沿用下行的证明范围 |
 | 四个方向，任意两段长度，$0\le z\le1$ | [Lean 字面计数、固定列首项、极限和对更大常数的排除](../Lean/Patterns/WeightedFamily.lean)。[长串](long-walk.md)在 $p\ge2,\ N\ge2ps(s+1)$ 时已有 [Lean 严格界和精确下确界](../Lean/Patterns/RunFamily.lean)以及[有限修正和一阶收敛速度](../Lean/Patterns/RunRate.lean)。[第一列](first-score.md)已在 Lean 中证明到任意串长，$p\ge2$ 时跨四方向的共同下确界为 $1/3$。其余一般有限界使用[整数证书](weighted-kernel.md) |
@@ -147,6 +158,7 @@ cd ../Lean
 lake build
 lake env lean Audit.lean
 lake env lean CutoffTest.lean
+lake env lean LengthTest.lean
 lake env lean TwoRunTest.lean
 lake env lean WeightedTest.lean
 lake env lean NestedTest.lean
@@ -162,4 +174,4 @@ lake env lean LongRowTest.lean
 lake env lean RunLongTest.lean
 ~~~
 
-[持续集成](../../../.github/workflows/verify.yml)逐项核对 860 条 Lean 声明的公理依赖。整数验证和 Lean 公理审计分别执行。
+[持续集成](../../../.github/workflows/verify.yml)逐项核对 961 条 Lean 声明的公理依赖。整数验证和 Lean 公理审计分别执行。

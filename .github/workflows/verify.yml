@@ -69,6 +69,7 @@ jobs:
           lake env lean FirstTest.lean
           lake env lean WindowTest.lean
           lake env lean OpenTest.lean
+          lake env lean LengthTest.lean
 
       - name: Check the exact axiom dependencies
         run: |
@@ -393,5 +394,36 @@ jobs:
                Weighted.Switch.Band.words_sInf Weighted.Switch.Band.later Weighted.Switch.Band.capped \
                Weighted.Switch.Band.escape Weighted.LongRow.first_three Weighted.LongRow.sweep_strict \
                Weighted.LongRow.rounding_example
+            standard Length.comm Length.assoc Length.swap Length.moment_product Length.add_left \
+               Length.add_right Length.Kernel.between Length.Kernel.translate Length.Precedes.product \
+               Length.Precedes.product_strict Length.Kernel.to_delay Length.delay_product \
+               Length.Kernel.product Length.Kernel.start Length.Precedes.cross Length.reserve_product \
+               Length.Precedes.split_step Length.Precedes.split Length.Precedes.mean \
+               Length.Factors.single Length.Factors.self Length.Factors.product \
+               Length.Factors.inserted_mean Length.Factors.surplus Length.Factors.average \
+               Length.Factors.cross_bound Length.Factors.power_bound Length.Factors.strict \
+               Length.parts_one Length.parts_two Length.Kernel.factors Length.Kernel.parts_bound \
+               Length.unit_kernel Length.unit_step Length.unit_choose Length.unit_formula \
+               Length.unit_sharp Length.Kernel.ultra Length.advance_product Length.scale_product \
+               Length.power_rules Length.Kernel.marked Length.normalized_nn Length.normalized_pos \
+               Length.parts_scale Length.reserve_scale Length.Kernel.tp Length.Kernel.length \
+               Length.Kernel.normalized_between Length.Kernel.span Length.Kernel.diagonal \
+               Length.Kernel.delayed Length.Kernel.delay_parts Length.Kernel.remove_minimum \
+               Length.delay_unit Length.Kernel.minimum_ultra Length.Kernel.extend_one \
+               Length.Kernel.parts_interval Length.Kernel.bottom Length.Kernel.down \
+               Length.Kernel.next Length.Kernel.bend_one Length.Kernel.bend \
+               Length.Kernel.strict_cross Length.Kernel.parts_strict Length.GeometricThrough.single \
+               Length.GeometricThrough.evaluate Length.GeometricThrough.normalized \
+               Length.GeometricThrough.equality Length.Kernel.parts_equality_iff \
+               Length.Kernel.ultra_equality_iff Length.Kernel.strict_tp Length.Kernel.strict_diagonal \
+               Length.Kernel.diagonal_equality_iff Length.Kernel.minimum_equality_iff
+            standard Length.kernel_of_adjacent Length.Kernel.tail Length.four_iff \
+               Length.kernel_iff_four Length.Kernel.ultra_rows Length.kernel_iff_tails \
+               Length.Kernel.rise Length.Kernel.rise_power Length.Kernel.rising_cross \
+               Length.choose_step Length.Kernel.fixed_excess Length.capped_kernel Length.capped_pair \
+               Length.rising_failure Length.grid_nn Length.grid_pos Length.Kernel.filled \
+               Length.Kernel.grid_tp Length.Kernel.rectangle Length.Kernel.line Length.linear_kernel \
+               Length.parts_double Length.linear_formula Length.linear_normalized \
+               Length.linear_failure Length.directions_iff
           } > "$RUNNER_TEMP/expected-axioms.txt"
           diff -u "$RUNNER_TEMP/expected-axioms.txt" "$RUNNER_TEMP/axioms.txt"

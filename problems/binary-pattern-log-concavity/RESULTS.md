@@ -42,6 +42,16 @@ $$
 | 全部 $q$，单位权重 | [全长分类](two-run/chains-uniform.md)。每一行的 $G^{(s)}>1$ 当且仅当 $q=1$ 或 $q\ge4$。$q\ge4$ 时 $\inf G=(K+1)/(K+1+s)$ | [`Patterns.Nested.Chain.plain_sInf`](Lean/Patterns/NestedBase.lean) 处理 $q=1$，[`Patterns.Nested.Chain.strict_requires_length`](Lean/Patterns/NestedReduction.lean) 排除 $q=2,3$。$q\ge4$ 的全长严格界用解析证明 |
 | 任意有限模式集合 | [等价替换](two-run/equivalence.md)、[固定列算法](two-run/fixed-column.md)（对零分图有条件）、[中间密度判据](two-run/bulk-laws.md) | 解析与[穷举检查](two-run/verify_bulk.py)。中间密度判据不覆盖两端或所有短行 |
 
+## 按段数计数的有序拆分
+
+设总长为 $n$，段数为 $s$，正整数段长的非负权重对数凹且正支撑无空档。把有序拆分的权重和除以 $\binom{n-1}{s-1}$，得到平均权重。[定理与证明](two-run/compositions.md)也适用于无限支撑。
+
+| 问题 | 结论 | 验证范围 |
+|---|---|---|
+| 段数每次增加 $u$，总长度增加 $v$ | 对全部权重都对数凹当且仅当 $v\le u$。越界统一取 $m_i=i$ | 完整 Lean。[正向矩形比较](Lean/Patterns/LengthRectangle.lean)，非负步长 [`Patterns.Length.directions_iff`](Lean/Patterns/LengthDirection.lean) |
+| 按段数的最佳参照数及等号 | 每段至少长 $d+1$，参照数为 $\binom{n-ds-1}{s-1}$。正中项取等号要求可见的权重成等比数列 | 完整 Lean。[`Patterns.Length.Kernel.minimum_ultra`](Lean/Patterns/LengthMinimum.lean) 和 [`Patterns.Length.Kernel.minimum_equality_iff`](Lean/Patterns/LengthSharp.lean) |
+| 反向判别 | 每个尾序列均满足段数超对数凹性且支撑无空档，等价于原段长权重对数凹且支撑无空档 | 完整 Lean。[`Patterns.Length.kernel_iff_tails`](Lean/Patterns/LengthCharacter.lean) |
+
 ## 独立计分再相加
 
 各串内部计分，串间没有跨界命中。卷积定理还适用于与二进制串无关的非负序列。

@@ -28,6 +28,9 @@ import Patterns.FirstOriginal
 import Patterns.WindowAll
 import Patterns.OpenEscape
 import Patterns.OpenExample
+import Patterns.LengthSharp
+import Patterns.LengthDirection
+import Patterns.LengthFailure
 
 namespace Patterns
 
