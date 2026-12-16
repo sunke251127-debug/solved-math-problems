@@ -135,6 +135,7 @@ $$
 | 固定串长何时换列 | [五种有限行换列](switches-finite.md)，单位权重首次换列在 9、18、62、2308 和 68，临界权重的二阶展开及有理数精确算法 |
 | 最坏列会随权重变化吗 | [四个无理临界值](switches.md)，任意模式长度的严格选列规则，额外长度三的极小序列充要条件和零权重移动列 |
 | 四个方向，额外长度三，$0\le z\le1$ | [Lean 全部八组的严格逐列界和任意截断下确界](../Lean/Patterns/WeightedThreeAll.lean)，[首个普通对数凹反例的精确取整](weighted-three.md) |
+| 四个方向，额外长度四，$0\le z\le1$ | [12 组的有限严格界与任意截断](weighted-four.md)，[两种缩放的下确界](../Lean/Patterns/FourFamily.lean)，[固定权重下的共同最佳常数与 20 组反转判据](../Lean/Patterns/FourClass.lean) |
 | $10,001,011$ | [Lean 证明第一列失效当且仅当 $n\ge5$，并且下无界](../Lean/Patterns/Multiple.lean) |
 | [任意嵌套阈值](nested-lean.md) | [联合等分布](../Lean/Patterns/NestedTransfer.lean)。至少两个额外模式时，允许长度跳级，[固定列极限及排除更大的常数](../Lean/Patterns/NestedLimit.lean) |
 | 逐级链 | [精确支撑](../Lean/Patterns/NestedSupport.lean)、[截断零游程等价](../Lean/Patterns/CappedRuns.lean)、[单模式全部截断](../Lean/Patterns/NestedBase.lean)、[两、三模式的八个反例和三模式的最小位置取值](../Lean/Patterns/NestedEval.lean) |
@@ -173,6 +174,7 @@ lake env lean AvoidTest.lean
 lake env lean TiltTest.lean
 lake env lean BesselTest.lean
 lake env lean ParityTest.lean
+lake env lean FourTest.lean
 lake env lean TwoRunTest.lean
 lake env lean WeightedTest.lean
 lake env lean NestedTest.lean
@@ -188,4 +190,4 @@ lake env lean LongRowTest.lean
 lake env lean RunLongTest.lean
 ~~~
 
-[持续集成](../../../.github/workflows/verify.yml)逐项核对 1,242 条 Lean 声明的公理依赖。整数验证和 Lean 公理审计分别执行。
+[持续集成](../../../.github/workflows/verify.yml)逐项核对 1,401 条 Lean 声明的公理依赖。整数验证和 Lean 公理审计分别执行。

@@ -142,3 +142,9 @@ $$
 大截断出现的方程 $y\tanh(y/2)=2$ 在其他问题里已知。例如 [Reeb 与 Wolf，注 9](https://arxiv.org/pdf/1304.0036#page=8) 的方程取维数 2，再令 $r=(1+e^y)^{-1}$ 就得到它。本文使用的是这一根在两条串的最坏长度比及最优常数一阶项中的具体系数。
 
 另查了 even/odd binomial coefficients、independent binary words、crossings、number of runs、convolution、ultra log-concavity、Turán 和 parity sections。已核对资料中未见同时给出对两个自由串长的逐列精确上确界、任意总分截断的严格递增性、所有逼近序列的充要条件及其大截断系数的同一结论。这个范围的核对不能证明绝对首创。
+
+## 四位额外模式的复根与系数比较
+
+复根谱满足 Newton 不等式的条件已有专门研究。Johnson、Marijuán 与 Pisonero 研究了 [Newton 谱](https://doi.org/10.1016/j.laa.2009.01.019)，还讨论了[添加实数或共轭对及平移的影响](https://doi.org/10.1016/j.laa.2010.06.009)。将一个二次因子按三阶归一化，可视为给相应的两个参数再添一个零。不同阶超对数凹列在卷积下的封闭性也有既有来源，见[卷积文献对照](convolution.md)。
+
+[本题的四位证明](weighted-four.md)用递推式和根的实部总和控制每一对共轭根，由此得到整行的具体阶数 $N-2r+\lfloor3(r+\epsilon)/2\rfloor$。再由三个同时保持的系数序关系和前三项平均值控制有限长度的 Cassini 修正。查了二进制串中 $10,0011$ 的重叠计数、带权游程、Pell 递推、共轭根与有限阶 Newton 不等式。在核对的来源中未见同一组 12 个模式、全部实权重、任意截断和两种缩放的严格有限界及其精确最优值。这个判断局限于已查资料。

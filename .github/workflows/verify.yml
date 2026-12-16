@@ -74,6 +74,7 @@ jobs:
           lake env lean TiltTest.lean
           lake env lean BesselTest.lean
           lake env lean ParityTest.lean
+          lake env lean FourTest.lean
 
       - name: Check the exact axiom dependencies
         run: |
@@ -510,5 +511,48 @@ jobs:
                Parity.trial_limit Parity.trial_scaled Parity.trial_equation Parity.peak_scaled \
                Parity.peak_limit Parity.short_ratio_limit Parity.penalty_identity \
                Parity.penalty_scaled Parity.bound_scaled Parity.bound_limit Parity.short_scaled
+            standard Four.Good.mul Four.Good.one Four.Good.raise Four.Good.pow Four.linear_coeff \
+               Four.quadratic_coeff Four.Good.linear Four.Good.quadratic Four.Good.binomial \
+               Four.factor_real Four.factor_pair Four.box_good Four.root_certificate \
+               Four.Law.real_poly Four.Law.roots_right Four.Law.monic_degree Four.Law.trace \
+               Four.Law.roots_card Four.Law.roots_conj Four.Law.roots_trace Four.Law.root_eval \
+               Four.Law.good_G Four.Active.shifted Four.Active.plus Four.Active.blended Four.chain \
+               Four.shifts Four.earlier Four.later Four.refl Four.aux_eq Four.advance_eq \
+               Four.advance_full Four.Coupled.next Four.Law.active Four.Law.tile_nn Four.Law.off \
+               Four.Law.tile_pos Four.adjacent Four.Law.compare_tile Four.Law.compare_shift \
+               Four.Law.coupled Four.Law.tile_minor Four.Law.value_nn Four.Law.widen Four.Law.extend \
+               Four.Law.value_zero Four.Law.value_one Four.Law.value_step Four.Law.value_minor \
+               Four.Law.ordered_up Four.Law.defect_step Four.Law.defect_zero Four.Law.defect_one \
+               Four.Law.defect_even Four.Law.defect_odd Four.Law.charge_nn Four.Law.odd_bound \
+               Four.Law.entry_nn Four.Law.entry_range Four.Law.entry_minor Four.Law.entry_step \
+               Four.Law.row_coeff Four.Law.certificate Four.Law.newton Four.Law.rectangle \
+               Four.Law.total_zero Four.Law.total_one Four.Law.total_step Four.Law.total_nn \
+               Four.Law.total_large Four.Law.total_pos Four.Law.total_det Four.Law.total_even \
+               Four.Law.total_odd Four.Law.value_upper Four.test_convex Four.test_loss \
+               Four.test_ratio
+            without_choice Four.Site.two
+            standard Four.Site.D_eq Four.Site.D_pos Four.Site.F_pos \
+               Four.Site.q_nn Four.Site.q_one Four.Site.qF Four.Site.qD Four.Site.length_bound \
+               Four.Site.cap Four.Site.t_pos Four.Site.t_le Four.Law.lead_zero Four.Law.lead_one \
+               Four.Law.next_zero Four.Law.next_one Four.Law.lead_step Four.Law.next_step \
+               Four.Law.lead_nn Four.Law.next_nn Four.Law.lead_mono Four.Law.next_mono \
+               Four.Law.lead_ge Four.Law.lead_growth Four.Law.next_growth Four.Law.seed_lead \
+               Four.Law.seed_next Four.Law.slope_bound Four.Law.two_term Four.Site.LF Four.Site.lower \
+               Four.Site.one_le Four.Site.upper Four.Site.delta Four.Site.loss Four.pays_short \
+               Four.pays_long Four.small_ratio Four.large_ratio Four.Site.t_ratio \
+               Four.Site.small_budget Four.Site.odd_pays Four.Site.q_first Four.Site.first_plain \
+               Four.Site.first_full Four.Site.first_loss Four.Site.third_ratio Four.Site.first_terms \
+               Four.Site.first_four Four.Site.first_six Four.Site.first_pays Four.Site.pays \
+               Four.Law.window_anti Four.Law.window_up Four.Law.window_bound Four.Law.start_window \
+               Four.Law.start_bound Four.Law.even_gain Four.Site.defect_eq Four.Site.compare \
+               Four.Site.strict Weighted.Family.four_boundary Weighted.Family.four_mass \
+               Weighted.Family.weighted_four_count Weighted.Family.four_shape \
+               Weighted.Family.weighted_four_strict Weighted.Family.weighted_four_column_bound \
+               Weighted.Family.weighted_four_cutoff_bound Weighted.Family.weighted_four_uniform_iff \
+               Weighted.Family.weighted_four_sInf TwoRun.four_integer \
+               TwoRun.through_four_column_bound TwoRun.through_four_cutoff TwoRun.through_four_sInf \
+               TwoRun.remaining_after_four_iff Weighted.Family.weighted_four_best \
+               Weighted.Family.four_orientation_floor Weighted.Family.four_third_iff \
+               Weighted.Family.four_third Weighted.Family.through_four_reversal_iff
           } > "$RUNNER_TEMP/expected-axioms.txt"
           diff -u "$RUNNER_TEMP/expected-axioms.txt" "$RUNNER_TEMP/axioms.txt"

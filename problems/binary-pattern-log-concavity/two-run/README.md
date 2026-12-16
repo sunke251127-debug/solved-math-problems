@@ -38,6 +38,8 @@ The [rectangle inequality](../Lean/Patterns/LengthRectangle.lean), [slope classi
 
 ## Independent words
 
+**Four-letter extra patterns.** With either transition and any of the six two-run blocks of length four, the [finite proof](weighted-four.md) covers all word lengths and every real $z\in[0,1]$. The [two optimal cutoff formulas](../Lean/Patterns/FourFamily.lean) hold at every positive cutoff. For $10,0011$ at unit weight the first two distinct values are $47/49$ and $1675/1681$. Across all twelve pairs at fixed weight, the smallest uncut constant on the original scale is $(2-z)/3$, achieved as a limit only in type IV. See the [orientation comparison and classification of reversals](../Lean/Patterns/FourClass.lean).
+
 **Two elementary counts.** On separate words ending in 1, choose one of $01,10$ per word and add the scores. With cutoff 1 the sharp constants for $01+01,01+10,10+10$ are $4/3,5/4,6/5$. In the mixed case the length ratio tends to $1/\sqrt5$ with the $01$ word shorter. For any cutoff $K$, the first retained column gives the infimum. The constants rise strictly to 2. The [proof and formulas](parity.md) include [all minimizing sequences](../Lean/Patterns/ParityRigidity.lean) and [first-order asymptotics](../Lean/Patterns/ParityRate.lean).
 
 **Relative log-concavity.** Given finite positive references $F,G$, suppose their forward and backward adjacent ratios are convex, with a zero at the outside endpoint. For each score, the [single-parameter test](tilts.md) gives the exact worst adjacent ratio over all inputs log-concave relative to these references. It suffices to tilt $F_i$ by $t^i$ on its entire interval, for $t>0$, and use $G$ unchanged. Inputs in the original problem may be supported on any subinterval. For output reference $F*G$, preservation forces $(F(X)/F_0)^n=(G(X)/G_0)^m$ at capacities $m,n$, even without convexity of the reference ratios. [Lean criterion](../Lean/Patterns/TiltCriterion.lean) · [power obstruction](../Lean/Patterns/TiltPowers.lean) · [prior work](PRIOR_ART.md).
@@ -87,6 +89,7 @@ All names below are under `Patterns.TwoRun`. The function `count a b n k` uses t
 | Mass recurrence, Cassini identity and least column limit at every cutoff | [C_cassini, column_firstOdd and cutoff_le_column](../Lean/Patterns/TwoRun.lean) |
 | Fixed-column leading term, convergence and impossibility of a larger uniform lower bound, all lengths | [count_leading, scaled_tendsto, scaled_cutoff_tendsto, larger_fails and uniform_le_cutoff](../Lean/Patterns/TwoRunOptimal.lean) |
 | Strict finite bounds and exact cutoff infima for $01,001,011$ | [small_column_bound and small_cutoff_sInf](../Lean/Patterns/TwoRunBounds.lean), [even Fibonacci estimate](../Lean/Patterns/EvenLimitBound.lean) |
+| Strict finite bounds and exact cutoff infima through length four, including $0001,0011,0111$ | [through_four_column_bound and through_four_sInf](../Lean/Patterns/FourOriginal.lean) |
 | Right endpoint for all patterns and the range $n<m$ | [last_column_bound](../Lean/Patterns/TwoRunBounds.lean), [count_short](../Lean/Patterns/TwoRunShort.lean), [short_column_bound](../Lean/Patterns/TwoRunReduction.lean) |
 
 **No upper length cap.** The [unbounded type IV theorem](open-length.md) allows a positive lower weight as well. Three thresholds decide whether the worst extra length must diverge. In the growing regime its leading term is $(2K l^K n)^{1/(2K+1)}$. The proof gives the next two switch terms and the asymptotic number of nearest-integer errors. Lean covers the [thresholds](../Lean/Patterns/OpenThreshold.lean), the [infimum](../Lean/Patterns/OpenInfimum.lean) and [divergence](../Lean/Patterns/OpenEscape.lean) in the proved regions, and the [rounding counterexample at score two](../Lean/Patterns/OpenExample.lean). The moving-length asymptotics use an analytic proof.
@@ -99,13 +102,13 @@ All names below are under `Patterns.TwoRun`. The function `count a b n k` uses t
 
 **Long rows in Lean.** For $p\ge2$, [the coupled walk](long-walk.md) proves the strict finite bound and the exact infimum for all four orientations and every real weight in $[0,1]$ when $N\ge2ps(s+1)$. Here $s=k$ except in type IV, where $s=k+1$. Take $N=n-1$ in I and II, $N=n$ in III and IV. See [the finite comparison](../Lean/Patterns/RunLong.lean), [the theorem from literal words](../Lean/Patterns/RunFamily.lean), and [the original unweighted specialization](../Lean/Patterns/RunOriginal.lean). A [finite correction and exact first-order limit](../Lean/Patterns/RunRate.lean) give the speed of convergence. For the first score of $10,0011$ at unit weight the gap is $47/49+1311/(343n)+o(1/n)$.
 
-**Open Lean obligation.** [remaining_after_first_iff](../Lean/Patterns/FirstOriginal.lean) reduces the original finite column bound to the following integer inequality for $p\ge2$, $k\ge2$, $\max(p+2,2k+3)\le n\le 2pk(k+1)$, with $b_k$ given by [coeff](../Lean/Patterns/TwoRunWeights.lean) at fixed $p,n$.
+**Open Lean obligation.** [remaining_after_four_iff](../Lean/Patterns/FourOriginal.lean) reduces the original finite column bound to the following integer inequality for $p\ge3$, $k\ge2$, $\max(p+2,2k+3)\le n\le 2pk(k+1)$, with $b_k$ given by [coeff](../Lean/Patterns/TwoRunWeights.lean) at fixed $p,n$.
 
 $$
 C_k^2(k+1)b_{k-1}b_{k+1}<kC_{k-1}C_{k+1}b_k^2.
 $$
 
-This last inequality throughout the stated region, hence the matching general finite lower bound and infimum for $m\ge4$, still needs a Lean proof. The Python certificates do not enter Lean as assumptions.
+This last inequality throughout the stated region, hence the matching general finite lower bound and infimum for $m\ge5$, still needs a Lean proof. The Python certificates do not enter Lean as assumptions.
 
 ## Checking the proof
 
@@ -145,6 +148,7 @@ lake env lean AvoidTest.lean
 lake env lean TiltTest.lean
 lake env lean BesselTest.lean
 lake env lean ParityTest.lean
+lake env lean FourTest.lean
 lake env lean CutoffTest.lean
 lake env lean Audit.lean
 ```

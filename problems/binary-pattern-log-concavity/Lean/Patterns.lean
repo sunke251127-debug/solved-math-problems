@@ -37,6 +37,8 @@ import Patterns.TiltNecessity
 import Patterns.BesselPair
 import Patterns.ParityRate
 import Patterns.ParityExamples
+import Patterns.FourOriginal
+import Patterns.FourClass
 
 namespace Patterns
 
