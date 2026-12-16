@@ -65,6 +65,7 @@ jobs:
           lake env lean FiniteRowTest.lean
           lake env lean FibRowTest.lean
           lake env lean LongRowTest.lean
+          lake env lean RunLongTest.lean
 
       - name: Check the exact axiom dependencies
         run: |
@@ -299,5 +300,42 @@ jobs:
                Weighted.LongRow.words_support Weighted.LongRow.unit_count \
                Weighted.FiniteRow.wins_strict Weighted.LongRow.unit_winner Weighted.LongRow.jump_up10 \
                Weighted.LongRow.jump_down01 Weighted.LongRow.jump_up01 Weighted.LongRow.jump_down10
+            standard Weighted.RunProcess.p_bound Weighted.RunProcess.p_pos \
+               Weighted.RunProcess.q_nonneg Weighted.RunProcess.q_mass \
+               Weighted.RunProcess.refresh_mass Weighted.RunProcess.q_le Weighted.RunProcess.E_const \
+               Weighted.RunProcess.E_add Weighted.RunProcess.E_mul Weighted.RunProcess.E_sub \
+               Weighted.RunProcess.E_mono Weighted.RunProcess.E_congr Weighted.RunProcess.before_next \
+               Weighted.RunProcess.total_zero Weighted.RunProcess.total_next \
+               Weighted.RunProcess.inc_given Weighted.RunProcess.inc_next \
+               Weighted.RunProcess.loss_next Weighted.RunProcess.loss_zero \
+               Weighted.RunProcess.loss_range Weighted.RunProcess.total_bound \
+               Weighted.RunProcess.center_cond Weighted.RunProcess.loss_diff \
+               Weighted.RunProcess.drift_gain Weighted.RunProcess.W_bounds \
+               Weighted.RunProcess.W_order Weighted.RunProcess.rem_step \
+               Weighted.RunProcess.rem_bounds Weighted.RunProcess.E_abs_le \
+               Weighted.RunProcess.inc_range Weighted.RunProcess.total_range \
+               Weighted.RunProcess.varD_bound Weighted.RunProcess.center_zero \
+               Weighted.RunProcess.cov_after Weighted.RunProcess.cov_before \
+               Weighted.RunProcess.varX_bound Weighted.RunProcess.cov_total \
+               Weighted.RunProcess.Zone.prev Weighted.RunProcess.Zone.half \
+               Weighted.RunProcess.Zone.full Weighted.RunProcess.Zone.cap \
+               Weighted.RunProcess.Zone.lower Weighted.RunProcess.Zone.order \
+               Weighted.RunProcess.Zone.lip Weighted.RunProcess.ratio_identity \
+               Weighted.RunProcess.Zone.err_bounds Weighted.RunProcess.Zone.cov_bounds \
+               Weighted.RunProcess.Zone.ratios Weighted.RunProcess.Zone.strict \
+               Weighted.RunProcess.J_zero Weighted.RunProcess.J_one Weighted.RunProcess.J_next \
+               Weighted.RunProcess.marginal Weighted.RunProcess.normalized \
+               Weighted.RunProcess.long_size Weighted.RunProcess.long_zone \
+               Weighted.RunProcess.row_strict Weighted.Family.long_positive \
+               Weighted.Family.long_strict Weighted.Family.long_column Weighted.Family.long_cutoff \
+               Weighted.Family.long_sInf TwoRun.weighted_unit TwoRun.long_integer \
+               TwoRun.long_column_bound TwoRun.long_cutoff_sInf TwoRun.remaining_middle_iff
+            standard Weighted.RunProcess.Zone.decreasing Weighted.RunProcess.Zone.difference \
+               Weighted.RunProcess.Zone.correction Weighted.RunProcess.quotient_limit \
+               Weighted.RunProcess.diff_limit Weighted.RunProcess.relative_limit \
+               Weighted.RunProcess.relative_eq Weighted.Family.weightFactor_pos \
+               Weighted.Family.shifts Weighted.Family.process_size Weighted.Family.factorization \
+               Weighted.Family.slopeFactor_pos Weighted.Family.slopeFactor_eq \
+               Weighted.Family.gain_lower Weighted.Family.long_correction Weighted.Family.long_rate
           } > "$RUNNER_TEMP/expected-axioms.txt"
           diff -u "$RUNNER_TEMP/expected-axioms.txt" "$RUNNER_TEMP/axioms.txt"

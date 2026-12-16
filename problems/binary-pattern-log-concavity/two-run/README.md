@@ -77,7 +77,9 @@ All names below are under `Patterns.TwoRun`. The function `count a b n k` uses t
 | Strict finite bounds and exact cutoff infima for $01,001,011$ | [small_column_bound and small_cutoff_sInf](../Lean/Patterns/TwoRunBounds.lean), [even Fibonacci estimate](../Lean/Patterns/EvenLimitBound.lean) |
 | Right endpoint for all patterns and the range $n<m$ | [last_column_bound](../Lean/Patterns/TwoRunBounds.lean), [count_short](../Lean/Patterns/TwoRunShort.lean), [short_column_bound](../Lean/Patterns/TwoRunReduction.lean) |
 
-**Open Lean obligation.** [remaining_iff](../Lean/Patterns/TwoRunReduction.lean) proves an equivalence. The full finite column bound reduces to the following integer inequality for $p\ge2$, $k\ge1$, $n\ge\max(p+2,2k+3)$, with $b_k$ given by [coeff](../Lean/Patterns/TwoRunWeights.lean) at fixed $p,n$.
+**Long rows in Lean.** For $p\ge2$, [the coupled walk](long-walk.md) proves the strict finite bound and the exact infimum for all four orientations and every real weight in $[0,1]$ when $N\ge2ps(s+1)$. Here $s=k$ except in type IV, where $s=k+1$. Take $N=n-1$ in I and II, $N=n$ in III and IV. See [the finite comparison](../Lean/Patterns/RunLong.lean), [the theorem from literal words](../Lean/Patterns/RunFamily.lean), and [the original unweighted specialization](../Lean/Patterns/RunOriginal.lean). A [finite correction and exact first-order limit](../Lean/Patterns/RunRate.lean) give the speed of convergence. For the first score of $10,0011$ at unit weight the gap is $47/49+1311/(343n)+o(1/n)$.
+
+**Open Lean obligation.** [remaining_middle_iff](../Lean/Patterns/RunOriginal.lean) reduces the original finite column bound to the following integer inequality for $p\ge2$, $k\ge1$, $\max(p+2,2k+3)\le n\le 2pk(k+1)$, with $b_k$ given by [coeff](../Lean/Patterns/TwoRunWeights.lean) at fixed $p,n$.
 
 $$
 C_k^2(k+1)b_{k-1}b_{k+1}<kC_{k-1}C_{k+1}b_k^2.
@@ -114,6 +116,7 @@ lake env lean IVSwitchTest.lean
 lake env lean FiniteRowTest.lean
 lake env lean FibRowTest.lean
 lake env lean LongRowTest.lean
+lake env lean RunLongTest.lean
 lake env lean CutoffTest.lean
 lake env lean Audit.lean
 ```

@@ -21,6 +21,8 @@ import Patterns.IVGlobal
 import Patterns.TiltJumps
 import Patterns.FibTrace
 import Patterns.LongJumps
+import Patterns.RunOriginal
+import Patterns.RunRate
 
 namespace Patterns
 
