@@ -1,6 +1,18 @@
 # Sharp cutoff constants for binary pattern counts
 
-[多模式总览](overview.zh-CN.md) · [两段模式证明](任意长度的最优常数.md) · [计数模型](计数模型.md) · [文献核对与贡献边界](PRIOR_ART.md) · [All lengths in Lean](uniform.md)
+[Repository home](../../../README.md) · [中文导读](overview.zh-CN.md) · [Results index](../RESULTS.md) · [Lean theorems and tests](../Lean/README.md) · [Prior work](PRIOR_ART.md)
+
+## Main results
+
+| Question | Theorem | Proof status |
+| --- | --- | --- |
+| Which column gives the sharp Fibonacci bound? | [The first retained odd column](../proof.en.md#all-cutoffs) for every positive cutoff. | [Lean](../Lean/Patterns/CutoffOptimal.lean) |
+| How many columns suffice for a pair of weighted patterns? | [Two](uniform.md) for the infimum over all lengths, in all four orientations with $0\le z\le1$. | [Lean](../Lean/Patterns/StripFamily.lean) |
+| Which normalizations are closed under convolution? | [Exactly the square](power-convolution.md) $[0,1]^2$ for two independent factorial exponents. | [Lean](../Lean/Patterns/ConvPowerSharp.lean) |
+| Can a finite length beat every column limit? | [Yes, starting at extra length 16](density.md) for suitable fixed weights and all sufficiently large cutoffs. | [Lean for the limiting profile](../Lean/Patterns/DensitySharp.lean), analysis for finite lengths |
+| How large a weight preserves a given gap? | [Three regimes](activity.md) for fixed lengths, fixed targets in $[0,1)$ and large cutoffs. | Analysis and [finite checks](verify_activity.py) |
+
+[Counting model](计数模型.md) · [Two-run proof in Chinese](任意长度的最优常数.md) · [Independent words](#independent-words) · [Finite rows](#minimizing-columns-in-a-finite-row) · [Reproduction](#checking-the-proof)
 
 ## The original two-run family
 
@@ -36,12 +48,6 @@ The [Chinese overview](overview.zh-CN.md) collects the precise domains and the v
 * [Four-pattern critical window](cap-window.md). At $z_4\approx1.3489683472$ an interval of order $\sqrt n$ fails the factorial comparison near score $0.0531889054n$. The centered failure count has a triangular limiting distribution. The critical weight and density both have algebraic degree 36. At every sufficiently large cutoff, the global minimizing position is unique, with an explicit expansion for its length and value. These are analytic results with exact certificates.
 * For arbitrary finite sets of patterns, [the middle-column criterion](bulk-laws.md) decides eventual strict log-concavity with full support on each closed subinterval of the open density range. At unit weights it reduces to a finite polynomial divisibility test. It does not address the two edges. For example, $10,001,011$ passes the middle-column test and fails ordinary log-concavity at $k=1$ for every $n\ge5$.
 
-## Weighted compositions
-
-The [composition theorem](compositions.md) is independent of the alphabet. For log-concave part weights with interval support, divide the weight of all ordered decompositions of $n$ into $s$ positive parts by $\binom{n-1}{s-1}$. The average is log-concave along every arithmetic progression with step $(u,v)$ in part count and total length, for all such weights, exactly when $v\le u$ for $u>0$. Beyond that range the single weight law $m_i=i$ reverses the inequality at $(u,v),(2u,2v),(3u,3v)$.
-
-The [rectangle inequality](../Lean/Patterns/LengthRectangle.lean), [slope classification](../Lean/Patterns/LengthDirection.lean), [minimum-part equality criterion](../Lean/Patterns/LengthSharp.lean), [tail characterization](../Lean/Patterns/LengthCharacter.lean) and [different boundary factors](../Lean/Patterns/LengthPower.lean) are proved in Lean. Run [the exact checks](verify_compositions.py) for an independent comparison.
-
 ## Sharp inequalities for a single word
 
 **All lengths in Lean.** The [uniform proof](uniform.md) starts with literal overlapping counts and proves the finite inequality, both scales and the infimum at every positive cutoff for every two-run extra of length at least three, all four orientations and all real weights in $[0,1]$. The [main theorems](../Lean/Patterns/StripFamily.lean) allow arbitrary splits. If only a lower bound $P+2$ on extra length and an upper bound $u$ on weight are given, the [sharp common bound](../Lean/Patterns/StripFloor.lean) at cutoff one is $\frac23(1-2u/P^2)$. Only $10$ with $100$ or $110$ can exhibit a [reversal](../Lean/Patterns/StripRows.lean) or [equality at a positive center](../Lean/Patterns/StripEquality.lean).
@@ -51,12 +57,6 @@ The [rectangle inequality](../Lean/Patterns/LengthRectangle.lean), [slope classi
 **Four-letter extra patterns.** With either transition and any of the six two-run blocks of length four, the [finite proof](weighted-four.md) covers all word lengths and every real $z\in[0,1]$. The [two optimal cutoff formulas](../Lean/Patterns/FourFamily.lean) hold at every positive cutoff. For $10,0011$ at unit weight the first two distinct values are $47/49$ and $1675/1681$. Across all twelve pairs at fixed weight, the smallest uncut constant on the original scale is $(2-z)/3$, achieved as a limit only in type IV. See the [orientation comparison and classification of reversals](../Lean/Patterns/FourClass.lean).
 
 ## Independent words
-
-**Two elementary counts.** On separate words ending in 1, choose one of $01,10$ per word and add the scores. With cutoff 1 the sharp constants for $01+01,01+10,10+10$ are $4/3,5/4,6/5$. In the mixed case the length ratio tends to $1/\sqrt5$ with the $01$ word shorter. For any cutoff $K$, the first retained column gives the infimum. The constants rise strictly to 2. The [proof and formulas](parity.md) include [all minimizing sequences](../Lean/Patterns/ParityRigidity.lean) and [first-order asymptotics](../Lean/Patterns/ParityRate.lean).
-
-**Relative log-concavity.** Given finite positive references $F,G$, suppose their forward and backward adjacent ratios are convex, with a zero at the outside endpoint. For each score, the [single-parameter test](tilts.md) gives the exact worst adjacent ratio over all inputs log-concave relative to these references. It suffices to tilt $F_i$ by $t^i$ on its entire interval, for $t>0$, and use $G$ unchanged. Inputs in the original problem may be supported on any subinterval. For output reference $F*G$, preservation forces $(F(X)/F_0)^n=(G(X)/G_0)^m$ at capacities $m,n$, even without convexity of the reference ratios. [Lean criterion](../Lean/Patterns/TiltCriterion.lean) · [power obstruction](../Lean/Patterns/TiltPowers.lean) · [prior work](PRIOR_ART.md).
-
-**Infinite references.** A [finite completion argument](bessel.md) extends the one-parameter test to positive sequences on the nonnegative integers. For the discrete Bessel weights $u_i=t^i/(i!(a)_i)$ and $v_i=s^i/(i!(b)_i)$, closure relative to $u*v$ holds for all relative log-concave inputs exactly when $a=b\ge3/2$ and $t=s$. Below the threshold with equal references, the second column already fails for a prescribed tilt. Poisson references allow different scales. [Lean classification](../Lean/Patterns/BesselMixed.lean) · [Bessel form](../Lean/Patterns/BesselPair.lean).
 
 A [coefficientwise convolution theorem](convolution.md) with a [Lean proof](convolution-lean.md) gives a way to combine different models. If both score rows have $(k+s+1)(1-R_k)\ge c$, with their own nonnegative offsets $s$ and a common $0\le c\le1$, their independent sum has the same bound with offsets added. Here $R_k$ is the ratio of the product of the two neighboring coefficients to the square of the central coefficient. The normalized difference in the output inequality dominates the convolution of the input differences. This includes truncating each input before adding the scores. For any fixed positive number of independent Fibonacci words, the [literal tuple theorem](../Lean/Patterns/ConvFibonacci.lean) gives sharp constant $8/9$ when all scores are allowed.
 
@@ -75,6 +75,20 @@ For every sufficiently large $K$, the worst total is $K$ and the exact infimum i
 **Menus containing type IV.** When the base is $10$ with a downward extra, [the bounded-count rule](sums-budget-iv.md) simplifies for all sufficiently large $K$ and all $M\ge3$. One repeated type with equal lengths suffices, even if other families are available. For $M=2$, [a mixed pair can win](sums-budget-pair.md). For $10,100$ with weights $44/49$ and $161/256$, large odd scores select two copies of the first type. Large even scores select one of each with optimal length ratio approaching $7/8$.
 
 For [any fixed combination](sums-fixed.md), a finite sum of powers gives the eventually unfavorable parities and the leading asymptotic of the transition lengths. This uses a [strict variance estimate](sums-variance.md). For an [unrestricted number of type II words](sums-even.md), the eventual sharp cutoff comes from the first retained even score of one type. If only odd scores are considered, the eventual infimum is 1 below or at the weight threshold and the two-word limit above it.
+
+### Further convolution results
+
+**Two elementary counts.** On separate words ending in 1, choose one of $01,10$ per word and add the scores. With cutoff 1 the sharp constants for $01+01,01+10,10+10$ are $4/3,5/4,6/5$. In the mixed case the length ratio tends to $1/\sqrt5$ with the $01$ word shorter. For any cutoff $K$, the first retained column gives the infimum. The constants rise strictly to 2. The [proof and formulas](parity.md) include [all minimizing sequences](../Lean/Patterns/ParityRigidity.lean) and [first-order asymptotics](../Lean/Patterns/ParityRate.lean).
+
+**Relative log-concavity.** Given finite positive references $F,G$, suppose their forward and backward adjacent ratios are convex, with a zero at the outside endpoint. For each score, the [single-parameter test](tilts.md) gives the exact worst adjacent ratio over all inputs log-concave relative to these references. It suffices to tilt $F_i$ by $t^i$ on its entire interval, for $t>0$, and use $G$ unchanged. Inputs in the original problem may be supported on any subinterval. For output reference $F*G$, preservation forces $(F(X)/F_0)^n=(G(X)/G_0)^m$ at capacities $m,n$, even without convexity of the reference ratios. [Lean criterion](../Lean/Patterns/TiltCriterion.lean) · [power obstruction](../Lean/Patterns/TiltPowers.lean) · [prior work](PRIOR_ART.md).
+
+**Infinite references.** A [finite completion argument](bessel.md) extends the one-parameter test to positive sequences on the nonnegative integers. For the discrete Bessel weights $u_i=t^i/(i!(a)_i)$ and $v_i=s^i/(i!(b)_i)$, closure relative to $u*v$ holds for all relative log-concave inputs exactly when $a=b\ge3/2$ and $t=s$. Below the threshold with equal references, the second column already fails for a prescribed tilt. Poisson references allow different scales. [Lean classification](../Lean/Patterns/BesselMixed.lean) · [Bessel form](../Lean/Patterns/BesselPair.lean).
+
+## Weighted compositions
+
+The [composition theorem](compositions.md) is independent of the alphabet. For log-concave part weights with interval support, divide the weight of all ordered decompositions of $n$ into $s$ positive parts by $\binom{n-1}{s-1}$. The average is log-concave along every arithmetic progression with step $(u,v)$ in part count and total length, for all such weights, exactly when $v\le u$ for $u>0$. Beyond that range the single weight law $m_i=i$ reverses the inequality at $(u,v),(2u,2v),(3u,3v)$.
+
+The [rectangle inequality](../Lean/Patterns/LengthRectangle.lean), [slope classification](../Lean/Patterns/LengthDirection.lean), [minimum-part equality criterion](../Lean/Patterns/LengthSharp.lean), [tail characterization](../Lean/Patterns/LengthCharacter.lean) and [different boundary factors](../Lean/Patterns/LengthPower.lean) are proved in Lean. Run [the exact checks](verify_compositions.py) for an independent comparison.
 
 ## Minimizing columns in a finite row
 
@@ -129,9 +143,12 @@ The [proof for general weights](uniform.md) orders the shifts of the tiling kern
 
 ## Checking the proof
 
+[Lean tests by topic](../Lean/README.md#tests) · [Verification workflow](../../../.github/workflows/verify.yml)
+
 From this directory, run the following with Python 3.10 or newer and the project's pinned Lean 4.28.0 toolchain. The Fibonacci integral certificate in `check_extensions.py` also uses GNU C++17 with `__int128` support. It builds in a temporary directory and uses only integer arithmetic.
 
 ```sh
+set -e
 python3 check_proof.py
 python3 check_extensions.py
 python3 verify_sums.py --cutoff 100
@@ -144,35 +161,10 @@ python3 ../verify.py
 cd ../Lean
 lake exe cache get $(awk '/^import Mathlib\./ {print $2}' Patterns/*.lean | sort -u)
 lake build
-lake env lean TwoRunTest.lean
-lake env lean WeightedTest.lean
-lake env lean NestedTest.lean
-lake env lean ConvolutionTest.lean
-lake env lean DownwardTest.lean
-lake env lean LocalConvolutionTest.lean
-lake env lean WeightedThreeAllTest.lean
-lake env lean SwitchTest.lean
-lake env lean IVSwitchTest.lean
-lake env lean FiniteRowTest.lean
-lake env lean FibRowTest.lean
-lake env lean LongRowTest.lean
-lake env lean RunLongTest.lean
-lake env lean FirstTest.lean
-lake env lean WindowTest.lean
-lake env lean OpenTest.lean
-lake env lean LengthTest.lean
-lake env lean AvoidTest.lean
-lake env lean TiltTest.lean
-lake env lean BesselTest.lean
-lake env lean ParityTest.lean
-lake env lean FourTest.lean
-lake env lean DimerTest.lean
-lake env lean StripTest.lean
-lake env lean ResTest.lean
-lake env lean WideTest.lean
-lake env lean DensityTest.lean
-lake env lean HermiteTest.lean
-lake env lean CutoffTest.lean
+for test in *Test.lean
+do
+  lake env lean "$test"
+done
 lake env lean Audit.lean
 ```
 

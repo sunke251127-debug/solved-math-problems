@@ -12,7 +12,7 @@ $$
 G_{n,k}=(k+1)\frac{b_{n,k}^2-b_{n,k-1}b_{n,k+1}}{b_{n,k}^2}>C_r=1-\frac{j}{F_{j+3}^2}.
 $$
 
-每个有限长度都满足严格不等式。固定 $k=j$、让 $n$ 趋于无穷，$G_{n,j}$ 趋于 $C_r$，其他列与 $C_r$ 之间有统一的正间距。因此 $G_{n,k}>C$ 对所有上述 $n,k$ 成立，当且仅当 $C\le C_r$。当 $k=d_n\ge1$ 时相对差恰为 1，$k>d_n$ 时普通对数凹差为零。[任意截断的证明](main-theorem.md#all-cutoffs)
+每个有限长度都满足严格不等式。固定 $k=j$、让 $n$ 趋于无穷，$G_{n,j}$ 趋于 $C_r$，其他列与 $C_r$ 之间有统一的正间距。因此 $G_{n,k}>C$ 对所有上述 $n,k$ 成立，当且仅当 $C\le C_r$。当 $k=d_n\ge1$ 时，右邻计数为零，$G_{n,k}=k+1$，$k>d_n$ 时普通对数凹差为零。[任意截断的证明](main-theorem.md#all-cutoffs)
 
 例如，取 $r=1$ 时得到 $8/9$，取 $r=2,3$ 时得到 $61/64$，取 $r=4,5$ 时得到 $1-5/F_8^2=436/441$。三组截断的极值列分别为 $k=1,3,5$。
 
@@ -40,35 +40,40 @@ $8/9$ 的常数上限可由 Elizalde、Rivera Jr. 与 Zhuang 在 2024 年的生�
 
 ## 多模式的定量理论
 
-[中文总览](two-run/overview.zh-CN.md)给出[四种方向的最优常数](two-run/pattern-families.md)、[嵌套三模式的全部截断](two-run/triple-cutoffs.md)、[任意长嵌套链的全长分类](two-run/chains-uniform.md)与[中间列的判定算法](two-run/bulk-laws.md)。其中额外长度为三的八组两段模式已在 $0\le z\le1$ 上[完成 Lean 证明](Lean/Patterns/WeightedThreeAll.lean)，包括[首个反例的取整公式](two-run/weighted-three.md)。还有一个[第一列下无界的反例](Lean/Patterns/Multiple.lean)。[嵌套链的 Lean 证明](two-run/nested-lean.md)包括联合计数、逐级链的精确支撑、固定列极限与八个有限见证。[逐系数卷积与余量下界](two-run/convolution-lean.md)把多个独立计分合在一起。Lean 已核验固定条数的最优值、逐个截断及总分 4 的反例。[总分大截断的极值分析](two-run/sums.md)采用解析证明。对两条等长串，[权重分界和第 7、9 列的有限转折](two-run/sums-critical.md)已在 Lean 中验证。另有[固定组合的转折分析](two-run/sums-fixed.md)与[第二类任意条数的最优截断](two-run/sums-even.md)。公理审计逐项检查 418 条声明。
+[中文总览](two-run/overview.zh-CN.md) · [英文导读](two-run/README.md) · [按问题查找全部定理](RESULTS.md) · [形式化入口与测试](Lean/README.md)
 
-[有限串和固定列的分界](two-run/density.md)给出全部额外长度、固定正权重和充分大截断下的原缩放最佳常数。额外模式从长度 16 起可以出现有限最小点，长度 57 的临界权重最低。
-
-[双模式的任意正权重](two-run/positive-pairs.md)给出固定列极限的四列规则、普通严格对数凹的最终分界和权重 2 的特殊全长定理。[嵌套链的正权重分界](two-run/weighted-caps.md)和[四模式的平方根规律](two-run/cap-window.md)另有解析证明与精确证书。
-
-[局部卷积不等式](two-run/local-convolution.md)还适用于任意具有区间支撑的非负序列。将容量为 $M$ 的行除以 $\binom Mi^\alpha$ 后，所得对数凹性对所有输入都能在卷积下保留，当且仅当 $0\le\alpha\le1$。见[双端定理](two-run/power-convolution.md)和 [Lean 充要条件](Lean/Patterns/ConvPowerRange.lean)。
+| 方向 | 结论与证明 |
+| --- | --- |
+| 归一化与卷积 | [局部不等式](two-run/local-convolution.md)给出[双端幂次的充要条件](two-run/power-convolution.md)。卷积对所有容量均保留二项式幂归一化后的对数凹性，当且仅当幂次属于 $[0,1]$。[Lean 证明](Lean/Patterns/ConvPowerRange.lean) |
+| 双模式，$0\le z\le1$ | [四方向统一界](two-run/uniform.md)覆盖所有额外长度至少为三的模式。[长度三的八组模式](Lean/Patterns/WeightedThreeAll.lean)还有[首个反例的取整公式](two-run/weighted-three.md) |
+| 双模式，$z>0$ | [固定列极限的四列规则和特殊权重](two-run/positive-pairs.md)。在固定正权重和充分大截断下，[有限最小点的分界](two-run/density.md)在额外长度 16，临界权重最低的是长度 57 |
+| 给定间隙求权重 | 对每个固定目标 $0\le\eta<1$ 和充分大的截断，[可行正权重构成开区间](two-run/activity.md)。[三位模式](two-run/hermite.md)的两个临界余量为 7 和 20 |
+| 多个模式 | [三模式的全部截断](two-run/triple-cutoffs.md)、[第一列下无界的反例](Lean/Patterns/Multiple.lean)、[嵌套链全长分类](two-run/chains-uniform.md)、[任意集合的中间列判据](two-run/bulk-laws.md)。[嵌套链的 Lean 证明](two-run/nested-lean.md)包括联合计数、支撑、固定列极限与有限取值 |
+| 带权嵌套链 | [正权重分界](two-run/weighted-caps.md)和[四模式的平方根规律](two-run/cap-window.md)有解析证明和精确证书 |
+| 独立计分 | [逐系数卷积与余量下界](two-run/convolution-lean.md)、逐串截断和总分 4 的反例已有 Lean 证明。[总分大截断下的最优常数](two-run/sums.md)采用解析证明 |
+| 多条串的组合 | [等长双串的临界权重和第 7、9 列转折](two-run/sums-critical.md)已有 Lean 证明。另见[固定组合](two-run/sums-fixed.md)和[第二类任意条数的截断](two-run/sums-even.md) |
 
 ## 复算
 
-在本题目录运行以下命令。Python 程序仅使用标准库。Lean 项目通过 `lean-toolchain` 和 `lake-manifest.json` 固定 Lean 4.28.0 和 mathlib 的提交版本。
+从本题目录运行。Python 3.10 及以上版本使用标准库，扩展验证还会调用支持 128 位整数的 GNU C++17 编译器。Lean 与 Mathlib 固定为 4.28.0。以下为 Bash 命令。
 
-```sh
-python verify.py --max-n 200
-python verify.py
-python two-run/check_proof.py
-python two-run/check_extensions.py
+~~~sh
+set -e
+python3 verify.py --max-n 200
+python3 verify.py
+python3 two-run/check_proof.py
+python3 two-run/check_extensions.py
 cd Lean
 lake exe cache get $(awk '/^import Mathlib\./ {print $2}' Patterns/*.lean | sort -u)
 lake build
+for test in *Test.lean
+do
+  lake env lean "$test"
+done
 lake env lean Audit.lean
-lake env lean CutoffTest.lean
-lake env lean TwoRunTest.lean
-lake env lean WeightedTest.lean
-lake env lean NestedTest.lean
-lake env lean ConvolutionTest.lean
-lake env lean DownwardTest.lean
-lake env lean LocalConvolutionTest.lean
-```
+~~~
+
+[独立测试清单](Lean/README.md#tests)按主题列出每个测试。最后一条命令输出各声明的公理依赖。[持续集成](../../.github/workflows/verify.yml)还将这些输出与预期清单逐行比对。
 
 Python 默认枚举到 $n=15$，把显式公式与递推核对到 $n=80$。每个正支撑下标 $k$ 取该处最强的截断 $r=k$，以整数交叉相乘验证 $G_{n,k}>C_k$。截至 $n=200$ 共有 13,200 个这样的 $(n,k)$，默认上限 $n=1000$ 共有 332,667 个。后一次核对还包括 167,833 个支撑外等号、166,167 个正偶数下标的加强界，以及 331,669 个 $k\ge2$ 的 $61/64$ 不等式。
 

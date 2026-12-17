@@ -6,7 +6,17 @@ G_{n,k}=(k+1)\left(1-\frac{b_{n,k-1}b_{n,k+1}}{b_{n,k}^2}\right).
 $$
 $G>0$ 表示普通严格对数凹，$G>1$ 表示 $k!\,b_{n,k}$ 严格对数凹。截断 $K$ 表示只比较 $k\ge K$ 的位置。这里关心精确的统一常数、最坏列以及最坏串长。
 
-[研究结果与 Lean 证明索引](../RESULTS.md)按问题列出解析证明、已审计的定理及尚未形式化的步骤。
+[中文首页](../../../README.zh-CN.md) · [研究结果与证明索引](../RESULTS.md) · [Lean 定理与测试](../Lean/README.md) · [文献与贡献边界](PRIOR_ART.md)
+
+## 核心定理
+
+| 问题 | 答案 | 证明 |
+| --- | --- | --- |
+| 原题在任意截断下的最优常数 | 首个保留奇数为 $j$ 时，答案为 $1-j/F_{j+3}^2$ | [解析证明](../main-theorem.md#all-cutoffs) · [Lean](../Lean/Patterns/CutoffOptimal.lean) |
+| 额外模式长至少三、$0\le z\le1$ | 四种方向的跨串长最优常数都只需比较第 $K,K+1$ 列的极限 | [四方向公式](uniform.md) · [Lean](../Lean/Patterns/StripFamily.lean) |
+| 卷积何时保留幂次归一化后的对数凹性 | 两端阶乘幂的可行范围恰为 $[0,1]^2$ | [证明](power-convolution.md) · [Lean](../Lean/Patterns/ConvPowerSharp.lean) |
+| 何时有限位置能低于所有列极限 | 固定正权重、截断充分大时，允许这种情形的最短额外模式长为 16 | [极限函数的 Lean 分界](../Lean/Patterns/DensitySharp.lean) · [有限位置的解析证明](density.md) |
+| 目标 $0\le\eta<1$ 时允许哪些正权重 | 方向和额外长度固定、截断充分大时，可行权重恰为一个开区间 | [解析证明](activity.md) · [独立核对](verify_activity.py) |
 
 ## 1. 三种截然不同的最坏情形
 
@@ -186,6 +196,9 @@ $$
 | 范围 | 已完成的证明 |
 |---|---|
 | 原问题 $10,011$ | [Lean 全部截断和最优性](../Lean/Patterns/CutoffOptimal.lean)，含 [偶数列加强界](../Lean/Patterns/EvenLimitBound.lean)及[第一列的完整变号](../Lean/Patterns/SharpWitness.lean) |
+| 四个方向，任意两段长度，$0\le z\le1$ | [全部有限下界与截断最优性](../Lean/Patterns/StripFamily.lean)，含[原整数形式](../Lean/Patterns/StripOriginal.lean)、[跨类锐界](../Lean/Patterns/StripFloor.lean)、[全部反转](../Lean/Patterns/StripRows.lean)和[正计数取等](../Lean/Patterns/StripEquality.lean)。[长串范围](long-walk.md)还有[有限修正和一阶收敛速度](../Lean/Patterns/RunRate.lean) |
+| 一般非负行 | [上下两列的余量界](../Lean/Patterns/ConvLocal.lean)、[两端可变参数](../Lean/Patterns/ConvProfilePair.lean)、[双指数分类](../Lean/Patterns/ConvPowerSharp.lean)和[二项式幂的充要条件](../Lean/Patterns/ConvPowerRange.lean) |
+| 独立计分 | [逐系数卷积与余量下界](convolution-lean.md)，[逐串截断的最优值与固定条数的 $8/9$](../Lean/Patterns/ConvFibonacci.lean)，[总分 4 的反例](../Lean/Patterns/ConvWitness.lean)，[八组模式独立选权混合](../Lean/Patterns/WeightedMixtures.lean) |
 | $z=0$，禁止额外命中 | [任意长度、四个方向](avoidance.md)的正支撑、有限余量、全部截断和下确界。原缩放下 IV 型为 $(K+1)/(K+2)$，另三型为 1 |
 | 双模式，任意正权重 | [前四列的精确固定列最小值](../Lean/Patterns/WideCutoff.lean)、[换列公式](../Lean/Patterns/WideSelector.lean)、[所有固定列的符号](../Lean/Patterns/WideSigns.lean)。临界列下一项和移动列仍用解析证明 |
 | 密度与临界权重 | [长度 16 的连续分界](../Lean/Patterns/DensitySharp.lean)、[步长 3 的两个精确阈值](../Lean/Patterns/HermiteSharp.lean)。从极限得到有限串的临界权重和取等位置仍用解析证明 |
@@ -193,7 +206,6 @@ $$
 | 加权有序拆分 | [斜率的充要条件](../Lean/Patterns/LengthDirection.lean)、[最短段长的等号条件](../Lean/Patterns/LengthSharp.lean)、[尾序列判别](../Lean/Patterns/LengthCharacter.lean)均已完成 |
 | IV 型允许无限多种额外长度 | [三条临界线与最坏长度的取整](open-length.md)。单位权重、最短额外长度为 4、截断 2 时最坏长度的主项为 $(4n)^{1/5}$。Lean 验证[阈值](../Lean/Patterns/OpenThreshold.lean)和[取整反例](../Lean/Patterns/OpenExample.lean)等，逐行最优长度渐近为解析证明 |
 | 模式长度和权重都允许变化 | [区间最优常数](parameter-window.md)只查一至两个参数点。Lean 证明[选择规则](../Lean/Patterns/WindowMinimum.lean)与[字面串逼近](../Lean/Patterns/WindowWords.lean)，以及[全部有限下界与精确下确界](../Lean/Patterns/StripBox.lean) |
-| 四个方向，任意两段长度，$0\le z\le1$ | [全部有限下界与截断最优性](../Lean/Patterns/StripFamily.lean)，含[原整数形式](../Lean/Patterns/StripOriginal.lean)、[跨类锐界](../Lean/Patterns/StripFloor.lean)、[全部反转](../Lean/Patterns/StripRows.lean)和[正计数取等](../Lean/Patterns/StripEquality.lean)。[长串范围](long-walk.md)还有[有限修正和一阶收敛速度](../Lean/Patterns/RunRate.lean) |
 | 额外模式长度会改变选列吗 | [分界恰为长度 27](length-profile.md)。对充分大的截断，长度 4 至 26 只比前两列。从长度 27 起，普通计数也能跳过线性多个分数。[至多三个候选](length-growing.md)适用于长度和权重一起变化的情形，统一起点至少为 11，尚无有效上界。Lean 给出[计数](../Lean/Patterns/LongLayers.lean)、[支撑](../Lean/Patterns/LongSupport.lean)和[四个单位权重整行例子](../Lean/Patterns/LongJumps.lean) |
 | 原 Fibonacci 模型每行的唯一最小列 | [逐行定理与整数公式](fibonacci-rows.md)覆盖任意截断和任意有支撑长度。奇数截断永不换列，偶数截断只换一次，[短行比较](fibonacci-middle.md)排除了提前换列。[Lean 逐行定理](../Lean/Patterns/FibTrace.lean)覆盖前 11 个截断，[舍入准则](../Lean/Patterns/FibRound.lean)适用于任意正分母 |
 | 最小列能离截断多远 | [固定行四候选定理](row-profile.md)。八组长度三模式共用一个 14 次临界权重，低于它可跳过线性多个分数，恰在临界处可跳过平方根多个分数。一般结论是解析渐近，另有 [Lean 整行见证](../Lean/Patterns/TiltJumps.lean) |
@@ -210,8 +222,6 @@ $$
 | 两串转移 | [任意截断](../Lean/Patterns/ParityCutoff.lean)、[逼近判别](../Lean/Patterns/ParityRigidity.lean)与[大截断](../Lean/Patterns/ParityRate.lean) |
 | 无限参考 | [有限延拓](../Lean/Patterns/TiltTail.lean)、[Bessel 分界点](../Lean/Patterns/BesselThreshold.lean)和[双参数分类](../Lean/Patterns/BesselPair.lean) |
 | 相对对数凹 | [单参数判别](tilts.md)、[区间反例](../Lean/Patterns/TiltNecessity.lean)、[条件均值](../Lean/Patterns/TiltMean.lean)及[卷积幂限制](../Lean/Patterns/TiltPowers.lean) |
-| 独立计分 | [逐系数卷积与余量下界](convolution-lean.md)，[逐串截断的最优值与固定条数的 $8/9$](../Lean/Patterns/ConvFibonacci.lean)，[总分 4 的反例](../Lean/Patterns/ConvWitness.lean)，[八组模式独立选权混合](../Lean/Patterns/WeightedMixtures.lean) |
-| 一般非负行 | [上下两列的余量界](../Lean/Patterns/ConvLocal.lean)、[两端可变参数](../Lean/Patterns/ConvProfilePair.lean)、[双指数分类](../Lean/Patterns/ConvPowerSharp.lean)和[二项式幂的充要条件](../Lean/Patterns/ConvPowerRange.lean) |
 | 两条等长串，基础 $01$ 与下降两段 | [固定列卷积首项](../Lean/Patterns/ConvLeading.lean)、[临界权重](../Lean/Patterns/ConvDownLimit.lean)、[单位权重有限转折](../Lean/Patterns/ConvDownWords.lean)、[第 7 列的极限和奇数列分类](../Lean/Patterns/ConvDownUnit.lean) |
 | 其他多模式替换、三模式的全局下界与截断、$q\ge4$ 的全长严格不等式、一般判据、独立和的大截断渐近最优性 | 解析证明和可重建的整数或有理数计算，未在 Lean 中形式化 |
 
@@ -219,9 +229,12 @@ $$
 
 ## 7. 复现
 
+[按主题查找 Lean 测试](../Lean/README.md#tests) · [统一入口](../Lean/Patterns.lean)
+
 在本目录运行。Python 3.10 或更新版本，Python 部分只用标准库。[积分核验器](fibonacci-integrals.md)另需支持 128 位整数的 GNU C++17 编译器。Lean 和 Mathlib 固定为 4.28.0。
 
 ~~~sh
+set -e
 python3 ../verify.py
 python3 check_proof.py
 python3 check_extensions.py
@@ -234,34 +247,13 @@ python3 verify_budget_iv.py
 python3 triple/columns.py --model 2 --cutoff 5
 python3 bulk_test.py 01 001 101
 cd ../Lean
+lake exe cache get $(awk '/^import Mathlib\./ {print $2}' Patterns/*.lean | sort -u)
 lake build
+for test in *Test.lean
+do
+  lake env lean "$test"
+done
 lake env lean Audit.lean
-lake env lean CutoffTest.lean
-lake env lean LengthTest.lean
-lake env lean AvoidTest.lean
-lake env lean TiltTest.lean
-lake env lean BesselTest.lean
-lake env lean ParityTest.lean
-lake env lean FourTest.lean
-lake env lean DimerTest.lean
-lake env lean StripTest.lean
-lake env lean ResTest.lean
-lake env lean WideTest.lean
-lake env lean DensityTest.lean
-lake env lean HermiteTest.lean
-lake env lean TwoRunTest.lean
-lake env lean WeightedTest.lean
-lake env lean NestedTest.lean
-lake env lean ConvolutionTest.lean
-lake env lean DownwardTest.lean
-lake env lean LocalConvolutionTest.lean
-lake env lean WeightedThreeAllTest.lean
-lake env lean SwitchTest.lean
-lake env lean IVSwitchTest.lean
-lake env lean FiniteRowTest.lean
-lake env lean FibRowTest.lean
-lake env lean LongRowTest.lean
-lake env lean RunLongTest.lean
 ~~~
 
 [持续集成](../../../.github/workflows/verify.yml)逐项核对[清单中每条 Lean 声明的公理依赖](../Lean/Audit.lean)。整数验证和 Lean 公理审计分别执行。

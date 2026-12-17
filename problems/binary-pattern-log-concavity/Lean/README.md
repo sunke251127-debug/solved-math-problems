@@ -1,0 +1,72 @@
+# Lean proofs for binary pattern counts
+
+[Main theorems](../../../README.md) · [中文证明索引](../RESULTS.md) · [Full import](Patterns.lean) · [Axiom audit](Audit.lean)
+
+## Main theorems
+
+Run `lake build` in this directory. A Lean file with `import Patterns` can use all the declarations below.
+
+| Statement | Declarations |
+| --- | --- |
+| Ronova theorem from literal word counts | [`Patterns.wordCount_cutoff_bound`](Patterns/CutoffOptimal.lean) · [`Patterns.wordCount_cutoff_sInf`](Patterns/CutoffOptimal.lean) |
+| Only the first retained odd column approaches the bound | [`Patterns.wordCount_cutoff_extremizing_sequence`](Patterns/CutoffExtremizers.lean) |
+| Four orientations at every cutoff, extra length at least three and $0\le z\le1$ | [`Patterns.Weighted.Family.all_column_bound`](Patterns/StripFamily.lean) · [`Patterns.Weighted.Family.all_sInf`](Patterns/StripFamily.lean) |
+| Exact exponent ranges for convolution | [`Patterns.Conv.powerClosed_iff`](Patterns/ConvPowerSharp.lean) · [`Patterns.Conv.binomial_convolution_iff`](Patterns/ConvPowerRange.lean) |
+| Independent Fibonacci words with a fixed number of summands | [`Patterns.Conv.fixed_tuple_sInf`](Patterns/ConvFibonacci.lean) |
+
+~~~lean
+import Patterns
+
+#check Patterns.wordCount_cutoff_bound
+#check Patterns.wordCount_cutoff_sInf
+#check Patterns.wordCount_cutoff_extremizing_sequence
+#check Patterns.Weighted.Family.all_sInf
+#check Patterns.Conv.powerClosed_iff
+#check Patterns.Conv.binomial_convolution_iff
+~~~
+
+In the weighted statements, `useDegree = false` selects the original factor $k+1$ and `true` selects the degree-based scale. The [parameter table](../two-run/uniform.md) translates between the four orientations and their Lean representation.
+
+## Formal scope of the extensions
+
+| Result in Lean | What needs the accompanying proof |
+| --- | --- |
+| [`Patterns.Density.wordProfile_iff`](Patterns/DensitySharp.lean) proves the length-16 boundary for the limiting profile. | [Which finite length minimizes the gap and why length 57 has the lowest critical weight](../two-run/density.md) |
+| [`Patterns.Hermite.all_iff`](Patterns/HermiteSharp.lean) and [`Patterns.Hermite.equality_iff`](Patterns/HermiteSharp.lean) give the two sharp step-three inequalities. | [How the Hermite thresholds determine the first tie for finite words](../two-run/hermite.md) |
+| [`Patterns.Nested.Chain.triple_value`](Patterns/NestedEval.lean) checks the finite values for the nested triples. | [The global comparison over all lengths and scores](../two-run/triple-sharp.md) |
+
+The [results index](../RESULTS.md) distinguishes the finite inequalities, exact examples and limiting statements for the other families.
+
+<a name="tests"></a>
+
+## Independent tests
+
+| Topic | Files |
+| --- | --- |
+| Fibonacci cutoffs and finite rows | [CutoffTest](CutoffTest.lean) · [FibRowTest](FibRowTest.lean) |
+| Two-run formulas and all-length bounds | [TwoRunTest](TwoRunTest.lean) · [WeightedTest](WeightedTest.lean) · [StripTest](StripTest.lean) |
+| Three- and four-letter extras | [WeightedThreeAllTest](WeightedThreeAllTest.lean) · [FourTest](FourTest.lean) |
+| Changing the column or word length | [SwitchTest](SwitchTest.lean) · [IVSwitchTest](IVSwitchTest.lean) · [FiniteRowTest](FiniteRowTest.lean) · [LongRowTest](LongRowTest.lean) · [RunLongTest](RunLongTest.lean) |
+| First column and ranges of parameters | [FirstTest](FirstTest.lean) · [WindowTest](WindowTest.lean) · [OpenTest](OpenTest.lean) |
+| Zero, balanced and arbitrary positive weights | [AvoidTest](AvoidTest.lean) · [ResTest](ResTest.lean) · [WideTest](WideTest.lean) |
+| Length profiles and Hermite inequalities | [DensityTest](DensityTest.lean) · [HermiteTest](HermiteTest.lean) |
+| Nested patterns, shifts in length and score | [NestedTest](NestedTest.lean) · [DimerTest](DimerTest.lean) |
+| Convolution and sums of scores | [ConvolutionTest](ConvolutionTest.lean) · [LocalConvolutionTest](LocalConvolutionTest.lean) · [DownwardTest](DownwardTest.lean) · [ParityTest](ParityTest.lean) |
+| Compositions and reference sequences | [LengthTest](LengthTest.lean) · [TiltTest](TiltTest.lean) · [BesselTest](BesselTest.lean) |
+
+## Reproduce the checks
+
+The [toolchain](lean-toolchain) and [manifest](lake-manifest.json) pin Lean and Mathlib to 4.28.0. Run the following in Bash from this directory with elan installed. The first command fetches compiled dependencies for the Mathlib imports used in the project.
+
+~~~sh
+set -e
+lake exe cache get $(awk '/^import Mathlib\./ {print $2}' Patterns/*.lean | sort -u)
+lake build
+for test in *Test.lean
+do
+  lake env lean "$test"
+done
+lake env lean Audit.lean
+~~~
+
+`Audit.lean` prints the dependencies of every listed declaration. The [verification workflow](../../../.github/workflows/verify.yml) compares that output line by line with an explicit list of expected dependencies. The [integer and interval checks](../README.md#复算) run separately.
