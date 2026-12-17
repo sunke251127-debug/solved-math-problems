@@ -116,6 +116,8 @@ $$
 
 ## 1. Ronova 定理给出任意截断的最优常数
 
+[中文修订稿 PDF](problems/binary-pattern-log-concavity/paper/ronova.zh-CN.pdf) · [English PDF](problems/binary-pattern-log-concavity/paper/ronova.pdf) · [稿件源文件和生成说明](problems/binary-pattern-log-concavity/paper/README.md) · [先行工作与有限长度增量](CONTRIBUTIONS.zh-CN.md#section-fib)
+
 长度为 $n$、末位为 $1$ 的二进制串中，连续模式 $10$ 和 $011$ 每出现一次就得一分，允许重叠。例如 $1011$ 得两分。记 $b_{n,k}$ 为得分恰为 $k$ 的串数，$d_n=\lfloor(2n-2)/3\rfloor$。给定正整数截断 $K$，令 $j$ 为不小于 $K$ 的最小奇数。
 
 $$

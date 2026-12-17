@@ -116,6 +116,8 @@ From the [two-run directory](problems/binary-pattern-log-concavity/two-run/READM
 
 ## 1. The Ronova theorem for every cutoff
 
+[Revised English PDF](problems/binary-pattern-log-concavity/paper/ronova.pdf) · [中文 PDF](problems/binary-pattern-log-concavity/paper/ronova.zh-CN.pdf) · [Paper sources and build](problems/binary-pattern-log-concavity/paper/README.md) · [Prior results and finite-length contribution](CONTRIBUTIONS.md#section-fib)
+
 Count occurrences of $10$ and $011$ in binary words of length $n$ ending in $1$. Overlaps count, so $1011$ scores twice. Let $b_{n,k}$ count words of score $k$ and $d_n=\lfloor(2n-2)/3\rfloor$. For a positive cutoff $K$, let $j$ be the first odd integer at least $K$.
 
 $$

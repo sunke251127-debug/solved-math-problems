@@ -2,7 +2,7 @@
 
 设 $b_{n,k}$ 是长度为 $n$、以 1 结尾、恰有 $k$ 次模式 `10` 或 `011` 的二进制串数。按起始位置计数，允许重叠。例如，`1011` 的前两位和末三位各贡献一次。
 
-[研究结果与 Lean 证明索引](RESULTS.md) · [多模式导读](two-run/overview.zh-CN.md)
+[研究结果与 Lean 证明索引](RESULTS.md) · [多模式导读](two-run/overview.zh-CN.md) · [逐项贡献分类](../../CONTRIBUTIONS.zh-CN.md#fibonacci) · [修订稿 PDF](paper/ronova.zh-CN.pdf) · [English PDF](paper/ronova.pdf)
 
 **[跨模式长度的统一定理](two-run/envelope.md)** 同时比较四个方向和所有允许的额外长度。任意正截断、$0\le z\le1$ 的[精确两项公式](two-run/envelope-exact.md)有 [Lean 证明](Lean/Patterns/EnvelopeUnit.lean)。[任意截断的严格对数凹判据](two-run/envelope-low.md)在 $0\le z\le9/2$ 上只需检验首个保留奇数列，也适用于 $0\le\eta\le1/8$ 的严格界。任意正权重、充分大截断的[最坏模式与临界权重](two-run/envelope-phases.md)使用解析证明和有理区间证书。[任意截断的有限归约](two-run/envelope-effective.md)还包括负最优值，截断 2 或 3 时出现[无穷次最坏串长切换](two-run/envelope-steps.md)。
 
@@ -20,7 +20,7 @@ $$
 
 **证明的贡献。** 先行稿的固定列公式给出各截断的常数上限。本版解析证明给出所有有限长度的严格下界。对奇数 $k$，牛顿不等式与带权 Cassini 估计把问题归结为一个铺砖加权和的下界。结合正偶数下标的 $G_{n,k}>1$ 和奇数列下界的严格递增性，即得通式。Lean 从原始串计数证明了全部正整数截断的严格下界和最优性。[解析证明](main-theorem.md#all-cutoffs) · [先行固定列公式](https://github.com/FlareZ123/sniper/blob/3d562aaa807a0b89c119c58796b32be65540994b/problems/erz-big-descents/im-results/exceptional-lc-agent4.md#lower-edge) · [Lean 截断定理](Lean/Patterns/CutoffOptimal.lean)
 
-$8/9$ 的常数上限可由 Elizalde、Rivera Jr. 与 Zhuang 在 2024 年的生成函数推出。Zeng 在 2026 年 9 月给出按事件位置条件化的不等式。FlareZ123/sniper 在 12 月 1 日给出各长度的普通严格对数凹性。主定理页逐项对照了这些结论和本文的定量加强。[原生成函数](https://arxiv.org/html/2408.15111v1#S3.SS3) · [Zeng 的条件不等式](https://github.com/ArtificialZeng/AI-Has-Taste/blob/f3ae144b74f238f22c2b84b5283cb14ce912fd33/reproducible_source_code/BigWIN2/BW2-PR20260914-bigdescent_logconcavity/source/manuscript/main.tex) · [先行严格对数凹证明](https://github.com/FlareZ123/sniper/blob/76f7a25d8d44fad282408a9b6483424069c1fff0/problems/erz-big-descents/im-results/exceptional-lc-tiling-agent14.md)
+$8/9$ 的常数上限可由 Elizalde、Rivera Jr. 与 Zhuang 在 2024 年的生成函数推出。Zeng 在 2026 年 9 月给出按事件位置条件化的不等式。[xzwwwwww/math 的定理 1.1](https://github.com/xzwwwwww/math/blob/7b1263d66bcf89bcf901f04e88db6afdd5a25b39/%E5%AF%B9%E6%95%B0%E5%87%B9%E7%8C%9C%E6%83%B3/binary_pattern_log_concavity.tex)、FlareZ123/sniper 及 [Schubr 的定理 1.1](https://research.luminaryoddities.org/big-descent-log-concavity-pattern-avoiding-permutations/v/1) 已给出普通严格对数凹性。Ronova 是项目自定名称。主定理页逐项对照了这些结论和本文的定量加强。[原生成函数](https://arxiv.org/html/2408.15111v1#S3.SS3) · [Zeng 的条件不等式](https://github.com/ArtificialZeng/AI-Has-Taste/blob/f3ae144b74f238f22c2b84b5283cb14ce912fd33/reproducible_source_code/BigWIN2/BW2-PR20260914-bigdescent_logconcavity/source/manuscript/main.tex) · [先行严格对数凹证明](https://github.com/FlareZ123/sniper/blob/76f7a25d8d44fad282408a9b6483424069c1fff0/problems/erz-big-descents/im-results/exceptional-lc-tiling-agent14.md)
 
 ## 推论 · 排列大下降数的定量下界
 
