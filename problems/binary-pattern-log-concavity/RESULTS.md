@@ -15,7 +15,7 @@ $$
 
 ## 核心定理
 
-**[跨模式长度的统一极值定理](two-run/envelope.md)** 同时优化四种方向、模式长度、串长和保留列。给定最低模式长度和充分大的截断，[所有非负最优值](two-run/envelope-phases.md)由列极限、长模式和最短模式三段给出。大权重的有限串部分使用解析证明和有理区间证书。下表列出已由 Lean 完成的主要定理。
+**[跨模式长度的统一极值定理](two-run/envelope.md)** 同时优化四种方向、模式长度、串长和保留列。给定最低模式长度和充分大的截断，[所有非负最优值](two-run/envelope-phases.md)由列极限、长模式和最短模式三段给出。大权重的有限串部分使用解析证明和有理区间证书。[任意截断的有限归约](two-run/envelope-effective.md)也覆盖负值。截断 2 或 3 时，[最坏串长有无穷次切换](two-run/envelope-steps.md)。下表列出已由 Lean 完成的主要定理。
 
 | 问题 | 数学结果与证明 | Lean 覆盖范围 |
 |---|---|---|
@@ -49,6 +49,8 @@ $$
 | 问题 | 数学结果与证明 | 复核范围 |
 |---|---|---|
 | 权重在 $[0,1]$，任意截断 | [两项判据](two-run/envelope-exact.md)与[所有逼近序列](two-run/envelope-extremizers.md)。偶数截断只有 $P=1$ 且 $K=2,4,6$ 时可能需要第二项 | [`Patterns.Weighted.Family.envelope_odd`](Lean/Patterns/EnvelopeSwitch.lean)、[`Patterns.Weighted.Family.envelope_even`](Lean/Patterns/EnvelopeSwitch.lean)、[`Patterns.Weighted.Family.envelope_words_fixed_sInf`](Lean/Patterns/EnvelopeUnit.lean)。逼近序列分类另有解析证明 |
+| 任意截断，给定代数权重或代数端点的闭区间 | [有限归约](two-run/envelope-effective.md)给出包括负最优值的精确算法，固定有理权重时答案是有理数 | [有效大列估计](two-run/envelope-tail.md)与实量词消去。[精确程序](two-run/verify_envelope_minimum.py)实现固定模式与列上的整数串长比较 |
+| $P=1$，$K=2,3$，$4.4\le z\le4.5$ | [最坏串长的无穷次切换](two-run/envelope-steps.md)，从 283 起不跳过任何整数，最优值函数有无穷多个不可微点 | [分离引理](two-run/envelope-separation.md)和[整数证书](two-run/verify_envelope_steps.py)排除其他模式与列。第 3 列的 [`Patterns.Weighted.Threshold.words_winning_interval`](Lean/Patterns/ThresholdSwitches.lean)、[`Patterns.Weighted.Threshold.quartic_limit`](Lean/Patterns/ThresholdInfimum.lean)、[`Patterns.Weighted.Threshold.quartic_minimum`](Lean/Patterns/ThresholdInfimum.lean) 从字面计数出发 |
 | 任意正权重，$K$ 充分大 | [统一充要条件](two-run/envelope-finite.md)允许 $0\le\eta\le1$ 随 $K$ 变化，给出全部临界位置。[短模式](two-run/envelope-short.md)取最短下降模式，[长模式](two-run/envelope-phases.md)取方向 I、第 $K$ 列 | [同时增长的系数估计](two-run/envelope-saddle.md)与[独立复算](two-run/verify_envelope.py)。有限串分类为解析证明 |
 | 哪个长度先达到给定密度间隙 | [实长度最小点唯一](two-run/envelope-shape.md)，整数逐个切换。[小间隙展开](two-run/envelope-series.md)确定整数振荡 | [有理区间证书](two-run/verify_envelope_shape.py)和[有理幂级数复算](two-run/verify_envelope_series.py) |
 
