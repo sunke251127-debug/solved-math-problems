@@ -190,6 +190,7 @@ def enclose(p, lo, hi, sample):
         assert (civ+1).b < 0, p
     else:
         assert (civ+1).a > 0, p
+        assert (civ+1).b < S//4, p  # type I at height 1 in envelope-finite.md
     if p == 55:
         assert (1000*a-1187190198*b).a > 0
         assert (1000*a-1187190207*b).b < 0
@@ -211,6 +212,8 @@ def check_thresholds():
         v = box(1, 1, p)
         lo = box(a-10, a-10, d)
         hi = box(a+10, a+10, d)
+        if p >= 99:
+            assert 2*p*(b-200) > 7*d  # (t+1/2)/p > 7/(2p), hence x > 3/4
         enclose(p, lo, hi, lambda y: bracket(v, y, p, d, b-200, b+200))
     print("Individual critical weights and type IV signs for p=14,...,255.")
     n = 256
@@ -220,6 +223,7 @@ def check_thresholds():
         j = 892470-1150000*(2*i+1)//(2*256*n)
         lo = box(j-600, j-600, 10**6)
         hi = box(j+600, j+600, 10**6)
+        assert 2*77*10**7*S > 7*v.b*10**10  # same strict x bound on the tail
         enclose(0, lo, hi, lambda y: bracket(v, y, 0, 10**10, 77*10**7, 859*10**6))
     print("All p >= 256 via 256 intervals in 1/p.")
     print("Minimum at p=55 in (1187190.198, 1187190.207). Type IV changes at p=99.")

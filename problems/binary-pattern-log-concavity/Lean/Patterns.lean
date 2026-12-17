@@ -48,6 +48,8 @@ import Patterns.ResAvoid
 import Patterns.WideSigns
 import Patterns.DensitySharp
 import Patterns.HermiteSharp
+import Patterns.EnvelopeSwitch
+import Patterns.EnvelopeUnit
 
 namespace Patterns
 

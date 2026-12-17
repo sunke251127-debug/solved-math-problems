@@ -81,6 +81,7 @@ jobs:
           lake env lean WideTest.lean
           lake env lean DensityTest.lean
           lake env lean HermiteTest.lean
+          lake env lean EnvelopeTest.lean
 
       - name: Check the exact axiom dependencies
         run: |
@@ -809,5 +810,14 @@ jobs:
                Hermite.unique_root Hermite.threshold_spec Hermite.value_step Hermite.value_sum \
                Hermite.det_value Hermite.strict_other Hermite.threshold_test Hermite.all_iff \
                Hermite.equality_iff
+            standard Weighted.mass_loss_mono Weighted.even_boundary_square \
+               Weighted.Family.shortest_column Weighted.Family.envelope_eq \
+               Weighted.Family.envelope_le_column Weighted.Family.column_length_limit \
+               Weighted.Family.envelope_witness Weighted.Family.envelope_fails \
+               Weighted.Family.envelope_fixed_sInf Weighted.Family.envelope_capped_sInf \
+               Weighted.Family.envelope_odd Weighted.Family.envelope_even_iff \
+               Weighted.Family.envelope_even Weighted.Family.envelope_strict \
+               Weighted.Family.envelope_uniform_iff Weighted.Family.envelope_words_fixed_sInf \
+               Weighted.Family.envelope_words_sInf
           } > "$RUNNER_TEMP/expected-axioms.txt"
           diff -u "$RUNNER_TEMP/expected-axioms.txt" "$RUNNER_TEMP/axioms.txt"

@@ -6,6 +6,8 @@
 
 | Question | Theorem | Proof status |
 | --- | --- | --- |
+| Which pattern is worst over all four orientations and extra lengths? | [Two candidates at every cutoff](envelope-exact.md), exact for finite words at $0\le z\le1$ and for column limits at all nonnegative activities. | [Lean for finite words](../Lean/Patterns/EnvelopeUnit.lean) and [limits](../Lean/Patterns/EnvelopeSharp.lean) |
+| What changes at larger weights? | [Uniform classification](envelope.md) for all nonnegative targets at sufficiently large cutoffs. As activity grows the minimum moves from column limits to a long pattern and finally to the shortest allowed pattern. | [Analysis](envelope-finite.md) and [rational certificates](verify_envelope_shape.py) |
 | Which column gives the sharp Fibonacci bound? | [The first retained odd column](../proof.en.md#all-cutoffs) for every positive cutoff. | [Lean](../Lean/Patterns/CutoffOptimal.lean) |
 | How many columns suffice for a pair of weighted patterns? | [Two](uniform.md) for the infimum over all lengths, in all four orientations with $0\le z\le1$. | [Lean](../Lean/Patterns/StripFamily.lean) |
 | Which normalizations are closed under convolution? | [Exactly the square](power-convolution.md) $[0,1]^2$ for two independent factorial exponents. | [Lean](../Lean/Patterns/ConvPowerSharp.lean) |
@@ -13,6 +15,19 @@
 | How large a weight preserves a given gap? | [Three regimes](activity.md) for fixed lengths, fixed targets in $[0,1)$ and large cutoffs. | Analysis and [finite checks](verify_activity.py) |
 
 [Counting model](计数模型.md) · [Two-run proof in Chinese](任意长度的最优常数.md) · [Independent words](#independent-words) · [Finite rows](#minimizing-columns-in-a-finite-row) · [Reproduction](#checking-the-proof)
+
+## Joint minimum over pattern lengths
+
+Take a base $10$ or $01$ with one extra $0^a1^b$ or $1^a0^b$. Allow every $a,b\ge1$ with $a+b\ge P+2$, where $P\ge1$. Write $j$ for the first odd integer at least $K$. Set $C_0=1$, $C_1=P$, $C_{i+2}=P C_{i+1}+z C_i$. Over all four orientations and all supported positive scores $k\ge K$ the sharp constant at $0\le z\le1$ is
+
+$
+ \min\left\{\frac{K+1}{K+2},\ \frac{j+1}{j+2}
+       \left(1-\frac{(j+1)z^j}{C_j^2}\right)\right\}.
+$
+
+Every finite center lies strictly above it. The first candidate is approached by taking length limits in column $K$ of type IV and then increasing the pattern length. The second uses the shortest type IV pattern in column $j$. [All sequences approaching the bound](envelope-extremizers.md) are characterized analytically. Lean proves [when an even cutoff needs the second candidate](../Lean/Patterns/EnvelopeSwitch.lean).
+
+For $z>1$ this expression still minimizes the column limits. At large cutoffs, the [two finite regimes](envelope-phases.md) have different orientations. In the long-pattern regime the first retained column of type I wins. For the continuous profile the optimal real length is unique, so at most two neighboring integers have to be compared. At level $\eta\downarrow0$ the first critical activity for this profile is asymptotic to $e^{8/\eta+9}/\eta$. Near loss of ordinary strict log-concavity, the shortest type IV pattern wins in column $j$. See the [global proof](envelope-finite.md), [small-gap expansion](envelope-series.md) and [independent checks](verify_envelope.py).
 
 ## The original two-run family
 

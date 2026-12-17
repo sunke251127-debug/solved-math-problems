@@ -15,10 +15,11 @@ $$
 
 ## 核心定理
 
-这四项均有 Lean 证明。前两项从原始串计数出发，后两项适用于正支撑为区间的非负数列。每项都链接到证明和公理审计中的定理名称。
+**[跨模式长度的统一极值定理](two-run/envelope.md)** 同时优化四种方向、模式长度、串长和保留列。给定最低模式长度和充分大的截断，[所有非负最优值](two-run/envelope-phases.md)由列极限、长模式和最短模式三段给出。大权重的有限串部分使用解析证明和有理区间证书。下表列出已由 Lean 完成的主要定理。
 
 | 问题 | 数学结果与证明 | Lean 覆盖范围 |
 |---|---|---|
+| 所有额外长度 $p+2\ge P+2$ 和四方向，任意 $K\ge1$ | [两项公式](two-run/envelope-exact.md)给出所有非负权重下的固定列极限下确界。$0\le z\le1$ 时还是全体有限串的严格最优界，删除任意有限个初始串长也不改变答案 | [`Patterns.Weighted.Family.envelope_eq`](Lean/Patterns/EnvelopeColumns.lean)、[`Patterns.Weighted.Family.envelope_fixed_sInf`](Lean/Patterns/EnvelopeSharp.lean)、[`Patterns.Weighted.Family.envelope_words_sInf`](Lean/Patterns/EnvelopeUnit.lean) 和 [`Patterns.Weighted.Family.envelope_uniform_iff`](Lean/Patterns/EnvelopeUnit.lean) |
 | $10,011$，任意 $K\ge1$ | [严格下界与最优性](proof.en.md)。$j$ 为首个保留奇数，$F$ 为斐波那契数，$\inf G=1-j/F_{j+3}^2$。趋近下确界当且仅当最终固定 $k=j$ 且 $n\to\infty$ | 全部。[`Patterns.wordCount_cutoff_sInf`](Lean/Patterns/CutoffOptimal.lean) 和 [`Patterns.wordCount_cutoff_extremizing_sequence`](Lean/Patterns/CutoffExtremizers.lean) |
 | 基础 $10$ 或 $01$，另计 $0^a1^b$ 或 $1^a0^b$，$a+b\ge3$ | [四方向定理](two-run/pattern-families.md)及[加权证明](two-run/weighted-kernel.md)。每次额外命中乘 $0\le z\le1$。最佳常数取第 $K,K+1$ 列极限的较小者 | [全长证明](two-run/uniform.md)。[`Patterns.Weighted.Family.all_column_bound`](Lean/Patterns/StripFamily.lean)、[`Patterns.Weighted.Family.all_uniform_iff`](Lean/Patterns/StripFamily.lean)、[`Patterns.Weighted.Family.all_sInf`](Lean/Patterns/StripFamily.lean) 和 [`Patterns.Weighted.Family.larger_fails`](Lean/Patterns/WeightedFamily.lean) |
 | 归一化后卷积何时保留对数凹性 | [双端定理](two-run/power-convolution.md)。将容量 $M$ 的数列第 $i$ 项乘以 $(i!)^\alpha((M-i)!)^\beta$，卷积保持归一化对数凹的充要范围为 $[0,1]^2$。等幂对应除以二项式系数的幂 | [`Patterns.Conv.PairedLaw.convolve`](Lean/Patterns/ConvProfilePair.lean)、[`Patterns.Conv.powerClosed_iff`](Lean/Patterns/ConvPowerSharp.lean) 和 [`Patterns.Conv.binomial_convolution_iff`](Lean/Patterns/ConvPowerRange.lean) |
@@ -28,6 +29,7 @@ $$
 
 | 要解决的问题 | 入口 |
 | --- | --- |
+| 模式长度无上限时，哪种模式先达到目标？ | [跨模式长度的极值](RESULTS.md#joint) |
 | 命中权重能有多大，固定列极限什么时候失效？ | [正权重与有限最小点](RESULTS.md#weights) |
 | 任意长度与方向的模式对有哪些全长界？ | [单串全长界](RESULTS.md#single) |
 | 固定串长后怎么找最坏下标？ | [有限行与换列](RESULTS.md#rows) |
@@ -37,6 +39,18 @@ $$
 | 怎样复算结果并检查依赖？ | [复现与审计](RESULTS.md#verify) |
 
 下表中，**解析证明**有时包含有限整数或有理区间证书。Lean 只核实**取值**时，全局比较另有证明。单列的**极限**能排除更大的统一下界，证明最优性还需所有有限位置的下界。
+
+<a name="joint"></a>
+
+## 跨模式长度的极值
+
+固定最小参数 $P\ge1$，允许全部 $p=a+b-2\ge P$ 和四个方向。与下节逐个固定模式的结果分开。
+
+| 问题 | 数学结果与证明 | 复核范围 |
+|---|---|---|
+| 权重在 $[0,1]$，任意截断 | [两项判据](two-run/envelope-exact.md)与[所有逼近序列](two-run/envelope-extremizers.md)。偶数截断只有 $P=1$ 且 $K=2,4,6$ 时可能需要第二项 | [`Patterns.Weighted.Family.envelope_odd`](Lean/Patterns/EnvelopeSwitch.lean)、[`Patterns.Weighted.Family.envelope_even`](Lean/Patterns/EnvelopeSwitch.lean)、[`Patterns.Weighted.Family.envelope_words_fixed_sInf`](Lean/Patterns/EnvelopeUnit.lean)。逼近序列分类另有解析证明 |
+| 任意正权重，$K$ 充分大 | [统一充要条件](two-run/envelope-finite.md)允许 $0\le\eta\le1$ 随 $K$ 变化，给出全部临界位置。[短模式](two-run/envelope-short.md)取最短下降模式，[长模式](two-run/envelope-phases.md)取方向 I、第 $K$ 列 | [同时增长的系数估计](two-run/envelope-saddle.md)与[独立复算](two-run/verify_envelope.py)。有限串分类为解析证明 |
+| 哪个长度先达到给定密度间隙 | [实长度最小点唯一](two-run/envelope-shape.md)，整数逐个切换。[小间隙展开](two-run/envelope-series.md)确定整数振荡 | [有理区间证书](two-run/verify_envelope_shape.py)和[有理幂级数复算](two-run/verify_envelope_series.py) |
 
 <a name="weights"></a>
 
