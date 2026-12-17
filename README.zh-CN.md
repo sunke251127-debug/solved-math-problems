@@ -1,32 +1,108 @@
 <a name="数学问题与证明"></a>
 
-# 二进制串模式计数在任意截断下的最优常数（Ronova 定理）
+# 二进制模式计数与卷积的最优对数凹界
 
-[English](README.md) · **简体中文**
+[English](README.md) · **简体中文** · [研究结果与证明索引](problems/binary-pattern-log-concavity/RESULTS.md) · [多模式导读](problems/binary-pattern-log-concavity/two-run/overview.zh-CN.md) · [Lean 定理与测试](problems/binary-pattern-log-concavity/Lean/README.md)
 
-记 $b_{n,k}$ 为长度 $n$、以 $1$ 结尾，且连续模式 $10$ 和 $011$ 合计出现 $k$ 次的二进制串数，出现位置允许重叠。支撑的右端点为 $d_n=\lfloor(2n-2)/3\rfloor$。给定正整数 $r$，只保留 $k\ge r$ 的下标，Ronova 定理给出归一化对数凹差的最佳统一下界。
+## 1. Ronova 定理给出任意截断的最优常数
+
+长度为 $n$、末位为 $1$ 的二进制串中，连续模式 $10$ 和 $011$ 每出现一次就得一分，允许重叠。例如 $1011$ 得两分。记 $b_{n,k}$ 为得分恰为 $k$ 的串数，$d_n=\lfloor(2n-2)/3\rfloor$。给定正整数截断 $K$，令 $j$ 为不小于 $K$ 的最小奇数。
 
 $$
-G_{n,k}=(k+1)\left(1-\frac{b_{n,k-1}b_{n,k+1}}{b_{n,k}^2}\right)>C_r,\qquad C_r=1-\frac{j}{F_{j+3}^2}.
+G_{n,k}=(k+1)\left(1-\frac{b_{n,k-1}b_{n,k+1}}{b_{n,k}^2}\right)
+>C_K=1-\frac{j}{F_{j+3}^2}.
 $$
 
-其中 $j$ 是不小于 $r$ 的最小奇数，$F_m$ 是斐波那契数，$F_0=0$、$F_1=1$。每个有限长度 $n\ge1$ 和合法下标 $r\le k\le d_n$ 都满足严格不等式。固定 $k=j$、令 $n\to\infty$，归一化差趋于 $C_r$，且只有这一列能逼近它。每个正偶数下标都满足 $G_{n,k}>1$。
+其中 $F_0=0,\ F_1=1,\ F_{m+2}=F_{m+1}+F_m$。**对每个有限串长和每个 $K\le k\le d_n$，不等式都严格成立。** 所有这些位置的下确界正是 $C_K$。沿合法参数序列 $(n_t,k_t)$ 逼近它，当且仅当 $n_t\to\infty$ 且从某项起恒有 $k_t=j$。每个正偶数下标还满足 $G_{n,k}>1$。
 
-| 截断起点 $r$ | 最佳常数 $C_r$ | 逼近下确界的列 |
-| --- | --- | --- |
-| $1$ | $8/9$ | $k=1$ |
-| $2$ 或 $3$ | $61/64$ | $k=3$ |
-| $4$ 或 $5$ | $436/441$ | $k=5$ |
+| 截断 $K$ | 最佳常数 $C_K$ | 逼近下确界的列 |
+| --- | ---: | ---: |
+| $1$ | $8/9$ | $1$ |
+| $2$ 或 $3$ | $61/64$ | $3$ |
+| $4$ 或 $5$ | $436/441$ | $5$ |
 
-先行稿的固定列渐近式给出了每个截断的常数上限。v0.3.4 证明了反方向的不等式，对每个有限长度和每个保留的下标都得到与上限匹配的严格下界。[任意截断的证明](problems/binary-pattern-log-concavity/main-theorem.md#all-cutoffs) · [先行固定列公式](https://github.com/FlareZ123/sniper/blob/3d562aaa807a0b89c119c58796b32be65540994b/problems/erz-big-descents/im-results/exceptional-lc-agent4.md#lower-edge)
+[任意截断的证明](problems/binary-pattern-log-concavity/main-theorem.md#all-cutoffs) · [从原始计数出发的 Lean 证明](problems/binary-pattern-log-concavity/Lean/Patterns/CutoffOptimal.lean) · [极值序列](problems/binary-pattern-log-concavity/Lean/Patterns/CutoffExtremizers.lean) · [精确整数验证](problems/binary-pattern-log-concavity/verify.py)
+
+<a name="推广到任意长度的两段模式"></a>
+
+## 2. 四种带权模式组合，只需比较两列
+
+基础模式取 $10$ 或 $01$，额外模式取 $0^a1^b$ 或 $1^a0^b$，其中 $a,b\ge1$ 且 $a+b\ge3$。每次命中都加一分。额外模式命中 $h$ 次的串权重为 $z^h$，其中 $0\le z\le1$，约定 $0^0=1$。此时 $b_{n,k}$ 表示总权重。
+
+固定方向后，两个游程的长度只通过 $a+b$ 影响计数。写 $g_k=\lim_{n\to\infty}G_{n,k}$。对任意正截断 $K$，
+
+$$
+G_{n,k}>g_k,\qquad
+\inf_{\substack{n\ge1,\ k\ge K\\b_{n,k}>0}}G_{n,k}=\min\{g_K,g_{K+1}\}.
+$$
+
+左边的严格界适用于每个有正权重的正分数。若额外模式长度至少为 4，**四种方向共同的最优界为 $G>1/3$**。例如 $10$ 配长度为 5 的 $0^a1^b$，取单位权重时，[前两个不同的截断常数](problems/binary-pattern-log-concavity/Lean/Patterns/StripOriginal.lean)为 $166/169$ 和 $20155/20164$。
+
+[原方向的通式](problems/binary-pattern-log-concavity/two-run/任意长度的最优常数.md) · [四方向公式与证明](problems/binary-pattern-log-concavity/two-run/uniform.md) · [全长 Lean 证明](problems/binary-pattern-log-concavity/Lean/Patterns/StripFamily.lean) · [共同锐界](problems/binary-pattern-log-concavity/Lean/Patterns/StripFloor.lean) · [反转分类](problems/binary-pattern-log-concavity/Lean/Patterns/StripRows.lean)
+
+## 3. 卷积保留对数凹性的充要条件
+
+取两个非负数列，下标范围分别为 $0,\ldots,M$ 和 $0,\ldots,N$，各自的正支撑都是整数区间。把第一个数列的第 $i$ 项乘以 $(i!)^\alpha((M-i)!)^\beta$。第二个数列和普通卷积结果分别用 $N$ 和 $M+N$ 替换 $M$，指数不变。
+
+**两组输入归一化后对数凹，能否保证卷积结果归一化后也对数凹？** 对所有容量和输入都成立的充要条件是
+
+$$
+(\alpha,\beta)\in[0,1]^2.
+$$
+
+当 $\alpha=\beta$ 时，这等价于把第 $i$ 项除以 $\binom{M}{i}^{\alpha}$。相关的卷积不等式还能保留 $[0,1]$ 内的共同下界。任意固定条数的串按第一条定理独立计分再求和，允许各串长度任意，总分截断为 1 时最佳常数仍为 $8/9$。
+
+[局部不等式](problems/binary-pattern-log-concavity/two-run/local-convolution.md) · [双端幂次定理](problems/binary-pattern-log-concavity/two-run/power-convolution.md) · [Lean 充要条件](problems/binary-pattern-log-concavity/Lean/Patterns/ConvPowerSharp.lean) · [二项式幂](problems/binary-pattern-log-concavity/Lean/Patterns/ConvPowerRange.lean) · [独立串求和](problems/binary-pattern-log-concavity/Lean/Patterns/ConvFibonacci.lean)
+
+<a name="多模式与带权计数"></a>
+
+## 什么时候最坏情形出现在有限串长？
+
+| 模式集合，单位权重，$K=1$ | $\inf G$ | 最坏情形 |
+| --- | ---: | --- |
+| $10,011$ | $8/9$ | [固定 $k=1$，令 $n\to\infty$](problems/binary-pattern-log-concavity/Lean/Patterns/CutoffOptimal.lean) |
+| $10,011,0111$ | $500025/528529$ | [仅在 $(n,k)=(29,2)$ 取到](problems/binary-pattern-log-concavity/two-run/triple-sharp.md) |
+| $10,001,011$ | $-\infty$ | [第一列已经下无界](problems/binary-pattern-log-concavity/Lean/Patterns/Multiple.lean) |
+
+第一行和第三行有完整 Lean 证明。第二行由 Lean [核实该处取值](problems/binary-pattern-log-concavity/Lean/Patterns/NestedEval.lean)，全局下界与唯一性用解析证明和精确检查。
+
+**固定正权重。** 逐个固定额外模式长度，取充分大的截断。额外长度为 3 至 15 时，最优常数总由两列极限决定。从长度 16 起，权重足够大时，最小值出现在第 $K$ 列的某个有限串长。临界权重最低的是长度 57。[连续极限函数的长度分界](problems/binary-pattern-log-concavity/Lean/Patterns/DensitySharp.lean)已由 Lean 证明，[有限最小点和临界权重排序](problems/binary-pattern-log-concavity/two-run/density.md)使用解析估计和有理区间证书。
+
+**给定目标间隙。** 取 $0\le\eta<1$，要求所有保留位置都满足 $G>\eta$。固定额外模式长度和方向后，当 $K$ 充分大，可行正权重组成开区间。上端点可能收敛到有限值、线性增长或按 $K^2/\log^2 K$ 增长。[临界权重定理](problems/binary-pattern-log-concavity/two-run/activity.md)使用解析证明。[三位模式](problems/binary-pattern-log-concavity/two-run/hermite.md)用到的[两条 Hermite 锐界](problems/binary-pattern-log-concavity/Lean/Patterns/HermiteSharp.lean)已有 Lean 证明。
+
+<details>
+<summary>更多结果涉及大权重、嵌套模式和独立和</summary>
+
+[权重超过 1](problems/binary-pattern-log-concavity/two-run/positive-pairs.md) 后，最小的固定列极限可能要查到第 4 个保留列。例如 $10,011$ 每次命中 $011$ 乘 20，第 4 列极限比前三列都小。若权重恰取 2，任意正截断的下确界都是 1，所有有限正支撑位置都严格大于 1。
+
+额外长度为 4、$K=256$、$z=5220$ 时，所有保留列的极限都大于 $0.18$。四种方向却都在串长 701 时出现 $G<-0.07$ 的位置。[精确整数复核](problems/binary-pattern-log-concavity/two-run/verify_activity.py)
+
+单位权重下继续增加模式，$10,011,0111,01111,\ldots,01^q$ 在 $q\ge4$ 时每个有限串长的正支撑位置都满足 $G>1$，且每个正截断的下确界都为 1。[完整分类](problems/binary-pattern-log-concavity/two-run/chains-uniform.md)覆盖四个方向和任意长的逐级嵌套阈值。[Lean 已证明](problems/binary-pattern-log-concavity/two-run/nested-lean.md)联合计数、支撑、固定列极限和对更大常数的排除。全长严格不等式由解析证明、整数差分和区间证书给出。
+
+[任意正权重的嵌套链](problems/binary-pattern-log-concavity/two-run/weighted-caps.md)中，四模式的[临界权重](problems/binary-pattern-log-concavity/two-run/cap-window.md)约为 1.3489683472。权重取临界值时，阶乘加权后有一段宽度为 $\Theta(\sqrt n)$ 的连续区间失效，失效列数减去主项后的极限服从三角分布。此处使用解析证明与精确证书。
+
+[逐系数卷积定理](problems/binary-pattern-log-concavity/two-run/convolution.md)与[余量的 Lean 证明](problems/binary-pattern-log-concavity/two-run/convolution-lean.md)适用于独立计分。只在总分上做截断时，Fibonacci 模型有另一条[最优常数公式](problems/binary-pattern-log-concavity/two-run/sums.md)。当条数不限、截断 $K$ 趋于无穷，最优常数趋于 $0.97277777728\ldots$。所有充分大的 $K$ 只需比较两个有理数，尚无显式起点。
+
+对 $01$ 配 $100$ 或 $110$，单串在所有正奇数列都有 $G>1$。两条等长串相加后，单位权重下第 7、9 列第一次低于 1 的长度分别为 246127、178726。[Lean 证明](problems/binary-pattern-log-concavity/two-run/sums-critical.md)还给出奇数列的临界权重 $3/4$。[固定组合](problems/binary-pattern-log-concavity/two-run/sums-fixed.md)与[此类模式条数不限](problems/binary-pattern-log-concavity/two-run/sums-even.md)分别有大截断公式。
+
+另见适用于远离两端分数的[任意模式集合判据](problems/binary-pattern-log-concavity/two-run/bulk-laws.md)。
+
+</details>
 
 ## 证明与形式化
 
-证明把计数写成一个二项系数数组的对角线。牛顿不等式估计同一行上相邻系数的变化。带权 Cassini 不等式控制另一方向，并解释偶数下标为什么能得到更强的界。Lean 从逐位计数的定义证明了任意正整数截断的严格下界、首个保留奇数列的极限及所有合法参数上的下确界。配套程序以精确整数逐点核对了 $n\le200$ 的 13,200 个正支撑下标及 $n\le1000$ 的 332,667 个正支撑下标。铺砖附证从先行递推给出此前两个锐界的另一证明。[中文证明](problems/binary-pattern-log-concavity/main-theorem.md) · [铺砖附证](problems/binary-pattern-log-concavity/tiling-proof.md) · [Lean 截断定理](problems/binary-pattern-log-concavity/Lean/Patterns/CutoffOptimal.lean) · [论文 PDF](https://github.com/sunke251127-debug/solved-math-problems/releases/download/v0.3.4/binary-pattern-log-concavity.pdf)
+[复算说明](problems/binary-pattern-log-concavity/README.md#复算) · [Lean 总入口](problems/binary-pattern-log-concavity/Lean/Patterns.lean) · [公理审计](problems/binary-pattern-log-concavity/Lean/Audit.lean) · [持续集成](.github/workflows/verify.yml) · [原论文 PDF，v0.3.4](https://github.com/sunke251127-debug/solved-math-problems/releases/download/v0.3.4/binary-pattern-log-concavity.pdf)
 
-带权 Cassini 引理可由 Johnson、Kontoyiannis、Madiman 于 2008 年证明的系数变号性质与经典 Cassini 恒等式推出。本文用它控制奇数下标处的对数凹差。 [2008 年原文，式 (32) 与引理 4.3](https://arxiv.org/pdf/0805.4112v1#page=19)
+前三条主定理均有 Lean 4.28.0 证明。原题的[独立程序](problems/binary-pattern-log-concavity/verify.py)还逐点核对了 $n\le1000$ 的 332,667 个正支撑下标。[引用信息](CITATION.cff)对应 v0.3.4 发布版。引用后续推广时，请注明所用提交。
 
 ## 与已有结果的关系
+
+[先行固定列公式](https://github.com/FlareZ123/sniper/blob/3d562aaa807a0b89c119c58796b32be65540994b/problems/erz-big-descents/im-results/exceptional-lc-agent4.md#lower-edge)给出了最佳常数的上限。第一条定理用牛顿不等式、带权 Cassini 估计和铺砖权重，证明匹配的严格下界对**每个有限长度**都成立。[铺砖附证](problems/binary-pattern-log-concavity/tiling-proof.md) · [推广结果的文献对照](problems/binary-pattern-log-concavity/two-run/PRIOR_ART.md)
+
+<details>
+<summary>先行结果、引用和作者原注</summary>
+
+带权 Cassini 引理可由 Johnson、Kontoyiannis、Madiman 于 2008 年证明的系数变号性质与经典 Cassini 恒等式推出。本文用它控制奇数下标处的对数凹差。 [2008 年原文，式 (32) 与引理 4.3](https://arxiv.org/pdf/0805.4112v1#page=19)
 
 Elizalde、Rivera Jr. 和 Zhuang 在 2024 年给出的生成函数已能推出 $k=1$ 的极限，从而排除 $r=1$ 时一切大于 $8/9$ 的常数。他们的双射还把本文的定量下界转移到同时避免 $123$ 和 $132$ 的排列的大下降数分布。2026 年 9 月，Xiaojian Zeng 对同一组事件研究了固定其余位置的条件计数，在两个自由位置的情形得到了锐因子 $2$。[原论文定理 3.5 与引理 3.6](https://arxiv.org/html/2408.15111v1#S3.SS3) · [Zeng 的手稿](https://github.com/ArtificialZeng/AI-Has-Taste/blob/f3ae144b74f238f22c2b84b5283cb14ce912fd33/reproducible_source_code/BigWIN2/BW2-PR20260914-bigdescent_logconcavity/source/manuscript/main.tex)
 
@@ -34,6 +110,6 @@ Elizalde、Rivera Jr. 和 Zhuang 在 2024 年给出的生成函数已能推出 $
 
 截至 2026 年 12 月 7 日，在已查阅的公开材料中，尚未找到早于本项目 v0.2.0、对每个长度和正支撑下标给出 $8/9$ 锐界的证明。[首次发布锐界的项目版本](https://github.com/sunke251127-debug/solved-math-problems/releases/tag/v0.2.0)
 
-[复算说明](problems/binary-pattern-log-concavity/README.md) · [引用信息](CITATION.cff)
-
 随便让AI做的，AI说 $8/9$ 和 $61/64$ 的证明通过Lean验证后就交了，如果有错误还请多多指正，定理的命名纯粹瞎命名的，不要骂我ヽ(*≧ω≦)ﾉ。
+
+</details>

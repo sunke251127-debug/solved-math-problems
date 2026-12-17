@@ -11,7 +11,7 @@ open Filter Topology
 namespace Patterns
 /-- For fixed shift and degree the leading coefficient of the binomial term is
 the reciprocal factorial. The induction is the adjacent-binomial identity. -/
-private theorem shifted_choose_leading (m k : ℕ) :
+theorem shifted_choose_leading (m k : ℕ) :
     Tendsto (fun n : ℕ => ((n-m).choose k : ℝ) / (n : ℝ)^k)
       atTop (𝓝 (1 / (k.factorial : ℝ))) := by
   induction k with
@@ -56,7 +56,7 @@ private theorem fib_cassini_real (t : ℕ) :
     rw [f] at ih
     linarith only [ih]
 
-private theorem normalized_ratio (a b c x : ℝ) (q : ℕ) (hx : x ≠ 0) :
+theorem normalized_ratio (a b c x : ℝ) (q : ℕ) (hx : x ≠ 0) :
     (a/x^q) * (c/x^(q+2)) / (b/x^(q+1))^2 = a*c / b^2 := by
   by_cases hb : b = 0
   · simp [hb]

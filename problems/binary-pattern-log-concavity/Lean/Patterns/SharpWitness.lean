@@ -55,4 +55,24 @@ theorem wordCount_larger_constant_fails (c : ℝ) (hc : (8:ℝ)/9 < c) :
   push_cast
   nlinarith only [hy, h₂', Nat.cast_nonneg (α := ℝ) t]
 
+/-- The factorially weighted first column has just one equality, at n = 25.
+The comparison is made on the support of that column. -/
+theorem wordCount_first_transition (n : ℕ) (hn : 3 ≤ n) :
+    (2 * wordCount n 0 * wordCount n 2 < wordCount n 1 ^ 2 ↔ n < 25) ∧
+    (2 * wordCount n 0 * wordCount n 2 = wordCount n 1 ^ 2 ↔ n = 25) ∧
+    (wordCount n 1 ^ 2 < 2 * wordCount n 0 * wordCount n 2 ↔ 25 < n) := by
+  by_cases h : 5 ≤ n
+  · obtain ⟨t, rfl⟩ : ∃ t, n=t+5 := ⟨n-5, by omega⟩
+    obtain ⟨h₀, h₁, h₂⟩ := first_three_counts t
+    rw [h₀, h₁]
+    have hid : (3*t+8)^2 + t*(t+2) =
+        2*2*wordCount (t+5) 2 + 20*(t+2) := by
+      nlinarith only [h₂]
+    have hp : 0 < t+2 := by omega
+    have hlt : t*(t+2) < 20*(t+2) ↔ t < 20 := Nat.mul_lt_mul_right hp
+    have hgt : 20*(t+2) < t*(t+2) ↔ 20 < t := Nat.mul_lt_mul_right hp
+    omega
+  · have : n = 3 ∨ n = 4 := by omega
+    rcases this with rfl | rfl <;> decide
+
 end Patterns

@@ -257,4 +257,15 @@ theorem odd_bound (n h s : ℕ) (hh : 0<h) (hn : 2*h≤n) :
   exact_mod_cast (show (M n (2*h-2) s:ℚ)*M n (2*h) s ≤ (M n (2*h-1) s:ℚ)^2 +
       ((n-(h-1)).choose s:ℚ)*(n-h).choose s by linarith)
 
+/-- Keep the square correction in the even case. This form applies when
+the binomial degree and tiling length have different shifts. -/
+theorem even_square (n h s : ℕ) (hh : 0 < h) (hn : 2*h+1 ≤ n) :
+    M n (2*h-1) s * M n (2*h+1) s + (n-h).choose s ^ 2 ≤ M n (2*h) s ^ 2 := by
+  have H := weighted_cassini (r := 2*h) (by omega) (balanced_binom n s)
+  rw [weighted_eval n (2*h) s (by omega), weighted_eval n (2*h-1) s (by omega),
+    weighted_eval n (2*h+1) s hn, pow_mul, neg_one_sq, one_pow, one_mul,
+    show 2*h/2 = h by omega, show (2*h+1)/2 = h by omega,
+    binom, if_pos (by omega), ← pow_two] at H
+  exact_mod_cast (le_sub_iff_add_le'.mp H)
+
 end Patterns.Cassini
