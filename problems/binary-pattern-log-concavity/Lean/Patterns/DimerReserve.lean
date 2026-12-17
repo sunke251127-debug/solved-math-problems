@@ -16,7 +16,7 @@ def available (s : ℕ) (X : Coeffs) (n : ℕ) : ℝ :=
 
 variable {s p : ℕ} {X : Coeffs}
 
-theorem tiles_free (m : Model) (p c i : ℕ) : Free (c+i) (tiles m p c i) :=
+theorem tiles_free {Z : ℝ} (m : Model Z) (p c i : ℕ) : Free (c+i) (tiles m p c i) :=
   ⟨_,polynomial_nn m p i,expansion m p c i⟩
 
 theorem Free.insert (hf : Free s X) (p : ℕ) : Free (s+1) (step p ⊛ X) := by

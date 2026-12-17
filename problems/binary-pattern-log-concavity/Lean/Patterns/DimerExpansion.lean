@@ -28,12 +28,12 @@ theorem domino_mul (p : ℕ) :
     domino p=point p ⊛ unitPart ⊛ unitPart :=
   (point_shift p (unit_kernel.product unit_kernel).zero).symm
 
-def polynomial (m : Model) (p : ℕ) : ℕ → Coeffs
+def polynomial {Z : ℝ} (m : Model Z) (p : ℕ) : ℕ → Coeffs
   | 0 => parts unitPart 0
   | 1 => capped p + m.boundary • parts unitPart 0
   | i+2 => capped p ⊛ polynomial m p (i+1)+m.z • (point p ⊛ polynomial m p i)
 
-variable (m : Model) (p c : ℕ)
+variable {Z : ℝ} (m : Model Z) (p c : ℕ)
 
 theorem polynomial_nn (i n : ℕ) : 0 ≤ polynomial m p i n := by
   induction i using Nat.strong_induction_on generalizing n with

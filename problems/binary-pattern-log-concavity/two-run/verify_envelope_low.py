@@ -235,8 +235,8 @@ def check_calculator():
         target = exact(p, Fraction(z), k)
         assert sharp(p, k, z) == (target, []) and strict(p, k, z, target)
     assert not strict(1, 2, "4.5", Fraction(-125649346850, 59373120667))
-    for f, args in [(strict, (1, 7, "4.5", "0.13")), (strict, (1, 7, "4.6", 0)),
-                    (threshold, (1, 2, "0.2")), (threshold, (1, 2, -1))]:
+    for f, args in [(strict, (1, 7, "4.6", 0)), (sharp, (2, 3, "4.6")),
+                    (threshold, (1, 2, "0.76")), (threshold, (1, 2, -1))]:
         try:
             f(*args)
         except ValueError:

@@ -13,12 +13,26 @@ def test(k, x):
 
 
 def critical():
-    for k, a, lo, hi in [(2, 3584592542, 145, 147),
-                          (4, 6375200844, 19, 20),
-                          (6, 9571504706, -125, -124)]:
+    # K, lower grid endpoint, bracket for the 1/n difference at P=1
+    # in hundredths, largest P such that P^2 times the root is <= 9/2.
+    cases = [
+        (2, 3584592542, 145, 147, 3),
+        (4, 6375200844, 19, 20, 2),
+        (6, 9571504706, -125, -124, 2),
+        (8, 13139214621, -280, -279, 1),
+        (10, 17054255032, -444, -443, 1),
+        (12, 21298337873, -613, -612, 1),
+        (14, 25856858958, -786, -785, 1),
+        (16, 30717755339, -963, -962, 1),
+        (18, 35870816587, -1143, -1142, 1),
+        (20, 41307237844, -1325, -1324, 1),
+    ]
+    ties = 0
+    for k, a, lo, hi, pmax in cases:
         l, u = F(a, 10**10), F(a+1, 10**10)
         assert test(k, l) < 0 < test(k, u)
-        assert F(1, 4) < l < u < 1
+        assert F(1, 4) < l < u and (u < 1) == (k <= 6)
+        assert pmax**2*u < F(9, 2) < (pmax+1)**2*l
         v = w = F(0)
         for j in range(1, k+2):
             q0, q1 = l*pol(j-1, l)/pol(j+1, u), u*pol(j-1, u)/pol(j+1, l)
@@ -29,7 +43,14 @@ def critical():
             v, w = r, s
         A = F((k+1)**2, k+2)
         assert F(lo, 100) < (A+1)*d0-3*A <= (A+1)*d1-3*A < F(hi, 100)
-    assert test(8, F(1)) < 0
+        for p in range(1, pmax+1):
+            d_lo = (A+1)*(p-1+d0)-(p+2)*A
+            d_hi = (A+1)*(p-1+d1)-(p+2)*A
+            assert (0 < d_lo <= d_hi) if k <= 4 else (d_lo <= d_hi < 0)
+            ties += 1
+    assert test(8, F(1)) < 0 and test(22, F(9, 2)) < 0
+    assert ties == 14
+    print(f"{len(cases)} normalized switches, {ties} ties resolved through weight 9/2.")
 
 
 def small(n, p):
@@ -113,5 +134,5 @@ def weight():
 
 if __name__ == "__main__":
     critical()
-    print(f"Three critical comparisons. {scan():,} lengths, {rounding()} switch sides, "
+    print(f"{scan():,} lengths, {rounding()} switch sides, "
           f"{weight()} derivative signs.")

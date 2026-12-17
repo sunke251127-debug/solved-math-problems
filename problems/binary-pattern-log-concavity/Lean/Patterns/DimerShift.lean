@@ -8,7 +8,7 @@ namespace Patterns.Weighted.Dimer
 open Finset Conv Length Avoid
 local infixr:67 " ⊛ " => convolve
 
-variable (m : Model) (p c : ℕ)
+variable {Z : ℝ} (m : Model Z) (p c : ℕ)
 
 def Ordered (j : ℕ) := Precedes (tiles m p c j) (unitPart ⊛ tiles m p c j)
 

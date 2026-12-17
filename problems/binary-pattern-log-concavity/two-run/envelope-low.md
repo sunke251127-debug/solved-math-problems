@@ -1,6 +1,6 @@
 # 任意截断的严格对数凹判据与小目标的最优界
 
-[跨长度定理](envelope.md) · [固定列的两项公式](envelope-exact.md) · [整数证书](verify_envelope_low.py) · [精确计算器](sharp_bound.py) · [无穷次切换](envelope-steps.md)
+[完整最优值和精确端点](envelope-endpoint.md) · [跨长度定理](envelope.md) · [固定列的两项公式](envelope-exact.md) · [整数证书](verify_envelope_low.py) · [精确计算器](sharp_bound.py) · [无穷次切换](envelope-steps.md)
 
 **Strict log-concavity at every cutoff.** For any minimum extra length, score cutoff and weight $0\le z\le9/2$, the least odd retained score gives an exact test for every strict target from zero to $1/8$. At the critical weight every finite position is still strict. For minimum extra length three and cutoffs one through five the test holds for every nonnegative weight. Below the level $1/8$ we determine the actual infimum, including the negative region where the minimizing word length switches infinitely often.
 
@@ -49,7 +49,7 @@ $D=\min(Q_K,d_j(P,z))$，$\Gamma=\inf G$。有以下完整的低值分类，包�
 
 * 若 $P=1,\ K\in\{2,3\}$ 且 $z>\zeta$，其中 $\zeta$ 是 $4z^4-10z^3-30z^2-16z-3$ 的唯一正根，则 $\Gamma<D<-2$，由[逐串长切换公式](envelope-steps.md)精确给出，有限取到。
 * 其余情形若 $D\le1/8$，则 $\Gamma=D$，每个有限位置严格。
-* 若 $D>1/8$，则 $1/8<\Gamma\le D$。在 $0\le z\le1$ 上已知 $\Gamma=D$。这里没有断言后一等式在整个区间仍成立。
+* 若 $D>1/8$，本页的估计给出 $1/8<\Gamma\le D$。[逐列严格界及插入证明](envelope-endpoint.md)进一步给出 $\Gamma=D$ 和任意非负目标的充要条件。
 
 ## 2. 证明的归约
 

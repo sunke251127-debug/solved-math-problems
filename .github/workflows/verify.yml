@@ -84,6 +84,7 @@ jobs:
           lake env lean EnvelopeTest.lean
           lake env lean ThresholdTest.lean
           lake env lean LowTest.lean
+          lake env lean EndpointTest.lean
 
       - name: Check the exact axiom dependencies
         run: |
@@ -845,5 +846,20 @@ jobs:
                Weighted.Low.Growth.discount Weighted.Low.Growth.neighbors \
                Weighted.Low.loss_two Weighted.Low.tail_loss \
                Weighted.Low.Growth.tail
+            standard Weighted.Threshold.quartic_range Weighted.Threshold.quartic_root
+            standard Weighted.Threshold.quartic_enclosure Weighted.Threshold.quartic_tail
+            standard Weighted.Threshold.eventual_step Weighted.Threshold.third_eventually_below
+            standard Weighted.Threshold.third_endpoint Weighted.Threshold.envelope_failure
+            standard Weighted.Endpoint.Budget.add Weighted.Endpoint.Budget.scale
+            standard Weighted.Endpoint.Budget.product Weighted.Endpoint.Budget.insert
+            standard Weighted.Endpoint.companion_prefix Weighted.Endpoint.blend_nn
+            standard Weighted.Endpoint.blend_zero Weighted.Endpoint.blend_mono
+            standard Weighted.Endpoint.companion_order Weighted.Endpoint.shifted_square
+            standard Weighted.Endpoint.polynomial_support Weighted.Endpoint.tile_moment
+            standard Weighted.Endpoint.first_moment Weighted.Endpoint.marker_upper
+            standard Weighted.Endpoint.domino_mass Weighted.Endpoint.blend_dominates
+            standard Weighted.Endpoint.insertion_gap Weighted.Threshold.value_antitone
+            standard Weighted.Threshold.third_gap_tail Weighted.Threshold.third_strict_anti
+            standard Weighted.Threshold.third_tail
           } > "$RUNNER_TEMP/expected-axioms.txt"
           diff -u "$RUNNER_TEMP/expected-axioms.txt" "$RUNNER_TEMP/axioms.txt"

@@ -114,40 +114,60 @@ def blocks(coeff, last):
     return runs
 
 
-def extrema(tag, p, k, z):
-    """Return (exact infimum, list of all closed integer intervals attaining it)."""
+def check_lengths(min_word, stride):
+    if any(not isinstance(i, int) or i < 1 for i in (min_word, stride)):
+        raise ValueError("require positive integers min_word and stride")
+
+
+def extrema(tag, p, k, z, *, min_word=1, stride=1):
+    """Infimum and attaining intervals on n = min_word + stride*i, i >= 0.
+
+    Report word lengths, with both endpoints included. Between endpoints
+    only members of this arithmetic progression are considered.
+    """
+    check_lengths(min_word, stride)
     if tag not in TAGS or min(p, k) < 1 or z <= 0:
         raise ValueError("require I/II/III/IV, p,k >= 1 and z > 0")
     z = Fraction(z)
     edge, shift, extra = TAGS[tag]
     start = ((3*k+edge+shift+2*extra+1)//2 if p == 1 else 2*k+shift+extra)
+
+    def first(n):
+        return max(0, (n-min_word+stride-1)//stride)
+
+    def length(i):
+        return min_word+stride*i
+
+    # Cut in the index i, leaving all finite differences on a unit grid.
+    start = first(start)
     kernels = [atoms(tag, p, j, z) for j in (k-1, k, k+1)]
-    cuts = sorted({start} | {t+r for row in kernels for _, t, r in row if t+r > start})
+    cuts = sorted({start} | {first(t+r) for row in kernels for _, t, r in row
+                             if t+r > length(start)})
     # On each piece deg b_j <= 2j+shift+extra. The cleared difference
     # between adjacent G values has degree at most four times this at j=k.
     order = 4*(2*k+shift+extra)
     best = limit(tag, p, k, z)
     winners = []
 
-    def ratio(n):
-        left, mid, right = (count(row, n) for row in kernels)
+    def ratio(i):
+        left, mid, right = (count(row, length(i)) for row in kernels)
         assert mid > 0
         return left*right, mid*mid
 
-    def include(n, end):
+    def include(i, end):
         nonlocal best
-        top, bottom = ratio(n)
+        top, bottom = ratio(i)
         gap = (k+1)*(1-Fraction(top, bottom))
         if gap < best:
             best = gap
             winners.clear()
         if gap == best:
-            winners.append((n, end))
+            winners.append((i, end))
 
     for start, stop in zip(cuts, cuts[1:]+[None]):
         if stop is not None and stop-start <= order+1:
-            for n in range(start, stop):
-                include(n, n)
+            for i in range(start, stop):
+                include(i, i)
             continue
         data = [ratio(start+i) for i in range(order+2)]
         delta = [a*d-b*c for (a, b), (c, d) in zip(data, data[1:])]
@@ -166,7 +186,7 @@ def extrema(tag, p, k, z):
             merged[-1] = merged[-1][0], hi
         else:
             merged.append((lo, hi))
-    return best, merged
+    return best, [(length(lo), None if hi is None else length(hi)) for lo, hi in merged]
 
 
 def check_minima():
@@ -209,8 +229,20 @@ def check_minima():
                         assert gap >= best
                         assert (gap == best) == any(l <= n and (h is None or n <= h)
                                                     for l, h in intervals)
+                    for start, stride in ((1, 2), (8, 5)):
+                        val, spans = extrema(tag, p, k, z, min_word=start, stride=stride)
+                        assert best <= val <= limit(tag, p, k, z)
+                        assert all(l >= start and (l-start) % stride == 0 and
+                                   (h is None or (h-start) % stride == 0) for l, h in spans)
+                        for n in range(start, size+1, stride):
+                            row = oracle[n-1]
+                            if row[k] > 0:
+                                gap = (k+1)*(1-Fraction(row[k-1]*row[k+1], row[k]**2))
+                                assert gap >= val
+                                assert (gap == val) == any(l <= n and (h is None or n <= h)
+                                                         for l, h in spans)
                     columns += 1
-    print(f"{tested:,} coefficients, {columns:,} column optima and 1,250 polynomial sign charts checked.")
+    print(f"{tested:,} coefficients, {columns:,} columns, {2*columns:,} progressions and 1,250 polynomial sign charts checked.")
 
 
 if __name__ == "__main__":

@@ -52,6 +52,8 @@ import Patterns.EnvelopeSwitch
 import Patterns.EnvelopeUnit
 import Patterns.LowThird
 import Patterns.LowTail
+import Patterns.EndpointTail
+import Patterns.EndpointInsertion
 
 namespace Patterns
 
