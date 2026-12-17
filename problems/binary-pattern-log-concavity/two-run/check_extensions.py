@@ -23,7 +23,7 @@ if __name__ == "__main__":
                    "verify_bessel.py", "verify_parity.py", "verify_four.py", "verify_dimer.py",
                    "verify_strip.py", "verify_wide.py", "verify_density.py", "verify_hermite.py",
                    "verify_activity.py", "verify_envelope_shape.py", "verify_envelope_series.py",
-                   "verify_envelope.py",
+                   "verify_envelope.py", "verify_envelope_minimum.py", "verify_envelope_steps.py",
                    "verify_run_equivalence.py", "verify_fixed_column.py", "verify_edge.py",
                    "verify_bulk.py", "verify_convolution.py", "verify_local_convolution.py",
                    "verify_sums.py", "verify_sum_expansion.py",

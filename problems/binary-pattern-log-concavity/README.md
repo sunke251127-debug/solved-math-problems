@@ -4,7 +4,7 @@
 
 [研究结果与 Lean 证明索引](RESULTS.md) · [多模式导读](two-run/overview.zh-CN.md)
 
-**[跨模式长度的统一定理](two-run/envelope.md)** 同时比较四个方向和所有允许的额外长度。任意正截断、$0\le z\le1$ 的[精确两项公式](two-run/envelope-exact.md)有 [Lean 证明](Lean/Patterns/EnvelopeUnit.lean)。任意正权重、充分大截断的[最坏模式与临界权重](two-run/envelope-phases.md)使用解析证明和有理区间证书。
+**[跨模式长度的统一定理](two-run/envelope.md)** 同时比较四个方向和所有允许的额外长度。任意正截断、$0\le z\le1$ 的[精确两项公式](two-run/envelope-exact.md)有 [Lean 证明](Lean/Patterns/EnvelopeUnit.lean)。任意正权重、充分大截断的[最坏模式与临界权重](two-run/envelope-phases.md)使用解析证明和有理区间证书。[任意截断的有限归约](two-run/envelope-effective.md)还包括负最优值，截断 2 或 3 时出现[无穷次最坏串长切换](two-run/envelope-steps.md)。
 
 ## Ronova 定理 · 最优统一常数
 

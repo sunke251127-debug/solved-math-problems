@@ -4,7 +4,7 @@
 
 **English** · [简体中文](README.zh-CN.md) · [Proof guide](problems/binary-pattern-log-concavity/two-run/README.md) · [Results index (中文)](problems/binary-pattern-log-concavity/RESULTS.md) · [Lean theorems and tests](problems/binary-pattern-log-concavity/Lean/README.md)
 
-Count every pattern hit in binary words ending in 1, including overlaps. Each extra-pattern hit multiplies the weight by $z$. Let $b_{n,k}$ be the total weight at length $n$ and score $k$. For a cutoff $K$, we seek the **best uniform lower bound** on the scaled gap
+In binary words ending in 1, pair $10$ or $01$ with a pattern $0^a1^b$ or $1^a0^b$ of length at least 3, with $a,b\ge1$. Count all hits, including overlaps. Each extra hit multiplies the weight by $z\ge0$. Let $b_{n,k}$ be the total weight at length $n$ and score $k$. For a cutoff $K$, we seek the **best uniform lower bound** on the scaled gap
 
 $$
 G_{n,k}=(k+1)\left(1-\frac{b_{n,k-1}b_{n,k+1}}{b_{n,k}^2}\right)
@@ -16,6 +16,8 @@ $$
 | Scope | Sharp result | Proof |
 |---|---|---|
 | [All extra lengths from 3 up, four orientations](#joint-lengths) | **Two candidates for every cutoff**. Exact for finite words at $0\le z\le1$ and for column limits at every $z\ge0$. | [Lean from words](problems/binary-pattern-log-concavity/Lean/Patterns/EnvelopeUnit.lean) · [limits](problems/binary-pattern-log-concavity/Lean/Patterns/EnvelopeSharp.lean) |
+| [Every cutoff at any given weight](problems/binary-pattern-log-concavity/two-run/envelope-effective.md) | A finite reduction includes negative gaps. **Rational weights give rational infima.** For algebraic weights the exact infimum is computable and algebraic. | [Proof](problems/binary-pattern-log-concavity/two-run/envelope-tail.md) · [single-column solver](problems/binary-pattern-log-concavity/two-run/verify_envelope_minimum.py) |
+| [Infinitely many switches](problems/binary-pattern-log-concavity/two-run/envelope-steps.md) | With extra lengths from 3 up and $K=2$ or $3$, **every integer word length from 283 on** wins on its own interval within $4.4<z<4.5$. The optimal gap is negative. | [Separation proof](problems/binary-pattern-log-concavity/two-run/envelope-separation.md) · [Lean for column 3](problems/binary-pattern-log-concavity/Lean/Patterns/ThresholdSwitches.lean) |
 | [Arbitrary positive weights](problems/binary-pattern-log-concavity/two-run/envelope.md) | At large cutoffs the worst case moves from a column limit to a long pattern and then to the shortest allowed pattern. All nonnegative sharp constants are determined. | [Analysis](problems/binary-pattern-log-concavity/two-run/envelope-phases.md) · [interval proof](problems/binary-pattern-log-concavity/two-run/envelope-shape.md) |
 | [Original pair $10,011$](problems/binary-pattern-log-concavity/proof.en.md#all-cutoffs) | **$1-j/F_{j+3}^2$** for the first odd $j\ge K$. The first values are $8/9,\ 61/64,\ 436/441$. | [Lean](problems/binary-pattern-log-concavity/Lean/Patterns/CutoffOptimal.lean) · [extremizers](problems/binary-pattern-log-concavity/Lean/Patterns/CutoffExtremizers.lean) |
 | [Convolution](problems/binary-pattern-log-concavity/two-run/power-convolution.md) | The exact range of the two factorial exponents is **$[0,1]^2$**. A common scaled lower bound in $[0,1]$ survives addition of independent scores. | [Lean equivalence](problems/binary-pattern-log-concavity/Lean/Patterns/ConvPowerSharp.lean) · [coefficient bounds](problems/binary-pattern-log-concavity/Lean/Patterns/ConvSum.lean) |
@@ -24,7 +26,7 @@ $$
 | [Independent sums](problems/binary-pattern-log-concavity/two-run/sums.md) | With the number of original-pair words unrestricted and the cutoff on their total score, the sharp bound tends to $0.97277777728\ldots$ as $K\to\infty$. | [Asymptotic proof](problems/binary-pattern-log-concavity/two-run/sums.md) |
 | [Weighted compositions](problems/binary-pattern-log-concavity/two-run/compositions.md) | Increase part count by $u>0$ and length by $v\ge0$. Average weights preserve log-concavity for all log-concave part weights of interval support exactly when $v\le u$. | [Lean criterion](problems/binary-pattern-log-concavity/Lean/Patterns/LengthDirection.lean) |
 
-**More results** · [Nested patterns](problems/binary-pattern-log-concavity/RESULTS.md#multiple) · [Arbitrary pattern sets](problems/binary-pattern-log-concavity/two-run/bulk-laws.md) · [Critical weights](problems/binary-pattern-log-concavity/two-run/activity.md) · [All results and proof status](problems/binary-pattern-log-concavity/RESULTS.md) · [Reproduction](problems/binary-pattern-log-concavity/Lean/README.md#tests)
+[**Exact calculator**](problems/binary-pattern-log-concavity/two-run/sharp_bound.py) · [Example commands](problems/binary-pattern-log-concavity/two-run/envelope.md#checks) · [Nested patterns](problems/binary-pattern-log-concavity/RESULTS.md#multiple) · [Arbitrary pattern sets](problems/binary-pattern-log-concavity/two-run/bulk-laws.md) · [Critical weights](problems/binary-pattern-log-concavity/two-run/activity.md) · [All results and proof status](problems/binary-pattern-log-concavity/RESULTS.md) · [Reproduction](problems/binary-pattern-log-concavity/Lean/README.md#tests)
 
 <a name="joint-lengths"></a>
 
@@ -42,6 +44,10 @@ $$
 Every supported finite position is strictly above this value. For odd $K$ take the second candidate. For even $K$ take the first unless $P=1$ and $K$ is 2, 4 or 6. At $P=2,\ K=2,\ z=1$ the answer is $3/4$. Approaching it requires the extra length to grow to infinity.
 
 At larger weights a finite word can beat every column limit. For each fixed $P$ and all sufficiently large $K$, the [joint theorem](problems/binary-pattern-log-concavity/two-run/envelope.md) characterizes $G>\eta$ for **every** $0\le\eta\le1$, even when $\eta$ varies with $K$. For $P=1$, the first extra lengths to reach levels $1,1/2,1/4$ in the **continuous density profile** are **57, 138, 398**. For ordinary strict log-concavity the shortest allowed extra pattern fails first.
+
+**Why a finite list of word lengths fails.** In the [switching example](problems/binary-pattern-log-concavity/two-run/envelope-steps.md), $10$ paired with $100$ or $110$ at score 3 determines the infimum. The switch points accumulate at the unique positive root of $4z^4-10z^3-30z^2-16z-3=0$. At $z=4.5$ the minimizing word length is 283. At the exact rational $z=4.41343602383812$ it is **3,534,123,909,962,772**. [Lean proves the length comparison](problems/binary-pattern-log-concavity/Lean/Patterns/ThresholdSwitches.lean) in this column from literal word counts. [Analysis and integer certificates](problems/binary-pattern-log-concavity/two-run/envelope-separation.md) exclude all other columns, lengths of the extra pattern and orientations.
+
+From the [two-run directory](problems/binary-pattern-log-concavity/two-run/README.md), run `python3 sharp_bound.py 1 3 4.41343602383812` to reproduce the large minimizer without enumerating word lengths. The inputs are the minimum extra length minus two, the score cutoff and the exact weight.
 
 [Two-candidate proof](problems/binary-pattern-log-concavity/two-run/envelope-exact.md) · [All extremizing sequences](problems/binary-pattern-log-concavity/two-run/envelope-extremizers.md) · [Finite-word proof for large cutoffs](problems/binary-pattern-log-concavity/two-run/envelope-finite.md) · [Small-gap expansion](problems/binary-pattern-log-concavity/two-run/envelope-series.md) · [Reproduce the certificates](problems/binary-pattern-log-concavity/two-run/envelope.md#checks)
 
@@ -131,7 +137,7 @@ See also the [criterion for arbitrary pattern sets](problems/binary-pattern-log-
 
 [Reproduce the proofs](problems/binary-pattern-log-concavity/Lean/README.md) · [Single Lean import](problems/binary-pattern-log-concavity/Lean/Patterns.lean) · [Axiom audit](problems/binary-pattern-log-concavity/Lean/Audit.lean) · [Verification workflow](.github/workflows/verify.yml) · [Original paper, v0.3.4](https://github.com/sunke251127-debug/solved-math-problems/releases/download/v0.3.4/binary-pattern-log-concavity.pdf)
 
-Lean 4.28.0 proves the results in Sections 1–3 and the two-candidate formula above. The uniform classification for large weights uses a separate analytic proof with rational certificates. For the original word counts, the [verification program](problems/binary-pattern-log-concavity/verify.py) independently checks all 332,667 supported positive positions through $n=1000$. The [citation metadata](CITATION.cff) describes the v0.3.4 release. Cite the commit used for later extensions.
+Lean 4.28.0 proves the results in Sections 1–3 and the two-candidate formula above. The uniform classification for large weights uses an analytic proof with rational certificates. The general finite reduction is a computability result. The included solver optimizes one fixed column over all word lengths. For the original word counts, the [verification program](problems/binary-pattern-log-concavity/verify.py) independently checks all 332,667 supported positive positions through $n=1000$. The [citation metadata](CITATION.cff) describes the v0.3.4 release. Cite the commit used for later extensions.
 
 ## Relation to earlier work
 

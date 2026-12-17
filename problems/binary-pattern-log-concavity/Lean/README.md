@@ -11,6 +11,7 @@ Run `lake build` in this directory. A Lean file with `import Patterns` can use a
 | All extra lengths and orientations, exact formula for every cutoff | [`Patterns.Weighted.Family.envelope_eq`](Patterns/EnvelopeColumns.lean) · [`Patterns.Weighted.Family.envelope_even_iff`](Patterns/EnvelopeSwitch.lean) · [`Patterns.Weighted.Family.envelope_even`](Patterns/EnvelopeSwitch.lean) |
 | Infimum over finite words, $0\le z\le u\le1$, every word-length tail | [`Patterns.Weighted.Family.envelope_words_sInf`](Patterns/EnvelopeUnit.lean) · [`Patterns.Weighted.Family.envelope_words_fixed_sInf`](Patterns/EnvelopeUnit.lean) · [`Patterns.Weighted.Family.envelope_uniform_iff`](Patterns/EnvelopeUnit.lean) |
 | Infimum of the column limits, arbitrary $u\ge0$ | [`Patterns.Weighted.Family.envelope_fixed_sInf`](Patterns/EnvelopeSharp.lean) · [`Patterns.Weighted.Family.envelope_capped_sInf`](Patterns/EnvelopeSharp.lean) · [`Patterns.Weighted.Family.envelope_fails`](Patterns/EnvelopeSharp.lean) |
+| Column 3 of $10$ paired with $100$ or $110$, every minimizing length from 283 on | [`Patterns.Weighted.Threshold.words_winning_interval`](Patterns/ThresholdSwitches.lean) · [`Patterns.Weighted.Threshold.large_integer`](Patterns/ThresholdSwitches.lean) · [`Patterns.Weighted.Threshold.quartic_limit`](Patterns/ThresholdInfimum.lean) · [`Patterns.Weighted.Threshold.quartic_minimum`](Patterns/ThresholdInfimum.lean) |
 | Ronova theorem from literal word counts | [`Patterns.wordCount_cutoff_bound`](Patterns/CutoffOptimal.lean) · [`Patterns.wordCount_cutoff_sInf`](Patterns/CutoffOptimal.lean) |
 | Only the first retained odd column approaches the bound | [`Patterns.wordCount_cutoff_extremizing_sequence`](Patterns/CutoffExtremizers.lean) |
 | Four orientations at every cutoff, extra length at least three and $0\le z\le1$ | [`Patterns.Weighted.Family.all_column_bound`](Patterns/StripFamily.lean) · [`Patterns.Weighted.Family.all_sInf`](Patterns/StripFamily.lean) |
@@ -23,6 +24,8 @@ import Patterns
 #check Patterns.Weighted.Family.envelope_eq
 #check Patterns.Weighted.Family.envelope_words_sInf
 #check Patterns.Weighted.Family.envelope_fixed_sInf
+#check Patterns.Weighted.Threshold.words_winning_interval
+#check Patterns.Weighted.Threshold.quartic_minimum
 #check Patterns.wordCount_cutoff_bound
 #check Patterns.wordCount_cutoff_sInf
 #check Patterns.wordCount_cutoff_extremizing_sequence
@@ -37,6 +40,7 @@ In the weighted statements, `useDegree = false` selects the original factor $k+1
 
 | Result in Lean | What needs the accompanying proof |
 | --- | --- |
+| [Infinitely many switches](../two-run/envelope-steps.md) in column 3, including the exact word-length comparison at 3,534,123,909,962,772. | [Separation across all other columns, lengths and orientations](../two-run/envelope-separation.md) uses analysis and an integer certificate. The [finite reduction](../two-run/envelope-effective.md) uses effective estimates and quantifier elimination. |
 | [The two candidates](../two-run/envelope-exact.md) give the finite-word infimum for $z\le1$ and the infimum of the column limits for every $z\ge0$. | [Uniformity in the target, the two switches and first ties at large cutoffs](../two-run/envelope.md) use analysis and rational certificates. |
 | [`Patterns.Density.wordProfile_iff`](Patterns/DensitySharp.lean) proves the length-16 boundary for the limiting profile. | [Which finite length minimizes the gap and why length 57 has the lowest critical weight](../two-run/density.md) |
 | [`Patterns.Hermite.all_iff`](Patterns/HermiteSharp.lean) and [`Patterns.Hermite.equality_iff`](Patterns/HermiteSharp.lean) give the two sharp step-three inequalities. | [How the Hermite thresholds determine the first tie for finite words](../two-run/hermite.md) |
@@ -51,6 +55,7 @@ The [results index](../RESULTS.md) distinguishes the finite inequalities, exact 
 | Topic | Files |
 | --- | --- |
 | Joint extrema over lengths, orientations and activities | [EnvelopeTest](EnvelopeTest.lean) |
+| Quartic threshold, adjacent switches and exact large minimizer | [ThresholdTest](ThresholdTest.lean) |
 | Fibonacci cutoffs and finite rows | [CutoffTest](CutoffTest.lean) · [FibRowTest](FibRowTest.lean) |
 | Two-run formulas and all-length bounds | [TwoRunTest](TwoRunTest.lean) · [WeightedTest](WeightedTest.lean) · [StripTest](StripTest.lean) |
 | Three- and four-letter extras | [WeightedThreeAllTest](WeightedThreeAllTest.lean) · [FourTest](FourTest.lean) |

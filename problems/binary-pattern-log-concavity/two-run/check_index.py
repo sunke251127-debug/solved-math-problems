@@ -16,8 +16,28 @@ def anchors(path):
     return names
 
 
+def check_display_math(page, body):
+    """Catch a lone $ or an unclosed block in displayed theorem statements."""
+    start, fence = None, None
+    for i, line in enumerate(body.splitlines(), 1):
+        s = line.strip()
+        if fence:
+            if s.startswith(fence):
+                fence = None
+            continue
+        if s.startswith(("```", "~~~")):
+            fence = s[:3]
+        elif s == "$":
+            raise ValueError(f"Single dollar sign at {page}:{i}, use $$ for a display")
+        elif s == "$$":
+            start = i if start is None else None
+    if start is not None:
+        raise ValueError(f"Unclosed display math at {page}:{start}")
+
+
 def links(page):
     body = page.read_text(encoding="utf-8")
+    check_display_math(page, body)
     for text, link in re.findall(r"\[([^\]\n]*)\]\(([^)\n]+)\)", body):
         if "://" in link or link.startswith("mailto:"):
             continue

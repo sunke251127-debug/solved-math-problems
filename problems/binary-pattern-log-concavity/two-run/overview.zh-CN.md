@@ -13,6 +13,8 @@ $G>0$ 表示普通严格对数凹，$G>1$ 表示 $k!\,b_{n,k}$ 严格对数凹�
 | 问题 | 答案 | 证明 |
 | --- | --- | --- |
 | 让额外模式长度和方向同时变化，$0\le z\le1$ | [两个候选给出任意截断下的全局最优常数](envelope-exact.md)，第一项为 $(K+1)/(K+2)$，第二项只查最短模式的首个保留奇数列 | [Lean](../Lean/Patterns/EnvelopeUnit.lean) · [奇偶判据](../Lean/Patterns/EnvelopeSwitch.lean) |
+| 给定实代数权重的任意截断 | [有限归约](envelope-effective.md)给出包括负下确界的精确算法，有理权重的最优值必为有理数 | [有效尾部估计](envelope-tail.md) · [单列求解器](verify_envelope_minimum.py) |
+| 紧权重区间内需要多少个串长 | [无穷次切换](envelope-steps.md)。截断 2 或 3，权重从 4.5 下降到临界值时，最坏串长从 283 起逐个增加 | [分离证明](envelope-separation.md) · [有理证书](verify_envelope_steps.py) · [第 3 列的 Lean 证明](../Lean/Patterns/ThresholdSwitches.lean) |
 | 任意正权重，哪种长度最先失效 | [统一极值定理](envelope.md)在充分大截断下给出所有非负最优常数。最坏情形依次为列极限、长模式、最短模式 | [解析证明](envelope-finite.md) · [有理区间证书](verify_envelope_shape.py) |
 | 原题在任意截断下的最优常数 | 首个保留奇数为 $j$ 时，答案为 $1-j/F_{j+3}^2$ | [解析证明](../main-theorem.md#all-cutoffs) · [Lean](../Lean/Patterns/CutoffOptimal.lean) |
 | 额外模式长至少三、$0\le z\le1$ | 四种方向的跨串长最优常数都只需比较第 $K,K+1$ 列的极限 | [四方向公式](uniform.md) · [Lean](../Lean/Patterns/StripFamily.lean) |
@@ -24,10 +26,10 @@ $G>0$ 表示普通严格对数凹，$G>1$ 表示 $k!\,b_{n,k}$ 严格对数凹�
 
 固定 $P\ge1$，允许所有 $p=a+b-2\ge P$ 及四方向。令 $j$ 为首个不小于 $K$ 的奇数，$C_0=1,C_1=P,C_{i+2}=PC_{i+1}+zC_i$。取 $0\le z\le1$，则
 
-$
+$$
  \inf G=\min\left\{\frac{K+1}{K+2},\ \frac{j+1}{j+2}
        \left(1-\frac{(j+1)z^j}{C_j^2}\right)\right\}.
-$
+$$
 
 任意 $z\ge0$ 时此式仍是固定列极限的下确界。对大权重，有限串可先达到目标。给定充分大的 $K$，可用[三个约束](envelope-finite.md)判定 $G>\eta$ 对全部位置是否成立。对连续密度，$P=1$ 时首先达到 $1,1/2,1/4$ 的额外长度分别为 $57,138,398$。对于普通严格对数凹性，最先失效的是最短的下降模式配 $10$。[全部极值与两次转换](envelope-phases.md) · [所有逼近序列，$z\le1$](envelope-extremizers.md)
 

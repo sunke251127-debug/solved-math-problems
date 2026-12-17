@@ -7,6 +7,8 @@
 | Question | Theorem | Proof status |
 | --- | --- | --- |
 | Which pattern is worst over all four orientations and extra lengths? | [Two candidates at every cutoff](envelope-exact.md), exact for finite words at $0\le z\le1$ and for column limits at all nonnegative activities. | [Lean for finite words](../Lean/Patterns/EnvelopeUnit.lean) and [limits](../Lean/Patterns/EnvelopeSharp.lean) |
+| Can every given algebraic weight be handled at every cutoff? | [Effective finite reduction](envelope-effective.md), including negative optimal gaps. Rational weights give rational optima. | [Uniform tail bound](envelope-tail.md) and [single-column solver](verify_envelope_minimum.py) |
+| How many word lengths can minimize on one compact interval? | [Infinitely many](envelope-steps.md). At cutoff 2 or 3 every integer length from 283 on occurs as $z$ ranges between 4.4 and 4.5. | [Separation proof](envelope-separation.md) with [integer certificate](verify_envelope_steps.py), [Lean for column 3](../Lean/Patterns/ThresholdSwitches.lean) |
 | What changes at larger weights? | [Uniform classification](envelope.md) for all nonnegative targets at sufficiently large cutoffs. As activity grows the minimum moves from column limits to a long pattern and finally to the shortest allowed pattern. | [Analysis](envelope-finite.md) and [rational certificates](verify_envelope_shape.py) |
 | Which column gives the sharp Fibonacci bound? | [The first retained odd column](../proof.en.md#all-cutoffs) for every positive cutoff. | [Lean](../Lean/Patterns/CutoffOptimal.lean) |
 | How many columns suffice for a pair of weighted patterns? | [Two](uniform.md) for the infimum over all lengths, in all four orientations with $0\le z\le1$. | [Lean](../Lean/Patterns/StripFamily.lean) |
@@ -20,10 +22,10 @@
 
 Take a base $10$ or $01$ with one extra $0^a1^b$ or $1^a0^b$. Allow every $a,b\ge1$ with $a+b\ge P+2$, where $P\ge1$. Write $j$ for the first odd integer at least $K$. Set $C_0=1$, $C_1=P$, $C_{i+2}=P C_{i+1}+z C_i$. Over all four orientations and all supported positive scores $k\ge K$ the sharp constant at $0\le z\le1$ is
 
-$
+$$
  \min\left\{\frac{K+1}{K+2},\ \frac{j+1}{j+2}
        \left(1-\frac{(j+1)z^j}{C_j^2}\right)\right\}.
-$
+$$
 
 Every finite center lies strictly above it. The first candidate is approached by taking length limits in column $K$ of type IV and then increasing the pattern length. The second uses the shortest type IV pattern in column $j$. [All sequences approaching the bound](envelope-extremizers.md) are characterized analytically. Lean proves [when an even cutoff needs the second candidate](../Lean/Patterns/EnvelopeSwitch.lean).
 
