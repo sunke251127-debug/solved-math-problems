@@ -1,6 +1,6 @@
 # 对任意模式长度一致的行内展开
 
-本页为[固定长度选列定理](length-profile.md)与[模式长度增长定理](length-growing.md)提供系数估计。下文 $p\ge2$，$0\le z\le1$，允许两者随 $n$ 变化。参考 [Flajolet 与 Sedgewick 第八章的大幂法](https://algo.inria.fr/flajolet/Publications/book.pdf#page=601)。这里需要同时处理不断变化的底函数、相邻列的高阶差分和两端的非紧区域，给出具体推导。
+本页为[固定长度选列定理](length-profile.md)与[模式长度增长定理](length-growing.md)提供系数估计。下文 $p\ge2$，$0\le z\le1$，允许两者随 $n$ 变化。参考 [Flajolet 与 Sedgewick 第八章的大幂法](https://algo.inria.fr/flajolet/Publications/book.pdf#page=603)。这里需要同时处理不断变化的底函数、相邻列的高阶差分和两端的非紧区域，给出具体推导。
 
 ## 1. 提取正实主根
 

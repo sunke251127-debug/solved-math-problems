@@ -13,6 +13,8 @@
 
 第一组由 [Lean 从字面计数验证](../Lean/Patterns/TiltJumps.lean)。[整数与区间检查](verify_row_profile.py)核对两组及全部常数。本页及[鞍点证明](row-saddle.md)、[临界权重证明](row-critical.md)中的一般渐近结论为解析结果，没有给出“充分大”的有效起点。
 
+本页固定串长并改变截断后的分数，区别于[固定右端距离改变串长](PRIOR_ART.md#rays)。有限整行样例与临界权重的解析证明分开核验。[贡献与文献](../../../CONTRIBUTIONS.zh-CN.md#row-critical)
+
 ## 1. 定理
 
 沿用[八组模式](weighted-three.md)的定义。长为 $n$，末位为 1，每个额外模式命中贡献权重 $z\in(0,1]$，所有重叠都计入。$B_{n,k}$ 表示两种命中次数之和为 $k$ 的总权重。研究原缩放

@@ -61,6 +61,47 @@ def check_declaration(text, path, audited):
     return name
 
 
+def contributions(path):
+    """Use explicit IDs so links survive translation and later reordering."""
+    body = path.read_text(encoding="utf-8")
+    dates = set(re.findall(r"\b20\d\d-\d\d-\d\d\b", body))
+    if len(dates) != 1:
+        raise ValueError(f"Expected one review date in {path}")
+    records = {}
+    for entry in re.split(r'^<a name="', body, flags=re.M)[1:]:
+        key, _, detail = entry.partition('"></a>')
+        if key.startswith("section-"):
+            continue
+        if key in records:
+            raise ValueError(f"Duplicate contribution ID {key} in {path}")
+        heading = re.search(r"^### (\d+) .*", detail, re.M)
+        if not heading:
+            raise ValueError(f"No numbered contribution for {key} in {path}")
+        tags = re.findall(r"\x60([A-F])\x60", heading[0])
+        targets = re.findall(r"\]\(([^)\n]+)\)", detail)
+        if not tags or not any(x.startswith("https://") for x in targets):
+            raise ValueError(f"Missing classification or source for {key} in {path}")
+        if not any(x.endswith(".md") and "://" not in x for x in targets):
+            raise ValueError(f"Missing proof or comparison for {key} in {path}")
+        # Translations may put the same maths in a different order.
+        formulas = sorted(re.findall(r"\$([^$\n]+)\$", detail))
+        records[key] = (heading[1], tags, targets, formulas)
+    if not records:
+        raise ValueError(f"Empty contribution register in {path}")
+    return dates, records
+
+
+def check_translations(english, chinese):
+    date_en, en = contributions(english)
+    date_zh, zh = contributions(chinese)
+    if date_en != date_zh:
+        raise ValueError("Review dates differ")
+    for key in sorted(en.keys() | zh.keys()):
+        if en.get(key) != zh.get(key):
+            raise ValueError(f"Check bilingual classification, sources, proofs or formulas for {key}")
+    print(f"{len(en)} bilingual contributions checked, including references and formulas.")
+
+
 def main():
     base = Path(__file__).resolve().parents[1]
     repo = base.parents[1]
@@ -69,8 +110,10 @@ def main():
     guide = lean / "README.md"
     audit = (lean / "Audit.lean").read_text(encoding="utf-8")
     audited = set(re.findall(r"^#print axioms (\S+)", audit, re.M))
-    pages = {index, guide, repo / "README.md", repo / "README.zh-CN.md",
-             *base.glob("*.md"), *(base / "two-run").rglob("*.md")}
+    registers = repo / "CONTRIBUTIONS.md", repo / "CONTRIBUTIONS.zh-CN.md"
+    check_translations(*registers)
+    pages = {index, guide, *registers, repo / "README.md", repo / "README.zh-CN.md",
+             *base.glob("*.md"), *(base / "paper").glob("*.md"), *(base / "two-run").rglob("*.md")}
     tests = set()
     count = 0
     for page in sorted(pages):

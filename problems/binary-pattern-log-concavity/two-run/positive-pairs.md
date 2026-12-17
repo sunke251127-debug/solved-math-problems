@@ -6,6 +6,8 @@
 
 For the sharp gap over finite lengths at fixed activity and sufficiently large cutoff, see the [length-16 transition](density.md). That question can give a different answer from minimizing fixed-column limits.
 
+The fixed-column computation extends the [Fibonacci leading-term approach](PRIOR_ART.md#binary). The four-column rule concerns limits. For eventual strictness the critical and moving columns need separate estimates. [Source comparison](../../../CONTRIBUTIONS.md#wide)
+
 ## 1. Three questions
 
 Count overlapping occurrences in binary words of length $n$ ending in 1. Each occurrence of either pattern contributes one to the score $k$. Each occurrence of the extra pattern also contributes a multiplicative weight $z$, so a word with $J$ extra hits has weight $z^J$. Let $b_{n,k}$ be the sum at score $k$. We take $a,b\ge1$, $p=a+b-2\ge1$. All results are invariant under splitting $p+2$ between the two runs in another way. Unless stated otherwise $z>0$ is fixed and has no upper bound.

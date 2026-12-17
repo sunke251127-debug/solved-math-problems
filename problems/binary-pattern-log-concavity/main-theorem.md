@@ -1,5 +1,7 @@
 # Ronova 定理 · 任意截断的最优统一常数
 
+**摘要。** 普通严格对数凹性已有证明。固定列渐近式与 Cassini 恒等式给出候选常数。本文证明每个正奇数列在每个有限串长上的严格下界，结合偶数列估计，得到任意截断的下确界和全部逼近序列。[形式化](Lean/Patterns/CutoffExtremizers.lean)从字面二进制串出发。[贡献与来源](../../CONTRIBUTIONS.zh-CN.md#fibonacci)
+
 设 $b_{n,k}$ 是长度为 $n\ge1$、以 1 结尾、连续模式 10 与 011 合计恰好出现 $k$ 次的二进制串数。允许重叠。令 $d_n=\lfloor(2n-2)/3\rfloor$，正支撑为 $0\le k\le d_n$。对 $1\le k\le d_n$，记
 
 $$
@@ -14,7 +16,7 @@ G_{n,k}> C_r,\qquad
 \boxed{\displaystyle C_r=1-\frac{j}{F_{j+3}^{\,2}}.}
 $$
 
-固定 $k=j$ 令 $n\to\infty$，即有 $G_{n,j}\to C_r$。因此 $C_r$ 是全体这些参数的下确界，也是使严格不等式处处成立的最大常数。任何逼近该下确界的参数序列最终都满足 $k=j$。在正支撑右端点 $k=d_n\ge1$ 有 $G_{n,k}=k+1$。
+固定 $k=j$ 令 $n\to\infty$，即有 $G_{n,j}\to C_r$。因此 $C_r$ 是全体这些参数的下确界，也是使严格不等式处处成立的最大常数。合法参数序列逼近该下确界，当且仅当最终固定 $k=j$ 且 $n\to\infty$。在正支撑右端点 $k=d_n\ge1$ 有 $G_{n,k}=k+1$。
 
 | 截断起点 $r$ | 逼近下确界的列 $j$ | 最佳统一常数 $C_r$ |
 | --- | --- | --- |
@@ -70,6 +72,10 @@ $\lim_{n\to\infty}G_{n,k}=1+(-1)^k k/F_{k+3}^2$。
 
 ## 与已有工作的关系
 
+2026 年 10 月 14 日的 [xzwwwwww/math 公开稿](https://github.com/xzwwwwww/math/blob/7b1263d66bcf89bcf901f04e88db6afdd5a25b39/%E5%AF%B9%E6%95%B0%E5%87%B9%E7%8C%9C%E6%83%B3/binary_pattern_log_concavity.tex)已在定理 1.1 证明支撑内部普通严格对数凹，命题 2.1、推论 2.2 给出游程公式与支撑。引理 3.1、命题 5.1、6.1 的证明还提供带权比较和偶数列加强界所需的材料。[逐式对照](two-run/PRIOR_ART.md#binary)给出换元和保留 Newton 因子的步骤。命题 7.1 的两层补偿用于普通严格性。要对全部奇数列匹配各自的极限，还须控制上文的 $L^2$。
+
+[Schubr（2026），定理 1.1、3.1 及推论 7.1](https://research.luminaryoddities.org/big-descent-log-concavity-pattern-avoiding-permutations/v/1)也给出普通严格性。其参数还标记首位是否为 1，见[带权换算](two-run/PRIOR_ART.md#schubr)。固定到右端的距离后再对串长取极值，是[另一组比值问题](two-run/PRIOR_ART.md#rays)。
+
 **带权 Cassini 引理的来源。** Johnson、Kontoyiannis、Madiman 在 2008 年预印本式 (32) 和引理 4.3 的证明中，给出同一二项系数在每条反对角线上的单次变号性质。将它与斐波那契多项式的 Cassini 恒等式及权重的对数凹性结合，即得本文所用的带权界。此处的贡献是用它控制本题的计数。[2008 年原文，式 (32) 与引理 4.3](https://arxiv.org/pdf/0805.4112v1#page=19)
 
 Elizalde、Rivera Jr. 与 Zhuang 在 2024 年预印本的定理 3.5 给出生成函数，引理 3.6 建立与二进制串的双射。提取生成函数中统计变量的零次、一次和二次项，即得下节的三个显式系数，因而能推出统一常数至多为 $8/9$。Xiaojian Zeng 在 2026 年 9 月研究相同模式的出现位置，固定其余事件指示量后得到至多四个自由位置的条件对数凹性，其中两个自由位置的不等式有锐因子 $2$。[2024 年原稿，定理 3.5 与引理 3.6](https://arxiv.org/html/2408.15111v1#S3.SS3) · [Zeng 的条件不等式](https://github.com/ArtificialZeng/AI-Has-Taste/blob/f3ae144b74f238f22c2b84b5283cb14ce912fd33/reproducible_source_code/BigWIN2/BW2-PR20260914-bigdescent_logconcavity/source/manuscript/main.tex)
@@ -89,7 +95,7 @@ Elizalde、Rivera Jr. 与 Zhuang 在 2024 年预印本的定理 3.5 给出生成
 
 </details>
 
-截至 2026 年 12 月 7 日，在我们查阅的公开材料中，未见早于本项目 v0.2.0、对每个长度和每个合法正下标明确给出上述 $8/9$ 锐界的证明。[本项目首次发布锐界的版本](https://github.com/sunke251127-debug/solved-math-problems/releases/tag/v0.2.0)
+[v0.2.0](https://github.com/sunke251127-debug/solved-math-problems/releases/tag/v0.2.0) 记录本项目早期的 $8/9$ 证明。截至 2026 年 12 月 18 日，所核查的公开材料中尚未发现同时覆盖所有有限长度与任意截断的同等严格界。这个判断有[检索限制](two-run/PRIOR_ART.md#scope)。
 
 ## 为什么 $8/9$ 不能再大
 
@@ -193,7 +199,7 @@ $$
 
 ## 对排列问题的推论
 
-在同时避免 123 和 132 的排列中，称满足 $\pi_i-\pi_{i+1}\ge2$ 的位置 $i$ 为大下降。Elizalde、Rivera Jr. 与 Zhuang 的引理 3.6 给出保统计量双射，因此最优统一常数也适用于这一排列类的大下降数分布。其定理 3.8 给出与同时避免 132 和 213 的排列的等分布。原猜想 4.6 在这一等价类上要求的普通对数凹性是主定理的推论。[原论文，第 3.3、3.4 和 4.2 节](https://doi.org/10.1007/s00026-026-00805-1)
+排列中满足 $\pi_i-\pi_{i+1}\ge2$ 的位置 $i$ 称为大下降。[Elizalde、Rivera Jr. 与 Zhuang 的引理 3.6 及 3.9](https://arxiv.org/pdf/2408.15111v2#page=22)把同时回避 $\{123,132\}$ 或 $\{132,213\}$ 的两类排列按大下降数计数的结果分别等同于 $b_{n,k}$。反向互补使相邻降幅在镜像位置保持不变，把第一组模式变为 $\{123,213\}$。三类分布的最优统一界均为直接推论。[原论文，第 3.3、3.4 和 4.2 节](https://doi.org/10.1007/s00026-026-00805-1)
 
 ## Lean 形式化
 
@@ -211,3 +217,7 @@ $$
 | [`wordCount_tail_bound`](Lean/Patterns/OptimalBound.lean) | 对 $2\le k\le d_n$，有 $64(k+1)b_{n,k-1}b_{n,k+1}<(64k+3)b_{n,k}^2$ |
 | [`wordCount_tail_larger_constant_fails`](Lean/Patterns/ThirdColumn.lean) | 任意 $C>61/64$ 在某个有限长度的第三列失效 |
 | [`wordCount_tail_uniform_constant_iff`](Lean/Patterns/Optimal.lean) | 在 $2\le k\le d_n$ 上统一成立的严格下界恰为 $C\le61/64$ |
+
+## 研究说明
+
+**命名与研究过程。** Ronova 是项目自定名称。数学推导、证明撰写、程序、形式化与文献对照均有 OpenAI Codex 参与。作者说明，最初提交 $8/9$ 和 $61/64$ 时依据的是 AI 报告的 Lean 检查结果。当前公理审计的对象是所链接的 Lean 命题，不能据此推断发表优先权或稿件经过独立人工审查。

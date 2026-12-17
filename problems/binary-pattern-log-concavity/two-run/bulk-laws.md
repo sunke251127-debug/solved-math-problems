@@ -195,4 +195,4 @@ $$
 
 ## 7. 与已有方法的关系
 
-[Bertoni、Choffrut、Goldwurm、Lonati](https://doi.org/10.1007/s00224-005-1265-8) 已在有理模型的局部极限定理中研究多项式矩阵的符号周期和模类效应。[Goldwurm、Vignati](https://arxiv.org/abs/2306.07877) 讨论本原有理模型与主特征值控制的大偏差。[De Angelis](https://vdeangel.xula.edu/Publications/asy.pdf) 研究解析函数大幂的系数展开与正性。这里使用这些已有的谱和鞍点方法。本文具体给出任意固定密度上相邻比值所需的高阶展开、所有正倾斜参数的振幅平衡判据，以及单位权重下的单行整除检验。没有把周期概念或一般的局部极限方法列作新发现。
+Bertoni、Choffrut、Goldwurm 与 Lonati（2006）的[定理 10](https://lonati.di.unimi.it/lavori/tocs05.pdf#page=10)已对本原多项式矩阵给出符号周期的谱判据，[定理 15 的 T2，式 (19)](https://lonati.di.unimi.it/lavori/tocs05.pdf#page=19)在本原有理级数的幂中给出按余数类区分的局部极限主项。对给定 $t>0$ 可将定理 10 用于缩放后的矩阵。这里不用式 (19) 作尾端的相对误差估计。即使在中心附近，只有相对 $o(1)$ 也不足以在平衡时检出相邻比的 $1/n$ 项。[Goldwurm、Vignati](https://arxiv.org/abs/2306.07877) 讨论本原有理模型与主特征值控制的大偏差。[De Angelis](https://vdeangel.xula.edu/Publications/asy.pdf) 研究解析函数大幂的系数展开与正性。这里使用这些已有的谱和鞍点方法。本文具体给出任意固定密度上相邻比值所需的高阶展开、所有正倾斜参数的振幅平衡判据，以及单位权重下的单行整除检验。没有把周期概念或一般的局部极限方法列作新发现。

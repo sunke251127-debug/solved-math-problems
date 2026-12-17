@@ -86,6 +86,7 @@ jobs:
           lake env lean LowTest.lean
           lake env lean EndpointTest.lean
           lake env lean EventualTest.lean
+          lake env lean JohnsonTest.lean
 
       - name: Check the exact axiom dependencies
         run: |
@@ -895,5 +896,6 @@ jobs:
             standard Weighted.Eventual.first_open_of_adjacent Weighted.Eventual.FirstOpen.passes_iff
             standard Weighted.Eventual.FirstOpen.columns Weighted.Eventual.short_counts
             standard Weighted.Eventual.reversal
+            standard Conv.Johnson.convolve_curvature Conv.Johnson.curvature_via_monotonicity
           } > "$RUNNER_TEMP/expected-axioms.txt"
           diff -u "$RUNNER_TEMP/expected-axioms.txt" "$RUNNER_TEMP/axioms.txt"

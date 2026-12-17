@@ -4,6 +4,8 @@
 
 **Sharp endpoint.** Let $\zeta$ be the positive root of $4z^4-10z^3-30z^2-16z-3$. At an arbitrary activity $z\ge0$, every finite supported score strictly exceeds its own column limit if and only if $z\le\zeta$. This is also the exact range on which the two-candidate infimum works simultaneously for all minimum pattern lengths and all score cutoffs. Above the root, score 3 of $10$ paired with $100$ or $110$ approaches its limit from below. We classify all cutoffs through $z=9/2$, including the exceptional finite minimizers.
 
+**比较范围。** 第三列展开给出必要性，正根处的一阶项消失。第 1 节的充分性要证明包括该点在内的所有有限中心严格比较，另用插入估计和整数证书。[展开与符号](PRIOR_ART.md#critical)。[命题、来源与验证范围](../../../CONTRIBUTIONS.zh-CN.md#endpoint)
+
 ## 1. 一个四次方程给出最大适用范围
 
 长度为 $n$ 的二进制串末位固定为 1。计分时把基本模式和额外模式的出现次数相加，允许重叠。额外模式出现 $m$ 次的串权重为 $z^m$，约定 $0^0=1$。令 $b_{n,k}$ 是恰得 $k$ 分的总权重。取 $a,b\ge1,\ p=a+b-2\ge1$。下表沿用[四方向的字面计数公式](pattern-families.md)。
@@ -27,7 +29,7 @@ $$
 $$
  D(P,z,K)=\min\left\{Q_K,\ Q_j\left(1-\frac{(j+1)z^j}{C_j^2}\right)\right\}.
 $$
-[已有的列极限定理](envelope-exact.md)对**每个** $z\ge0$ 给出 $\inf g_k=D(P,z,K)$。因此总有 $\Gamma_{P,K}(z)\le D(P,z,K)$。要得到等号，尚须控制全部有限串长。
+[本项目的列极限定理](envelope-exact.md)对**每个** $z\ge0$ 给出 $\inf g_k=D(P,z,K)$。因此总有 $\Gamma_{P,K}(z)\le D(P,z,K)$。要得到等号，尚须控制全部有限串长。
 
 **定理 1（精确端点）。** 令
 $$

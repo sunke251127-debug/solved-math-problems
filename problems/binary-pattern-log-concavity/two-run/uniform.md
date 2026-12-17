@@ -1,5 +1,7 @@
 # Sharp two-run cutoffs at every finite word length
 
+**Contribution.** [Run enumeration](https://www.ism.ac.jp/editsec/aism/pdf/057_2_0353.pdf#page=4) and a [tiling proof of the ordinary inequality](https://github.com/FlareZ123/sniper/blob/76f7a25d8d44fad282408a9b6483424069c1fff0/problems/erz-big-descents/im-results/exceptional-lc-tiling-agent14.md) precede the normalized comparison. Here the finite strict estimate, including short words, matches the column limits in both scales for all four orientations on $0\le z\le1$. [Proof status and related results](../../../CONTRIBUTIONS.md#pairs)
+
 [中文总览](overview.zh-CN.md) · [Lean theorem](../Lean/Patterns/StripFamily.lean) · [examples](../Lean/StripTest.lean) · [independent check](verify_strip.py)
 
 ## Statement

@@ -2,6 +2,8 @@
 
 这是[统一定理](envelope.md)的正向表述。固定 $P$，$K$ 充分大。所有 $p\ge P$、拆分、方向、$k\ge K$、$b_{n,k}>0$ 的 $G$ 的下确界记作 $\Gamma_{P,K}(z)$。使用[充要条件](envelope-finite.md)中的 $q_K,Q,S_K,L_K$。本页给出 $\Gamma_{P,K}\ge0$ 的整个范围和全部最小位置。
 
+**比较范围。** 本页固定最短长度，把截断取得充分大。涉及两次转换的是非负最优值，负值的算法见[有效归约](envelope-effective.md)。[命题、来源与验证范围](../../../CONTRIBUTIONS.zh-CN.md#phases)
+
 ## 1. 两个临界权重
 
 先由第一式唯一确定 $\eta_s$，再在 $[\eta_s,1]$ 内由第二式唯一确定 $\eta_b>\eta_s$。方程为

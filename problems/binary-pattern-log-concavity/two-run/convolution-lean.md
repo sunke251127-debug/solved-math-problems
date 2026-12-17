@@ -1,5 +1,7 @@
 # 卷积不等式与独立计分的 Lean 证明
 
+**证明和归属分开记录。** [Wang–Yeh 的逐系数端点与双端标量情形](convolution-prior.md)已有相应推导。这里说明一般偏移、严格性、余量和逐串截断的形式化。只截总分时，下面的反例不等于一般渐近定理的形式化。[Johnson 全支撑应用](johnson.md)另有两份 [Lean 证明](../Lean/Patterns/ConvJohnson.lean)。[贡献分类](../../../CONTRIBUTIONS.zh-CN.md#marked)
+
 [英文证明](convolution.md)中的逐系数不等式、余量加强式和两种严格性已经在 Lean 4.28.0 中形式化。本文说明如何从一般定理读回二进制串的计数问题。[只在总分上施加大截断](sums.md)的渐近最优性仍使用解析证明。
 
 ## 1. 加强式

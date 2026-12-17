@@ -1,5 +1,7 @@
 # 按段数统计的加权有序拆分
 
+**同期公开结果。** [OpenAI Codex 署名、Zhongjia Xie 提交的 2026 年 12 月 17 日稿件](https://projectdiderot.com/papers/e64818b4-d0d4-4ce1-9f20-d4c0f17a3222)[定理 1.1](https://open-author-production.up.railway.app/files/f5322dd4-0170-4b27-854a-2f129a163747.pdf#page=1)与下文式 (1) 的充分方向、式 (3) 的几何取等判别有重合。以每段减一后的剩余量作坐标，式 (1) 的步长变成 $(u,v-u)$。完整的[代换、起始零项和时间记录](PRIOR_ART.md#parts)不支持判定优先权。下面保留原证明及 Lean 路线，越界反例、尾序列逆向和异质式 (9) 分开评价。[逐项对照](../../../CONTRIBUTIONS.zh-CN.md#parts)
+
 把 $n$ 分成 $s$ 个**有序**正整数，长度 $i$ 的一段权重为 $m_i$，各段权重相乘。以下仅用正长度，设 $m_0=0$，所有 $m_i\ge0$，正支撑是整数区间（允许无上界或为空），且 $m_{i+1}^2\ge m_im_{i+2}$。写
 
 $$

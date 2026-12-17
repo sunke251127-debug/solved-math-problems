@@ -13,9 +13,13 @@ $$
 
 <a name="main-results"></a>
 
+[**77 项贡献分类**](../../CONTRIBUTIONS.zh-CN.md) · [English](../../CONTRIBUTIONS.md) · [核查范围与全文限制](two-run/PRIOR_ART.md#scope) · [首一 Jacobi 归一化更正](two-run/PRIOR_ART.md#correction)
+
+本文是数学结果及复验索引。各命题的先行定理、直接推论、证明增量和最近查新日期见上方逐项对照。Ronova 为项目命名。Lean 只核实对应声明，不承担优先权判断。
+
 ## 核心定理
 
-**[跨模式长度的最佳常数与精确端点](two-run/envelope-endpoint.md)** 同时优化四种方向、模式长度、串长和保留列。令 $\zeta=4.413436023838113\ldots$ 为 $4z^4-10z^3-30z^2-16z-3$ 的唯一正根。所有截断都适用两项公式，当且仅当 $0\le z\le\zeta$。对 $z\le9/2$ 的所有例外，[第三列的有限串长规则](two-run/envelope-steps.md)给出最优值与取等位置。可用[精确计算器](two-run/sharp_bound.py)直接复算。
+**[跨模式长度的最佳常数与精确端点](two-run/envelope-endpoint.md)** 同时优化四种方向、模式长度、串长和保留列。令 $\zeta=4.413436023838113\ldots$ 为 $4z^4-10z^3-30z^2-16z-3$ 的唯一正根。所有截断都适用两项公式，当且仅当 $0\le z\le\zeta$。对 $z\le9/2$ 的所有例外，[第三列的有限串长规则](two-run/envelope-steps.md)给出最优值与取等位置。[第三列的一阶展开](two-run/PRIOR_ART.md#critical)直接给出端点必要性，主要的有限估计用于包括临界根在内的统一充分性。可用[精确计算器](two-run/sharp_bound.py)直接复算。
 
 **[全权重有限性与唯一可能的聚点](two-run/global-activity.md)** 固定 $P,K$ 后，所有 $z\ge0$ 共用有限个模式长度和分数。至多一列可能需要无界串长。当 $P\ge j$ 时连串长也可用同一个有限列表。$P<j$ 时给出唯一候选权重和从右侧切换的判据。
 
@@ -33,10 +37,12 @@ $$
 | 任意无界串长子集、任意权重区间 $[l,u]\subseteq[0,9/2]$ | [全部逼近序列与有限取等](two-run/envelope-extremizers.md)。上端权重决定答案。例外时只比较相邻的两个保留串长，切换仍有无穷多次，保留原二次渐近式当且仅当相邻串长之比趋于 1 | [`Patterns.Weighted.Threshold.third_strict_anti`](Lean/Patterns/EndpointWeight.lean) 和 [`Patterns.Weighted.Threshold.third_tail`](Lean/Patterns/EndpointTail.lean) 证明第 3 列的权重与串长截断比较。一般子集及渐近式为解析结论 |
 | $0\le z\le9/2$ 的所有最优值 | 只有 $P=1,\ K=2,3,\ z>\zeta$ 时会[有限取等](two-run/envelope-steps.md)。对任意非负目标 $\eta$，两项比较就是 $G>\eta$ 的充要条件 | [插入估计](two-run/endpoint-insertion.md)中的[定量比较](Lean/Patterns/EndpointInsertion.lean)已形式化。充分性还用[整数证书](two-run/verify_envelope_endpoint.py)与解析证明 |
 | 小目标的独立证明，$0\le z\le9/2$ | [严格界 $G>\eta$ 的充要条件](two-run/envelope-low.md)，$0\le\eta\le1/8$。只需检验最短模式首个保留奇数列的极限。还求出这一权重段内全部不超过 $1/8$ 的最优值 | [整数证书](two-run/verify_envelope_low.py)配合解析证明。[`Patterns.Weighted.Low.critical_weight`](Lean/Patterns/LowColumn.lean) 给出列极限临界值及有限反例，[`Patterns.Weighted.Low.third_eighth`](Lean/Patterns/LowThird.lean) 证明第 3 列，[`Patterns.Weighted.Low.Growth.tail`](Lean/Patterns/LowTail.lean) 证明大列估计的推论 |
-| $10,011$，任意 $K\ge1$ | [严格下界与最优性](proof.en.md)。$j$ 为首个保留奇数，$F$ 为斐波那契数，$\inf G=1-j/F_{j+3}^2$。趋近下确界当且仅当最终固定 $k=j$ 且 $n\to\infty$ | 全部。[`Patterns.wordCount_cutoff_sInf`](Lean/Patterns/CutoffOptimal.lean) 和 [`Patterns.wordCount_cutoff_extremizing_sequence`](Lean/Patterns/CutoffExtremizers.lean) |
+| $10,011$，任意 $K\ge1$ | [普通严格性、偶数加强与候选值来源](two-run/PRIOR_ART.md#binary)。 [严格下界与最优性](proof.en.md)。$j$ 为首个保留奇数，$F$ 为斐波那契数，$\inf G=1-j/F_{j+3}^2$。趋近下确界当且仅当最终固定 $k=j$ 且 $n\to\infty$ | 全部。[`Patterns.wordCount_cutoff_sInf`](Lean/Patterns/CutoffOptimal.lean) 和 [`Patterns.wordCount_cutoff_extremizing_sequence`](Lean/Patterns/CutoffExtremizers.lean) |
 | 基础 $10$ 或 $01$，另计 $0^a1^b$ 或 $1^a0^b$，$a+b\ge3$ | [四方向定理](two-run/pattern-families.md)及[加权证明](two-run/weighted-kernel.md)。每次额外命中乘 $0\le z\le1$。最佳常数取第 $K,K+1$ 列极限的较小者 | [全长证明](two-run/uniform.md)。[`Patterns.Weighted.Family.all_column_bound`](Lean/Patterns/StripFamily.lean)、[`Patterns.Weighted.Family.all_uniform_iff`](Lean/Patterns/StripFamily.lean)、[`Patterns.Weighted.Family.all_sInf`](Lean/Patterns/StripFamily.lean) 和 [`Patterns.Weighted.Family.larger_fails`](Lean/Patterns/WeightedFamily.lean) |
-| 归一化后卷积何时保留对数凹性 | [双端定理](two-run/power-convolution.md)。将容量 $M$ 的数列第 $i$ 项乘以 $(i!)^\alpha((M-i)!)^\beta$，卷积保持归一化对数凹的充要范围为 $[0,1]^2$。等幂对应除以二项式系数的幂 | [`Patterns.Conv.PairedLaw.convolve`](Lean/Patterns/ConvProfilePair.lean)、[`Patterns.Conv.powerClosed_iff`](Lean/Patterns/ConvPowerSharp.lean) 和 [`Patterns.Conv.binomial_convolution_iff`](Lean/Patterns/ConvPowerRange.lean) |
-| 一般卷积 | [逐系数不等式](two-run/convolution.md)。区间支撑、偏移非负、共同下界 $0\le c\le1$。卷积保留 $c$，偏移相加。归一化余量至少是输入余量的卷积 | 全部。[`Patterns.Conv.Bound.defect_test`](Lean/Patterns/ConvCoefficients.lean) 和 [`Patterns.Conv.Bound.convolve_bound`](Lean/Patterns/ConvSum.lean) |
+| 归一化后卷积何时保留对数凹性 | [双端定理](two-run/power-convolution.md)。将容量 $M$ 的数列第 $i$ 项乘以 $(i!)^\alpha((M-i)!)^\beta$，卷积保持归一化对数凹的充要范围为 $[0,1]^2$。等幂对应除以二项式系数的幂。[Liu 引理 A.1](https://arxiv.org/pdf/2610.06338v1#page=49)已证等幂充分性。[两坐标推广及必要性](two-run/convolution-prior.md) | [`Patterns.Conv.PairedLaw.convolve`](Lean/Patterns/ConvProfilePair.lean)、[`Patterns.Conv.powerClosed_iff`](Lean/Patterns/ConvPowerSharp.lean) 和 [`Patterns.Conv.binomial_convolution_iff`](Lean/Patterns/ConvPowerRange.lean) |
+| [Johnson 全支撑问题](two-run/johnson.md) | 在 $\mathbb N$ 上全正。两输入后向比的一阶差至少为 $c,d>0$，则卷积后至少为 $(1/c+1/d)^{-1}$。[Efron 单调性](https://arxiv.org/pdf/1404.5886#page=27)直接推出。另证局部不等式推导，零点单列 | [`Patterns.Conv.Johnson.convolve_curvature`](Lean/Patterns/ConvJohnson.lean) 与 [`Patterns.Conv.Johnson.curvature_via_monotonicity`](Lean/Patterns/ConvJohnson.lean) |
+| 局部式的调和平均加强 | [两份证明](two-run/local-comparison.md)将外侧两行均正时的 $1-\mathbb E_mP$ 加强为 $1/\mathbb E_m[(1-P)^{-1}]$ | 解析证明。原双行式已形式化，加强式另有[精确样例](two-run/verify_prior_art.py) |
+| 一般卷积 | [逐系数不等式](two-run/convolution.md)。区间支撑、偏移非负、共同下界 $0\le c\le1$。卷积保留 $c$，偏移相加。归一化余量至少是输入余量的卷积。[Wang–Yeh 的整数偏移情形与实偏移比较](two-run/convolution-prior.md) | 全部。[`Patterns.Conv.Bound.defect_test`](Lean/Patterns/ConvCoefficients.lean) 和 [`Patterns.Conv.Bound.convolve_bound`](Lean/Patterns/ConvSum.lean) |
 
 ## 按问题查找
 
@@ -101,7 +107,7 @@ $$
 | 长度三的八组何时违反普通对数凹性 | [精确分界](two-run/weighted-three.md)仅 $10$ 配 $100$ 或 $110$ 且 $z>1/2$ 时会在第一列违反。首个反例仅需一次比较，$z=1$ 时恰为 $n=9$ | 全部。[`Patterns.Weighted.Family.weighted_three_first_violation`](Lean/Patterns/WeightedThreeThreshold.lean) 和 [`Patterns.Weighted.Family.weighted_three_row_iff`](Lean/Patterns/WeightedThreeRows.lean) |
 | 何时越过 $G^{(s)}=1$ | [带权单次变号](two-run/weighted-transition.md)、[精确取整](two-run/exact-transition.md)。原问题的第一列在 $n=25$ 取等 | 原问题第一列的[`Patterns.wordCount_first_transition`](Lean/Patterns/SharpWitness.lean)。一般变号用解析证明 |
 | 任意两段模式的第一列 | [四方向在全部合法长度的第一列锐界](two-run/first-score.md)。额外模式长度至少为 4 时，允许方向、长度和权重同时变化的下确界为 $1/3$ | [`Patterns.Weighted.Family.first_sInf`](Lean/Patterns/FirstBound.lean)、[`Patterns.Weighted.Family.first_third_sInf`](Lean/Patterns/FirstClass.lean)、[`Patterns.Weighted.Family.first_reversal_iff`](Lean/Patterns/FirstClass.lean) |
-| 任意模式长度的长串范围 | [反射递推](two-run/long-walk.md)在 $p\ge2,\ N\ge2ps(s+1)$ 证明两种缩放的严格界和任意截断下确界。原方向只需 $n\ge1+2pk(k+1)$ | 四方向、全部实权重的 [`Patterns.Weighted.Family.long_column`](Lean/Patterns/RunFamily.lean) 和 [`Patterns.Weighted.Family.long_sInf`](Lean/Patterns/RunFamily.lean)。有限余量 [`Patterns.Weighted.Family.long_correction`](Lean/Patterns/RunRate.lean) 与精确一阶系数 [`Patterns.Weighted.Family.long_rate`](Lean/Patterns/RunRate.lean) |
+| 任意模式长度的长串范围 | [反射递推](two-run/long-walk.md)在 $p\ge2,\ N\ge2ps(s+1)$ 证明两种缩放的严格界和任意截断下确界。原方向只需 $n\ge1+2pk(k+1)$ | 四方向、区间 $0\le z\le1$ 内的实权重的 [`Patterns.Weighted.Family.long_column`](Lean/Patterns/RunFamily.lean) 和 [`Patterns.Weighted.Family.long_sInf`](Lean/Patterns/RunFamily.lean)。有限余量 [`Patterns.Weighted.Family.long_correction`](Lean/Patterns/RunRate.lean) 与精确一阶系数 [`Patterns.Weighted.Family.long_rate`](Lean/Patterns/RunRate.lean) |
 | 固定两列，改变串长，额外模式长度至少 5 | [二项式归一化的临界指数](two-run/dimer.md)。每对列、每个长度尾部的阈值都是 1，临界比值有精确上确界，三阶存在整族反例 | 全部。[`Patterns.Weighted.Family.exponent_iff`](Lean/Patterns/DimerSharp.lean)、[`Patterns.Weighted.Family.third_negative`](Lean/Patterns/DimerThird.lean) 和 [`Patterns.Weighted.Family.reserve_drop`](Lean/Patterns/DimerLiteral.lean) |
 
 <a name="rows"></a>
@@ -151,14 +157,16 @@ $$
 | 两条等长串，同权、同额外长度，$01$ 配下降模式 | [奇数列临界点](two-run/sums-critical.md)。所有充分大的固定奇数列最终低于 1 当且仅当额外长度为三且 $z>3/4$ | [`Patterns.Conv.TwoDown.Match.length_three`](Lean/Patterns/ConvDownLimit.lean)。长度三、单位权重下，第 7、9 列的有限转折见 [`Patterns.Conv.TwoDown.seven`](Lean/Patterns/ConvDownWords.lean) 和 [`Patterns.Conv.TwoDown.nine`](Lean/Patterns/ConvDownWords.lean) |
 | 两串各计 $01$ 或 $10$ | [全部最优常数和最坏长度比](two-run/parity.md)。截断 1 时分别为 $4/3,5/4,6/5$。任意截断都由首个保留列决定，常数严格增至 2 | 全部。[`Patterns.Parity.cutoff_sInf`](Lean/Patterns/ParityCutoff.lean)、[`Patterns.Parity.minimizing_iff`](Lean/Patterns/ParityRigidity.lean)、[`Patterns.Parity.bound_scaled`](Lean/Patterns/ParityRate.lean) 和 [`Patterns.Parity.short_scaled`](Lean/Patterns/ParityRate.lean) |
 | 相邻两行的局部余量 | [双行估计](two-run/local-convolution.md)同时按总分 $k-1$ 与 $k+1$ 的拆分概率加权。两条长度 400 的 Fibonacci 串在 $k=3$ 得到下界 $0.9913597699\ldots$ | 两个输入的 [`Patterns.Conv.weighted_convolve`](Lean/Patterns/ConvLocal.lean)。文末任意条数的迭代为解析证明 |
-| 参考序列能否合并 | [单参数判别](two-run/tilts.md)。两向相邻比凸时，任意截断的最坏比值只需检验全区间等比权重。若输出参考取 $F*G$，无需凸性即有条件均值和卷积幂限制 | 全部。[`Patterns.Relative.universal_iff_test`](Lean/Patterns/TiltCriterion.lean)、[`Patterns.Relative.compatible_iff`](Lean/Patterns/TiltOutput.lean)、[`Patterns.Relative.Closed.powers`](Lean/Patterns/TiltPowers.lean) |
-| 无限参考和离散 Bessel 权重 | [有限延拓与完整分类](two-run/bessel.md)。对 $t^i/(i!(a)_i),s^i/(i!(b)_i)$，相对于参考卷积的保持性等价于 $a=b\ge3/2$ 且 $s=t$。Poisson 参考允许不同尺度 | 全部。[`Patterns.Relative.global_iff_test`](Lean/Patterns/TiltInfinite.lean)、[`Patterns.Relative.bessel_single`](Lean/Patterns/BesselThreshold.lean)、[`Patterns.Relative.bessel_pair_iff`](Lean/Patterns/BesselPair.lean)、[`Patterns.Relative.quadratic_iff`](Lean/Patterns/BesselMixed.lean) |
+| 参考序列能否合并 | [单参数判别](two-run/tilts.md)。[区间等比化简](two-run/PRIOR_ART.md#references)已有先例。两向相邻比凸时，任意截断的最坏比值只需检验全区间等比权重。若输出参考取 $F*G$，无需凸性即有条件均值和卷积幂限制 | 全部。[`Patterns.Relative.universal_iff_test`](Lean/Patterns/TiltCriterion.lean)、[`Patterns.Relative.compatible_iff`](Lean/Patterns/TiltOutput.lean)、[`Patterns.Relative.Closed.powers`](Lean/Patterns/TiltPowers.lean) |
+| 无限参考和离散 Bessel 权重 | [有限延拓与完整分类](two-run/bessel.md)。对 $t^i/(i!(a)_i),s^i/(i!(b)_i)$，相对于参考卷积的保持性等价于 $a=b\ge3/2$ 且 $s=t$。Poisson 参考允许不同尺度。[Krasikov 递推与去截断的区别](two-run/PRIOR_ART.md#references) | 全部。[`Patterns.Relative.global_iff_test`](Lean/Patterns/TiltInfinite.lean)、[`Patterns.Relative.bessel_single`](Lean/Patterns/BesselThreshold.lean)、[`Patterns.Relative.bessel_pair_iff`](Lean/Patterns/BesselPair.lean)、[`Patterns.Relative.quadratic_iff`](Lean/Patterns/BesselMixed.lean) |
 
 <a name="compositions"></a>
 
 ## 按段数计数的有序拆分
 
 设总长为 $n$，段数为 $s$，正整数段长的非负权重对数凹且正支撑无空档。把有序拆分的权重和除以 $\binom{n-1}{s-1}$，得到平均权重。[定理与证明](two-run/compositions.md)也适用于无限支撑。
+
+[同期稿的定理 1.1 与换元](two-run/PRIOR_ART.md#parts)覆盖方向充分性及相应等号。越界反例、尾序列逆向和异质积见[逐项比较](../../CONTRIBUTIONS.zh-CN.md#parts)。
 
 | 问题 | 结论 | 验证范围 |
 |---|---|---|
@@ -181,4 +189,4 @@ lake build
 lake env lean Audit.lean
 ~~~
 
-[CI](../../.github/workflows/verify.yml) 还执行独立 Lean 测试，逐项核对[公理依赖](Lean/Audit.lean)。[索引检查](two-run/check_index.py)核对文档链接、[测试清单](Lean/README.md#tests)，并对照公理审计名单和源码验证本页与 Lean 导读中的定理名称。数值对照、有限证书与 Lean 证明各自独立。
+[CI](../../.github/workflows/verify.yml) 还执行独立 Lean 测试，逐项核对[公理依赖](Lean/Audit.lean)。[索引检查](two-run/check_index.py)比较两版贡献表的编号、日期、公式、分类与引用目标，核对文档链接、[测试清单](Lean/README.md#tests)，并对照公理审计名单和源码验证本页与 Lean 导读中的定理名称。数值对照、有限证书与 Lean 证明各自独立。

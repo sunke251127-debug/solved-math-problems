@@ -4,6 +4,8 @@
 
 **Row minima.** For every fixed cutoff, minimum extra length and compact interval of nonnegative weights, we give all minimizers for each sufficiently long row. At most five exact candidates remain. A second, independent single crossing decides ties of the two column limits when weight zero is allowed.
 
+**比较范围。** 这里优化每个充分长的有限行，允许模式长度与分数都变化。[一般大幂估计](https://algo.inria.fr/flajolet/Publications/book.pdf#page=603)只提供渐近方法。最小点个数、舍入和平局选择需分别证明。[命题、来源与验证范围](../../../CONTRIBUTIONS.zh-CN.md#five)
+
 ## 1. 极限及全部候选
 
 在[四方向](envelope.md)中固定 $P,K\ge1$ 和 $0\le l\le u<\infty$。给定串长 $n$，在所有方向、$p\ge P,\ z\in[l,u],\ k\ge K,\ b_{n,k}>0$ 上取 $G_{n,k}$ 的下确界 $M_n$。$p+2$ 是额外模式长度，$j$ 是不小于 $K$ 的最小奇数，$m=j+1$。沿用[奇数列](envelope-eventual.md)和[连续密度](envelope-shape.md)中的记号，令

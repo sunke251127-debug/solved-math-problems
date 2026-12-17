@@ -2,7 +2,7 @@
 
 # 二进制模式计数与卷积的最优对数凹界
 
-[English](README.md) · **简体中文** · [研究结果与证明索引](problems/binary-pattern-log-concavity/RESULTS.md) · [多模式导读](problems/binary-pattern-log-concavity/two-run/overview.zh-CN.md) · [Lean 定理与测试](problems/binary-pattern-log-concavity/Lean/README.md)
+[English](README.md) · **简体中文** · [研究结果与证明索引](problems/binary-pattern-log-concavity/RESULTS.md) · [多模式导读](problems/binary-pattern-log-concavity/two-run/overview.zh-CN.md) · [Lean 定理与测试](problems/binary-pattern-log-concavity/Lean/README.md) · [贡献与文献](CONTRIBUTIONS.zh-CN.md)
 
 对末位为 1 的二进制串，把 $10$ 或 $01$ 与长度至少为 3 的 $0^a1^b$ 或 $1^a0^b$ 配对，$a,b\ge1$。每次命中计一分，允许重叠。每次命中额外模式还使权重乘 $z\ge0$。记 $b_{n,k}$ 为串长 $n$、得分 $k$ 的总权重。保留 $k\ge K$ 后，下面这个量的**最优统一下界**是多少？
 
@@ -29,6 +29,22 @@ $$
 **直到 $z=9/2$，任意截断都有精确答案。** 仅当 $P=1,\ K\in\{2,3\},\ z>\zeta$ 时改用[有限串长的最优解](problems/binary-pattern-log-concavity/two-run/envelope-steps.md)，其余仍按上式计算且有限处严格。例如固定 $z=9/2,\ K=2$，额外长度从 3 起时最小值在串长 283 取得。把最短长度提高到 4，下确界变为正数 $623/1690$，只能在极限中逼近。
 
 Lean 已从原计数证明[权重不超过 1 的有限串公式](problems/binary-pattern-log-concavity/Lean/Patterns/EnvelopeUnit.lean)、[任意非负权重的列极限下确界](problems/binary-pattern-log-concavity/Lean/Patterns/EnvelopeSharp.lean)和[越过临界点后的反例](problems/binary-pattern-log-concavity/Lean/Patterns/EndpointQuartic.lean)。扩展至 $9/2$ 的证明还用到解析估计、[整数证书](problems/binary-pattern-log-concavity/two-run/verify_envelope_endpoint.py)和[带明确前提的 Lean 插入定理](problems/binary-pattern-log-concavity/Lean/Patterns/EndpointInsertion.lean)。
+
+## 贡献与先行工作速览
+
+[**77 项文献对照及证明范围**](CONTRIBUTIONS.zh-CN.md) · [English](CONTRIBUTIONS.md) · [逐式推导与检索限制](problems/binary-pattern-log-concavity/two-run/PRIOR_ART.md#scope)
+
+| 成果 | 最接近的对照 | 本项目增加的步骤 | 验证范围 |
+|---|---|---|---|
+| [精确端点](CONTRIBUTIONS.zh-CN.md#endpoint) | [第三列](problems/binary-pattern-log-concavity/two-run/PRIOR_ART.md#critical)展开就迫使四次式出现 | 对所有方向、模式长度、分数及有限串长的一致充分性，含 $\zeta$ | Lean 至 $z=1$ 及必要性反例。全范围另用分析与证书 |
+| [全部权重](CONTRIBUTIONS.zh-CN.md#global) | [实量词消去](https://arxiv.org/pdf/1409.1534#page=5)适用于归约后的问题 | 所有 $z\ge0$ 共用有限模式和分数表，至多一个聚点，$P=1,K=2,3$ 时有[无穷切换](problems/binary-pattern-log-concavity/two-run/envelope-steps.md) | 解析证明。关键列有 Lean 证明 |
+| [Fibonacci 截断](CONTRIBUTIONS.zh-CN.md#fibonacci) | [普通严格性](https://github.com/xzwwwwww/math/blob/7b1263d66bcf89bcf901f04e88db6afdd5a25b39/%E5%AF%B9%E6%95%B0%E5%87%B9%E7%8C%9C%E6%83%B3/binary_pattern_log_concavity.tex)及[固定列首项](https://github.com/FlareZ123/sniper/blob/3d562aaa807a0b89c119c58796b32be65540994b/problems/erz-big-descents/im-results/exceptional-lc-agent4.md#lower-edge)早已公开 | 有限奇数列严格估计、精确下确界及全部逼近序列 | Lean 从字面串起证 |
+| [卷积](CONTRIBUTIONS.zh-CN.md#powers) | [Liu 引理 A.1](https://arxiv.org/pdf/2610.06338v1#page=49)已证单指数充分性。双指数可调整符号得到 | 必要性反例、初等证明、[逐系数和局部估计](problems/binary-pattern-log-concavity/two-run/convolution-prior.md) | Lean 已证分类、逐系数及双输入界 |
+| [Bessel 参考](CONTRIBUTIONS.zh-CN.md#bessel) | [区间局部化](https://arxiv.org/pdf/2004.12005v4#page=9)与 [Turán 递推](https://arxiv.org/pdf/math/0401299#page=4) | 凸性下去截断，分类双参考，含 Poisson 边界 | 这些参考族有 Lean 证明 |
+| [嵌套链](CONTRIBUTIONS.zh-CN.md#chains)与[独立计分](CONTRIBUTIONS.zh-CN.md#sums) | [游程计数](https://www.ism.ac.jp/editsec/aism/pdf/057_2_0353.pdf#page=4)及[大幂估计](https://algo.inria.fr/flajolet/Publications/book.pdf#page=603) | 单位链的全长分类、独立串总分截断渐近式 | 分析与证书。Lean 覆盖指定特例和归约 |
+| [Johnson 界](problems/binary-pattern-log-concavity/two-run/johnson.md) | 全支撑情形可由 [Efron 单调性](https://arxiv.org/pdf/1404.5886#page=27)直接推出 | 另从局部双输入不等式推导 | 两种证明均有 Lean |
+
+**核查范围（2026 年 12 月 18 日）。** 在已核查的公开资料中尚未发现与所列有限奇数列估计或统一端点证明同等的结论。检索范围有限，有[无法取得的资料](problems/binary-pattern-log-concavity/two-run/PRIOR_ART.md#rays)，有序拆分另有[同期重合结果](problems/binary-pattern-log-concavity/two-run/PRIOR_ART.md#parts)。Lean 核验相应命题，不能证明优先权。
 
 <a name="global-activity"></a>
 
@@ -146,6 +162,8 @@ $$
 
 当 $\alpha=\beta$ 时，这等价于把第 $i$ 项除以 $\binom{M}{i}^{\alpha}$。相关的卷积不等式还能保留 $[0,1]$ 内的共同下界。任意固定条数的串按第一条定理独立计分再求和，允许各串长度任意，总分截断为 1 时最佳常数仍为 $8/9$。
 
+**归属。** [Liu（2026），引理 A.1](https://arxiv.org/pdf/2610.06338v3#page=48)已证等指数的充分性。同一 [Lorentzian 符号](problems/binary-pattern-log-concavity/two-run/convolution-prior.md)可以分别取幂。必要性反例、初等证明和 Lean 充要条件分别评价。[Wang–Yeh（2007）](https://arxiv.org/pdf/math/0504164v7#page=6)给出 $c=1$ 且偏移为非负整数时的单端逐系数情形。[局部不等式](problems/binary-pattern-log-concavity/two-run/local-convolution.md)保留两个拆分分布，其[调和平均加强式](problems/binary-pattern-log-concavity/two-run/local-comparison.md)为解析证明。[Johnson 猜想的全支撑情形](problems/binary-pattern-log-concavity/two-run/johnson.md)有两份 Lean 证明，其中一份使用条件单调性。
+
 [局部不等式](problems/binary-pattern-log-concavity/two-run/local-convolution.md) · [双端幂次定理](problems/binary-pattern-log-concavity/two-run/power-convolution.md) · [Lean 充要条件](problems/binary-pattern-log-concavity/Lean/Patterns/ConvPowerSharp.lean) · [二项式幂](problems/binary-pattern-log-concavity/Lean/Patterns/ConvPowerRange.lean) · [独立串求和](problems/binary-pattern-log-concavity/Lean/Patterns/ConvFibonacci.lean)
 
 <a name="多模式与带权计数"></a>
@@ -184,25 +202,31 @@ $$
 
 [复算说明](problems/binary-pattern-log-concavity/README.md#复算) · [Lean 总入口](problems/binary-pattern-log-concavity/Lean/Patterns.lean) · [公理审计](problems/binary-pattern-log-concavity/Lean/Audit.lean) · [持续集成](.github/workflows/verify.yml) · [原论文 PDF，v0.3.4](https://github.com/sunke251127-debug/solved-math-problems/releases/download/v0.3.4/binary-pattern-log-concavity.pdf)
 
-第 1 至 3 节的定理与开头的两项公式均已通过 Lean 4.28.0。大权重下的统一分类另用解析证明和有理区间证书。一般的有限归约是可计算性定理，附带的求解器实现了固定单列上的全部串长比较。原题的[独立程序](problems/binary-pattern-log-concavity/verify.py)还逐点核对了 $n\le1000$ 的 332,667 个正支撑下标。[引用信息](CITATION.cff)对应 v0.3.4 发布版。引用后续推广时，请注明所用提交。
+Lean 4.28.0 已证第 1 至 3 节的主定理。开头的两项公式对列极限已覆盖全部非负权重，对有限串已覆盖 $0\le z\le1$。大权重下的统一分类另用解析证明和有理区间证书。一般的有限归约是可计算性定理，附带的求解器实现了固定单列上的全部串长比较。原题的[独立程序](problems/binary-pattern-log-concavity/verify.py)还逐点核对了 $n\le1000$ 的 332,667 个正支撑下标。[引用信息](CITATION.cff)对应 v0.3.4 发布版。引用后续推广时，请注明所用提交。
 
 ## 与已有结果的关系
+
+**普通严格性与定量界。** [xzwwwwww/math 在 2026 年 10 月 14 日的版本](https://github.com/xzwwwwww/math/blob/7b1263d66bcf89bcf901f04e88db6afdd5a25b39/%E5%AF%B9%E6%95%B0%E5%87%B9%E7%8C%9C%E6%83%B3/binary_pattern_log_concavity.tex)已证明普通严格对数凹，给出支撑与游程和。在其证明中保留 Newton 归一化因子还可推出偶数列加强。[带权 Cassini 论证](problems/binary-pattern-log-concavity/two-run/PRIOR_ART.md#binary)可由先行变号比较得到。额外估计控制每个有限奇数列与自身 Fibonacci 极限的关系，进而得到下确界和逼近序列刻画。
 
 [先行固定列公式](https://github.com/FlareZ123/sniper/blob/3d562aaa807a0b89c119c58796b32be65540994b/problems/erz-big-descents/im-results/exceptional-lc-agent4.md#lower-edge)给出了最佳常数的上限。第一条定理用牛顿不等式、带权 Cassini 估计和铺砖权重，证明匹配的严格下界对**每个有限长度**都成立。[铺砖附证](problems/binary-pattern-log-concavity/tiling-proof.md) · [推广结果的文献对照](problems/binary-pattern-log-concavity/two-run/PRIOR_ART.md)
 
 [Scott Schubr 在 2026 年 12 月的预印本](https://research.luminaryoddities.org/big-descent-log-concavity-pattern-avoiding-permutations/v/1)也证明了普通严格对数凹性。其带权模型对首位为 1 的串多乘一次 $z$，两种计数之间有[精确换算公式](problems/binary-pattern-log-concavity/two-run/PRIOR_ART.md#schubr)。
 
+对 [Yu 问题 (2.9)](https://arxiv.org/pdf/1010.2043#page=8) 的回答限于[特定参考族](CONTRIBUTIONS.zh-CN.md#tilts)。[Bessel 分类](problems/binary-pattern-log-concavity/two-run/bessel.md)还要去掉截断区间并匹配两个参考。[归一化有序拆分的方向与等号条件](problems/binary-pattern-log-concavity/two-run/PRIOR_ART.md#parts)与 Zhongjia Xie 于 2026 年 12 月 17 日提交、署名 OpenAI Codex 的公开稿有重合。已列明确换元，未判定发表优先权。
+
+**命名与研究过程。** Ronova 是项目自定名称。数学推导、证明撰写、程序、形式化与文献对照均有 OpenAI Codex 参与。作者说明，最初提交 $8/9$ 和 $61/64$ 时依据的是 AI 报告的 Lean 检查结果。当前公理审计的对象是所链接的 Lean 命题，不能据此推断发表优先权或稿件经过独立人工审查。
+
 <details>
-<summary>先行结果、引用和作者原注</summary>
+<summary>早期文献、发布记录与作者原注</summary>
 
-带权 Cassini 引理可由 Johnson、Kontoyiannis、Madiman 于 2008 年证明的系数变号性质与经典 Cassini 恒等式推出。本文用它控制奇数下标处的对数凹差。 [2008 年原文，式 (32) 与引理 4.3](https://arxiv.org/pdf/0805.4112v1#page=19)
+带权 Cassini 引理可由 Johnson、Kontoyiannis、Madiman 于 2008 年证明的系数变号性质与经典 Cassini 恒等式推出。本文用它控制奇数下标处的对数凹差。 [2008 年原文，式 (32) 与引理 4.3](https://arxiv.org/pdf/0805.4112v1#page=18)
 
-Elizalde、Rivera Jr. 和 Zhuang 在 2024 年给出的生成函数已能推出 $k=1$ 的极限，从而排除 $r=1$ 时一切大于 $8/9$ 的常数。他们的双射还把本文的定量下界转移到同时避免 $123$ 和 $132$ 的排列的大下降数分布。2026 年 9 月，Xiaojian Zeng 对同一组事件研究了固定其余位置的条件计数，在两个自由位置的情形得到了锐因子 $2$。[原论文定理 3.5 与引理 3.6](https://arxiv.org/html/2408.15111v1#S3.SS3) · [Zeng 的手稿](https://github.com/ArtificialZeng/AI-Has-Taste/blob/f3ae144b74f238f22c2b84b5283cb14ce912fd33/reproducible_source_code/BigWIN2/BW2-PR20260914-bigdescent_logconcavity/source/manuscript/main.tex)
+Elizalde、Rivera Jr. 和 Zhuang 在 2024 年给出的生成函数已能推出 $k=1$ 的极限，从而排除 $r=1$ 时一切大于 $8/9$ 的常数。他们的双射还把本文的定量下界转移到同时避免 $123$ 和 $132$ 的排列的大下降数分布。2026 年 9 月，Xiaojian Zeng 对同一组事件研究了固定其余位置的条件计数，在两个自由位置的情形得到了锐因子 $2$。[原论文定理 3.5 与引理 3.6](https://arxiv.org/pdf/2408.15111v2#page=21) · [Zeng 的手稿](https://github.com/ArtificialZeng/AI-Has-Taste/blob/572809f57aca1ff5c9cfc781db1a0d71a574abfc/reproducible_source_code/BigWIN2/BW2-PR20260914-bigdescent_logconcavity/source/manuscript/main.tex)
 
 2026 年 12 月 1 日，FlareZ123/sniper 已给出正支撑、二项求和公式和支撑内部的严格对数凹性。由该项目的端点公式与一致渐近估计，还可推出所有充分大长度的 $8/9$ 界。对 $k\ge2$，结合第三列展开确定逼近方向，同样可推出充分大长度的 $61/64$ 界。本文证明这一锐界对每个长度都成立，排除了全部可能的有限例外。附证具体给出了从已有铺砖递推到全范围锐界所需的加强估计。[严格对数凹证明与铺砖递推](https://github.com/FlareZ123/sniper/blob/76f7a25d8d44fad282408a9b6483424069c1fff0/problems/erz-big-descents/im-results/exceptional-lc-tiling-agent14.md) · [端点公式](https://github.com/FlareZ123/sniper/blob/3d562aaa807a0b89c119c58796b32be65540994b/problems/erz-big-descents/im-results/exceptional-lc-agent4.md) · [一致渐近估计式 (9)](https://github.com/FlareZ123/sniper/blob/8dd85ec1696a6860856434f0ff2d1d095d57f20c/problems/erz-big-descents/im-results/exceptional-eventual-lc-agent4.md)
 
-截至 2026 年 12 月 7 日，在已查阅的公开材料中，尚未找到早于本项目 v0.2.0、对每个长度和正支撑下标给出 $8/9$ 锐界的证明。[首次发布锐界的项目版本](https://github.com/sunke251127-debug/solved-math-problems/releases/tag/v0.2.0)
+[项目 v0.2.0 发布记录](https://github.com/sunke251127-debug/solved-math-problems/releases/tag/v0.2.0)保留了当时的 $8/9$ 界。发布日期可供查证，不证明优先权。
 
-随便让AI做的，AI说 $8/9$ 和 $61/64$ 的证明通过Lean验证后就交了，如果有错误还请多多指正，定理的命名纯粹瞎命名的，不要骂我ヽ(*≧ω≦)ﾉ。
+> 随便让AI做的，AI说 $8/9$ 和 $61/64$ 的证明通过Lean验证后就交了，如果有错误还请多多指正，定理的命名纯粹瞎命名的，不要骂我ヽ(*≧ω≦)ﾉ。
 
 </details>

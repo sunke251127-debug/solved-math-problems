@@ -27,7 +27,7 @@ $$
 $H(x)=1+(1+2(D\log\lambda)(1))\beta+O(\beta^2)$。
 若 $n\ge k^6$，用该节二项式乘积的解析延拓，$G$ 关于 $1/n$ 在 0 的一阶导数为 $k(1+2(D\log\lambda)(1))+O(1/k)$，其余项的导数为 $O(k^5/n)$。两种论证在 $p=1$ 时照用，因为此处只在 $x=1$ 的邻域要求谱隙，核的次数仍为 $O(k)$。由 (1) 得到低分端严格性。
 
-这里使用了[大幂系数法](https://algo.inria.fr/flajolet/Publications/book.pdf#page=601)。用这种思路处理对数凹性可参阅 [Zhang 关于幂级数的研究](https://link.springer.com/article/10.1007/s40993-022-00370-5)。本问题比较同一次数下三个相邻幂的系数，还要处理三个幂的振幅和整数串长。
+这里使用了[大幂系数法](https://algo.inria.fr/flajolet/Publications/book.pdf#page=603)。用这种思路处理对数凹性可参阅 [Zhang 关于幂级数的研究](https://link.springer.com/article/10.1007/s40993-022-00370-5)。本问题比较同一次数下三个相邻幂的系数，还要处理三个幂的振幅和整数串长。
 
 ## 2. 权重有界时的跨长度一致性
 
