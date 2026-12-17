@@ -37,6 +37,23 @@ $$
 - [8BitsOneByte 的端点研究](https://github.com/8BitsOneByte/big-descent-edges/blob/f4c3d33399c3b5e0eb32c67e703be2cf13f8ef90/big-descent-edges.tex) 涉及三位情形下固定距端点的渐近对数凹性。
 - 本仓库[此前的 Lean 证明](https://github.com/sunke251127-debug/solved-math-problems/blob/5068492e5faf16bf42d5312f96e1bd723774c376/problems/binary-pattern-log-concavity/Lean/Patterns/CutoffOptimal.lean)已给出三位情形任意截断的下确界。这次还从原带权估计推出并[形式化偶数列的严格极限界](../Lean/Patterns/EvenLimitBound.lean)。
 
+<a name="schubr"></a>
+
+## 带参数的三位模型怎样对照
+
+[Scott Schubr，2026 年 12 月 8 日版本](https://research.luminaryoddities.org/big-descent-log-concavity-pattern-avoiding-permutations/v/1)也证明了回避 $123,132$ 的排列大下降数的普通严格对数凹性，并证明了一个关于 $z\in[0,1]$ 的推广。按其[论文源码](https://research.luminaryoddities.org/LO-2026-0468/v/1/files/ERZ_Big_Descent_Log_Concavity_package.zip)中定义 $F_k$ 的二项式和，写
+$$
+ F_{n,k}(z)=\sum_r\binom{k+2-r}r\binom{n-k-2+r}{k}z^r .
+$$
+负上标对应项取零。这里的 $r$ 还包含一个首位条件。用本仓库[四方向模型](density.md)中 $p=1$、额外模式 $011$ 的计数，对 $n\ge2$ 有
+$$
+ F_{n,k}(z)=b^{\rm I}_{n,k}(z)+(z-1)b^{\rm III}_{n-1,k}(z)
+ =\sum_{\substack{w_n=1\\N_{10}(w)+N_{011}(w)=k}}
+ z^{N_{011}(w)+\mathbf 1_{\{w_1=1\}}}.
+$$
+
+第一式可由生成函数核实。取 $T_0=1,\ T_1=x,\ T_{i+2}=xT_{i+1}+zx T_i$。三项 $F_{n,k},b^{\rm I}_{n,k},b^{\rm III}_{n-1,k}$ 按串长求和后，去掉公共因子 $x^k/(1-x)^{k+1}$，依次剩 $T_{k+2},x(T_{k+1}+T_k),xT_k$。这里把第一项按二项式展开，其余用[两根展开前的递推](density-shape.md)。$k=0,n\ge2$ 也可直接核对，$F_{n,0}=1+z$，$b^{\rm I}_{n,0}=2$。第二式是因为首末位都为 1 时 $N_{10}=N_{01}$，删去首位 1 保留 $01,011$ 的计数。于是 Schubr 的 $z=1$ 确实覆盖原题的普通严格对数凹性，带权时还多一个首位因子。[小串核对](verify_envelope.py)逐串验证这个换算。
+
 ## 检索范围与结论
 
 核对了公开论文、预印本和 GitHub 证明稿。检索词涉及 consecutive binary patterns、joint run counts、runs of length at least、relative log-concavity、ultra log-concavity、big descents、Fibonacci/Cassini，以及具体模式和常数。按游程、连续因子、归一化和截断公式分别比对。[子序列模式](https://arxiv.org/abs/2306.07870)允许跳位，不能直接替换这里的连续因子。
@@ -186,3 +203,11 @@ $$
 [Johnson、Kontoyiannis 与 Madiman](https://arxiv.org/abs/0912.0581)讨论复合 Poisson 分布的对数凹性。跳跃取 1、2 时，概率正比于 $\exp(at+t^2)$ 的系数。普通相邻项的条件是 $a^2\ge2$。本仓库[三位模式的临界权重](hermite.md)用步长 3 的行列式，还比较带线性边界因子的系数，两个危险余量分别为 7、20。
 
 对[任意固定额外长度](activity.md)，给定目标和分数截断后同时约束所有串长。增长权重使两个特征根的模比趋于 1，故需控制带相反奇偶符号的一项。[两根积分](activity-saddle.md)由此求临界权重和首次取等位置。上述大幂估计和复合 Poisson 分布提供了工具和比较对象。现有检索未能确认有工作直接证明这里的全部阈值，也不足以断言这些结论具有发表优先权。
+
+## 跨方向和跨模式长度的联合极值
+
+2026 年 12 月 17 日补查。原始对应关系见 [Elizalde、Rivera Jr. 与 Zhuang 的第 3 节](https://link.springer.com/article/10.1007/s00026-026-00805-1)，另见[上面的 Schubr 参数对照](#schubr)。[Zhang 的大幂系数研究](https://arxiv.org/abs/2203.12008)讨论同一幂次下相邻次数的系数。本项目在相同次数 $n$ 下比较相邻幂次，模式长度与权重也可变。
+
+本仓库已有[固定一个模式时的两列定理](uniform.md)和[只考虑方向 IV 的偶数截断定理](open-length.md)，三个小截断及其切换点在后一页已经出现。[联合极值](envelope-exact.md)的新增部分是任意非负权重下把四个方向的固定列极限归约到同一对候选，并在 $0\le z\le1$ 得出跨长度的全长最优界。[连续长度证明](envelope-shape.md)对每个正目标证明最低点唯一及相邻整数的切换次序。[有限串证明](envelope-finite.md)把模式长度、权重、分数和目标间隙同时变化的情形归约到两个有限分支和一个列极限约束。
+
+本次对照了排列大下降数、连续二进制模式、带权游程、对数凹性与大幂系数等资料。所核对的来源中没有找到直接给出上述联合极值分类的结果。这个检索范围不足以证明发表优先权。
