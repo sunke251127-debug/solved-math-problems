@@ -15,7 +15,7 @@ $$
 
 ## 跨模式长度的统一极值定理
 
-**[精确端点与完整证明](problems/binary-pattern-log-concavity/two-run/envelope-endpoint.md)** · [插入估计](problems/binary-pattern-log-concavity/two-run/endpoint-insertion.md) · [精确计算器](problems/binary-pattern-log-concavity/two-run/sharp_bound.py)
+**[精确端点与完整证明](problems/binary-pattern-log-concavity/two-run/envelope-endpoint.md)** · [插入估计](problems/binary-pattern-log-concavity/two-run/endpoint-insertion.md) · [精确计算器](problems/binary-pattern-log-concavity/two-run/sharp_bound.py) · [全权重定理](#global-activity) · [不限权重的逐行判据](#eventual)
 
 设额外模式的最短长度为 $P+2\ge3$，$j$ 是不小于截断 $K\ge1$ 的最小奇数。令 $C_0=1,\ C_1=P,\ C_{i+2}=P C_{i+1}+zC_i$。对 $0\le z\le\zeta$，同时在四种方向、所有允许的模式长度、串长和分数上取下确界，得到
 
@@ -30,10 +30,39 @@ $$
 
 Lean 已从原计数证明[权重不超过 1 的有限串公式](problems/binary-pattern-log-concavity/Lean/Patterns/EnvelopeUnit.lean)、[任意非负权重的列极限下确界](problems/binary-pattern-log-concavity/Lean/Patterns/EnvelopeSharp.lean)和[越过临界点后的反例](problems/binary-pattern-log-concavity/Lean/Patterns/EndpointQuartic.lean)。扩展至 $9/2$ 的证明还用到解析估计、[整数证书](problems/binary-pattern-log-concavity/two-run/verify_envelope_endpoint.py)和[带明确前提的 Lean 插入定理](problems/binary-pattern-log-concavity/Lean/Patterns/EndpointInsertion.lean)。
 
+<a name="global-activity"></a>
+
+## 所有非负权重共用有限个模式长度和分数
+
+**[全局定理与证明](problems/binary-pattern-log-concavity/two-run/global-activity.md)** · [大权重尾界](problems/binary-pattern-log-concavity/two-run/global-tail.md) · [独立整数复核](problems/binary-pattern-log-concavity/two-run/verify_global_activity.py)
+
+对任意固定的 $P,K$，**只需有限个模式长度和分数，就能同时覆盖所有 $z\ge0$ 的最优值**，包括负间隙。这里证明了有限列表的存在性。给定有界权重区间时，还有[可计算的有限归约](problems/binary-pattern-log-concavity/two-run/envelope-effective.md)。
+
+只有 $10$ 配最短下降模式的第 $j$ 列可能需要无穷多个最优串长。若 $P\ge j$，整个权重轴只需有限个有理函数。若 $P<j$，最优值的切换点**至多有一个聚点**，只能从右侧逼近。[四次方程的例子](problems/binary-pattern-log-concavity/two-run/envelope-steps.md)确实出现了这种情形。以上结论采用解析证明，其中三位模式大分数尾界的精确常数为 $2/3$。
+
+<a name="eventual"></a>
+
+## 不限权重，何时每个充分大的串长都严格对数凹？
+
+**[端点与证明](problems/binary-pattern-log-concavity/two-run/envelope-eventual.md)** · [任意目标间隙](problems/binary-pattern-log-concavity/two-run/eventual-targets.md) · [逐行最小值](problems/binary-pattern-log-concavity/two-run/eventual-minimum.md) · [精确计算器](problems/binary-pattern-log-concavity/two-run/eventual_bound.py)
+
+固定 $P,K$。用上面的递推定义 $C_j(P,z)$，令 $U$ 为 $(j+1)U^j=C_j(P,U)^2$ 的唯一正根。对于任意 $z\ge0$，**从某一串长起，四个方向、所有额外模式长度和所有保留列同时有 $G>0$** 的充要条件为
+
+$$
+ \boxed{z<U\quad\text{或}\quad (z=U\ \text{且}\ j<J(P)).}
+$$
+
+端点从包含变为排除，只切换一次。最短额外长度为 3、4、5 时，首个排除端点的奇数列依次为 **19、109、757**，对应首次排除端点的截断为 18、108、756。权重允许在任意非负闭区间内变化时，只需检查上端。若判据失败，取 $10$ 配最短下降模式，第 $j$ 列在每个充分大的串长上都有 $G<0$。
+
+短串可能给出不同答案。例如 $P=1,\ K=17,\ z=17$ 通过上述判据，但 $10$ 配 $110$ 在串长 35 时已经反向。Lean 已验证[这个反例](problems/binary-pattern-log-concavity/Lean/Patterns/EventualReversal.lean)、[所有固定列的判据](problems/binary-pattern-log-concavity/Lean/Patterns/EventualSwitch.lean)和[前三个分界点](problems/binary-pattern-log-concavity/Lean/Patterns/EventualExamples.lean)。所有列共用一个起始串长的充分性由解析证明给出。对于任意有界闭权重区间，充分长的每一行**最多比较五个候选**就能找出全部最小点。
+
 ## 主要成果
 
 | 研究范围 | 核心结论 | 证明 |
 |---|---|---|
+| [整个非负权重轴](#global-activity) | 模式长度与分数可一次性截断。串长切换至多有一个聚点 | [全局证明](problems/binary-pattern-log-concavity/two-run/global-activity.md) · [大权重估计](problems/binary-pattern-log-concavity/two-run/global-tail.md) |
+| [充分长的每一行](#eventual) | **任意截断、任意权重**，一个正根决定严格对数凹性。极限端点只切换一次 | [解析证明](problems/binary-pattern-log-concavity/two-run/envelope-eventual.md) · [Lean 分界定理](problems/binary-pattern-log-concavity/Lean/Patterns/EventualSwitch.lean) |
+| [固定大串长的最坏位置](problems/binary-pattern-log-concavity/two-run/eventual-minimum.md) | 所有方向、模式长度、保留列和任意有界闭权重区间内，至多五个候选给出精确最小值 | [全部取等位置](problems/binary-pattern-log-concavity/two-run/eventual-minimum.md) · [任意实目标](problems/binary-pattern-log-concavity/two-run/eventual-targets.md) |
 | [所有额外长度与方向](#joint-lengths) | **任意截断的精确端点 $\zeta$**，含端点。$0\le z\le9/2$ 时求出全部最优值和取等位置 | [端点证明](problems/binary-pattern-log-concavity/two-run/envelope-endpoint.md) · [决定性一列的 Lean 证明](problems/binary-pattern-log-concavity/Lean/Patterns/EndpointQuartic.lean) |
 | [任意截断的严格界判据](problems/binary-pattern-log-concavity/two-run/envelope-endpoint.md) | $0\le z\le9/2$ 时，检验 $G>\eta$ 只需比较两个量，适用于**所有非负目标**。普通严格对数凹性只需一个奇数列 | [整数证书](problems/binary-pattern-log-concavity/two-run/verify_envelope_endpoint.py) · [临界方程](problems/binary-pattern-log-concavity/Lean/Patterns/LowColumn.lean) · [原小目标证明](problems/binary-pattern-log-concavity/two-run/envelope-low.md) |
 | [允许哪些串长](problems/binary-pattern-log-concavity/two-run/envelope-extremizers.md) | 对任意无界串长子集、任意 $[l,u]\subseteq[0,9/2]$，只需权重上端。有限取等的例外只须比较两个相邻的保留串长。 | 第 3 列的 [Lean 权重比较](problems/binary-pattern-log-concavity/Lean/Patterns/EndpointWeight.lean)与[串长截断](problems/binary-pattern-log-concavity/Lean/Patterns/EndpointTail.lean)。任意子集用解析证明。 |

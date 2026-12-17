@@ -12,6 +12,9 @@ $G>0$ 表示普通严格对数凹，$G>1$ 表示 $k!\,b_{n,k}$ 严格对数凹�
 
 | 问题 | 答案 | 证明 |
 | --- | --- | --- |
+| 固定 $P,K$ 后，所有权重需要多少模式和分数 | [一个有限列表](global-activity.md)覆盖全部 $z\ge0$。只有最短下降模式的首个保留奇数列可能需要无界串长。切换点至多有一个聚点 | [组合与解析证明](global-tail.md) · [复核](verify_global_activity.py) |
+| 任意权重和截断，何时每个充分长的串长都严格对数凹 | [一条奇数列决定答案](envelope-eventual.md)。临界权重是否包含只切换一次，前三个奇数分界为 19、109、757 | [逐列 Lean](../Lean/Patterns/EventualSwitch.lean) · [分界点](../Lean/Patterns/EventualExamples.lean) · 解析一致性 |
+| 每个充分大串长的最坏位置 | 任意有界闭权重区间，[至多五个候选](eventual-minimum.md)给出全部最小点。[任意实目标的权重判据](eventual-targets.md)也至多比较五个根 | 解析证明与密度证书 · [整数计算器](eventual_bound.py) · [复核](verify_eventual.py) |
 | 两项公式能同时适用于全部截断的最大权重 | [精确临界点](envelope-endpoint.md)为四次方程的唯一正根 $\zeta=4.413436023838113\ldots$。直到临界点，每个有限位置严格高于本列极限 | [单位区间的 Lean 证明](../Lean/Patterns/EnvelopeUnit.lean) · [任意超临界权重的 Lean 反例](../Lean/Patterns/EndpointQuartic.lean) |
 | 任意截断的最优值及严格界 | $0\le z\le9/2$ 时给出[全部最优值与取等条件](envelope-endpoint.md)。仅当 $P=1,\ K=2,3,\ z>\zeta$ 时有限取等 | [插入引理](endpoint-insertion.md) · [整数证书](verify_envelope_endpoint.py) · [精确计算器](sharp_bound.py) · [小目标的独立证明](envelope-low.md) |
 | 任意无界串长子集与权重区间 | $0\le l\le u\le9/2$ 时的[最小值、所有逼近序列及稀疏切换](envelope-extremizers.md)。只需取上端 $u$，例外中至多比较两个保留串长 | [第 3 列的权重单调性](../Lean/Patterns/EndpointWeight.lean)和[截断最小值](../Lean/Patterns/EndpointTail.lean)有 Lean 证明 |

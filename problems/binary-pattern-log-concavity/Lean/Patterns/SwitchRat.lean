@@ -94,4 +94,28 @@ theorem Root.irrational {k : ℕ} (hk : 1 ≤ k) (he : k%2=0)
   rw [hd,Nat.cast_one] at hbr
   exact bracket_not_unit q.den_pos hbr
 
+/-- A positive root of c * loss k t = 1, for integer c and k > 0,
+has numerator one whenever it is rational. -/
+theorem rational_loss_le_one {k c : ℕ} (hk : 1 ≤ k) {t : ℝ} (ht : 0 < t)
+    (h : (c:ℝ) * loss k t = 1) (hr : ¬ Irrational t) : t ≤ 1 := by
+  obtain ⟨q,rfl⟩ := not_not.mp hr
+  have hn : 0 ≤ q.num := Rat.num_nonneg.mpr (by exact_mod_cast ht.le)
+  have hq : (q:ℝ) = (q.num.natAbs:ℝ)/q.den := by
+    rw [Rat.cast_def,Nat.cast_natAbs,abs_of_nonneg (by exact_mod_cast hn)]
+  rw [hq] at h ⊢
+  let a := q.num.natAbs
+  let b := q.den
+  have he : (c:ℝ)*((a:ℝ)^k*b^k) = (integral a b k:ℝ)^2 := by
+    rw [← integral_loss q.den_pos,← mul_assoc,h,one_mul]
+  have hi : c*(a^k*b^k) = (integral a b k)^2 := by exact_mod_cast he
+  have ha : a = 1 := by
+    apply (Nat.Coprime.pow_right 2 (integral_coprime q.reduced k)).eq_one_of_dvd
+    change a ∣ (integral a b k)^2
+    rw [← hi]
+    exact dvd_mul_of_dvd_right (dvd_mul_of_dvd_left (dvd_pow_self _ (by omega)) _) _
+  change (a:ℝ)/b ≤ 1
+  have hb : 1 ≤ (b:ℝ) := by exact_mod_cast q.den_pos
+  rw [ha,Nat.cast_one,div_le_iff₀ (by positivity),one_mul]
+  exact hb
+
 end Patterns.Weighted.Switch

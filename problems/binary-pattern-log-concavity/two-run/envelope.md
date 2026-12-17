@@ -22,6 +22,10 @@ $$
 $$
 也问给定 $\eta\ge0$，哪些 $z$ 使每个允许的有限中心都严格满足 $G_{n,k}>\eta$。下确界本身是否取到会影响端点。
 
+**全部权重共用有限个模式长度和得分。** [全局定理](global-activity.md)对固定的每个 $P,K$ 同时覆盖 $0\le z<\infty$。只有 $10$ 配最短下降模式的首个保留奇数列可能需要无界的最优串长。给出至多一个切换聚点的代数方程，以及右邻域的双候选规则。此结论用到[大权重组合估计](global-tail.md)。
+
+**固定截断，先把串长取得充分大，权重无需上界。** [严格对数凹定理](envelope-eventual.md)把每个充分大的串长上的权重范围化成一列的多项式根，其极限端点只切换一次。[逐行最小值定理](eventual-minimum.md)覆盖全体方向、无上限的额外长度与任意有界闭权重区间，至多五个候选。[任意实目标](eventual-targets.md)的权重范围也可精确比较。下面的全长问题另要求包含全部短串。
+
 **任意截断与任意非负目标。** 取首个保留的奇数 $j$，置 $C_0=1,C_1=P,C_{i+2}=P C_{i+1}+z C_i$。若 $0\le z\le9/2$ 且 $\eta\ge0$，则有[充要条件](envelope-endpoint.md)
 $$
  \boxed{\big[\text{所有有限位置都有 }G>\eta\big]\quad\Longleftrightarrow\quad
@@ -150,6 +154,8 @@ python3 -B -E -S verify_envelope_minimum.py
 python3 -B -E -S verify_envelope_steps.py
 python3 -B -E -S verify_envelope_low.py
 python3 -B -E -S verify_envelope_endpoint.py
+python3 -B verify_global_activity.py
+python3 -B verify_eventual.py
 python3 -B -E -S verify_envelope_endpoint_words.py
 ```
 

@@ -8,6 +8,11 @@ Run `lake build` in this directory. A Lean file with `import Patterns` can use a
 
 | Statement | Declarations |
 | --- | --- |
+| Arbitrary activity, minimum length and cutoff. Each fixed column is eventually strict exactly under the stated test for the full family | [`Patterns.Weighted.Eventual.FirstOpen.columns`](Patterns/EventualSwitch.lean) · [`Patterns.Weighted.Eventual.rejected_words`](Patterns/EventualColumns.lean) |
+| First variation at any literal column and isolation of the critical column | [`Patterns.Weighted.Eventual.gap_first`](Patterns/EventualRate.lean) · [`Patterns.Weighted.Eventual.only_zero`](Patterns/EventualIsolation.lean) |
+| Critical roots, no quadratic coincidence and the strict eventual sign | [`Patterns.Weighted.Eventual.odd_root_no_quadratic`](Patterns/EventualQuadratic.lean) · [`Patterns.Weighted.Eventual.critical_words`](Patterns/EventualDecision.lean) |
+| One switch per minimum length, exactly 19, 109 and 757 for lengths 3, 4 and 5 | [`Patterns.Weighted.Eventual.first_open`](Patterns/EventualSwitch.lean) · [`Patterns.Weighted.Eventual.first_open_three`](Patterns/EventualExamples.lean) |
+| A strict failure at weight 17 and word length 35 despite eventual positivity in each fixed column | [`Patterns.Weighted.Eventual.reversal`](Patterns/EventualReversal.lean) |
 | Sharp endpoint for score 3 of $10$ with $100$ or $110$, all nonnegative activities | [`Patterns.Weighted.Threshold.quartic_root`](Patterns/EndpointQuartic.lean) · [`Patterns.Weighted.Threshold.third_endpoint`](Patterns/EndpointQuartic.lean) · [`Patterns.Weighted.Threshold.envelope_failure`](Patterns/EndpointQuartic.lean) |
 | Score 3 decreases strictly in the weight for $n\ge7$. Exact exceptional minima after any word-length cutoff through $9/2$ | [`Patterns.Weighted.Threshold.third_strict_anti`](Patterns/EndpointWeight.lean) · [`Patterns.Weighted.Threshold.third_tail`](Patterns/EndpointTail.lean) |
 | Shifted insertion, with explicit order and moment hypotheses | [`Patterns.Weighted.Endpoint.Budget.insert`](Patterns/EndpointBudget.lean) · [`Patterns.Weighted.Endpoint.shifted_square`](Patterns/EndpointMarker.lean) · [`Patterns.Weighted.Endpoint.marker_upper`](Patterns/EndpointDegree.lean) · [`Patterns.Weighted.Endpoint.insertion_gap`](Patterns/EndpointInsertion.lean) |
@@ -65,10 +70,13 @@ The [results index](../RESULTS.md) distinguishes the finite inequalities, exact 
 
 <a name="tests"></a>
 
+For the [eventual theorem](../two-run/envelope-eventual.md), the starting length in `FirstOpen.columns` may depend on the family, weight and score. [`Patterns.Weighted.Eventual.necessary`](Patterns/EventualColumns.lean) also rules out a common bound on any unbounded subsequence when the test fails. Sufficiency with a common starting length, the [general target](../two-run/eventual-targets.md) and [row minimizers](../two-run/eventual-minimum.md) use separate analysis.
+
 ## Independent tests
 
 | Topic | Files |
 | --- | --- |
+| Equality at the first score, all three odd switches, a whole interval of activities, an unbounded set of lengths and the word-length 35 reversal | [EventualTest](EventualTest.lean) |
 | Quartic endpoint, two rational neighbors, activities 0 and 100, and an arbitrary length tail | [EndpointTest](EndpointTest.lean) |
 | Joint extrema over lengths, orientations and activities | [EnvelopeTest](EnvelopeTest.lean) |
 | Critical equality, strict failure above it and a large odd index | [LowTest](LowTest.lean) |

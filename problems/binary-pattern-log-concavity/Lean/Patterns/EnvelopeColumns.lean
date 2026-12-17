@@ -67,7 +67,8 @@ private theorem scale_below (K k : ℕ) (hk : K ≤ k) : scale 1 K ≤ scale 1 k
   linarith
 
 omit hu hP in
-private theorem even_floor (m : Model Z) (k : ℕ) (hk : 1 ≤ k)
+/-- The even row stays above the scale term for every admissible boundary. -/
+theorem even_floor (m : Model Z) (k : ℕ) (hk : 1 ≤ k)
     (he : (k+m.rowShift) % 2 = 0) (hb : m.boundary = 0 ∨ m.boundary = 1)
     (hd : m.degreeShift = 0 ∨ m.degreeShift = 1 ∧ m.boundary = 0) :
     scale 1 k ≤ column m m.degreeShift k := by
