@@ -8,7 +8,7 @@ noncomputable section
 namespace Patterns.EdgePath
 namespace Law
 open Finset
-variable (w : Law)
+variable {relaxed : Bool} (w : Law relaxed)
 
 /-- The form of log-concavity that permits zeros at the ends of the support. -/
 def Ordered (f : ℕ → ℝ) : Prop :=
@@ -19,13 +19,13 @@ def defect (r : ℕ) (f : ℕ → ℝ) : ℝ :=
 
 def seed : ℝ := w.c^2 + (w.c-w.z)
 
-theorem seed_nn : 0 ≤ w.seed := add_nonneg (sq_nonneg _) (sub_nonneg.mpr w.hzc)
+theorem seed_nn (w : Law) : 0 ≤ w.seed := add_nonneg (sq_nonneg _) (sub_nonneg.mpr w.hzc)
 
-theorem seed_le : w.seed ≤ 2-w.z := by
+theorem seed_le (w : Law) : w.seed ≤ 2-w.z := by
   unfold seed
   nlinarith only [w.hc,w.c_nn]
 
-private theorem drop_two (r : ℕ) (f : ℕ → ℝ) (hf : Ordered f) :
+theorem drop_two (r : ℕ) (f : ℕ → ℝ) (hf : Ordered f) :
     w.z^2 * w.defect (r+1) (fun i => f (i+1)) ≤ w.defect (r+1+2) f := by
   let g := fun i => f (i+1)
   have h := w.value_minor (r+3) f g hf
@@ -41,13 +41,13 @@ private theorem even_seed (f : ℕ → ℝ) (hf : Ordered f) :
   simp only [defect, Nat.reduceAdd, value_one, value_step, value_two]
   linear_combination hf 1 2 (by decide)
 
-private theorem odd_seed (f : ℕ → ℝ) (hf : Ordered f) (hn : ∀ i, 0 ≤ f i)
+private theorem odd_seed (w : Law) (f : ℕ → ℝ) (hf : Ordered f) (hn : ∀ i, 0 ≤ f i)
     (hd : Antitone f) :
     -(w.z*w.seed) * (f 1*f 2) ≤ w.defect 2 f := by
   have h := w.value_minor 2 f (fun i => f (i+1)) hf
   have h2 := mul_le_mul_of_nonneg_left (hf 1 2 (by decide)) (mul_nonneg w.hz w.c_nn)
   have h3 := mul_le_mul_of_nonneg_left (hd (by decide : 1 ≤ 2))
-    (mul_nonneg (mul_nonneg w.hz (sub_nonneg.mpr w.hzc)) (hn 2))
+    (mul_nonneg (mul_nonneg w.hz (sub_nonneg.mpr (show w.z ≤ w.c from w.hzc))) (hn 2))
   simp only [defect, Nat.reduceAdd, value_step, value_two, value_one, seed] at h ⊢
   linear_combination h + h2 + h3
 
@@ -64,7 +64,7 @@ theorem even_defect (h : ℕ) (f : ℕ → ℝ) (hf : Ordered f) :
     rw [show 2*(h+1)=2+2*h by omega, pow_add, mul_assoc]
     exact mul_le_mul_of_nonneg_left h' (sq_nonneg _)
 
-theorem odd_defect (h : ℕ) (f : ℕ → ℝ) (hf : Ordered f) (hn : ∀ i, 0 ≤ f i)
+theorem odd_defect (w : Law) (h : ℕ) (f : ℕ → ℝ) (hf : Ordered f) (hn : ∀ i, 0 ≤ f i)
     (hd : Antitone f) :
     -(w.z^(2*h+1)*w.seed) * (f (h+1)*f (h+2)) ≤ w.defect (2*h+2) f := by
   induction h generalizing f with

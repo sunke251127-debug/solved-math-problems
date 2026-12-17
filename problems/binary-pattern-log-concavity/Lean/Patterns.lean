@@ -44,6 +44,8 @@ import Patterns.DimerThird
 import Patterns.StripOriginal
 import Patterns.StripBox
 import Patterns.StripEquality
+import Patterns.ResAvoid
+import Patterns.WideSigns
 
 namespace Patterns
 

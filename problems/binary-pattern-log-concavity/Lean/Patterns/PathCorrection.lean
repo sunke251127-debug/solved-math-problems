@@ -9,7 +9,7 @@ variable (w : Law)
 
 private theorem linear_mass (r : ℕ) : ((r:ℝ)+1)*w.z ≤ w.total (r+2) := by
   induction r with
-  | zero => simp only [Nat.cast_zero,zero_add,one_mul,total_two]; linarith [w.hzc]
+  | zero => simp only [Nat.cast_zero,zero_add,one_mul,total_two]; linarith [show w.z ≤ w.c from w.hzc]
   | succ r ih =>
     have hc := w.total_mono (show 1 ≤ r+1 by omega)
     rw [total_one] at hc

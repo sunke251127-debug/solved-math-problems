@@ -6,7 +6,7 @@ noncomputable section
 namespace Patterns.EdgePath
 namespace Law
 open Finset
-variable (w : Law)
+variable {relaxed : Bool} (w : Law relaxed)
 
 
 /-- Evaluate a row against an arbitrary test sequence, including its endpoints. -/

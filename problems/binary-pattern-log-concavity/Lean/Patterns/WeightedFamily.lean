@@ -7,7 +7,7 @@ open Filter Topology
 
 namespace Patterns.Weighted.Family
 
-variable (w : Family)
+variable {Z : ℝ} (w : Family Z)
 
 theorem words_leading (k : ℕ) :
     Tendsto (fun n => w.words n k / (n : ℝ)^(k+w.model.degreeShift)) atTop
@@ -46,11 +46,12 @@ theorem gap_tendsto (useDegree : Bool) (k : ℕ) (hk : 1 ≤ k) :
   filter_upwards [eventually_ge_atTop 1] with n hn
   exact (gap_eq w useDegree n k hn).symm
 
-/-- The least fixed-column limit on the retained tail. -/
+/-- Smaller of the first two limits. For the default bound this is the least
+fixed-column limit on the retained tail. -/
 def best (useDegree : Bool) (K : ℕ) : ℝ :=
   cutoff w.model (w.correction useDegree) K
 
-theorem best_isLeast (useDegree : Bool) (K : ℕ) (hK : 1 ≤ K) :
+theorem best_isLeast (w : Family) (useDegree : Bool) (K : ℕ) (hK : 1 ≤ K) :
     IsLeast {v : ℝ | ∃ k : ℕ, K ≤ k ∧ column w.model (w.correction useDegree) k = v}
       (w.best useDegree K) := by
   apply cutoff_isLeast w.model _ _ K hK

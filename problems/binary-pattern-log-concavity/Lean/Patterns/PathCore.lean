@@ -7,7 +7,7 @@ noncomputable section
 namespace Patterns.EdgePath
 namespace Law
 open Finset
-variable (w : Law)
+variable {relaxed : Bool} (w : Law relaxed)
 
 /-- Reversed coefficients of the unshifted row, divided by the corresponding
 binomial coefficient.  Here r = 2h+p with p either zero or one. -/
@@ -79,8 +79,9 @@ theorem linear_pos {h p j : ℕ} (hp : 1 ≤ h+p) (hj : j ≤ h) (hz : 0 < w.z) 
     0 < w.linear h p j := by
   have hs : (0:ℝ) < h+(p:ℝ)+j := by exact_mod_cast (show 0 < h+p+j by omega)
   have hj' : (j:ℝ) ≤ h := by exact_mod_cast hj
-  exact add_pos_of_pos_of_nonneg (mul_pos hs hz)
-    (mul_nonneg (sub_nonneg.mpr w.hzc) (sub_nonneg.mpr hj'))
+  unfold linear
+  nlinarith only [mul_pos hs hz, mul_nonneg (sub_nonneg.mpr w.le_twice)
+    (sub_nonneg.mpr hj'), mul_nonneg (show (0:ℝ) ≤ p+2*(j:ℝ) by positivity) hz.le]
 
 theorem normalized_nn (h p D j : ℕ) : 0 ≤ w.normalized h p D j :=
   div_nonneg (w.tile_nn _ _) (Nat.cast_nonneg _)

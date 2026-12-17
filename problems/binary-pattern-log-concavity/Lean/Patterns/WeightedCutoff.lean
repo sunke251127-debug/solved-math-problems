@@ -9,8 +9,9 @@ noncomputable section
 namespace Patterns.Weighted
 
 /-- The four orientations use (boundary,rowShift,degreeShift) equal to
-(1,1,0), (1,0,0), (0,0,0), (0,0,1) respectively. -/
-structure Model where
+(1,1,0), (1,0,0), (0,0,0), (0,0,1) respectively. The default upper
+bound on the activity is one. The count and its leading term need no such bound. -/
+structure Model (Z : ℝ := 1) where
   p : ℝ
   z : ℝ
   boundary : ℝ
@@ -18,10 +19,10 @@ structure Model where
   degreeShift : ℕ
   hp : 1 ≤ p
   hz : 0 ≤ z
-  hz' : z ≤ 1
+  hz' : z ≤ Z
   hb : 0 ≤ boundary
 
-variable (m : Model)
+variable {Z : ℝ} (m : Model Z)
 
 /-- Weighted total tiling mass, including the boundary term. -/
 def mass : ℕ → ℝ
@@ -50,7 +51,8 @@ theorem mass_step (j : ℕ) : mass m j ≤ mass m (j+1) := by
     exact (le_mul_of_one_le_left (mass_pos m (j+1)).le m.hp).trans
       (le_add_of_nonneg_right (mul_nonneg m.hz (mass_pos m j).le))
 
-theorem mass_two (j : ℕ) : 2 * m.z * mass m j ≤ mass m (j+2) := by
+-- Only the two-step contraction and the ensuing minimization use z ≤ 1.
+theorem mass_two (m : Model) (j : ℕ) : 2 * m.z * mass m j ≤ mass m (j+2) := by
   have h1 := mul_le_of_le_one_left (mass_pos m j).le m.hz'
   have h2 := (mass_step m j).trans (le_mul_of_one_le_left (mass_pos m (j+1)).le m.hp)
   rw [mass]
@@ -120,6 +122,9 @@ private theorem scale_ratio {c : ℝ} (hc : 0 ≤ c) (hc' : c ≤ 1) (k : ℕ)
   apply (div_le_div_iff₀ (by positivity) (by positivity)).2
   nlinarith only [hk', hc', mul_nonneg (Nat.cast_nonneg (α := ℝ) k) hc,
     sq_nonneg (k : ℝ)]
+
+section UnitInterval
+variable (m : Model)
 
 private def coeff (c : ℝ) (k : ℕ) : ℝ :=
   scale c k * ((k : ℝ) + m.degreeShift) / mass m (k+m.rowShift)^2
@@ -210,5 +215,7 @@ theorem cutoff_isLeast {c : ℝ} (hc : 0 ≤ c) (hc' : c ≤ 1) (K : ℕ) (hK : 
     · exact ⟨K+1, by omega, (min_eq_right h).symm⟩
   · rintro v ⟨k, hk, rfl⟩
     exact cutoff_le_column m hc hc' K k hK hk
+
+end UnitInterval
 
 end Patterns.Weighted

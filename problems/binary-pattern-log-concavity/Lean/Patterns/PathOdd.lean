@@ -48,7 +48,7 @@ private theorem step_test {n m s e : ℕ} (hn : n=m+s+e) (he : 1 ≤ e) :
   unfold test
   linarith only [hr]
 
-private theorem step_prev {n m s e : ℕ} (hn : n=m+1+s+e) :
+theorem step_prev {n m s e : ℕ} (hn : n=m+1+s+e) :
     (e:ℝ)*test n s m ≤ ((e:ℝ)+s)*test n s (m+1) := by
   have h := step_test (n:=n) (m:=m) (s:=s) (e:=e+1) (by omega) (by omega)
   push_cast at h

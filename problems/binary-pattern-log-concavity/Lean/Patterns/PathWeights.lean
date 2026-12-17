@@ -10,20 +10,31 @@ All other dimers have weight z. A monomer has weight one. -/
 noncomputable section
 namespace Patterns.EdgePath
 
-structure Law where
+/-- The default requires z ≤ c, used for the comparison to the limiting
+mass. The path minors and Newton inequality work up to z = 2c, including
+the exceptional cancellation at c = 1, z = 2. -/
+structure Law (relaxed : Bool := false) where
   z : ℝ
   c : ℝ
   hz : 0 ≤ z
-  hzc : z ≤ c
+  hzc : z ≤ cond relaxed (2*c) c
   hc : c ≤ 1
 
 namespace Law
 
-variable (w : Law)
+variable {relaxed : Bool} (w : Law relaxed)
 
-theorem c_nn : 0 ≤ w.c := w.hz.trans w.hzc
+theorem c_nn : 0 ≤ w.c := by
+  cases relaxed with
+  | false => exact w.hz.trans w.hzc
+  | true => linarith only [show 0 ≤ 2*w.c from w.hz.trans w.hzc]
 
-theorem z_le : w.z ≤ 1 := w.hzc.trans w.hc
+theorem le_twice : w.z ≤ 2*w.c := by
+  cases relaxed with
+  | false => linarith only [w.c_nn, show w.z ≤ w.c from w.hzc]
+  | true => exact w.hzc
+
+theorem z_le (w : Law) : w.z ≤ 1 := w.hzc.trans w.hc
 
 /-- Without the exceptional edge. -/
 def plain (r i : ℕ) : ℝ := (T r i : ℝ) * w.z ^ (r-i)

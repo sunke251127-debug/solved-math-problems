@@ -6,7 +6,7 @@ noncomputable section
 namespace Patterns.EdgePath
 namespace Law
 open Finset
-variable (w : Law)
+variable {relaxed : Bool} (w : Law relaxed)
 
 def test (n s i : ℕ) : ℝ := ((n-i).choose s : ℝ)
 

@@ -18,7 +18,7 @@ theorem loss_le (h : ℕ) : w.loss h ≤ (w.z^h)^2 := by
   rw [loss, pow_succ, mul_comm 2 h, pow_mul, mul_assoc]
   exact mul_le_of_le_one_right (sq_nonneg _) h₂
 
-theorem first_odd (h : ℕ) :
+theorem first_odd {relaxed : Bool} (w : Law relaxed) (h : ℕ) :
     w.tile (2*h+3) (h+2) = w.z^h*(((h:ℝ)+1)*w.c+w.z) := by
   rw [tile, plain, plain]
   have h₁ : T (2*h+1) (h+1) = h+1 := by

@@ -8,7 +8,7 @@ noncomputable section
 namespace Patterns.EdgePath
 namespace Law
 open Finset
-variable (w : Law)
+variable {relaxed : Bool} (w : Law relaxed)
 
 private theorem strongLC_step {f : ℕ → ℝ} (hf : Ordered f) :
     Ordered (fun i => f i + f (i+1)) := by

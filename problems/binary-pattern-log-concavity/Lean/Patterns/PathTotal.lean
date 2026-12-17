@@ -6,7 +6,7 @@ noncomputable section
 namespace Patterns.EdgePath
 namespace Law
 open Finset
-variable (w : Law)
+variable {relaxed : Bool} (w : Law relaxed)
 
 theorem total_det (r : ℕ) :
     w.total (r+2)^2 - w.total (r+1)*w.total (r+3) = (-w.z)^r*w.seed := by
@@ -32,7 +32,7 @@ theorem tile_min_even (h : ℕ) :
   rw [tile, w.plain_zero (2*h+1) h (by omega)]
   simp [plain,T, show h ≤ 2*h by omega, show 2*h-h=h by omega]
 
-theorem first_mass_le_half (h : ℕ) :
+theorem first_mass_le_half (w : Law) (h : ℕ) :
     2*w.tile (2*h+2) (h+1) ≤ w.total (2*h+2) := by
   rw [tile_min_even]
   have hu := w.total_mono (show 2 ≤ 2*h+2 by omega)

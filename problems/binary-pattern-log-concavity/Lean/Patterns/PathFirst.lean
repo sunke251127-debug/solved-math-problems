@@ -6,7 +6,7 @@ noncomputable section
 namespace Patterns.EdgePath
 namespace Law
 open Finset
-variable (w : Law)
+variable {relaxed : Bool} (w : Law relaxed)
 
 /-- Multiply out the fraction of tilings that start with a dimer. -/
 theorem tile_factor (r i : ℕ) (hi : 1 ≤ i) (hr : i ≤ r) :

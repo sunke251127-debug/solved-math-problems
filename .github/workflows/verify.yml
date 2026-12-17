@@ -77,6 +77,8 @@ jobs:
           lake env lean FourTest.lean
           lake env lean DimerTest.lean
           lake env lean StripTest.lean
+          lake env lean ResTest.lean
+          lake env lean WideTest.lean
 
       - name: Check the exact axiom dependencies
         run: |
@@ -741,5 +743,35 @@ jobs:
                Weighted.Family.common_eq_iff Weighted.Family.all_common Weighted.Family.common_sInf \
                Weighted.Family.all_third Weighted.Family.all_reversal_iff Weighted.Family.all_row_iff \
                Weighted.Family.all_lengths_iff Weighted.Family.all_equality_iff
+            standard EdgePath.Law.le_twice EdgePath.Law.drop_two EdgePath.Law.step_prev \
+               Weighted.Family.seed_zero_iff Weighted.Family.supported_eventually \
+               Weighted.Family.degree_tendsto Weighted.Family.adjacent_straddle \
+               Weighted.Family.adjacent_failure Weighted.Family.balanced_limit \
+               EdgePath.Balanced.even_nonneg EdgePath.Balanced.odd_defect \
+               EdgePath.Balanced.minimal_term EdgePath.Balanced.horizontal EdgePath.Balanced.strict \
+               Weighted.Family.balanced_words Weighted.Family.balanced_strict \
+               Weighted.Family.balanced_gap Weighted.Family.balanced_of_tail \
+               Weighted.Family.balanced_iff_tail Weighted.Family.balanced_approach \
+               Weighted.Family.balanced_witness Weighted.Family.balanced_sInf \
+               Nested.Chain.single_count Nested.Chain.single_gap Nested.Chain.pair_necessary \
+               Nested.Chain.pair_iff Nested.Chain.pair_sInf Nested.Chain.zero_sides \
+               Nested.Chain.zero_count Nested.Chain.zero_gap Nested.Chain.zero_strict \
+               Nested.Chain.zero_sInf Nested.Chain.pair_nonnegative_iff Nested.Chain.pair_failure \
+               Weighted.mass_odd_upper Weighted.mass_odd_growth Weighted.mass_double_at \
+               Weighted.mass_even_growth Weighted.factor_nonneg Weighted.factor_ratio \
+               Weighted.contract_by_ratio Weighted.contract_refined Weighted.contracts_on_negative \
+               Weighted.det_succ Weighted.det_next_pair Weighted.next_if_negative \
+               Weighted.next_if_positive Weighted.Family.wide_step Weighted.Family.wide_le \
+               Weighted.Family.four_le Weighted.Family.four_eq_first Weighted.Family.four_candidate \
+               Weighted.Family.four_isLeast Weighted.Family.wide_isLeast Weighted.Family.four_limit \
+               Weighted.Family.four_fails Weighted.front_bounds Weighted.gamma_order \
+               Weighted.gamma_order' Weighted.gamma_diff Weighted.gamma_le_pair_iff \
+               Weighted.gamma_tie_pair_iff Weighted.Family.front_min Weighted.numerator_eq \
+               Weighted.gamma_nn_iff Weighted.gamma_pos_iff Weighted.mass_pair_lower \
+               Weighted.even_initial_pos Weighted.third_eq Weighted.first_eq Weighted.fifth_pos \
+               Weighted.passes_min Weighted.passes_of_pos Weighted.passes_nn \
+               Weighted.passes_numerator Weighted.type_I_gate Weighted.type_II_gate \
+               Weighted.equal_start_gate Weighted.Family.initial_sign Weighted.Family.all_limits_sign \
+               Weighted.Family.negative_reversal Weighted.Family.positive_fixed
           } > "$RUNNER_TEMP/expected-axioms.txt"
           diff -u "$RUNNER_TEMP/expected-axioms.txt" "$RUNNER_TEMP/axioms.txt"

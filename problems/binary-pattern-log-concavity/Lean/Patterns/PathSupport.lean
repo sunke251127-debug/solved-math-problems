@@ -16,7 +16,7 @@ private theorem left_pos (r : ℕ) : 0 < w.tile r (w.leftEnd r) := by
   unfold leftEnd
   by_cases h : 0 < w.z
   · rw [if_pos h]
-    have hc := h.trans_le w.hzc
+    have hc : 0 < w.c := h.trans_le w.hzc
     by_cases hr : r ≤ 1
     · rw [show (r+1)/2=r by omega,tile_last]
       norm_num

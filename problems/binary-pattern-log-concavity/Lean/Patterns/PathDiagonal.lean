@@ -7,7 +7,7 @@ noncomputable section
 namespace Patterns.EdgePath
 namespace Law
 open Finset
-variable (w : Law)
+variable {relaxed : Bool} (w : Law relaxed)
 
 theorem rectangle (n r s e : ℕ) (hr : 1 ≤ r) (hrn : r ≤ n) (hs : 1 ≤ s)
     (he : 1 ≤ e) (hen : n=(r+1)/2+s+e) (hu : 0 < w.entry n r s) :

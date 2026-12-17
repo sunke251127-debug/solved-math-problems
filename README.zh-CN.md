@@ -34,9 +34,13 @@ $$
 
 [多模式研究总览](problems/binary-pattern-log-concavity/two-run/overview.zh-CN.md)给出四个方向、连续权重和任意截断的[统一定理](problems/binary-pattern-log-concavity/two-run/uniform.md)。基础模式取 $10$ 或 $01$，额外模式取长度至少 3 的上升或下降两段模式，每次额外命中乘 $0\le z\le1$。对每个截断 $K$，最佳常数是第 $K,K+1$ 列极限的较小者，已有[完整 Lean 证明](problems/binary-pattern-log-concavity/Lean/Patterns/StripFamily.lean)。长度至少 4 的额外模式共享锐界 $G>1/3$。[反转分类](problems/binary-pattern-log-concavity/Lean/Patterns/StripRows.lean)表明只有 $10$ 配 $100$ 或 $110$ 且 $z>1/2$ 时，第一列会违反普通对数凹性。单位权重时恰从串长 9 起失效。
 
+[权重超过 1](problems/binary-pattern-log-concavity/two-run/positive-pairs.md) 后，最小的固定列极限可能要查到第 4 个保留列。例如 $10,011$ 每次命中 $011$ 乘 20，第 4 列极限比前三列都小。若权重恰取 2，任意正截断的下确界都是 1，所有有限正支撑位置都严格大于 1。
+
 增加第三个模式后，$10,011,0111$ 的[最小值](problems/binary-pattern-log-concavity/two-run/triple-sharp.md)为 $500025/528529$，仅在 $n=29,k=2$ 取到。$10,001,011$ 的第一列则[下无界](problems/binary-pattern-log-concavity/Lean/Patterns/Multiple.lean)。[任意模式集合判据](problems/binary-pattern-log-concavity/two-run/bulk-laws.md)处理远离两端的列。[Lean 已核验三模式最小位置的取值](problems/binary-pattern-log-concavity/Lean/Patterns/NestedEval.lean)，全局下界和一般判据采用解析论证与精确核验。
 
-继续增加模式时，$10,011,0111,01111,\ldots,01^q$ 在 $q\ge4$ 时每个有限串长的正支撑位置都满足 $G>1$，且每个正截断的下确界都为 1。[完整分类](problems/binary-pattern-log-concavity/two-run/chains-uniform.md)覆盖四个方向和任意长的逐级嵌套阈值。[Lean 已证明](problems/binary-pattern-log-concavity/two-run/nested-lean.md)联合计数、支撑、固定列极限和对更大常数的排除。全长严格不等式由解析证明、整数差分和区间证书给出。
+单位权重下继续增加模式，$10,011,0111,01111,\ldots,01^q$ 在 $q\ge4$ 时每个有限串长的正支撑位置都满足 $G>1$，且每个正截断的下确界都为 1。[完整分类](problems/binary-pattern-log-concavity/two-run/chains-uniform.md)覆盖四个方向和任意长的逐级嵌套阈值。[Lean 已证明](problems/binary-pattern-log-concavity/two-run/nested-lean.md)联合计数、支撑、固定列极限和对更大常数的排除。全长严格不等式由解析证明、整数差分和区间证书给出。
+
+[任意正权重的嵌套链](problems/binary-pattern-log-concavity/two-run/weighted-caps.md)中，四模式的[临界权重](problems/binary-pattern-log-concavity/two-run/cap-window.md)约为 1.3489683472。权重取临界值时，阶乘加权后有一段宽度为 $\Theta(\sqrt n)$ 的连续区间失效，失效列数减去主项后的极限服从三角分布。此处使用解析证明与精确证书。
 
 若多条串独立计分再相加，[卷积定理](problems/binary-pattern-log-concavity/two-run/convolution.md)可保留 $[0,1]$ 内的共同下界。[Lean 已证明](problems/binary-pattern-log-concavity/two-run/convolution-lean.md)余量卷积下界及其对字面计数的应用。任意指定条数的 Fibonacci 串相加，允许各串任取长度，未截断的最佳常数仍是 $8/9$。只在总分上做截断时，Fibonacci 模型有另一条[最优常数公式](problems/binary-pattern-log-concavity/two-run/sums.md)。当条数不限、截断 $K$ 趋于无穷，最优常数趋于 $0.97277777728\ldots$。所有充分大的 $K$ 只需比较两个有理数，尚无显式起点。
 

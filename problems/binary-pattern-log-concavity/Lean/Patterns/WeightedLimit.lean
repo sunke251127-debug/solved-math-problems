@@ -8,7 +8,7 @@ open Filter Topology
 noncomputable section
 namespace Patterns.Weighted
 
-variable (m : Model)
+variable {Z : ℝ} (m : Model Z)
 
 /-- Binomial coefficient with the upper index guarded before natural subtraction. -/
 def shifted (n s a : ℕ) : ℝ :=

@@ -5,7 +5,7 @@ import Patterns.WeightedLimit
 noncomputable section
 namespace Patterns.Weighted
 
-variable (m : Model)
+variable {Z : ℝ} (m : Model Z)
 
 private theorem shifted_pascal (n s a : ℕ) :
     shifted (n+1) (s+1) a = shifted n (s+1) a + shifted n s a := by
@@ -65,7 +65,7 @@ theorem row_shift (p s n r a : ℕ) :
   next h => exact row_out m p s n r a (by omega)
 
 /-- Remove the extra boundary term from a model. -/
-def bare : Model := {m with boundary := 0, hb := le_rfl}
+def bare : Model Z := {m with boundary := 0, hb := le_rfl}
 
 def plain (p r n s : ℕ) : ℝ := row (bare m) p s n r 0
 

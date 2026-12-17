@@ -74,6 +74,27 @@ $z=z_n$ 时取等，$z>z_n$ 时反转。比如 $n=9$ 时 $z_9=67/72$。
 
 **固定两列，改变串长。** 额外模式长度至少为 5 时，按上表的四个方向依次取 $D_n=2n-1,2n-1,2n+1,2n$。在任意两列和任意长度尾部，矩阵 $b_{n,k}/\binom{D_n}{k}^{\alpha}$ 的二阶子式全非负，当且仅当 $\alpha\le1$。临界值时有精确的比值上确界。三阶子式可能为负，例如 $10,00001111$ 的第 $6,7,8$ 行、第 $0,1,2$ 列在 $z>28/87$ 时即为负。见[二阶子式与插入余量](dimer.md)。
 
+### 权重大于 1 后怎样选列
+
+固定 $p,z>0$。对每个正截断 $K$，[双模式正权重定理](positive-pairs.md)给出**先取固定列极限再取最小值**的严格范围。对原缩放和次数缩放，都只须比较 $K,K+1,K+2,K+3$。若 $K\ge3$、$p\ge3$ 或两模式起始位相同，前两列就够了。例取 $10,011,\ z=20,\ K=1$，第 4 列极限为 $-2121359/758641$，比前三列都小。权重大于 1 时，全体有限位置的下确界需要另证。
+
+普通严格对数凹性的分界可以完整写出。令 $Z_s(p)$ 为大于 $p+1$ 的唯一实根，
+$$
+ [p^2(p+1)+(2p+1)z]^2=s z^2(z-p-1).
+$$
+
+| 方向 | 每一充分长的行都严格对数凹的充要条件 | 临界列 |
+|---|---|---:|
+| I | $z\le Z_2(p)$ | 2 |
+| II，$p=1$ | $z\le Z_3(1)$ | 3 |
+| II，$p\ge2$ | $z\le(p+1)(p+2)$ | 1 |
+| III | $z\le p^2$ | 1 |
+| IV | $z\le p^2/2$ | 1 |
+
+其中 $10,00111$ 的临界权重恰为 36。临界列的极限为零，有限长度的一阶修正为正。超出表中范围后，每一充分长的行都有严格反例。
+
+阶乘加权的条件更强。要使 $\widehat G>1$ 从某一行、某一列起处处成立，正权重只能是 $z=p+1$，且方向为 I 或 II。$p=1$ 时，这个条件已经足够。从第一行起，每个正支撑位置都严格大于 1，任意正截断的最佳常数都是 1。
+
 ## 3. 多重命中改变了结论
 
 对于 $10,011,0111$ 等 [16 组嵌套三模式](triple-sharp.md)，单位权重下的最优常数都在**有限串长**取到。四种首尾条件下，未截断的最坏列都是 2。[任意截断](triple-cutoffs.md)还给出了全部例外和选择串长的算法。当 $K\to\infty$，
@@ -158,6 +179,8 @@ $$
 |---|---|
 | 原问题 $10,011$ | [Lean 全部截断和最优性](../Lean/Patterns/CutoffOptimal.lean)，含 [偶数列加强界](../Lean/Patterns/EvenLimitBound.lean)及[第一列的完整变号](../Lean/Patterns/SharpWitness.lean) |
 | $z=0$，禁止额外命中 | [任意长度、四个方向](avoidance.md)的正支撑、有限余量、全部截断和下确界。原缩放下 IV 型为 $(K+1)/(K+2)$，另三型为 1 |
+| 双模式，任意正权重 | [前四列的精确固定列最小值](../Lean/Patterns/WideCutoff.lean)、[换列公式](../Lean/Patterns/WideSelector.lean)、[所有固定列的符号](../Lean/Patterns/WideSigns.lean)。临界列下一项和移动列仍用解析证明 |
+| 三位额外模式的特殊正权重，及任意嵌套链的零权重 | [全长严格界与下确界](../Lean/Patterns/ResSharp.lean)、[双模式分类及任意嵌套链的零权重定理](../Lean/Patterns/ResAvoid.lean) |
 | 加权有序拆分 | [斜率的充要条件](../Lean/Patterns/LengthDirection.lean)、[最短段长的等号条件](../Lean/Patterns/LengthSharp.lean)、[尾序列判别](../Lean/Patterns/LengthCharacter.lean)均已完成 |
 | IV 型允许无限多种额外长度 | [三条临界线与最坏长度的取整](open-length.md)。单位权重、最短额外长度为 4、截断 2 时最坏长度的主项为 $(4n)^{1/5}$。Lean 验证[阈值](../Lean/Patterns/OpenThreshold.lean)和[取整反例](../Lean/Patterns/OpenExample.lean)等，逐行最优长度渐近为解析证明 |
 | 模式长度和权重都允许变化 | [区间最优常数](parameter-window.md)只查一至两个参数点。Lean 证明[选择规则](../Lean/Patterns/WindowMinimum.lean)与[字面串逼近](../Lean/Patterns/WindowWords.lean)，以及[全部有限下界与精确下确界](../Lean/Patterns/StripBox.lean) |
@@ -174,7 +197,7 @@ $$
 | $10,001,011$ | [Lean 证明第一列失效当且仅当 $n\ge5$，并且下无界](../Lean/Patterns/Multiple.lean) |
 | [任意嵌套阈值](nested-lean.md) | [联合等分布](../Lean/Patterns/NestedTransfer.lean)。至少两个额外模式时，允许长度跳级，[固定列极限及排除更大的常数](../Lean/Patterns/NestedLimit.lean) |
 | 逐级链 | [精确支撑](../Lean/Patterns/NestedSupport.lean)、[截断零游程等价](../Lean/Patterns/CappedRuns.lean)、[单模式全部截断](../Lean/Patterns/NestedBase.lean)、[两、三模式的八个反例和三模式的最小位置取值](../Lean/Patterns/NestedEval.lean) |
-| 逐级链，固定任意正权重 | [精确分类](weighted-caps.md)、[四模式临界点与取整](cap-window.md)。解析推导配合[区间证书](triple/weighted_cap.py)、[代数次数](triple/cap_degree.py)和[逐字测试](triple/cap_checks.py)，尚未在 Lean 中形式化 |
+| 逐级链，$q\ge3$，固定任意正权重 | [精确分类](weighted-caps.md)、[四模式临界点与取整](cap-window.md)。解析推导配合[区间证书](triple/weighted_cap.py)、[代数次数](triple/cap_degree.py)和[逐字测试](triple/cap_checks.py)，尚未在 Lean 中形式化 |
 | 两串转移 | [任意截断](../Lean/Patterns/ParityCutoff.lean)、[逼近判别](../Lean/Patterns/ParityRigidity.lean)与[大截断](../Lean/Patterns/ParityRate.lean) |
 | 无限参考 | [有限延拓](../Lean/Patterns/TiltTail.lean)、[Bessel 分界点](../Lean/Patterns/BesselThreshold.lean)和[双参数分类](../Lean/Patterns/BesselPair.lean) |
 | 相对对数凹 | [单参数判别](tilts.md)、[区间反例](../Lean/Patterns/TiltNecessity.lean)、[条件均值](../Lean/Patterns/TiltMean.lean)及[卷积幂限制](../Lean/Patterns/TiltPowers.lean) |
@@ -213,6 +236,8 @@ lake env lean ParityTest.lean
 lake env lean FourTest.lean
 lake env lean DimerTest.lean
 lake env lean StripTest.lean
+lake env lean ResTest.lean
+lake env lean WideTest.lean
 lake env lean TwoRunTest.lean
 lake env lean WeightedTest.lean
 lake env lean NestedTest.lean
@@ -228,4 +253,4 @@ lake env lean LongRowTest.lean
 lake env lean RunLongTest.lean
 ~~~
 
-[持续集成](../../../.github/workflows/verify.yml)逐项核对 1,883 条 Lean 声明的公理依赖。整数验证和 Lean 公理审计分别执行。
+[持续集成](../../../.github/workflows/verify.yml)逐项核对 1,965 条 Lean 声明的公理依赖。整数验证和 Lean 公理审计分别执行。

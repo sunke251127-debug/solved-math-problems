@@ -8,7 +8,7 @@ noncomputable section
 namespace Patterns.EdgePath
 namespace Law
 open Finset
-variable (w : Law)
+variable {relaxed : Bool} (w : Law relaxed)
 
 private def ratio (h p D j : ℕ) : ℝ :=
   (((h:ℝ)+p+j) / (2*(2*(j:ℝ)+2*p+1))) *

@@ -110,7 +110,8 @@ $$
 **Lean 核验范围。**
 
 * $q=1$ 时，[基础模式](../Lean/Patterns/NestedBase.lean)证明 $b_{n,k}=\binom{n}{2k+\nu}$，其中基础为 $10$ 时 $\nu=1$，为 $01$ 时 $\nu=0$。$G$ 在正截断 $K$ 的精确下确界是 $2-(2\nu+1)/(2K+2\nu+1)$，有限位置严格大于此值。
-* $q=2,3$ 时，[内核求值](../Lean/Patterns/NestedEval.lean)给出了四方向共八处 $\widehat G<1$ 的显式反例，单位权重下均由字面计数的递推计算。三模式的四个反例取在[解析证明给出的全局最小位置](triple-sharp.md)。证明所有其他位置更大仍用解析及整数证书。$q=2$ 的完整最优性另见[八组模式的 Lean 定理](../Lean/Patterns/WeightedThree.lean)。
+* $q=2$ 时，[正权重的特殊值](positive-pairs.md)满足完整充要条件。$\widehat G>1$ 在任意给定正截断内处处成立，当且仅当 $z=0$ 或两模式起始位不同且 $z=2$。任意 $q\ge2$ 的零权重计数只取决于第一个额外模式，允许任意跳级。[Lean 定理](../Lean/Patterns/ResAvoid.lean)和[独立测试](../Lean/ResTest.lean)覆盖这两项。
+* $q=2,3$ 时，[内核求值](../Lean/Patterns/NestedEval.lean)给出了四方向共八处 $\widehat G<1$ 的显式反例，单位权重下均由字面计数的递推计算。三模式的四个反例取在[解析证明给出的全局最小位置](triple-sharp.md)。证明所有其他位置更大仍用解析及整数证书。$q=2$ 在单位权重下的完整最优性另见[八组模式的 Lean 定理](../Lean/Patterns/WeightedThree.lean)。
 * $q\ge4$ 时，[约化](../Lean/Patterns/NestedReduction.lean)证明只要某个截断内的 $\widehat G>1$，即可得到两种尺度的严格有限界和精确下确界。[全部有限位置的严格不等式](chains-uniform.md)使用解析证明与可复算证书，尚未在 Lean 中证明。代码中保留此项为明确的假设。
 
 [独立测试](../Lean/NestedTest.lean) · [公理审计](../Lean/Audit.lean) · [回到多模式总览](overview.zh-CN.md)

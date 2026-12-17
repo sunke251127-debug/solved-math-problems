@@ -7,7 +7,7 @@ the four diagonals of the same weighted binomial kernel agree exactly. -/
 noncomputable section
 namespace Patterns.Weighted
 
-variable (m : Model)
+variable {Z : ℝ} (m : Model Z)
 
 private theorem up_parts (a b : ℕ) (hp : 1 ≤ a+b) (n k : ℕ) :
     part false false a b n k m.z = plain m (a+b) (k+1) n k ∧
@@ -66,7 +66,7 @@ private theorem down_parts (a b : ℕ) (hp : 1 ≤ a+b) (n k : ℕ) :
 
 /-- In this structure a and b denote the two exponents minus one.
 The base transition is [base,!base]. The second factor starts in start. -/
-structure Family where
+structure Family (Z : ℝ := 1) where
   base : Bool
   start : Bool
   a : ℕ
@@ -74,13 +74,13 @@ structure Family where
   hp : 1 ≤ a+b
   z : ℝ
   hz : 0 ≤ z
-  hz' : z ≤ 1
+  hz' : z ≤ Z
 
 namespace Family
 
-variable (w : Family)
+variable {Z : ℝ} (w : Family Z)
 
-def model : Model where
+def model : Model Z where
   p := w.a+w.b
   z := w.z
   boundary := if w.base = w.start then 0 else 1

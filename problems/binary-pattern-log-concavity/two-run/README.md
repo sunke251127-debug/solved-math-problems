@@ -24,6 +24,7 @@ Equivalently, $k!b_{n,k}/C_k$ is strictly log-concave on the interior of the sup
 The [Chinese overview](overview.zh-CN.md) collects the precise domains and the verification commands. All occurrences overlap freely, including hits of different patterns at the same position. The word ends in 1.
 
 * [Four orientations](pattern-families.md) allow either base factor, $10$ or $01$, and either direction of an additional two-run factor of length $p+2\ge3$. Give each extra hit a weight $0\le z\le1$. The recurrence becomes $f_{i+2}=p f_{i+1}+z f_i$. The sharp constant for a cutoff $K$ is the smaller of the limiting scaled gaps in columns $K$ and $K+1$. The [first proof](weighted-kernel.md) and the [Lean proof](uniform.md) use different finite checks. [Thresholds](weighted-transition.md) and [exact rounding](exact-transition.md) track the change of sign relative to 1.
+* [Positive weights beyond one](positive-pairs.md). Four retained columns suffice to minimize the fixed-column limits, sharply. The first two suffice if $K\ge3$, $p\ge3$ or the starting bits agree. The same page gives the thresholds for ordinary strict log-concavity of sufficiently long rows. For a three-letter extra, the only positive activity giving factorial strictness on a whole tail is $z=2$ with opposite starting bits. Lean proves strictness at every length for those pairs.
 * [Joint equidistribution](equivalence.md) and a [run-based criterion](run-criterion.md) let several factors replace a single one. [Fixed-column optimization](fixed-column.md) treats more general sets when the zero-score graph has only simple cyclic components.
 * For [16 nested triples](triple-sharp.md), the sharp bound is attained at **finite length**. The minimum for $10,011,0111$ is $500025/528529$ at $(n,k)=(29,2)$ alone. The [cutoff theorem](triple-cutoffs.md) locates the worst column and gives the exact rational answer at every cutoff. The limiting minimum as the cutoff grows is $0.991819019\ldots$.
 * For $10,011,0111$, [the number of columns with $G\le1$](triple-phase.md) is $0.0397125903820069\ldots\,n+O(1)$. For $10,011$ it is [logarithmic](edge-laws.md). After adding $01111$, the count is zero at **every** word length, even if the chain continues and its length grows with the word.
@@ -164,6 +165,8 @@ lake env lean ParityTest.lean
 lake env lean FourTest.lean
 lake env lean DimerTest.lean
 lake env lean StripTest.lean
+lake env lean ResTest.lean
+lake env lean WideTest.lean
 lake env lean CutoffTest.lean
 lake env lean Audit.lean
 ```
