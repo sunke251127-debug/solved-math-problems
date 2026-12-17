@@ -29,6 +29,7 @@ if __name__ == "__main__":
                    "verify_sum_even.py", "verify_sum_fixed.py",
                    "triple/edges.py", "triple/bulk.py", "triple/refined.py",
                    "triple/columns.py", "triple/check_counts.py", "triple/phase.py",
+                   "triple/weighted_cap.py", "triple/cap_degree.py", "triple/cap_checks.py",
                    "triple/chains.py", "triple/chain_low.py", "triple/chain_edges.py",
                    "triple/chain_bulk.py", "triple/chain_checks.py",
                    "triple/chain_wide_edges.py", "triple/chain_wide_bulk.py",

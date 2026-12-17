@@ -92,6 +92,16 @@ $$
 
 第一行见[低列展开和变号规律](edge-laws.md)。第二行有[带权分界](triple-phase.md)，临界权重为 $(\sqrt7-1)/2$。第三行见[全长分类和全部截断公式](chains-uniform.md)。可让 $q$ 随 $n$ 改变。对每个固定 $q\ge4$ 和固定额外命中权重 $0<z\le1$，另有[充分长时的结论](chains.md)。
 
+**命中权重超过 1 会怎样？** 每个额外命中乘 $z>0$，模式数 $q$ 固定。[加权分类](weighted-caps.md)给出的下表判定是否存在截断 $K_0$，使每个串长、全部 $k\ge K_0$ 都有 $\widehat G>1$。
+
+| 模式数 | 充要条件 | 阈值如何出现 |
+|---|---|---|
+| $q=3$ | $z\le(\sqrt7-1)/2$ | 低分数端 |
+| $q=4$ | $z<1.34896834719741984\ldots$ | 在密度 $0.053188905405215\ldots$ 处相切，临界值本身失效 |
+| $q\ge5$ | $z\le3/2$ | 低分数端，等号处的二阶项为正 |
+
+在[四模式的临界权重](cap-window.md)，除了至多一个固定低列，失效位置形成一段宽度为 $\Theta(\sqrt n)$ 的连续区间。比如 $10,011,0111,01111$ 的失效列数为 $2d_{\mathrm I}\sqrt n+O(1)$，其中 $2d_{\mathrm I}\approx0.281841949$，有界余项的极限分布是三角分布。临界权重和临界密度都是 36 次代数数。对充分大的截断 $K$，全体串长上的最小值在第 $K$ 列取得，最坏串长唯一。结论附解析证明与精确计算。
+
 **完整分类。** 从 $(1,1)$ 起，每一步任选一个坐标加 1，直到得到 $q-1$ 个额外模式的游程长度对。取单位权重和第 2 节的四个方向及 $e$。那么 $(k+e)!\,b_{n,k}$ 在每一行的支撑内部都严格对数凹，当且仅当 $q=1$ 或 $q\ge4$。对 $q\ge4$，任意正截断 $K$ 的最优常数为
 $$
 \inf\widehat G=1,\qquad\inf G=(K+1)/(K+1+e).
@@ -164,6 +174,7 @@ $$
 | $10,001,011$ | [Lean 证明第一列失效当且仅当 $n\ge5$，并且下无界](../Lean/Patterns/Multiple.lean) |
 | [任意嵌套阈值](nested-lean.md) | [联合等分布](../Lean/Patterns/NestedTransfer.lean)。至少两个额外模式时，允许长度跳级，[固定列极限及排除更大的常数](../Lean/Patterns/NestedLimit.lean) |
 | 逐级链 | [精确支撑](../Lean/Patterns/NestedSupport.lean)、[截断零游程等价](../Lean/Patterns/CappedRuns.lean)、[单模式全部截断](../Lean/Patterns/NestedBase.lean)、[两、三模式的八个反例和三模式的最小位置取值](../Lean/Patterns/NestedEval.lean) |
+| 逐级链，固定任意正权重 | [精确分类](weighted-caps.md)、[四模式临界点与取整](cap-window.md)。解析推导配合[区间证书](triple/weighted_cap.py)、[代数次数](triple/cap_degree.py)和[逐字测试](triple/cap_checks.py)，尚未在 Lean 中形式化 |
 | 两串转移 | [任意截断](../Lean/Patterns/ParityCutoff.lean)、[逼近判别](../Lean/Patterns/ParityRigidity.lean)与[大截断](../Lean/Patterns/ParityRate.lean) |
 | 无限参考 | [有限延拓](../Lean/Patterns/TiltTail.lean)、[Bessel 分界点](../Lean/Patterns/BesselThreshold.lean)和[双参数分类](../Lean/Patterns/BesselPair.lean) |
 | 相对对数凹 | [单参数判别](tilts.md)、[区间反例](../Lean/Patterns/TiltNecessity.lean)、[条件均值](../Lean/Patterns/TiltMean.lean)及[卷积幂限制](../Lean/Patterns/TiltPowers.lean) |

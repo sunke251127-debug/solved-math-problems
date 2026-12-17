@@ -45,6 +45,8 @@ $$
 | 两个及以上嵌套的额外模式 | [联合分布与固定列极限](two-run/nested-lean.md)允许长度跳级。固定正列的 $G^{(s)}$ 趋于 1，唯独 $01$ 配下降方向的第一列趋于 $1+1/(p+1)$，其中 $p$ 为首个额外模式的长度减二 | [`Patterns.Nested.Chain.joint_congr`](Lean/Patterns/NestedTransfer.lean) 和 [`Patterns.Nested.Chain.gap_tendsto`](Lean/Patterns/NestedLimit.lean) |
 | $q=3$，单位权重 | 16 组的[全局最小值](two-run/triple-sharp.md)与[任意截断](two-run/triple-cutoffs.md)。例如 $10,011,0111$ 仅在 $(29,2)$ 取 $500025/528529$ | [`Patterns.Nested.Chain.triple_value`](Lean/Patterns/NestedEval.lean) 核实四种方向的取值。排除其他位置用解析证明 |
 | 全部 $q$，单位权重 | [全长分类](two-run/chains-uniform.md)。每一行的 $G^{(s)}>1$ 当且仅当 $q=1$ 或 $q\ge4$。$q\ge4$ 时 $\inf G=(K+1)/(K+1+s)$ | [`Patterns.Nested.Chain.plain_sInf`](Lean/Patterns/NestedBase.lean) 处理 $q=1$，[`Patterns.Nested.Chain.strict_requires_length`](Lean/Patterns/NestedReduction.lean) 排除 $q=2,3$。$q\ge4$ 的全长严格界用解析证明 |
+| 固定链长 $q\ge3$，任意固定 $z>0$ | [充分大的分数与充分长的整行](two-run/weighted-caps.md)分别分类。前者的临界权重依次为 $(\sqrt7-1)/2$、$1.34896834719741984\ldots$、$3/2$，仅四模式排除临界点 | [系数及区间证书](two-run/triple/weighted_cap.py)与解析证明 |
+| $q=4$，权重在临界点附近 | [平方根宽度、三角分布、有限行阈值和唯一最坏串长](two-run/cap-window.md)。两种缩放均在足够大的截断首列取得最小值 | [36 次代数数与共轭判据](two-run/triple/cap_degree.py)、[逐字核验](two-run/triple/cap_checks.py)和解析证明，尚未在 Lean 中形式化 |
 | 任意有限模式集合 | [等价替换](two-run/equivalence.md)、[固定列算法](two-run/fixed-column.md)（对零分图有条件）、[中间密度判据](two-run/bulk-laws.md) | 解析与[穷举检查](two-run/verify_bulk.py)。中间密度判据不覆盖两端或所有短行 |
 
 ## 按段数计数的有序拆分
