@@ -1,8 +1,8 @@
 # 四个方向、任意模式长度的统一极值定理
 
-[研究索引](../RESULTS.md) · [精确公式与 Lean 证明](envelope-exact.md) · [大截断的充要条件](envelope-finite.md) · [全部非负最优值](envelope-phases.md) · [复算](#checks)
+[研究索引](../RESULTS.md) · [精确公式与 Lean 证明](envelope-exact.md) · [大截断的充要条件](envelope-finite.md) · [全部非负最优值](envelope-phases.md) · [任意截断的有限归约](envelope-effective.md) · [无穷次切换](envelope-steps.md) · [复算](#checks)
 
-**Abstract.** We minimize a scaled log-concavity gap over all four orientations of a two-run pattern pair, all allowed extra pattern lengths, word lengths and retained scores. Two candidates give the infimum of the column limits at every nonnegative activity. Up to activity one this is the exact finite-word infimum at every cutoff, proved in Lean. For arbitrary positive activities and all sufficiently large cutoffs, we characterize every nonnegative target uniformly, including targets that vary with the cutoff. The extremum passes from a column limit to a finite long pattern and finally to the shortest allowed pattern. The latter assertions use analysis and rational interval certificates.
+**Abstract.** We minimize a scaled log-concavity gap over all four orientations of a two-run pattern pair, all allowed extra pattern lengths, word lengths and retained scores. Two candidates give the infimum of the column limits at every nonnegative activity. Up to activity one this is the exact finite-word infimum at every cutoff, proved in Lean. For arbitrary positive activities and all sufficiently large cutoffs, we characterize every nonnegative target uniformly, including targets that vary with the cutoff. The extremum passes from a column limit to a finite long pattern and finally to the shortest allowed pattern. The latter assertions use analysis and rational interval certificates. An effective finite reduction covers every cutoff at specified algebraic weights, including negative optimal gaps. On a single compact interval of weights the minimizing word length can switch infinitely often.
 
 ## 1. 问题
 
@@ -21,6 +21,10 @@ $$
  \Gamma_{P,K}(z)=\inf_{\substack{\text{四方向},\ p\ge P,\ n\ge1\\ k\ge K,\ b_{n,k}>0}} G_{n,k}.
 $$
 也问给定 $\eta\ge0$，哪些 $z$ 使每个允许的有限中心都严格满足 $G_{n,k}>\eta$。下确界本身是否取到会影响端点。
+
+**任意截断也有精确归约。** [有效有限归约](envelope-effective.md)及[尾部估计](envelope-tail.md)给出对任意正截断、给定任意有界权重区间的有限模式和列号范围。指定非负代数权重，或指定端点为非负代数数的闭区间时，最优值为可计算的实代数数，有限取等也可判定。单个有理权重的最优值一定是有理数。这里未给出实用的复杂度保证。
+
+**为什么还需要随权重选串长？** 取 $P=1,\ K=2$ 或 $3$，$4.4\le z\le4.5$。最优值为负，且 [最坏串长有无穷次切换](envelope-steps.md)。定义 $\zeta$ 为 $4z^4-10z^3-30z^2-16z-3=0$ 的唯一正根。$z\le\zeta$ 时只有列极限决定答案。从 $4.5$ 降到 $\zeta$ 的过程中，最坏串长依次取遍从 283 起的每个整数。最优值函数有无穷多个不可微点。[Lean](../Lean/Patterns/ThresholdSwitches.lean)从字面计数证明决定性一列的全长比较，[分离引理](envelope-separation.md)另用解析证明与整数证书。
 
 ## 2. 定理 A，所有截断的两项公式
 
@@ -73,7 +77,7 @@ $$
 | $z_s\le z\le S_K(0)$ | $S_K^{-1}(z)$ | 方向 IV，$k=j$，最短模式 |
 | $z>S_K(0)$ | $<0$ | 存在普通对数凹性的严格反例 |
 
-在 $z_b$ 处等于 $q_K$ 且有有限位置取到。在 $z_s$ 处两种有限极值同时出现。长模式这一段中，模式长度逐个增加，每次只有相邻两项交叉。最后切到最短模式。详见[两次转换及有限修正](envelope-phases.md)，其中还给出最后一段的宽度。定理 B、C 没有给出 $K_0(P)$ 的有效数值，也不计算严格反转区内的负下确界。
+在 $z_b$ 处等于 $q_K$ 且有有限位置取到。在 $z_s$ 处两种有限极值同时出现。长模式这一段中，模式长度逐个增加，每次只有相邻两项交叉。最后切到最短模式。详见[两次转换及有限修正](envelope-phases.md)，其中还给出最后一段的宽度。定理 B、C 没有给出 $K_0(P)$ 的有效数值。严格反转区内的负下确界另由[有限归约](envelope-effective.md)处理。
 
 ## 5. 长模式的尺度和前几个实例
 
@@ -113,15 +117,28 @@ $$
 
 定理 A 的核心公式由 Lean 从字面模式计数证明。定理 B、C 为解析证明，其中实长度的全局曲率与有限修正使用计算机辅助的有理区间证书。证明的关键是先用[同时增长的一致估计](envelope-saddle.md)排除未落入候选区域的模式，不能对各个固定长度的结论直接交换下确界和极限。
 
-在本目录运行以下命令。完整工程的检查见 [Lean 指南](../Lean/README.md) 和 [CI](../../../.github/workflows/verify.yml)。
+[精确计算器](sharp_bound.py)接收整数 $P,K$ 和有理权重 $z$，小数按十进制精确值读取。在本目录运行以下示例。
+
+```sh
+python3 sharp_bound.py 2 2 1
+python3 sharp_bound.py 1 3 4.41343602383812
+python3 sharp_bound.py 1 3 6 --columns
+```
+
+第一条给出下确界 $3/4$，所有有限串长都严格。第二条给出唯一最坏串长 3,534,123,909,962,772。默认模式求全部方向、模式长度、串长和列的下确界，支持任意 $P,K$ 的 $0\le z\le1$，以及 $P=1,K=2$ 或 $3$ 的 $4.4\le z\le4.5$。第三条的 `--columns` 对任意 $z\ge0$ **仅求固定列极限的下确界**，有限串可能给出更小的值。一般权重的[有效有限归约](envelope-effective.md)是可计算性证明，程序没有实现全局量词消去。
+
+以下命令检查证明所用的证书。完整工程的检查见 [Lean 指南](../Lean/README.md) 和 [CI](../../../.github/workflows/verify.yml)。
 
 ```sh
 python3 -B -E -S verify_density.py
 python3 -B -E -S verify_envelope_shape.py
 python3 -B -E -S verify_envelope_series.py
 python3 -B -E -S verify_envelope.py
+python3 -B -E -S verify_envelope_minimum.py
+python3 -B -E -S verify_envelope_steps.py
 ```
 
 * [形状证书](verify_envelope_shape.py)核验 3,201 个终端盒子，逐项说明见[实长度证明](envelope-shape.md)第 3 节。[密度证书](verify_density.py)给出有限修正及高度 1 的严格界。
 * [有理幂级数](verify_envelope_series.py)独立计算驻点、五个权重系数、整数振荡与有限交叉位移。
 * [交叉验证](verify_envelope.py)用另一种归一化在 11 组目标严格比较候选整数与两邻项。它另作 45,056 次列极限比较、15,920 次字面计数的有限比较及 40 次方向修正的数值积分检查。后者仅用于检错。浮点建议的接触盒必须通过整数端点的变号与间隔测试。
+* [单列求解器](verify_envelope_minimum.py)精确比较全部正整数串长，独立核对了 17,280 个系数。[切换证明](verify_envelope_steps.py)使用 15,255 个有限差分和边界值，还从原计数重算临界四次式与相邻差六次式。
