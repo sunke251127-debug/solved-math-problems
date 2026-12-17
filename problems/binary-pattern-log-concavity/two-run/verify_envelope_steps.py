@@ -171,7 +171,7 @@ def check_calculator():
     for k in (2, 3):
         assert sharp(1, k, "4.4") == (Fraction(-122348, 60025), [])
         assert sharp(1, k, "4.41343602383812")[1] == [(3534123909962772, 3534123909962772)]
-    for args in [(0, 2, 1), (1, 0, 1), (1, 2, -1), (2, 2, "4.42"), (1, 4, "4.42")]:
+    for args in [(0, 2, 1), (1, 0, 1), (1, 2, -1), (2, 2, "4.42"), (1, 6, "4.42")]:
         try:
             sharp(*args)
         except ValueError:

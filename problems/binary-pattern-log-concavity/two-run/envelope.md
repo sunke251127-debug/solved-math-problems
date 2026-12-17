@@ -1,8 +1,8 @@
 # 四个方向、任意模式长度的统一极值定理
 
-[研究索引](../RESULTS.md) · [精确公式与 Lean 证明](envelope-exact.md) · [大截断的充要条件](envelope-finite.md) · [全部非负最优值](envelope-phases.md) · [任意截断的有限归约](envelope-effective.md) · [无穷次切换](envelope-steps.md) · [复算](#checks)
+[研究索引](../RESULTS.md) · [精确公式与 Lean 证明](envelope-exact.md) · [任意截断的严格对数凹判据](envelope-low.md) · [大截断的充要条件](envelope-finite.md) · [全部非负最优值](envelope-phases.md) · [任意截断的有限归约](envelope-effective.md) · [无穷次切换](envelope-steps.md) · [复算](#checks)
 
-**Abstract.** We minimize a scaled log-concavity gap over all four orientations of a two-run pattern pair, all allowed extra pattern lengths, word lengths and retained scores. Two candidates give the infimum of the column limits at every nonnegative activity. Up to activity one this is the exact finite-word infimum at every cutoff, proved in Lean. For arbitrary positive activities and all sufficiently large cutoffs, we characterize every nonnegative target uniformly, including targets that vary with the cutoff. The extremum passes from a column limit to a finite long pattern and finally to the shortest allowed pattern. The latter assertions use analysis and rational interval certificates. An effective finite reduction covers every cutoff at specified algebraic weights, including negative optimal gaps. On a single compact interval of weights the minimizing word length can switch infinitely often.
+**Abstract.** We minimize a scaled log-concavity gap over all four orientations of a two-run pattern pair, all allowed extra pattern lengths, word lengths and retained scores. Two candidates give the infimum of the column limits at every nonnegative activity. Up to activity one this is the exact finite-word infimum at every cutoff, proved in Lean. Through activity 9/2 one odd score decides strict log-concavity and every target up to 1/8 at every cutoff. For arbitrary positive activities and all sufficiently large cutoffs, we characterize every nonnegative target uniformly, including targets that vary with the cutoff. The extremum passes from a column limit to a finite long pattern and finally to the shortest allowed pattern. The latter assertions use analysis and rational interval certificates. An effective finite reduction covers every cutoff at specified algebraic weights, including negative optimal gaps. On a single compact interval of weights the minimizing word length can switch infinitely often.
 
 ## 1. 问题
 
@@ -21,6 +21,13 @@ $$
  \Gamma_{P,K}(z)=\inf_{\substack{\text{四方向},\ p\ge P,\ n\ge1\\ k\ge K,\ b_{n,k}>0}} G_{n,k}.
 $$
 也问给定 $\eta\ge0$，哪些 $z$ 使每个允许的有限中心都严格满足 $G_{n,k}>\eta$。下确界本身是否取到会影响端点。
+
+**任意截断的严格对数凹判据。** 取首个保留的奇数 $j$，置 $C_0=1,C_1=P,C_{i+2}=P C_{i+1}+z C_i$。若 $0\le z\le9/2$ 且 $0\le\eta\le1/8$，则有[充要条件](envelope-low.md)
+$$
+ \boxed{\big[\text{所有有限位置都有 }G>\eta\big]\quad\Longleftrightarrow\quad
+ (j+1)z^j\le\left(1-\frac{j+2}{j+1}\eta\right) C_j^2.}
+$$
+取 $\eta=0$ 即为普通严格对数凹性。$P=1,\ K\le5$ 或 $P=2,3,\ K=1$ 时，上式对所有 $z\ge0$ 都成立。$P=1,\ K=2$ 或 $3$ 时，目标 $1/8$ 的临界权重为 $3/2$。
 
 **任意截断也有精确归约。** [有效有限归约](envelope-effective.md)及[尾部估计](envelope-tail.md)给出对任意正截断、给定任意有界权重区间的有限模式和列号范围。指定非负代数权重，或指定端点为非负代数数的闭区间时，最优值为可计算的实代数数，有限取等也可判定。单个有理权重的最优值一定是有理数。这里未给出实用的复杂度保证。
 
@@ -123,9 +130,11 @@ $$
 python3 sharp_bound.py 2 2 1
 python3 sharp_bound.py 1 3 4.41343602383812
 python3 sharp_bound.py 1 3 6 --columns
+python3 sharp_bound.py 1 2 1.5 --target 1/8
+python3 sharp_bound.py 1 2 --threshold 0
 ```
 
-第一条给出下确界 $3/4$，所有有限串长都严格。第二条给出唯一最坏串长 3,534,123,909,962,772。默认模式求全部方向、模式长度、串长和列的下确界，支持任意 $P,K$ 的 $0\le z\le1$，以及 $P=1,K=2$ 或 $3$ 的 $4.4\le z\le4.5$。第三条的 `--columns` 对任意 $z\ge0$ **仅求固定列极限的下确界**，有限串可能给出更小的值。一般权重的[有效有限归约](envelope-effective.md)是可计算性证明，程序没有实现全局量词消去。
+第一条给出下确界 $3/4$，所有有限串长都严格。第二条给出唯一最坏串长 3,534,123,909,962,772。默认模式求全部方向、模式长度、串长和列的下确界。对 $0\le z\le1$，以及 $1<z\le9/2$ 且列极限下确界不超过 $1/8$ 的情形，给出精确最优值。$1<z\le9/2$ 的其余情形给出严格下界与上界。第三条的 `--columns` 对任意 $z\ge0$ **仅求固定列极限的下确界**，有限串可能给出更小的值。第四条检验每个有限位置是否严格超过 $1/8$，在临界值 $z=3/2$ 答案仍为是。第五条给出普通严格对数凹性的临界权重，精确夹在 $1.68261500670704$ 和 $1.68261500670705$ 之间。`--threshold` 接受 $0\le\eta\le1/8$。若根超过 $9/2$，程序会标明它只给出有限串的必要上界。一般权重的[有效有限归约](envelope-effective.md)是可计算性证明，程序没有实现全局量词消去。
 
 以下命令检查证明所用的证书。完整工程的检查见 [Lean 指南](../Lean/README.md) 和 [CI](../../../.github/workflows/verify.yml)。
 
@@ -136,9 +145,11 @@ python3 -B -E -S verify_envelope_series.py
 python3 -B -E -S verify_envelope.py
 python3 -B -E -S verify_envelope_minimum.py
 python3 -B -E -S verify_envelope_steps.py
+python3 -B -E -S verify_envelope_low.py
 ```
 
 * [形状证书](verify_envelope_shape.py)核验 3,201 个终端盒子，逐项说明见[实长度证明](envelope-shape.md)第 3 节。[密度证书](verify_density.py)给出有限修正及高度 1 的严格界。
 * [有理幂级数](verify_envelope_series.py)独立计算驻点、五个权重系数、整数振荡与有限交叉位移。
 * [交叉验证](verify_envelope.py)用另一种归一化在 11 组目标严格比较候选整数与两邻项。它另作 45,056 次列极限比较、15,920 次字面计数的有限比较及 40 次方向修正的数值积分检查。后者仅用于检错。浮点建议的接触盒必须通过整数端点的变号与间隔测试。
 * [单列求解器](verify_envelope_minimum.py)精确比较全部正整数串长，独立核对了 17,280 个系数。[切换证明](verify_envelope_steps.py)使用 15,255 个有限差分和边界值，还从原计数重算临界四次式与相邻差六次式。
+* [任意截断判据](verify_envelope_low.py)检查斜率估计、低列和三位模式的整数证书，以自动机复核 338,381 个位置，并核验计算器的临界权重和严格端点。

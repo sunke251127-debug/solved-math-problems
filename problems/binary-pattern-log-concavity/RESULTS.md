@@ -15,11 +15,12 @@ $$
 
 ## 核心定理
 
-**[跨模式长度的统一极值定理](two-run/envelope.md)** 同时优化四种方向、模式长度、串长和保留列。给定最低模式长度和充分大的截断，[所有非负最优值](two-run/envelope-phases.md)由列极限、长模式和最短模式三段给出。大权重的有限串部分使用解析证明和有理区间证书。[任意截断的有限归约](two-run/envelope-effective.md)也覆盖负值。截断 2 或 3 时，[最坏串长有无穷次切换](two-run/envelope-steps.md)。下表列出已由 Lean 完成的主要定理。
+**[跨模式长度的统一极值定理](two-run/envelope.md)** 同时优化四种方向、模式长度、串长和保留列。$0\le z\le9/2$ 时，[一个奇数列](two-run/envelope-low.md)判定每个截断上的严格对数凹性。给定最低模式长度和充分大的截断，[所有非负最优值](two-run/envelope-phases.md)由列极限、长模式和最短模式三段给出。大权重的有限串部分使用解析证明和有理区间证书。[任意截断的有限归约](two-run/envelope-effective.md)也覆盖负值。截断 2 或 3 时，[最坏串长有无穷次切换](two-run/envelope-steps.md)。下表区分完整形式化、局部形式化与解析证明。
 
 | 问题 | 数学结果与证明 | Lean 覆盖范围 |
 |---|---|---|
 | 所有额外长度 $p+2\ge P+2$ 和四方向，任意 $K\ge1$ | [两项公式](two-run/envelope-exact.md)给出所有非负权重下的固定列极限下确界。$0\le z\le1$ 时还是全体有限串的严格最优界，删除任意有限个初始串长也不改变答案 | [`Patterns.Weighted.Family.envelope_eq`](Lean/Patterns/EnvelopeColumns.lean)、[`Patterns.Weighted.Family.envelope_fixed_sInf`](Lean/Patterns/EnvelopeSharp.lean)、[`Patterns.Weighted.Family.envelope_words_sInf`](Lean/Patterns/EnvelopeUnit.lean) 和 [`Patterns.Weighted.Family.envelope_uniform_iff`](Lean/Patterns/EnvelopeUnit.lean) |
+| 四方向、任意正整数 $P,K$，$0\le z\le9/2$ | [严格界 $G>\eta$ 的充要条件](two-run/envelope-low.md)，$0\le\eta\le1/8$。只需检验最短模式首个保留奇数列的极限。还求出这一权重段内全部不超过 $1/8$ 的最优值 | [整数证书](two-run/verify_envelope_low.py)配合解析证明。[`Patterns.Weighted.Low.critical_weight`](Lean/Patterns/LowColumn.lean) 给出列极限临界值及有限反例，[`Patterns.Weighted.Low.third_eighth`](Lean/Patterns/LowThird.lean) 证明第 3 列，[`Patterns.Weighted.Low.Growth.tail`](Lean/Patterns/LowTail.lean) 证明大列估计的推论 |
 | $10,011$，任意 $K\ge1$ | [严格下界与最优性](proof.en.md)。$j$ 为首个保留奇数，$F$ 为斐波那契数，$\inf G=1-j/F_{j+3}^2$。趋近下确界当且仅当最终固定 $k=j$ 且 $n\to\infty$ | 全部。[`Patterns.wordCount_cutoff_sInf`](Lean/Patterns/CutoffOptimal.lean) 和 [`Patterns.wordCount_cutoff_extremizing_sequence`](Lean/Patterns/CutoffExtremizers.lean) |
 | 基础 $10$ 或 $01$，另计 $0^a1^b$ 或 $1^a0^b$，$a+b\ge3$ | [四方向定理](two-run/pattern-families.md)及[加权证明](two-run/weighted-kernel.md)。每次额外命中乘 $0\le z\le1$。最佳常数取第 $K,K+1$ 列极限的较小者 | [全长证明](two-run/uniform.md)。[`Patterns.Weighted.Family.all_column_bound`](Lean/Patterns/StripFamily.lean)、[`Patterns.Weighted.Family.all_uniform_iff`](Lean/Patterns/StripFamily.lean)、[`Patterns.Weighted.Family.all_sInf`](Lean/Patterns/StripFamily.lean) 和 [`Patterns.Weighted.Family.larger_fails`](Lean/Patterns/WeightedFamily.lean) |
 | 归一化后卷积何时保留对数凹性 | [双端定理](two-run/power-convolution.md)。将容量 $M$ 的数列第 $i$ 项乘以 $(i!)^\alpha((M-i)!)^\beta$，卷积保持归一化对数凹的充要范围为 $[0,1]^2$。等幂对应除以二项式系数的幂 | [`Patterns.Conv.PairedLaw.convolve`](Lean/Patterns/ConvProfilePair.lean)、[`Patterns.Conv.powerClosed_iff`](Lean/Patterns/ConvPowerSharp.lean) 和 [`Patterns.Conv.binomial_convolution_iff`](Lean/Patterns/ConvPowerRange.lean) |

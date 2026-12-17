@@ -13,6 +13,7 @@ $G>0$ 表示普通严格对数凹，$G>1$ 表示 $k!\,b_{n,k}$ 严格对数凹�
 | 问题 | 答案 | 证明 |
 | --- | --- | --- |
 | 让额外模式长度和方向同时变化，$0\le z\le1$ | [两个候选给出任意截断下的全局最优常数](envelope-exact.md)，第一项为 $(K+1)/(K+2)$，第二项只查最短模式的首个保留奇数列 | [Lean](../Lean/Patterns/EnvelopeUnit.lean) · [奇偶判据](../Lean/Patterns/EnvelopeSwitch.lean) |
+| 如何对任意截断判定严格对数凹性 | $0\le z\le9/2$ 时，[一个奇数列判定全部 $0\le\eta\le1/8$ 的严格界](envelope-low.md)。最短额外长度为 3，$K\le5$ 时允许任意权重 | [整数证书](verify_envelope_low.py)和解析证明。Lean 覆盖[临界值与必要条件](../Lean/Patterns/LowColumn.lean)、[第 3 列](../Lean/Patterns/LowThird.lean)和[大列比较的推论](../Lean/Patterns/LowTail.lean) |
 | 给定实代数权重的任意截断 | [有限归约](envelope-effective.md)给出包括负下确界的精确算法，有理权重的最优值必为有理数 | [有效尾部估计](envelope-tail.md) · [单列求解器](verify_envelope_minimum.py) |
 | 紧权重区间内需要多少个串长 | [无穷次切换](envelope-steps.md)。截断 2 或 3，权重从 4.5 下降到临界值时，最坏串长从 283 起逐个增加 | [分离证明](envelope-separation.md) · [有理证书](verify_envelope_steps.py) · [第 3 列的 Lean 证明](../Lean/Patterns/ThresholdSwitches.lean) |
 | 任意正权重，哪种长度最先失效 | [统一极值定理](envelope.md)在充分大截断下给出所有非负最优常数。最坏情形依次为列极限、长模式、最短模式 | [解析证明](envelope-finite.md) · [有理区间证书](verify_envelope_shape.py) |

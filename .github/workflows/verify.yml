@@ -83,6 +83,7 @@ jobs:
           lake env lean HermiteTest.lean
           lake env lean EnvelopeTest.lean
           lake env lean ThresholdTest.lean
+          lake env lean LowTest.lean
 
       - name: Check the exact axiom dependencies
         run: |
@@ -831,5 +832,18 @@ jobs:
                Weighted.Threshold.winning_interval Weighted.Threshold.words_winning_interval \
                Weighted.Threshold.large_integer Weighted.Threshold.word_limit \
                Weighted.Threshold.quartic_limit Weighted.Threshold.quartic_minimum
+            standard Weighted.Low.oddGap_strict Weighted.Low.loss_linear \
+               Weighted.Low.oddGap_root Weighted.Low.oddGap_le_iff \
+               Weighted.Low.shortest_mass Weighted.Low.shortest_odd_limit \
+               Weighted.Low.envelope_normalized Weighted.Low.oddGap_fails \
+               Weighted.Low.cutoff_necessary Weighted.Low.column_test \
+               Weighted.Low.critical_weight Weighted.Low.third_boundary \
+               Weighted.Low.third_strict Weighted.Low.third_test \
+               Weighted.Low.third_positive Weighted.Low.third_eighth \
+               Weighted.Low.Growth.product Weighted.Low.growth_unit \
+               Weighted.Low.growth_capped Weighted.Low.growth_step \
+               Weighted.Low.Growth.discount Weighted.Low.Growth.neighbors \
+               Weighted.Low.loss_two Weighted.Low.tail_loss \
+               Weighted.Low.Growth.tail
           } > "$RUNNER_TEMP/expected-axioms.txt"
           diff -u "$RUNNER_TEMP/expected-axioms.txt" "$RUNNER_TEMP/axioms.txt"
