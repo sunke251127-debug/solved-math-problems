@@ -79,6 +79,7 @@ jobs:
           lake env lean StripTest.lean
           lake env lean ResTest.lean
           lake env lean WideTest.lean
+          lake env lean DensityTest.lean
 
       - name: Check the exact axiom dependencies
         run: |
@@ -773,5 +774,17 @@ jobs:
                Weighted.passes_numerator Weighted.type_I_gate Weighted.type_II_gate \
                Weighted.equal_start_gate Weighted.Family.initial_sign Weighted.Family.all_limits_sign \
                Weighted.Family.negative_reversal Weighted.Family.positive_fixed
+            standard Density.geom_pos Density.mean_le_geom Density.mean_nonneg Density.mean_midpoint \
+               Density.variance_le Density.variance_nonneg Density.words_pos Density.share_bounds \
+               Density.spread_pos Density.witness_pos Density.witness_share Density.cubic_pos \
+               Density.cubic_witness Density.short_gate Density.short_profile Density.long_profile \
+               Density.profile_iff Density.pow_deriv Density.geom_deriv Density.mean_deriv \
+               Density.words_deriv Density.gap_pos Density.characteristic Density.base_pos \
+               Density.gap_deriv Density.share_deriv Density.root_deriv Density.base_deriv \
+               Density.slope_eq Density.slope_deriv Density.spread_eq Density.curvature_eq \
+               Density.curvature_iff Density.shifted_series Density.row_series Density.root_pos \
+               Density.ratio_lt Density.poly_roots Density.poly_limit Density.poly_ratio \
+               Density.series_sum Density.series_ratio Density.wordPressure_eq Density.wordProfile_eq \
+               Density.short_words Density.long_words Density.wordProfile_iff
           } > "$RUNNER_TEMP/expected-axioms.txt"
           diff -u "$RUNNER_TEMP/expected-axioms.txt" "$RUNNER_TEMP/axioms.txt"

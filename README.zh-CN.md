@@ -34,6 +34,8 @@ $$
 
 [多模式研究总览](problems/binary-pattern-log-concavity/two-run/overview.zh-CN.md)给出四个方向、连续权重和任意截断的[统一定理](problems/binary-pattern-log-concavity/two-run/uniform.md)。基础模式取 $10$ 或 $01$，额外模式取长度至少 3 的上升或下降两段模式，每次额外命中乘 $0\le z\le1$。对每个截断 $K$，最佳常数是第 $K,K+1$ 列极限的较小者，已有[完整 Lean 证明](problems/binary-pattern-log-concavity/Lean/Patterns/StripFamily.lean)。长度至少 4 的额外模式共享锐界 $G>1/3$。[反转分类](problems/binary-pattern-log-concavity/Lean/Patterns/StripRows.lean)表明只有 $10$ 配 $100$ 或 $110$ 且 $z>1/2$ 时，第一列会违反普通对数凹性。单位权重时恰从串长 9 起失效。
 
+[最优常数何时由有限串决定](problems/binary-pattern-log-concavity/two-run/density.md)？对固定正权重和充分大截断，额外长度 3 至 15 始终由两列极限决定。从长度 16 起，超过临界权重后最差位置变成第一列的有限串长。所有长度中，长度 57 的临界权重最小。Lean 已证明密度函数的长度分界，有限位置的判定用解析证明和整数证书。
+
 [权重超过 1](problems/binary-pattern-log-concavity/two-run/positive-pairs.md) 后，最小的固定列极限可能要查到第 4 个保留列。例如 $10,011$ 每次命中 $011$ 乘 20，第 4 列极限比前三列都小。若权重恰取 2，任意正截断的下确界都是 1，所有有限正支撑位置都严格大于 1。
 
 增加第三个模式后，$10,011,0111$ 的[最小值](problems/binary-pattern-log-concavity/two-run/triple-sharp.md)为 $500025/528529$，仅在 $n=29,k=2$ 取到。$10,001,011$ 的第一列则[下无界](problems/binary-pattern-log-concavity/Lean/Patterns/Multiple.lean)。[任意模式集合判据](problems/binary-pattern-log-concavity/two-run/bulk-laws.md)处理远离两端的列。[Lean 已核验三模式最小位置的取值](problems/binary-pattern-log-concavity/Lean/Patterns/NestedEval.lean)，全局下界和一般判据采用解析论证与精确核验。

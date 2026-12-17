@@ -4,6 +4,8 @@
 
 **摘要。** 额外命中权重允许超过 1。每个截断的最小固定列极限只用查前四列，且有时必须查到第四列。普通严格对数凹最终是否对整行成立，可以用一次或三次多项式判断，包括临界点。阶乘加权后，若从某行、某列起全部严格成立，正权重必须为 $p+1$，且两模式起始位不同。三位额外模式在该点满足全长严格性，任意正截断的最佳常数为 1。
 
+For the sharp gap over finite lengths at fixed activity and sufficiently large cutoff, see the [length-16 transition](density.md). That question can give a different answer from minimizing fixed-column limits.
+
 ## 1. Three questions
 
 Count overlapping occurrences in binary words of length $n$ ending in 1. Each occurrence of either pattern contributes one to the score $k$. Each occurrence of the extra pattern also contributes a multiplicative weight $z$, so a word with $J$ extra hits has weight $z^J$. Let $b_{n,k}$ be the sum at score $k$. We take $a,b\ge1$, $p=a+b-2\ge1$. All results are invariant under splitting $p+2$ between the two runs in another way. Unless stated otherwise $z>0$ is fixed and has no upper bound.

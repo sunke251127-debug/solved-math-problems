@@ -46,6 +46,7 @@ import Patterns.StripBox
 import Patterns.StripEquality
 import Patterns.ResAvoid
 import Patterns.WideSigns
+import Patterns.DensitySharp
 
 namespace Patterns
 
