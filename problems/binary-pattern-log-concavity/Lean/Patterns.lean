@@ -50,7 +50,8 @@ import Patterns.DensitySharp
 import Patterns.HermiteSharp
 import Patterns.EnvelopeSwitch
 import Patterns.EnvelopeUnit
-import Patterns.ThresholdInfimum
+import Patterns.LowThird
+import Patterns.LowTail
 
 namespace Patterns
 
