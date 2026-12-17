@@ -1,6 +1,6 @@
 # 最优常数何时由有限串决定？
 
-[正权重与固定列](positive-pairs.md) · [密度函数证明](density-shape.md) · [有限长度与取整证明](density-onset.md) · [Lean](../Lean/Patterns/DensitySharp.lean) · [区间证书](verify_density.py)
+[正权重与固定列](positive-pairs.md) · [给定目标求权重](activity.md) · [密度函数证明](density-shape.md) · [有限长度与取整证明](density-onset.md) · [Lean](../Lean/Patterns/DensitySharp.lean) · [区间证书](verify_density.py)
 
 **Abstract.** Give each extra hit a fixed positive weight. For every sufficiently large score cutoff we classify the sharp ordinary scaled gap over all lengths and all retained columns. Through extra length 15, two fixed-column limits suffice. From length 16 on, each length has a critical activity above which the minimum is attained at a finite word length in the first retained column. The smallest critical activity over all lengths occurs at length 57. At the threshold itself there is a boundary correction depending on orientation. The classification uses a uniform saddle expansion and exact rational certificates. Lean proves the length-16 transition for the limiting series ratio and its logarithmic derivatives directly from literal word counts.
 

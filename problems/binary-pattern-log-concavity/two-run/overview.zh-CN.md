@@ -80,6 +80,10 @@ $z=z_n$ 时取等，$z>z_n$ 时反转。比如 $n=9$ 时 $z_9=67/72$。
 
 **如果权重随截断一起增长呢？** 对[三位额外模式](hermite.md)，要求 $G>\eta$，其中 $0\le\eta<1$ 固定。两模式起始位相同时，临界权重约为 $1.01164517K$，起始位不同时约为 $1.71860318K$。原题 $10,011$ 对应后一种，取最早保留偶数 $k_*$，第一个取等的串长为 $3k_*/2+11$。这个结论用于充分大的 $K$。
 
+[任意长度的权重定理](activity.md)给出全部正权重的范围。额外长度从 4 起，临界权重通常按 $K^2/\log^2 K$ 增长。长度至少为 16 且要求的间隙超过该长度的临界值时，临界权重收敛到有限数。两种情形都只要检查一列的至多两个串长。这里的列与串长由连续方程和取整规则给出，仍要求截断充分大。
+
+一个不用渐近估计的例子是额外长度 4、$K=256$、$z=5220$。每个保留分数的列极限都大于 $0.18$，而四种方向在串长 701 时各有一个位置 $G<-0.07$。[精确复核](verify_activity.py)只用整数判定这些符号。
+
 **什么时候有限串反而更差？** [大截断的完整分类](density.md)给出一个反例。额外模式长 57，$z=1\,200\,000$，四种方向都有 $G_{3552,301}<0.9962$，但每列 $k\ge301$ 的固定列极限都大于 0.9963。固定权重后，额外长度不超过 15 时最终仍由固定列决定。从长度 16 起，超过临界权重后，最差位置是第一列 $K$ 的一个或两个有限串长。跨全部长度的最小临界权重在 1,187,190.198 和 1,187,190.207 之间，唯一出现在长度 57。Lean 从重叠命中的字面计数证明了密度函数的长度分界，最优串长和临界权重排序用解析证明及有理区间证书。
 
 普通严格对数凹性的分界可以完整写出。令 $Z_s(p)$ 为大于 $p+1$ 的唯一实根，
@@ -184,6 +188,7 @@ $$
 | 原问题 $10,011$ | [Lean 全部截断和最优性](../Lean/Patterns/CutoffOptimal.lean)，含 [偶数列加强界](../Lean/Patterns/EvenLimitBound.lean)及[第一列的完整变号](../Lean/Patterns/SharpWitness.lean) |
 | $z=0$，禁止额外命中 | [任意长度、四个方向](avoidance.md)的正支撑、有限余量、全部截断和下确界。原缩放下 IV 型为 $(K+1)/(K+2)$，另三型为 1 |
 | 双模式，任意正权重 | [前四列的精确固定列最小值](../Lean/Patterns/WideCutoff.lean)、[换列公式](../Lean/Patterns/WideSelector.lean)、[所有固定列的符号](../Lean/Patterns/WideSigns.lean)。临界列下一项和移动列仍用解析证明 |
+| 密度与临界权重 | [长度 16 的连续分界](../Lean/Patterns/DensitySharp.lean)、[步长 3 的两个精确阈值](../Lean/Patterns/HermiteSharp.lean)。从极限得到有限串的临界权重和取等位置仍用解析证明 |
 | 三位额外模式的特殊正权重，及任意嵌套链的零权重 | [全长严格界与下确界](../Lean/Patterns/ResSharp.lean)、[双模式分类及任意嵌套链的零权重定理](../Lean/Patterns/ResAvoid.lean) |
 | 加权有序拆分 | [斜率的充要条件](../Lean/Patterns/LengthDirection.lean)、[最短段长的等号条件](../Lean/Patterns/LengthSharp.lean)、[尾序列判别](../Lean/Patterns/LengthCharacter.lean)均已完成 |
 | IV 型允许无限多种额外长度 | [三条临界线与最坏长度的取整](open-length.md)。单位权重、最短额外长度为 4、截断 2 时最坏长度的主项为 $(4n)^{1/5}$。Lean 验证[阈值](../Lean/Patterns/OpenThreshold.lean)和[取整反例](../Lean/Patterns/OpenExample.lean)等，逐行最优长度渐近为解析证明 |
@@ -242,6 +247,8 @@ lake env lean DimerTest.lean
 lake env lean StripTest.lean
 lake env lean ResTest.lean
 lake env lean WideTest.lean
+lake env lean DensityTest.lean
+lake env lean HermiteTest.lean
 lake env lean TwoRunTest.lean
 lake env lean WeightedTest.lean
 lake env lean NestedTest.lean
@@ -257,4 +264,4 @@ lake env lean LongRowTest.lean
 lake env lean RunLongTest.lean
 ~~~
 
-[持续集成](../../../.github/workflows/verify.yml)逐项核对 1,965 条 Lean 声明的公理依赖。整数验证和 Lean 公理审计分别执行。
+[持续集成](../../../.github/workflows/verify.yml)逐项核对[清单中每条 Lean 声明的公理依赖](../Lean/Audit.lean)。整数验证和 Lean 公理审计分别执行。

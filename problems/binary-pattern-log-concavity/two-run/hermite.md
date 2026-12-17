@@ -1,6 +1,6 @@
 # 三位额外模式的临界权重和第一处失效
 
-[四种方向与记号](positive-pairs.md) · [路径计数](weighted-three.md) · [步长 3 的 Lean 定理](../Lean/Patterns/HermiteSharp.lean) · [整数证书](verify_hermite.py)
+[四种方向与记号](positive-pairs.md) · [任意长度的临界权重](activity.md) · [路径计数](weighted-three.md) · [步长 3 的 Lean 定理](../Lean/Patterns/HermiteSharp.lean) · [整数证书](verify_hermite.py)
 
 **Abstract.** Count overlapping occurrences of a base transition and a three-letter two-run pattern in binary words ending in 1. Give each extra hit weight $z>0$. For every sufficiently large score cutoff $K$, we determine the exact interval of weights for which ordinary strict log-concavity holds at **all** lengths and scores $k\ge K$. At its upper endpoint exactly one center ties. It is within one column of $K$, at excess 7 or 20 depending on the two initial bits. The two slopes are algebraic. The proof uses a sharp three-step inequality for the coefficients of $\exp(at+t^2)$ and a linear modification of them. Lean proves both three-step inequalities, their unique critical indices and the simplicity of the roots. The finite-length passage uses a uniform analytic argument.
 

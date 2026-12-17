@@ -24,6 +24,7 @@ Equivalently, $k!b_{n,k}/C_k$ is strictly log-concave on the interior of the sup
 The [Chinese overview](overview.zh-CN.md) collects the precise domains and the verification commands. All occurrences overlap freely, including hits of different patterns at the same position. The word ends in 1.
 
 * [Four orientations](pattern-families.md) allow either base factor, $10$ or $01$, and either direction of an additional two-run factor of length $p+2\ge3$. Give each extra hit a weight $0\le z\le1$. The recurrence becomes $f_{i+2}=p f_{i+1}+z f_i$. The sharp constant for a cutoff $K$ is the smaller of the limiting scaled gaps in columns $K$ and $K+1$. The [first proof](weighted-kernel.md) and the [Lean proof](uniform.md) use different finite checks. [Thresholds](weighted-transition.md) and [exact rounding](exact-transition.md) track the change of sign relative to 1.
+* [Optimal weights for a prescribed gap](activity.md). Fix a target in $[0,1)$, a length and an orientation. At large score cutoffs $K$ the admissible positive weights form an open interval. Its endpoint can have a finite limit, grow linearly, or grow as a constant times $K^2/\log^2 K$. The analytic proof identifies the first tying column and narrows the search to at most two word lengths. For extra length four and $K=256$, the [integer test](verify_activity.py) shows a reversal at length 701 despite every retained column limit being positive.
 * [Sharp growing weights for three-letter extras](hermite.md). The first failure lies at excess 7 or 20, even with a prescribed scaled gap below 1. Lean proves the [three-step Hermite inequalities](../Lean/Patterns/HermiteSharp.lean), including their exact equality cases. The finite-length argument is analytic.
 * [Finite lengths versus column limits](density.md). For fixed weights and sufficiently large cutoffs, length 16 is the first extra length admitting a finite minimum strictly below every retained column limit. Length 57 has the smallest critical activity. [Lean](../Lean/Patterns/DensitySharp.lean) proves the transition for the series ratio profile from literal counts. [Analytic estimates](density-onset.md) locate the integer optimizers.
 * [Positive weights beyond one](positive-pairs.md). Four retained columns suffice to minimize the fixed-column limits, sharply. The first two suffice if $K\ge3$, $p\ge3$ or the starting bits agree. The same page gives the thresholds for ordinary strict log-concavity of sufficiently long rows. For a three-letter extra, the only positive activity giving factorial strictness on a whole tail is $z=2$ with opposite starting bits. Lean proves strictness at every length for those pairs.
@@ -169,6 +170,8 @@ lake env lean DimerTest.lean
 lake env lean StripTest.lean
 lake env lean ResTest.lean
 lake env lean WideTest.lean
+lake env lean DensityTest.lean
+lake env lean HermiteTest.lean
 lake env lean CutoffTest.lean
 lake env lean Audit.lean
 ```
