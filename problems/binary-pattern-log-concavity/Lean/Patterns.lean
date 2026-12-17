@@ -39,6 +39,8 @@ import Patterns.ParityRate
 import Patterns.ParityExamples
 import Patterns.FourOriginal
 import Patterns.FourClass
+import Patterns.DimerLiteral
+import Patterns.DimerThird
 
 namespace Patterns
 

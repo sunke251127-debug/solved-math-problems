@@ -50,6 +50,8 @@ $$
 - [单次变号](weighted-transition.md)说明每个固定列与阈值 1 的比较。原始模型的首个失效串长在奇数列依次为 $25,158,1076,7390,50720,\ldots$，见[精确取整](exact-transition.md)。$n=25,k=1$ 恰好取等。
 - 多个额外模式也可能与一个模式有相同的联合计数。例如 $01$ 配 $11101,1001,11000$ 的最优常数仍为 $7/9$。见[等价判据](equivalence.md)和[按游程数检查的算法](run-criterion.md)。
 
+**固定两列，改变串长。** 额外模式长度至少为 5 时，按上表的四个方向依次取 $D_n=2n-1,2n-1,2n+1,2n$。在任意两列和任意长度尾部，矩阵 $b_{n,k}/\binom{D_n}{k}^{\alpha}$ 的二阶子式全非负，当且仅当 $\alpha\le1$。临界值时有精确的比值上确界。三阶子式可能为负，例如 $10,00001111$ 的第 $6,7,8$ 行、第 $0,1,2$ 列在 $z>28/87$ 时即为负。见[二阶子式与插入余量](dimer.md)。
+
 ## 3. 多重命中改变了结论
 
 对于 $10,011,0111$ 等 [16 组嵌套三模式](triple-sharp.md)，单位权重下的最优常数都在**有限串长**取到。四种首尾条件下，未截断的最坏列都是 2。[任意截断](triple-cutoffs.md)还给出了全部例外和选择串长的算法。当 $K\to\infty$，
@@ -135,6 +137,7 @@ $$
 | 固定串长何时换列 | [五种有限行换列](switches-finite.md)，单位权重首次换列在 9、18、62、2308 和 68，临界权重的二阶展开及有理数精确算法 |
 | 最坏列会随权重变化吗 | [四个无理临界值](switches.md)，任意模式长度的严格选列规则，额外长度三的极小序列充要条件和零权重移动列 |
 | 四个方向，额外长度三，$0\le z\le1$ | [Lean 全部八组的严格逐列界和任意截断下确界](../Lean/Patterns/WeightedThreeAll.lean)，[首个普通对数凹反例的精确取整](weighted-three.md) |
+| 四个方向，额外长度至少五，比较不同串长 | [临界指数和任意长度尾部](../Lean/Patterns/DimerSharp.lean)，[上确界](../Lean/Patterns/DimerLimits.lean)，[三阶反例](../Lean/Patterns/DimerThird.lean)，[正列插入余量](../Lean/Patterns/DimerLiteral.lean) |
 | 四个方向，额外长度四，$0\le z\le1$ | [12 组的有限严格界与任意截断](weighted-four.md)，[两种缩放的下确界](../Lean/Patterns/FourFamily.lean)，[固定权重下的共同最佳常数与 20 组反转判据](../Lean/Patterns/FourClass.lean) |
 | $10,001,011$ | [Lean 证明第一列失效当且仅当 $n\ge5$，并且下无界](../Lean/Patterns/Multiple.lean) |
 | [任意嵌套阈值](nested-lean.md) | [联合等分布](../Lean/Patterns/NestedTransfer.lean)。至少两个额外模式时，允许长度跳级，[固定列极限及排除更大的常数](../Lean/Patterns/NestedLimit.lean) |
@@ -175,6 +178,7 @@ lake env lean TiltTest.lean
 lake env lean BesselTest.lean
 lake env lean ParityTest.lean
 lake env lean FourTest.lean
+lake env lean DimerTest.lean
 lake env lean TwoRunTest.lean
 lake env lean WeightedTest.lean
 lake env lean NestedTest.lean
@@ -190,4 +194,4 @@ lake env lean LongRowTest.lean
 lake env lean RunLongTest.lean
 ~~~
 
-[持续集成](../../../.github/workflows/verify.yml)逐项核对 1,401 条 Lean 声明的公理依赖。整数验证和 Lean 公理审计分别执行。
+[持续集成](../../../.github/workflows/verify.yml)逐项核对 1,747 条 Lean 声明的公理依赖。整数验证和 Lean 公理审计分别执行。

@@ -38,6 +38,8 @@ The [rectangle inequality](../Lean/Patterns/LengthRectangle.lean), [slope classi
 
 ## Independent words
 
+**Growth in the length direction.** For any two-run extra of length at least five, let $D_n$ equal $2n-1,2n-1,2n+1,2n$ in types I–IV. For every fixed column pair and every tail of lengths, the minors of order two in $b_{n,k}/\binom{D_n}{k}^{\alpha}$ are all nonnegative [exactly when $\alpha\le1$](../Lean/Patterns/DimerSharp.lean). At the critical exponent the ratio of the columns has an [explicit supremum](../Lean/Patterns/DimerLimits.lean). The [proof](dimer.md) also covers strictness, a uniform insertion estimate starting at score one, and a sharp obstruction to order three. With base $10$ and an upward extra of length eight, the indicated three-row minor becomes negative above weight $28/87$.
+
 **Four-letter extra patterns.** With either transition and any of the six two-run blocks of length four, the [finite proof](weighted-four.md) covers all word lengths and every real $z\in[0,1]$. The [two optimal cutoff formulas](../Lean/Patterns/FourFamily.lean) hold at every positive cutoff. For $10,0011$ at unit weight the first two distinct values are $47/49$ and $1675/1681$. Across all twelve pairs at fixed weight, the smallest uncut constant on the original scale is $(2-z)/3$, achieved as a limit only in type IV. See the [orientation comparison and classification of reversals](../Lean/Patterns/FourClass.lean).
 
 **Two elementary counts.** On separate words ending in 1, choose one of $01,10$ per word and add the scores. With cutoff 1 the sharp constants for $01+01,01+10,10+10$ are $4/3,5/4,6/5$. In the mixed case the length ratio tends to $1/\sqrt5$ with the $01$ word shorter. For any cutoff $K$, the first retained column gives the infimum. The constants rise strictly to 2. The [proof and formulas](parity.md) include [all minimizing sequences](../Lean/Patterns/ParityRigidity.lean) and [first-order asymptotics](../Lean/Patterns/ParityRate.lean).
@@ -149,6 +151,7 @@ lake env lean TiltTest.lean
 lake env lean BesselTest.lean
 lake env lean ParityTest.lean
 lake env lean FourTest.lean
+lake env lean DimerTest.lean
 lake env lean CutoffTest.lean
 lake env lean Audit.lean
 ```

@@ -13,7 +13,7 @@ jobs:
   verify:
     name: Binary pattern log-concavity
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 75
     defaults:
       run:
         shell: bash
@@ -75,6 +75,7 @@ jobs:
           lake env lean BesselTest.lean
           lake env lean ParityTest.lean
           lake env lean FourTest.lean
+          lake env lean DimerTest.lean
 
       - name: Check the exact axiom dependencies
         run: |
@@ -554,5 +555,133 @@ jobs:
                TwoRun.remaining_after_four_iff Weighted.Family.weighted_four_best \
                Weighted.Family.four_orientation_floor Weighted.Family.four_third_iff \
                Weighted.Family.four_third Weighted.Family.through_four_reversal_iff
+            standard Weighted.Dimer.free_pair Weighted.Dimer.domino_at Weighted.Dimer.domino_nn \
+               Weighted.Dimer.pair_step Weighted.Dimer.partial_mono Weighted.Dimer.capped_pair_at \
+               Weighted.Dimer.pair_low Weighted.Dimer.replacement Weighted.Dimer.left_mono \
+               Weighted.Dimer.right_mono Weighted.Dimer.right_scale Weighted.Dimer.moment_add \
+               Weighted.Dimer.moment_scale Weighted.Dimer.moment_unit Weighted.Dimer.moment_domino \
+               Weighted.Dimer.moment_leg Weighted.Dimer.marked_leg Weighted.Dimer.domino_excess \
+               Weighted.Dimer.Marked.add Weighted.Dimer.Marked.scale Weighted.Dimer.Marked.extend \
+               Weighted.Dimer.Marked.product Weighted.Dimer.marked_unit Weighted.Dimer.marked_free \
+               Weighted.Dimer.marked_step Weighted.Dimer.marked_edge Weighted.Dimer.marked_monomer \
+               Weighted.Dimer.marked_domino Weighted.Dimer.recover Weighted.Dimer.Marked.next \
+               Weighted.Dimer.free_nn Weighted.Dimer.tiles_nn Weighted.Dimer.with_step \
+               Weighted.Dimer.tiles_marked Weighted.Dimer.tiles_moment Weighted.Dimer.Slope.product \
+               Weighted.Dimer.Slope.average Weighted.Dimer.insertion Weighted.Dimer.slope_unit \
+               Weighted.Dimer.slope_capped Weighted.Dimer.slope_step Weighted.Dimer.free_leg \
+               Weighted.Dimer.ramp Weighted.Dimer.ramp_prefix Weighted.Dimer.slope_ramp \
+               Weighted.Dimer.slope_edge Weighted.Dimer.edge_fails Weighted.Dimer.wronskian_mono \
+               Weighted.Dimer.mirror_adjacent Weighted.Dimer.from_adjacent Weighted.Dimer.mirror_iff \
+               Weighted.Dimer.potential_eq Weighted.Dimer.potential_zero \
+               Weighted.Dimer.potential_step Weighted.Dimer.potential_mono \
+               Weighted.Dimer.potential_laplace Weighted.Dimer.Slope.prefix \
+               Weighted.Dimer.potential_order Weighted.Dimer.potential_mirror \
+               Weighted.Dimer.prefix_kernel Weighted.Dimer.mirror_at Weighted.Dimer.symmetric_sum \
+               Weighted.Dimer.bounded_sum Weighted.Dimer.double_free Weighted.Dimer.domino_delay \
+               Weighted.Dimer.double_sum Weighted.Dimer.reflected_sum Weighted.Dimer.double_precedes \
+               Weighted.Dimer.single_precedes Weighted.Dimer.mix_left Weighted.Dimer.mix_right \
+               Weighted.Dimer.delay_kernel Weighted.Dimer.domino_kernel Weighted.Dimer.identity_right \
+               Weighted.Dimer.with_free Weighted.Dimer.start_one Weighted.Dimer.start_shift \
+               Weighted.Dimer.tiles_zero Weighted.Dimer.ordered_start Weighted.Dimer.ordered_step \
+               Weighted.Dimer.initial_order Weighted.Dimer.next_order Weighted.Dimer.domino_order \
+               Weighted.Dimer.shift Weighted.Dimer.capped_order Weighted.Dimer.horizontal \
+               Weighted.Dimer.point_nn Weighted.Dimer.point_mul Weighted.Dimer.point_shift \
+               Weighted.Dimer.domino_mul Weighted.Dimer.polynomial_nn Weighted.Dimer.expansion \
+               Weighted.Dimer.extra Weighted.Dimer.track_at Weighted.Dimer.tiled_track \
+               Weighted.Dimer.tiles_at Weighted.Dimer.word_slots Weighted.Dimer.words \
+               Weighted.Dimer.tiles_free Weighted.Dimer.Free.insert Weighted.Dimer.Free.nn \
+               Weighted.Dimer.Free.monotone Weighted.Dimer.moment_parts Weighted.Dimer.delay_moment \
+               Weighted.Dimer.Free.upper Weighted.Dimer.Free.growth Weighted.Dimer.prefix_average \
+               Weighted.Dimer.shifted_bound Weighted.Dimer.mixture Weighted.Dimer.loss_lower \
+               Weighted.Dimer.recovery Weighted.Dimer.after_step Weighted.Dimer.single_loss \
+               Weighted.Dimer.insertion_loss Weighted.Dimer.initial_slope Weighted.Dimer.initial_loss
+            without_choice Grid.sample_next Grid.zip_sample Grid.forward_sample Grid.test_next \
+               Grid.line_nonneg
+            standard Grid.signs_nonneg Grid.cover Grid.chart_line
+            without_choice Grid.enlarge Grid.subtract Grid.stride Grid.progression Grid.Affine.degree
+            standard Grid.Line.choose Grid.Chartwise.nonneg
+            no_axioms Grid.falling_eq Grid.fact_eq
+            standard Grid.bin_eq Grid.piece_zero
+            no_axioms Grid.piece_step
+            standard Grid.Line.piece_degree Grid.Line.value_degree Grid.turn_degree Grid.tilt_degree \
+               Grid.pairs_good Grid.turn_good Grid.tilt_good Grid.two_plain_kernel \
+               Grid.two_edge_kernel Grid.two_plain_slope Grid.two_edge_slope Grid.two_padded \
+               Grid.three_plain_kernel Grid.three_plain_slope Grid.three_edge_kernel \
+               Grid.three_edge_slope Grid.four_plain_kernel Grid.four_plain_slope \
+               Grid.four_edge_kernel Grid.four_edge_slope Weighted.Dimer.block_base \
+               Weighted.Dimer.block_inner Weighted.Dimer.block_free Weighted.Dimer.block_outer \
+               Weighted.Dimer.point_add Weighted.Dimer.block_delay Weighted.Dimer.capped_identity \
+               Weighted.Dimer.block_difference Weighted.Dimer.block_eq Weighted.Dimer.corner_eq \
+               Weighted.Dimer.corner_extra Weighted.Dimer.Free.add Weighted.Dimer.Free.scale \
+               Weighted.Dimer.Free.zero Weighted.Dimer.Cone.free Weighted.Dimer.Cone.extra \
+               Weighted.Dimer.Cone.polar Weighted.Dimer.monotone_kernel Weighted.Dimer.Cone.kernel \
+               Weighted.Dimer.Cone.local_tilt Weighted.Dimer.Cone.tilt Weighted.Dimer.Cone.slope \
+               Weighted.Dimer.half_product Weighted.Dimer.pad_shift Weighted.Dimer.padded_iff \
+               Weighted.Dimer.Room.reg Weighted.Dimer.Room.product Weighted.Dimer.padded_of_slope \
+               Weighted.Dimer.Cone.pad Weighted.Dimer.Lifted.base Weighted.Dimer.Lifted.add \
+               Weighted.Dimer.Lifted.scale Weighted.Dimer.Lifted.room Weighted.Dimer.block_no_delay \
+               Weighted.Dimer.block_step Weighted.Dimer.block_domino Weighted.Dimer.step_block \
+               Weighted.Dimer.domino_block Weighted.Dimer.pair_block Weighted.Dimer.raised_block \
+               Weighted.Dimer.two_plain Weighted.Dimer.two_edge Weighted.Dimer.linear_pair \
+               Weighted.Dimer.linear_raised Weighted.Dimer.Lifted.interpolate \
+               Weighted.Dimer.Lifted.bilinear Weighted.Dimer.short_plain Weighted.Dimer.short_left \
+               Weighted.Dimer.short_right Weighted.Dimer.long_plain Weighted.Dimer.long_right \
+               Weighted.Dimer.lift_short Weighted.Dimer.lift_left Weighted.Dimer.lift_right \
+               Weighted.Dimer.lift_double Weighted.Dimer.lift_raised \
+               Weighted.PathSpectrum.path_at_zero Weighted.PathSpectrum.path_degree \
+               Weighted.PathSpectrum.derivative_path Weighted.PathSpectrum.complex_next \
+               Weighted.PathSpectrum.area_step Weighted.PathSpectrum.nonreal \
+               Weighted.PathSpectrum.path_pos Weighted.PathSpectrum.path_confined \
+               Weighted.PathSpectrum.take_factor Weighted.PathSpectrum.factor_list \
+               Weighted.PathSpectrum.path_split Weighted.PathSpectrum.series_zero \
+               Weighted.PathSpectrum.factor_degree Weighted.PathSpectrum.series_degree \
+               Weighted.PathSpectrum.marked_degree Weighted.PathSpectrum.marked_identity \
+               Weighted.PathSpectrum.mark_path Weighted.PathSpectrum.mark_total \
+               Weighted.Dimer.conv_sum Weighted.Dimer.inflate_add Weighted.Dimer.inflate_scale \
+               Weighted.Dimer.inflate_zero Weighted.Dimer.inflate_one Weighted.Dimer.inflate_X \
+               Weighted.Dimer.inflate_step Weighted.Dimer.inflate_factor Weighted.Dimer.unmarked_zero \
+               Weighted.Dimer.unmarked_one Weighted.Dimer.unmarked_next Weighted.Dimer.tiled_bare \
+               Weighted.Dimer.boundary_tiling Weighted.Dimer.batch_eq Weighted.Dimer.batch_plus \
+               Weighted.Dimer.zero_right Weighted.Dimer.omit_eq Weighted.Dimer.omit_plus \
+               Weighted.Dimer.omit_full Weighted.Dimer.Hull.linear Weighted.Dimer.Two.one \
+               Weighted.Dimer.Hull.separate Weighted.Dimer.Hull.nonneg Weighted.Dimer.Hull.minor \
+               Weighted.Dimer.Hull.kernel Weighted.Dimer.Hull.slope Weighted.Dimer.Hull.mul \
+               Weighted.Dimer.Hull.unscale Weighted.Dimer.total_cons Weighted.Dimer.selection_step \
+               Weighted.Dimer.selection_hull Weighted.Dimer.odd_selection Weighted.Dimer.even_batch \
+               Weighted.Dimer.odd_batch Weighted.Dimer.even_previous Weighted.Dimer.odd_previous \
+               Weighted.Dimer.boundary_even Weighted.Dimer.boundary_odd Weighted.Dimer.Related.symm \
+               Weighted.Dimer.Related.extend Weighted.Dimer.bounded Weighted.Dimer.Bounded.tail \
+               Weighted.Dimer.Bounded.head Weighted.Dimer.Bounded.all Weighted.Dimer.Pick.expose \
+               Weighted.Dimer.first_later Weighted.Dimer.first_first Weighted.Dimer.Pick.pairwise \
+               Weighted.Dimer.odd_left Weighted.Dimer.odd_cross Weighted.Dimer.PickOdd.pairwise \
+               Weighted.Dimer.pair_padded Weighted.Dimer.Remainder.absorb Weighted.Dimer.Related.room \
+               Weighted.Dimer.even_room Weighted.Dimer.odd_room Weighted.Dimer.Hull.regular \
+               Weighted.Dimer.plain_even Weighted.Dimer.plain_odd Weighted.Dimer.two_regular \
+               Weighted.Dimer.regular_base Weighted.Dimer.regular Weighted.Dimer.all_ordered \
+               Weighted.Dimer.all_insertions Weighted.Dimer.Slope.strict Weighted.Dimer.Slope.ratio \
+               Weighted.Dimer.tiles_ratio Weighted.Family.span_pos Weighted.Family.span_lt \
+               Weighted.Family.literal_boundary Weighted.Family.normalized_pos \
+               Weighted.Family.normalized_nn Weighted.Family.adjacent_growth \
+               Weighted.Family.adjacent_normalized Weighted.Family.lift_strict \
+               Weighted.Family.lift_tp Weighted.Family.normalized_strict \
+               Weighted.Family.normalized_tp Weighted.Dimer.Free.falling \
+               Weighted.Dimer.Free.min_length Weighted.Dimer.Free.falling_ratio \
+               Weighted.Dimer.tiles_falling Weighted.Family.capacity_floor \
+               Weighted.Family.capacity_cast Weighted.Family.capacity_lt \
+               Weighted.Family.capacity_support Weighted.Family.rescaled_nn \
+               Weighted.Family.rescaled_pos Weighted.Family.capacity_step \
+               Weighted.Family.rescaled_step Weighted.Family.rescaled_tp \
+               Weighted.Family.capacity_leading Weighted.Family.capacity_top \
+               Weighted.Family.binomial_leading Weighted.Family.headMass_pos \
+               Weighted.Family.critical_limit Weighted.Family.critical_ratio \
+               Weighted.Family.ratio_growth Weighted.Family.eventually_positive \
+               Weighted.Family.critical_below Weighted.Family.critical_sup \
+               Weighted.Family.binomial_ratio_top Weighted.Family.scale_change \
+               Weighted.Family.below_critical Weighted.Family.above_critical \
+               Weighted.Family.reversed_tail Weighted.Family.exponent_iff \
+               Weighted.Family.length_kernel Weighted.Family.history_eq Weighted.Family.reserve_eq \
+               Weighted.Family.reserve_drop Weighted.Family.reserve_lipschitz \
+               Weighted.Family.literal_slope
+            standard Weighted.Family.onset Weighted.Family.third_eq Weighted.Family.third_negative
           } > "$RUNNER_TEMP/expected-axioms.txt"
           diff -u "$RUNNER_TEMP/expected-axioms.txt" "$RUNNER_TEMP/axioms.txt"
