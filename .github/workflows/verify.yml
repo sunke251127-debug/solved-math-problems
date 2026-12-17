@@ -80,6 +80,7 @@ jobs:
           lake env lean ResTest.lean
           lake env lean WideTest.lean
           lake env lean DensityTest.lean
+          lake env lean HermiteTest.lean
 
       - name: Check the exact axiom dependencies
         run: |
@@ -766,7 +767,7 @@ jobs:
                Weighted.Family.four_le Weighted.Family.four_eq_first Weighted.Family.four_candidate \
                Weighted.Family.four_isLeast Weighted.Family.wide_isLeast Weighted.Family.four_limit \
                Weighted.Family.four_fails Weighted.front_bounds Weighted.gamma_order \
-               Weighted.gamma_order' Weighted.gamma_diff Weighted.gamma_le_pair_iff \
+               "Weighted.gamma_order'" Weighted.gamma_diff Weighted.gamma_le_pair_iff \
                Weighted.gamma_tie_pair_iff Weighted.Family.front_min Weighted.numerator_eq \
                Weighted.gamma_nn_iff Weighted.gamma_pos_iff Weighted.mass_pair_lower \
                Weighted.even_initial_pos Weighted.third_eq Weighted.first_eq Weighted.fifth_pos \
@@ -786,5 +787,27 @@ jobs:
                Density.ratio_lt Density.poly_roots Density.poly_limit Density.poly_ratio \
                Density.series_sum Density.series_ratio Density.wordPressure_eq Density.wordProfile_eq \
                Density.short_words Density.long_words Density.wordProfile_iff
+            standard Hermite.half_nonneg Hermite.half_even Hermite.half_odd Hermite.half_step \
+               Hermite.coeff_E Hermite.coeff_nonneg Hermite.coeff_zero Hermite.deriv_E \
+               Hermite.deriv_zero Hermite.product_nonneg Hermite.product_balance Hermite.plain_coeff \
+               Hermite.unit_pos Hermite.lower_mass Hermite.low_coeff Hermite.product_coeff \
+               Hermite.plain_even Hermite.plain_linear Hermite.adjusted_eq Hermite.previous_three \
+               Hermite.previous_eq Hermite.previous_coeff Hermite.adjusted_coeff Hermite.adjusted_odd \
+               Hermite.bulk_low_0 Hermite.bulk_low_1 Hermite.bulk_low_2 Hermite.bulk_low_3 \
+               Hermite.edge_low_0 Hermite.edge_low_1 Hermite.edge_low_2 Hermite.edge_low_3 \
+               Hermite.edge_low_4 Hermite.edge_low_5 Hermite.eval_lower Hermite.eval_mono \
+               Hermite.eval_strict Hermite.origin_pos Hermite.plain_tail Hermite.adjusted_tail \
+               Hermite.plain_far Hermite.adjusted_far Hermite.plain_at_3 Hermite.plain_at_5 \
+               Hermite.plain_at_7 Hermite.plain_upper Hermite.adjusted_at_4 Hermite.adjusted_at_6 \
+               Hermite.adjusted_at_8 Hermite.adjusted_at_10 Hermite.adjusted_at_12 \
+               Hermite.adjusted_at_14 Hermite.adjusted_at_16 Hermite.adjusted_at_18 \
+               Hermite.adjusted_at_20 Hermite.adjusted_upper Hermite.plain_except \
+               Hermite.adjusted_except Hermite.plain_quadratic Hermite.adjusted_quadratic
+            no_axioms Hermite.worst_ge
+            standard Hermite.lower_pos Hermite.at_lower Hermite.at_upper Hermite.det_tail \
+               Hermite.critical_quadratic Hermite.critical_strict Hermite.critical_deriv_pos \
+               Hermite.unique_root Hermite.threshold_spec Hermite.value_step Hermite.value_sum \
+               Hermite.det_value Hermite.strict_other Hermite.threshold_test Hermite.all_iff \
+               Hermite.equality_iff
           } > "$RUNNER_TEMP/expected-axioms.txt"
           diff -u "$RUNNER_TEMP/expected-axioms.txt" "$RUNNER_TEMP/axioms.txt"

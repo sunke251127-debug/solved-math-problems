@@ -47,6 +47,7 @@ import Patterns.StripEquality
 import Patterns.ResAvoid
 import Patterns.WideSigns
 import Patterns.DensitySharp
+import Patterns.HermiteSharp
 
 namespace Patterns
 
