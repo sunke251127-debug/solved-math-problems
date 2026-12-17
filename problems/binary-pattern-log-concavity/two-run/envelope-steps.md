@@ -1,6 +1,6 @@
 # 在有限权重附近，最坏串长逐个走过无穷多个整数
 
-[跨长度统一定理](envelope.md) · [其他位置的分离界](envelope-separation.md) · [有理证书](verify_envelope_steps.py) · [第 3 列的 Lean 证明](../Lean/Patterns/ThresholdSwitches.lean) · [全部串长求解器](verify_envelope_minimum.py)
+[两项公式的最大公共区间](envelope-endpoint.md) · [跨长度统一定理](envelope.md) · [其他位置的分离界](envelope-separation.md) · [有理证书](verify_envelope_steps.py) · [第 3 列的 Lean 证明](../Lean/Patterns/ThresholdSwitches.lean) · [全部串长求解器](verify_envelope_minimum.py)
 
 **An infinite sequence of switches.** Minimize the scaled gap over both base transitions, all extra two-run patterns of length at least three, all word lengths and all scores at least 2 or at least 3. In the interval $4.4\le z\le4.5$ the worst orientation is $10$ with $100$ or $110$, at score 3. Below and at a quartic threshold the infimum is only approached at infinity. Above it every integer word length from 283 onwards is the unique minimizer on some open interval. Switches accumulate at the threshold. The gap is negative throughout this example.
 
@@ -35,7 +35,7 @@ $$
 | $4.42$ | 3,642 |
 | $4.5$ | 283 |
 
-例如 $\Gamma_{1,K}(9/2)=-125649346850/59373120667$。表中的小数都是指定的有理数。将其中第二个权重先四舍五入再比较会显著改变答案。
+例如 $\Gamma_{1,K}(9/2)=-125649346850/59373120667$。表中的小数都是指定的有理数。将其中第二个权重先四舍五入再比较会显著改变答案。 [精确端点定理](envelope-endpoint.md)还说明，$\zeta$ 正好是两项公式对所有截断、所有最短额外长度同时成立的最大权重。上方出现反例的结论不需要 $z\le9/2$。
 
 ## 2. 全部方向和列为何只剩一个候选
 
@@ -114,6 +114,8 @@ $$
 $$
 
 确实从一个最小位置开始把 (1) 累加到无穷。令 $N$ 为该位置的 $n-6$，则 $N=c_5(z)/L(z)+O(1)$。每项除去 $16/(5(2z+1)^4)$ 后为 $L/x^2-c_5/x^3+O(L/x^3+x^{-4})$，误差在根的右邻域一致。和为 $L/N-c_5/(2N^2)+O(N^{-3})$，即得上式。
+
+**只保留部分串长。** 对任何无界串长集合，保留长度中从 283 起的每个数仍在开区间上独自最优，切换依次发生。令相邻长度比的上极限为 $\rho$，则上式左侧除以右侧的上极限为 1，下极限为 $4\rho/(1+\rho)^2$，$\rho=\infty$ 时取零。见[任意子集与二次渐近式](envelope-extremizers.md)第 6、7 节。
 
 ## 5. 两条独立复算路线
 

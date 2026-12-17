@@ -8,12 +8,15 @@ namespace Patterns.Weighted.Dimer
 open Finset Conv Length Avoid
 local infixr:67 " ⊛ " => convolve
 
-def tiles (m : Model) (p c : ℕ) : ℕ → Coeffs
+section
+variable {Z : ℝ}
+
+def tiles (m : Model Z) (p c : ℕ) : ℕ → Coeffs
   | 0 => parts unitPart c
   | 1 => edge p m.boundary ⊛ parts unitPart c
   | i+2 => step p ⊛ tiles m p c (i+1)+m.z • (domino p ⊛ tiles m p c i)
 
-variable (m : Model) (p c : ℕ)
+variable (m : Model Z) (p c : ℕ)
 
 theorem free_nn (n : ℕ) : 0 ≤ parts unitPart c n := by
   cases c with
@@ -41,6 +44,11 @@ theorem with_step (j n : ℕ) :
     conv_rhs => rw [tiles]
     rw [Pi.add_apply,Pi.smul_apply,smul_eq_mul]
     exact le_add_of_nonneg_right (mul_nonneg m.hz (convolve_nn (domino_nn p) (tiles_nn m p c j) n))
+
+end
+
+-- Only the old marked estimate uses the unit activity cap.
+variable (m : Model) (p c : ℕ)
 
 theorem tiles_marked (hp : 3 ≤ p) (j : ℕ) : Marked p (c+j) (tiles m p c j) := by
   induction j using Nat.strong_induction_on with

@@ -12,8 +12,9 @@ $G>0$ 表示普通严格对数凹，$G>1$ 表示 $k!\,b_{n,k}$ 严格对数凹�
 
 | 问题 | 答案 | 证明 |
 | --- | --- | --- |
-| 让额外模式长度和方向同时变化，$0\le z\le1$ | [两个候选给出任意截断下的全局最优常数](envelope-exact.md)，第一项为 $(K+1)/(K+2)$，第二项只查最短模式的首个保留奇数列 | [Lean](../Lean/Patterns/EnvelopeUnit.lean) · [奇偶判据](../Lean/Patterns/EnvelopeSwitch.lean) |
-| 如何对任意截断判定严格对数凹性 | $0\le z\le9/2$ 时，[一个奇数列判定全部 $0\le\eta\le1/8$ 的严格界](envelope-low.md)。最短额外长度为 3，$K\le5$ 时允许任意权重 | [整数证书](verify_envelope_low.py)和解析证明。Lean 覆盖[临界值与必要条件](../Lean/Patterns/LowColumn.lean)、[第 3 列](../Lean/Patterns/LowThird.lean)和[大列比较的推论](../Lean/Patterns/LowTail.lean) |
+| 两项公式能同时适用于全部截断的最大权重 | [精确临界点](envelope-endpoint.md)为四次方程的唯一正根 $\zeta=4.413436023838113\ldots$。直到临界点，每个有限位置严格高于本列极限 | [单位区间的 Lean 证明](../Lean/Patterns/EnvelopeUnit.lean) · [任意超临界权重的 Lean 反例](../Lean/Patterns/EndpointQuartic.lean) |
+| 任意截断的最优值及严格界 | $0\le z\le9/2$ 时给出[全部最优值与取等条件](envelope-endpoint.md)。仅当 $P=1,\ K=2,3,\ z>\zeta$ 时有限取等 | [插入引理](endpoint-insertion.md) · [整数证书](verify_envelope_endpoint.py) · [精确计算器](sharp_bound.py) · [小目标的独立证明](envelope-low.md) |
+| 任意无界串长子集与权重区间 | $0\le l\le u\le9/2$ 时的[最小值、所有逼近序列及稀疏切换](envelope-extremizers.md)。只需取上端 $u$，例外中至多比较两个保留串长 | [第 3 列的权重单调性](../Lean/Patterns/EndpointWeight.lean)和[截断最小值](../Lean/Patterns/EndpointTail.lean)有 Lean 证明 |
 | 给定实代数权重的任意截断 | [有限归约](envelope-effective.md)给出包括负下确界的精确算法，有理权重的最优值必为有理数 | [有效尾部估计](envelope-tail.md) · [单列求解器](verify_envelope_minimum.py) |
 | 紧权重区间内需要多少个串长 | [无穷次切换](envelope-steps.md)。截断 2 或 3，权重从 4.5 下降到临界值时，最坏串长从 283 起逐个增加 | [分离证明](envelope-separation.md) · [有理证书](verify_envelope_steps.py) · [第 3 列的 Lean 证明](../Lean/Patterns/ThresholdSwitches.lean) |
 | 任意正权重，哪种长度最先失效 | [统一极值定理](envelope.md)在充分大截断下给出所有非负最优常数。最坏情形依次为列极限、长模式、最短模式 | [解析证明](envelope-finite.md) · [有理区间证书](verify_envelope_shape.py) |
@@ -25,7 +26,7 @@ $G>0$ 表示普通严格对数凹，$G>1$ 表示 $k!\,b_{n,k}$ 严格对数凹�
 
 ### 当模式长度也参与优化
 
-固定 $P\ge1$，允许所有 $p=a+b-2\ge P$ 及四方向。令 $j$ 为首个不小于 $K$ 的奇数，$C_0=1,C_1=P,C_{i+2}=PC_{i+1}+zC_i$。取 $0\le z\le1$，则
+固定 $P\ge1$，允许所有 $p=a+b-2\ge P$ 及四方向。令 $j$ 为首个不小于 $K$ 的奇数，$C_0=1,C_1=P,C_{i+2}=PC_{i+1}+zC_i$。取 $0\le z\le\zeta$，其中 $4\zeta^4-10\zeta^3-30\zeta^2-16\zeta-3=0$，则
 
 $$
  \inf G=\min\left\{\frac{K+1}{K+2},\ \frac{j+1}{j+2}
@@ -220,7 +221,7 @@ $$
 | 密度与临界权重 | [长度 16 的连续分界](../Lean/Patterns/DensitySharp.lean)、[步长 3 的两个精确阈值](../Lean/Patterns/HermiteSharp.lean)。从极限得到有限串的临界权重和取等位置仍用解析证明 |
 | 三位额外模式的特殊正权重，及任意嵌套链的零权重 | [全长严格界与下确界](../Lean/Patterns/ResSharp.lean)、[双模式分类及任意嵌套链的零权重定理](../Lean/Patterns/ResAvoid.lean) |
 | 加权有序拆分 | [斜率的充要条件](../Lean/Patterns/LengthDirection.lean)、[最短段长的等号条件](../Lean/Patterns/LengthSharp.lean)、[尾序列判别](../Lean/Patterns/LengthCharacter.lean)均已完成 |
-| IV 型允许无限多种额外长度 | [三条临界线与最坏长度的取整](open-length.md)。单位权重、最短额外长度为 4、截断 2 时最坏长度的主项为 $(4n)^{1/5}$。Lean 验证[阈值](../Lean/Patterns/OpenThreshold.lean)和[取整反例](../Lean/Patterns/OpenExample.lean)等，逐行最优长度渐近为解析证明 |
+| IV 型允许无限多种额外长度 | [十个归一化临界值与最坏长度的取整](open-length.md)。单位权重、最短额外长度为 4、截断 2 时最坏长度的主项为 $(4n)^{1/5}$。Lean 验证[单位区间阈值](../Lean/Patterns/OpenThreshold.lean)和[取整反例](../Lean/Patterns/OpenExample.lean)等，逐行最优长度渐近为解析证明 |
 | 模式长度和权重都允许变化 | [区间最优常数](parameter-window.md)只查一至两个参数点。Lean 证明[选择规则](../Lean/Patterns/WindowMinimum.lean)与[字面串逼近](../Lean/Patterns/WindowWords.lean)，以及[全部有限下界与精确下确界](../Lean/Patterns/StripBox.lean) |
 | 额外模式长度会改变选列吗 | [分界恰为长度 27](length-profile.md)。对充分大的截断，长度 4 至 26 只比前两列。从长度 27 起，普通计数也能跳过线性多个分数。[至多三个候选](length-growing.md)适用于长度和权重一起变化的情形，统一起点至少为 11，尚无有效上界。Lean 给出[计数](../Lean/Patterns/LongLayers.lean)、[支撑](../Lean/Patterns/LongSupport.lean)和[四个单位权重整行例子](../Lean/Patterns/LongJumps.lean) |
 | 原 Fibonacci 模型每行的唯一最小列 | [逐行定理与整数公式](fibonacci-rows.md)覆盖任意截断和任意有支撑长度。奇数截断永不换列，偶数截断只换一次，[短行比较](fibonacci-middle.md)排除了提前换列。[Lean 逐行定理](../Lean/Patterns/FibTrace.lean)覆盖前 11 个截断，[舍入准则](../Lean/Patterns/FibRound.lean)适用于任意正分母 |

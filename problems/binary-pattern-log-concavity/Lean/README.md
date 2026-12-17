@@ -8,7 +8,10 @@ Run `lake build` in this directory. A Lean file with `import Patterns` can use a
 
 | Statement | Declarations |
 | --- | --- |
-| All extra lengths and orientations, exact formula for every cutoff | [`Patterns.Weighted.Family.envelope_eq`](Patterns/EnvelopeColumns.lean) · [`Patterns.Weighted.Family.envelope_even_iff`](Patterns/EnvelopeSwitch.lean) · [`Patterns.Weighted.Family.envelope_even`](Patterns/EnvelopeSwitch.lean) |
+| Sharp endpoint for score 3 of $10$ with $100$ or $110$, all nonnegative activities | [`Patterns.Weighted.Threshold.quartic_root`](Patterns/EndpointQuartic.lean) · [`Patterns.Weighted.Threshold.third_endpoint`](Patterns/EndpointQuartic.lean) · [`Patterns.Weighted.Threshold.envelope_failure`](Patterns/EndpointQuartic.lean) |
+| Score 3 decreases strictly in the weight for $n\ge7$. Exact exceptional minima after any word-length cutoff through $9/2$ | [`Patterns.Weighted.Threshold.third_strict_anti`](Patterns/EndpointWeight.lean) · [`Patterns.Weighted.Threshold.third_tail`](Patterns/EndpointTail.lean) |
+| Shifted insertion, with explicit order and moment hypotheses | [`Patterns.Weighted.Endpoint.Budget.insert`](Patterns/EndpointBudget.lean) · [`Patterns.Weighted.Endpoint.shifted_square`](Patterns/EndpointMarker.lean) · [`Patterns.Weighted.Endpoint.marker_upper`](Patterns/EndpointDegree.lean) · [`Patterns.Weighted.Endpoint.insertion_gap`](Patterns/EndpointInsertion.lean) |
+| All extra lengths and orientations, column formula for every cutoff | [`Patterns.Weighted.Family.envelope_eq`](Patterns/EnvelopeColumns.lean) · [`Patterns.Weighted.Family.envelope_even_iff`](Patterns/EnvelopeSwitch.lean) · [`Patterns.Weighted.Family.envelope_even`](Patterns/EnvelopeSwitch.lean) |
 | Infimum over finite words, $0\le z\le u\le1$, every word-length tail | [`Patterns.Weighted.Family.envelope_words_sInf`](Patterns/EnvelopeUnit.lean) · [`Patterns.Weighted.Family.envelope_words_fixed_sInf`](Patterns/EnvelopeUnit.lean) · [`Patterns.Weighted.Family.envelope_uniform_iff`](Patterns/EnvelopeUnit.lean) |
 | Infimum of the column limits, arbitrary $u\ge0$ | [`Patterns.Weighted.Family.envelope_fixed_sInf`](Patterns/EnvelopeSharp.lean) · [`Patterns.Weighted.Family.envelope_capped_sInf`](Patterns/EnvelopeSharp.lean) · [`Patterns.Weighted.Family.envelope_fails`](Patterns/EnvelopeSharp.lean) |
 | Odd-column threshold and finite counterexamples above it at any weight | [`Patterns.Weighted.Low.critical_weight`](Patterns/LowColumn.lean) · [`Patterns.Weighted.Low.column_test`](Patterns/LowColumn.lean) |
@@ -24,6 +27,10 @@ Run `lake build` in this directory. A Lean file with `import Patterns` can use a
 ~~~lean
 import Patterns
 
+#check Patterns.Weighted.Threshold.third_endpoint
+#check Patterns.Weighted.Threshold.envelope_failure
+#check Patterns.Weighted.Endpoint.insertion_gap
+#check Patterns.Weighted.Threshold.third_tail
 #check Patterns.Weighted.Family.envelope_eq
 #check Patterns.Weighted.Family.envelope_words_sInf
 #check Patterns.Weighted.Family.envelope_fixed_sInf
@@ -46,6 +53,7 @@ In the weighted statements, `useDegree = false` selects the original factor $k+1
 
 | Result in Lean | What needs the accompanying proof |
 | --- | --- |
+| The [third-score obstruction](Patterns/EndpointQuartic.lean) is exact through all nonnegative activities. The [shifted insertion](Patterns/EndpointInsertion.lean) works under explicit hypotheses, with arbitrary activity cap. | The [sharp range across all patterns](../two-run/envelope-endpoint.md) uses the [grouping proof](../two-run/endpoint-insertion.md), [integer certificates](../two-run/verify_envelope_endpoint.py), and analytic estimates for the other columns. |
 | [Infinitely many switches](../two-run/envelope-steps.md) in column 3, including the exact word-length comparison at 3,534,123,909,962,772. | [Separation across all other columns, lengths and orientations](../two-run/envelope-separation.md) uses analysis and an integer certificate. The [finite reduction](../two-run/envelope-effective.md) uses effective estimates and quantifier elimination. |
 | One odd score controls all column limits. There is an exact finite-word test for the indicated third column. The abstract slope and Cassini hypotheses imply the large-score bound. | [The all-cutoff criterion](../two-run/envelope-low.md) also needs the factor estimates, [integer certificates](../two-run/verify_envelope_low.py) and comparison across the remaining patterns and scores. |
 | [The two candidates](../two-run/envelope-exact.md) give the finite-word infimum for $z\le1$ and the infimum of the column limits for every $z\ge0$. | [Uniformity in the target, the two switches and first ties at large cutoffs](../two-run/envelope.md) use analysis and rational certificates. |
@@ -61,6 +69,7 @@ The [results index](../RESULTS.md) distinguishes the finite inequalities, exact 
 
 | Topic | Files |
 | --- | --- |
+| Quartic endpoint, two rational neighbors, activities 0 and 100, and an arbitrary length tail | [EndpointTest](EndpointTest.lean) |
 | Joint extrema over lengths, orientations and activities | [EnvelopeTest](EnvelopeTest.lean) |
 | Critical equality, strict failure above it and a large odd index | [LowTest](LowTest.lean) |
 | Quartic threshold, adjacent switches and exact large minimizer | [ThresholdTest](ThresholdTest.lean) |

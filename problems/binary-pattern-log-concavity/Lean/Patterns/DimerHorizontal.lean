@@ -31,7 +31,7 @@ theorem capped_order (hp : 1 ≤ p) (hy : Kernel Y)
   apply le_of_mul_le_mul_left _ hA
   linarith only [mul_le_mul_of_nonneg_left ht (hy.nn j),mul_le_mul_of_nonneg_right hu (hz j)]
 
-theorem horizontal (m : Model) (hp : 1 ≤ p) (c : ℕ) (hb : m.boundary ≤ 1) (i : ℕ)
+theorem horizontal {Z : ℝ} (m : Model Z) (hp : 1 ≤ p) (c : ℕ) (hb : m.boundary ≤ 1) (i : ℕ)
     (ho : ∀ t ≤ i, Ordered m p c t) :
     Precedes (unitPart ⊛ tiles m p c i) (tiles m p c (i+1)) := by
   have hs := shift m p c hb i ho
