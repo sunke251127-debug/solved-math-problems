@@ -16,6 +16,7 @@ $$
 | 研究范围 | 核心结论 | 证明 |
 |---|---|---|
 | [额外长度从 3 起，四个方向](#joint-lengths) | **任意截断只需两个候选**。$0\le z\le1$ 时给出所有有限串的最优常数，$z\ge0$ 时给出固定列极限的下确界 | [从字面计数出发的 Lean 证明](problems/binary-pattern-log-concavity/Lean/Patterns/EnvelopeUnit.lean) · [列极限](problems/binary-pattern-log-concavity/Lean/Patterns/EnvelopeSharp.lean) |
+| [任意截断的严格对数凹判据](problems/binary-pattern-log-concavity/two-run/envelope-low.md) | $0\le z\le9/2$ 时，**只需检验一个奇数列**就能判定所有 $0\le\eta\le1/8$ 的严格界。额外长度从 3 起、$K\le5$ 时覆盖全部 $z\ge0$ | [整数证书](problems/binary-pattern-log-concavity/two-run/verify_envelope_low.py) · [临界值的 Lean 证明](problems/binary-pattern-log-concavity/Lean/Patterns/LowColumn.lean) · [第 3 列](problems/binary-pattern-log-concavity/Lean/Patterns/LowThird.lean) |
 | [任意截断与给定权重](problems/binary-pattern-log-concavity/two-run/envelope-effective.md) | 可化成有限比较，覆盖最优间隙为负的情况。**有理权重的最优值必为有理数**，实代数权重的最优值是可精确计算的代数数 | [证明](problems/binary-pattern-log-concavity/two-run/envelope-tail.md) · [单列求解器](problems/binary-pattern-log-concavity/two-run/verify_envelope_minimum.py) |
 | [无穷次切换](problems/binary-pattern-log-concavity/two-run/envelope-steps.md) | 额外长度从 3 起，$K=2$ 或 $3$。**从 283 起的每个整数串长**，都在 $4.4<z<4.5$ 内的一段区间上独自取到最小值。这里最优间隙为负 | [分离证明](problems/binary-pattern-log-concavity/two-run/envelope-separation.md) · [第 3 列的 Lean 证明](problems/binary-pattern-log-concavity/Lean/Patterns/ThresholdSwitches.lean) |
 | [任意正权重](problems/binary-pattern-log-concavity/two-run/envelope.md) | 充分大截断下，最坏情形依次为**列极限、长模式、最短模式**。给出全部非负最优值及取等位置 | [解析证明](problems/binary-pattern-log-concavity/two-run/envelope-phases.md) · [区间证书](problems/binary-pattern-log-concavity/two-run/envelope-shape.md) |
@@ -42,6 +43,8 @@ $$
 $$
 
 每个有限位置都严格高于它。奇数截断直接取第二项。偶数截断只有 $P=1$ 且 $K=2,4,6$ 时才需要比较，否则直接取第一项。例如 $P=2,\ K=2,\ z=1$ 时，最佳常数为 $3/4$，要逼近它，额外模式长度也必须趋于无穷。
+
+**什么时候所有有限位置都严格对数凹？** 对 $0\le z\le9/2$，精确判据是 $(j+1)z^j\le C_j^2$。若要检验 $G>\eta$，其中 $0\le\eta\le1/8$，把右边再乘 $1-\eta(j+2)/(j+1)$ 即可。判据允许等号，所有有限位置仍然严格。例如额外长度从 3 起、$K=2$ 或 $3$ 时，$G>1/8$ 的临界权重恰为 $3/2$。见[完整判据与证明](problems/binary-pattern-log-concavity/two-run/envelope-low.md)，在 two-run 目录运行 `python3 sharp_bound.py 1 2 --threshold 1/8` 可复算。
 
 权重更大时，有限串可能低于所有列极限。对固定 $P$ 和充分大的 $K$，[统一定理](problems/binary-pattern-log-concavity/two-run/envelope.md)同时判定所有 $0\le\eta\le1$ 下的严格界 $G>\eta$，目标还可以随 $K$ 改变。$P=1$ 时，**连续密度**最早达到 $1,1/2,1/4$ 的额外模式长度分别是 **57、138、398**。对于普通严格对数凹性，最先失效的则是最短的下降模式配 $10$。
 
