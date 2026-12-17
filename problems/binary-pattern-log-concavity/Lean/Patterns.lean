@@ -54,6 +54,7 @@ import Patterns.LowThird
 import Patterns.LowTail
 import Patterns.EndpointTail
 import Patterns.EndpointInsertion
+import Patterns.EventualReversal
 
 namespace Patterns
 

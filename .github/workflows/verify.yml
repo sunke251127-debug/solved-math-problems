@@ -85,6 +85,7 @@ jobs:
           lake env lean ThresholdTest.lean
           lake env lean LowTest.lean
           lake env lean EndpointTest.lean
+          lake env lean EventualTest.lean
 
       - name: Check the exact axiom dependencies
         run: |
@@ -861,5 +862,38 @@ jobs:
             standard Weighted.Endpoint.insertion_gap Weighted.Threshold.value_antitone
             standard Weighted.Threshold.third_gap_tail Weighted.Threshold.third_strict_anti
             standard Weighted.Threshold.third_tail
+            standard Weighted.Switch.rational_loss_le_one Weighted.Family.even_floor
+            standard Weighted.Eventual.shift_first Weighted.Eventual.row_first
+            standard Weighted.Eventual.gap_first Weighted.Eventual.disc_pos
+            standard Weighted.Eventual.mean_formula Weighted.Eventual.bend_formula
+            standard Weighted.Eventual.contact_formula Weighted.Eventual.contact_sign
+            standard Weighted.Eventual.contact_words Weighted.Eventual.unit_gap
+            standard Weighted.Eventual.odd_root_irrational Weighted.Eventual.odd_root_no_quadratic
+            standard Weighted.Eventual.criterion_ne Weighted.Eventual.down_limit
+            standard Weighted.Eventual.critical_words Weighted.Eventual.odd_next
+            standard Weighted.Eventual.orientation_of_zero Weighted.Eventual.only_zero
+            standard Weighted.Eventual.all_columns Weighted.Eventual.rejected_words
+            standard Weighted.Eventual.columns_iff Weighted.Eventual.necessary
+            standard Weighted.Eventual.bracket Weighted.Eventual.criterion_bounds
+            standard Weighted.Eventual.critical_1_17 Weighted.Eventual.critical_1_19
+            standard Weighted.Eventual.critical_2_107 Weighted.Eventual.critical_2_109
+            standard Weighted.Eventual.critical_3_755 Weighted.Eventual.critical_3_757
+            standard Weighted.Eventual.first_open_one Weighted.Eventual.first_open_two
+            standard Weighted.Eventual.first_open_three Weighted.Eventual.frac_mem
+            standard Weighted.Eventual.theta_mem Weighted.Eventual.multi_mem
+            standard Weighted.Eventual.Critical.mass_eq Weighted.Eventual.Critical.weight_lower
+            standard Weighted.Eventual.Critical.bound_theta Weighted.Eventual.Critical.fraction_eq
+            standard Weighted.Eventual.logRatio_pos Weighted.Eventual.quotient_pos
+            standard Weighted.Eventual.quotient_strict Weighted.Eventual.Critical.weight_lt
+            standard Weighted.Eventual.Critical.theta_lt Weighted.Eventual.Critical.multi_lt
+            standard Weighted.Eventual.Critical.tilt_sq Weighted.Eventual.Critical.tilt_lower
+            standard Weighted.Eventual.Critical.criterion_iff Weighted.Eventual.Critical.tilt_quotient
+            standard Weighted.Eventual.Critical.tilt_lt Weighted.Eventual.Critical.threshold_lt
+            standard Weighted.Eventual.Critical.lower_log Weighted.Eventual.Critical.above
+            standard Weighted.Eventual.critical_exists Weighted.Eventual.Critical.unique
+            standard Weighted.Eventual.FirstOpen.unique Weighted.Eventual.first_open
+            standard Weighted.Eventual.first_open_of_adjacent Weighted.Eventual.FirstOpen.passes_iff
+            standard Weighted.Eventual.FirstOpen.columns Weighted.Eventual.short_counts
+            standard Weighted.Eventual.reversal
           } > "$RUNNER_TEMP/expected-axioms.txt"
           diff -u "$RUNNER_TEMP/expected-axioms.txt" "$RUNNER_TEMP/axioms.txt"

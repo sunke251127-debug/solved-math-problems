@@ -17,10 +17,18 @@ $$
 
 **[跨模式长度的最佳常数与精确端点](two-run/envelope-endpoint.md)** 同时优化四种方向、模式长度、串长和保留列。令 $\zeta=4.413436023838113\ldots$ 为 $4z^4-10z^3-30z^2-16z-3$ 的唯一正根。所有截断都适用两项公式，当且仅当 $0\le z\le\zeta$。对 $z\le9/2$ 的所有例外，[第三列的有限串长规则](two-run/envelope-steps.md)给出最优值与取等位置。可用[精确计算器](two-run/sharp_bound.py)直接复算。
 
+**[全权重有限性与唯一可能的聚点](two-run/global-activity.md)** 固定 $P,K$ 后，所有 $z\ge0$ 共用有限个模式长度和分数。至多一列可能需要无界串长。当 $P\ge j$ 时连串长也可用同一个有限列表。$P<j$ 时给出唯一候选权重和从右侧切换的判据。
+
+**[任意权重，统一的充分大串长判据](two-run/envelope-eventual.md)** 对每个固定的最短额外长度和截断，一个正根决定整行的普通严格对数凹性。极限端点只切换一次，前三个奇数分界点为 **19、109、757**。对任意实数 $\eta$，[逐行判据](two-run/eventual-targets.md)决定 $G>\eta$。允许权重跑遍任意有界闭区间时，每个充分长的串长上[至多比较五个位置](two-run/eventual-minimum.md)就得到全部最坏情形。
+
 [任意截断的有限归约](two-run/envelope-effective.md)覆盖给定代数权重下的负值。对充分大的截断，[所有非负最优值](two-run/envelope-phases.md)由列极限、长模式和最短模式三段给出。下表区分完整形式化、局部形式化与解析证明。
 
 | 问题 | 数学结果与证明 | Lean 覆盖范围 |
 |---|---|---|
+| 所有 $z\ge0$ 同时取全局最优 | [全权重定理](two-run/global-activity.md)与[大权重估计](two-run/global-tail.md)。模式长度、分数的有限列表只依赖 $P,K$。切换点至多有一个聚点 | 分析与组合证明。[`Patterns.Weighted.Eventual.gap_first`](Lean/Patterns/EventualRate.lean) 给出一阶极限。[整数复核](two-run/verify_global_activity.py)另查七类项对 |
+| 任意 $P,K$，每个充分大的串长，$0\le z<\infty$ | [首个奇数列的判据](two-run/envelope-eventual.md)。$J(P)\sim e^{2P+2}/4$，$j<J(P)$ 时包含端点，否则排除。可用[整数计算器](two-run/eventual_bound.py) | [`Patterns.Weighted.Eventual.FirstOpen.columns`](Lean/Patterns/EventualSwitch.lean) 逐列充要条件、[`Patterns.Weighted.Eventual.necessary`](Lean/Patterns/EventualColumns.lean) 统一必要性。统一充分性用解析证明 |
+| 临界端点的方向与短串反例 | [前三个分界点](Lean/Patterns/EventualExamples.lean)和权重 17、串长 35 的[字面反例](Lean/Patterns/EventualReversal.lean) | [`Patterns.Weighted.Eventual.first_open_three`](Lean/Patterns/EventualExamples.lean) · [`Patterns.Weighted.Eventual.reversal`](Lean/Patterns/EventualReversal.lean) |
+| 充分长的每一行，任意实目标及最优位置 | [临界权重](two-run/eventual-targets.md)及[精确最小值](two-run/eventual-minimum.md)，每种问题至多五个候选。零权重下限的两列平局另有唯一切换 | [`Patterns.Weighted.Eventual.gap_first`](Lean/Patterns/EventualRate.lean) 证明任意固定列一阶极限。其余用解析证明、密度证书和[独立复核](two-run/verify_eventual.py) |
 | 全部方向、额外长度 $p+2\ge P+2$ 和正截断 $K$ | [精确端点](two-run/envelope-endpoint.md)。$z\le\zeta$ 时有限位置严格高于各自的列极限，删去任意有限个初始串长仍得[两项公式](two-run/envelope-exact.md)。$z>\zeta$ 时 $P=1,K=2,3$ 必失效 | [任意权重的列极限](Lean/Patterns/EnvelopeSharp.lean)与[单位区间的有限串公式](Lean/Patterns/EnvelopeUnit.lean)已形式化。[`Patterns.Weighted.Threshold.third_endpoint`](Lean/Patterns/EndpointQuartic.lean) 及同文件的 `envelope_failure` 给出决定性一列的精确端点和反例 |
 | 任意无界串长子集、任意权重区间 $[l,u]\subseteq[0,9/2]$ | [全部逼近序列与有限取等](two-run/envelope-extremizers.md)。上端权重决定答案。例外时只比较相邻的两个保留串长，切换仍有无穷多次，保留原二次渐近式当且仅当相邻串长之比趋于 1 | [`Patterns.Weighted.Threshold.third_strict_anti`](Lean/Patterns/EndpointWeight.lean) 和 [`Patterns.Weighted.Threshold.third_tail`](Lean/Patterns/EndpointTail.lean) 证明第 3 列的权重与串长截断比较。一般子集及渐近式为解析结论 |
 | $0\le z\le9/2$ 的所有最优值 | 只有 $P=1,\ K=2,3,\ z>\zeta$ 时会[有限取等](two-run/envelope-steps.md)。对任意非负目标 $\eta$，两项比较就是 $G>\eta$ 的充要条件 | [插入估计](two-run/endpoint-insertion.md)中的[定量比较](Lean/Patterns/EndpointInsertion.lean)已形式化。充分性还用[整数证书](two-run/verify_envelope_endpoint.py)与解析证明 |
@@ -34,6 +42,7 @@ $$
 
 | 要解决的问题 | 入口 |
 | --- | --- |
+| 不限权重，哪些行最终严格，最坏位置在哪里？ | [普通判据](two-run/envelope-eventual.md) · [任意目标](two-run/eventual-targets.md) · [全部最小点](two-run/eventual-minimum.md) |
 | 模式长度无上限时，哪种模式先达到目标？ | [跨模式长度的极值](RESULTS.md#joint) |
 | 命中权重能有多大，固定列极限什么时候失效？ | [正权重与有限最小点](RESULTS.md#weights) |
 | 任意长度与方向的模式对有哪些全长界？ | [单串全长界](RESULTS.md#single) |

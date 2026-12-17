@@ -15,7 +15,7 @@ $$
 
 ## One sharp bound across all pattern lengths
 
-**[Exact endpoint theorem](problems/binary-pattern-log-concavity/two-run/envelope-endpoint.md)** · [Proof of the insertion estimate](problems/binary-pattern-log-concavity/two-run/endpoint-insertion.md) · [Exact calculator](problems/binary-pattern-log-concavity/two-run/sharp_bound.py)
+**[Exact endpoint theorem](problems/binary-pattern-log-concavity/two-run/envelope-endpoint.md)** · [Proof of the insertion estimate](problems/binary-pattern-log-concavity/two-run/endpoint-insertion.md) · [Exact calculator](problems/binary-pattern-log-concavity/two-run/sharp_bound.py) · [All weights](#global-activity) · [Arbitrary weights at large word lengths](#eventual)
 
 For each minimum extra length $P+2\ge3$ and score cutoff $K\ge1$, let $j$ be the first odd integer at least $K$. Put $C_0=1,\ C_1=P,\ C_{i+2}=P C_{i+1}+zC_i$. Over all four orientations, all allowed patterns and all supported word lengths and scores, the answer for $0\le z\le\zeta$ is
 
@@ -30,10 +30,39 @@ $$
 
 [Lean proves the finite-word formula through weight 1](problems/binary-pattern-log-concavity/Lean/Patterns/EnvelopeUnit.lean), [the infimum of column limits at all weights](problems/binary-pattern-log-concavity/Lean/Patterns/EnvelopeSharp.lean) and [the sharp obstruction for every weight above the root](problems/binary-pattern-log-concavity/Lean/Patterns/EndpointQuartic.lean). The extension through $9/2$ uses analysis, [integer certificates](problems/binary-pattern-log-concavity/two-run/verify_envelope_endpoint.py) and an [insertion theorem in Lean](problems/binary-pattern-log-concavity/Lean/Patterns/EndpointInsertion.lean) with explicit hypotheses.
 
+<a name="global-activity"></a>
+
+## One finite set of patterns and scores for the entire weight range
+
+**[Global theorem and proof](problems/binary-pattern-log-concavity/two-run/global-activity.md)** · [Uniform tail estimates](problems/binary-pattern-log-concavity/two-run/global-tail.md) · [Independent integer checks](problems/binary-pattern-log-concavity/two-run/verify_global_activity.py)
+
+For each $P,K$, **one finite list of pattern lengths and scores suffices for every $z\ge0$**, including negative optimal gaps. The list has no prescribed weight cap. Its size is an existence result. On a bounded interval there is also an [effective reduction](problems/binary-pattern-log-concavity/two-run/envelope-effective.md).
+
+Only the shortest descending pattern paired with $10$, at the first retained odd score $j$, can require unbounded minimizing word lengths. If $P\ge j$, finitely many rational functions suffice on the whole axis. If $P<j$, the changes of minimizer have **at most one accumulation point**, approached only from the right. [The quartic example](problems/binary-pattern-log-concavity/two-run/envelope-steps.md) realizes that possibility. These conclusions use analytic estimates, including a sharp $2/3$ tail constant for three-letter patterns.
+
+<a name="eventual"></a>
+
+## Every sufficiently long row, with no upper bound on the weight
+
+**[Sharp threshold and proof](problems/binary-pattern-log-concavity/two-run/envelope-eventual.md)** · [Any target gap](problems/binary-pattern-log-concavity/two-run/eventual-targets.md) · [All row minimizers](problems/binary-pattern-log-concavity/two-run/eventual-minimum.md) · [Exact calculator](problems/binary-pattern-log-concavity/two-run/eventual_bound.py)
+
+Keep $P,K$ fixed. Let $U$ be the unique positive solution of $(j+1)U^j=C_j(P,U)^2$, using the recurrence above. For each $z\ge0$, all four orientations, all extra lengths at least $P+2$ and all scores $k\ge K$ have **$G>0$ at every sufficiently large word length** exactly when
+
+$$
+ \boxed{z<U\quad\text{or}\quad (z=U\ \text{and}\ j<J(P)).}
+$$
+
+The endpoint changes from included to excluded just once. The first excluded odd scores $J(1),J(2),J(3)$ are **19, 109, 757**, so the first cutoffs with an excluded endpoint are 18, 108, 756. The same test covers a closed weight interval by using its upper end. When the test fails, a shortest descending pattern paired with $10$ gives a negative gap in column $j$ at **every** sufficiently large length.
+
+Short words can behave differently. At $z=17$ and $K=17$ the test passes even for $P=1$, yet $10$ paired with $110$ fails at length 35. [Lean verifies this reversal](problems/binary-pattern-log-concavity/Lean/Patterns/EventualReversal.lean), the [criterion for all fixed columns](problems/binary-pattern-log-concavity/Lean/Patterns/EventualSwitch.lean) and [the three switches](problems/binary-pattern-log-concavity/Lean/Patterns/EventualExamples.lean). The common starting length across all columns uses analysis. For any compact weight interval, the exact minimum of each sufficiently long row requires **at most five candidates**.
+
 ## Main results
 
 | Scope | Sharp result | Proof |
 |---|---|---|
+| [Entire weight axis](#global-activity) | A common finite set of lengths and scores. At most one accumulation point of switches | [Global proof](problems/binary-pattern-log-concavity/two-run/global-activity.md) · [Tail bound](problems/binary-pattern-log-concavity/two-run/global-tail.md) |
+| [Every sufficiently long row](#eventual) | **Any cutoff and weight**. One polynomial root decides strict log-concavity. The limiting endpoint changes status once per minimum pattern length. | [Proof](problems/binary-pattern-log-concavity/two-run/envelope-eventual.md) · [Lean switch](problems/binary-pattern-log-concavity/Lean/Patterns/EventualSwitch.lean) |
+| [Worst position at a given large length](problems/binary-pattern-log-concavity/two-run/eventual-minimum.md) | At most five candidates across all orientations, pattern lengths, retained scores and any compact weight interval | [Row minima](problems/binary-pattern-log-concavity/two-run/eventual-minimum.md) · [Every real target](problems/binary-pattern-log-concavity/two-run/eventual-targets.md) |
 | [All extra lengths and orientations](#joint-lengths) | **Sharp endpoint $\zeta$ at every cutoff**, including equality. All infima and finite minimizers through $z=9/2$. | [Proof](problems/binary-pattern-log-concavity/two-run/envelope-endpoint.md) · [decisive column in Lean](problems/binary-pattern-log-concavity/Lean/Patterns/EndpointQuartic.lean) |
 | [Strict bounds at every cutoff](problems/binary-pattern-log-concavity/two-run/envelope-endpoint.md) | Two comparisons decide **every nonnegative target** for $0\le z\le9/2$. One odd score suffices for strict log-concavity. | [Integer certificates](problems/binary-pattern-log-concavity/two-run/verify_envelope_endpoint.py) · [critical equation](problems/binary-pattern-log-concavity/Lean/Patterns/LowColumn.lean) · [earlier low targets](problems/binary-pattern-log-concavity/two-run/envelope-low.md) |
 | [Which word lengths matter?](problems/binary-pattern-log-concavity/two-run/envelope-extremizers.md) | For any unbounded set of lengths and activity interval $[l,u]\subseteq[0,9/2]$, the upper endpoint suffices. In the exceptional case only two neighboring lengths need comparison. | [Activity order](problems/binary-pattern-log-concavity/Lean/Patterns/EndpointWeight.lean) and [length tails](problems/binary-pattern-log-concavity/Lean/Patterns/EndpointTail.lean) in Lean for score 3. General subsets use analysis. |
