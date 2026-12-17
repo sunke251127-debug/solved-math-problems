@@ -4,6 +4,8 @@
 
 [研究结果与 Lean 证明索引](RESULTS.md) · [多模式导读](two-run/overview.zh-CN.md)
 
+**[跨模式长度的统一定理](two-run/envelope.md)** 同时比较四个方向和所有允许的额外长度。任意正截断、$0\le z\le1$ 的[精确两项公式](two-run/envelope-exact.md)有 [Lean 证明](Lean/Patterns/EnvelopeUnit.lean)。任意正权重、充分大截断的[最坏模式与临界权重](two-run/envelope-phases.md)使用解析证明和有理区间证书。
+
 ## Ronova 定理 · 最优统一常数
 
 令 $d_n=\lfloor(2n-2)/3\rfloor$。对每个 $n\ge1$，计数的正支撑恰为 $0\le k\le d_n$。取任意正整数 $r$，令 $j$ 为不小于 $r$ 的最小奇数，$F_m$ 为从 $F_0=0,F_1=1$ 开始的斐波那契数。对所有 $r\le k\le d_n$，归一化对数凹差满足
