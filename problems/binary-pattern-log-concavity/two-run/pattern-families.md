@@ -228,5 +228,5 @@ $$
 - [原始两段模式](任意长度的最优常数.md)是表中第一行 $z=1$ 的情形。该行有[单次变号](sign-transition.md)和[精确取整](exact-transition.md)。[四方向带权变号定理](weighted-transition.md)适用于全部 $0<z\le1$。任意有理权重下可用[固定列算法](fixed-column.md)比较所有长度。
 - 从[一般联合等价](equivalence.md)和[游程判据](run-criterion.md)可以把定理 A 至 C 搬到更多模式集合。没有等价替换时，可先用[中间列判据](bulk-laws.md)和[低列展开](edge-laws.md)检查失效机制。
 - [嵌套三模式](triple-sharp.md)的最小值在有限长度取到，另有[全部截断](triple-cutoffs.md)和[带权分界](triple-phase.md)。[任意长度的嵌套链](chains.md)有不同的整行极限规律。
-- [Lean 形式化](../Lean/Patterns/WeightedFamily.lean)覆盖四个方向的带权计数和极限，[长度三](weighted-three.md)、[长度四](weighted-four.md)和[零权重](avoidance.md)已覆盖所有串长和截断。更一般的[第一列](first-score.md)和[长串范围](long-walk.md)也有 Lean 证明。其余有限情形使用本页所引的解析和整数证书。
+- [Lean 形式化](../Lean/Patterns/StripFamily.lean)覆盖四个方向、所有实权重、任意模式长度和任意正截断，从字面计数证明严格下界与精确下确界。[证明路线](uniform.md)列出各步骤及其独立复验，也给出跨方向的共同常数与普通对数凹性的完整分类。
 - [Inoue 与 Aki 的联合游程理论](https://www.ism.ac.jp/editsec/aism/pdf/057_2_0353.pdf#page=5)和 [Bassino、Clément 与 Nicodème 的多模式簇方法](https://lipn.univ-paris13.fr/~nicodeme/Publications/BaClNi2011.pdf#page=10)为计数提供已有工具。[广义 Fibonacci 及 Cassini 恒等式](https://arxiv.org/abs/1306.6511)和 [Liggett 的卷积定理](https://arxiv.org/pdf/0804.1181#page=1)也是已有结果。这里重点是四种方向与连续权重下的有限严格估计、最优截断常数及互斥替换判据。对任意有限模式集合没有作统一的正面断言。

@@ -76,6 +76,7 @@ jobs:
           lake env lean ParityTest.lean
           lake env lean FourTest.lean
           lake env lean DimerTest.lean
+          lake env lean StripTest.lean
 
       - name: Check the exact axiom dependencies
         run: |
@@ -683,5 +684,62 @@ jobs:
                Weighted.Family.reserve_drop Weighted.Family.reserve_lipschitz \
                Weighted.Family.literal_slope
             standard Weighted.Family.onset Weighted.Family.third_eq Weighted.Family.third_negative
+            standard Weighted.Strip.bounded Weighted.Strip.begin_order Weighted.Strip.Bracket.next \
+               Weighted.Strip.track_top Weighted.Strip.track_first Weighted.Strip.track_kernel \
+               Weighted.Strip.bracket Weighted.Strip.raise Weighted.Strip.forward \
+               Weighted.Strip.minor Weighted.Strip.spread_left Weighted.Strip.spread_right \
+               Weighted.Strip.start Weighted.Strip.advance Weighted.Strip.defect_zero \
+               Weighted.Strip.defect_one Weighted.Strip.defect_step Weighted.Strip.defect_even \
+               Weighted.Strip.defect_odd Weighted.Strip.Window.boundary Weighted.Strip.Window.ranges \
+               Weighted.Strip.Window.s_pos Weighted.Strip.Window.n_pos Weighted.Strip.Window.C_pos \
+               Weighted.Strip.Window.S_pos Weighted.Strip.Window.loss_floor \
+               Weighted.Strip.Window.loss_pos Weighted.Strip.Window.R_pos Weighted.Strip.Window.B_pos \
+               Weighted.Strip.Window.B_at Weighted.Strip.Window.B_next Weighted.Strip.Window.B_prev \
+               Weighted.Strip.Window.center Weighted.Strip.Window.right Weighted.Strip.Window.top \
+               Weighted.Strip.Window.reserve_at Weighted.Strip.Window.reserve_bounds \
+               Weighted.Strip.Window.diagonal Weighted.Strip.Window.H_pos Weighted.Strip.Window.E_pos \
+               Weighted.Strip.Window.E_top Weighted.Strip.Window.loss_cap \
+               Weighted.Strip.Window.transfer Weighted.Strip.Window.positive_case \
+               Weighted.Strip.Window.negative_case Weighted.Strip.Window.exact_det \
+               Weighted.Strip.Window.det_pos Weighted.Strip.Window.det_neg Weighted.Strip.Window.f_nn \
+               Weighted.Strip.Window.f_mono Weighted.Strip.Window.start_low \
+               Weighted.Strip.Window.start_high Weighted.Strip.Window.defect_eq \
+               Weighted.Strip.Window.det_low Weighted.Strip.Window.det_high Weighted.Strip.track_free \
+               Weighted.Strip.nn Weighted.Strip.antitone Weighted.Strip.first_difference \
+               Weighted.Strip.difference Weighted.Strip.reflect Weighted.Strip.double_average \
+               Weighted.Strip.partial_row Weighted.Strip.square Weighted.Strip.backbone \
+               Weighted.Strip.Window.G_nn Weighted.Strip.Window.G_sq Weighted.Strip.Window.pair_bound \
+               Weighted.Strip.Window.paired Weighted.Strip.Window.edge_floor \
+               Weighted.Strip.Window.one_leg Weighted.Strip.Window.odd_floor \
+               Weighted.Strip.Window.C_floor Weighted.Strip.Window.odd_sufficient \
+               Weighted.Strip.Window.length_enough Weighted.Strip.Window.even_sufficient \
+               Weighted.Strip.Window.odd_power Weighted.Strip.larger Weighted.Strip.Window.odd_large \
+               Weighted.Strip.Window.even_large Weighted.Strip.Window.two_large \
+               Weighted.Strip.Window.half_width Weighted.Strip.Window.first_square \
+               Weighted.Strip.Window.quarter Weighted.Strip.Window.half_ratio \
+               Weighted.Strip.Window.one_large Weighted.Strip.Cert.lower_le \
+               Weighted.Strip.Cert.value_plus Weighted.Strip.Cert.value_scale \
+               Weighted.Strip.Cert.value_times Weighted.Strip.Cert.value_mono \
+               Weighted.Strip.Cert.value_accum Weighted.Strip.Cert.bin_cast \
+               Weighted.Strip.Cert.value_part Weighted.Strip.Cert.value_inner \
+               Weighted.Strip.Cert.value_count Weighted.Strip.Cert.value_total \
+               Weighted.Strip.Cert.value_residual Weighted.Strip.Cert.block_correct \
+               Weighted.Strip.Window.pair_legs Weighted.Strip.Window.at_five \
+               Weighted.Strip.Window.anchor Weighted.Strip.Window.ratio_five \
+               Weighted.Strip.Window.five
+            only_propext Weighted.Strip.Cert.first Weighted.Strip.Cert.second \
+               Weighted.Strip.Cert.third
+            standard Weighted.Family.window_shape Weighted.Family.window_target \
+               Weighted.Family.strict_iff Weighted.Strip.Window.complete Weighted.Family.all_strict \
+               Weighted.Family.all_column_bound Weighted.Family.all_cutoff_bound \
+               Weighted.Family.all_uniform_iff Weighted.Family.all_sInf TwoRun.all_integer \
+               TwoRun.all_column_bound TwoRun.all_cutoff TwoRun.all_sInf \
+               Weighted.Window.Box.all_strict Weighted.Window.Box.all_sInf \
+               Weighted.Window.allFrom_full_sInf Weighted.Switch.Band.all_strict \
+               Weighted.Switch.Band.all_sInf Weighted.Family.all_initial \
+               Weighted.Family.all_orientation_floor Weighted.Family.common_le \
+               Weighted.Family.common_eq_iff Weighted.Family.all_common Weighted.Family.common_sInf \
+               Weighted.Family.all_third Weighted.Family.all_reversal_iff Weighted.Family.all_row_iff \
+               Weighted.Family.all_lengths_iff Weighted.Family.all_equality_iff
           } > "$RUNNER_TEMP/expected-axioms.txt"
           diff -u "$RUNNER_TEMP/expected-axioms.txt" "$RUNNER_TEMP/axioms.txt"

@@ -26,7 +26,7 @@ $P,Q,p$ 为整数。给定 $K\ge1$，求对所有这些模型、所有串长、�
 
 IV 必须允许第二个点胜出。取 $1\le p\le3$，固定 $z=1/4$，原缩放且 $K=2$。第一点给出 $7/9$，第二点给出更小的 $1029/1369$。若权重区间改成 $[0,1]$，两点分别为 $4/9$ 和 $3/4$，此时第一点胜出。
 
-**证明范围。** 这个参数归约及其最优性已由 Lean 验证。对不限串长的严格下界，再用既有的[有限长度定理](weighted-kernel.md)，其中包含整数证书。Lean 从字面计数完整覆盖[额外长度三](weighted-three.md)、[额外长度四](weighted-four.md)、[零权重](avoidance.md)、[第一列](first-score.md)以及[长串范围](long-walk.md)。一般较长模式的其余有限位置仍用解析证明和证书。
+**证明范围。** 参数归约、每个有限位置的严格下界和最优性都已从字面串计数形式化。[统一证明](uniform.md)补足短串的比较，[StripBox](../Lean/Patterns/StripBox.lean)证明区间结论，可从任意指定串长开始。
 
 ## 2. 两条递推与固定模型
 
@@ -86,6 +86,6 @@ I、II 中 $T=s+1$，$g_k=1+(-1)^{r-1} k V_r$。在 $K,K+1$ 中取 $r$ 偶数的
 
 III、IV 中 $g_k=\sigma_k(1+(-1)^k s U_k)$，其中 $\sigma_k=T/(s+1)$ 非减。奇数列在 $(P,u)$ 取最小，偶数列在 $(Q,l)$ 取最小。若 $K$ 为奇数，第一列至多为 $\sigma_K$，第二列至少为 $\sigma_{K+1}$。若 $\sigma_k=1$ 恒成立，同样只须保留奇数列。剩下的正是 IV 原缩放、偶数 $K$，且 $l=0$ 时偶数列在权重零处的极限与长度无关。
 
-[WindowBox](../Lean/Patterns/WindowBox.lean)定义区间。参数的[极值比较](../Lean/Patterns/WindowExtrema.lean)、[分解式](../Lean/Patterns/WindowFormula.lean)、[奇偶选择](../Lean/Patterns/WindowChoice.lean)给出[区间最小值](../Lean/Patterns/WindowMinimum.lean)和[无上限情形](../Lean/Patterns/WindowOpen.lean)。[WindowWords](../Lean/Patterns/WindowWords.lean)证明存在一组固定字面模式和一列使所有更大常数失败。把串长再限制为任意 $n\ge N_0$ 时，已形式化区域的下确界不变。[WindowAll](../Lean/Patterns/WindowAll.lean)和[独立 Lean 测试](../Lean/WindowTest.lean)包含表中实例。
+[WindowBox](../Lean/Patterns/WindowBox.lean)定义区间。参数的[极值比较](../Lean/Patterns/WindowExtrema.lean)、[分解式](../Lean/Patterns/WindowFormula.lean)、[奇偶选择](../Lean/Patterns/WindowChoice.lean)给出[区间最小值](../Lean/Patterns/WindowMinimum.lean)和[无上限情形](../Lean/Patterns/WindowOpen.lean)。[WindowWords](../Lean/Patterns/WindowWords.lean)证明存在一组固定字面模式和一列使所有更大常数失败。把串长再限制为任意 $n\ge N_0$ 时，[全体字面串的下确界](../Lean/Patterns/StripBox.lean)不变。[WindowAll](../Lean/Patterns/WindowAll.lean)和[独立 Lean 测试](../Lean/WindowTest.lean)包含表中实例。
 
 [独立交叉检验](verify_window.py)用铺砖展开计算三个固定列首项，再直接取比值。在含 $2/3$ 的有理网格上，逐点扫描 $K$ 到 19 的所有列，核对 120,960 个不同设置。两点规则中第一点胜出 624 次，第二点胜出 6,620 次，平局 316 次。这些有限检验只用于检错。

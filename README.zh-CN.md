@@ -28,11 +28,11 @@ $$
 
 ## 推广到任意长度的两段模式
 
-将 $011$ 换成 $0^a1^b$，其中 $a,b\ge1$。[逐列锐界与截断公式](problems/binary-pattern-log-concavity/two-run/任意长度的最优常数.md)由解析论证和整数证书给出。Lean 已从字面计数推出任意长度的固定列极限，并证明任何更大的常数必然失效。长度至少为四时仍有[有限长度下界](problems/binary-pattern-log-concavity/Lean/Patterns/TwoRunReduction.lean)待形式化。[文献核对](problems/binary-pattern-log-concavity/two-run/PRIOR_ART.md)
+将 $011$ 换成任意 $0^a1^b$，其中 $a,b\ge1$。[逐列锐界与截断公式](problems/binary-pattern-log-concavity/two-run/任意长度的最优常数.md)只依赖 $a+b$。从字面串计数到每个有限位置的严格不等式和任意截断的下确界，都有 [Lean 证明](problems/binary-pattern-log-concavity/Lean/Patterns/StripOriginal.lean)。额外长度为 5 时，前两个不同的常数为 $166/169$ 和 $20155/20164$。[文献核对](problems/binary-pattern-log-concavity/two-run/PRIOR_ART.md)
 
 ## 多模式与带权计数
 
-[多模式研究总览](problems/binary-pattern-log-concavity/two-run/overview.zh-CN.md)给出四种方向、连续权重和任意截断的统一公式。长度三的额外两段模式与 $10$ 或 $01$ 组成的八组计数，现已由 [Lean 证明全部实权重 $0\le z\le1$ 下任意截断的最优常数](problems/binary-pattern-log-concavity/Lean/Patterns/WeightedThreeAll.lean)。唯一会破坏普通对数凹性的是 $10$ 配 $100$ 或 $110$ 且 $z>1/2$。由[精确取整公式](problems/binary-pattern-log-concavity/two-run/weighted-three.md)只需比较一次就能确定首个反例，单位权重时恰从长度 9 起失效。
+[多模式研究总览](problems/binary-pattern-log-concavity/two-run/overview.zh-CN.md)给出四个方向、连续权重和任意截断的[统一定理](problems/binary-pattern-log-concavity/two-run/uniform.md)。基础模式取 $10$ 或 $01$，额外模式取长度至少 3 的上升或下降两段模式，每次额外命中乘 $0\le z\le1$。对每个截断 $K$，最佳常数是第 $K,K+1$ 列极限的较小者，已有[完整 Lean 证明](problems/binary-pattern-log-concavity/Lean/Patterns/StripFamily.lean)。长度至少 4 的额外模式共享锐界 $G>1/3$。[反转分类](problems/binary-pattern-log-concavity/Lean/Patterns/StripRows.lean)表明只有 $10$ 配 $100$ 或 $110$ 且 $z>1/2$ 时，第一列会违反普通对数凹性。单位权重时恰从串长 9 起失效。
 
 增加第三个模式后，$10,011,0111$ 的[最小值](problems/binary-pattern-log-concavity/two-run/triple-sharp.md)为 $500025/528529$，仅在 $n=29,k=2$ 取到。$10,001,011$ 的第一列则[下无界](problems/binary-pattern-log-concavity/Lean/Patterns/Multiple.lean)。[任意模式集合判据](problems/binary-pattern-log-concavity/two-run/bulk-laws.md)处理远离两端的列。[Lean 已核验三模式最小位置的取值](problems/binary-pattern-log-concavity/Lean/Patterns/NestedEval.lean)，全局下界和一般判据采用解析论证与精确核验。
 

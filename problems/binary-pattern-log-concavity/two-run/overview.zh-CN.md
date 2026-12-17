@@ -47,6 +47,28 @@ G_{n,k}>g_k=\frac{k+1}{s+1}\left(1+\frac{s\,d_r}{C_r^2}\right),
 $$
 有限位置不取等。原始的 $10,011$ 对应 $p=z=1$，从而在第一个不小于 $K$ 的奇数 $j$ 得到 $1-j/F_{j+3}^2$。在第三行，下确界为零仍允许所有有限位置都严格对数凹。
 
+**两个模式的全长定理。** [统一证明](uniform.md)将任意模式长度、四种方向、所有实权重与任意正截断合在一起。[Lean 定理](../Lean/Patterns/StripFamily.lean)直接从逐字匹配开始，证明每个正计数位置都有
+$$
+C_r^2(s+1)b_{n,k-1}b_{n,k+1}<sC_{r-1}C_{r+1}b_{n,k}^2.
+$$
+这等价于 $s!\,b_{n,k}/C_r$ 严格对数凹。取 $p=1,z=1$ 的第一类，$C_{k+1}=F_{k+3}$，前三个不同的常数是 $8/9,61/64,436/441$。改取 $p=3$，即 $10$ 配 $00111$ 等四种切分，前两项变成 $166/169,20155/20164$。
+
+**模式本身也允许变化时。** 令 $x=z(p+1-z)/(p(p+1)+z)^2$。截断 $K=1$ 时四类的最佳常数依次为
+$$
+1-x,\qquad 1-2x,\qquad 1-\frac{z}{p^2},\qquad \frac23\left(1-\frac{2z}{p^2}\right).
+$$
+若只知道 $p\ge P\ge1$、$0\le z\le u\le1$，允许四个方向和任意切分，则
+$$
+\boxed{\inf G_{n,k}=\frac23\left(1-\frac{2u}{P^2}\right).}
+$$
+[极小模型](../Lean/Patterns/StripFloor.lean)恰为第四类、$z=u$，且 $p=P$ 或 $u=0$。删去任意有限个串长不改变下确界。例如额外模式至少四位时，所有正计数位置都有 $G>1/3$，此常数最优。
+
+**何时失去普通对数凹性。** [反转分类](../Lean/Patterns/StripRows.lean)与[取等分类](../Lean/Patterns/StripEquality.lean)表明，在正计数位置只有 $10$ 配 $100$ 或 $110$、$k=1$、$n\ge9$ 时才可能发生。临界权重为
+$$
+z_n=\frac12+\frac{3(n^2-2n-1)}{n(n-1)(n-3)}.
+$$
+$z=z_n$ 时取等，$z>z_n$ 时反转。比如 $n=9$ 时 $z_9=67/72$。
+
 - [单次变号](weighted-transition.md)说明每个固定列与阈值 1 的比较。原始模型的首个失效串长在奇数列依次为 $25,158,1076,7390,50720,\ldots$，见[精确取整](exact-transition.md)。$n=25,k=1$ 恰好取等。
 - 多个额外模式也可能与一个模式有相同的联合计数。例如 $01$ 配 $11101,1001,11000$ 的最优常数仍为 $7/9$。见[等价判据](equivalence.md)和[按游程数检查的算法](run-criterion.md)。
 
@@ -128,8 +150,8 @@ $$
 | $z=0$，禁止额外命中 | [任意长度、四个方向](avoidance.md)的正支撑、有限余量、全部截断和下确界。原缩放下 IV 型为 $(K+1)/(K+2)$，另三型为 1 |
 | 加权有序拆分 | [斜率的充要条件](../Lean/Patterns/LengthDirection.lean)、[最短段长的等号条件](../Lean/Patterns/LengthSharp.lean)、[尾序列判别](../Lean/Patterns/LengthCharacter.lean)均已完成 |
 | IV 型允许无限多种额外长度 | [三条临界线与最坏长度的取整](open-length.md)。单位权重、最短额外长度为 4、截断 2 时最坏长度的主项为 $(4n)^{1/5}$。Lean 验证[阈值](../Lean/Patterns/OpenThreshold.lean)和[取整反例](../Lean/Patterns/OpenExample.lean)等，逐行最优长度渐近为解析证明 |
-| 模式长度和权重都允许变化 | [区间最优常数](parameter-window.md)只查一至两个参数点。Lean 证明[选择规则](../Lean/Patterns/WindowMinimum.lean)与[字面串逼近](../Lean/Patterns/WindowWords.lean)，一般有限下界沿用下行的证明范围 |
-| 四个方向，任意两段长度，$0\le z\le1$ | [Lean 字面计数、固定列首项、极限和对更大常数的排除](../Lean/Patterns/WeightedFamily.lean)。[长串](long-walk.md)在 $p\ge2,\ N\ge2ps(s+1)$ 时已有 [Lean 严格界和精确下确界](../Lean/Patterns/RunFamily.lean)以及[有限修正和一阶收敛速度](../Lean/Patterns/RunRate.lean)。[第一列](first-score.md)已在 Lean 中证明到任意串长，$p\ge2$ 时跨四方向的共同下确界为 $1/3$。其余一般有限界使用[整数证书](weighted-kernel.md) |
+| 模式长度和权重都允许变化 | [区间最优常数](parameter-window.md)只查一至两个参数点。Lean 证明[选择规则](../Lean/Patterns/WindowMinimum.lean)与[字面串逼近](../Lean/Patterns/WindowWords.lean)，以及[全部有限下界与精确下确界](../Lean/Patterns/StripBox.lean) |
+| 四个方向，任意两段长度，$0\le z\le1$ | [全部有限下界与截断最优性](../Lean/Patterns/StripFamily.lean)，含[原整数形式](../Lean/Patterns/StripOriginal.lean)、[跨类锐界](../Lean/Patterns/StripFloor.lean)、[全部反转](../Lean/Patterns/StripRows.lean)和[正计数取等](../Lean/Patterns/StripEquality.lean)。[长串范围](long-walk.md)还有[有限修正和一阶收敛速度](../Lean/Patterns/RunRate.lean) |
 | 额外模式长度会改变选列吗 | [分界恰为长度 27](length-profile.md)。对充分大的截断，长度 4 至 26 只比前两列。从长度 27 起，普通计数也能跳过线性多个分数。[至多三个候选](length-growing.md)适用于长度和权重一起变化的情形，统一起点至少为 11，尚无有效上界。Lean 给出[计数](../Lean/Patterns/LongLayers.lean)、[支撑](../Lean/Patterns/LongSupport.lean)和[四个单位权重整行例子](../Lean/Patterns/LongJumps.lean) |
 | 原 Fibonacci 模型每行的唯一最小列 | [逐行定理与整数公式](fibonacci-rows.md)覆盖任意截断和任意有支撑长度。奇数截断永不换列，偶数截断只换一次，[短行比较](fibonacci-middle.md)排除了提前换列。[Lean 逐行定理](../Lean/Patterns/FibTrace.lean)覆盖前 11 个截断，[舍入准则](../Lean/Patterns/FibRound.lean)适用于任意正分母 |
 | 最小列能离截断多远 | [固定行四候选定理](row-profile.md)。八组长度三模式共用一个 14 次临界权重，低于它可跳过线性多个分数，恰在临界处可跳过平方根多个分数。一般结论是解析渐近，另有 [Lean 整行见证](../Lean/Patterns/TiltJumps.lean) |
@@ -179,6 +201,7 @@ lake env lean BesselTest.lean
 lake env lean ParityTest.lean
 lake env lean FourTest.lean
 lake env lean DimerTest.lean
+lake env lean StripTest.lean
 lake env lean TwoRunTest.lean
 lake env lean WeightedTest.lean
 lake env lean NestedTest.lean
@@ -194,4 +217,4 @@ lake env lean LongRowTest.lean
 lake env lean RunLongTest.lean
 ~~~
 
-[持续集成](../../../.github/workflows/verify.yml)逐项核对 1,747 条 Lean 声明的公理依赖。整数验证和 Lean 公理审计分别执行。
+[持续集成](../../../.github/workflows/verify.yml)逐项核对 1,883 条 Lean 声明的公理依赖。整数验证和 Lean 公理审计分别执行。

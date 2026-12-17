@@ -36,7 +36,7 @@ $8/9$ 的常数上限可由 Elizalde、Rivera Jr. 与 Zhuang 在 2024 年的生�
 
 ## 任意长度的两段模式
 
-[统一定理及证明](two-run/任意长度的最优常数.md)研究 $10$ 和 $0^a1^b$，其中 $a,b\ge1$。例如 $0001,0011,0111$ 的最优统一常数都是 $47/49$。完整论证使用解析估计与四份整数证书。[Lean 已证明的步骤和剩余不等式](two-run/README.md) · [文献与贡献边界](two-run/PRIOR_ART.md)
+[统一定理及证明](two-run/任意长度的最优常数.md)研究 $10$ 和 $0^a1^b$，其中 $a,b\ge1$。例如 $0001,0011,0111$ 的最优统一常数都是 $47/49$。原整数形式的[全部有限下界与截断下确界](Lean/Patterns/StripOriginal.lean)以及[四方向的加权推广](Lean/Patterns/StripFamily.lean)均已形式化。[证明路线](two-run/uniform.md) · [文献与贡献边界](two-run/PRIOR_ART.md)
 
 ## 多模式的定量理论
 

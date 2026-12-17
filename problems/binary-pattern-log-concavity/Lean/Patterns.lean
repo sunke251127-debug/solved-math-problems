@@ -41,6 +41,9 @@ import Patterns.FourOriginal
 import Patterns.FourClass
 import Patterns.DimerLiteral
 import Patterns.DimerThird
+import Patterns.StripOriginal
+import Patterns.StripBox
+import Patterns.StripEquality
 
 namespace Patterns
 

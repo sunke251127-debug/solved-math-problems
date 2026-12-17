@@ -195,7 +195,7 @@ $$
 
 ## 8. 复验与形式化范围
 
-[阈值存在唯一性及有理区间](../Lean/Patterns/OpenThreshold.lean)、[列极限比较](../Lean/Patterns/OpenLimits.lean)、[长度无上限的参数范围](../Lean/Patterns/OpenBand.lean)、[实际字面串的下确界](../Lean/Patterns/OpenInfimum.lean)及[逼近序列必须变长](../Lean/Patterns/OpenEscape.lean)已经在 Lean 中证明。后两个字面串结果的有限下界使用[已形式化区域](../Lean/Patterns/WindowWords.lean)，该区域包含每组固定参数的全部充分长串。不限区域的下界仍使用[加权证明](weighted-kernel.md)。
+[阈值存在唯一性及有理区间](../Lean/Patterns/OpenThreshold.lean)、[列极限比较](../Lean/Patterns/OpenLimits.lean)、[长度无上限的参数范围](../Lean/Patterns/OpenBand.lean)及[全部串长的下确界](../Lean/Patterns/StripBox.lean)已经在 Lean 中证明。[逼近序列必须变长](../Lean/Patterns/OpenEscape.lean)的形式化陈述带有[区域条件](../Lean/Patterns/WindowWords.lean)。在其证明中改用[全长逐列界](../Lean/Patterns/StripFamily.lean)即可去掉该条件。
 
 [前三列公式](../Lean/Patterns/OpenCounts.lean)、[覆盖所有额外长度的比较](../Lean/Patterns/OpenSweep.lean)、[舍入反例](../Lean/Patterns/OpenExample.lean)从字面计数证明 $n=3000$ 在第 2 列的唯一最优 $p=6$。因第 3 列起用奇数截断得 $G>g_3(1/4)=7/9$，而这个实例小于 $7/9$，故对所有列同时成立。排除更高列时用到一般有限下界。第 2 至 7 节的渐近选择和计数公式为解析结果，未声称一般情形已在 Lean 完成，也没有给出统一有效起点。
 

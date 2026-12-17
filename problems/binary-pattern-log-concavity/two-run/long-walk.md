@@ -21,12 +21,12 @@ $$
 
 **原方向的例子。** 单位权重、基础模式 $10$、上升的额外模式长 4 时，$p=2$。第一列从 $n=9$ 起属于本定理的范围。此行的前三项为 $3,39,126$，有 $G_{9,1}=2(1-3\cdot126/39^2)>47/49$。原来的[长串证明](长串范围的统一估计.md)要求 $n\ge33$。对于基础模式 $10$ 和上升的任意长度，旧条件是 $n-1\ge4p(k+1)^2$，本页改为 $n-1\ge 2pk(k+1)$。这是足够条件，尚未求最小起点。
 
-**形式化范围。** [RunFamily](../Lean/Patterns/RunFamily.lean)从[字面串定义](../Lean/Patterns/WeightedWords.lean)证明表中四组的支撑、(1)、逐列严格界、截断严格界和精确下确界。[RunOriginal](../Lean/Patterns/RunOriginal.lean)把 I 型单位权重接回原整数计数。原递推 $C_k$ 的下标比这里少一。对所有 $p,n,k$ 的原方向逐列命题，Lean 证明其等价于只剩
+**形式化范围。** [RunFamily](../Lean/Patterns/RunFamily.lean)从[字面串定义](../Lean/Patterns/WeightedWords.lean)证明表中四组的支撑、(1)、逐列严格界、截断严格界和精确下确界。[RunOriginal](../Lean/Patterns/RunOriginal.lean)把 I 型单位权重接回原整数计数。原递推 $C_k$ 的下标比这里少一。对所有 $p,n,k$ 的原方向逐列命题，Lean 证明其可归约到
 $$
  p\ge2,\quad k\ge1,\qquad
  \max(p+2,2k+3)\le n\le 2pk(k+1)
 $$
-的整数比较。[第一列定理](first-score.md)进一步把这里的 $k\ge1$ 改为 $k\ge2$，[四位证明](weighted-four.md)再把 $p\ge2$ 改为 $p\ge3$。这个中间范围另有[解析与有限证书证明](任意长度的最优常数.md)。这里的 Lean 证明没有调用这些证书。
+的整数比较。[第一列定理](first-score.md)进一步把这里的 $k\ge1$ 改为 $k\ge2$，[四位证明](weighted-four.md)再把 $p\ge2$ 改为 $p\ge3$。[统一证明](uniform.md)用插入不等式和带权 Cassini 界处理该范围，已在 [Lean](../Lean/Patterns/StripOriginal.lean) 中闭合原整数命题。
 
 ## 1. 同时产生相邻两列
 
