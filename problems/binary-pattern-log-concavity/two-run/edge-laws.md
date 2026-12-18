@@ -1,6 +1,6 @@
 # 一个额外模式与多个额外模式的变号规律
 
-[原模式的端点估计](PRIOR_ART.md#binary)和本页在变化列区间内的余项有不同适用范围。双极点展开本身的文献覆盖仍需进一步核对。[贡献与文献](../../../CONTRIBUTIONS.zh-CN.md#edge-laws)
+[原模式的端点估计](PRIOR_ART.md#binary)和本页在变化列区间内的余项有不同适用范围。[De Angelis 的积分估计及其在本题的推导](edge-expansion.md#saddle-comparison)给出一致余项的另一条证明。具体模式的两根、振幅、临界长度与分数分布仍需分别计算。[贡献与文献](../../../CONTRIBUTIONS.zh-CN.md#edge-laws)
 
 ## 1. 为什么要区分两种情况
 

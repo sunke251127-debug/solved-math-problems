@@ -494,15 +494,15 @@ Every $v>u$ fails universally. Fixed-total normalized log-concavity with interva
 
 <a name="heterogeneous"></a>
 
-### 36 · Different weights on different parts　`D` `F`
+### 36 · Different weights on different parts　`B` `C` `D`
 
 For $H=g_1*\cdots*g_s$, $B=m*H$, $C=m*B$ with log-concave part weights $g_i\preceq m$ as in §6, $(s+1)(1-H(n)C(n)/B(n)^2)\ge n/(n-s)$ when $B(n)>0$. [Proof](problems/binary-pattern-log-concavity/two-run/compositions.md)
 
-**Prior work**　The homogeneous comparison uses one common factor. Likelihood-ratio order is classical. [OpenAI Codex / Zhongjia Xie 2026 · Thm. 1.1 (1.2)–(1.3)](https://projectdiderot.com/papers/e64818b4-d0d4-4ce1-9f20-d4c0f17a3222) · [Dümbgen & Mösching 2023 · Thm. 13](https://arxiv.org/pdf/2209.07868#page=6)
+**Prior work**　Efron's conditional monotonicity applies to independent log-concave integer variables with interval supports. The contemporaneous composition theorem uses identical factors. [Efron 1965 via Saumard & Wellner 2014 · Thm. 6.1, Rem. 6.2](https://arxiv.org/pdf/1404.5886#page=27) · [OpenAI Codex / Zhongjia Xie 2026 · Thm. 1.1, §3.2](https://projectdiderot.com/papers/e64818b4-d0d4-4ce1-9f20-d4c0f17a3222)
 
-**Assessment**　Ordering each marked factor supplies the mixed estimate. Coverage by general order and renewal results needs further review.
+**Assessment**　The conditional expectation for [merging two parts](problems/binary-pattern-log-concavity/two-run/compositions.md#efron) is $(t-s)H(t)/B(t)$. Efron and a pairwise comparison give (9) directly (B). Comparing each tagged part naturally extends the homogeneous argument (C). The determinant proof and Lean verification count separately (D).
 
-**Verification**　Full statement. [`LengthOrder`](problems/binary-pattern-log-concavity/Lean/Patterns/LengthOrder.lean) · [`LengthMass`](problems/binary-pattern-log-concavity/Lean/Patterns/LengthMass.lean) · [`LengthPower`](problems/binary-pattern-log-concavity/Lean/Patterns/LengthPower.lean)
+**Verification**　Lean proves (9). The added conditional-expectation proof and reversed-order counterexample are analytic. [`LengthOrder`](problems/binary-pattern-log-concavity/Lean/Patterns/LengthOrder.lean) · [`LengthMass`](problems/binary-pattern-log-concavity/Lean/Patterns/LengthMass.lean) · [`LengthPower`](problems/binary-pattern-log-concavity/Lean/Patterns/LengthPower.lean)
 
 <a name="section-pairs"></a>
 
@@ -546,15 +546,15 @@ For $P\le p\le Q,\ l\le z\le u\le1$, one or two parameter points suffice per dir
 
 <a name="avoidance"></a>
 
-### 40 · Avoidance and the finite correction　`C` `D` `F`
+### 40 · Avoidance and the finite correction　`B` `D`
 
-At $z=0$, $R_k\le\frac{s}{s+1}\frac{C_{r-1}C_{r+1}}{C_r^2}\frac{t-s-1}{t-s}$ with $r=k+\rho,s=k+d,t=n+1-\epsilon$. The cutoff is $Q_K$ in IV and 1 elsewhere. [Proof](problems/binary-pattern-log-concavity/two-run/avoidance.md) · [2](problems/binary-pattern-log-concavity/two-run/compositions.md)
+At $z=0$, $R_k\le\frac{s}{s+1}\frac{C_{r-1}C_{r+1}}{C_r^2}\frac{t-s-1}{t-s}$ with $r=k+\rho,s=k+d,t=n+1-\epsilon$. With scaling $k+1$, the cutoff is $(K+1)/(K+2)$ in IV and 1 elsewhere. [Proof](problems/binary-pattern-log-concavity/two-run/avoidance.md) · [2](problems/binary-pattern-log-concavity/two-run/compositions.md)
 
-**Prior work**　The finite-length factor resembles the one for normalized composition powers. [Inoue & Aki 2005 · 2.2, 2.3, (2.8)](https://www.ism.ac.jp/editsec/aism/pdf/057_2_0353.pdf#page=4) · [OpenAI Codex / Zhongjia Xie 2026 · Thm. 1.1 (1.2)–(1.3)](https://projectdiderot.com/papers/e64818b4-d0d4-4ce1-9f20-d4c0f17a3222)
+**Prior work**　Type II thresholds $1,p+1$ with marks $u,0$ give the unrestricted endpoint count. [Inoue & Aki 2005 · Props. 2.2–2.3, (2.7)–(2.8)](https://www.ism.ac.jp/editsec/aism/pdf/057_2_0353.pdf#page=5) · [Saumard & Wellner 2014 · Thm. 6.1, Rem. 6.2](https://arxiv.org/pdf/1404.5886#page=27)
 
-**Assessment**　Support and boundary weights, including II at score one, need explicit handling. Prior coverage of the full boundary identity is uncertain.
+**Assessment**　[Splitting at the endpoints](problems/binary-pattern-log-concavity/two-run/avoidance.md#joint-runs) gives the four rows. The finite factor follows from [entry 36](#heterogeneous), with $M_i\le pY_i/(p+1)$ also needed in the first column of II. Fixed-column limits give sharpness (B). The runs paper supplies the count and does not state this inequality.
 
-**Verification**　Full statement. [`AvoidLiteral`](problems/binary-pattern-log-concavity/Lean/Patterns/AvoidLiteral.lean) · [`AvoidBridge`](problems/binary-pattern-log-concavity/Lean/Patterns/AvoidBridge.lean) · [`AvoidFormula`](problems/binary-pattern-log-concavity/Lean/Patterns/AvoidFormula.lean) · [`AvoidOptimal`](problems/binary-pattern-log-concavity/Lean/Patterns/AvoidOptimal.lean)
+**Verification**　The original proofs for all four word models are formalized (D). The new change of variables from the literature is analytic. [`AvoidLiteral`](problems/binary-pattern-log-concavity/Lean/Patterns/AvoidLiteral.lean) · [`AvoidBridge`](problems/binary-pattern-log-concavity/Lean/Patterns/AvoidBridge.lean) · [`AvoidFormula`](problems/binary-pattern-log-concavity/Lean/Patterns/AvoidFormula.lean) · [`AvoidOptimal`](problems/binary-pattern-log-concavity/Lean/Patterns/AvoidOptimal.lean)
 
 <a name="short-pairs"></a>
 
@@ -666,15 +666,15 @@ For $p=1$, sufficiently large $K$ and target zero, ordinary strictness first fai
 
 <a name="tiles"></a>
 
-### 50 · Tiling inequalities and integer certificates　`C` `D` `F`
+### 50 · Tiling inequalities and integer certificates　`A` `B` `C` `D` `E`
 
 In the unweighted I proof with $p\ge2$, the series $G_j=H_j+LH_{j-1}$ in the tiling notation has log-concave coefficients on $[2j-1,\infty)$ for $j\ge1$. The short-column certificate covers $1\le k\le10$. [Proof](problems/binary-pattern-log-concavity/two-run/铺砖计数的对数凹性.md) · [2](problems/binary-pattern-log-concavity/two-run/插入一格砖的统一估计.md) · [3](problems/binary-pattern-log-concavity/two-run/局部斜率证书.md) · [4](problems/binary-pattern-log-concavity/two-run/一般模式的矩阵引理.md) · [5](problems/binary-pattern-log-concavity/two-run/四位模式的矩阵引理.md) · [6](problems/binary-pattern-log-concavity/two-run/前十列的整数证书.md)
 
-**Prior work**　Order comparisons under convolution, Fibonacci roots and the original matrix argument have precedents. [Johnson & Goldschmidt 2006 · Thm. 1.4](https://www.numdam.org/item/10.1051/ps%3A2006008.pdf#page=2) · [Dümbgen & Mösching 2023 · Thm. 13](https://arxiv.org/pdf/2209.07868#page=6) · [Wang & He 2004 · §1](https://www.fq.math.ca/Papers1/42-4/quartwang04_2004.pdf#page=1) · [xzwwwwww/math 2026 · 3.1, 5.1, 6.1, 7.1](https://github.com/xzwwwwww/math/blob/7b1263d66bcf89bcf901f04e88db6afdd5a25b39/%E5%AF%B9%E6%95%B0%E5%87%B9%E7%8C%9C%E6%83%B3/binary_pattern_log_concavity.tex)
+**Prior work**　Closure under common convolution and nonnegative sums for synchronized sequences is explicit (A). The matrix method and Fibonacci roots have precedents. [Gross, Mansour, Tucker & Wang 2014/15 · (2.1), Thms. 2.3–2.4](https://arxiv.org/pdf/1407.6325#page=6) · [(2.4), Thm. 2.8](https://arxiv.org/pdf/1407.6325#page=9) · [Johnson & Goldschmidt 2006 · Thm. 1.4](https://www.numdam.org/item/10.1051/ps%3A2006008.pdf#page=2) · [Dümbgen & Mösching 2023 · Thm. 13](https://arxiv.org/pdf/2209.07868#page=6) · [Wang & He 2004 · §1](https://www.fq.math.ca/Papers1/42-4/quartwang04_2004.pdf#page=1) · [xzwwwwww/math 2026 · 3.1, 5.1, 6.1, 7.1](https://github.com/xzwwwwww/math/blob/7b1263d66bcf89bcf901f04e88db6afdd5a25b39/%E5%AF%B9%E6%95%B0%E5%87%B9%E7%8C%9C%E6%83%B3/binary_pattern_log_concavity.tex)
 
-**Assessment**　These matrix, insertion and local slope estimates give an alternative proof for this kernel. Priority of individual intermediate inequalities is unresolved.
+**Assessment**　[Checking individual factors](problems/binary-pattern-log-concavity/two-run/铺砖计数的对数凹性.md#synchronization) allows direct use of Theorem 2.8 for $p=2$ (B). For $p\ge3,c>0$ the required minor is $-c\binom p3$. This rules out only that direct route. The matrix method extends an earlier argument (C). Candidate increments are the grouped three- and four-cell comparisons, the local slope estimates and the $1/3$ insertion bound for $p\ge3,k\ge11,n\ge2k+1$ (E).
 
-**Verification**　Analytic and integer certificates. The general word theorem uses a different Lean route.
+**Verification**　Analytic arguments and integer certificates (D). The Lean proof for general words takes a different route.
 
 <a name="section-rows"></a>
 
@@ -866,15 +866,15 @@ At rational $z\ge0$, a fixed positive column admits exact sign intervals by resi
 
 <a name="edge-laws"></a>
 
-### 66 · How many factorial failures occur　`E` `F`
+### 66 · How many factorial failures occur　`B` `C` `D` `E`
 
-One extra with $0<z\le1$ gives $\log n/(2\log R)+O(1)$ factorial failures with $R$ as in Theorem 1. For at least two distinct same-direction extras and positive $d$ of Theorem 2, $G^{(e)}=1+\kappa s/n+O(s(s+1)/n^2)$ uniformly on $4\le s\le\eta n$ for some $\eta>0$. [Proof](problems/binary-pattern-log-concavity/two-run/edge-laws.md) · [2](problems/binary-pattern-log-concavity/two-run/edge-expansion.md) · [3](problems/binary-pattern-log-concavity/two-run/triple-phase.md)
+Let $s=k+e$ with $e=1$ in IV and $e=0$ otherwise. For $d_r<0$ in Theorem 1, the first failure length is $L_k=\kappa C_r^2/|d_r|+O_{p,z}(k^2)$. One extra with $0<z\le1$ gives $\log n/(2\log R)+O(1)$ factorial failures with $R$ as in Theorem 1. For fixed $z\ge0$, at least two distinct same-direction extras and positive $d$ of Theorem 2, $G^{(e)}=1+\kappa s/n+O(s(s+1)/n^2)$ uniformly on $4\le s\le\eta n$ for some $\eta>0$. [Proof](problems/binary-pattern-log-concavity/two-run/edge-laws.md) · [2](problems/binary-pattern-log-concavity/two-run/edge-expansion.md) · [3](problems/binary-pattern-log-concavity/two-run/triple-phase.md)
 
-**Prior work**　A fixed-column leading term does not give this uniform error. [FlareZ123/sniper 2026 · Agent 4, Lower edge](https://github.com/FlareZ123/sniper/blob/3d562aaa807a0b89c119c58796b32be65540994b/problems/erz-big-descents/im-results/exceptional-lc-agent4.md#lower-edge) · [FlareZ123/sniper 2026 · Agent 4 (9)](https://github.com/FlareZ123/sniper/blob/8dd85ec1696a6860856434f0ff2d1d095d57f20c/problems/erz-big-descents/im-results/exceptional-eventual-lc-agent4.md) · [Flajolet & Sedgewick 2009 · VIII.8](https://algo.inria.fr/flajolet/Publications/book.pdf#page=603)
+**Prior work**　Large-power estimates already allow fixed shifts and saddle radii tending to zero. For the original binary row, (9) gives a log-curvature error bound of $O(k^{-2})$ when $k$ is logarithmic. This is too coarse to decide the factorial sign. [De Angelis 2003 · Prop. 1](https://vdeangel.xula.edu/Publications/asy.pdf#page=6) · [Thms. 2–3](https://vdeangel.xula.edu/Publications/asy.pdf#page=12) · [FlareZ123/sniper 2026 · Agent 4, Lower edge](https://github.com/FlareZ123/sniper/blob/3d562aaa807a0b89c119c58796b32be65540994b/problems/erz-big-descents/im-results/exceptional-lc-agent4.md#lower-edge) ·[FlareZ123/sniper 2026 · Agent 4 (9)](https://github.com/FlareZ123/sniper/blob/8dd85ec1696a6860856434f0ff2d1d095d57f20c/problems/erz-big-descents/im-results/exceptional-eventual-lc-agent4.md) · [Flajolet & Sedgewick 2009 · VIII.8](https://algo.inria.fr/flajolet/Publications/book.pdf#page=603)
 
-**Assessment**　The explicit $\kappa$ in (3) yields linear failure counts for negative sign. Priority of the underlying two-pole expansion requires wider comparison.
+**Assessment**　[Rescaling Proposition 1](problems/binary-pattern-log-concavity/two-run/edge-expansion.md#saddle-comparison) and retaining the second term recovers the uniform expansion (C). The adjacent-ratio recurrence gives another proof (D). The candidate increments are the weighted crossing-length asymptotics in four orientations and the explicit multi-pattern $\kappa$ criterion (E). Single crossing and geometric growth imply the logarithmic count, and $\kappa<0$ implies a linear count (B).
 
-**Verification**　Analytic proof.
+**Verification**　Analytic proofs and rational checks. Finite tests do not prove uniformity.
 
 <a name="periodicity"></a>
 

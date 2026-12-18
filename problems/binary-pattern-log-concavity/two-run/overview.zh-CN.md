@@ -210,7 +210,7 @@ $$
 
 ### 把总长度也当作变量
 
-**文献对照。** [Zhongjia Xie 提交的同期公开稿](PRIOR_ART.md#parts)在平移每一段后给出充分方向及相应等号条件。越界检验、尾序列逆向和异质扩展[另列](../../../CONTRIBUTIONS.zh-CN.md#parts)。未判定发表优先权。
+**文献对照。** [Zhongjia Xie 提交的同期公开稿](PRIOR_ART.md#parts)在平移每一段后给出充分方向及相应等号条件。[越界反例与尾序列逆向](../../../CONTRIBUTIONS.zh-CN.md#parts)另列。异质有限界可由 [Efron 单调性](compositions.md#efron)推出，结合[边界公式](avoidance.md#joint-runs)给出禁止命中的有限修正。另见[同步定理的适用范围](铺砖计数的对数凹性.md#synchronization)和[低列估计的鞍点推导](edge-expansion.md#saddle-comparison)。未判定发表优先权。
 
 [加权有序拆分](compositions.md)给出一个适用于多种边界条件的工具。把 $n$ 拆成 $s$ 个正整数，分别赋权再相乘。每段的长度权重对数凹且支撑无空档时，全部拆分的平均权重 $A_s(n)$ 满足
 

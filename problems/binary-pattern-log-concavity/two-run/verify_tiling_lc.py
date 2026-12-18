@@ -81,6 +81,34 @@ def region(h, q, offset):
     return total, positive
 
 
+def single_factor_check():
+    """Expand U^2+cV and U^2+cV+U before summing coefficients twice."""
+    from itertools import accumulate
+    from fractions import Fraction
+
+    def twice(v):
+        return list(accumulate(accumulate(v)))
+
+    count = 0
+    for p, c in product(range(2, 31), (0, Fraction(1, 2), 1, 2, 3, 4)):
+        u = [0] + [1]*p + [0]*(p+10)
+        r = [0]*len(u)
+        for i, j in product(range(1, p+1), repeat=2):
+            r[i+j] += 1
+        r[p] += c
+        a, b = twice(r), twice([x+y for x, y in zip(r, u)])
+        assert a[p-1]*b[p-1] - a[p]*b[p-2] == -c*comb(p, 3)
+        if p == 2:
+            for t in range(1, len(u)-1):
+                m = 4+c
+                first = {1: 1+c, 2: 7+c}.get(t, m+8)
+                second = {1: 0, 2: c*(3+c), 3: 4+6*c+c*c}.get(t, m*m+m-8)
+                assert b[t]*a[t+1] - b[t+1]*a[t] == first >= 0
+                assert a[t]*b[t] - a[t+1]*b[t-1] == second >= 0
+        count += 1
+    print(f"Single-factor synchronization: {count} parameter pairs checked.")
+
+
 def verify():
     for h in (3, 4):
         regions = [(q, r) for q in range(h) for r in (0, 1)] + [(h, 0)]
@@ -90,4 +118,5 @@ def verify():
 
 
 if __name__ == "__main__":
+    single_factor_check()
     verify()

@@ -15,6 +15,8 @@ $$
 
 [**77 项贡献分类**](../../CONTRIBUTIONS.zh-CN.md) · [English](../../CONTRIBUTIONS.md) · [核查范围与全文限制](two-run/PRIOR_ART.md#scope) · [首一 Jacobi 归一化更正](two-run/PRIOR_ART.md#correction)
 
+[四项补充对照](two-run/PRIOR_ART.md#four-comparisons)给出[异质估计的条件期望证明](two-run/compositions.md#efron)、[四方向边界的游程代换](two-run/avoidance.md#joint-runs)、[逐因子同步的适用范围](two-run/铺砖计数的对数凹性.md#synchronization)和[低列展开的鞍点证明](two-run/edge-expansion.md#saddle-comparison)。这些补充为解析推导。下表的 Lean 范围沿用原证明。
+
 本文是数学结果及复验索引。各命题的先行定理、直接推论、证明增量和最近查新日期见上方逐项对照。Ronova 为项目命名。Lean 只核实对应声明，不承担优先权判断。
 
 ## 核心定理
@@ -166,7 +168,7 @@ $$
 
 设总长为 $n$，段数为 $s$，正整数段长的非负权重对数凹且正支撑无空档。把有序拆分的权重和除以 $\binom{n-1}{s-1}$，得到平均权重。[定理与证明](two-run/compositions.md)也适用于无限支撑。
 
-[同期稿的定理 1.1 与换元](two-run/PRIOR_ART.md#parts)覆盖方向充分性及相应等号。越界反例、尾序列逆向和异质积见[逐项比较](../../CONTRIBUTIONS.zh-CN.md#parts)。
+[同期稿的定理 1.1 与换元](two-run/PRIOR_ART.md#parts)覆盖方向充分性及相应等号。越界反例和尾序列逆向见[逐项比较](../../CONTRIBUTIONS.zh-CN.md#parts)。异质积的有限界也可由[离散 Efron 单调性](two-run/compositions.md#efron)推出。
 
 | 问题 | 结论 | 验证范围 |
 |---|---|---|

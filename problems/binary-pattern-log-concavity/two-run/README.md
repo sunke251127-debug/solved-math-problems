@@ -123,7 +123,7 @@ For [any fixed combination](sums-fixed.md), a finite sum of powers gives the eve
 
 ## Weighted compositions
 
-**Source comparison.** The [contemporaneous manuscript submitted by Zhongjia Xie](PRIOR_ART.md#parts) gives the sufficient directions and corresponding equality criterion after shifting each part. The tests outside the slope range, the tail converse and the heterogeneous extension are assessed [separately](../../../CONTRIBUTIONS.md#parts). No publication priority is assigned.
+**Source comparison.** The [contemporaneous manuscript submitted by Zhongjia Xie](PRIOR_ART.md#parts) gives the sufficient directions and corresponding equality criterion after shifting each part. The [slope counterexamples and tail converse](../../../CONTRIBUTIONS.md#parts) are assessed separately. The mixed bound follows from [Efron monotonicity](compositions.md#efron) and gives the finite correction with [the endpoint formulas](avoidance.md#joint-runs). See also [the scope of synchronization](铺砖计数的对数凹性.md#synchronization) and [the saddle-point derivation of the low-column estimates](edge-expansion.md#saddle-comparison). No publication priority is assigned.
 
 The [composition theorem](compositions.md) is independent of the alphabet. For log-concave part weights with interval support, divide the weight of all ordered decompositions of $n$ into $s$ positive parts by $\binom{n-1}{s-1}$. The average is log-concave along every arithmetic progression with step $(u,v)$ in part count and total length, for all such weights, exactly when $v\le u$ for $u>0$. Beyond that range the single weight law $m_i=i$ reverses the inequality at $(u,v),(2u,2v),(3u,3v)$.
 

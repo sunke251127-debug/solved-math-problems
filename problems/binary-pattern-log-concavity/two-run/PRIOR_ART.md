@@ -89,6 +89,19 @@ $$
 - 对最短长度 $d+1$ 的式 (3)，每段先减 $d$。取 $w_i=m_{d+1+i}$，剩余总量是 $n-(d+1)s$，沿比较方向每步减少 $d+1$。对方的 $m+q<t$ 要求正是全部可见权重成等比数列。正中项取等时两端必正，故可用其正端点判别。
 - 由此，段数方向的充分性及相应等号不宜单列为独有结论。仓库还给出越界 $v>u$ 的统一反例、全体尾序列的反向判别、异质因子式 (9) 和从次序到等号的 Lean 证明。前两项的短推理与异质乘积的扩展应分别评价。对方的路径幂、圈幂与耦合应用不属于本仓库的结果。固定段数时 $f^{*s}$ 对形状 $s$ 的负二项参考的比较用同一 $f$，没有证明任意不同的两个相对对数凹输入都成立。
 
+<a name="four-comparisons"></a>
+
+## 异质拆分、禁止命中、铺砖和低列展开
+
+以下按可推出的命题分别判断。既有工具能推出某个步骤时，指出代换。只排除某条证明路径的反例不能证明原创性。
+
+1. **[异质拆分](../../../CONTRIBUTIONS.zh-CN.md#heterogeneous)。** 对 $m,g_1,\ldots,g_s$ 给出的独立段长，合并第零段与另一段的权重比之和坐标逐个非增。给定总长 $t$ 时，其均值为 $(t-s)H(t)/B(t)$。[离散 Efron 单调性](https://arxiv.org/pdf/1404.5886#page=27)再加一对坐标交换，即得[式 (9)，含零项处理与倒转次序的反例](compositions.md#efron)。这一推导只用 Efron（1965）和有限求和，不需要判断同期稿与本项目的先后。
+2. **[禁止命中](../../../CONTRIBUTIONS.zh-CN.md#avoidance)。** [Inoue 与 Aki 的式 (2.8)](https://www.ism.ac.jp/editsec/aism/pdf/057_2_0353.pdf#page=5)以两个阈值生成游程统计。[移分割点、补首尾](avoidance.md#joint-runs)得到四种边界，有限因子来自第 36 项。II 型首列需要单独的 $p/(p+1)$。给定这些前提，严格性、锐性及截断常数都是短推论。两项均保留原有 Lean 证明，新增的文献推导只作解析证明。
+3. **[铺砖](../../../CONTRIBUTIONS.zh-CN.md#tiles)。** [Gross 等的定理 2.3、2.4、2.8](https://arxiv.org/pdf/1407.6325#page=7)提供同步序列的加权和、卷积与交换因子的规则。$p=2$ 可逐因子应用。$p\ge3$ 时[指定因子的一条同步小行列式为负](铺砖计数的对数凹性.md#synchronization)。合并后的三格、四格不等式与斜率、插入余量分别有整数证书。前十列是一般行定理的特例，单列的是证书方法。
+4. **[阶乘失效数](../../../CONTRIBUTIONS.zh-CN.md#edge-laws)。** [原二进制串的式 (9)](https://github.com/FlareZ123/sniper/blob/8dd85ec1696a6860856434f0ff2d1d095d57f20c/problems/erz-big-descents/im-results/exceptional-eventual-lc-agent4.md)估计未加权的对数曲率。阶乘化后要再减 $\log(1+1/k)$。在 $k$ 与 $\log n$ 同阶时，原式给出的误差尺度 $k^{-2}$ 大于临界处要分辨的 $1/n$。[De Angelis 的命题 1](https://vdeangel.xula.edu/Publications/asy.pdf#page=6)提供统一的积分余项。[复参数缩放及相邻差分](edge-expansion.md#saddle-comparison)能从中得到所需精度，第二项的影响用精确系数保留。具体根的导数、多模式的显式符号判据以及与全长单次变号结合得到的临界长度是这里另行比较的内容。由几何增长反演得到对数计数的步骤很短。
+
+截至本次核查，在可核对的资料中尚未发现与第 3、4 项所标具体增量同等的结论。[无法取得的旧稿](#rays)仍是限制。补查没有给出任何命题或证明的优先权认定。
+
 <a name="scope"></a>
 
 ## 查新范围和可复核性
@@ -101,7 +114,8 @@ $$
 | 变长和多模式 | capped runs, nested patterns, joint run counts, symbol periodicity, local limits, adjacent coefficients, variable pattern length, switch points, finite minimizers |
 | 独立计分与临界值 | binomial convolution of Fibonacci and Lucas sequences, odd/even sections, saddle point, coefficient ratios, convolution powers, heterogeneous summands, variance comparison |
 | 一般卷积 | LC-positivity, shifted Pascal, Lorentzian symbols, factorial powers, discrete localization, Bessel reference, log-affine multipliers, conditional monotonicity, discrete curvature, Bakry–Émery |
-| 有序拆分 | weighted compositions, normalized convolution powers, weak compositions, generalized Pascal triangles, number of parts, renewal counts, negative binomial |
+| 有序拆分 | weighted compositions, normalized convolution powers, weak compositions, generalized Pascal triangles, number of parts, renewal counts, likelihood ratio order, Efron conditional monotonicity, negative binomial |
+| 禁止命中、铺砖与低列 | joint run distributions, initial run, bounded runs, synchronized log-concave sequences, ratio-dominance, partial synchronicity, small-index coefficients of large powers, uniform saddle-point expansion, factorial log-concavity |
 
 上列主要文献以正文编号为准。早期笔记另有背景链接。对只读到摘要、出版信息或局部页的材料，只用来定位背景，特别是 Hwang 的局部大偏差论文及 Johnson、Marijuán、Pisonero 的两篇谱论文，不以未核对的部分作排除依据。E 的判断只涉及表中窄命题，未查全的交叉方向列 F。公开检索会遗漏其他语言、异名、未索引版本、闭源和未公开的稿件。没有依据将下文视为系统综述、穷尽性检索、同行评议或对各外部证明的形式化核验。
 

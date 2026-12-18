@@ -494,15 +494,15 @@ $P\ge j$ 时串长 $n$ 也可用有限表。$P<j$ 时切换只能从右侧聚于
 
 <a name="heterogeneous"></a>
 
-### 36 · 各段权重不同的情形　`D` `F`
+### 36 · 各段权重不同的情形　`B` `C` `D`
 
 设 $H=g_1*\cdots*g_s$，$B=m*H$，$C=m*B$，各段权重对数凹且如第 6 节满足 $g_i\preceq m$，则 $B(n)>0$ 时 $(s+1)(1-H(n)C(n)/B(n)^2)\ge n/(n-s)$。 [证明](problems/binary-pattern-log-concavity/two-run/compositions.md)
 
-**文献对照**　同质比较使用同一因子。似然比序是经典工具。 [OpenAI Codex / Zhongjia Xie 2026 · Thm. 1.1 (1.2)–(1.3)](https://projectdiderot.com/papers/e64818b4-d0d4-4ce1-9f20-d4c0f17a3222) · [Dümbgen & Mösching 2023 · Thm. 13](https://arxiv.org/pdf/2209.07868#page=6)
+**文献对照**　Efron 允许对独立、对数凹、整数区间支撑的变量作条件单调性比较。同期拆分定理使用相同因子。 [Efron 1965 via Saumard & Wellner 2014 · Thm. 6.1, Rem. 6.2](https://arxiv.org/pdf/1404.5886#page=27) · [OpenAI Codex / Zhongjia Xie 2026 · Thm. 1.1, §3.2](https://projectdiderot.com/papers/e64818b4-d0d4-4ce1-9f20-d4c0f17a3222)
 
-**本项判断**　逐个比较被标记因子得到混合估计。一般次序和更新过程理论的覆盖仍待核查。
+**本项判断**　[合并两段](problems/binary-pattern-log-concavity/two-run/compositions.md#efron)的条件期望恰为 $(t-s)H(t)/B(t)$。Efron 单调性与一次配对直接给出式 (9)（B）。从同质情形看，逐段比较是自然推广（C）。原有行列式证明及 Lean 验证另计（D）。
 
-**证明范围**　所列命题已形式化。 [`LengthOrder`](problems/binary-pattern-log-concavity/Lean/Patterns/LengthOrder.lean) · [`LengthMass`](problems/binary-pattern-log-concavity/Lean/Patterns/LengthMass.lean) · [`LengthPower`](problems/binary-pattern-log-concavity/Lean/Patterns/LengthPower.lean)
+**证明范围**　Lean 已证式 (9)。新增条件期望证明及倒转次序的反例为解析推导。 [`LengthOrder`](problems/binary-pattern-log-concavity/Lean/Patterns/LengthOrder.lean) · [`LengthMass`](problems/binary-pattern-log-concavity/Lean/Patterns/LengthMass.lean) · [`LengthPower`](problems/binary-pattern-log-concavity/Lean/Patterns/LengthPower.lean)
 
 <a name="section-pairs"></a>
 
@@ -546,15 +546,15 @@ $P\le p\le Q,\ l\le z\le u\le1$ 时每个方向只需一至两个参数点。$l=
 
 <a name="avoidance"></a>
 
-### 40 · 禁止命中及有限修正　`C` `D` `F`
+### 40 · 禁止命中及有限修正　`B` `D`
 
-$z=0$ 时，$R_k\le\frac{s}{s+1}\frac{C_{r-1}C_{r+1}}{C_r^2}\frac{t-s-1}{t-s}$，其中 $r=k+\rho,s=k+d,t=n+1-\epsilon$。方向 IV 的截断常数为 $Q_K$，其余为 1。 [证明](problems/binary-pattern-log-concavity/two-run/avoidance.md) · [2](problems/binary-pattern-log-concavity/two-run/compositions.md)
+$z=0$ 时，$R_k\le\frac{s}{s+1}\frac{C_{r-1}C_{r+1}}{C_r^2}\frac{t-s-1}{t-s}$，其中 $r=k+\rho,s=k+d,t=n+1-\epsilon$。按 $k+1$ 缩放时，方向 IV 的截断常数为 $(K+1)/(K+2)$，其余为 1。 [证明](problems/binary-pattern-log-concavity/two-run/avoidance.md) · [2](problems/binary-pattern-log-concavity/two-run/compositions.md)
 
-**文献对照**　有限长度因子与归一化拆分幂的因子相关。 [Inoue & Aki 2005 · 2.2, 2.3, (2.8)](https://www.ism.ac.jp/editsec/aism/pdf/057_2_0353.pdf#page=4) · [OpenAI Codex / Zhongjia Xie 2026 · Thm. 1.1 (1.2)–(1.3)](https://projectdiderot.com/papers/e64818b4-d0d4-4ce1-9f20-d4c0f17a3222)
+**文献对照**　取 Type II 阈值 $1,p+1$ 和标记 $u,0$ 得自由边界的游程计数。 [Inoue & Aki 2005 · Props. 2.2–2.3, (2.7)–(2.8)](https://www.ism.ac.jp/editsec/aism/pdf/057_2_0353.pdf#page=5) · [Saumard & Wellner 2014 · Thm. 6.1, Rem. 6.2](https://arxiv.org/pdf/1404.5886#page=27)
 
-**本项判断**　需明确处理支撑和边界权重，包括方向 II 首列。完整边界恒等式的先例尚待确认。
+**本项判断**　[首尾拆分](problems/binary-pattern-log-concavity/two-run/avoidance.md#joint-runs)给出四行。有限因子由[第 36 项](#heterogeneous)直接推出，II 型首列还用 $M_i\le pY_i/(p+1)$。固定列极限给出锐性（B）。原游程论文给出计数工具，未将该不等式列为定理。
 
-**证明范围**　所列命题已形式化。 [`AvoidLiteral`](problems/binary-pattern-log-concavity/Lean/Patterns/AvoidLiteral.lean) · [`AvoidBridge`](problems/binary-pattern-log-concavity/Lean/Patterns/AvoidBridge.lean) · [`AvoidFormula`](problems/binary-pattern-log-concavity/Lean/Patterns/AvoidFormula.lean) · [`AvoidOptimal`](problems/binary-pattern-log-concavity/Lean/Patterns/AvoidOptimal.lean)
+**证明范围**　四种字面串的原有证明均已形式化（D）。新增的文献换元为解析推导。 [`AvoidLiteral`](problems/binary-pattern-log-concavity/Lean/Patterns/AvoidLiteral.lean) · [`AvoidBridge`](problems/binary-pattern-log-concavity/Lean/Patterns/AvoidBridge.lean) · [`AvoidFormula`](problems/binary-pattern-log-concavity/Lean/Patterns/AvoidFormula.lean) · [`AvoidOptimal`](problems/binary-pattern-log-concavity/Lean/Patterns/AvoidOptimal.lean)
 
 <a name="short-pairs"></a>
 
@@ -666,15 +666,15 @@ $p=1$、$K$ 充分大、目标为零时，普通严格性首先在唯一中心�
 
 <a name="tiles"></a>
 
-### 50 · 铺砖不等式与整数证书　`C` `D` `F`
+### 50 · 铺砖不等式与整数证书　`A` `B` `C` `D` `E`
 
 方向 I 无权证明中 $p\ge2$ 时，按铺砖记号 $G_j=H_j+LH_{j-1}$ 在 $j\ge1$ 时系数于 $[2j-1,\infty)$ 对数凹。小列证书覆盖 $1\le k\le10$。 [证明](problems/binary-pattern-log-concavity/two-run/铺砖计数的对数凹性.md) · [2](problems/binary-pattern-log-concavity/two-run/插入一格砖的统一估计.md) · [3](problems/binary-pattern-log-concavity/two-run/局部斜率证书.md) · [4](problems/binary-pattern-log-concavity/two-run/一般模式的矩阵引理.md) · [5](problems/binary-pattern-log-concavity/two-run/四位模式的矩阵引理.md) · [6](problems/binary-pattern-log-concavity/two-run/前十列的整数证书.md)
 
-**文献对照**　卷积下的次序比较、Fibonacci 根及原矩阵论证都有先例。 [Johnson & Goldschmidt 2006 · Thm. 1.4](https://www.numdam.org/item/10.1051/ps%3A2006008.pdf#page=2) · [Dümbgen & Mösching 2023 · Thm. 13](https://arxiv.org/pdf/2209.07868#page=6) · [Wang & He 2004 · §1](https://www.fq.math.ca/Papers1/42-4/quartwang04_2004.pdf#page=1) · [xzwwwwww/math 2026 · 3.1, 5.1, 6.1, 7.1](https://github.com/xzwwwwww/math/blob/7b1263d66bcf89bcf901f04e88db6afdd5a25b39/%E5%AF%B9%E6%95%B0%E5%87%B9%E7%8C%9C%E6%83%B3/binary_pattern_log_concavity.tex)
+**文献对照**　同步列在共同卷积与非负求和下的封闭性已有明确证明（A）。矩阵与 Fibonacci 根的论证有先例。 [Gross, Mansour, Tucker & Wang 2014/15 · (2.1), Thms. 2.3–2.4](https://arxiv.org/pdf/1407.6325#page=6) · [(2.4), Thm. 2.8](https://arxiv.org/pdf/1407.6325#page=9) · [Johnson & Goldschmidt 2006 · Thm. 1.4](https://www.numdam.org/item/10.1051/ps%3A2006008.pdf#page=2) · [Dümbgen & Mösching 2023 · Thm. 13](https://arxiv.org/pdf/2209.07868#page=6) · [Wang & He 2004 · §1](https://www.fq.math.ca/Papers1/42-4/quartwang04_2004.pdf#page=1) · [xzwwwwww/math 2026 · 3.1, 5.1, 6.1, 7.1](https://github.com/xzwwwwww/math/blob/7b1263d66bcf89bcf901f04e88db6afdd5a25b39/%E5%AF%B9%E6%95%B0%E5%87%B9%E7%8C%9C%E6%83%B3/binary_pattern_log_concavity.tex)
 
-**本项判断**　这些矩阵、插入和局部斜率估计给出这一核的另一证明。各中间不等式的优先性待查。
+**本项判断**　[逐因子比较](problems/binary-pattern-log-concavity/two-run/铺砖计数的对数凹性.md#synchronization)在 $p=2$ 时可直接用定理 2.8（B）。$p\ge3,c>0$ 时，所需行列式等于 $-c\binom p3$。该障碍只排除这条直接路线。矩阵法是已有思路的推广（C）。候选增量限于合并后的三格、四格比较，局部斜率及 $p\ge3,k\ge11,n\ge2k+1$ 时的 $1/3$ 插入界（E）。
 
-**证明范围**　解析证明及整数证书。一般串定理的 Lean 路线不同。
+**证明范围**　解析推导与整数证书（D）。一般串定理另有 Lean 路线。
 
 <a name="section-rows"></a>
 
@@ -866,15 +866,15 @@ $q=4,z=z_4$ 时去掉指定低列后，方向 $i$ 的失效数为 $2d_i\sqrt n+O
 
 <a name="edge-laws"></a>
 
-### 66 · 阶乘失效数　`E` `F`
+### 66 · 阶乘失效数　`B` `C` `D` `E`
 
-单个额外模式在 $0<z\le1$ 时有 $\log n/(2\log R)+O(1)$ 个阶乘失效位置，$R$ 见定理 1。至少两个不同同向额外模式且定理 2 的 $d$ 为正时，存在 $\eta>0$ 使 $4\le s\le\eta n$ 上一致 $G^{(e)}=1+\kappa s/n+O(s(s+1)/n^2)$。 [证明](problems/binary-pattern-log-concavity/two-run/edge-laws.md) · [2](problems/binary-pattern-log-concavity/two-run/edge-expansion.md) · [3](problems/binary-pattern-log-concavity/two-run/triple-phase.md)
+令 $s=k+e$，方向 IV 取 $e=1$，其余取 $e=0$。定理 1 的 $d_r<0$ 时，首个失效长度为 $L_k=\kappa C_r^2/|d_r|+O_{p,z}(k^2)$。单个额外模式在 $0<z\le1$ 时有 $\log n/(2\log R)+O(1)$ 个阶乘失效位置，$R$ 见定理 1。固定 $z\ge0$，至少两个不同同向额外模式且定理 2 的 $d$ 为正时，存在 $\eta>0$ 使 $4\le s\le\eta n$ 上一致 $G^{(e)}=1+\kappa s/n+O(s(s+1)/n^2)$。 [证明](problems/binary-pattern-log-concavity/two-run/edge-laws.md) · [2](problems/binary-pattern-log-concavity/two-run/edge-expansion.md) · [3](problems/binary-pattern-log-concavity/two-run/triple-phase.md)
 
-**文献对照**　固定列首项不给这一致误差。 [FlareZ123/sniper 2026 · Agent 4, Lower edge](https://github.com/FlareZ123/sniper/blob/3d562aaa807a0b89c119c58796b32be65540994b/problems/erz-big-descents/im-results/exceptional-lc-agent4.md#lower-edge) · [FlareZ123/sniper 2026 · Agent 4 (9)](https://github.com/FlareZ123/sniper/blob/8dd85ec1696a6860856434f0ff2d1d095d57f20c/problems/erz-big-descents/im-results/exceptional-eventual-lc-agent4.md) · [Flajolet & Sedgewick 2009 · VIII.8](https://algo.inria.fr/flajolet/Publications/book.pdf#page=603)
+**文献对照**　已有大幂估计允许固定偏移和趋零的鞍点。原二进制行的式 (9) 在 $k$ 为对数量级时给出的对数曲率估计有 $O(k^{-2})$ 的余项界，尚不足以判断阶乘加权后的符号。 [De Angelis 2003 · Prop. 1](https://vdeangel.xula.edu/Publications/asy.pdf#page=6) · [Thms. 2–3](https://vdeangel.xula.edu/Publications/asy.pdf#page=12) · [FlareZ123/sniper 2026 · Agent 4, Lower edge](https://github.com/FlareZ123/sniper/blob/3d562aaa807a0b89c119c58796b32be65540994b/problems/erz-big-descents/im-results/exceptional-lc-agent4.md#lower-edge) ·[FlareZ123/sniper 2026 · Agent 4 (9)](https://github.com/FlareZ123/sniper/blob/8dd85ec1696a6860856434f0ff2d1d095d57f20c/problems/erz-big-descents/im-results/exceptional-eventual-lc-agent4.md) · [Flajolet & Sedgewick 2009 · VIII.8](https://algo.inria.fr/flajolet/Publications/book.pdf#page=603)
 
-**本项判断**　式 (3) 的显式 $\kappa$ 为负时给出线性失效数。底层双极点展开的先例还需广查。
+**本项判断**　[从命题 1 换元](problems/binary-pattern-log-concavity/two-run/edge-expansion.md#saddle-comparison)并保留第二项可另得一致展开（C）。相邻比值递推是另一证明（D）。候选增量是四方向的加权临界长度渐近式与多模式的显式 $\kappa$ 判据（E）。单次变号和几何增长推出对数计数，$\kappa<0$ 推出线性数量（B）。
 
-**证明范围**　解析证明。
+**证明范围**　解析证明与有理数核对。有限检验不证明一致性。
 
 <a name="periodicity"></a>
 

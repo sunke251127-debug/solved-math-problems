@@ -33,6 +33,32 @@ def predicted(pairs, z):
     return F(d+2)-F(2*holes, d)-2*z*h/d**2-2*z*z*int(len(pairs) == 2)/d**3
 
 
+def two_pole_example():
+    """Compare the exact crossing in edge-expansion §5.3 to binomial coefficients."""
+    from math import comb
+
+    def mass(j):
+        return 1 + F(-1, 2)**j
+
+    count = 0
+    for s in range(1, 42):
+        delta = 1 - mass(s-1)*mass(s+1)/mass(s)**2
+        lengths = {s+1, 3*s, s*2**s}
+        if s % 2:
+            root = s + F((2**s-1)**2, 9*2**(s-1))
+            lengths.update((int(root), int(root)+1))
+        for n in lengths:
+            a, b, c = (comb(n, j)*mass(j) for j in (s-1, s, s+1))
+            psi = 1 - (s+1)*a*c/(s*b*b)
+            require(psi == delta + (1-delta)/(n-s+1), "two poles", s, n)
+            if s % 2:
+                require(psi*(root-n) > 0 or psi == 0 == root-n, "exact crossing", s, n)
+            else:
+                require(psi > 0, "even column", s, n)
+            count += 1
+    print(f"Two analytic terms: {count} exact adjacent ratios.")
+
+
 def slopes():
     small = [(i, m-i) for m in range(3, 6) for i in range(1, m)]
     sets = [p for p in combinations(small, 2) if shape(p)[0]]
@@ -134,6 +160,7 @@ def transitions():
 
 
 if __name__ == "__main__":
+    two_pole_example()
     slopes()
     critical()
     transitions()
