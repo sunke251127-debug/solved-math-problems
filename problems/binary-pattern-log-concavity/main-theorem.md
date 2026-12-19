@@ -95,7 +95,9 @@ Elizalde、Rivera Jr. 与 Zhuang 在 2024 年预印本的定理 3.5 给出生成
 
 </details>
 
-[v0.2.0](https://github.com/sunke251127-debug/solved-math-problems/releases/tag/v0.2.0) 记录本项目早期的 $8/9$ 证明。截至 2026 年 12 月 18 日，所核查的公开材料中尚未发现同时覆盖所有有限长度与任意截断的同等严格界。这个判断有[检索限制](two-run/PRIOR_ART.md#scope)。
+[v0.2.0](https://github.com/sunke251127-debug/solved-math-problems/releases/tag/v0.2.0) 记录本项目早期的 $8/9$ 证明。截至 2026 年 12 月 19 日，在已核查的公开资料中尚未发现同时处理所有正奇数列和全部合法有限串长的同等严格下界。见[检索范围及限制](two-run/review.zh-CN.md#scope)。
+
+**固定列与统一证明。** 沿用 FlareZ123 的前向差分方法，把普通差式换成本定理的锐界多项式，[本次整数证书](two-run/review.zh-CN.md#r9)可逐列覆盖 $k=1,3,\ldots,149$ 的所有串长。该检验由本次复核完成。前文的统一估计不依赖这个有限列检验。由奇列估计、偶列界与列极限的分离即得[任意截断下确界及全部逼近序列](../../CONTRIBUTIONS.zh-CN.md#cutoff)。
 
 ## 为什么 $8/9$ 不能再大
 
