@@ -2,7 +2,7 @@
 
 [卷积不等式](convolution.md)给出未截断时可以保留的常数。这里研究另一件事。每条串单独计分，各自允许零分，把分数相加后，只在**总分** $k\ge K$ 的地方比较三个相邻计数。串的数目也可以随 $K$ 改变。
 
-[Fibonacci 二项卷积](https://arxiv.org/pdf/2507.04179#page=8)与[大幂的鞍点估计](https://algo.inria.fr/flajolet/Publications/book.pdf#page=603)提供计算工具。条数不受限制、串长不同及逐串倾斜时的全局优化还要用一致估计。总分 4 的 Lean 反例仅用于区分截断方式。[贡献与文献](../../../CONTRIBUTIONS.zh-CN.md#sums)
+[Fibonacci 二项卷积](https://arxiv.org/pdf/2507.04179#page=8)与[大幂的鞍点估计](https://algo.inria.fr/flajolet/Publications/book.pdf#page=603)提供计算工具。[Bender 与 Richmond 定理 2.1](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v6i1r8/pdf/#page=4)处理指定的多种大幂乘积，要求重数同阶且鞍点在紧集内。共用倾斜点时，方差均值比是按各分量均值加权的平均。全局优化还要处理条数不受限、串长不同、重数占比趋零和相邻项的误差。逐串倾斜另有条件，见[复核第 10 组](review.zh-CN.md#r10)。总分 4 的 Lean 反例仅用于区分截断方式。[贡献与文献](../../../CONTRIBUTIONS.zh-CN.md#sums)
 
 ## 1. Fibonacci 情形
 
