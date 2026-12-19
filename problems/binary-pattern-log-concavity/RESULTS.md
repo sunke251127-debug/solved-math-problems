@@ -2,6 +2,8 @@
 
 [中文首页](../../README.zh-CN.md) · [English](../../README.md) · [中文导读](two-run/overview.zh-CN.md) · [English guide](two-run/README.md) · [Lean 定理与测试](Lean/README.md) · [文献对照](two-run/PRIOR_ART.md)
 
+**第一次阅读**　[用路径图和子集复算一个串](matchings.zh-CN.md) · [English walkthrough](matchings.md) · [双向编码测试](verify_matchings.py) · [从游程求和到有限锐界](main-theorem.md#all-cutoffs)
+
 在末位为 1 的二进制串中，按连续模式的总命中数计分，允许重叠。对计数行 $b$ 的正列 $k\ge1$，写
 
 $$
@@ -172,7 +174,7 @@ $$
 
 | 问题 | 结论 | 验证范围 |
 |---|---|---|
-| 段数每次增加 $u$，总长度增加 $v$ | 对全部权重都对数凹当且仅当 $v\le u$。越界统一取 $m_i=i$ | 完整 Lean。[正向矩形比较](Lean/Patterns/LengthRectangle.lean)，非负步长 [`Patterns.Length.directions_iff`](Lean/Patterns/LengthDirection.lean) |
+| 段数每次增加 $u\ge1$，总长改变整数 $v$，允许减少 | 三个位置均合法时，对全部支撑无空档的对数凹段长权重，平均权重保持对数凹当且仅当 $v\le u$。越界统一取 $m_i=i$ | 完整 Lean。[正向矩形比较](Lean/Patterns/LengthRectangle.lean)，非负步长 [`Patterns.Length.directions_iff`](Lean/Patterns/LengthDirection.lean) |
 | 按段数的最佳参照数及等号 | 每段至少长 $d+1$，参照数为 $\binom{n-ds-1}{s-1}$。正中项取等号要求可见的权重成等比数列 | 完整 Lean。[`Patterns.Length.Kernel.minimum_ultra`](Lean/Patterns/LengthMinimum.lean) 和 [`Patterns.Length.Kernel.minimum_equality_iff`](Lean/Patterns/LengthSharp.lean) |
 | 反向判别 | 每个尾序列均满足段数超对数凹性且支撑无空档，等价于原段长权重对数凹且支撑无空档 | 完整 Lean。[`Patterns.Length.kernel_iff_tails`](Lean/Patterns/LengthCharacter.lean) |
 

@@ -102,6 +102,25 @@ def check_translations(english, chinese):
     print(f"{len(en)} bilingual contributions checked, including references and formulas.")
 
 
+def check_examples(repo, base):
+    """Compare the mathematics of the bilingual front tables and worked example."""
+    def extract(suffix):
+        home = (repo / f"README{suffix}.md").read_text(encoding="utf-8")
+        top, end, _ = home.partition('<a name="comparisons">')
+        rows = [sorted(re.findall(r"\$([^$]+)\$", line))
+                for line in top.splitlines() if line.startswith("| [")]
+        if not end or not rows:
+            raise ValueError(f"Missing results table or comparisons anchor in README{suffix}.md")
+        example = (base / f"matchings{suffix}.md").read_text(encoding="utf-8")
+        formulas = sorted(re.findall(r"\$\$([^$]+)\$\$|\$([^$\n]+)\$", example))
+        return rows, formulas
+
+    en, zh = extract(""), extract(".zh-CN")
+    if en != zh:
+        raise ValueError("Check bilingual formulas in the results tables or matching example")
+    print(f"{len(en[0])} bilingual result rows and the path matching example checked.")
+
+
 def main():
     base = Path(__file__).resolve().parents[1]
     repo = base.parents[1]
@@ -112,6 +131,7 @@ def main():
     audited = set(re.findall(r"^#print axioms (\S+)", audit, re.M))
     registers = repo / "CONTRIBUTIONS.md", repo / "CONTRIBUTIONS.zh-CN.md"
     check_translations(*registers)
+    check_examples(repo, base)
     pages = {index, guide, *registers, repo / "README.md", repo / "README.zh-CN.md",
              *base.glob("*.md"), *(base / "paper").glob("*.md"), *(base / "two-run").rglob("*.md")}
     tests = set()

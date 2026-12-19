@@ -9,7 +9,8 @@ if __name__ == "__main__":
     if sys.version_info < (3, 10):
         raise SystemExit("Use Python 3.10 or newer.")
     folder = Path(__file__).resolve().parent
-    for script in ("check_index.py", "verify_transition.py", "exact_transition.py", "verify_kernel.py",
+    for script in ("check_index.py", "../verify_matchings.py",
+                   "verify_transition.py", "exact_transition.py", "verify_kernel.py",
                    "verify_weighted_transition.py", "verify_families.py", "verify_weighted_three.py",
                    "verify_switches.py", "verify_switch_finite.py",
                    "verify_row_profile.py", "verify_row_degree.py",
