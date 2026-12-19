@@ -1,5 +1,7 @@
 # Sharp log-concavity bounds by tiling recursion
 
+**Proof attribution.** This is a refinement of the [FlareZ123/sniper recursion, §§1–4](https://github.com/FlareZ123/sniper/blob/76f7a25d8d44fad282408a9b6483424069c1fff0/problems/erz-big-descents/im-results/exceptional-lc-tiling-agent14.md). [xzwwwwww/math (2026), Theorem 1.1](https://github.com/xzwwwwww/math/blob/7b1263d66bcf89bcf901f04e88db6afdd5a25b39/%E5%AF%B9%E6%95%B0%E5%87%B9%E7%8C%9C%E6%83%B3/binary_pattern_log_concavity.tex) also proves ordinary strictness. Retaining the Newton factor explains the even case. The odd estimates below treat the two stated cutoffs. See [the general proof](proof.en.md) and [the comparison](../../CONTRIBUTIONS.md#fibonacci).
+
 Let $b_{n,k}$ count length-$n$ binary words ending in $1$ with $k$ occurrences of $10$ and $011$ in total, allowing overlaps. Write $d_n=\lfloor(2n-2)/3\rfloor$. For $1\le k\le d_n$ put
 
 $$

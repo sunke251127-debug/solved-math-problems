@@ -4,6 +4,8 @@
 
 **Abstract.** Count overlapping occurrences of a base transition and a three-letter two-run pattern in binary words ending in 1. Give each extra hit weight $z>0$. For every sufficiently large score cutoff $K$, we determine the exact interval of weights for which ordinary strict log-concavity holds at **all** lengths and scores $k\ge K$. At its upper endpoint exactly one center ties. It is within one column of $K$, at excess 7 or 20 depending on the two initial bits. The two slopes are algebraic. The proof uses a sharp three-step inequality for the coefficients of $\exp(at+t^2)$ and a linear modification of them. Lean proves both three-step inequalities, their unique critical indices and the simplicity of the roots. The finite-length passage uses a uniform analytic argument.
 
+[Compound Poisson theory](https://arxiv.org/pdf/0912.0581#page=19) treats ordinary adjacent coefficients. The step-three inequality, the boundary modification and the transfer back to finite words are separate issues. [Source comparison](../../../CONTRIBUTIONS.md#hermite)
+
 ## 1. 从所有有限串里找第一处失效
 
 采用[正权重篇](positive-pairs.md)的四种方向，取 $p=1$。二进制串长 $n$，末位为 1。每次命中基本模式或额外模式都使分数加一，额外模式每命中一次还给整串权重乘 $z$，命中可重叠。记总权重为 $b_{n,k}$。额外模式写成两段，每段长度为正，合计为 3。

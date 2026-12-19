@@ -35,7 +35,7 @@ $$
 \inf G_k=\min(g_K,g_{K+1}),\qquad
 \inf\widehat G_k=\min(\gamma_K,\gamma_{K+1}).
 $$
-有限串长从不取等。固定一个给出较小值的列，令 $n\to\infty$ 即趋于下确界。极限与截断归约沿用[原有证明](../Lean/Patterns/WeightedFamily.lean)。新证明补齐所有实权重上的有限严格界。
+有限串长从不取等。固定一个给出较小值的列，令 $n\to\infty$ 即趋于下确界。极限与截断归约沿用[原有证明](../Lean/Patterns/WeightedFamily.lean)。新证明补齐区间 $0\le z\le1$ 内的实权重上的有限严格界。
 
 [有限长度的加强界](switches-finite.md)在 $r\ge9$ 时将次数缩放的下界提高 $(s-4)/(n-\lceil r/2\rceil-s+1)$，并给出 IV 型的五个首次换列长度。
 

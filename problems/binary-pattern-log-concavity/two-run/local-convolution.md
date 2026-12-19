@@ -1,5 +1,7 @@
 # A local convolution inequality with both adjacent rows
 
+**Comparison and applications.** [Wang–Yeh, Theorem 3.10](https://arxiv.org/pdf/math/0504164v7#page=12) and the [Brändén–Huh operator theorem](https://arxiv.org/pdf/1902.03719v8#page=22) give tools for scalar comparisons. Substituting constants in a scalar bound loses the split averages in (4). A [separate calculation](local-comparison.md) gives a harmonic strengthening by reweighting the prefix identity, with a second proof using two three-row symbols. The strengthening is analytic. The original (4) and [two proofs of the full-support application to Johnson's question](johnson.md) have Lean proofs. [Scope of the comparison](../../../CONTRIBUTIONS.md#local)
+
 The [coefficientwise theorem](convolution.md) transports the same lower bound through a convolution. Here the inputs may have **different bounds in every column**. The conclusion uses the distributions of the splits of the totals immediately below and above the tested column. It also gives a [two-sided theorem for finite rows and fractional binomial weights](power-convolution.md).
 
 ## 1. A form using only the upper row

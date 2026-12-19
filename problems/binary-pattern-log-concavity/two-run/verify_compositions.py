@@ -108,8 +108,46 @@ def test_mixed():
                 c = convolution(m, b, 16)
                 for n in range(1, 17):
                     assert 3 * (n-2) * a[n] * c[n] <= 2 * (n-3) * b[n]**2
+                    assert (n-2)*a[n]*b[n-1] <= (n-3)*a[n-1]*b[n]
                     count += b[n] > 0
     print(f"Products of two possibly different factors: {count:,} positive centers.")
+
+
+def test_merge_identity():
+    """Check the conditional expectation in §6.1 by enumerating marked parts."""
+    from fractions import Fraction
+    from math import prod
+
+    n = 9
+    m = [0] + [i*i for i in range(1, n+1)]
+    weights = [[0] + [i**d for i in range(1, n+1)] for d in (0, 1, 2)]
+    checks = 0
+    for s in (1, 2, 3):
+        gs = weights[:s]
+        h = [1] + [0]*n
+        for g in gs:
+            h = convolution(h, g, n)
+        b = convolution(m, h, n)
+        total = [Fraction(0)]*(n+1)
+        for x in product(range(1, n+1), repeat=s+1):
+            t = sum(x)
+            if t > n:
+                continue
+            mass = m[x[0]] * prod(g[i] for g, i in zip(gs, x[1:]))
+            phi = sum(Fraction(g[x[0]+i], m[x[0]]*g[i]) for g, i in zip(gs, x[1:]))
+            total[t] += mass * phi
+        for t in range(s+1, n+1):
+            assert total[t] == (t-s)*h[t]
+            assert total[t]*b[t-1] <= total[t-1]*b[t]
+            checks += 1
+
+    # Reversing the assumed order need not work, already for s=1, n=3.
+    g, m = [0, 1, 2, 4], [0, 1, 1, 1]
+    assert lc(g[1:]) and lc(m[1:]) and precedes(m, g)
+    b = convolution(m, g, 3)
+    c = convolution(m, b, 3)
+    assert 2*(1 - Fraction(g[3]*c[3], b[3]**2)) == Fraction(10, 9) < Fraction(3, 2)
+    print(f"Merge identity: {checks} conditional comparisons and one reversed-order failure.")
 
 
 def test_directions():
@@ -143,4 +181,5 @@ if __name__ == "__main__":
     test_tails()
     test_triangle()
     test_mixed()
+    test_merge_identity()
     test_directions()

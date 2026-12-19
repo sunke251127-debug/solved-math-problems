@@ -25,6 +25,24 @@ def row(base, start, p, top):
     return columns
 
 
+def joint_runs(base, start, p, top):
+    """Expand T=x/(1-x(1+uU)) and then attach a possible initial zero run."""
+    core = [[0]*(top//2 + 2) for _ in range(top+1)]
+    core[1][0] = 1
+    for n in range(2, top+1):
+        core[n] = core[n-1].copy()
+        for i in range(1, min(p, n-2)+1):
+            for k, v in enumerate(core[n-i-1][:-1]):
+                core[n][k+1] += v
+    out = [line.copy() for line in core]
+    for n in range(1, top+1):
+        limit = n-1 if start else min(p, n-1)
+        for i in range(1, limit+1):
+            for k, v in enumerate(core[n-i][:-1]):
+                out[n][k + (1-base)] += v
+    return out
+
+
 def check_rows():
     comparisons = centers = sharp = 0
     for base, start in product((0, 1), repeat=2):
@@ -33,6 +51,7 @@ def check_rows():
         offset = int(base != start)
         for p in range(1, 10):
             mat = row(base, start, p, 81)
+            runs = joint_runs(base, start, p, 80)
 
             def mass(j):
                 return 1 if j == 0 else (p+offset)*p**(j-1)
@@ -40,6 +59,7 @@ def check_rows():
             for n in range(1, 81):
                 t = n + 1 - offset
                 values = [col[t] for col in mat]
+                assert values == runs[n], (base, start, p, n)
                 for k, b in enumerate(values):
                     assert (b > 0) == (n >= 2*k+base)
                     if not b or not k:

@@ -8,6 +8,10 @@ $G>0$ 表示普通严格对数凹，$G>1$ 表示 $k!\,b_{n,k}$ 严格对数凹�
 
 [中文首页](../../../README.zh-CN.md) · [研究结果与证明索引](../RESULTS.md) · [Lean 定理与测试](../Lean/README.md) · [文献与贡献边界](PRIOR_ART.md)
 
+[**逐项贡献对照**](../../../CONTRIBUTIONS.zh-CN.md) · [检索范围](PRIOR_ART.md#scope) · [更正记录](PRIOR_ART.md#correction)
+
+本页按问题查找证明。[原模式的固定列首项](https://github.com/FlareZ123/sniper/blob/3d562aaa807a0b89c119c58796b32be65540994b/problems/erz-big-descents/im-results/exceptional-lc-agent4.md#lower-edge)给出 Fibonacci 候选值。额外估计是每个有限长度的奇数列严格界。跨模式问题中，[第三列展开](PRIOR_ART.md#critical)迫使四次式出现。主要充分性论证还控制其他列、全部方向和无上限的模式长度。[跨长度结果逐项对照](../../../CONTRIBUTIONS.zh-CN.md#section-joint)
+
 ## 核心定理
 
 | 问题 | 答案 | 证明 |
@@ -24,6 +28,7 @@ $G>0$ 表示普通严格对数凹，$G>1$ 表示 $k!\,b_{n,k}$ 严格对数凹�
 | 原题在任意截断下的最优常数 | 首个保留奇数为 $j$ 时，答案为 $1-j/F_{j+3}^2$ | [解析证明](../main-theorem.md#all-cutoffs) · [Lean](../Lean/Patterns/CutoffOptimal.lean) |
 | 额外模式长至少三、$0\le z\le1$ | 四种方向的跨串长最优常数都只需比较第 $K,K+1$ 列的极限 | [四方向公式](uniform.md) · [Lean](../Lean/Patterns/StripFamily.lean) |
 | 卷积何时保留幂次归一化后的对数凹性 | 两端阶乘幂的可行范围恰为 $[0,1]^2$ | [证明](power-convolution.md) · [Lean](../Lean/Patterns/ConvPowerSharp.lean) |
+| Johnson 后向比猜想，全支撑 | [局部卷积与离散单调性的两种证明](johnson.md)。后向比一阶差的下界按 $(1/c+1/d)^{-1}$ 合并 | [两份 Lean 证明](../Lean/Patterns/ConvJohnson.lean) |
 | 何时有限位置能低于所有列极限 | 固定正权重、截断充分大时，允许这种情形的最短额外模式长为 16 | [极限函数的 Lean 分界](../Lean/Patterns/DensitySharp.lean) · [有限位置的解析证明](density.md) |
 | 目标 $0\le\eta<1$ 时允许哪些正权重 | 方向和额外长度固定、截断充分大时，可行权重恰为一个开区间 | [解析证明](activity.md) · [独立核对](verify_activity.py) |
 
@@ -77,7 +82,7 @@ G_{n,k}>g_k=\frac{k+1}{s+1}\left(1+\frac{s\,d_r}{C_r^2}\right),
 $$
 有限位置不取等。原始的 $10,011$ 对应 $p=z=1$，从而在第一个不小于 $K$ 的奇数 $j$ 得到 $1-j/F_{j+3}^2$。在第三行，下确界为零仍允许所有有限位置都严格对数凹。
 
-**两个模式的全长定理。** [统一证明](uniform.md)将任意模式长度、四种方向、所有实权重与任意正截断合在一起。[Lean 定理](../Lean/Patterns/StripFamily.lean)直接从逐字匹配开始，证明每个正计数位置都有
+**两个模式的全长定理。** [统一证明](uniform.md)将任意模式长度、四种方向、区间 $0\le z\le1$ 内的实权重与任意正截断合在一起。[Lean 定理](../Lean/Patterns/StripFamily.lean)直接从逐字匹配开始，证明每个正计数位置都有
 $$
 C_r^2(s+1)b_{n,k-1}b_{n,k+1}<sC_{r-1}C_{r+1}b_{n,k}^2.
 $$
@@ -169,6 +174,8 @@ $$
 
 ## 4. 多条串分别计分再相加
 
+**卷积及参考。** [Liu 引理 A.1](https://arxiv.org/pdf/2610.06338v1#page=49)已含等指数充分性。分开取幂可调整两个坐标因子得到。注意区分 [Wang–Yeh 端点、实偏移、标量与逐系数结论](convolution-prior.md)的假设。[局部不等式](local-convolution.md)给出 [Johnson 在全支撑下的调和界](johnson.md)，也可由离散 Efron 单调性直接推出。两种推导均已形式化。[局部式的调和平均加强](local-comparison.md)有两份解析证明。[区间局部化及 Turán 递推](PRIOR_ART.md#references)为已有工具。去掉区间端点并匹配 Bessel 参数，回答了 Yu 问题的特定情形。
+
 只在每条串内部计分，各自长度、类型都可以不同。写 $R_k=b_{k-1}b_{k+1}/b_k^2$。[逐系数卷积定理](convolution.md)及其 [Lean 证明](convolution-lean.md)给出一条合并法则。若各分量在正支撑上满足 $(k+s_i+1)(1-R_k)\ge c$，其中 $s_i\ge0$，$0\le c\le1$，那么独立和仍满足同一不等式，偏移变为 $\sum s_i$。把每项不等式的差除以中项平方前的系数，则独立和的余量至少为各分量余量的卷积。例如先删掉每条 Fibonacci 串的零分，再把 $m$ 条串相加，总分 $k\ge m+1$ 时有 $G>61/64$。
 
 如果知道每条串各列的相邻比值，[局部卷积定理](local-convolution.md)还能使用上下两列各自的拆分概率。比如两条长度都是 400 的 Fibonacci 串，在总分 3 处可保证 $G>0.99135976$，实际为 $0.9914494500\ldots$。这个证明也给出一条适用于任意有限非负行的[双端定理](power-convolution.md)。对区间支撑，乘以 $(i!)^\alpha((M-i)!)^\beta$ 后的对数凹性对所有输入都能在卷积下保留，恰好要求 $(\alpha,\beta)\in[0,1]^2$。这里 $M$ 为容量，等幂时相当于除以 $\binom Mi^\alpha$。
@@ -202,6 +209,8 @@ $$
 4. 中间列通过后，仍需补两端和所有较短的行。不能用有限样本代替这一步。
 
 ### 把总长度也当作变量
+
+**文献对照。** [Zhongjia Xie 提交的同期公开稿](PRIOR_ART.md#parts)在平移每一段后给出充分方向及相应等号条件。[越界反例与尾序列逆向](../../../CONTRIBUTIONS.zh-CN.md#parts)另列。异质有限界可由 [Efron 单调性](compositions.md#efron)推出，结合[边界公式](avoidance.md#joint-runs)给出禁止命中的有限修正。另见[同步定理的适用范围](铺砖计数的对数凹性.md#synchronization)和[低列估计的鞍点推导](edge-expansion.md#saddle-comparison)。未判定发表优先权。
 
 [加权有序拆分](compositions.md)给出一个适用于多种边界条件的工具。把 $n$ 拆成 $s$ 个正整数，分别赋权再相乘。每段的长度权重对数凹且支撑无空档时，全部拆分的平均权重 $A_s(n)$ 满足
 

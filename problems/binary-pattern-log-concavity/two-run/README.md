@@ -2,6 +2,10 @@
 
 [Repository home](../../../README.md) · [中文导读](overview.zh-CN.md) · [Results index](../RESULTS.md) · [Lean theorems and tests](../Lean/README.md) · [Prior work](PRIOR_ART.md)
 
+[**Contribution register**](../../../CONTRIBUTIONS.md) · [Scope of the search](PRIOR_ART.md#scope) · [Corrections](PRIOR_ART.md#correction)
+
+Use this page to find proofs. The [original fixed-column term](https://github.com/FlareZ123/sniper/blob/3d562aaa807a0b89c119c58796b32be65540994b/problems/erz-big-descents/im-results/exceptional-lc-agent4.md#lower-edge) gives the Fibonacci candidates. The extra ingredient is the strict odd-column bound at every finite length. In the joint problem [expanding column three](PRIOR_ART.md#critical) forces the quartic. The main sufficiency argument controls the other columns, all orientations and arbitrarily long patterns as well. [Review of the joint results](../../../CONTRIBUTIONS.md#section-joint)
+
 ## Main results
 
 | Question | Theorem | Proof status |
@@ -18,6 +22,7 @@
 | Which column gives the sharp Fibonacci bound? | [The first retained odd column](../proof.en.md#all-cutoffs) for every positive cutoff. | [Lean](../Lean/Patterns/CutoffOptimal.lean) |
 | How many columns suffice for a pair of weighted patterns? | [Two](uniform.md) for the infimum over all lengths, in all four orientations with $0\le z\le1$. | [Lean](../Lean/Patterns/StripFamily.lean) |
 | Which normalizations are closed under convolution? | [Exactly the square](power-convolution.md) $[0,1]^2$ for two independent factorial exponents. | [Lean](../Lean/Patterns/ConvPowerSharp.lean) |
+| Johnson’s backward ratios on full support | [The local and monotonicity proofs](johnson.md) combine positive increment bounds as $(1/c+1/d)^{-1}$. | [Both in Lean](../Lean/Patterns/ConvJohnson.lean) |
 | Can a finite length beat every column limit? | [Yes, starting at extra length 16](density.md) for suitable fixed weights and all sufficiently large cutoffs. | [Lean for the limiting profile](../Lean/Patterns/DensitySharp.lean), analysis for finite lengths |
 | How large a weight preserves a given gap? | [Three regimes](activity.md) for fixed lengths, fixed targets in $[0,1)$ and large cutoffs. | Analysis and [finite checks](verify_activity.py) |
 
@@ -108,6 +113,8 @@ For [any fixed combination](sums-fixed.md), a finite sum of powers gives the eve
 
 ### Further convolution results
 
+**Convolution and references.** [Liu's Lemma A.1](https://arxiv.org/pdf/2610.06338v1#page=49) includes diagonal sufficiency. Separate powers adapt the two coordinate factors. For the [Wang–Yeh endpoint, real offsets and scalar versus coefficientwise claims](convolution-prior.md), the hypotheses differ. The [local inequality](local-convolution.md) gives [Johnson's harmonic bound](johnson.md) on full support, also a consequence of discrete Efron monotonicity. Both deductions are formalized. A [harmonic refinement of the local inequality](local-comparison.md) has two analytic proofs. [Interval localization and the Turán recurrence](PRIOR_ART.md#references) are existing ingredients. Removing interval endpoints and matching the Bessel parameters address specific cases of Yu's question.
+
 **Two elementary counts.** On separate words ending in 1, choose one of $01,10$ per word and add the scores. With cutoff 1 the sharp constants for $01+01,01+10,10+10$ are $4/3,5/4,6/5$. In the mixed case the length ratio tends to $1/\sqrt5$ with the $01$ word shorter. For any cutoff $K$, the first retained column gives the infimum. The constants rise strictly to 2. The [proof and formulas](parity.md) include [all minimizing sequences](../Lean/Patterns/ParityRigidity.lean) and [first-order asymptotics](../Lean/Patterns/ParityRate.lean).
 
 **Relative log-concavity.** Given finite positive references $F,G$, suppose their forward and backward adjacent ratios are convex, with a zero at the outside endpoint. For each score, the [single-parameter test](tilts.md) gives the exact worst adjacent ratio over all inputs log-concave relative to these references. It suffices to tilt $F_i$ by $t^i$ on its entire interval, for $t>0$, and use $G$ unchanged. Inputs in the original problem may be supported on any subinterval. For output reference $F*G$, preservation forces $(F(X)/F_0)^n=(G(X)/G_0)^m$ at capacities $m,n$, even without convexity of the reference ratios. [Lean criterion](../Lean/Patterns/TiltCriterion.lean) · [power obstruction](../Lean/Patterns/TiltPowers.lean) · [prior work](PRIOR_ART.md).
@@ -115,6 +122,8 @@ For [any fixed combination](sums-fixed.md), a finite sum of powers gives the eve
 **Infinite references.** A [finite completion argument](bessel.md) extends the one-parameter test to positive sequences on the nonnegative integers. For the discrete Bessel weights $u_i=t^i/(i!(a)_i)$ and $v_i=s^i/(i!(b)_i)$, closure relative to $u*v$ holds for all relative log-concave inputs exactly when $a=b\ge3/2$ and $t=s$. Below the threshold with equal references, the second column already fails for a prescribed tilt. Poisson references allow different scales. [Lean classification](../Lean/Patterns/BesselMixed.lean) · [Bessel form](../Lean/Patterns/BesselPair.lean).
 
 ## Weighted compositions
+
+**Source comparison.** The [contemporaneous manuscript submitted by Zhongjia Xie](PRIOR_ART.md#parts) gives the sufficient directions and corresponding equality criterion after shifting each part. The [slope counterexamples and tail converse](../../../CONTRIBUTIONS.md#parts) are assessed separately. The mixed bound follows from [Efron monotonicity](compositions.md#efron) and gives the finite correction with [the endpoint formulas](avoidance.md#joint-runs). See also [the scope of synchronization](铺砖计数的对数凹性.md#synchronization) and [the saddle-point derivation of the low-column estimates](edge-expansion.md#saddle-comparison). No publication priority is assigned.
 
 The [composition theorem](compositions.md) is independent of the alphabet. For log-concave part weights with interval support, divide the weight of all ordered decompositions of $n$ into $s$ positive parts by $\binom{n-1}{s-1}$. The average is log-concave along every arithmetic progression with step $(u,v)$ in part count and total length, for all such weights, exactly when $v\le u$ for $u>0$. Beyond that range the single weight law $m_i=i$ reverses the inequality at $(u,v),(2u,2v),(3u,3v)$.
 

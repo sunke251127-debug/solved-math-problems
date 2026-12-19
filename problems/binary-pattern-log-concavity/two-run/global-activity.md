@@ -4,6 +4,8 @@
 
 **A uniform envelope on the entire activity axis.** For every minimum extra length and every positive score cutoff, finitely many patterns and scores suffice for all nonnegative weights at once. All but one column also require only finitely many word lengths. Even in that column, arbitrarily large minimizing lengths can accumulate at only one weight, from only one side. The candidate weight is algebraic and can be determined without the finite minimization.
 
+**比较范围。** [给定代数输入的算法](envelope-effective.md)与这里对无上界权重的一致有限性有不同量词。定理 B 只限制聚点的位置和方向。实际出现无穷切换的参数见[第三列实例](envelope-steps.md)。[命题、来源与验证范围](../../../CONTRIBUTIONS.zh-CN.md#global)
+
 ## 1. 全局定理
 
 取[四个方向](envelope.md)，额外模式长度 $p+2\ge P+2$，$k\ge K$，$P,K\ge1$ 固定。串长 $n\ge1$，末位为 1，允许重叠，每命中一次额外模式使权重乘 $z\ge0$。只在对应 $b_{n,k}>0$ 的位置考察 $G=(k+1)(1-b_{n,k-1}b_{n,k+1}/b_{n,k}^2)$。记所有方向、$p,k,n$ 上的下确界为 $\Gamma(z)$。令 $j$ 为首个保留的奇数，$m=j+1$，写

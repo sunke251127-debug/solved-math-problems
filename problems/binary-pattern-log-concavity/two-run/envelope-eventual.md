@@ -4,6 +4,8 @@
 
 **Sharp eventual log-concavity.** Fix the minimum extra pattern length and the score cutoff. For every sufficiently large word length, all four orientations and all permitted pattern lengths and scores are strictly log-concave exactly below a single polynomial root. This root tends to an explicit limit. At the limit the first retained odd score decides strictness, with exactly one change from inclusion to exclusion as the cutoff grows. The first excluded odd scores are 19, 109 and 757 for minimum lengths 3, 4 and 5.
 
+**比较范围。** 列极限给出临界值的候选，不能决定临界点本身，也不保证所有列共用起始串长。下文把固定列的符号、移动列的一致控制与短串例外分开。[命题、来源与验证范围](../../../CONTRIBUTIONS.zh-CN.md#eventual)
+
 ## 1. 临界权重和端点
 
 [四个方向](envelope.md)中，基本模式是 $10$ 或 $01$，额外模式是 $0^a1^b$ 或 $1^a0^b$，$a,b\ge1$，$p=a+b-2$。末位为 1，重叠命中全部计分。每次额外命中再把权重乘以 $z\ge0$。记总权重为 $b_{n,k}$，仅在 $b_{n,k}>0$ 处考察

@@ -4,6 +4,8 @@
 
 **Summary.** A chain of four patterns loses factorial log-concavity at an interior density. At the critical weight the number of failures grows as the square root of word length. For three patterns and for five or more, the corresponding large-score threshold is controlled by the low-density edge. The result allows arbitrary fixed positive weights and distinguishes large scores from entire rows.
 
+本页区分大分数与充分长整行。已有的游程生成函数只处理计数层面。权重端点取舍与各方向的低列例外另用解析估计。[贡献与文献](../../../CONTRIBUTIONS.zh-CN.md#caps)
+
 ## 1. 两种问题有不同答案
 
 取基础模式 $10$ 或 $01$。从 $(1,1)$ 开始，每步任选一个坐标加一。用接下来 $q-1$ 对坐标 $(a,b)$ 产生额外模式，全部取 $0^a1^b$ 或全部取 $1^a0^b$。共 $q$ 个模式。二进制串末位为 1，每个命中得一分，允许重叠。有 $J$ 个额外命中的串权重为 $z^J$。本页中 $z>0$ 可以**大于 1**，$q,z$ 固定后让串长变化。记 $b_{n,k}$ 为长度 $n$、得分 $k$ 的总权重。

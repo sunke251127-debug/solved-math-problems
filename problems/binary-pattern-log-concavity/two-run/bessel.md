@@ -1,5 +1,7 @@
 # 无限参考与离散 Bessel 权重的卷积分类
 
+**范围。** 本页回答 [Yu（2010）式 (2.9)](https://arxiv.org/pdf/1010.2043#page=8) 的特定双参考问题。共同参考的全区间等比检验可以用 [Krasikov（2004）定理 4 和式 (14)](https://arxiv.org/pdf/math/0401299#page=4)。分类还需第 2 节的有限延拓与[去截断](tilts.md)，以及第 4 节的两个参考匹配条件。任意参考序列的充要条件不在本页结论内。[逐项对照](../../../CONTRIBUTIONS.zh-CN.md#turan)
+
 ## 1. 完整结论
 
 对 $i\ge0$，设 $(a)_0=1$、$(a)_i=a(a+1)\cdots(a+i-1)$。定义
@@ -77,7 +79,7 @@ A_lP_l+(1-z)^2P_{l-2}=C_l(1+z)P_{l-1},\quad l\ge2.
 $$
 在 $z=1$ 处先得到 $A_lH_l=2C_lH_{l-1}$，再除以 $A_lH_l$ 即得 (2)。
 
-记 $T_j=V_j^2-V_{j-1}V_{j+1}$。经典的三项递推方法给出
+记 $T_j=V_j^2-V_{j-1}V_{j+1}$。这里可以精确识别经典工具。对 $z\ne1$，令 $x=(1+z)/(2(1-z))$，$p_j(x)=V_j(z)/(1-z)^j$。则 $p_0=1,p_1=x$ 且 $p_{j+1}=xp_j-\beta_jp_{j-1}$，与 Krasikov 的式 (5) 相同。若用参数 $(a-1,a-1)$ 的首一 Jacobi 多项式 $\widehat P_j$，须写 $p_j(x)=2^{-j}\widehat P_j(2x)$，见[归一化及一次项更正](PRIOR_ART.md#correction)。定理 4 的非减条件在此恰为 $a\ge3/2$。由其式 (14) 还原因子 $(1-z)^{2j+2}$，或直接展开递推式，得到
 $$
 T_1=\beta_1(1-z)^2,\qquad
 T_{j+1}=(1-z)^2\big((\beta_{j+1}-\beta_j)V_j^2+\beta_j T_j\big).

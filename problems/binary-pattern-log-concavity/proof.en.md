@@ -1,5 +1,7 @@
 # Sharp log-concavity constants for every truncation of the binary pattern counts
 
+**Abstract.** Earlier work establishes ordinary strict log-concavity, and the fixed-column asymptotic gives candidate constants by Cassini's identity. We prove a strict bound at every finite length in every positive odd column. Together with the even-column estimate this determines the infimum for every cutoff and all sequences approaching it. The [formalization](Lean/Patterns/CutoffExtremizers.lean) starts from literal binary words. [Contribution and sources](../../CONTRIBUTIONS.md#fibonacci)
+
 Let $b_{n,k}$ count binary words of length $n$ ending in $1$ that contain a total of $k$ occurrences of $10$ and $011$. Each starting position is counted, including overlapping occurrences. For example, $1011$ contains one occurrence of each pattern. We extend each row by zeros beyond its support.
 
 ## Ronova theorem
@@ -32,15 +34,21 @@ Starting from pattern occurrences in the word, Lean proves the finite strict bou
 
 ## Relation to earlier work
 
+The [xzwwwwww/math manuscript of 14 October 2026](https://github.com/xzwwwwww/math/blob/7b1263d66bcf89bcf901f04e88db6afdd5a25b39/%E5%AF%B9%E6%95%B0%E5%87%B9%E7%8C%9C%E6%83%B3/binary_pattern_log_concavity.tex) already proves ordinary strict log-concavity on the interior (Theorem 1.1), with the run formula and support in Proposition 2.1 and Corollary 2.2. Lemma 3.1 and the proofs of Propositions 5.1 and 6.1 also supply ingredients for the weighted comparison and the even-column improvement. See the [change of indices and retained Newton factor](two-run/PRIOR_ART.md#binary). The two-layer compensation of Proposition 7.1 addresses ordinary strictness. Matching each odd-column limit requires the separate estimate for $L^2$ below.
+
+[Schubr (2026), Theorems 1.1 and 3.1, Corollary 7.1](https://research.luminaryoddities.org/big-descent-log-concavity-pattern-avoiding-permutations/v/1) also gives ordinary strictness. His parameter additionally marks words starting with one. See the [conversion](two-run/PRIOR_ART.md#schubr). Optimizing ratios at a fixed distance from the right endpoint is a [different problem](two-run/PRIOR_ART.md#rays).
+
 Elizalde, Rivera Jr. and Zhuang introduced the word model and gave its bivariate generating function in their 2024 preprint. Its generating function determines the coefficients in each fixed column, and their leading terms give upper bounds on the best constants. The finite-length inequalities require bounds uniform in the moving index $k$. [2024 preprint, Theorem 3.5 and Lemma 3.6](https://arxiv.org/html/2408.15111v1#S3.SS3)
 
 In September 2026 Xiaojian Zeng proved conditional inequalities for the same events by fixing all but at most four event indicators, with an extension to separated blocks. The sharp factor $2$ in the two-free-position inequality concerns words with prescribed event sets. The coefficients $b_{n,k}$ here sum over all event sets of size $k$. [Zeng, *Conditional Schur positivity for binary-word events with at most four free positions*](https://github.com/ArtificialZeng/AI-Has-Taste/blob/f3ae144b74f238f22c2b84b5283cb14ce912fd33/reproducible_source_code/BigWIN2/BW2-PR20260914-bigdescent_logconcavity/source/manuscript/main.tex)
 
 On 1 December 2026, the FlareZ123/sniper project gave the positive support, the binomial sum used below, and an all-length proof of ordinary strict log-concavity. Its proof uses adjacent-row comparison and Newton's inequalities. In our reading, the companion uniform asymptotic estimate and edge formulas together imply the $8/9$ bound for all sufficiently large $n$. The same argument yields the eventual $61/64$ bound for $k\ge2$ once the old binomial formula is expanded at $k=3$ to determine the direction of convergence. Our second proof retains the Newton factor in the negative cross products of the earlier tiling recursion. The fixed-column leading terms and their Cassini calculation in the endpoint paper give all the limiting values used here. This paper proves the matching strict inequality at every finite length for each odd column and obtains the optimum for every cutoff. [Second proof via a scaled tiling recursion](tiling-proof.md) · [All-length proof, (R), (N), (1)–(2) and §4](https://github.com/FlareZ123/sniper/blob/76f7a25d8d44fad282408a9b6483424069c1fff0/problems/erz-big-descents/im-results/exceptional-lc-tiling-agent14.md) · [Uniform estimate (9)](https://github.com/FlareZ123/sniper/blob/8dd85ec1696a6860856434f0ff2d1d095d57f20c/problems/erz-big-descents/im-results/exceptional-eventual-lc-agent4.md) · [Edge formulas](https://github.com/FlareZ123/sniper/blob/3d562aaa807a0b89c119c58796b32be65540994b/problems/erz-big-descents/im-results/exceptional-lc-agent4.md)
 
+As of 18 December 2026 we found no equivalent all-length strict result for arbitrary cutoffs in the public material examined. The [scope of this search](two-run/PRIOR_ART.md#scope) limits this observation.
+
 ## Corollary for big descents
 
-For permutations avoiding both $123$ and $132$, count the positions where an entry exceeds the next by at least two. Lemma 3.6 of Elizalde, Rivera Jr. and Zhuang identifies the resulting coefficient at $k$ with $b_{n,k}$. The same sharp gap bound therefore holds for this distribution, strengthening the ordinary log-concavity asked for in this case of Conjecture 4.6. [Original paper, §§3.3, 4.2](https://doi.org/10.1007/s00026-026-00805-1)
+A big descent of a permutation is a position $i$ with $\pi_i-\pi_{i+1}\ge2$. [Elizalde, Rivera Jr. and Zhuang, Lemmas 3.6 and 3.9](https://arxiv.org/pdf/2408.15111v2#page=22) identify the counts for the avoidance pairs $\{123,132\}$ and $\{132,213\}$ with $b_{n,k}$. Reverse complement preserves the adjacent drop at the reflected position and sends the first pair to $\{123,213\}$. The same sharp bound for all three distributions is therefore a direct corollary. [Original article, §§3.3–3.4, 4.2](https://doi.org/10.1007/s00026-026-00805-1)
 
 ## Counting the runs
 
@@ -262,3 +270,5 @@ For every $C>8/9$, some $n\ge4$ therefore satisfies $2\Delta_{n,1}/b_{n,1}^2<C$.
 ## Source of the permutation problem
 
 Sergi Elizalde, Johnny Rivera Jr. and Yan Zhuang, “Counting Pattern-Avoiding Permutations by Big Descents,” *Annals of Combinatorics* **30** (2026), 1121–1158. Lemma 3.6 identifies the word statistic and Theorem 3.5 gives its bivariate generating function. [Published article](https://doi.org/10.1007/s00026-026-00805-1) · [Author preprint](https://arxiv.org/abs/2408.15111)
+
+**Terminology and research process.** Ronova is a name chosen for this project. OpenAI Codex assisted with the mathematical development, proof writing, programming, formalization and literature comparison. The author reports relying on the reported Lean checks of the original $8/9$ and $61/64$ results when submitting them. The present axiom audit concerns the linked Lean statements. It establishes neither publication priority nor independent human review of the manuscript.

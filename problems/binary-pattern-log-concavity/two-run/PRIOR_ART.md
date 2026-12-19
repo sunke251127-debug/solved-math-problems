@@ -1,5 +1,130 @@
 # 文献核对与贡献边界
 
+[逐项贡献表](../../../CONTRIBUTIONS.zh-CN.md) · [English register](../../../CONTRIBUTIONS.md) · [数学命题与 Lean 范围](../RESULTS.md) · [检索范围与限制](#scope) · [早期分题笔记](#history)
+
+**最近一次核查为 2026 年 12 月 18 日（北京时间）。** 首页和两份贡献表采用本节的对照。早期记录按研究时间保留，引用或判断有更新的地方以本次逐项说明为准。E 只表示在已核查的公开资料中尚未发现同等结论。F 标出证据不足的部分。二者都不能证明优先权。数学命题、证明方法和形式化分别评价。Ronova 是本项目自定名称。
+
+<a name="binary"></a>
+
+## 原二进制问题中可从旧结果得到什么
+
+1. **计数和普通严格性。** [Elizalde、Rivera Jr.、Zhuang（2024 年预印本，2026 年刊出），定理 3.5、引理 3.6](https://arxiv.org/pdf/2408.15111v2#page=21)给出生成函数与大下降的二进制编码。[定理 3.8、引理 3.9](https://arxiv.org/pdf/2408.15111v2#page=23)给出第二个编码。反向互补保持大下降总数，并将模式 $132$ 换成 $213$、保持 $123$ 不变。因此计数和间隙结论直接转到同时回避 $\{123,132\}$、$\{132,213\}$ 或 $\{123,213\}$ 的三类排列。[xzwwwwww/math，2026 年 10 月 14 日的版本](https://github.com/xzwwwwww/math/blob/7b1263d66bcf89bcf901f04e88db6afdd5a25b39/%E5%AF%B9%E6%95%B0%E5%87%B9%E7%8C%9C%E6%83%B3/binary_pattern_log_concavity.tex)未署个人姓名，定理 1.1 明确包含支撑内部严格性，命题 2.1、推论 2.2 给出游程和及支撑。将其求和指标 $r$ 换为 $i-1$，两因子变成 $\binom i{k+2-i}\binom{n-i}k$，就是本项目的计数式。[FlareZ123/sniper，Agent 14，2026 年 12 月 1 日，§§1–4](https://github.com/FlareZ123/sniper/blob/76f7a25d8d44fad282408a9b6483424069c1fff0/problems/erz-big-descents/im-results/exceptional-lc-tiling-agent14.md)和 [Schubr（2026），定理 1.1](https://research.luminaryoddities.org/big-descent-log-concavity-pattern-avoiding-permutations/v/1)也证明了普通严格性。[Zeng（2026），定理 1 及 §4](https://github.com/ArtificialZeng/AI-Has-Taste/blob/572809f57aca1ff5c9cfc781db1a0d71a574abfc/reproducible_source_code/BigWIN2/BW2-PR20260914-bigdescent_logconcavity/source/manuscript/main.tex)固定其余事件，双自由位置的锐因子 2 属于条件计数。这些命题应分开引用。
+2. **带权 Cassini。** 令 $P_r(x)=\sum_i\binom i{r-i}x^i$。[Johnson、Kontoyiannis、Madiman（2008），式 (32) 与引理 4.3 的证明](https://arxiv.org/pdf/0805.4112v1#page=18)在跳跃 1、2 各取概率 $1/2$ 时给出所需的反对角线变号机制。见[直接换算](../proof.en.md#a-weighted-cassini-inequality-for-h)。另一路径是上引 xzwwwwww/math 的引理 3.1 和命题 6.1 的证明。其 $Q_k=P_{k+2}/x$。在 $i+j=L>r$ 上取 $k=r-2$、$R=L-2$ 并把两指标各减一。其对称差列向中心变为非负，总和为零。对任意非负、区间支撑、对数凹的 $a$，权 $a_i a_j$ 同样向中心不减，故各条这样的加权和均非负。$L=r$ 留下 $(-1)^r a_{\lfloor r/2\rfloor}a_{\lceil r/2\rceil}$。对 $r=1,2$，扣除此项后的差依次是 $a_1^2-a_0a_2$ 与 $a_2^2-a_1a_3$。这是从已有证明得到的一般权重写法。原稿命题 6.1 本身代入的是特定二项权重。
+3. **正偶数列。** xzwwwwww/math 命题 5.1 的证明构造了次数 $2k$ 的齐次实稳定二元式 $K_R$，并证其系数满足 $h_{k+1}\ge h_{k-1}$。对它保留 Newton 的二项归一化因子，得 $h_k^2\ge((k+1)/k)^2h_{k-1}h_{k+1}$，故 $h_{k-1}\le k h_k/(k+1)$。在 $R>k$ 的各层再用命题 6.1。若 $k$ 为偶数，$R=k$ 层只有正的中心方项，故 $G_{n,k}>1$。支撑最右端按 $G=k+1$ 单独处理。这个加强是很短的推论。若 $k$ 为奇数，最低层相反有负项。命题 7.1 估计两层的合计以证明普通严格性，直接乘一个 Newton 因子不能消掉该项。
+4. **候选值与方向。** [FlareZ123/sniper，Agent 4（2026），Lower edge](https://github.com/FlareZ123/sniper/blob/3d562aaa807a0b89c119c58796b32be65540994b/problems/erz-big-descents/im-results/exceptional-lc-agent4.md#lower-edge)已给出 $b_{n,k}\sim F_{k+3}n^k/k!$ 和 Cassini 计算。因此 $g_k=\lim_n G_{n,k}=1+(-1)^k k/F_{k+3}^2$。$8/9,61/64,436/441$ 都是直接代入所得的上限。由 [同项目的一致估计 (9)](https://github.com/FlareZ123/sniper/blob/8dd85ec1696a6860856434f0ff2d1d095d57f20c/problems/erz-big-descents/im-results/exceptional-eventual-lc-agent4.md)并结合两端和固定小列的误差还可推出前两项对充分长行的界，见[分区推导](../main-theorem.md)。[本项目的奇数列证明](../main-theorem.md#all-cutoffs)控制每个有限长度，连同上面的偶数估计才给出统一锐界。$k/F_{k+3}^2$ 在正奇数上严格下降，故除最小保留奇数 $j$ 外有统一正距离。该列每个有限值严格超过 $g_j$，所以逼近恰好要求最终 $k=j$ 且 $n\to\infty$。分类是严格界和极限的推论。[原始字串起点的 Lean 证明](../Lean/Patterns/CutoffExtremizers.lean)可单独评价。
+
+<a name="rays"></a>
+
+### 右端距离与截断是不同变量
+
+[8BitsOneByte，2026，*Sharp adjacent ratios*，定理 1–2](https://github.com/8BitsOneByte/big-descent-ratio-peaks/blob/a79bb76b91f0ff976ac8432b43c02f1814bd0bb6/ratio-peaks.tex)固定 $a=d_n-k$，再以 $r=2n-2-3k=3a+e$ 分同余类，比较 $b_{n,k-1}b_{n,k+1}/b_{n,k}^2$ 随串长的峰位。[同一账号，2026，*Weighted concavity and the location of spaced big-descent ratios*，首个定理](https://github.com/8BitsOneByte/spaced-big-descent-ratios/blob/5eb4a331de5e3c4a3dd1cd99cbb90fdaadf91f8b/source/shape.tex)处理步长 $j$ 的 $b_{n,k-j}b_{n,k+j}/b_{n,k}^2$，允许两个相邻最大点。后者的[参考表](https://github.com/8BitsOneByte/spaced-big-descent-ratios/blob/5eb4a331de5e3c4a3dd1cd99cbb90fdaadf91f8b/source/shaperefs.tex)还列出本项目 12 月 8 日的提交。这里按实际命题比较，不能用它反向证明本项目优先。固定 $k$ 求极限、固定 $n$ 选最小列、固定右端距离选比值峰位，以及跨模式求 $\inf G$ 有不同的变量和缩放。
+
+**全文限制。** 早期笔记引用的 `8BitsOneByte/big-descent-edges` 及文件 `big-descent-edges.tex`（`f4c3d33399c3b5e0eb32c67e703be2cf13f8ef90`）在本次公开访问中返回 404。未取得该版本全文，保留标识以便追溯。不能以另两篇稿件代替它作覆盖判断，不能据此判定它从未存在。
+
+<a name="critical"></a>
+
+## 从第三列复算四次式及其逻辑方向
+
+只用 $10$ 与 $100$（或 $110$）这一组。由[字面计数的三个多项式](envelope-steps.md#3-一个根决定全部整数)，令 $A_r(z)=\sum_i\binom{r-i}i z^i$。对固定 $z\ge0,\ r=2,3,4$，展开 $\binom{n-r+i}{r+1}$ 的前两项可得
+$$
+ b_{n,r}=\frac{n^{r+1}}{(r+1)!}
+ \left[A_r+\frac{r+1}{n}\left(zA'_r-\frac{3r}{2}A_r\right)+O_z(n^{-2})\right].
+$$
+用 $A_2=1+z,A_3=1+2z,A_4=1+3z+z^2$ 代入三项比值得
+$$
+ G_{n,3}-g_3=
+ -\frac{16(4z^4-10z^3-30z^2-16z-3)}
+ {5(1+2z)^3 n}+O_z(n^{-2}).
+$$
+分子中的四次式恰有一次符号变化，在 $z=0$ 处取负值，趋向正无穷，故有唯一正根 $\zeta$。这只证明对 $z>\zeta$ 该列最终从下方逼近。在 $P=1,K=2,3$ 时该列极限是两项中的较小值，因而否定普遍成立的两项公式。根处一阶项为零。单列展开未控制其余方向、长度和移动列。[插入估计](endpoint-insertion.md)、[全参数分离与整数证书](envelope-endpoint.md)以及[临界列精确比较](envelope-steps.md)共同给出相反方向。Lean 的覆盖范围见[索引](../RESULTS.md#joint)。
+
+还要区分[给定代数权重的有效算法](envelope-effective.md)、[整个非负权重轴共用的有限模式及分数表](global-activity.md)、[无穷次切换的实例](envelope-steps.md)和[充分大串长的分类](envelope-eventual.md)。第二项容许一列需要无界串长，聚点**至多**一个。第三项才证明某些截断确有聚点。第四项固定最短长度与截断后还对变化的列和模式长度作一致控制。实量词消去与一般大幂估计各自都没有直接给出这些量词。
+
+<a name="conv"></a>
+
+## 卷积的归属按命题强度区分
+
+[逐式推导](convolution-prior.md)列出以下四组代换。数列均要求非负且正支撑无空档。
+
+- **一个幂与两个幂。** Feihu Liu 的 [v1，2026 年 10 月 5 日，第 49 页](https://arxiv.org/pdf/2610.06338v1#page=49)、[v2，第 48 页](https://arxiv.org/pdf/2610.06338v2#page=48)及 [v3，11 月 12 日，附录 A，第 48–51 页](https://arxiv.org/pdf/2610.06338v3#page=48)均有引理 A.1。它已证明[定理 1](power-convolution.md)的充分性，允许指定容量大于实际次数。双指数充分性可由原证明在两个坐标上分别用 $\alpha,\beta$ 得到。移位点质量、前三项等号行取极限和反转给出必要性。反例很短，其价值在于封闭参数范围。局部初等证明与 Lean 充要条件另计。
+- **标量与标记。** [Brändén 与 Huh（2020），例 2.26、推论 2.32](https://arxiv.org/pdf/1902.03719v8#page=22)、[定理 3.2](https://arxiv.org/pdf/1902.03719v8#page=27)和[命题 3.25](https://arxiv.org/pdf/1902.03719v8#page=39)分别给出二元刻画、乘积、算子和归一化系数幂。实偏移及非增函数的双端标量结论需再验符号的 Hessian，见[推导第 3 节](convolution-prior.md#3-a-scalar-lorentzian-proof-with-real-shifts)。对正实数代入成立不能保证逐系数非负。双端逐系数版本甚至会给出 $(X-1)^2$ 的负一次项。
+- **整数偏移。** [Wang 与 Yeh（2007），命题 2.4(iii)、定理 2.5](https://arxiv.org/pdf/math/0504164v7#page=6)、[推论 3.4、注 3.6](https://arxiv.org/pdf/math/0504164v7#page=10)的三角阵取 $\binom{n+s+t}{i+s}$，可直接得 $c=1$、$s,t$ 为非负整数的单端逐系数界。双端 $c=d=1$ 且四个偏移均为非负整数的标量界可由[定理 3.10](https://arxiv.org/pdf/math/0504164v7#page=12)推出。实偏移的单端 $c=1$ 用边界补偿即可处理。$0<c<1$ 的逐系数插值与弱输入下的严格性另有步骤。式 (2a) 在证明逐层非负后保留中心层即可得到。
+- **局部余量和应用。** [双行式 (4)](local-convolution.md)平均两个相邻总分的实际拆分。仅凭上一条标量界无法恢复这两个分布。本次[三行算子核对](local-comparison.md)在两端分配输入缺口，另验仅支持三行的符号，并用初等拆分独立复核。下方的 $1-\mathbb E_m P$ 可加强成 $1/\mathbb E_m[(1-P)^{-1}]$。这是对原证明重新选权的推论。另见 [Johnson（2017），定义 1.2 及引理 5.1 后的猜想](https://arxiv.org/pdf/1507.06268v3#page=10)的[全支撑应用](johnson.md)。它也直接来自 [Efron（1965）的离散单调性，Saumard 与 Wellner（2014）定理 6.1 及注 6.2](https://arxiv.org/pdf/1404.5886#page=27)。对于全正输入，条件均值中取 $r_a(i)/c-i+r_b(j)/d-j$ 就够了。这里不就该猜想的文献优先权或其他支撑约定作判断。
+
+<a name="references"></a>
+
+## Yu 的问题、局部化与 Bessel 阈值
+
+[Yu（2010），式 (2.9)](https://arxiv.org/pdf/1010.2043#page=8)问何时 $f\le_{\rm lc} F,\ g\le_{\rm lc}G$ 能推出 $f*g\le_{\rm lc}F*G$。其定理 2 含同一成功概率的二项参考与 Poisson 情形。定理 11 将负二项分布放在比较的另一侧。对概率质量函数，下面的相对对数凹均含区间支撑条件，正常数归一化不影响比较。本文没有给出一般四个分布的全部条件。
+
+[Marsiglietti 与 Melbourne（2023 年 v4），命题 2.9](https://arxiv.org/pdf/2004.12005v4#page=5)、[定理 3.1 和推论 3.2](https://arxiv.org/pdf/2004.12005v4#page=9)已给出区间等比乘数的化简。推论讨论同一参考。不同正参考时固定第二输入，取四个非负函数为 $g_{k-1-i},g_{k+1-i},r g_{k-i},g_{k-i}$，越界取零，两个指数都取 1。应用定理 3.1，再交换两输入应用一次，就把 $h_{k-1}h_{k+1}\le r h_k^2$ 化成两个区间上的等比乘数检验。共同公比约掉后仍有两个区间端点对要选。
+
+[本项目的判别](tilts.md)在**两向相邻比离散凸且包括零端点**时去掉这两对端点。这个区别可直接检验。取 $F=G=(1,1,1)$、$k=2$，全区间检验比值为 $t(1+t)^2/(1+t+t^2)^2\le4/9$，令 $x=t+1/t\ge2$ 即见。改用第一输入为第 1 项的点质量、第二输入不变，比值为 1。故一般区间化简本身不足以去截断。单参数检验对给定 $H$ 可逐列使用，$H=F*G$ 才对应 Yu 的上述问题。[无限参考](bessel.md)还要延长比值并保留任意指定前缀。
+
+[离散 Bessel 参考](https://www.ism.ac.jp/editsec/aism/pdf/052_3_0438.pdf#page=1)见 Yuan 与 Kalbfleisch（2000）式 (1.1)。令 $V_j$ 和 $\beta_j$ 如[分类证明式 (2)](bessel.md)。当 $z\ne1$ 时，令 $x=(1+z)/(2(1-z))$，则 $p_j(x)=V_j(z)/(1-z)^j$ 满足
+$$
+p_0=1,\quad p_1=x,\quad p_{j+1}=x p_j-\beta_jp_{j-1}.
+$$
+这正是 [Krasikov（2004），式 (5)、定理 4 和式 (14)](https://arxiv.org/pdf/math/0401299#page=4)的首一对称递推。所有 $\beta_j>0$，且 $\beta_{j+1}\ge\beta_j$ 对所有 $j\ge1$ 成立恰好要求 $a\ge3/2$。其恒等式直接给出全区间等比检验的充分性，$z=1$ 时 $V_j=1$。当 $a<3/2$，$\beta_2-\beta_1<0$，故 $z$ 充分接近但不等于 1 时 $T_2<0$。仓库还给出显式 $z=6/(2a+3)$。Krasikov 的定理本身未处理区间截断、两个不同参考的匹配或任意乘数。将去截断定理、条件均值必要性和这些经典估计合并，才得到 $a=b\ge3/2,\ t=s$ 及 Poisson 边界的分类。
+
+<a name="correction"></a>
+
+### 更正记录（2026 年 12 月 18 日）
+
+原文献说明中以首一 Jacobi 多项式表示 $V_j$ 时漏写了 $2^{-j}$。设 $\widehat P_j$ 为参数 $(a-1,a-1)$ 的首一 Jacobi 多项式，正确式为
+$$
+V_j(z)=\left(\frac{1-z}{2}\right)^j
+\widehat P_j\!\left(\frac{1+z}{1-z}\right).
+$$
+例如 $j=1$ 时旧式给出 $1+z$，实际是 $(1+z)/2$。用 [DLMF 18.5.8](https://dlmf.nist.gov/18.5.E8) 的二项展开，代入该自变量后两种因子为 $1/(1-z)$ 与 $z/(1-z)$。系数乘积与 $B_i(a,1)B_{j-i}(a,1)$ 相差只依赖 $j,a$ 的正因子。首一化并令 $z\to1$，由 $V_j(1)=1$ 确定倍数。也可直接核对 $p_j(x)=2^{-j}\widehat P_j(2x)$ 的[三项递推](https://dlmf.nist.gov/18.9#i)。[有理数复算](verify_prior_art.py)包含 $a=1/2,3/2$。错误只在旧文献对照的归一化说明中，原分类证明及 Lean 递推均从系数定义导出，无须改动。
+
+<a name="parts"></a>
+
+## 补查到的同期结果与有序拆分的变量换算
+
+[OpenAI Codex（署名），Zhongjia Xie（提交），2026 年 12 月 17 日，Project Diderot v1](https://projectdiderot.com/papers/e64818b4-d0d4-4ce1-9f20-d4c0f17a3222)，*Log-concavity of normalized convolution powers and extensions of independent sets*，[定理 1.1，式 (1.1)–(1.3)，第 1–2 页](https://open-author-production.up.railway.app/files/f5322dd4-0170-4b27-854a-2f129a163747.pdf#page=1)与本项目的[段数和总长比较](compositions.md)有相同的数学部分。已读论文原文，包括第 7 页的署名与核验说明。该文为公开稿。仓库的[原始提交](https://github.com/sunke251127-debug/solved-math-problems/commit/681871e74cee84eee67815f51969dd75c2267aea)也标为 12 月 17 日（北京时间）。提交时间、平台登记和公开可见时间可能不同，不能据此给出优先权或创作独立性的判断。这里用 A 标记已有公开同等陈述，另注同期。
+
+- 取 $w_i=m_{i+1}$，有 $H(k,m)=A_k(k+m)=E(k,m)$。在对方的 (1.2) 中取 $k=s+u,\ m=n+v-s-u,\ p=u,\ q=u-v$，恰为本项目式 (1) 的 $v\le u$ 方向。式 (1.3) 等价于式 (6) 的相邻情形，两条坐标方向的对数凹性再加相邻比较，就可沿路径相乘得到矩形式 (7)。
+- 对方允许从零开始的有限正支撑，并明确说明无限正支撑可在所需次数之后截断。若本项目中最短正长度大于 1，固定有限范围，用向左每步乘 $\varepsilon$ 的等比尾补齐起始零项。只要 $1/\varepsilon$ 至少为原来第一个正比值，补齐后仍对数凹。取 $\varepsilon\downarrow0$ 得弱不等式。单点支撑可直接计算或同样逼近，零行平凡。
+- 对最短长度 $d+1$ 的式 (3)，每段先减 $d$。取 $w_i=m_{d+1+i}$，剩余总量是 $n-(d+1)s$，沿比较方向每步减少 $d+1$。对方的 $m+q<t$ 要求正是全部可见权重成等比数列。正中项取等时两端必正，故可用其正端点判别。
+- 由此，段数方向的充分性及相应等号不宜单列为独有结论。仓库还给出越界 $v>u$ 的统一反例、全体尾序列的反向判别、异质因子式 (9) 和从次序到等号的 Lean 证明。前两项的短推理与异质乘积的扩展应分别评价。对方的路径幂、圈幂与耦合应用不属于本仓库的结果。固定段数时 $f^{*s}$ 对形状 $s$ 的负二项参考的比较用同一 $f$，没有证明任意不同的两个相对对数凹输入都成立。
+
+<a name="four-comparisons"></a>
+
+## 异质拆分、禁止命中、铺砖和低列展开
+
+以下按可推出的命题分别判断。既有工具能推出某个步骤时，指出代换。只排除某条证明路径的反例不能证明原创性。
+
+1. **[异质拆分](../../../CONTRIBUTIONS.zh-CN.md#heterogeneous)。** 对 $m,g_1,\ldots,g_s$ 给出的独立段长，合并第零段与另一段的权重比之和坐标逐个非增。给定总长 $t$ 时，其均值为 $(t-s)H(t)/B(t)$。[离散 Efron 单调性](https://arxiv.org/pdf/1404.5886#page=27)再加一对坐标交换，即得[式 (9)，含零项处理与倒转次序的反例](compositions.md#efron)。这一推导只用 Efron（1965）和有限求和，不需要判断同期稿与本项目的先后。
+2. **[禁止命中](../../../CONTRIBUTIONS.zh-CN.md#avoidance)。** [Inoue 与 Aki 的式 (2.8)](https://www.ism.ac.jp/editsec/aism/pdf/057_2_0353.pdf#page=5)以两个阈值生成游程统计。[移分割点、补首尾](avoidance.md#joint-runs)得到四种边界，有限因子来自第 36 项。II 型首列需要单独的 $p/(p+1)$。给定这些前提，严格性、锐性及截断常数都是短推论。两项均保留原有 Lean 证明，新增的文献推导只作解析证明。
+3. **[铺砖](../../../CONTRIBUTIONS.zh-CN.md#tiles)。** [Gross 等的定理 2.3、2.4、2.8](https://arxiv.org/pdf/1407.6325#page=7)提供同步序列的加权和、卷积与交换因子的规则。$p=2$ 可逐因子应用。$p\ge3$ 时[指定因子的一条同步小行列式为负](铺砖计数的对数凹性.md#synchronization)。合并后的三格、四格不等式与斜率、插入余量分别有整数证书。前十列是一般行定理的特例，单列的是证书方法。
+4. **[阶乘失效数](../../../CONTRIBUTIONS.zh-CN.md#edge-laws)。** [原二进制串的式 (9)](https://github.com/FlareZ123/sniper/blob/8dd85ec1696a6860856434f0ff2d1d095d57f20c/problems/erz-big-descents/im-results/exceptional-eventual-lc-agent4.md)估计未加权的对数曲率。阶乘化后要再减 $\log(1+1/k)$。在 $k$ 与 $\log n$ 同阶时，原式给出的误差尺度 $k^{-2}$ 大于临界处要分辨的 $1/n$。[De Angelis 的命题 1](https://vdeangel.xula.edu/Publications/asy.pdf#page=6)提供统一的积分余项。[复参数缩放及相邻差分](edge-expansion.md#saddle-comparison)能从中得到所需精度，第二项的影响用精确系数保留。具体根的导数、多模式的显式符号判据以及与全长单次变号结合得到的临界长度是这里另行比较的内容。由几何增长反演得到对数计数的步骤很短。
+
+截至本次核查，在可核对的资料中尚未发现与第 3、4 项所标具体增量同等的结论。[无法取得的旧稿](#rays)仍是限制。补查没有给出任何命题或证明的优先权认定。
+
+<a name="scope"></a>
+
+## 查新范围和可复核性
+
+核对对象为本次分支的[基准提交](https://github.com/sunke251127-debug/solved-math-problems/tree/b249e7215a96ddbba74c2b3b65938176d73f3f90)、项目历史稿件、公开论文的正文与版本、GitHub 公开证明源码和预印本平台。按命题检索并换元，检查支撑、归一化、标量或逐系数、严格或非严格、先固定列还是允许列移动、充分大还是全部有限、可否随权重选择不同的候选。检索时也查了反向次序、端点、实偏移、共同或不同参考、同分布或异质输入。
+
+| 问题 | 补查的英文关键词或可复核特征 |
+|---|---|
+| 模式与统一极值 | big descents, overlapping binary patterns, threshold runs, consecutive occurrences, weighted Cassini, relative/ultra log-concavity, adjacent and spaced ratios, $8/9$, $61/64$, $4.413436023838113$, $26,77,329,1690,9339$ |
+| 变长和多模式 | capped runs, nested patterns, joint run counts, symbol periodicity, local limits, adjacent coefficients, variable pattern length, switch points, finite minimizers |
+| 独立计分与临界值 | binomial convolution of Fibonacci and Lucas sequences, odd/even sections, saddle point, coefficient ratios, convolution powers, heterogeneous summands, variance comparison |
+| 一般卷积 | LC-positivity, shifted Pascal, Lorentzian symbols, factorial powers, discrete localization, Bessel reference, log-affine multipliers, conditional monotonicity, discrete curvature, Bakry–Émery |
+| 有序拆分 | weighted compositions, normalized convolution powers, weak compositions, generalized Pascal triangles, number of parts, renewal counts, likelihood ratio order, Efron conditional monotonicity, negative binomial |
+| 禁止命中、铺砖与低列 | joint run distributions, initial run, bounded runs, synchronized log-concave sequences, ratio-dominance, partial synchronicity, small-index coefficients of large powers, uniform saddle-point expansion, factorial log-concavity |
+
+上列主要文献以正文编号为准。早期笔记另有背景链接。对只读到摘要、出版信息或局部页的材料，只用来定位背景，特别是 Hwang 的局部大偏差论文及 Johnson、Marijuán、Pisonero 的两篇谱论文，不以未核对的部分作排除依据。E 的判断只涉及表中窄命题，未查全的交叉方向列 F。公开检索会遗漏其他语言、异名、未索引版本、闭源和未公开的稿件。没有依据将下文视为系统综述、穷尽性检索、同行评议或对各外部证明的形式化核验。
+
+<a name="history"></a>
+
+## 分题笔记与早期检索记录
+
+下列记录按原有主题保留。关于单指数、双指数、整数偏移、Bessel 和段数方向的更新见[卷积对照](#conv)、[参考族](#references)和[同期拆分稿](#parts)。对于无法重新取得的文件，仅保留历史标识。
+
 第一部分核对日期为 2026 年 12 月 12 日，第二个模式限定为 $0^a1^b$，$a,b\ge1$。文末另列多模式研究的参考依据和适用范围。
 
 ## 核对的是哪条命题
@@ -34,7 +159,7 @@ $$
 - [Elizalde、Rivera Jr. 与 Zhuang，定理 3.5、引理 3.6](https://arxiv.org/html/2408.15111v1#S3.SS3) 给出 $10,011$ 与排列大下降数的联系及生成函数。
 - [Zeng 的手稿](https://github.com/ArtificialZeng/AI-Has-Taste/blob/572809f57aca1ff5c9cfc781db1a0d71a574abfc/reproducible_source_code/BigWIN2/BW2-PR20260914-bigdescent_logconcavity/source/manuscript/main.tex) 研究固定部分事件条件下的局部不等式。该条件与整行归一化不同。
 - FlareZ123/sniper 已有三位情形的[全长普通严格对数凹](https://github.com/FlareZ123/sniper/blob/733c4cc7a00182540f02c6fa315406fce43f4a97/problems/erz-big-descents/im-results/exceptional-lc-tiling-agent14.md)与[固定列渐近式](https://github.com/FlareZ123/sniper/blob/733c4cc7a00182540f02c6fa315406fce43f4a97/problems/erz-big-descents/im-results/exceptional-lc-agent4.md#lower-edge)。其[游程与实根分析](https://github.com/FlareZ123/sniper/blob/733c4cc7a00182540f02c6fa315406fce43f4a97/problems/erz-big-descents/im-results/run-real-rooted-agent14.md)中一般参数的单模式结果与同时统计 $10$ 的模型需区分。
-- [8BitsOneByte 的端点研究](https://github.com/8BitsOneByte/big-descent-edges/blob/f4c3d33399c3b5e0eb32c67e703be2cf13f8ef90/big-descent-edges.tex) 涉及三位情形下固定距端点的渐近对数凹性。
+- 早期端点稿的公开链接现已无法读取。历史标识、可取得的两个后续版本及其实际问题见[右端距离对照](#rays)。
 - 本仓库[此前的 Lean 证明](https://github.com/sunke251127-debug/solved-math-problems/blob/5068492e5faf16bf42d5312f96e1bd723774c376/problems/binary-pattern-log-concavity/Lean/Patterns/CutoffOptimal.lean)已给出三位情形任意截断的下确界。这次还从原带权估计推出并[形式化偶数列的严格极限界](../Lean/Patterns/EvenLimitBound.lean)。
 
 <a name="schubr"></a>
@@ -70,7 +195,7 @@ $$
 | 多种计数与自动机 | 上述联合游程和簇方法。[Kiefer 的加权自动机讲义](https://arxiv.org/pdf/2009.01217#page=4)讨论有限维等价判据 | [特定方向的替换分类](equivalence.md)、[按游程数的有限检验](run-criterion.md)和[固定列最优值](fixed-column.md) |
 | 归一化与列比较 | 广义 Fibonacci 的 Cassini 恒等式。[Gurvits 对 Liggett 卷积定理的证明](https://arxiv.org/pdf/0804.1181#page=1)涉及归一化对数凹性 | [四方向和连续权重下全长的有限不等式](weighted-kernel.md)、[单次变号](weighted-transition.md)和截断常数 |
 | 相邻系数与多极点 | [De Angelis](https://vdeangel.xula.edu/Publications/asy.pdf) 研究解析函数大幂系数、渐近展开和正性 | [保留次项的系数比估计](edge-expansion.md)、[嵌套三模式的有限最小值](triple-sharp.md)、[截断取整](triple-cutoffs.md)、[临界密度](triple-phase.md)和[任意长度链的最终严格性](chains.md)、[四至八个模式](chains-finite.md)和[任意长嵌套链的全长分类](chains-uniform.md) |
-| 矩阵周期与极限 | [Bertoni 等](https://doi.org/10.1007/s00224-005-1265-8) 引入多项式矩阵的符号周期并研究局部极限。[Goldwurm 与 Vignati](https://arxiv.org/abs/2306.07877) 研究本原有理模型的主特征值和大偏差 | [倾斜后所有余数类的振幅与相邻比值](bulk-laws.md)，以及单位权重下只用一个有限行的整除判据 |
+| 矩阵周期与极限 | [Bertoni 等（2006），定理 10](https://lonati.di.unimi.it/lavori/tocs05.pdf#page=10)给出符号周期与谱半径的关系，[定理 15 的 T2，式 (19)](https://lonati.di.unimi.it/lavori/tocs05.pdf#page=19)在本原有理级数的幂模型中已出现依余数类而变的因子。主项近似不足以在相邻三项相消后直接判断符号。。[Goldwurm 与 Vignati](https://arxiv.org/abs/2306.07877) 研究本原有理模型的主特征值和大偏差 | [倾斜后所有余数类的振幅与相邻比值](bulk-laws.md)，以及单位权重下只用一个有限行的整除判据 |
 
 **截短游程。** 在 [Inoue 与 Aki 的联合游程分布](https://www.ism.ac.jp/editsec/aism/pdf/057_2_0353.pdf#page=5)中，取 Type II 和全部阈值 $1,\ldots,q$，各变量都设为同一个得分变量。这样每段长度 $\ell$ 的零游程给出 $\min(\ell,q)$ 分，直接覆盖全长分类的模型 III。由超对数凹性推出 Poisson 集中界也是已有定理，见 [Aravinda、Marsiglietti 与 Melbourne](https://arxiv.org/pdf/2104.05054)。按截短游程、各阈值的联合计数和相对于 Poisson 的对数凹性补查时，尚未找到对这些分布给出 $q=1$ 或 $q\ge4$ 全长分类及四种端点下锐截断值的证明。
 
@@ -90,7 +215,7 @@ $$
 
 本仓库[局部不等式](local-convolution.md)在固定总分处分别使用上下相邻两行的实际拆分概率，给出平方余量及分量达到满分时的边界项。[双端定理](power-convolution.md)允许两端分别使用非增的距离函数，并证明两个阶乘幂的完整参数范围。两个指数相等时给出任意实数幂的二项式归一化判据。该证明对标量卷积成立。双端加强式在一般情形不能逐系数成立。
 
-本次检索交叉使用了 finite order ultra log-concavity、Liggett convolution、fractional binomial powers、relative log-concavity、power weights、COM-binomial、local curvature、discrete localization 和 harmonic mean 等词。在已核对的资料中没有找到上述同一双行余量公式或同一双指数分类。这项检索不能排除其他名称下的等价结果。
+本段早期检索未纳入 Liu 引理 A.1，修订判断见[幂次与标量结论的对照](#conv)。当时交叉使用了 finite order ultra log-concavity、Liggett convolution、fractional binomial powers、relative log-concavity、power weights、COM-binomial、local curvature、discrete localization 和 harmonic mean 等词。在已核对的资料中没有找到上述同一双行余量公式或同一双指数分类。这项检索不能排除其他名称下的等价结果。
 
 ## 条数上限和不等长的极值
 
@@ -122,7 +247,7 @@ $$
 
 [Subsequence frequency in binary words](https://arxiv.org/abs/2306.07870)也按出现次数分组，涉及支撑缺口、单峰和对数凹。该文计数子序列，允许跳过位置。本目录只计连续命中，还固定末位和基础模式。按模式长度分类前必须区分这两种计数。
 
-[大幂系数的经典鞍点展开](https://algo.inria.fr/flajolet/Publications/book.pdf#page=601)是[一致估计](length-saddle.md)采用的方法背景。这里底函数随长度变化，还需控制低分端的指数小交替项和相邻比值的差分。补查了不同长度二进制模式、游程、连续模式计数的局部对数凹性和高次幂分布的移动极值。所查材料没有给出同一[长度 27 分界](length-profile.md)或[双参数三候选定理](length-growing.md)。这项核对不构成首创性证明。
+[大幂系数的经典鞍点展开](https://algo.inria.fr/flajolet/Publications/book.pdf#page=603)是[一致估计](length-saddle.md)采用的方法背景。这里底函数随长度变化，还需控制低分端的指数小交替项和相邻比值的差分。补查了不同长度二进制模式、游程、连续模式计数的局部对数凹性和高次幂分布的移动极值。所查材料没有给出同一[长度 27 分界](length-profile.md)或[双参数三候选定理](length-growing.md)。这项核对不构成首创性证明。
 
 ## 同时改变额外模式长度与命中权重
 
@@ -138,7 +263,7 @@ $$
 
 另有一个概率解释。若 $f_j=m_{j+1}$ 是对数凹概率质量函数，则 $E(s,e)=f^{*s}(e)/\binom{s+e-1}{e}$。固定 $s$ 时的长度比较表示 $f^{*s}$ 相对于形状参数 $s$ 的负二项分布对数凹。任一固定成功概率给出相同的比较，几何因子在两侧抵消。[Yu (2010) 的式 (2.9)](https://arxiv.org/pdf/1010.2043#page=8)询问哪些条件能保持相对对数凹次序。这里得到几何参考分布和同一对数凹律的卷积幂所对应的情形。该文定理 11 把负二项分布放在比较的另一侧。这里没有解决任意两对分布的问题。
 
-补查的关键词包括加权有序拆分、普通偏 Bell 多项式、更新次数、卷积幂的相对对数凹性和算术函数多项式。核对的来源中尚未找到相同的矩形比较、所有有理斜率的充要条件及任意最短段长的局部等号判别。此记录区分已有模型和待进一步核实的贡献，不主张绝对优先权。
+补查的关键词包括加权有序拆分、普通偏 Bell 多项式、更新次数、卷积幂的相对对数凹性和算术函数多项式。早期检索未识别矩形比较及局部等号的同期结果。现已按[定理 1.1 的换元](#parts)修订。此记录区分已有模型和待进一步核实的贡献，不主张绝对优先权。
 
 ## 相对对数凹的卷积判别
 
@@ -148,7 +273,7 @@ $$
 
 ## 无限延拓与离散 Bessel 参考
 
-[分类定理](bessel.md)采用 $B_i(a,t)=t^i/(i!(a)_i)$。归一后的分布见 [Yuan 与 Kalbfleisch (2000)](https://www.ism.ac.jp/editsec/aism/52/438.html)。在 $z\ne1$ 时，文中的 $V_j(z)$ 可写成 $(1-z)^j$ 乘以在 $(1+z)/(1-z)$ 处取值的首一 Jacobi 多项式，参数均为 $a-1$。这一点可与 [NIST DLMF 18.5.8](https://dlmf.nist.gov/18.5.E8) 的二项和及[经典递推](https://dlmf.nist.gov/18.9#i)对照。单调递推系数与 Turán 不等式的联系见 [Krasikov 的推论 1](https://arxiv.org/pdf/1101.3204#page=9)及[对称情形的说明](https://arxiv.org/pdf/1101.3204#page=11)。非严格单调和临界常系数在本文直接用二阶行列式的递推处理。Poisson 边界是已知的超对数凹卷积封闭，参见 [Yu 的定理 2](https://arxiv.org/pdf/1010.2043#page=4)。
+[分类定理](bessel.md)采用 $B_i(a,t)=t^i/(i!(a)_i)$。归一后的分布见 [Yuan 与 Kalbfleisch (2000)](https://www.ism.ac.jp/editsec/aism/52/438.html)。在 $z\ne1$ 时，按[归一化更正](#correction)，文中的 $V_j(z)$ 可写成 $((1-z)/2)^j$ 乘以在 $(1+z)/(1-z)$ 处取值的首一 Jacobi 多项式，参数均为 $a-1$。这一点可与 [NIST DLMF 18.5.8](https://dlmf.nist.gov/18.5.E8) 的二项和及[经典递推](https://dlmf.nist.gov/18.9#i)对照。单调递推系数与 Turán 不等式的联系见 [Krasikov 的推论 1](https://arxiv.org/pdf/1101.3204#page=9)及[对称情形的说明](https://arxiv.org/pdf/1101.3204#page=11)。非严格单调和临界常系数也已由 [Krasikov（2004）定理 4、式 (14)](https://arxiv.org/pdf/math/0401299#page=4)覆盖。Poisson 边界是已知的超对数凹卷积封闭，参见 [Yu 的定理 2](https://arxiv.org/pdf/1010.2043#page=4)。
 
 补查词包括 discrete Bessel distribution、relative log-concavity、quadratic death rates、convolution closure、Jacobi、Gegenbauer、Turán 和 shifted factorials。需要区分权重对应的全区间等比检验与所有相对对数凹输入的保持性。已核对的资料没有给出同一有限延拓论证和双参考分类。本文的主张限于写明的参考和卷积命题，不把分布名称、正交多项式递推或传统 Turán 方法列作原创结果。
 
@@ -168,7 +293,7 @@ $$
 
 ## 长度与分数的二阶子式
 
-二阶全正性与似然比序的关系见 [Dümbgen 与 Mösching](https://arxiv.org/abs/2209.07868)。对非负矩阵逐行除以行和不改变二阶子式的符号。[Chen、Liang 与 Wang](https://arxiv.org/abs/1601.05637) 给出了 Riordan 阵列全正性的充分条件。普通 Fibonacci 多项式的零点早有显式公式，可参见 [Wang 与 He 的文献回顾](https://jupiter.math.nycu.edu.tw/~weng/references/WangYi/fqfp420.pdf#page=1)。本题路径多项式满足 $x^j Q_j(x^{-2})=F_{j+1}(x)$，这里用该文 $F_n(x)$ 的记号。
+二阶全正性与似然比序的关系见 [Dümbgen 与 Mösching](https://arxiv.org/abs/2209.07868)。对非负矩阵逐行除以行和不改变二阶子式的符号。[Chen、Liang 与 Wang](https://arxiv.org/abs/1601.05637) 给出了 Riordan 阵列全正性的充分条件。普通 Fibonacci 多项式的零点早有显式公式，可参见 [Wang 与 He 的文献回顾](https://www.fq.math.ca/Papers1/42-4/quartwang04_2004.pdf#page=1)。本题路径多项式满足 $x^j Q_j(x^{-2})=F_{j+1}(x)$，这里用该文 $F_n(x)$ 的记号。
 
 [本题的结论](dimer.md)比较逐项除以 $\binom{2(n+1-\epsilon)-d-1}{k}^{\alpha}$ 之后的四个字面计数矩阵。这种归一化同时依赖行与列。证明给出每对列和每个长度尾部的临界指数、等号支撑条件、临界比值上确界，以及一族三阶反例的权重阈值。另有全体正列的严格插入余量。检索了连续模式、阈值游程、长度与命中数的似然比序、Riordan 阵列、二项式归一化和铺砖多项式等相关工作，未在已核对的来源中找到这组结论。标准次序、路径分解和计数工具各有先例，检索结果不能单独确立优先权。
 
@@ -196,7 +321,7 @@ $$
 
 ## 长度 16 的分界与有限最小点
 
-[Flajolet 与 Sedgewick 的大幂法](https://algo.inria.fr/flajolet/Publications/book.pdf#page=601)是鞍点展开的标准出处。[Zhang（2022）](https://link.springer.com/article/10.1007/s40993-022-00370-5)研究幂级数的大幂中相邻系数的对数凹性。本仓库[有限最小点的分类](density.md)固定系数次数、改变幂次，比较四种边界振幅下的缩放间隙。这里单独论证的部分是哪个额外长度允许内点低于 1、临界权重的全长度排序，以及取整后何时仍由首个保留分数决定。大幂法、二次特征根和生成函数的一般原理均为已有工具。检索没有提供对这些具体阈值的独立优先权证明。
+[Flajolet 与 Sedgewick 的大幂法](https://algo.inria.fr/flajolet/Publications/book.pdf#page=603)是鞍点展开的标准出处。[Zhang（2022）](https://link.springer.com/article/10.1007/s40993-022-00370-5)研究幂级数的大幂中相邻系数的对数凹性。本仓库[有限最小点的分类](density.md)固定系数次数、改变幂次，比较四种边界振幅下的缩放间隙。这里单独论证的部分是哪个额外长度允许内点低于 1、临界权重的全长度排序，以及取整后何时仍由首个保留分数决定。大幂法、二次特征根和生成函数的一般原理均为已有工具。检索没有提供对这些具体阈值的独立优先权证明。
 
 ## 指定间隙之后允许的最大权重
 
@@ -214,4 +339,4 @@ $$
 
 [任意截断的严格对数凹判据](envelope-low.md)用到[已有的铺砖分解与斜率次序](dimer.md)，将斜率中的 $1/2$ 放宽到 $1/4$，同时逐项控制斜率大小。两种条件在卷积下合并后，给出一个可与 Cassini 余项比较的显式余量。该论证和四格、六格组合的整数证书支持 $0\le z\le9/2$ 上的判据。路径分解、Newton 不等式与二项式基底的前向差分是通用工具。
 
-[任意截断的有限归约](envelope-effective.md)使用实闭域的有效量词消去，见 [Basu 的综述第 2.1 节](https://www.math.purdue.edu/~sbasu/raag_survey2011.pdf#page=4)。关键是先给出可计算的大列截断，再用分片二项多项式排除无界的额外长度，最后只留一个整数变量。实量词消去本身不能把所有整数串长一次性消去。[紧区间上的无穷次切换](envelope-steps.md)说明最优值函数甚至可以不是半代数函数。
+[任意截断的有限归约](envelope-effective.md)使用实闭域的有效量词消去，见 [Basu 的综述第 2.1 节](https://arxiv.org/pdf/1409.1534#page=5)。关键是先给出可计算的大列截断，再用分片二项多项式排除无界的额外长度，最后只留一个整数变量。实量词消去本身不能把所有整数串长一次性消去。[紧区间上的无穷次切换](envelope-steps.md)说明最优值函数甚至可以不是半代数函数。

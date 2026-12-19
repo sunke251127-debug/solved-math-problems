@@ -2,7 +2,9 @@
 
 [统一极值定理](envelope.md) · [有效的大列估计](envelope-tail.md) · [单列整数求解器](verify_envelope_minimum.py)
 
-即使不知道大截断公式的起点，仍然能在任意指定的截断上判定最优界。这里保留四种方向，固定 $P,K\ge1$，允许所有额外长度 $p+2\ge P+2$、所有串长、所有 $k\ge K$。记 $\Gamma_{P,K}(z)$ 为[原来的下确界](envelope.md)，$D(P,z,K)$ 为[两项公式](envelope-exact.md) (1)。本页用到实闭域的[有效量词消去，Basu 综述第 2.1 节](https://www.math.purdue.edu/~sbasu/raag_survey2011.pdf#page=4)。以下算法讨论可计算性，所用上界可以很大。
+即使不知道大截断公式的起点，仍然能在任意指定的截断上判定最优界。这里保留四种方向，固定 $P,K\ge1$，允许所有额外长度 $p+2\ge P+2$、所有串长、所有 $k\ge K$。记 $\Gamma_{P,K}(z)$ 为[原来的下确界](envelope.md)，$D(P,z,K)$ 为[两项公式](envelope-exact.md) (1)。本页用到实闭域的[有效量词消去，Basu 综述第 2.1 节](https://arxiv.org/pdf/1409.1534#page=5)。以下算法讨论可计算性，所用上界可以很大。
+
+**比较范围。** 有限个实代数比较可用量词消去。先取得有效的模式和分数界、再处理整数串长，才使这项工具可用。本页只证明可计算性，不给出实用复杂度保证。[命题、来源与验证范围](../../../CONTRIBUTIONS.zh-CN.md#effective)
 
 ## 1. 定理
 

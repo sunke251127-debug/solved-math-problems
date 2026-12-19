@@ -4,6 +4,8 @@
 
 **An infinite sequence of switches.** Minimize the scaled gap over both base transitions, all extra two-run patterns of length at least three, all word lengths and all scores at least 2 or at least 3. In the interval $4.4\le z\le4.5$ the worst orientation is $10$ with $100$ or $110$, at score 3. Below and at a quartic threshold the infimum is only approached at infinity. Above it every integer word length from 283 onwards is the unique minimizer on some open interval. Switches accumulate at the threshold. The gap is negative throughout this example.
 
+**比较范围。** 本页固定得分 3，改变权重并比较串长。将这一列的无穷次切换提升为跨模式结论，还需[排除其他列](envelope-separation.md)。[右端比值峰位论文](PRIOR_ART.md#rays)固定的是距支撑右端的距离。[命题、来源与验证范围](../../../CONTRIBUTIONS.zh-CN.md#switches)
+
 ## 1. 精确结论
 
 固定 $P=1,\ K\in\{2,3\}$。在所有四种方向、额外模式长度至少 3、所有串长、所有 $k\ge K$ 上取下确界 $\Gamma_{1,K}(z)$。取 **$22/5\le z\le9/2$**。令

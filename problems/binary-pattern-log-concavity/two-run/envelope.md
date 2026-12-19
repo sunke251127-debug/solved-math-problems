@@ -4,6 +4,8 @@
 
 **Abstract.** For overlapping two-run patterns we determine the largest activity for which column limits give the exact finite-word infimum simultaneously at every cutoff and minimum pattern length. The endpoint is the positive root of $4z^4-10z^3-30z^2-16z-3$. We classify all optimal values and minimizers through activity $9/2$. Exactly one family of exceptions requires a finite word length, with infinitely many switches. For arbitrary positive activities and sufficiently large cutoffs the minimizer passes from a column limit to a long pattern and finally to the shortest allowed pattern. An effective finite reduction covers every cutoff at any given nonnegative algebraic weight.
 
+**Where the endpoint comes from.** [The degree-four obstruction](PRIOR_ART.md#critical) follows from a first correction in one explicit column. The separate task is to prove sufficiency uniformly and to include the root itself. Beyond the endpoint the [finite list for all weights](global-activity.md) may still require unbounded word lengths in one column. [Contributions and proof status](../../../CONTRIBUTIONS.md#section-joint)
+
 ## 1. 问题
 
 在以 1 结尾的二进制串里，统计两个连续模式的总命中数 $k$。重叠全部计入。每命中一次额外模式，整串权重乘 $z$。长度 $n$、分数 $k$ 的总权重为 $b_{n,k}$。允许 $a,b\ge1$，写 $p=a+b-2$。每个方向中计数只取决于 $p$，由[字面计数公式](pattern-families.md)得到。

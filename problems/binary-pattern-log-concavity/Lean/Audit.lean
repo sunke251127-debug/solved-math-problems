@@ -2256,3 +2256,5 @@ import Patterns
 #print axioms Patterns.Weighted.Eventual.FirstOpen.columns
 #print axioms Patterns.Weighted.Eventual.short_counts
 #print axioms Patterns.Weighted.Eventual.reversal
+#print axioms Patterns.Conv.Johnson.convolve_curvature
+#print axioms Patterns.Conv.Johnson.curvature_via_monotonicity

@@ -168,3 +168,80 @@ $$
 这也是对任意有限模式集合可用的检验条件。两组模式中若包含 $10$ 或 $01$，且没有单色模式，则[零分图](fixed-column.md)恰有两个自环。将自动机各边权改为 $t^{i+j}z^j$，得到 $T(t)$，其 $\det(I-xT(t))$ 在 $t=0$ 即为 $(1-x)^2$。用固定终位的末向量计算分子，必要时整体乘 $t^e$。能否得到两个不同的根、主项正性以及 $\kappa$ 的符号，还需按具体模式检验。
 
 大幂系数的渐近展开和对数凹性有既有文献，如 [De Angelis 对解析函数大幂的研究](https://vdeangel.xula.edu/Publications/asy.pdf)。本文使用 (7) 直接控制相邻比值的差，在同一个估计中保留第二个解析项的交替效应。
+
+<a name="saddle-comparison"></a>
+
+## 5. 与 De Angelis 一致估计的对照和另一证明
+
+[De Angelis（2003），定理 2、3](https://vdeangel.xula.edu/Publications/asy.pdf#page=12)研究单个解析函数的大幂系数，包括固定偏移。[定理 3](https://vdeangel.xula.edu/Publications/asy.pdf#page=15)还允许鞍点半径趋向零，要求指数与半径的乘积一致趋于无穷。对本文的主项，半径约为 $s/(dn)$。它允许 $s$ 增长，但不涵盖固定 $s$。此外，直接截取有限阶的 $1/s$ 展开，在 $s$ 只有 $\log n$ 量级时，所得余项界不足以比较 $1/n$ 与 $(|b|/d)^s$。
+
+下面从该文更基础的[命题 1 及其显式余项](https://vdeangel.xula.edu/Publications/asy.pdf#page=6)导出本文的一致误差。关键是对复参数 $\tau=jy$ 作一致估计，再取相邻二阶差分。该文提供积分估计。下文的复参数变换、两项比较及其在[阶乘失效数](edge-laws.md)中的应用需另作推导。
+
+### 5.1 把鞍点移到 1 附近
+
+沿用式 (6) 前的 $E_j,V_j$。令
+$$
+ h_\tau(z)=f(\tau z/d)/\tau,\qquad h_0(z)=z.
+$$
+对 $|\tau|$ 充分小、$|z|\le2$，这是解析族。变量代换给出
+$$
+ E_j(\tau/j)=\frac{j!}{j^j}[z^j] A(\tau z/d)\exp(jh_\tau(z)).
+$$
+在 $\tau=0$ 时按解析延拓理解。方程 $r h_\tau'(r)=1$ 在 $r(0)=1$ 附近有解析解。令
+$$
+ v=1+r^2 h_\tau''(r),\quad
+ D(\tau)=h_\tau(r)-1-\log r,\qquad
+ K(\tau)=A(\tau r/d)/\sqrt v .
+$$
+取在 $\tau=0$ 分别为 $0,1$ 的对数与平方根分支。于是 $D(0)=0,\ K(0)=A(0)>0$。在某个与 $j$ 无关的闭圆盘 $|\tau|\le c$ 上有
+$$
+ E_j(\tau/j)=e^{jD(\tau)}K(\tau)(1+O(1/j)). \tag{9}
+$$
+
+为核对复参数的一致性，在 Cauchy 积分中写 $z=r e^{i\theta}$。除去 $e^{jh_\tau(r)}r^{-j}$ 后，相位是
+$h_\tau(r e^{i\theta})-h_\tau(r)-i\theta$。当 $\tau=0$ 时其实部为 $\cos\theta-1$。固定小的 $\epsilon>0$，在 $\epsilon\le|\theta|\le\pi$ 以及 $|\tau|$ 足够小时，实部一致小于某个负常数。将中间的积分路径改为 $\theta=u/\sqrt v$，$-\epsilon\le u\le\epsilon$，两端用直线段接回原路径。解析性允许此变形。两条接线随 $\tau\to0$ 分别收缩到 $\pm\epsilon$，故其贡献也指数小。
+
+记
+$$
+ \phi_\tau(w)=
+ \frac{2\big(h_\tau(r e^{w/\sqrt v})-h_\tau(r)-w/\sqrt v\big)}{w^2},
+ \qquad
+ \psi_\tau(w)=\frac{A(\tau r e^{w/\sqrt v}/d)}{\sqrt v}.
+$$
+由鞍点方程和 $v$ 的定义，$\phi_\tau(0)=1$。先取 $\epsilon$ 充分小，再缩小 $c$，可在 $|w|\le2\epsilon$ 上一致保证 $|\phi_\tau(w)-1|\le1/2$ 及 $|\psi_\tau(w)|$ 有界。中间积分含 $1/(2\pi)$ 的因子，故由命题 1 取 $\lambda=\sqrt{j/2}$ 得
+$$
+ \frac{1}{2\pi}\int_{-\epsilon}^{\epsilon}
+ e^{-j u^2\phi_\tau(iu)/2}\psi_\tau(iu)\,du
+ =\frac{K(\tau)+O(1/j)}{\sqrt{2\pi j}} .
+$$
+乘回提取的因子，再用 Stirling 公式即得 (9)。这里 $K$ 在小圆盘内有正的模下界。
+
+### 5.2 保留较小的指数项
+
+对 $V_j$ 作相同的系数代换，在 $|z|=1$ 上有 $|g(\tau z/d)/\tau|\le\gamma<1$，因为 $|b|<d$。故 $|V_j(\tau/j)|=O(\sqrt j\, e^{-j(1-\gamma)})$。缩小 $c$ 使 $|\Re D|<(1-\gamma)/2$，则 $V_j/E_j=O(q^j)$ 对某个 $q<1$ 一致成立。于是 $U_j$ 对所有充分大的 $j$ 在该圆盘无零点，实参数下为正，且可以选取解析对数使
+$$
+ \log U_j(y)=jD(jy)+\log K(jy)+O(1/j),\qquad |jy|\le c .
+$$
+
+固定 $|y|\le c/(2s)$，对 $j=s-1,s,s+1$ 同时用此式。函数 $u\mapsto uD(uy)$ 在实区间 $[s-1,s+1]$ 上的二阶导数为
+$2yD'(uy)+uy^2D''(uy)=O(1/s)$。$\log K(uy)$ 的二阶导数为 $O(1/s^2)$。三个余项逐一估计已足够。故 $\log U_j$ 的相邻二阶差分为 $O(1/s)$，由 (6) 得到
+$$
+ \sup_{|y|\le c/(2s)}|\Psi_s(y)|=O(1/s).
+$$
+现在对 $\Psi_s$ 本身用 Cauchy 估计，$[y^m]\Psi_s=O(s^{-1}(2s/c)^m)$，隐常数与 $m,s$ 无关。在半径减半的圆盘上对余项求和并逐项求导，正好得到 (2)、(3) 的误差及导数界。
+
+**常数项要从精确公式取。** 式 (9) 的粗余项不能用于丢掉交替项。直接代入 $U_j(0)=C_j/d^j$ 得 $\delta_s$。第 3 节末尾的精确求导给出 $\alpha_s$。若 $b=0$，由 $V_j$ 的消失阶数得到 $s\ge4$ 的一阶公式和 $s\ge6$ 的二阶公式。有限个尚未包含的下标用 $U_j(0)>0$ 和连续性补齐，适用范围与定理 1 一致。这样既能从已有积分估计重新推得一致展开，也能看出第 2 节相邻比值递推在证明方法上的作用。
+
+### 5.3 一个可以精确核验的例子
+
+取 $A=B=1,\ f(t)=\log(1+t),\ g(t)=\log(1-t/2)$，式 (1) 的余项取零。这只是检验展开的模型。由二项式定理，
+$$
+ U_j(y)=(1+(-1/2)^j)\prod_{i=0}^{j-1}(1-iy),\qquad
+ \Psi_s(y)=\delta_s+(1-\delta_s)\frac{y}{1-(s-1)y}.
+$$
+因此 $\kappa=1$，$\alpha_s=1-\delta_s$，$\beta_s=(s-1)(1-\delta_s)$。奇数 $s$ 时
+$$
+ \delta_s=-\frac{9\cdot 2^{s-1}}{(2^s-1)^2},\qquad
+ n_s^*=s+\frac{1}{|\delta_s|}.
+$$
+删去第二项将使 $\delta_s$ 变成零，所有 $n>s$ 都给出正号，实际却在 $n>n_s^*$ 时为负。[有理数检验](verify_edge.py)从三个二项式系数直接计算这个例子，在临界长度两侧核对符号。

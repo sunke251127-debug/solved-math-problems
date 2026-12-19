@@ -2,6 +2,10 @@
 
 [Main theorems](../../../README.md) · [中文证明索引](../RESULTS.md) · [Full import](Patterns.lean) · [Axiom audit](Audit.lean)
 
+[Attribution by theorem](../../../CONTRIBUTIONS.md) · [中文贡献表](../../../CONTRIBUTIONS.zh-CN.md)
+
+The project name Ronova refers to the cutoff theorem below. The audit checks logical dependencies of these declarations. Ordinary strictness, the fixed-column Fibonacci term, Liu's diagonal sufficiency, the shifted integer convolution bounds and classical Turán recurrences all have earlier sources or direct derivations. The Lean development gives separate proofs. See the [prior-work comparison](../two-run/convolution-prior.md), including the distinction between the elementary proof and Lorentzian operators.
+
 ## Main theorems
 
 Run `lake build` in this directory. A Lean file with `import Patterns` can use all the declarations below.
@@ -26,6 +30,7 @@ Run `lake build` in this directory. A Lean file with `import Patterns` can use a
 | Ronova theorem from literal word counts | [`Patterns.wordCount_cutoff_bound`](Patterns/CutoffOptimal.lean) · [`Patterns.wordCount_cutoff_sInf`](Patterns/CutoffOptimal.lean) |
 | Only the first retained odd column approaches the bound | [`Patterns.wordCount_cutoff_extremizing_sequence`](Patterns/CutoffExtremizers.lean) |
 | Four orientations at every cutoff, extra length at least three and $0\le z\le1$ | [`Patterns.Weighted.Family.all_column_bound`](Patterns/StripFamily.lean) · [`Patterns.Weighted.Family.all_sInf`](Patterns/StripFamily.lean) |
+| Johnson's question on full support. Two proofs, including index zero | [`Patterns.Conv.Johnson.convolve_curvature`](Patterns/ConvJohnson.lean) · [`Patterns.Conv.Johnson.curvature_via_monotonicity`](Patterns/ConvJohnson.lean) |
 | Exact exponent ranges for convolution | [`Patterns.Conv.powerClosed_iff`](Patterns/ConvPowerSharp.lean) · [`Patterns.Conv.binomial_convolution_iff`](Patterns/ConvPowerRange.lean) |
 | Independent Fibonacci words with a fixed number of summands | [`Patterns.Conv.fixed_tuple_sInf`](Patterns/ConvFibonacci.lean) |
 
@@ -48,6 +53,8 @@ import Patterns
 #check Patterns.wordCount_cutoff_sInf
 #check Patterns.wordCount_cutoff_extremizing_sequence
 #check Patterns.Weighted.Family.all_sInf
+#check Patterns.Conv.Johnson.convolve_curvature
+#check Patterns.Conv.Johnson.curvature_via_monotonicity
 #check Patterns.Conv.powerClosed_iff
 #check Patterns.Conv.binomial_convolution_iff
 ~~~
@@ -89,6 +96,7 @@ For the [eventual theorem](../two-run/envelope-eventual.md), the starting length
 | Zero, balanced and arbitrary positive weights | [AvoidTest](AvoidTest.lean) · [ResTest](ResTest.lean) · [WideTest](WideTest.lean) |
 | Length profiles and Hermite inequalities | [DensityTest](DensityTest.lean) · [HermiteTest](HermiteTest.lean) |
 | Nested patterns, shifts in length and score | [NestedTest](NestedTest.lean) · [DimerTest](DimerTest.lean) |
+| [Full-support backward ratios](../two-run/johnson.md) via the local inequality and a finite proof of conditional monotonicity, including the sharp Poisson example | [JohnsonTest](JohnsonTest.lean) |
 | Convolution and sums of scores | [ConvolutionTest](ConvolutionTest.lean) · [LocalConvolutionTest](LocalConvolutionTest.lean) · [DownwardTest](DownwardTest.lean) · [ParityTest](ParityTest.lean) |
 | Compositions and reference sequences | [LengthTest](LengthTest.lean) · [TiltTest](TiltTest.lean) · [BesselTest](BesselTest.lean) |
 

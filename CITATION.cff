@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite the version tag or commit used."
+message: "The version and release date identify the historical v0.3.4 paper. For later results or formalizations cite the exact commit and the linked sources in CONTRIBUTIONS.md."
 title: "Sharp uniform log-concavity bounds for binary pattern counts at every cutoff"
 authors:
   - name: "sunke251127-debug"
@@ -15,10 +15,12 @@ abstract: >-
   Fibonacci sequence. Every finite pair satisfies the strict inequality.
   Only the column k = j approaches the infimum as n grows. The earlier
   fixed-column asymptotic gives the upper bound on the best constant.
-  This version proves the matching lower bound for every word length.
+  The historical v0.3.4 paper proves the matching lower bound for every word length.
   The general formula has an analytic proof and exact integer checks.
-  Lean verifies the sharp constants 8/9 and 61/64 and the stronger
-  even-index bound. The cutoffs r = 4 and r = 5 both give 436/441.
+  That release included Lean proofs for 8/9, 61/64 and even columns.
+  Later commits formalize arbitrary cutoffs and approaching sequences.
+  Ordinary strict log-concavity and the fixed-column leading term have
+  earlier proofs. The references include the later literature comparison.
 keywords:
   - combinatorics
   - formal-verification
@@ -55,14 +57,14 @@ references:
     start: 1121
     end: 1158
     doi: "10.1007/s00026-026-00805-1"
-    url: "https://arxiv.org/abs/2408.15111v1"
+    url: "https://arxiv.org/abs/2408.15111v2"
   - type: unpublished
     authors:
       - family-names: Zeng
         given-names: Xiaojian
     title: "Conditional Schur positivity for binary-word events with at most four free positions"
     year: 2026
-    url: "https://github.com/ArtificialZeng/AI-Has-Taste/blob/f3ae144b74f238f22c2b84b5283cb14ce912fd33/reproducible_source_code/BigWIN2/BW2-PR20260914-bigdescent_logconcavity/source/manuscript/main.tex"
+    url: "https://github.com/ArtificialZeng/AI-Has-Taste/blob/572809f57aca1ff5c9cfc781db1a0d71a574abfc/reproducible_source_code/BigWIN2/BW2-PR20260914-bigdescent_logconcavity/source/manuscript/main.tex"
   - type: unpublished
     authors:
       - name: "FlareZ123/sniper (Agent 14)"
@@ -81,3 +83,88 @@ references:
     title: "Eventual log-concavity throughout the exceptional ERZ row"
     date-published: "2026-12-01"
     url: "https://github.com/FlareZ123/sniper/blob/8dd85ec1696a6860856434f0ff2d1d095d57f20c/problems/erz-big-descents/im-results/exceptional-eventual-lc-agent4.md"
+  - type: unpublished
+    authors:
+      - name: "xzwwwwww/math (repository, unsigned manuscript)"
+    title: "二进制字符串局部模式计数的对数凹性：游程展开、系数平衡与 Cassini 差式"
+    year: 2026
+    url: "https://github.com/xzwwwwww/math/blob/7b1263d66bcf89bcf901f04e88db6afdd5a25b39/%E5%AF%B9%E6%95%B0%E5%87%B9%E7%8C%9C%E6%83%B3/binary_pattern_log_concavity.tex"
+  - type: article
+    authors:
+      - family-names: "Inoue"
+        given-names: "Kiyoshi"
+      - family-names: "Aki"
+        given-names: "Sigeo"
+    title: "Joint distributions of numbers of success runs of specified lengths in linear and circular sequences"
+    year: 2005
+    url: "https://www.ism.ac.jp/editsec/aism/pdf/057_2_0353.pdf"
+  - type: unpublished
+    authors:
+      - family-names: "Liu"
+        given-names: "Feihu"
+    title: "Ehrhart Properties under Operations on Lattice Polytopes"
+    year: 2026
+    url: "https://arxiv.org/pdf/2610.06338v3"
+  - type: article
+    authors:
+      - family-names: "Brändén"
+        given-names: "Petter"
+      - family-names: "Huh"
+        given-names: "June"
+    title: "Lorentzian polynomials"
+    year: 2020
+    url: "https://arxiv.org/pdf/1902.03719v8"
+  - type: article
+    authors:
+      - family-names: "Wang"
+        given-names: "Yi"
+      - family-names: "Yeh"
+        given-names: "Yeong-Nan"
+    title: "Log-concavity and LC-positivity"
+    year: 2007
+    url: "https://arxiv.org/pdf/math/0504164v7"
+  - type: article
+    authors:
+      - family-names: "Yu"
+        given-names: "Yaming"
+    title: "Relative log-concavity and a pair of triangle inequalities"
+    year: 2010
+    url: "https://arxiv.org/pdf/1010.2043"
+  - type: unpublished
+    authors:
+      - family-names: "Marsiglietti"
+        given-names: "Arnaud"
+      - family-names: "Melbourne"
+        given-names: "James"
+    title: "Geometric and Functional Inequalities for Log-Concave Probability Sequences"
+    year: 2023
+    url: "https://arxiv.org/pdf/2004.12005v4"
+  - type: unpublished
+    authors:
+      - family-names: "Krasikov"
+        given-names: "Ilia"
+    title: "Turán inequalities and zeros of orthogonal polynomials"
+    year: 2004
+    url: "https://arxiv.org/pdf/math/0401299"
+  - type: article
+    authors:
+      - family-names: "Johnson"
+        given-names: "Oliver"
+    title: "A discrete log-Sobolev inequality under a Bakry-Émery type condition"
+    year: 2017
+    url: "https://arxiv.org/pdf/1507.06268v3"
+  - type: article
+    authors:
+      - family-names: "Saumard"
+        given-names: "Adrien"
+      - family-names: "Wellner"
+        given-names: "Jon A."
+    title: "Log-concavity and strong log-concavity: a review"
+    year: 2014
+    url: "https://arxiv.org/pdf/1404.5886"
+  - type: unpublished
+    authors:
+      - name: "OpenAI Codex (AI system, submitted by Zhongjia Xie)"
+    title: "Log-concavity of normalized convolution powers and extensions of independent sets"
+    year: 2026
+    url: "https://projectdiderot.com/papers/e64818b4-d0d4-4ce1-9f20-d4c0f17a3222"

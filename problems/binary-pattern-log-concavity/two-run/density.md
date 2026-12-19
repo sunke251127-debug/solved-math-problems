@@ -6,6 +6,8 @@
 
 若让权重和截断一起增长，见[三位模式的定量阈值](hermite.md)。
 
+[Large-power asymptotics](https://algo.inria.fr/flajolet/Publications/book.pdf#page=603) and [coefficient log-concavity](https://arxiv.org/pdf/2203.12008#page=2) supply methods. Here the degree may be fixed while the power changes. Normalization, integer lengths and the orientation corrections enter the transition at the threshold. [Source comparison](../../../CONTRIBUTIONS.md#density)
+
 ## 1. 一个有限反例
 
 原题的 $10,011$ 把两种模式的出现总数记为 $k$。现在保留一个基本模式 $10$ 或 $01$，将额外模式换成长度 $p+2$ 的任意两段串，$p\ge1$。仍统计长度为 $n$、以 1 结尾的二进制串，允许重叠。若额外模式命中 $J$ 次，整串权重为 $z^J$，其中 $z>0$。记同分串的权重和为 $b_{n,k}$。定义
