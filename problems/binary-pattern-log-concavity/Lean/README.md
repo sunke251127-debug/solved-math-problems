@@ -6,6 +6,8 @@
 
 The project name Ronova refers to the cutoff theorem below. The audit checks logical dependencies of these declarations. Ordinary strictness, the fixed-column Fibonacci term, Liu's diagonal sufficiency, the shifted integer convolution bounds and classical Turán recurrences all have earlier sources or direct derivations. The Lean development gives separate proofs. See the [prior-work comparison](../two-run/convolution-prior.md), including the distinction between the elementary proof and Lorentzian operators.
 
+The [second review](../../../CONTRIBUTIONS.md#section-review) separates the all-length odd-column estimate from its cutoff corollaries. The [new comparisons](../two-run/review.md) use convex order, Edgeworth expansions and finite differences. Their [Python checks](../two-run/verify_review.py) run separately. No new Lean statements or axioms are attributed to these comparisons.
+
 ## Main theorems
 
 Run `lake build` in this directory. A Lean file with `import Patterns` can use all the declarations below.

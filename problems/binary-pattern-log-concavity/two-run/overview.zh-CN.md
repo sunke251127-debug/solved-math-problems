@@ -12,6 +12,10 @@ $G>0$ 表示普通严格对数凹，$G>1$ 表示 $k!\,b_{n,k}$ 严格对数凹�
 
 本页按问题查找证明。[原模式的固定列首项](https://github.com/FlareZ123/sniper/blob/3d562aaa807a0b89c119c58796b32be65540994b/problems/erz-big-descents/im-results/exceptional-lc-agent4.md#lower-edge)给出 Fibonacci 候选值。额外估计是每个有限长度的奇数列严格界。跨模式问题中，[第三列展开](PRIOR_ART.md#critical)迫使四次式出现。主要充分性论证还控制其他列、全部方向和无上限的模式长度。[跨长度结果逐项对照](../../../CONTRIBUTIONS.zh-CN.md#section-joint)
 
+[**按主题复核**](../../../CONTRIBUTIONS.zh-CN.md#section-review) · [完整推导](review.zh-CN.md) · [检索式](review-queries.tsv) · [精确核算](verify_review.py)
+
+补充对照区分[全局切换与单列尾部行为](review.zh-CN.md#r2)、[双侧去截断与单侧凸序比较](review.zh-CN.md#r3)、[单行整除检验与中间列渐近展开](review.zh-CN.md#r4)。[前 75 个奇数列](review.zh-CN.md#r9)另有独立的有限差分证书，覆盖无穷多列仍须一般证明。
+
 ## 核心定理
 
 | 问题 | 答案 | 证明 |

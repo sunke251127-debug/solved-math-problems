@@ -46,7 +46,7 @@ function render(source, cn) {
     '<span class="author">sunke251127-debug</span></div>' + html +
     '<div class="source">sunke251127-debug &nbsp; / &nbsp; ' +
     '<a href="' + base + source + '">' + source + ' @ ' + commit.slice(0, 10) +
-    '</a> &nbsp; / &nbsp; 2026-12-18</div></main></body></html>'
+    '</a> &nbsp; / &nbsp; 2026-12-19</div></main></body></html>'
 }
 
 async function typeset(browser, folder, source) {
@@ -86,7 +86,7 @@ async function typeset(browser, folder, source) {
   })
   const footer = '<div style="width:100%;margin:0 21mm;font:8pt Arial;color:#526571;' +
     'border-top:1px solid #c4cecc;padding-top:6px;display:flex;justify-content:space-between">' +
-    '<span>RONOVA &nbsp; / &nbsp; 2026-12-18</span><span>' +
+    '<span>RONOVA &nbsp; / &nbsp; 2026-12-19</span><span>' +
     '<span class="pageNumber"></span> &nbsp; / &nbsp; <span class="totalPages"></span>' +
     '</span></div>'
   await page.pdf({

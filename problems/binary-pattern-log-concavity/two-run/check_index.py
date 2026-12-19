@@ -1,17 +1,19 @@
 """Check the theorem index, local documentation links and the Lean test guide."""
 
-from functools import lru_cache
-from pathlib import Path
+import csv
 import re
+from datetime import date
+from functools import cache
+from pathlib import Path
 from urllib.parse import unquote
 
 
-@lru_cache(maxsize=None)
+@cache
 def anchors(path):
     """Explicit anchors and the simple heading fragments used by the guides."""
     body = path.read_text(encoding="utf-8")
     names = set(re.findall(r'<a (?:name|id)="([^"]+)"', body))
-    for heading in re.findall(r"^#{1,6} +(.+)$", body, re.M):
+    for heading in re.findall(r"^#{1,6} +(.+)$", body, re.MULTILINE):
         names.add(re.sub(r"[^\w -]", "", heading.lower()).strip().replace(" ", "-"))
     return names
 
@@ -56,7 +58,7 @@ def check_declaration(text, path, audited):
         raise ValueError(f"Missing from Audit.lean: {name}")
     short = re.escape(name.rsplit(".", 1)[-1])
     if not re.search(rf"^(?:lemma|theorem) (?:\S+\.)?{short}(?=\s|$)",
-                     path.read_text(encoding="utf-8"), re.M):
+                     path.read_text(encoding="utf-8"), re.MULTILINE):
         raise ValueError(f"Missing declaration {name} in {path.name}")
     return name
 
@@ -64,17 +66,14 @@ def check_declaration(text, path, audited):
 def contributions(path):
     """Use explicit IDs so links survive translation and later reordering."""
     body = path.read_text(encoding="utf-8")
-    dates = set(re.findall(r"\b20\d\d-\d\d-\d\d\b", body))
-    if len(dates) != 1:
-        raise ValueError(f"Expected one review date in {path}")
     records = {}
-    for entry in re.split(r'^<a name="', body, flags=re.M)[1:]:
+    for entry in re.split(r'^<a name="', body, flags=re.MULTILINE)[1:]:
         key, _, detail = entry.partition('"></a>')
         if key.startswith("section-"):
             continue
         if key in records:
             raise ValueError(f"Duplicate contribution ID {key} in {path}")
-        heading = re.search(r"^### (\d+) .*", detail, re.M)
+        heading = re.search(r"^### (\d+) .*", detail, re.MULTILINE)
         if not heading:
             raise ValueError(f"No numbered contribution for {key} in {path}")
         tags = re.findall(r"\x60([A-F])\x60", heading[0])
@@ -83,23 +82,92 @@ def contributions(path):
             raise ValueError(f"Missing classification or source for {key} in {path}")
         if not any(x.endswith(".md") and "://" not in x for x in targets):
             raise ValueError(f"Missing proof or comparison for {key} in {path}")
+        stamps = re.findall(r"^\*\*(?:Assessment|本项判断) · (20\d\d-\d\d-\d\d)\*\*", detail, re.MULTILINE)
+        if len(stamps) != 1:
+            raise ValueError(f"Expected one dated assessment for {key} in {path}")
+        stamp = date.fromisoformat(stamps[0])
+        # Allow exactly the paired comparison pages to differ in language.
+        targets = [x.replace("/review.zh-CN.md#", "/review.md#") for x in targets]
         # Translations may put the same maths in a different order.
         formulas = sorted(re.findall(r"\$([^$\n]+)\$", detail))
-        records[key] = (heading[1], tags, targets, formulas)
+        records[key] = (heading[1], tags, targets, formulas, stamp)
     if not records:
         raise ValueError(f"Empty contribution register in {path}")
-    return dates, records
+    if len({entry[0] for entry in records.values()}) != len(records):
+        raise ValueError(f"Duplicate contribution number in {path}")
+    return records
 
 
-def check_translations(english, chinese):
-    date_en, en = contributions(english)
-    date_zh, zh = contributions(chinese)
-    if date_en != date_zh:
-        raise ValueError("Review dates differ")
+def review_index(path, records):
+    """Each reassessed result occurs once, under the topic linked in its assessment."""
+    body = path.read_text(encoding="utf-8")
+    topic_by_id = {}
+    for row in body.splitlines():
+        match = re.match(r"^\| \[(\d+) · .+?\]\([^)]*/review(?:\.zh-CN)?\.md#r(\d+)\) \|", row)
+        if not match:
+            continue
+        topic = match[1]
+        if topic != match[2]:
+            raise ValueError(f"Topic {topic} points elsewhere in {path}")
+        for status, cell in enumerate(row.split("|")[2:4]):
+            for number, key in re.findall(r"\[(\d+)\]\(#([\w-]+)\)", cell):
+                if key in topic_by_id or key not in records or records[key][0] != number:
+                    raise ValueError(f"Duplicate or mismatched entry {number} in {path}")
+                topic_by_id[key] = (topic, status)
+    for key, record in records.items():
+        links = record[2]
+        topics = [link.split("#r")[-1] for link in links if "/review.md#r" in link]
+        expected = [topic_by_id[key][0]] if key in topic_by_id else []
+        if topics != expected:
+            raise ValueError(f"Review index and assessment disagree for {key} in {path}")
+    return topic_by_id
+
+
+def review_sections(page, records, index):
+    """Compare each section's formulas, reference URLs and links back to statements."""
+    text = page.read_text(encoding="utf-8")
+    chunks = re.split(r'^<a name="(r\d+|scope)"></a>', text, flags=re.MULTILINE)
+    sections = {}
+    for key, body in zip(["intro", *chunks[1::2]], chunks[::2]):
+        if key in sections:
+            raise ValueError(f"Duplicate review section {key} in {page}")
+        formulas = sorted(re.findall(r"\$\$([^$]+)\$\$|\$([^$\n]+)\$", body))
+        urls = sorted(re.findall(r"\]\((https?://[^)\n]+)\)", body))
+        if key.startswith("r"):
+            entries = re.findall(r"\[(\d+)\]\([^)]+/CONTRIBUTIONS(?:\.zh-CN)?\.md#([\w-]+)\)", body)
+            expected = [(records[k][0], k) for k, (topic, _) in index.items() if key == "r" + topic]
+            if not expected or sorted(entries) != sorted(expected):
+                raise ValueError(f"Review entries disagree for {key} in {page}")
+        sections[key] = (formulas, urls)
+    return sections
+
+
+def check_translations(english, chinese, folder):
+    en, zh = contributions(english), contributions(chinese)
     for key in sorted(en.keys() | zh.keys()):
         if en.get(key) != zh.get(key):
-            raise ValueError(f"Check bilingual classification, sources, proofs or formulas for {key}")
-    print(f"{len(en)} bilingual contributions checked, including references and formulas.")
+            raise ValueError(f"Check bilingual dates, classification, sources, proofs or formulas for {key}")
+    index = review_index(english, en)
+    if len(index) != 48 or index != review_index(chinese, zh):
+        raise ValueError("The two review tables must identify the same 48 entries")
+    if sum(status == 0 for _, status in index.values()) != 23:
+        raise ValueError("Check the 23 retained and 25 split entries")
+    if any(en[key][-1] < date(2026, 12, 19) for key in index):
+        raise ValueError("A reassessed entry still has an earlier date")
+    first = review_sections(folder / "review.md", en, index)
+    second = review_sections(folder / "review.zh-CN.md", zh, index)
+    if first != second:
+        raise ValueError("Comparisons differ in their formulas or external sources")
+    with (folder / "review-queries.tsv").open(encoding="utf-8", newline="") as log:
+        queries = list(csv.DictReader(log, delimiter="\t"))
+    topics = {topic for topic, _ in index.values()}
+    if topics != {q["topic"] for q in queries} or any("r" + t not in first for t in topics):
+        raise ValueError("Check topics in the query log, review notes and contribution tables")
+    if len(queries) != 224 or any(not q["query"] or q["status"] not in
+                                  {"returned", "empty", "timeout"} for q in queries):
+        raise ValueError("Missing query or unexpected search status")
+    print(f"{len(en)} bilingual contributions checked, including dates, references and formulas.")
+    print(f"{len(index)} reassessments in {len(topics)} topics, {len(queries)} logged searches.")
 
 
 def check_examples(repo, base):
@@ -128,9 +196,9 @@ def main():
     index = base / "RESULTS.md"
     guide = lean / "README.md"
     audit = (lean / "Audit.lean").read_text(encoding="utf-8")
-    audited = set(re.findall(r"^#print axioms (\S+)", audit, re.M))
+    audited = set(re.findall(r"^#print axioms (\S+)", audit, re.MULTILINE))
     registers = repo / "CONTRIBUTIONS.md", repo / "CONTRIBUTIONS.zh-CN.md"
-    check_translations(*registers)
+    check_translations(*registers, base / "two-run")
     check_examples(repo, base)
     pages = {index, guide, *registers, repo / "README.md", repo / "README.zh-CN.md",
              *base.glob("*.md"), *(base / "paper").glob("*.md"), *(base / "two-run").rglob("*.md")}
