@@ -19,12 +19,16 @@ $$
 
 | 研究范围 | 核心结论 | 证明 |
 |---|---|---|
+| [任意最短模式长度](problems/binary-pattern-log-concavity/two-run/critical-function/README.zh-CN.md) | 给定 $P\ge1$，最短额外模式长为 $P+2$。两项公式对全部截断同时成立的范围恰为 $[0,\zeta_{\rm env}(P)]$。$P=2$ 时端点为 $34.4036524885\ldots$。$P\ge381289$ 时由第 114 列决定 | [分段证明](problems/binary-pattern-log-concavity/two-run/critical-function/03-window-full.md) · [计算器](problems/binary-pattern-log-concavity/two-run/critical-function/zeta_value.py) · 解析与计算证书 |
+| [单个截断的全部权重](problems/binary-pattern-log-concavity/two-run/critical-function/03-phase.md) | $P,K$ 同时充分大时，有限最优位置只可能是方向 I 的 $k=K$，或方向 IV、$p=P$ 的首个奇数列 $j\ge K$。对任意 $P\ge1$ 和充分大的 $K$，公式成立的权重至多有两个区间 | [两段定理](problems/binary-pattern-log-concavity/two-run/critical-function/03-return-fixed.md) · [切换分界](problems/binary-pattern-log-concavity/two-run/critical-function/03-return-count.md) · 解析证明 |
 | [所有额外长度与方向](#joint-lengths) | 两项公式对任意截断都成立，直至 **$\zeta=4.413436\ldots$**，含端点。$0\le z\le9/2$ 时求出全部最优值和取等位置 | [端点证明](problems/binary-pattern-log-concavity/two-run/envelope-endpoint.md) · [决定性一列的 Lean 证明](problems/binary-pattern-log-concavity/Lean/Patterns/EndpointQuartic.lean) |
 | [原题 $10,011$](problems/binary-pattern-log-concavity/main-theorem.md#all-cutoffs) | 取满足 $j\ge K$ 的最小奇数，最佳常数为 **$1-j/F_{j+3}^2$**。有限串严格高于此值。前三个值为 $8/9,\ 61/64,\ 436/441$ | [Lean](problems/binary-pattern-log-concavity/Lean/Patterns/CutoffOptimal.lean) · [极值序列](problems/binary-pattern-log-concavity/Lean/Patterns/CutoffExtremizers.lean) |
 | [整个非负权重轴](#global-activity) | 固定最短模式长度和截断后，所有 $z\ge0$ 共用有限个模式长度和分数。串长切换至多有一个聚点 | [全局证明](problems/binary-pattern-log-concavity/two-run/global-activity.md) · [大权重估计](problems/binary-pattern-log-concavity/two-run/global-tail.md) |
 | [充分长的每一行](#eventual) | **任意截断、任意权重**，一个正根决定严格对数凹性。极限端点只切换一次 | [解析证明](problems/binary-pattern-log-concavity/two-run/envelope-eventual.md) · [Lean 分界定理](problems/binary-pattern-log-concavity/Lean/Patterns/EventualSwitch.lean) |
 | [相对对数凹卷积](problems/binary-pattern-log-concavity/two-run/tilts.md) | 对两个有限正参考，若含自然零端点的正反相邻比均离散凸，两个任意区间截断可化为一个正参数。正形状、正尺度的双 Bessel 参考恰在 $a=b\ge3/2,\ t=s$ 时保持到参考卷积 | [分类](problems/binary-pattern-log-concavity/two-run/bessel.md) · [Lean 范围](CONTRIBUTIONS.zh-CN.md#tilts) · [单侧比较](problems/binary-pattern-log-concavity/two-run/review.zh-CN.md#r3) |
 | [卷积与独立计分](problems/binary-pattern-log-concavity/two-run/power-convolution.md) | 两端阶乘指数的可行范围恰为 **$[0,1]^2$**。独立分数求和保留 $[0,1]$ 内的共同下界 | [Lean 充要条件](problems/binary-pattern-log-concavity/Lean/Patterns/ConvPowerSharp.lean) · [逐系数界](problems/binary-pattern-log-concavity/Lean/Patterns/ConvSum.lean) |
+
+前两项为 AI 辅助研究稿，尚未新增 Lean 形式化，也未纳入此前的文献复核。[验证范围](problems/binary-pattern-log-concavity/two-run/critical-function/README.zh-CN.md#复核方式)
 
 [**17 组贡献复核**](CONTRIBUTIONS.zh-CN.md#section-review)　从[临界权重处的统一充分性](problems/binary-pattern-log-concavity/two-run/review.zh-CN.md#r1)、[所有权重共用的有限表](problems/binary-pattern-log-concavity/two-run/review.zh-CN.md#r2)和[同时去掉两侧截断](problems/binary-pattern-log-concavity/two-run/review.zh-CN.md#r3)看哪些步骤超出已知结果。
 

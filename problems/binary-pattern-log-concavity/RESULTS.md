@@ -27,6 +27,12 @@ $$
 
 ## 核心定理
 
+**[一般临界函数](two-run/critical-function/README.zh-CN.md)** 令 $p=a+b-2\ge P\ge1$。最短额外模式长度为 $P+2$。四个方向中，全部截断同时符合固定列极限公式，当且仅当 $0\le z\le\zeta_{\rm env}(P)$。[完整分段及证明](two-run/critical-function/03-window-full.md)给出 $P=2$ 的端点 $34.40365248857920037\ldots$、$P=4$ 到 $5$ 的下降以及从 $P=381289$ 起永久决定端点的第 114 列。[计算器](two-run/critical-function/zeta_value.py)同时输出固定起点、所有更大起点和[逐列严格性](two-run/critical-function/03-column.md)三种端点。前两种含端点，第三种不含。
+
+**[全权重下的单个截断](two-run/critical-function/03-phase.md)** 对任意 $P\ge1$ 和[充分大的 $K$](two-run/critical-function/03-return-fixed.md)，等式成立的权重集合至多有两段。当 $P,K$ 同时充分大时，若下确界能取到，有限位置只可能来自方向 I 第 $K$ 列，或方向 IV 最短模式的第一保留奇数列。允许无穷次最优串长切换的[最大截断](two-run/critical-function/03-return-integer.md)满足 $K_{\rm sw}(P)\sim\exp(2P+6)/4$。这些渐近结果尚未给出统一数值起点。另有[明确起点版](two-run/critical-function/03-effective.md)，研究对给定分数以后的所有截断同时有效的首端点。
+
+以上两项为 AI 辅助研究稿，以解析推导和计算证书为依据，未作优先权认定，未纳入上方 77 项复核或 Lean 审计。[计算范围](two-run/critical-function/README.zh-CN.md#复核方式) · [切换复核](two-run/critical-function/03-phase-checks.md) · [常规检查](two-run/critical-function/check_quick.py)
+
 **[跨模式长度的最佳常数与精确端点](two-run/envelope-endpoint.md)** 同时优化四种方向、模式长度、串长和保留列。令 $\zeta=4.413436023838113\ldots$ 为 $4z^4-10z^3-30z^2-16z-3$ 的唯一正根。所有截断都适用两项公式，当且仅当 $0\le z\le\zeta$。对 $z\le9/2$ 的所有例外，[第三列的有限串长规则](two-run/envelope-steps.md)给出最优值与取等位置。[第三列的一阶展开](two-run/PRIOR_ART.md#critical)直接给出端点必要性，主要的有限估计用于包括临界根在内的统一充分性。可用[精确计算器](two-run/sharp_bound.py)直接复算。
 
 **[全权重有限性与唯一可能的聚点](two-run/global-activity.md)** 固定 $P,K$ 后，所有 $z\ge0$ 共用有限个模式长度和分数。至多一列可能需要无界串长。当 $P\ge j$ 时连串长也可用同一个有限列表。$P<j$ 时给出唯一候选权重和从右侧切换的判据。

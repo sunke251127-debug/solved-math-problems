@@ -4,6 +4,8 @@
 
 [**Contribution register**](../../../CONTRIBUTIONS.md) · [Scope of the search](PRIOR_ART.md#scope) · [Corrections](PRIOR_ART.md#correction)
 
+**[Variable minimum length](critical-function/README.md)** gives the [critical weight for every starting parameter](critical-function/03-window-full.md), the [one-cutoff result for large cutoffs](critical-function/03-return-fixed.md) and [reproducible checks](critical-function/README.md#verification). These research drafts use analysis and computation. They are outside the earlier priority review and Lean audit.
+
 Use this page to find proofs. The [original fixed-column term](https://github.com/FlareZ123/sniper/blob/3d562aaa807a0b89c119c58796b32be65540994b/problems/erz-big-descents/im-results/exceptional-lc-agent4.md#lower-edge) gives the Fibonacci candidates. The extra ingredient is the strict odd-column bound at every finite length. In the joint problem [expanding column three](PRIOR_ART.md#critical) forces the quartic. The main sufficiency argument controls the other columns, all orientations and arbitrarily long patterns as well. [Review of the joint results](../../../CONTRIBUTIONS.md#section-joint)
 
 [**Review by topic**](../../../CONTRIBUTIONS.md#section-review) · [Full derivations](review.md) · [Query log](review-queries.tsv) · [Exact checks](verify_review.py)
