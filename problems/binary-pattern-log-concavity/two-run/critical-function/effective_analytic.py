@@ -5,7 +5,7 @@ from tempfile import TemporaryDirectory
 from pathlib import Path
 from subprocess import run
 import os
-from frontier_tails import expneg
+from tail_bounds import expneg
 def constants(t=Q(1145,100),T=Q(1255,100),z=Q(73)):
     A=Q(8,5);R=Q(17,64);b=Q(1,4);n=22;k=384
     assert Q(1145,100)<=t<T<=Q(1255,100) and 73<=z<=80

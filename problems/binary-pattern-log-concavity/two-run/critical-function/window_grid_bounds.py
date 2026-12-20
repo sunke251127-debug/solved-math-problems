@@ -1,7 +1,7 @@
 """Low column spline constants and binomial edge. Strict rational bounds."""
 from fractions import Fraction as F
 from math import factorial
-from medium_tails import expneg
+from tail_bounds import expneg
 def main():
     for d in range(6,194):
         e=[F(1),0,0,0]

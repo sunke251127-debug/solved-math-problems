@@ -31,7 +31,11 @@ def target(m,n):
     der=lambda t:21429-t*(8342+t*(-24354+t*12204))
     # -A'(z) is proportional to der(t)*(1-t)^2. It is positive and decreasing.
     # On [-.27,.25], der>19000 and its derivative is at most 3835.
-    return phi(c),der(b)*240/100000/(120+Q(n,8))**2,der(a)*240/100000/(120+Q(m,8))**2
+    # Clear the eighths before forming the exact derivative ratio.
+    assert 0 < m <= n
+    def slope(t, i):
+        return Q(der(t) * 240 * 64, 100000 * (960 + i)**2)
+    return phi(c), slope(b, n), slope(a, m)
 
 class Trial:
     def __init__(self,row):

@@ -24,7 +24,7 @@ def verify():
     # theta=(sqrt(1+4z)-1)/(sqrt(1+4z)+1)
     assert (1+4*hi)*11**2<189**2 and 1+4*lo>16**2
     th=Q(89,100);j=115
-    assert (4+1/lo)/(1-th**(j+1))**2<Q(41,10)
+    assert 0 < th < 1 and 4+1/lo < Q(41,10)*(1-th**(j+1))**2
     assert (1+th**(j+1))/(1-th**(j+1))<Q(1001,1000)
     assert Q(41,10)*(j+1)**2*th**(j+1)*Q(1001,1000)/(lo*16)<Q(1,10000)
     assert th*Q(j+2,j+1)**2<1
@@ -36,7 +36,7 @@ def verify():
     assert t*l>2 and b*h<3
     d=Q(5,4)
     assert Q(3,16)<l-d/(240*t) and h+d/(240*t)<Q(31,128)
-    assert d/(384*t)<Q(1,20)/Q(1255,100)**2
+    assert t > 0 and 20*d*Q(1255,100)**2 < 384*t
     print("PASS reference derivative, parity cutoff, saddle coordinate overlap")
     # Convexity and local integer probes in columns 114..383.
     assert Q(5,10**12)+383**2*Q(5,10**10)**2/100<Q(9,10000)*Q(1,10**8)
@@ -46,8 +46,11 @@ def verify():
     e=Q(3,10**14); m=384
     DD=Q(35,100)
     J=8;H=Q(13,10)
-    dD=J/DD**2+2*(J*J*Q(5,4))/DD**3
-    dL=J/(2*DD**2);dS=2*J/DD**2
+    assert DD > 0
+    inverse = Q(1, DD)
+    dD = J*inverse**2 + 2*J*J*Q(5,4)*inverse**3
+    dL = Q(J,2)*inverse**2
+    dS = 2*J*inverse**2
     err=(1+Q(1,384))*e*(dD+4*m*dL+m*dS+(4*m*m+H*m)/DD)
     assert err<Q(1,10**6)
     assert 2*Q(385,10**6)+Q(2,10000)*Q(385,384)<Q(1,100)

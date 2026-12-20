@@ -50,27 +50,19 @@ def upper():
         nextp={251:281,281:321,321:377,377:451,451:551,551:701,701:951,951:1351,1351:1901,1901:2625}[p]
         yield p,nextp-1,240,10,20,0,1,0,0
 
-def main(jobs=3,groups='lower,ends,core,upper'):
-    parts=dict(lower=lower,ends=ends,core=core,upper=upper)
-    tasks=[x for f in groups.split(',') for x in parts[f]()]
+
+def run_charts(kernel, jobs, tasks):
     data='2624\n'+' '.join(str(ceil_weight(p)) for p in range(8,2625))+'\n'
     assert len(set(tasks))==len(tasks)
-    # lower bounds forced by all four tables
-    for p in range(8,2625):
-        c=F(ceil_weight(p),100000*p*p)
-        assert 0<c<1006
-        assert 1+4*c*F(106,100) <= F(1000,15)**2
-        assert 1+4*c*F(106,100) <= F(limit(p),5)**2
-    assert 1+4*165*F(106,100) < F(160,5)**2
     with tempfile.TemporaryDirectory() as d:
-        exe=compile_binary('window_high',d)
+        exe=compile_binary(kernel, d)
         def solve(x):
             line=' '.join(map(str,(*x[:7],-1,*x[7:])))+'\n'
             r=subprocess.run([str(exe)],input=data+line,capture_output=True,text=True)
             a=r.stdout.split()
             if r.returncode or a[:1]!=['PASS']:
                 print('diagnostic',line.strip(),r.stdout,r.stderr,flush=True)
-                return x,None
+                raise RuntimeError(f"Unresolved parameter region {x}")
             assert a.count('PASS')==1
             assert x[7]!=5 or a[1]=='independent'
             assert x[7]==5 or int(a[1])==x[7]
@@ -83,6 +75,19 @@ def main(jobs=3,groups='lower,ends,core,upper'):
             result=list(e.map(solve,tasks))
     assert [x for x,q in result if q]==tasks
     sums=[sum(q[i] for x,q in result) for i in range(4)]
+    return sums
+
+def main(jobs=3,groups='lower,ends,core,upper'):
+    parts=dict(lower=lower,ends=ends,core=core,upper=upper)
+    tasks=[x for f in groups.split(',') for x in parts[f]()]
+    # lower bounds forced by all four tables
+    for p in range(8,2625):
+        c=F(ceil_weight(p),100000*p*p)
+        assert 0<c<1006
+        assert 1+4*c*F(106,100) <= F(1000,15)**2
+        assert 1+4*c*F(106,100) <= F(limit(p),5)**2
+    assert 1+4*165*F(106,100) < F(160,5)**2
+    sums = run_charts("window_high", jobs, tasks)
     print('PASS high',groups,len(tasks),'charts, calls leaves nodes skips',*sums)
 if __name__=='__main__':
     if not __debug__:raise SystemExit('use assertions')

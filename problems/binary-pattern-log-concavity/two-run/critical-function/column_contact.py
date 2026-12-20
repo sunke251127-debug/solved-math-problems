@@ -2,7 +2,7 @@
 from math import comb
 from fractions import Fraction as Q
 from critical100 import primary,diff,prod as mult,C,U,V,Z,add
-from medium_low import bern,split
+from bernstein_low import bern,split
 from collections import defaultdict
 from itertools import product
 

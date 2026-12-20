@@ -1,9 +1,9 @@
 """Generate and certify the paired Gauss-Legendre rules. Python stdlib.
-Usage: python -B -S window_gauss.py [destination header]
+Usage: python -B -S window_gauss.py [--write-header]
 """
 from math import cos, pi
 from fractions import Fraction as F
-from sys import argv
+from argparse import ArgumentParser
 from pathlib import Path
 def point(n,x,D):
     a,b=D,x
@@ -51,12 +51,18 @@ def rule(n):
     assert sum(w[0] for x,w in vals)<=1<=sum(w[1] for x,w in vals)
     print('Certified',n,'nodes and weights',flush=True)
     return 'const Node Q'+str(n)+'[]={\n'+',\n'.join(' {'+qwire(*x)+','+qwire(*w)+'}' for x,w in vals)+'\n};\n'
-def main(file=None):
+def main(write_header=False):
     z='// Produced and checked by window_gauss.py. Each line represents two nodes.\n'
     z+=rule(512)+rule(848)
-    if file:Path(file).write_bytes(z.encode('ascii'))
-    else:assert z.encode('ascii')==Path(__file__).with_name('window_gauss.hpp').read_bytes()
+    header = Path(__file__).resolve().with_name('window_gauss.hpp')
+    if write_header:
+        header.write_bytes(z.encode('ascii'))
+    else:
+        assert z.encode('ascii') == header.read_bytes()
     print('PASS quadrature tables')
 if __name__=='__main__':
     if not __debug__:raise SystemExit('use assertions')
-    main(*argv[1:])
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument('--write-header', action='store_true',
+                        help='Regenerate window_gauss.hpp in this source directory')
+    main(parser.parse_args().write_header)

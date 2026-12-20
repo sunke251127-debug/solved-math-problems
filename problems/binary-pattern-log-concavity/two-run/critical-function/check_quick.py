@@ -32,6 +32,29 @@ def check_endpoint_flags():
     print("Checked the endpoint flags and witnesses at P=1..5.", flush=True)
 
 
+def run_check(name):
+    result = subprocess.run(
+        [sys.executable, "-B", "-E", "-S", "-X", "utf8", str(ROOT / f"{name}.py")],
+        cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+        encoding="utf-8",
+    )
+    if result.returncode:
+        print(result.stdout, flush=True)
+        result.check_returncode()
+    return result.stdout
+
+
+def compare_short_reports():
+    """Recompute deterministic rational bounds, preserving the submitted reports."""
+    names = ("discrete_small", "medium_small", "envelope_tails", "discrete_tails",
+             "frontier_tails", "effective_tails", "medium_tails")
+    for name in names:
+        expected = (ROOT / "verification" / f"{name}.txt").read_text(encoding="utf-8")
+        if run_check(name).splitlines() != expected.splitlines():
+            raise RuntimeError(f"Rational bounds differ from the published report for {name}")
+    print(f"Reproduced {len(names)} short rational reports.", flush=True)
+
+
 def main():
     if not __debug__:
         raise SystemExit("Assertions must be enabled")
@@ -43,19 +66,13 @@ def main():
                 raise FileNotFoundError(path)
     print(f"Located {len(tests)} certificate programs and reports.", flush=True)
     check_endpoint_flags()
+    compare_short_reports()
     names = ["check_window_records", "check_zeta_value",
              *SUITES["return"].split(), *SUITES["phase"].split()]
     for name in names:
         print(f"Checking {name}", flush=True)
-        result = subprocess.run(
-            [sys.executable, "-B", "-E", "-S", "-X", "utf8", str(ROOT / f"{name}.py")],
-            cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-            encoding="utf-8",
-        )
-        if result.returncode:
-            print(result.stdout, flush=True)
-            result.check_returncode()
-        lines = [line for line in result.stdout.splitlines() if line.startswith("PASS ")]
+        output = run_check(name)
+        lines = [line for line in output.splitlines() if line.startswith("PASS ")]
         if not lines:
             raise RuntimeError(f"No completion marker for {name}")
         print(lines[-1], flush=True)

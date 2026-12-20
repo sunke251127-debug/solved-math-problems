@@ -1,7 +1,7 @@
 """Short-string comparison. No floating-point tests."""
 from fractions import Fraction as F
 from column_bounds import upper
-from medium_tails import expneg
+from tail_bounds import expneg
 import column_bounds
 
 def short_large():

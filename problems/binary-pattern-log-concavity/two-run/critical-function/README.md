@@ -72,7 +72,13 @@ python -B -E -S zeta_value.py --digits 12 1 2 4 5 34 35 56 2623 2624 381288 3812
 python -B -E -S check_quick.py
 ~~~
 
-[Routine CI](check_quick.py) checks the manifest and endpoint flags at $P=1,\ldots,5$, reconstructs the task coverage against ten published logs, checks 222 brackets at 112 starting parameters and runs the six return and switching checks. The latter include 100 simple adjacent-length crossings restricted to IV, $p=8,k=31$, $2650\le n\le2750$ and $8150\le z\le8400$. This is a local test of the mechanism. The large-parameter arguments use the estimates in the proofs.
+[Routine CI](check_quick.py) checks the manifest and endpoint flags at $P=1,\ldots,5$, reproduces seven rational reports line by line, reconstructs the task coverage against ten published logs, checks 222 brackets at 112 starting parameters and runs the six return and switching checks. The latter include 100 simple adjacent-length crossings restricted to IV, $p=8,k=31$, $2650\le n\le2750$ and $8150\le z\le8400$. This is a local test of the mechanism. The large-parameter arguments use the estimates in the proofs.
+
+### How the certificates fit together
+
+The individual programs specify the ranges used in the proofs. The shared routines implement the [Newton coefficients](newton_checks.py), [low-column Bernstein bounds](bernstein_low.py), [short and long strips](strip_bounds.py), [four tail losses](tail_bounds.py) and [interval grid checks](grid_checks.py). The [two finite contact passes](check_window_peak.py) use the same output checks for different column ranges. The [Gauss node program](window_gauss.py) checks the submitted header by default. Its optional --write-header command regenerates only that header.
+
+### Full replay
 
 For a **full replay** use a separate checkout. The [runner](verify.py) writes reports under verification. The seven direct passes alone cover 502,224,706,110 comparison intervals. The final [record check](check_window_records.py) reconciles the outputs and does not regenerate them. Allow many hours. Individual suites can also be selected by name.
 

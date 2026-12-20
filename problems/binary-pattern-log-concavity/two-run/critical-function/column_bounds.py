@@ -1,15 +1,16 @@
 """Strict column comparison for p>=24, the analytic estimates in 03-column-*.md."""
 from fractions import Fraction as F
 from math import factorial
-from medium_tails import expneg,sqrt_upper
+from tail_bounds import expneg,sqrt_upper
 from medium_small import expup
 def upper(t):
     assert 0<=t<=2
     return expup(F(t)/2)**2
 def mass():
     v=F(1,24);z=F("1.57");b=F(".46")
-    assert z<b/(1-b)**2
-    assert (1+b)**2/(1-b**12)**2*(1+v*(1+v)/z)<F("2.2")
+    assert 0 < b < 1 and z > 0
+    assert z * (1-b)**2 < b
+    assert (1+b)**2 * (z+v*(1+v)) < F("2.2") * (1-b**12)**2 * z
     C=F("2.2")*b**11
     assert C<F(".0005")
     r=48

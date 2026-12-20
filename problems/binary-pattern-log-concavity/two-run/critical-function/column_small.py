@@ -4,7 +4,7 @@ from functools import lru_cache
 from itertools import product
 from collections import defaultdict
 from column_contact import positive
-from medium_low import add,mul,split,bern
+from bernstein_low import add,mul,split,bern
 import sys
 
 def power(q,n):

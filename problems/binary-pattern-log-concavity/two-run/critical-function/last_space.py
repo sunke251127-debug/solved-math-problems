@@ -12,7 +12,9 @@ def formula(p,k,m,i,u):
         return Q(q*t+(q+m)*x,(q+m)*(t+x)) if e else Q(1)
     c=Q((k+1)*q*(q-1)*(q-2)*(N+1)*(t-3)**u*b*(b-1),
         (m+1)*N*(N-1)*(q+1)*(t+1)*(t+2)*comb(t+b,b))
-    return c*phi(q-3,m+1,t-4,u)*phi(q+1,m,t+2,b-2)/phi(q,m,t,b)**2
+    center = phi(q,m,t,b)
+    assert center > 0
+    return Q(c*phi(q-3,m+1,t-4,u)*phi(q+1,m,t+2,b-2), center**2)
 def raw(p,k,m,i,u):
     e,r,s=directions[i];r+=k;s+=k
     n=r+s+(p-2)*m+p-4+u

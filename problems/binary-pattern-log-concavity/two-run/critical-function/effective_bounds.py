@@ -16,7 +16,7 @@ def verify():
     assert t*l>2 and T*h<3
     d=Q(5,4)
     assert Q(3,16)<l-d/(240*t)-v/240 and h+d/(240*t)<Q(31,128)
-    assert d/(384*t)<Q(1,20)/t1**2
+    assert t > 0 and t1 > 0 and 20*d*t1**2 < 384*t
     A,B=series(t0)
     eta=t0*t0*B/(A-1)**2
     assert 4*b*eta/(1-t1*v)**2<Q(42,100)

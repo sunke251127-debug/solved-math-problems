@@ -2,7 +2,7 @@
 from fractions import Fraction as F
 from math import factorial
 from functools import lru_cache
-from medium_tails import expneg,sqrt_upper,atan
+from tail_bounds import expneg,sqrt_upper,atan
 from check_window_direct import high
 from check_window_wide import limit
 
@@ -57,7 +57,7 @@ def strip():
     assert g(F("4.5"))>F(".05")
     assert F("4.5")/(1-expneg(F("4.5")))<F("4.57")
     assert F("4.57")+11<16 and 2+F(".385")*121<49
-    b=4*1006*eta(22)/F(".05")**2
+    b = F(4*1006*eta(22), F(".05")**2)
     assert 2*F("4.57")+b*22/4<16 and 2+b*121<49
     assert 49/(1-u)**2<61
     assert 16*u/(1-u)<F("1.85")
@@ -69,25 +69,25 @@ def strip():
     h=F(".005")
     assert E(F("4.57")*h/(1-h))-1<F(".024")
     assert E(32*h)-1<F(".174")
-    assert 4*1006*eta(32)*E(32*h)/F(".07")**2<F(".000014")
+    assert 4*1006*eta(32)*E(32*h) < F(".000014")*F(".07")**2
     assert F(".024")*F("2.024")+F(".000014")*32*h<F(".175")
     assert (1-F(".092"))**2<1-F(".175")
     assert F("1.024")*F("1.092")-1<24*h
     assert 4*F(".015")*(F(".908")*F(".976")-F(".092")*F(".024"))/(F("1.092")+F("1.024"))**2>1-F(".995")**2
     assert F("1.092")/F(".908")<F("1.25")
-    assert F("1.01")*24**2/(2*F(".88"))<340
+    assert F("1.01")*24**2 < 340*2*F(".88")
     assert F("1.25")*(341+4*200)<2000
     assert 10000*(1+21**2)*E(F("35.6"))<10**24
     # t>=64: small alpha, eta, 1-e, Taylor remainders
     assert g(F(4))>F(".07")
     assert eta(64)<F(1,10**19)
-    b=4*1006*eta(64)/F(".07")**2
+    b = F(4*1006*eta(64), F(".07")**2)
     assert b<F(1,10**13) and b*64**4<F(1,10**6)
     assert b*64+eta(64)<F(1,10**12) and 2*b*64**2+eta(64)<F(1,10**10)
     print('PASS complex strip, cancellation and large t enclosures')
 def arcs():
     # default small disc
-    assert 1/(1-F(5,9))==F("2.25")
+    assert (1-F(5,9))*F("2.25") == 1
     assert F("2.25")+4==F("6.25")
     assert E(F("2.5"))<13
     assert F("1.31")**2*F(".59")>1

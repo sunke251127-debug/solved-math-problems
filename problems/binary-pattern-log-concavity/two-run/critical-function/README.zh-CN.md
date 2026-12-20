@@ -122,7 +122,11 @@ $$
 python -B -E -S check_quick.py
 ~~~
 
-以下是全量重算的环境与命令。
+### 证书与代码
+
+各验证程序指定证明所用的参数范围。具体计算见 [Newton 系数](newton_checks.py)、[低列 Bernstein 界](bernstein_low.py)、[长短区间估计](strip_bounds.py)、[四项尾部损失](tail_bounds.py)和[区间网格](grid_checks.py)。两组有限接触采用[同一套输出检查](check_window_peak.py)，分别覆盖不同的列范围。[求积节点程序](window_gauss.py)默认只核对已有表，加 --write-header 时仅重建对应的头文件。
+
+### 全量重算
 
 在本目录用 Python 3.11 或更新版本运行，整数计算可用标准库，长多项式建议安装 python-flint 0.9.0 加速。分组 leading、sharp、lattice、middle、window 的网格组、frontier 和 effective 还需要可从命令行调用的 g++，使用 C++17 和 IEEE 754 双精度。sharp、middle、single-grid 和 recovery-grid 的有限列部分另需 long double 具有至少 64 位有效数字及 16384 的最大指数。每个验证程序使用独立进程，不要关闭断言。
 
@@ -152,4 +156,4 @@ python -B -E -S verify.py critical
 python -B -E -S check_window_records.py
 ~~~
 
-[常规 CI 检查](check_quick.py)只需要标准库。它核对 $P=1,\ldots,5$ 的端点归属，重建覆盖清单并与已提交的十组记录核对，独立计算 112 个起点的端点样本，再运行六项[返回与最优位置检查](03-phase-checks.md)。它不会重新执行数千亿次区间比较。全量命令会重写本目录下相应的验证记录，建议在单独的检出目录中执行。大规模有限域计算还需 OpenMP 和 AVX2，详见[环境与计算步骤](03-slope-degree.md)。无穷范围的结论依赖文稿里的数学归约。
+[常规 CI 检查](check_quick.py)只需要标准库。它核对 $P=1,\ldots,5$ 的端点归属，逐行复现七份有理数估计记录，重建覆盖清单并与已提交的十组记录核对，独立计算 112 个起点的端点样本，再运行六项[返回与最优位置检查](03-phase-checks.md)。它不会重新执行数千亿次区间比较。全量命令会重写本目录下相应的验证记录，建议在单独的检出目录中执行。大规模有限域计算还需 OpenMP 和 AVX2，详见[环境与计算步骤](03-slope-degree.md)。无穷范围的结论依赖文稿里的数学归约。

@@ -3,7 +3,8 @@ from scales import Interval as I, F, exp_bound
 def work(P):
     def vals(a):
         E=I(exp_bound(2*a.l).l,exp_bound(2*a.r).r)
-        R=4*E/(E-1)**2
+        assert E.l > 1
+        R = 4 * E * ((E-1)**2).inverse()
         lam=P*P/(4*a*a)
         C=(E+1)/(E-1)
         return F(5,6)-lam/2+R,lam,a*C*R,R

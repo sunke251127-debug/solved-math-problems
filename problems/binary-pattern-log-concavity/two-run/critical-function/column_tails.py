@@ -1,6 +1,6 @@
 """Rational verification of the tail losses in column_high.cpp, r>=48, H<=1.56."""
 from fractions import Fraction as F
-from medium_tails import expneg,sqrt_upper,atan
+from tail_bounds import expneg,sqrt_upper,atan
 from column_bounds import upper
 
 def main():
@@ -14,7 +14,10 @@ def main():
     assert om>F(".819")
     assert expneg_exp(F(".4"))<F(".85")
     assert F(".4")*(4+F(1,24))+F(".75") < F(".15")*48
-    def beta(t):return 4*z*t*t*expneg(t)/(1-expneg(t))**2/F(".41")**2
+    def beta(t):
+        e = expneg(t)
+        assert 0 < e < 1
+        return F(4*z*t*t*e, ((1-e)*F(".41"))**2)
     t=24*H
     assert (2/(1-x)+beta(t)*t/(4*H))*F(49,48)<F("2.6")
     assert 2/(1-x)+beta(t)*t/(4*H)+F("1.25")/(48*H)<F("2.6")
