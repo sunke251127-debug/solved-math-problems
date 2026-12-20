@@ -49,8 +49,10 @@ def short_bounds(p, upper, scale, width, height, precision):
     # integral tails, using exp(-q a^2)/(2qa), and integration by parts
     q=Q(94,100);b=24
     A=expneg(q*b*b)
+    assert q > 0 and b > 0
     J = Q(A, 2*q*b)
-    assert 10*(J+10*(b*A+J)/(2*q))<Q(1,10**10)
+    # Compare after multiplying by the positive factor 2*q.
+    assert 10*(2*q*J + 10*(b*A+J)) < 2*q*Q(1,10**10)
     # for omega>a*sqrt(K) the bound decreases, use e^x>=x^8/8!
     t=Q(T,10**8)
     assert 18*10**20*Q(factorial(8),10**6) < Q(1,10**10)*(Q(18,100)*t)**8

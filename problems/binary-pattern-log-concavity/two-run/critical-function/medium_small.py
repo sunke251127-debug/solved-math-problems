@@ -34,9 +34,11 @@ def long():
     delta=Q(23,25)*(Q(1,2)-C/3+C*C/8-C**3/30)
     assert delta/(1+3*v)-Q(1,10)>Q(17,100)
     assert Q(13,10)*4*73*v*expup(Q(52,100)*200*v)<Q(17,100)
-    assert 73<Q(89,100)/(1-Q(89,100))**2
-    assert (1+Q(89,100))/(1-Q(89,100)**201)<2
-    assert Q(89,100)*expup(Q(52,100)*v)<Q(9,10)
+    theta = Q(89,100)
+    assert 0 < theta < 1
+    assert 73*(1-theta)**2 < theta
+    assert 1+theta < 2*(1-theta**201)
+    assert theta*expup(Q(52,100)*v) < Q(9,10)
     assert Q(13,10)*200*201*v*4*Q(9,10)**200<Q(17,100)
     print("PASS long: p>=2623, lambda<=73, u>=5r/2+4")
 if __name__=="__main__":short();middle();long()
