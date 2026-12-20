@@ -54,7 +54,7 @@ On the last branch, $Z(P)=70.136152373570288\ldots P^2+5502.595167109608\ldots P
 Two related questions give different functions.
 
 * If the same weight must work for **every** starting parameter $P'\ge P$ and every $K$, use $\zeta_{\rm all}(P)$. This equals $Z(5)$ at $P=4$, $Z(56)$ on $34\le P\le55$ and $Z(P)$ elsewhere. The endpoint is included.
-* If each finite center must strictly exceed its **own** column limit, use the [open endpoint](03-column.md) $\zeta_{\rm col}(P)$. It agrees numerically with $Z(P)$ only for $P=1,2$. For every $P\ge9$ orientation I at $p=P,k=3$ gives first equality.
+* If each finite center must strictly exceed its **own** column limit, use the [columnwise threshold](03-column.md) $\zeta_{\rm col}(P)$. For $P=1,2$ this equals $Z(P)$ and is included. For $P\ge3$ it is strictly smaller and excluded. For every $P\ge9$ orientation I at $p=P,k=3$ gives first equality.
 
 ## One cutoff at a time
 
@@ -72,7 +72,7 @@ python -B -E -S zeta_value.py --digits 12 1 2 4 5 34 35 56 2623 2624 381288 3812
 python -B -E -S check_quick.py
 ~~~
 
-[Routine CI](check_quick.py) checks the manifest, reconstructs the task coverage against ten published logs, checks 222 brackets at 112 starting parameters and runs the six return and switching checks. The latter include 100 simple adjacent-length crossings restricted to IV, $p=8,k=31$, $2650\le n\le2750$ and $8150\le z\le8400$. This is a local test of the mechanism. The large-parameter arguments use the estimates in the proofs.
+[Routine CI](check_quick.py) checks the manifest and endpoint flags at $P=1,\ldots,5$, reconstructs the task coverage against ten published logs, checks 222 brackets at 112 starting parameters and runs the six return and switching checks. The latter include 100 simple adjacent-length crossings restricted to IV, $p=8,k=31$, $2650\le n\le2750$ and $8150\le z\le8400$. This is a local test of the mechanism. The large-parameter arguments use the estimates in the proofs.
 
 For a **full replay** use a separate checkout. The [runner](verify.py) writes reports under verification. The seven direct passes alone cover 502,224,706,110 comparison intervals. The final [record check](check_window_records.py) reconciles the outputs and does not regenerate them. Allow many hours. Individual suites can also be selected by name.
 
