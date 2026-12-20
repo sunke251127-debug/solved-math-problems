@@ -1,0 +1,13 @@
+env normalized peak 1005.383642040660551 1005.383642040660552
+env extreme second difference 899 114.744171344287999 114.744171344288000
+env extreme second difference 56 1034.575025591097916 1034.575025591097917
+PASS exact shape tests env through 2623
+all normalized peak 1000.981905797834451 1000.981905797834452
+all extreme second difference 899 114.744171344287999 114.744171344288000
+all extreme second difference 57 952.078876462170389 952.078876462170390
+PASS exact shape tests all through 2623
+transition 2624 second difference 134.7234520542161 134.7234520542162
+transition 381288 second difference 130.2452237090910 130.2452237090911
+transition 381289 second difference 124.6206191460595 124.6206191460596
+PASS whole-range second difference and log-concavity bounds
+PASS normalized column, peak 10.489325202574428 10.489325202574429

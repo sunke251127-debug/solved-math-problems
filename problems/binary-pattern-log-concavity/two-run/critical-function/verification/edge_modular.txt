@@ -1,0 +1,4 @@
+PASS projective checks 509
+column 3, distinct residues (length, activity) [(44, 281), (129, 120), (167, 205), (416, 92)]
+PASS all 509 finite length residues
+PASS all 509 finite activity residues

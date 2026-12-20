@@ -1,0 +1,1 @@
+PASS k=116, prime 563; infinity, both projections and base-point exclusion

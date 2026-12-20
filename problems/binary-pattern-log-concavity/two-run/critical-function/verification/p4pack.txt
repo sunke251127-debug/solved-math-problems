@@ -1,0 +1,11 @@
+q 1 marked 0 minimal margin 19474
+q 1 marked 1 minimal margin 4549
+q 2 marked 0 minimal margin 31611
+q 2 marked 1 minimal margin 24016
+q 3 marked 0 minimal margin 35646
+q 3 marked 1 minimal margin 30803
+q 4 marked 0 minimal margin 37783
+q 4 marked 1 minimal margin 33899
+PASS packing and derivative
+PASS marked 0
+PASS marked 1

@@ -1,0 +1,35 @@
+PASS 114 coordinates, reference, growth
+PASS 116 coordinates, reference, growth
+PASS 118 coordinates, reference, growth
+PASS p>=2623 to 381289, signed branch separates before and after p=2623 and 381288
+PASS predicted integer neighborhood at p=2623,2624
+Jet 114 digits 56 size 32509 relative error units 1e-30 396 22557 1285714
+114 length minimum in units 1e-13 451034
+114 weight minimum in units 1e-13 23205668
+114 0 -1/8 f/w^2 units 1e-17 25909 404607
+upper tilted derivative 6471
+114 -1/2 3/4 f/w^2 units 1e-17 -633395 -45622
+114 1/2 3/4 f/w^2 units 1e-17 -639154 -45622
+114 -1 3/4 f/w^2 units 1e-17 284044 4694756
+114 1 3/4 f/w^2 units 1e-17 284044 4781066
+PASS tilted convexity, slope, enclosures for 114
+Jet 116 digits 56 size 32509 relative error units 1e-30 739 42092 2399204
+116 length minimum in units 1e-13 425728
+116 weight minimum in units 1e-13 22662807
+116 0 -1/8 f/w^2 units 1e-17 25491 413155
+upper tilted derivative 6483
+116 -1/2 3/4 f/w^2 units 1e-17 -719144 -49051
+116 1/2 3/4 f/w^2 units 1e-17 -725688 -49051
+116 -1 3/4 f/w^2 units 1e-17 262736 4505827
+116 1 3/4 f/w^2 units 1e-17 262736 4588672
+PASS tilted convexity, slope, enclosures for 116
+Jet 118 digits 56 size 32509 relative error units 1e-30 1378 78543 4476907
+118 length minimum in units 1e-13 401958
+118 weight minimum in units 1e-13 22081919
+118 0 -1/8 f/w^2 units 1e-17 25933 437185
+upper tilted derivative 6722
+118 -1/2 3/4 f/w^2 units 1e-17 -831131 -53807
+118 1/2 3/4 f/w^2 units 1e-17 -838699 -53807
+118 -1 3/4 f/w^2 units 1e-17 251638 4488564
+118 1 3/4 f/w^2 units 1e-17 251638 4571102
+PASS tilted convexity, slope, enclosures for 118

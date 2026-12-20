@@ -1,0 +1,4 @@
+PASS r=1 at every weight
+PASS p>=8 all scores, orientations, whole weight axis
+PASS p=5,6,7 failure list 5952 conditions including all tails
+PASS formula cross-check 3216

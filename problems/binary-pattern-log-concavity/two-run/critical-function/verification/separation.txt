@@ -1,0 +1,1 @@
+PASS rational substitution, discriminant, explicit degree constants

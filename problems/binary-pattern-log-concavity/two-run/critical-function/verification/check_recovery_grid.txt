@@ -1,0 +1,315 @@
+checked 239 239 boxes 820654
+checked 230 232 boxes 2291904
+checked 233 235 boxes 2355718
+checked 236 238 boxes 2420371
+checked 227 229 boxes 2230210
+checked 224 226 boxes 2169575
+checked 218 220 boxes 2053782
+checked 221 223 boxes 2112869
+checked 215 217 boxes 1997227
+checked 206 208 boxes 1839650
+checked 209 211 boxes 1892181
+checked 212 214 boxes 1945011
+checked 203 205 boxes 1788838
+checked 194 196 boxes 1642704
+checked 197 199 boxes 1690574
+checked 200 202 boxes 1738171
+checked 191 193 boxes 1594389
+checked 182 184 boxes 1460211
+checked 185 187 boxes 1502502
+checked 188 190 boxes 1547179
+checked 179 181 boxes 1417229
+checked 170 172 boxes 1285274
+checked 173 175 boxes 1328711
+checked 176 178 boxes 1372655
+checked 167 169 boxes 1241819
+checked 155 157 boxes 1071346
+checked 158 160 boxes 1109585
+checked 161 163 boxes 1151685
+checked 164 166 boxes 1196404
+checked 143 145 boxes 920378
+checked 149 151 boxes 993553
+checked 152 154 boxes 1031310
+checked 146 148 boxes 954786
+checked 131 133 boxes 784672
+checked 134 136 boxes 815542
+checked 140 142 boxes 883551
+checked 137 139 boxes 852364
+checked 119 121 boxes 658129
+checked 128 130 boxes 749573
+checked 122 124 boxes 684690
+checked 125 127 boxes 722555
+checked 107 109 boxes 456649
+checked 110 112 boxes 506738
+checked 113 115 boxes 586030
+checked 116 118 boxes 621859
+checked 98 100 boxes 326759
+checked 95 97 boxes 300148
+checked 101 103 boxes 368044
+checked 104 106 boxes 404116
+checked 83 85 boxes 199833
+checked 86 88 boxes 215391
+checked 89 91 boxes 244925
+checked 92 94 boxes 264598
+checked 71 73 boxes 132877
+checked 74 76 boxes 141453
+checked 77 79 boxes 163151
+checked 80 82 boxes 174381
+checked 68 70 boxes 112920
+checked 65 67 boxes 107024
+checked 62 64 boxes 89794
+checked 59 61 boxes 84853
+checked 50 52 boxes 53179
+checked 53 55 boxes 65040
+checked 56 58 boxes 69814
+checked 47 49 boxes 50933
+checked 44 46 boxes 40855
+checked 41 43 boxes 39769
+checked 38 40 boxes 30894
+checked 35 37 boxes 30237
+checked 32 34 boxes 22320
+checked 29 31 boxes 21830
+checked 23 25 boxes 15716
+checked 26 28 boxes 15579
+checked 14 16 boxes 6912
+checked 17 19 boxes 11413
+checked 20 22 boxes 11077
+checked 11 13 boxes 7531
+checked 8 10 boxes 3950
+checked 5 7 boxes 3510
+k 5 rows 376 eval 5278 leaves 1278
+k 6 rows 258 eval 2396 leaves 381
+k 7 rows 470 eval 7398 leaves 1851
+k 8 rows 325 eval 3394 leaves 614
+k 9 rows 553 eval 9848 leaves 2481
+k 10 rows 430 eval 4684 leaves 855
+k 11 rows 630 eval 11756 leaves 2992
+k 12 rows 498 eval 5752 leaves 1084
+k 13 rows 671 eval 13288 leaves 3455
+k 14 rows 552 eval 6912 leaves 1375
+k 15 rows 726 eval 14774 leaves 3851
+k 16 rows 614 eval 8182 leaves 1686
+k 17 rows 807 eval 16646 leaves 4380
+k 18 rows 708 eval 9956 leaves 2136
+k 19 rows 951 eval 18932 leaves 4897
+k 20 rows 849 eval 12094 leaves 2585
+k 21 rows 1082 eval 21472 leaves 5448
+k 22 rows 960 eval 14300 leaves 3044
+k 23 rows 1108 eval 22618 leaves 5800
+k 24 rows 1034 eval 16024 leaves 3478
+k 25 rows 1185 eval 25036 leaves 6438
+k 26 rows 1109 eval 18094 leaves 3977
+k 27 rows 1266 eval 27580 leaves 7061
+k 28 rows 1184 eval 20276 leaves 4541
+k 29 rows 1350 eval 30616 leaves 7902
+k 30 rows 1276 eval 22626 leaves 5163
+k 31 rows 1464 eval 33914 leaves 8765
+k 32 rows 1384 eval 25350 leaves 5862
+k 33 rows 1580 eval 37332 leaves 9712
+k 34 rows 1519 eval 28698 leaves 6746
+k 35 rows 1707 eval 41100 leaves 10706
+k 36 rows 1689 eval 32448 leaves 7653
+k 37 rows 1876 eval 45784 leaves 11878
+k 38 rows 1818 eval 36074 leaves 8501
+k 39 rows 1984 eval 49268 leaves 12814
+k 40 rows 1994 eval 40600 leaves 9579
+k 41 rows 2163 eval 54272 leaves 13972
+k 42 rows 2131 eval 44836 leaves 10549
+k 43 rows 2301 eval 59378 leaves 15248
+k 44 rows 2265 eval 48862 leaves 11619
+k 45 rows 2429 eval 63956 leaves 16391
+k 46 rows 2399 eval 53622 leaves 12845
+k 47 rows 2561 eval 69264 leaves 17696
+k 48 rows 2557 eval 59028 leaves 14195
+k 49 rows 2759 eval 75122 leaves 19042
+k 50 rows 2731 eval 64462 leaves 15598
+k 51 rows 2945 eval 81440 leaves 20639
+k 52 rows 2864 eval 69400 leaves 16942
+k 53 rows 3126 eval 87924 leaves 22303
+k 54 rows 3093 eval 75492 leaves 18551
+k 55 rows 3350 eval 95368 leaves 24186
+k 56 rows 3225 eval 81998 leaves 20591
+k 57 rows 3510 eval 103410 leaves 26471
+k 58 rows 3495 eval 90368 leaves 22752
+k 59 rows 3748 eval 113092 leaves 29014
+k 60 rows 3682 eval 97806 leaves 24774
+k 61 rows 3919 eval 121292 leaves 31065
+k 62 rows 3920 eval 106952 leaves 27058
+k 63 rows 4222 eval 132036 leaves 33575
+k 64 rows 4283 eval 116800 leaves 29161
+k 65 rows 4507 eval 143054 leaves 36237
+k 66 rows 4503 eval 127056 leaves 31769
+k 67 rows 4709 eval 153674 leaves 39018
+k 68 rows 4745 eval 137264 leaves 34277
+k 69 rows 4971 eval 164304 leaves 41677
+k 70 rows 4983 eval 147794 leaves 36966
+k 71 rows 5168 eval 175680 leaves 44633
+k 72 rows 5148 eval 159130 leaves 40088
+k 73 rows 5328 eval 187916 leaves 48156
+k 74 rows 5507 eval 171790 leaves 43347
+k 75 rows 5698 eval 200998 leaves 51472
+k 76 rows 5690 eval 183550 leaves 46634
+k 77 rows 5862 eval 212690 leaves 54834
+k 78 rows 5913 eval 195644 leaves 50069
+k 79 rows 6107 eval 225052 leaves 58248
+k 80 rows 6371 eval 210586 leaves 54090
+k 81 rows 6560 eval 240222 leaves 62283
+k 82 rows 6555 eval 225020 leaves 58008
+k 83 rows 6759 eval 255142 leaves 66352
+k 84 rows 6756 eval 239956 leaves 62544
+k 85 rows 6937 eval 270376 leaves 70937
+k 86 rows 6959 eval 255152 leaves 67007
+k 87 rows 7135 eval 286686 leaves 75878
+k 88 rows 7205 eval 273858 leaves 72506
+k 89 rows 7387 eval 304860 leaves 80983
+k 90 rows 7476 eval 291292 leaves 77483
+k 91 rows 7650 eval 323294 leaves 86459
+k 92 rows 7720 eval 310490 leaves 82985
+k 93 rows 7881 eval 342974 leaves 92322
+k 94 rows 7939 eval 331624 leaves 89291
+k 95 rows 8095 eval 364860 leaves 98913
+k 96 rows 8147 eval 353096 leaves 95795
+k 97 rows 8315 eval 386410 leaves 105440
+k 98 rows 9080 eval 381358 leaves 103152
+k 99 rows 9338 eval 416194 leaves 113408
+k 100 rows 9780 eval 411060 leaves 110199
+k 101 rows 10017 eval 447482 leaves 120546
+k 102 rows 10117 eval 443270 leaves 118545
+k 103 rows 10271 eval 477308 leaves 128953
+k 104 rows 10373 eval 473304 leaves 128153
+k 105 rows 10536 eval 507688 leaves 138649
+k 106 rows 10681 eval 503540 leaves 137314
+k 107 rows 10845 eval 538830 leaves 148313
+k 108 rows 10981 eval 537580 leaves 148578
+k 109 rows 11169 eval 574342 leaves 159758
+k 110 rows 11868 eval 577366 leaves 160440
+k 111 rows 12183 eval 615564 leaves 171358
+k 112 rows 12820 eval 627890 leaves 174940
+k 113 rows 13047 eval 665526 leaves 185984
+k 114 rows 13664 eval 689948 leaves 194388
+k 115 rows 13888 eval 729646 leaves 205658
+k 116 rows 13921 eval 713692 leaves 201581
+k 117 rows 14110 eval 750342 leaves 212091
+k 118 rows 14150 eval 736588 leaves 208187
+k 119 rows 14329 eval 771158 leaves 218239
+k 120 rows 14371 eval 759826 leaves 215142
+k 121 rows 14526 eval 792714 leaves 224748
+k 122 rows 14564 eval 784148 leaves 222693
+k 123 rows 14791 eval 815956 leaves 231778
+k 124 rows 14769 eval 809304 leaves 230219
+k 125 rows 15114 eval 841428 leaves 238934
+k 126 rows 14938 eval 835852 leaves 237777
+k 127 rows 15085 eval 865070 leaves 245844
+k 128 rows 15232 eval 862052 leaves 244963
+k 129 rows 15390 eval 889070 leaves 252548
+k 130 rows 15506 eval 886142 leaves 252062
+k 131 rows 15924 eval 913332 leaves 259140
+k 132 rows 16169 eval 912384 leaves 258998
+k 133 rows 16314 eval 939894 leaves 266534
+k 134 rows 16387 eval 940322 leaves 267038
+k 135 rows 16543 eval 965628 leaves 273871
+k 136 rows 16641 eval 966368 leaves 274633
+k 137 rows 16830 eval 991480 leaves 281377
+k 138 rows 16946 eval 993172 leaves 282308
+k 139 rows 16872 eval 1015870 leaves 288679
+k 140 rows 16708 eval 1017880 leaves 290115
+k 141 rows 16683 eval 1040210 leaves 296027
+k 142 rows 16626 eval 1042068 leaves 297409
+k 143 rows 16686 eval 1065054 leaves 303448
+k 144 rows 16788 eval 1070266 leaves 305491
+k 145 rows 17047 eval 1094558 leaves 311439
+k 146 rows 17373 eval 1103808 leaves 313780
+k 147 rows 17502 eval 1127476 leaves 319409
+k 148 rows 17562 eval 1132924 leaves 321597
+k 149 rows 17639 eval 1154426 leaves 327435
+k 150 rows 17762 eval 1162090 leaves 330146
+k 151 rows 17974 eval 1184162 leaves 335972
+k 152 rows 18122 eval 1193496 leaves 338944
+k 153 rows 18320 eval 1217190 leaves 344682
+k 154 rows 18505 eval 1226142 leaves 347684
+k 155 rows 18574 eval 1246874 leaves 353386
+k 156 rows 18729 eval 1256686 leaves 356401
+k 157 rows 18832 eval 1275934 leaves 361559
+k 158 rows 19025 eval 1287612 leaves 365168
+k 159 rows 19250 eval 1309130 leaves 370450
+k 160 rows 19358 eval 1318978 leaves 373967
+k 161 rows 19404 eval 1338450 leaves 379417
+k 162 rows 19526 eval 1351794 leaves 383543
+k 163 rows 19662 eval 1370820 leaves 388725
+k 164 rows 19749 eval 1385240 leaves 393633
+k 165 rows 19801 eval 1404198 leaves 399055
+k 166 rows 19836 eval 1417646 leaves 403716
+k 167 rows 19902 eval 1437174 leaves 409302
+k 168 rows 20029 eval 1450590 leaves 413544
+k 169 rows 20221 eval 1470126 leaves 418973
+k 170 rows 20387 eval 1483626 leaves 423293
+k 171 rows 20560 eval 1503036 leaves 428732
+k 172 rows 20697 eval 1517514 leaves 433249
+k 173 rows 20845 eval 1536164 leaves 438442
+k 174 rows 20996 eval 1550182 leaves 442275
+k 175 rows 21059 eval 1569292 leaves 447994
+k 176 rows 21083 eval 1583208 leaves 452338
+k 177 rows 21150 eval 1602164 leaves 458014
+k 178 rows 21285 eval 1616440 leaves 462303
+k 179 rows 21397 eval 1635052 leaves 467636
+k 180 rows 21473 eval 1649742 leaves 472180
+k 181 rows 21554 eval 1666434 leaves 477413
+k 182 rows 21688 eval 1681296 leaves 481927
+k 183 rows 21793 eval 1696102 leaves 486955
+k 184 rows 21862 eval 1710078 leaves 491329
+k 185 rows 21969 eval 1726902 leaves 496262
+k 186 rows 22048 eval 1741244 leaves 500470
+k 187 rows 22150 eval 1759266 leaves 505770
+k 188 rows 22215 eval 1775136 leaves 510586
+k 189 rows 22312 eval 1793504 leaves 516009
+k 190 rows 22371 eval 1808874 leaves 520584
+k 191 rows 22452 eval 1826488 leaves 525980
+k 192 rows 22521 eval 1844202 leaves 531344
+k 193 rows 22625 eval 1862338 leaves 537065
+k 194 rows 22764 eval 1878190 leaves 542121
+k 195 rows 22917 eval 1896652 leaves 547920
+k 196 rows 23006 eval 1912228 leaves 552663
+k 197 rows 23102 eval 1929658 leaves 558206
+k 198 rows 23204 eval 1945822 leaves 563341
+k 199 rows 23271 eval 1963754 leaves 569027
+k 200 rows 23355 eval 1980626 leaves 574060
+k 201 rows 23480 eval 1999200 leaves 579392
+k 202 rows 23627 eval 2017652 leaves 584719
+k 203 rows 23796 eval 2038314 leaves 590771
+k 204 rows 23953 eval 2057114 leaves 596127
+k 205 rows 24152 eval 2076682 leaves 601940
+k 206 rows 24313 eval 2095218 leaves 607605
+k 207 rows 24476 eval 2114034 leaves 613320
+k 208 rows 24626 eval 2131890 leaves 618725
+k 209 rows 24732 eval 2150976 leaves 624619
+k 210 rows 24820 eval 2170922 leaves 630764
+k 211 rows 24913 eval 2190930 leaves 636798
+k 212 rows 25005 eval 2209470 leaves 642296
+k 213 rows 25105 eval 2229590 leaves 648404
+k 214 rows 25228 eval 2249010 leaves 654311
+k 215 rows 25340 eval 2268278 leaves 660058
+k 216 rows 25482 eval 2287252 leaves 665624
+k 217 rows 25640 eval 2307430 leaves 671545
+k 218 rows 25804 eval 2328688 leaves 677916
+k 219 rows 25966 eval 2350836 leaves 684501
+k 220 rows 26119 eval 2373108 leaves 691365
+k 221 rows 26254 eval 2395008 leaves 697961
+k 222 rows 26410 eval 2416306 leaves 704271
+k 223 rows 26576 eval 2438098 leaves 710637
+k 224 rows 26704 eval 2459220 leaves 716816
+k 225 rows 26839 eval 2481472 leaves 723289
+k 226 rows 26966 eval 2503844 leaves 729470
+k 227 rows 27085 eval 2527464 leaves 736311
+k 228 rows 27201 eval 2552562 leaves 743435
+k 229 rows 27301 eval 2576764 leaves 750464
+k 230 rows 27399 eval 2599428 leaves 757026
+k 231 rows 27516 eval 2622266 leaves 763832
+k 232 rows 27648 eval 2645938 leaves 771046
+k 233 rows 27748 eval 2668678 leaves 777831
+k 234 rows 27851 eval 2692180 leaves 784939
+k 235 rows 27936 eval 2717622 leaves 792948
+k 236 rows 28041 eval 2740690 leaves 799899
+k 237 rows 28154 eval 2763420 leaves 806682
+k 238 rows 28266 eval 2786668 leaves 813790
+k 239 rows 28391 eval 2809712 leaves 820654
+PASS 5..239 cells 64321633

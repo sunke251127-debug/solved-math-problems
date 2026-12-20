@@ -1,0 +1,70 @@
+arithmetic FLINT
+progress 0 2 2 1471
+progress 1 2 2 1472
+progress 0 2 12 16126
+progress 1 2 12 16137
+progress 1 2 22 30702
+progress 0 2 22 30681
+progress 1 2 32 45167
+progress 0 2 32 45136
+progress 1 2 42 59532
+progress 0 2 42 59491
+progress 1 2 52 73797
+progress 0 2 52 73746
+progress 1 2 62 87962
+progress 0 2 62 87901
+progress 1 2 72 102027
+progress 0 2 72 101956
+progress 0 185 185 2592
+progress 0 184 184 2578
+progress 1 2 82 115992
+progress 0 2 82 115911
+progress 1 2 92 129857
+progress 0 2 92 129766
+progress 1 2 102 143622
+progress 0 2 102 143521
+progress 1 2 112 157287
+progress 0 2 112 157176
+progress 1 2 122 170852
+progress 0 2 122 170731
+progress 1 2 132 184317
+progress 0 2 132 184186
+progress 0 184 204 29898
+progress 0 185 205 30052
+progress 0 2 142 197541
+progress 1 2 142 197682
+progress 0 2 152 210796
+progress 1 2 152 210947
+progress 0 2 162 223951
+progress 1 2 162 224112
+progress 0 2 172 237006
+progress 1 2 172 237177
+progress 0 2 182 249961
+progress 1 2 182 250142
+PASS direct 0 2 184 1 251251
+PASS direct 1 2 184 1 251433
+progress 0 184 224 60018
+progress 0 185 225 60312
+progress 1 184 184 2580
+progress 1 185 185 2594
+progress 1 184 214 30690
+progress 1 185 215 30844
+progress 0 184 244 92938
+progress 0 185 245 93372
+progress 1 184 244 63000
+progress 1 185 245 63294
+PASS direct 0 184 264 2 124960
+PASS direct 0 185 264 2 125520
+progress 1 186 186 2608
+progress 1 186 216 30998
+progress 1 184 274 99510
+progress 1 185 275 99944
+progress 1 186 246 63588
+progress 1 184 304 140220
+progress 1 186 276 100378
+progress 1 185 305 140794
+PASS direct 1 184 312 3 148866
+PASS direct 1 185 312 3 149468
+progress 1 186 306 141368
+PASS direct 1 186 312 3 145698
+PASS p4 p=4 smoothed rows 1197196

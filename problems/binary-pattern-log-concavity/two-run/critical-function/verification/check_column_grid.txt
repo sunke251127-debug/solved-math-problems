@@ -1,0 +1,335 @@
+k 47 rows 3164 eval 312776 leaves 115097
+k 46 rows 3048 eval 297864 leaves 109864
+k 45 rows 2939 eval 284570 leaves 104944
+k 44 rows 2837 eval 270404 leaves 99660
+k 43 rows 2760 eval 257408 leaves 95129
+k 42 rows 2672 eval 244904 leaves 90576
+k 41 rows 2597 eval 232870 leaves 86105
+k 40 rows 2531 eval 222334 leaves 82180
+k 39 rows 2476 eval 211762 leaves 78298
+k 38 rows 2427 eval 202392 leaves 74823
+k 37 rows 2354 eval 192768 leaves 71056
+k 36 rows 2283 eval 182864 leaves 67146
+k 35 rows 2226 eval 173956 leaves 63575
+k 34 rows 2184 eval 164292 leaves 59655
+k 33 rows 2119 eval 155736 leaves 56412
+k 32 rows 2032 eval 146856 leaves 53151
+k 31 rows 1974 eval 138754 leaves 50098
+k 30 rows 1892 eval 130208 leaves 47154
+k 29 rows 1802 eval 121136 leaves 43808
+k 28 rows 1746 eval 112660 leaves 40702
+k 27 rows 1671 eval 104134 leaves 37567
+k 26 rows 1605 eval 96894 leaves 34989
+k 25 rows 1543 eval 89972 leaves 32456
+k 24 rows 1465 eval 83456 leaves 30302
+k 23 rows 1398 eval 77034 leaves 27917
+k 22 rows 1297 eval 69736 leaves 25221
+k 21 rows 1229 eval 64208 leaves 23176
+k 20 rows 1176 eval 59328 leaves 21443
+k 19 rows 1116 eval 54398 leaves 19592
+k 18 rows 1069 eval 49698 leaves 17677
+k 17 rows 1025 eval 44702 leaves 15656
+k 16 rows 986 eval 40762 leaves 14227
+k 15 rows 933 eval 36638 leaves 12707
+k 14 rows 862 eval 31842 leaves 10974
+k 13 rows 784 eval 27770 leaves 9542
+k 12 rows 687 eval 24188 leaves 8400
+k 11 rows 621 eval 20320 leaves 6966
+PASS column_grid 11 47 total 1838245
+p 319 centers 3632456
+p 318 centers 3621079
+p 317 centers 3609627
+p 316 centers 3598250
+p 315 centers 3586798
+p 314 centers 3575421
+p 313 centers 3563969
+p 312 centers 3552592
+p 311 centers 3541140
+p 310 centers 3529763
+p 309 centers 3518311
+p 308 centers 3506934
+p 307 centers 3495482
+p 306 centers 3484105
+p 305 centers 3472653
+p 304 centers 3461276
+p 303 centers 3449824
+p 302 centers 3438447
+p 301 centers 3426995
+p 300 centers 3415618
+p 299 centers 3404166
+p 298 centers 3392789
+p 297 centers 3381337
+p 296 centers 3369960
+p 295 centers 3358508
+p 294 centers 3347131
+p 293 centers 3335679
+p 292 centers 3324302
+p 291 centers 3312850
+p 290 centers 3301473
+p 289 centers 3290021
+p 288 centers 3278644
+p 287 centers 3267192
+p 286 centers 3255815
+p 285 centers 3244363
+p 284 centers 3232986
+p 283 centers 3221534
+p 282 centers 3210157
+p 281 centers 3198705
+p 280 centers 3187328
+p 279 centers 3175876
+p 278 centers 3164499
+p 277 centers 3153047
+p 276 centers 3141670
+p 275 centers 3130218
+p 274 centers 3118841
+p 273 centers 3107389
+p 272 centers 3096012
+p 271 centers 3084560
+p 270 centers 3073183
+p 269 centers 3061731
+p 268 centers 3050354
+p 267 centers 3038902
+p 266 centers 3027525
+p 265 centers 3016073
+p 264 centers 3004696
+p 263 centers 2993244
+p 262 centers 2981867
+p 261 centers 2970415
+p 260 centers 2959038
+p 259 centers 2947586
+p 258 centers 2936209
+p 257 centers 2924757
+p 256 centers 2913380
+p 255 centers 2901928
+p 254 centers 2890551
+p 253 centers 2879099
+p 252 centers 2867722
+p 251 centers 2856270
+p 250 centers 2844893
+p 249 centers 2833441
+p 248 centers 2822064
+p 247 centers 2810612
+p 246 centers 2799235
+p 245 centers 2787783
+p 244 centers 2776406
+p 243 centers 2764954
+p 242 centers 2753577
+p 241 centers 2742125
+p 240 centers 2730748
+p 239 centers 2719296
+p 238 centers 2707919
+p 237 centers 2696467
+p 236 centers 2685090
+p 235 centers 2673638
+p 234 centers 2662261
+p 233 centers 2650809
+p 232 centers 2639432
+p 231 centers 2627980
+p 230 centers 2616603
+p 229 centers 2605151
+p 228 centers 2593774
+p 227 centers 2582322
+p 226 centers 2570945
+p 225 centers 2559493
+p 224 centers 2548116
+p 223 centers 2536664
+p 222 centers 2525287
+p 221 centers 2513835
+p 220 centers 2502458
+p 219 centers 2491006
+p 218 centers 2479629
+p 217 centers 2468177
+p 216 centers 2456800
+p 215 centers 2445348
+p 214 centers 2433971
+p 213 centers 2422519
+p 212 centers 2411142
+p 211 centers 2399690
+p 210 centers 2388313
+p 209 centers 2376861
+p 208 centers 2365484
+p 207 centers 2354032
+p 206 centers 2342655
+p 205 centers 2331203
+p 204 centers 2319826
+p 203 centers 2308374
+p 202 centers 2296997
+p 201 centers 2285545
+p 200 centers 2274168
+p 199 centers 2262716
+p 198 centers 2251339
+p 197 centers 2239887
+p 196 centers 2228510
+p 195 centers 2217058
+p 194 centers 2205681
+p 193 centers 2194229
+p 192 centers 2182852
+p 191 centers 2171400
+p 190 centers 2160023
+p 189 centers 2148571
+p 188 centers 2137194
+p 187 centers 2125742
+p 186 centers 2114365
+p 185 centers 2102913
+p 184 centers 2091536
+p 183 centers 2080084
+p 182 centers 2068707
+p 181 centers 2057255
+p 180 centers 2045878
+p 179 centers 2034426
+p 178 centers 2023049
+p 177 centers 2011597
+p 176 centers 2000220
+p 175 centers 1988768
+p 174 centers 1977391
+p 173 centers 1965939
+p 172 centers 1954562
+p 171 centers 1943110
+p 170 centers 1931733
+p 169 centers 1920281
+p 168 centers 1908904
+p 167 centers 1897452
+p 166 centers 1886075
+p 165 centers 1874623
+p 164 centers 1863246
+p 163 centers 1851794
+p 162 centers 1840417
+p 161 centers 1828965
+p 160 centers 1817588
+p 159 centers 1806136
+p 158 centers 1794759
+p 157 centers 1783307
+p 156 centers 1771930
+p 155 centers 1760478
+p 154 centers 1749101
+p 153 centers 1737649
+p 152 centers 1726272
+p 151 centers 1714820
+p 150 centers 1703443
+p 149 centers 1691991
+p 148 centers 1680614
+p 147 centers 1669162
+p 146 centers 1657785
+p 145 centers 1646333
+p 144 centers 1634956
+p 143 centers 1623504
+p 142 centers 1612127
+p 141 centers 1600675
+p 140 centers 1589298
+p 139 centers 1577846
+p 138 centers 1566469
+p 137 centers 1555017
+p 136 centers 1543640
+p 135 centers 1532188
+p 134 centers 1520811
+p 133 centers 1509359
+p 132 centers 1497982
+p 131 centers 1486530
+p 130 centers 1475153
+p 129 centers 1463701
+p 128 centers 1452324
+p 127 centers 1440872
+p 126 centers 1429495
+p 125 centers 1418043
+p 124 centers 1406666
+p 123 centers 1395214
+p 122 centers 1383837
+p 121 centers 1372385
+p 120 centers 1361008
+p 119 centers 1349556
+p 118 centers 1338179
+p 117 centers 1326727
+p 116 centers 1315350
+p 115 centers 1303898
+p 114 centers 1292521
+p 113 centers 1281069
+p 112 centers 1269692
+p 111 centers 1258240
+p 110 centers 1246863
+p 109 centers 1235411
+p 108 centers 1224034
+p 107 centers 1212582
+p 106 centers 1201205
+p 105 centers 1189753
+p 104 centers 1178376
+p 103 centers 1166924
+p 102 centers 1155547
+p 101 centers 1144095
+p 100 centers 1132718
+p 99 centers 1121266
+p 98 centers 1109889
+p 97 centers 1098437
+p 96 centers 1087060
+p 95 centers 1075608
+p 94 centers 1064231
+p 93 centers 1052779
+p 92 centers 1041402
+p 91 centers 1029950
+p 90 centers 1018573
+p 89 centers 1007121
+p 88 centers 995744
+p 87 centers 984292
+p 86 centers 972915
+p 85 centers 961463
+p 84 centers 950086
+p 83 centers 938634
+p 82 centers 927257
+p 81 centers 915805
+p 80 centers 904428
+p 79 centers 892976
+p 78 centers 881599
+p 77 centers 870147
+p 76 centers 858770
+p 75 centers 847318
+p 74 centers 835941
+p 73 centers 824489
+p 72 centers 813112
+p 71 centers 801660
+p 70 centers 790283
+p 69 centers 778831
+p 68 centers 767454
+p 67 centers 756002
+p 66 centers 744625
+p 65 centers 733173
+p 64 centers 721796
+p 63 centers 710344
+p 62 centers 698967
+p 61 centers 687515
+p 60 centers 676138
+p 59 centers 664686
+p 58 centers 653309
+p 57 centers 641857
+p 56 centers 630480
+p 55 centers 619028
+p 54 centers 607651
+p 53 centers 596199
+p 52 centers 584822
+p 51 centers 573370
+p 50 centers 561993
+p 49 centers 550541
+p 48 centers 539164
+p 47 centers 527712
+p 46 centers 516335
+p 45 centers 504883
+p 44 centers 493506
+p 43 centers 482054
+p 42 centers 470677
+p 41 centers 459225
+p 40 centers 447848
+p 39 centers 436396
+p 38 centers 425019
+p 37 centers 413567
+p 36 centers 402190
+p 35 centers 390738
+p 34 centers 379361
+p 33 centers 367909
+p 32 centers 356532
+p 31 centers 345080
+p 30 centers 333703
+p 29 centers 322251
+p 28 centers 310874
+p 27 centers 299422
+p 26 centers 288045
+p 25 centers 276593
+p 24 centers 265216
+PASS column_direct 24 319 total 576855456

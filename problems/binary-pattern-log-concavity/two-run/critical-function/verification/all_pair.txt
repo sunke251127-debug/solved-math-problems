@@ -1,0 +1,10 @@
+PASS coefficient-transport inequalities 784408
+balanced 187451
+discard 89943
+left(0, -1) 19860
+left(0, 0) 400142
+left(1, -1) 27393
+move 44433
+small1 5482
+small2 9704
+PASS aggregate constants 48768 17607 46464

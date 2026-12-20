@@ -1,0 +1,24 @@
+PASS p=5 line order, k>=8
+P 4 K 6 winning scores [6, 7] first root floor 1181 switches ['355628/53']
+P 4 K 7 winning scores [7] first root floor 1423 switches []
+P 5 K 4 winning scores [5, 6, 7] first root floor 504 switches ['239239/431', '355628/53']
+P 5 K 5 winning scores [5, 6, 7] first root floor 504 switches ['239239/431', '355628/53']
+P 5 K 6 winning scores [6, 7] first root floor 280 switches ['355628/53']
+P 5 K 7 winning scores [7] first root floor 337 switches []
+P 6 K 4 winning scores [4] first root floor 434 switches []
+P 6 K 5 winning scores [5] first root floor 610 switches []
+P 6 K 6 winning scores [6] first root floor 474 switches []
+P 6 K 7 winning scores [7] first root floor 869 switches []
+P 6 K 8 winning scores [8] first root floor 870 switches []
+P 6 K 9 winning scores [9] first root floor 1710 switches []
+P 6 K 10 winning scores [10] first root floor 1751 switches []
+P 6 K 11 winning scores [11] first root floor 4076 switches []
+P 6 K 12 winning scores [12] first root floor 4004 switches []
+P 6 K 13 winning scores [13] first root floor 18433 switches []
+P 6 K 14 winning scores [14] first root floor 14552 switches []
+P 7 K 4 winning scores [4] first root floor 840 switches []
+P 7 K 6 winning scores [6] first root floor 31656 switches []
+PASS fixed cutoffs and all active straight lines
+P 3 K>=8 first flat border [(36045, 36), (36290, 34)] checked through 144
+P 4 K>=8 first flat border [(599, 8), (630, 10)] checked through 15
+P 5 K>=8 first flat border [(315, 8), (383, 9)] checked through 10

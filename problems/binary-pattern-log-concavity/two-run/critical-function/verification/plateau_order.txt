@@ -1,0 +1,11 @@
+H-W 114 372912 interval units 1e-3 -23880 -23004
+H-W 114 372913 interval units 1e-3 1709 2585
+PASS 114 offset and weight widths
+H-W 116 2623 interval units 1e-3 4212700 4213576
+H-W 116 381289 interval units 1e-3 219133973 219134849
+PASS 116 offset and weight widths
+H-W 118 2792 interval units 1e-3 14546 15422
+H-W 118 2793 interval units 1e-3 -11972 -11096
+PASS 118 offset and weight widths
+PASS 114 unbounded part
+PASS 116 unbounded part

@@ -1,0 +1,2 @@
+PASS short: p>=381288, k>=100, n/k<=p/96, K split at 10^20
+PASS far calls 21 leaves 11 nodes 19456 worst 0.0342545

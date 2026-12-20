@@ -1,0 +1,45 @@
+panel 0 cumulative 8323 leaves 4162 lower 0.0400186
+panel 1 cumulative 21926 leaves 10964 lower 0.0400081
+checked 0..1 far 0.280889
+
+panel 2 cumulative 17413 leaves 8707 lower 0.0400493
+panel 3 cumulative 34474 leaves 17238 lower 0.0400493
+checked 2..3 far 0.280889
+
+panel 4 cumulative 13730 leaves 6382 lower 0.0400117
+checked 4..4 far 0.280889
+
+panel 6 cumulative 3613 leaves 1807 lower 0.0400074
+panel 7 cumulative 6230 leaves 3116 lower 0.0400012
+panel 8 cumulative 7035 leaves 3519 lower 0.0400012
+checked 6..8 far 0.280889
+
+panel 5 cumulative 8340 leaves 3942 lower 0.0400072
+checked 5..5 far 0.280889
+
+panel 9 cumulative 173 leaves 87 lower 0.0415018
+panel 10 cumulative 208 leaves 105 lower 0.0415018
+panel 11 cumulative 213 leaves 108 lower 0.0415018
+panel 12 cumulative 214 leaves 109 lower 0.0415018
+panel 13 cumulative 215 leaves 110 lower 0.0415018
+panel 14 cumulative 216 leaves 111 lower 0.0415018
+panel 15 cumulative 217 leaves 112 lower 0.0415018
+panel 16 cumulative 218 leaves 113 lower 0.0415018
+panel 17 cumulative 219 leaves 114 lower 0.0415018
+panel 18 cumulative 220 leaves 115 lower 0.0415018
+panel 19 cumulative 221 leaves 116 lower 0.0415018
+panel 20 cumulative 222 leaves 117 lower 0.0415018
+panel 21 cumulative 223 leaves 118 lower 0.0415018
+panel 22 cumulative 224 leaves 119 lower 0.0415018
+panel 23 cumulative 225 leaves 120 lower 0.0415018
+panel 24 cumulative 226 leaves 121 lower 0.0415018
+panel 25 cumulative 227 leaves 122 lower 0.0415018
+panel 26 cumulative 228 leaves 123 lower 0.0415018
+panel 27 cumulative 229 leaves 124 lower 0.0415018
+panel 28 cumulative 230 leaves 125 lower 0.0415018
+panel 29 cumulative 231 leaves 126 lower 0.0415018
+panel 30 cumulative 232 leaves 127 lower 0.0415018
+panel 31 cumulative 233 leaves 128 lower 0.0415018
+checked 9..31 far 0.280889
+
+PASS 32 full panels and t >= 32

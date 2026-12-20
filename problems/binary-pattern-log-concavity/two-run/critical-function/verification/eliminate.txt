@@ -1,0 +1,4 @@
+PASS pair integer grid 13 7 22 x factors 4 6 degree 15
+PASS tie factor x-L^2
+PASS second integer grid 25 13 31 x factors 8 4 degree 16
+PASS two residual quartics, size and degree bounds

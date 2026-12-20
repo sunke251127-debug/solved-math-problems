@@ -1,0 +1,17 @@
+p>=180 2 0 False coefficient vectors 12937
+p>=180 3 0 False coefficient vectors 29125
+p>=180 2 0 True coefficient vectors 12937
+p>=180 2 1 True coefficient vectors 20181
+p>=180 small 2 0 8211
+p>=180 small 2 1 8211
+p>=180 small 3 0 13455
+p>=180 small 3 1 13455
+p>=180 small 4 0 19525
+p>=180 small 4 1 19525
+p>=180 small 5 0 26433
+p>=180 small 5 1 26433
+p>=180 small 6 0 34191
+p>=180 small 6 1 34191
+p>=180 small 7 0 42811
+p>=180 small 7 1 42811
+PASS p>=180 integer cones at 435

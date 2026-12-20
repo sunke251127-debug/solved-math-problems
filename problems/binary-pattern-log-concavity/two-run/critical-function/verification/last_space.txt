@@ -1,0 +1,6 @@
+PASS mixed differences ('ref', 6, 0) constant 891648 nonzero 43
+PASS mixed differences ('ref', 7, 0) constant 2894400 nonzero 53
+PASS mixed differences ('ref', 6, 1) constant 2073600 nonzero 53
+PASS mixed differences ('flat', 0) constant 50160384 nonzero 76
+PASS mixed differences ('flat', 1) constant 19051200 nonzero 76
+PASS activity-degree leading coefficient checks 10373
