@@ -1,6 +1,6 @@
 /* The printable measure is A4 minus the two 21 mm margins. */
 body { margin: 0; background: white; color: #182936; }
-main { width: 167mm; font: 11pt/1.45 "Cambria", "Times New Roman", serif; }
+main { width: 167mm; font: 11pt/1.4 "Cambria", "Times New Roman", serif; }
 :lang(zh-CN) main { font: 10.5pt/1.66 "Cambria", "Noto Serif SC", "SimSun", serif; }
 h1, h2, h3, .kicker, .source, th { font-family: "Segoe UI", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
 h1, h2, h3, p, ol, ul { orphans: 3; widows: 3; }
@@ -20,6 +20,7 @@ li { margin: 2mm 0; }
 strong { color: #0d3750; }
 .katex { font-size: 1.015em; }
 .katex-display { break-inside: avoid; margin: 3mm 0; }
+:lang(en) .katex-display { margin: 2.5mm 0; }
 p:has(+ .katex-display) { break-after: avoid; }
 a[id]:empty { display: none; }
 table { break-inside: avoid; border-collapse: collapse; margin: 4mm 0; width: 100%; font-size: 9pt; line-height: 1.5; }

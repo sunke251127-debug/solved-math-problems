@@ -6,6 +6,8 @@
 
 [Compound Poisson theory](https://arxiv.org/pdf/0912.0581#page=19) treats ordinary adjacent coefficients. The step-three inequality, the boundary modification and the transfer back to finite words are separate issues. [Source comparison](../../../CONTRIBUTIONS.md#hermite)
 
+[已有的复合 Poisson 判据](review.zh-CN.md#r11)可以从相邻项比较得到 $a\ge\sqrt2$ 的步长三充分范围。下文需要两个更小的锐阈值、唯一触点及从极限到有限长度的比较。
+
 ## 1. 从所有有限串里找第一处失效
 
 采用[正权重篇](positive-pairs.md)的四种方向，取 $p=1$。二进制串长 $n$，末位为 1。每次命中基本模式或额外模式都使分数加一，额外模式每命中一次还给整串权重乘 $z$，命中可重叠。记总权重为 $b_{n,k}$。额外模式写成两段，每段长度为正，合计为 3。

@@ -6,6 +6,8 @@
 
 **比较范围。** 第三列展开给出必要性，正根处的一阶项消失。第 1 节的充分性要证明包括该点在内的所有有限中心严格比较，另用插入估计和整数证书。[展开与符号](PRIOR_ART.md#critical)。[命题、来源与验证范围](../../../CONTRIBUTIONS.zh-CN.md#endpoint)
 
+**Contribution.** The [third-column calculation](review.md#r1) gives the necessary quartic. At the root its next term controls only sufficiently large lengths in that column. The insertion and separation arguments below prove sufficiency for every supported finite center, including the endpoint. [中文对照](review.zh-CN.md#r1)
+
 ## 1. 一个四次方程给出最大适用范围
 
 长度为 $n$ 的二进制串末位固定为 1。计分时把基本模式和额外模式的出现次数相加，允许重叠。额外模式出现 $m$ 次的串权重为 $z^m$，约定 $0^0=1$。令 $b_{n,k}$ 是恰得 $k$ 分的总权重。取 $a,b\ge1,\ p=a+b-2\ge1$。下表沿用[四方向的字面计数公式](pattern-families.md)。

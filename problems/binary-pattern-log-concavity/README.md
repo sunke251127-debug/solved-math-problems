@@ -6,6 +6,8 @@
 
 [路径匹配与子集的编码示例](matchings.zh-CN.md) · [English walkthrough](matchings.md) · [验证编码与还原](verify_matchings.py)
 
+**贡献边界。** [先行工作](two-run/PRIOR_ART.md#binary)给出普通严格性、固定列首项和候选上限。本轮沿用前向差分方法，另对[锐界多项式](two-run/review.zh-CN.md#r9)核过前 75 个正奇数列的全部串长。[统一奇列证明](../../CONTRIBUTIONS.zh-CN.md#fibonacci)同时覆盖所有正奇数列。由它和偶数列估计推出[截断最优性与全部逼近序列](../../CONTRIBUTIONS.zh-CN.md#cutoff)。
+
 **[跨模式长度的统一定理](two-run/envelope.md)** 同时比较四个方向、所有允许的额外长度、串长和保留分数。额外模式每出现一次，串的权重就乘以 $z\ge0$。下面按权重和截断范围列出结论。
 
 | 范围 | 结论与复核 |

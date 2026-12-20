@@ -17,6 +17,10 @@ $$
 
 [**77 项贡献分类**](../../CONTRIBUTIONS.zh-CN.md) · [English](../../CONTRIBUTIONS.md) · [核查范围与全文限制](two-run/PRIOR_ART.md#scope) · [首一 Jacobi 归一化更正](two-run/PRIOR_ART.md#correction)
 
+**第二轮逐项复核（2026-12-19）**　[17 组对照及 48 条记录](../../CONTRIBUTIONS.zh-CN.md#section-review) · [逐式推导](two-run/review.zh-CN.md) · [英文版](two-run/review.md) · [检索记录](two-run/review-queries.tsv) · [独立精确核算](two-run/verify_review.py)
+
+优先核对[四次根处的全参数充分性](two-run/review.zh-CN.md#r1)、[从 283 起的全局切换](two-run/review.zh-CN.md#r2)和[双侧去截断](two-run/review.zh-CN.md#r3)。[任意模式集的单行整除检验](two-run/review.zh-CN.md#r4)还要区别于已有的高阶局部展开。原题的[有限长度奇列界](../../CONTRIBUTIONS.zh-CN.md#fibonacci)是[截断最优性](../../CONTRIBUTIONS.zh-CN.md#cutoff)的关键前提。两项均有 Lean 证明。复核中另给的推导和数值例子不扩大 Lean 覆盖范围。
+
 [四项补充对照](two-run/PRIOR_ART.md#four-comparisons)给出[异质估计的条件期望证明](two-run/compositions.md#efron)、[四方向边界的游程代换](two-run/avoidance.md#joint-runs)、[逐因子同步的适用范围](two-run/铺砖计数的对数凹性.md#synchronization)和[低列展开的鞍点证明](two-run/edge-expansion.md#saddle-comparison)。这些补充为解析推导。下表的 Lean 范围沿用原证明。
 
 本文是数学结果及复验索引。各命题的先行定理、直接推论、证明增量和最近查新日期见上方逐项对照。Ronova 为项目命名。Lean 只核实对应声明，不承担优先权判断。
@@ -187,6 +191,7 @@ $$
 ~~~sh
 python3 verify.py
 python3 two-run/check_proof.py
+python3 two-run/verify_review.py   # 单独复算第二轮对照，也包含在下一行
 python3 two-run/check_extensions.py
 cd Lean
 lake build

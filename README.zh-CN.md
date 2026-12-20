@@ -23,7 +23,10 @@ $$
 | [原题 $10,011$](problems/binary-pattern-log-concavity/main-theorem.md#all-cutoffs) | 取满足 $j\ge K$ 的最小奇数，最佳常数为 **$1-j/F_{j+3}^2$**。有限串严格高于此值。前三个值为 $8/9,\ 61/64,\ 436/441$ | [Lean](problems/binary-pattern-log-concavity/Lean/Patterns/CutoffOptimal.lean) · [极值序列](problems/binary-pattern-log-concavity/Lean/Patterns/CutoffExtremizers.lean) |
 | [整个非负权重轴](#global-activity) | 固定最短模式长度和截断后，所有 $z\ge0$ 共用有限个模式长度和分数。串长切换至多有一个聚点 | [全局证明](problems/binary-pattern-log-concavity/two-run/global-activity.md) · [大权重估计](problems/binary-pattern-log-concavity/two-run/global-tail.md) |
 | [充分长的每一行](#eventual) | **任意截断、任意权重**，一个正根决定严格对数凹性。极限端点只切换一次 | [解析证明](problems/binary-pattern-log-concavity/two-run/envelope-eventual.md) · [Lean 分界定理](problems/binary-pattern-log-concavity/Lean/Patterns/EventualSwitch.lean) |
+| [相对对数凹卷积](problems/binary-pattern-log-concavity/two-run/tilts.md) | 对两个有限正参考，若含自然零端点的正反相邻比均离散凸，两个任意区间截断可化为一个正参数。正形状、正尺度的双 Bessel 参考恰在 $a=b\ge3/2,\ t=s$ 时保持到参考卷积 | [分类](problems/binary-pattern-log-concavity/two-run/bessel.md) · [Lean 范围](CONTRIBUTIONS.zh-CN.md#tilts) · [单侧比较](problems/binary-pattern-log-concavity/two-run/review.zh-CN.md#r3) |
 | [卷积与独立计分](problems/binary-pattern-log-concavity/two-run/power-convolution.md) | 两端阶乘指数的可行范围恰为 **$[0,1]^2$**。独立分数求和保留 $[0,1]$ 内的共同下界 | [Lean 充要条件](problems/binary-pattern-log-concavity/Lean/Patterns/ConvPowerSharp.lean) · [逐系数界](problems/binary-pattern-log-concavity/Lean/Patterns/ConvSum.lean) |
+
+[**17 组贡献复核**](CONTRIBUTIONS.zh-CN.md#section-review)　从[临界权重处的统一充分性](problems/binary-pattern-log-concavity/two-run/review.zh-CN.md#r1)、[所有权重共用的有限表](problems/binary-pattern-log-concavity/two-run/review.zh-CN.md#r2)和[同时去掉两侧截断](problems/binary-pattern-log-concavity/two-run/review.zh-CN.md#r3)看哪些步骤超出已知结果。
 
 [**精确计算器**](problems/binary-pattern-log-concavity/two-run/sharp_bound.py) · [复算示例](problems/binary-pattern-log-concavity/two-run/envelope.md#checks) · [嵌套模式](problems/binary-pattern-log-concavity/RESULTS.md#multiple) · [任意模式集合](problems/binary-pattern-log-concavity/two-run/bulk-laws.md) · [临界权重](problems/binary-pattern-log-concavity/two-run/activity.md) · [完整索引及证明状态](problems/binary-pattern-log-concavity/RESULTS.md) · [复算与审计](problems/binary-pattern-log-concavity/RESULTS.md#verify)
 
@@ -63,16 +66,19 @@ $$
 
 [**77 项文献对照及证明范围**](CONTRIBUTIONS.zh-CN.md) · [English](CONTRIBUTIONS.md) · [逐式推导与检索限制](problems/binary-pattern-log-concavity/two-run/PRIOR_ART.md#scope)
 
+**2026 年 12 月 19 日复核。** 原表 48 条候选中，23 条保留核心判断，25 条拆分说明。计数单位是记录，多条可共用一项数学增量。例如 [Fibonacci 全长奇列界](CONTRIBUTIONS.zh-CN.md#fibonacci)结合偶数列界推出[截断下确界及全部逼近序列](CONTRIBUTIONS.zh-CN.md#cutoff)。另 29 条沿用 12 月 18 日的判断。
+
 <details>
 <summary>展开文献对照，区分已知结果、推导增量和形式化范围</summary>
 
 | 成果 | 最接近的对照 | 本项目增加的步骤 | 验证范围 |
 |---|---|---|---|
 | [精确端点](CONTRIBUTIONS.zh-CN.md#endpoint) | [第三列](problems/binary-pattern-log-concavity/two-run/PRIOR_ART.md#critical)展开就迫使四次式出现 | 对所有方向、模式长度、分数及有限串长的一致充分性，含 $\zeta$ | Lean 至 $z=1$ 及必要性反例。全范围另用分析与证书 |
-| [全部权重](CONTRIBUTIONS.zh-CN.md#global) | [实量词消去](https://arxiv.org/pdf/1409.1534#page=5)适用于归约后的问题 | 所有 $z\ge0$ 共用有限模式和分数表，至多一个聚点，$P=1,K=2,3$ 时有[无穷切换](problems/binary-pattern-log-concavity/two-run/envelope-steps.md) | 解析证明。关键列有 Lean 证明 |
-| [Fibonacci 截断](CONTRIBUTIONS.zh-CN.md#fibonacci) | [普通严格性](https://github.com/xzwwwwww/math/blob/7b1263d66bcf89bcf901f04e88db6afdd5a25b39/%E5%AF%B9%E6%95%B0%E5%87%B9%E7%8C%9C%E6%83%B3/binary_pattern_log_concavity.tex)及[固定列首项](https://github.com/FlareZ123/sniper/blob/3d562aaa807a0b89c119c58796b32be65540994b/problems/erz-big-descents/im-results/exceptional-lc-agent4.md#lower-edge)早已公开 | 有限奇数列严格估计、精确下确界及全部逼近序列 | Lean 从字面串起证 |
-| [卷积](CONTRIBUTIONS.zh-CN.md#powers) | [Liu 引理 A.1](https://arxiv.org/pdf/2610.06338v1#page=49)已证单指数充分性。双指数可调整符号得到 | 必要性反例、初等证明、[逐系数和局部估计](problems/binary-pattern-log-concavity/two-run/convolution-prior.md) | Lean 已证分类、逐系数及双输入界 |
-| [Bessel 参考](CONTRIBUTIONS.zh-CN.md#bessel) | [区间局部化](https://arxiv.org/pdf/2004.12005v4#page=9)与 [Turán 递推](https://arxiv.org/pdf/math/0401299#page=4) | 凸性下去截断，分类双参考，含 Poisson 边界 | 这些参考族有 Lean 证明 |
+| [全部权重](CONTRIBUTIONS.zh-CN.md#global) | [实量词消去](https://arxiv.org/pdf/1409.1534#page=5)适用于归约后的问题。[单列展开](problems/binary-pattern-log-concavity/two-run/review.zh-CN.md#r2)可推出尾部切换 | 所有 $z\ge0$ 共用有限模式和分数表，至多一个聚点，$P=1,K=2,3$ 时从串长 283 起有[全局切换](problems/binary-pattern-log-concavity/two-run/envelope-steps.md) | 解析证明。关键列有 Lean 证明 |
+| [Fibonacci 截断](CONTRIBUTIONS.zh-CN.md#fibonacci) | [普通严格性](https://github.com/xzwwwwww/math/blob/7b1263d66bcf89bcf901f04e88db6afdd5a25b39/%E5%AF%B9%E6%95%B0%E5%87%B9%E7%8C%9C%E6%83%B3/binary_pattern_log_concavity.tex)及[固定列首项](https://github.com/FlareZ123/sniper/blob/3d562aaa807a0b89c119c58796b32be65540994b/problems/erz-big-descents/im-results/exceptional-lc-agent4.md#lower-edge)早已公开 | 统一证明所有奇列、所有有限串长。另有[前 75 个奇列的逐列证书](problems/binary-pattern-log-concavity/two-run/review.zh-CN.md#r9) | Lean 从字面串起证 |
+| [卷积](CONTRIBUTIONS.zh-CN.md#powers) | [Liu 引理 A.1](https://arxiv.org/pdf/2610.06338v1#page=49)已证单指数充分性。双指数可调整符号得到 | 必要性反例、初等证明、[内部参数的逐系数界与双行拆分估计](problems/binary-pattern-log-concavity/two-run/review.zh-CN.md#r5) | Lean 已证分类、逐系数及双输入界 |
+| [Bessel 参考](CONTRIBUTIONS.zh-CN.md#bessel) | [区间局部化](https://arxiv.org/pdf/2004.12005v4#page=9)与 [Turán 递推](https://arxiv.org/pdf/math/0401299#page=4) | [单侧推论](problems/binary-pattern-log-concavity/two-run/review.zh-CN.md#r3)之外，还同时去掉两侧截断，给出双参考分类与 Poisson 边界 | 这些参考族有 Lean 证明 |
+| [任意有限模式集](CONTRIBUTIONS.zh-CN.md#bulk) | 验证相位条件后可用[已有高阶展开](problems/binary-pattern-log-concavity/two-run/review.zh-CN.md#r4)处理中间列 | 单位权重下的[指定单行整除检验](problems/binary-pattern-log-concavity/two-run/bulk-laws.md)，只判定非退化内部 | 解析证明和[整数检验](problems/binary-pattern-log-concavity/two-run/verify_bulk.py) |
 | [嵌套链](CONTRIBUTIONS.zh-CN.md#chains)与[独立计分](CONTRIBUTIONS.zh-CN.md#sums) | [游程计数](https://www.ism.ac.jp/editsec/aism/pdf/057_2_0353.pdf#page=4)及[大幂估计](https://algo.inria.fr/flajolet/Publications/book.pdf#page=603) | 单位链的全长分类、独立串总分截断渐近式 | 分析与证书。Lean 覆盖指定特例和归约 |
 | [异质拆分](CONTRIBUTIONS.zh-CN.md#heterogeneous)与[禁止命中](CONTRIBUTIONS.zh-CN.md#avoidance) | [Efron 单调性](problems/binary-pattern-log-concavity/two-run/compositions.md#efron)和 [Inoue–Aki 游程公式](problems/binary-pattern-log-concavity/two-run/avoidance.md#joint-runs)可推出这两项 | 合并两段，处理四种边界及 II 型首列修正 | 原定理有 Lean 证明。文献推导为解析证明 |
 | [铺砖](CONTRIBUTIONS.zh-CN.md#tiles)与[阶乘失效数](CONTRIBUTIONS.zh-CN.md#edge-laws) | [同步序列定理](problems/binary-pattern-log-concavity/two-run/铺砖计数的对数凹性.md#synchronization)与[一致积分估计](problems/binary-pattern-log-concavity/two-run/edge-expansion.md#saddle-comparison) | 合并三格或四格后的局部界、加权临界长度和多模式符号判据 | 解析证明与独立算术检查 |
@@ -80,7 +86,7 @@ $$
 
 </details>
 
-**核查范围（2026 年 12 月 18 日）。** 在已核查的公开资料中尚未发现与所列有限奇数列估计或统一端点证明同等的结论。检索范围有限，有[无法取得的资料](problems/binary-pattern-log-concavity/two-run/PRIOR_ART.md#rays)，有序拆分另有[同期重合结果](problems/binary-pattern-log-concavity/two-run/PRIOR_ART.md#parts)。Lean 核验相应命题，不能证明优先权。
+**核查范围（2026 年 12 月 19 日）。** 在已核查的公开资料中尚未发现与所有奇列的有限长度统一估计、跨模式端点充分性或双侧去截断定理同等的结论。检索范围有限，有[仅取得预览的论文](problems/binary-pattern-log-concavity/two-run/review.zh-CN.md#scope)及[无法取得的资料](problems/binary-pattern-log-concavity/two-run/PRIOR_ART.md#rays)，有序拆分另有[同期重合结果](problems/binary-pattern-log-concavity/two-run/PRIOR_ART.md#parts)。Lean 核验相应命题，不能证明优先权。
 
 <a name="joint-lengths"></a>
 
