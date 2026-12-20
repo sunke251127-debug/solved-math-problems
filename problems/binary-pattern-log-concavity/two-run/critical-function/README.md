@@ -1,0 +1,84 @@
+# Critical weights for all minimum pattern lengths
+
+[中文详读](README.zh-CN.md) · [Parent guide](../README.md) · [Piecewise theorem and proof](03-window-full.md) · [Calculator](zeta_value.py) · [Verification](#verification)
+
+The [minimum-length-three result](../envelope-endpoint.md) has a cutoff at $4.413436\ldots$. Increasing the minimum length to four moves it to $34.40365248857920037\ldots$. Does increasing the minimum length always raise that cutoff? **No.** At lengths six and seven the cutoffs are about $353.34$ and $280.43$, respectively. The first comes from arbitrarily long words. The second comes from a word length of just 14.
+
+These are AI-assisted research notes. The arguments combine analysis, integer computations and outward-rounded interval certificates. The detailed proofs are in Chinese. They have not been independently peer reviewed or formalized in Lean. The earlier 77-entry literature review does not cover this extension. We make no priority claim. Ronova is a project name.
+
+## The simultaneous cutoff
+
+Use binary words of length $n$ ending in 1. Pair a base pattern with a second pattern of length $p+2=a+b$, with $a,b\ge1$. Count hits of both patterns, including overlaps. A word with $h$ hits of the second pattern contributes $z^h$ to its score class, with $z\ge0$ and $0^0=1$.
+
+| Orientation | Base | Second pattern |
+|---|---|---|
+| I | $10$ | $0^a1^b$ |
+| II | $01$ | $1^a0^b$ |
+| III | $01$ | $0^a1^b$ |
+| IV | $10$ | $1^a0^b$ |
+
+Write $b_{n,k}$ for the total weight of words scoring $k$ for that pair. For positive integers $P,K$ take the infimum over all four orientations,
+
+$$
+G_{n,k}=(k+1)\left(1-\frac{b_{n,k-1}b_{n,k+1}}{b_{n,k}^2}\right),\qquad
+\Gamma_{P,K}(z)=\inf_{\substack{p\ge P,\ k\ge K,\ n\ge1\\ b_{n,k}>0}}G_{n,k}.
+$$
+
+Let $j$ be the least odd integer at least $K$. Set $C_0=1,\ C_1=P,\ C_{i+2}=PC_{i+1}+zC_i$ and $Q_i=(i+1)/(i+2)$. The [fixed-column limits](01-zeta2.md) give the benchmark
+
+$$
+D(P,z,K)=\min\left\{Q_K,\ Q_j\left(1-\frac{(j+1)z^j}{C_j^2}\right)\right\}.
+$$
+
+The [piecewise theorem](03-window-full.md) identifies a real algebraic number $Z(P)=\zeta_{\rm env}(P)$ for each positive integer $P$ such that
+
+$$
+\big[\ \forall K\ge1,\quad\Gamma_{P,K}(z)=D(P,z,K)\ \big]\quad
+\Longleftrightarrow\quad 0\le z\le Z(P).
+$$
+
+The quantifier matters. Above the endpoint at least one cutoff fails. An individual cutoff can stay valid or become valid again.
+
+| $P$ | What determines $Z(P)$ | Proof or data |
+|---|---|---|
+| $1$–$4$ and $8$–$34$ | IV, $p=P$, an odd score, $n\to\infty$ | [First correction](04-critical.md) · [Scores](verification/window_upper.txt) |
+| $5$ | III, $p=5,k=6,n=14$ | [Seventh-degree equation](02-fourth.md) |
+| $6,7$ | III, $p=P,k=4,n=P+5$ | [Quintics](02-sixth.md) |
+| $35$–$2622$ | I, $p=\max(P,55)$, an even score and one integer length | [Contact table](window_contacts.txt) · [Coverage](verification/check_window_records.txt) |
+| $2623$ | I, $p=P,k=118,n=65960$ | [Transition](03-next.md) |
+| $2624$–$381288$ | I, $p=P,k=116$ | [Rounding](03-rounding.md) |
+| $381289$ onwards | I, $p=P,k=114$ | [Exact onset](03-threshold.md) · [Expansion](03-sharp.md) |
+
+On the last branch, $Z(P)=70.136152373570288\ldots P^2+5502.595167109608\ldots P+O(1)$. In a long-word case there is no finite equality at the endpoint. In a finite case the contact is attained there.
+
+Two related questions give different functions.
+
+* If the same weight must work for **every** starting parameter $P'\ge P$ and every $K$, use $\zeta_{\rm all}(P)$. This equals $Z(5)$ at $P=4$, $Z(56)$ on $34\le P\le55$ and $Z(P)$ elsewhere. The endpoint is included.
+* If each finite center must strictly exceed its **own** column limit, use the [open endpoint](03-column.md) $\zeta_{\rm col}(P)$. It agrees numerically with $Z(P)$ only for $P=1,2$. For every $P\ge9$ orientation I at $p=P,k=3$ gives first equality.
+
+## One cutoff at a time
+
+* For all $P,K$, [effective reduction](03-all-axis.md) and [large weights](03-last.md) give a finite decision procedure for the validity set and for infinite switching. Its worst-case size can be very large.
+* For $P\ge381289$, the [simultaneous endpoint for all cutoffs from a given score onward](03-effective.md) is explicit. For an individual cutoff, [recovery](03-recovery.md) gives permanent validity for $K\le87$ and exactly one bounded open interval of failure for $88\le K\le115$. The [first interval analysis](03-single.md) covers $K\ge116$ through $200P^2$.
+* Uniformly for $P\ge1$ and sufficiently large $K$, equality holds on [at most two closed intervals](03-return-fixed.md). The first ends with orientation I at $p=\max(P,55),k=K$.
+* For $P$ and $K$ both sufficiently large, the [all-weight formula](03-phase.md) identifies all possible finite minimizers. They have orientation I at $k=K$ or IV at $p=P,k=j$. The [return criterion](03-return.md) distinguishes a second interval from a direct transition between the finite minimizers. The largest cutoff with infinitely many switches satisfies $K_{\rm sw}(P)\sim\exp(2P+6)/4$ as $P\to\infty$. See [asymptotics](03-return-count.md), [integer effects](03-return-integer.md) and [independent checks](03-phase-checks.md). The last two large-cutoff statements have no explicit uniform starting index.
+
+## Verification
+
+Run from this directory with Python 3.11 or newer. The calculator uses the standard library. It reports rational enclosures, first contacts and inclusion of endpoints. The options are --which env, --which all and --which col. Omit the option to compare all three.
+
+~~~sh
+python -B -E -S zeta_value.py --digits 12 1 2 4 5 34 35 56 2623 2624 381288 381289
+python -B -E -S check_quick.py
+~~~
+
+[Routine CI](check_quick.py) checks the manifest, reconstructs the task coverage against ten published logs, checks 222 brackets at 112 starting parameters and runs the six return and switching checks. The latter include 100 simple adjacent-length crossings restricted to IV, $p=8,k=31$, $2650\le n\le2750$ and $8150\le z\le8400$. This is a local test of the mechanism. The large-parameter arguments use the estimates in the proofs.
+
+For a **full replay** use a separate checkout. The [runner](verify.py) writes reports under verification. The seven direct passes alone cover 502,224,706,110 comparison intervals. The final [record check](check_window_records.py) reconciles the outputs and does not regenerate them. Allow many hours. Individual suites can also be selected by name.
+
+~~~sh
+python -B -E -S verify.py --jobs 2 --processes 4 --flint
+python -B -E -S check_window_records.py
+~~~
+
+The full run uses python-flint (tested with 0.9.0), g++ with C++17 and IEEE binary64. Some certificates also require extended precision with at least 64 significand bits and maximum exponent 16384. The [large finite-field jobs](03-slope-degree.md) require OpenMP and AVX2. Keep assertions enabled. See the [detailed guide](README.zh-CN.md) for individual commands.
