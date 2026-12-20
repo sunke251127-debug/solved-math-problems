@@ -1,0 +1,111 @@
+"""Run local certificates in fresh interpreters. Python 3.11+, g++ for interval grids; python-flint for the full continued-fraction scan and the large slope fields."""
+from argparse import ArgumentParser
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from os import environ, replace as atomic_replace
+from subprocess import run, STDOUT
+from sys import executable
+from time import monotonic
+
+ROOT = Path(__file__).resolve().parent
+SUITES = {
+    "endpoint": "range95 smooth95 direct4 boxes95 regular finite large large95 tails tails95 words",
+    "third": "range131 charts131 smooth131 direct131 boxes131 large131 tails131",
+    "fourth": "range354 charts354 gap354 large354 order354 direct354 p4order p4pack p4direct tails354 literal354",
+    "flat": "flat flat_cutoff flat_limit flat_switch roots67",
+    "axis": "all_pair all_short all_six check_axis",
+    "last": "last_space last_unique last_compare last_three",
+    "sixth": "params435 range435 charts435 large435 order435 direct435",
+    "seventh": "params841 range841 charts841 large841 seed841 order841 direct841",
+    "leading": "critical100 lattice100 certify_high continuum",
+    "envelope": "density_limit corner corner_samples edge_contacts edge_switch edge_box edge_band edge_modular envelope_tails",
+    "middle": "spline_shift discrete_low check_discrete_grid",
+    "lattice": "discrete_small discrete_tails check_discrete_high",
+    "switch": "edge_exact edge_right edge_early central_rem",
+    "column": "column_contact column_round column_value column_bounds column_small column_tails",
+    "column-grid": "check_column_grid check_column_high",
+    "medium": "medium_small medium_low medium_tails check_medium_high medium_local medium_right edge_early",
+    "window": "window_upper check_window_tail",
+    "window-analytic": "window_gauss window_bounds window_grid_bounds window_low window_short window_coverage",
+    "window-high": "check_window_high check_window_bridge",
+    "window-grid": "check_window_grid",
+    "window-direct": "check_window_direct check_window_wide check_window_shoulder check_window_short check_window_peak",
+    "window-large": "check_window_middle check_window_top",
+    "frontier": "frontier_bounds frontier_tails check_frontier_far check_frontier_grid check_frontier_local frontier_exact frontier_analytic check_frontier_saddle",
+    "effective": "discrete_small effective_bounds effective_tails check_effective_far check_effective_grid effective_analytic check_effective_saddle effective_probes check_effective_local check_cutoff_value",
+    "single": "single_low check_single_high check_single_local single_witness single_order check_single_value",
+    "single-grid": "check_single_grid",
+    "recovery": "recovery_bounds recovery_low check_recovery_far check_recovery_band check_recovery_high",
+    "recovery-grid": "check_recovery_grid check_recovery_finite",
+    "return": "return_series return_model return_audit return_split",
+    "phase": "phase_rows phase_steps",
+    "layers": "check_layers layer_law irrational116",
+    "slope": "slope_rank slope_ddf slope_degree",
+    "departure": "onset_local next_plateau next_right plateau_order motion_constants motion_box motion_wide",
+    "rounding": "edge_extension tie_jets tie_examples rounding_medium rounding_charts floor_cover floor100 rounding116",
+    "unique": "tie_runge tie_convergents",
+    "degree": "zeta_degree zeta_branch zeta_recurrence",
+    "function": "check_zeta_value zeta_shape curvature_jets",
+    "medium-grid": "check_medium_grid",
+    "sharp": "check_grid check_envelope_high",
+    "critical": "critical scales switch2 smallsecond monotone second switch34 eliminate nontie separation onset",
+}
+ACCEL = {"range131", "direct131", "range354", "gap354", "direct354", "p4direct", "range435", "direct435", "range841", "direct841"}
+PARALLEL = ACCEL | {"window_upper", "check_window_tail", "check_column_grid", "check_column_high", "check_medium_grid", "check_medium_high", "check_discrete_grid", "check_discrete_high", "smooth131", "order354", "p4order", "nontie", "order435", "order841"}
+
+REQUIRE_FLINT = set(SUITES["slope"].split()) | {"tie_convergents"}
+PARALLEL |= {"recovery_low","check_recovery_band","check_recovery_high","check_recovery_grid","check_recovery_finite"}
+PARALLEL |= {"check_single_grid","check_single_high","check_single_local","check_single_value"}
+PARALLEL |= {"check_cutoff_value","check_effective_far","check_effective_grid","check_effective_local","check_effective_saddle"}
+PARALLEL |= {"slope_degree","check_frontier_far","check_frontier_grid","check_frontier_local","frontier_exact","check_frontier_saddle"}
+PARALLEL |= {name for suite in ("window-high", "window-grid", "window-direct", "window-large")
+             for name in SUITES[suite].split()}
+
+def check(name):
+    script = ROOT / (name + ".py")
+    dest = ROOT / "verification" / (name + ".txt")
+    now = monotonic()
+    print("RUN", name, flush=True)
+    flags = ["-E", "-S"]
+    env = None
+    if name in (ACCEL | REQUIRE_FLINT) and args.flint_dir is not None:
+        env = dict(environ, PYTHONPATH=str(args.flint_dir.resolve()))
+        env.pop("PYTHONOPTIMIZE", None)
+        flags = ["-S"]
+    elif name in REQUIRE_FLINT or (name in ACCEL and args.flint):
+        flags = ["-E"]
+    command = [executable, "-B", *flags, "-X", "utf8", str(script)]
+    if name in PARALLEL:
+        command.append(str(args.processes))
+    temp = dest.with_suffix(".running")
+    with temp.open("w", encoding="utf-8") as log:
+        res = run(command, cwd=ROOT, env=env, stdout=log, stderr=STDOUT)
+    atomic_replace(temp, dest.with_suffix(".failed") if res.returncode else dest)
+    print("PASS" if not res.returncode else "FAIL", name, round(monotonic()-now, 1), "s", flush=True)
+    return res.returncode
+
+if __name__ == "__main__":
+    p = ArgumentParser(description=__doc__)
+    p.add_argument("--jobs", type=int, default=1)
+    p.add_argument("--processes", type=int, default=1, help="per-script worker count for large certificates")
+    accel = p.add_mutually_exclusive_group()
+    accel.add_argument("--flint", action="store_true", help="enable site packages for the long integer-polynomial scripts")
+    accel.add_argument("--flint-dir", type=Path, help="enable a specific directory containing python-flint")
+    p.add_argument("suites", nargs="*", help=", ".join(SUITES))
+    args = p.parse_args()
+    if min(args.jobs, args.processes)<1:
+        p.error("worker counts must be positive")
+    if args.flint_dir is not None and not (args.flint_dir / "flint").is_dir():
+        p.error("Expected a flint package inside --flint-dir")
+    (ROOT / "verification").mkdir(exist_ok=True)
+    names = []
+    for suite in args.suites or list(SUITES):
+        if suite not in SUITES:
+            p.error("Unknown suite "+suite)
+        names.extend(SUITES[suite].split())
+    names = list(dict.fromkeys(names))
+    with ThreadPoolExecutor(max_workers=args.jobs) as workers:
+        failed = [name for name, code in zip(names, workers.map(check, names)) if code]
+    if failed:
+        raise SystemExit("Failed: " + ", ".join(failed))
+    print("ALL PASS", len(names))
