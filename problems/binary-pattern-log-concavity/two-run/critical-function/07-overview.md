@@ -2,7 +2,7 @@
 
 2026-12-21 · [一般临界函数](README.zh-CN.md) · [英文入口](README.md) · [文献与贡献界限](07-literature.md)
 
-**固定一个最低分数，权重越大，固定列公式能恢复多少次？** 对 $P\ge381289$，已经证明每个正整数 $K$ 都[至多恢复一次](08-axis.md)。两段成立区间确实能达到。结合[有限例外定理](07-finite.md)，可能违反双区间猜想的参数对只有有限多个，全部满足 $P\le381288$。尚未证明所有参数都符合猜想，也没有找到三段的严格反例。
+**固定一个最低分数，权重越大，固定列公式能恢复多少次？** 对 $P\ge250,\ K\ge124$，以及 $P\ge381289$ 的[每个正整数截断](08-axis.md)，已证明[至多恢复一次](09-axis.md)。两段成立区间确实能达到。由[有限例外定理](07-finite.md)，可能违反猜想的参数对只有有限多个。它们必须满足 $P\le249$ 或同时满足 $250\le P\le381288,\ K\le123$。尚未证明所有参数都符合猜想，也没有找到三段的严格反例。
 
 ## 已证明的范围
 
@@ -18,6 +18,7 @@ $$
 
 | 参数 | $E(P,K)$ 或指定范围内的交集 | 依据 |
 |---|---|---|
+| $P\ge250,\ K\ge124$ | $[0,U]$，若有第二段则为 $[V,W]$ 或 $[V,\infty)$，$U<118P^2,\ V>185P^2$ | [双向延续](09-axis.md) · [斜率证书](09-integral.md) |
 | 固定任意 $K$，$P\ge P_0(K)$ | $K\le87$ 永远成立，$K\ge88$ 恰有两段 | [有限例外定理](07-finite.md) · [代数极限](07-fixed-limit.md) |
 | $P\ge381289,\ K\le87$ | $[0,\infty)$ | [原全轴证明](03-recovery.md) |
 | $P\ge381289,\ 88\le K\le115$ | $[0,U]\cup[V,\infty)$，$0<U<V$ | [原全轴证明](03-recovery.md) |
@@ -32,6 +33,8 @@ $$
 ## 如何排除第三段
 
 $j$ 是不小于 $K$ 的最小奇数。若 $j>P$，令 $W$ 为方向 IV 第 $j$ 列在 $p=P$ 时的[长串一次项零点](04-critical.md)。超过 $W$ 后公式严格失效。若 $j\le P$，约定 $W=+\infty$。
+
+在 $P\ge250,\ K\ge124$，[密度证书](axis_bridge.py)保证权重从 $118P^2$ 到 $185P^2$ 处处失效。左侧安全点与稍短的整数串比较，保证向左的邻域仍安全。右侧与稍长的串比较，保证向右到 $W$ 一直安全。这里要先在安全点附近[排除无穷长串](09-tail.md)，才能对剩余的有限项取公共邻域。两侧各自的单向延续排除了第三个成立区间，包括单点。
 
 对 $P\ge381289,\ K\ge124$，[窗口内的见证](07-window.md)已排除 $U<z\le231P^2$。在其右侧直到 $W$，安全点处的每个有限取等中心都满足
 $$
@@ -75,7 +78,7 @@ $$
 python -B -E -S single_value.py 381289 116 117 123 124 --digits 10 --json
 python -B -E -S verify.py --jobs 2 --processes 3 two-window
 python -B -E -S verify.py --jobs 1 --processes 4 two-grid
-python -B -E -S verify.py --jobs 1 --processes 4 two-finite two-axis
+python -B -E -S verify.py --jobs 1 --processes 4 two-finite two-axis two-bridge
 python -B -E -S verify.py two-cross
 ~~~
 

@@ -65,7 +65,8 @@ def compare_short_reports():
              "frontier_tails", "effective_tails", "medium_tails", "two_bounds", "two_witness",
              "two_short", "two_structure", "two_derivative", "two_derivative_middle",
              "long_lattice", "short_finite", "two_structure_tail", "mid_finite",
-             "mid_finite_low", "mid_finite_tail")
+             "mid_finite_low", "mid_finite_tail", "short_scale", "long_scale",
+             "axis_bridge", "mid_finite_pair_low", "mid_finite_tail_low")
     for name in names:
         expected = (ROOT / "verification" / f"{name}.txt").read_text(encoding="utf-8")
         if run_check(name).splitlines() != expected.splitlines():

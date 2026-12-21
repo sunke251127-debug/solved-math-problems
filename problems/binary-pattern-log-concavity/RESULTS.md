@@ -29,6 +29,8 @@ $$
 
 **[一般临界函数](two-run/critical-function/README.zh-CN.md)** 令 $p=a+b-2\ge P\ge1$。最短额外模式长度为 $P+2$。四个方向中，全部截断同时符合固定列极限公式，当且仅当 $0\le z\le\zeta_{\rm env}(P)$。[完整分段及证明](two-run/critical-function/03-window-full.md)给出 $P=2$ 的端点 $34.40365248857920037\ldots$、$P=4$ 到 $5$ 的下降以及从 $P=381289$ 起永久决定端点的第 114 列。[计算器](two-run/critical-function/zeta_value.py)同时输出固定起点、所有更大起点和[逐列严格性](two-run/critical-function/03-column.md)三种端点。前两种都含端点。第三种在 $P=1,2$ 时含端点，在 $P\ge3$ 时不含。
 
+**[双向延续定理](two-run/critical-function/09-axis.md)** 对所有 $P\ge250,\ K\ge124$，成立集合至多由两个闭区间组成。首段终点在 $50P^2$ 与 $118P^2$ 之间。$[118P^2,185P^2]$ 全部失效。之后能否恢复由长串端点决定。分别利用左右相邻整数长度限定[取等点的穿越方向](two-run/critical-function/09-integral.md)，可排除两次恢复及额外的孤立点。
+
 **[双区间定理，明确的最短模式起点](two-run/critical-function/08-axis.md)** 对 $P\ge381289$ 和所有正整数 $K$，全部非负权重上的成立集合至多有两个闭区间，且上界可达。$K\ge88$ 时一定先失效。若首个保留奇数 $j\le P$，最终永久恢复。若 $j>P$，在长串一次项的根 $W$ 处检验一次即可判定有无第二段。第二段存在时它终止于 $W$，且最优串长在右侧逐一切换。证明用[格点短串斜率](two-run/critical-function/08-integral.md)、[中长串](two-run/critical-function/08-long.md)及[长串严格余量](two-run/critical-function/08-tail.md)，允许孤立恢复点。
 
 **[双区间猜想至多有有限多个例外](two-run/critical-function/07-finite.md)** 固定 $K$ 后存在可计算的 $P_0(K)$，使 $P\ge P_0(K)$ 时，$K\le87$ 的公式始终成立，$K\ge88$ 时恰有两段成立区间。结合对所有 $P$ 一致的大截断定理，超过两段的参数对至多有限，分支数有绝对有限上界。可能的例外已有 $P\le381288$ 的限制。[任意固定高截断的恢复点](two-run/critical-function/07-fixed-limit.md)给出代数极限和格距修正。解析与计算机辅助证明提供具体不等式，Lean 验证[穿越与区间拼接](Lean/Patterns/TwoIntervals.lean)以及有限例外和统一有界的条件推论。

@@ -1,0 +1,3 @@
+PASS reference slopes < .028 and > .20, W/P^2 > 185
+PASS strict failure, x in [118,185], subintervals 536 boxes 1255
+PASS all x >= 185 by varying p, Gamma < .94, boxes 6

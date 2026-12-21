@@ -1,0 +1,11 @@
+PASS Fourier and disk estimates
+PASS scaled derivative and simultaneous difference costs
+PASS tilt and mean bounds
+min margin in 1e-6 55 88 2 1544 112817 (841, 0)
+min margin in 1e-6 55 88 3 1542 63085 (812, 0)
+min margin in 1e-6 55 88 4 771 42597 (792, 0)
+min margin in 1e-6 70 88 4 764 43992 (777, 0)
+min margin in 1e-6 100 88 4 756 72035 (761, 0)
+min margin in 1e-6 150 88 4 751 117460 (751, 0)
+min margin in 1e-6 250 88 4 746 58648 (730, 0)
+PASS all lambda thresholds, p=55..2622 from the window records

@@ -39,6 +39,8 @@ SUITES = {
                   "two_structure_integral two_structure_negative",
     "two-axis": "mid_finite mid_finite_low mid_finite_tail long_lattice short_finite "
                 "two_structure_lattice two_structure_lattice_negative two_structure_tail",
+    "two-bridge": "mid_finite_small mid_finite_pair_low mid_finite_tail_low short_scale "
+                  "long_scale axis_bridge two_structure_09_bounds two_structure_09",
     "two-cross": "two_derivative_cross mid_finite_cross mid_finite_tail_cross",
     "two-grid": "check_two_grid check_two_tail check_two_entry_grid",
     "single": "single_low check_single_high check_single_local single_witness single_order check_single_value",
@@ -89,6 +91,8 @@ def check(name):
     command = [executable, "-B", *flags, "-X", "utf8", str(script)]
     if name in PARALLEL:
         command.append(str(args.processes))
+    if name == "two_structure_09":
+        command.append(str(min(4, args.processes)))
     if name == "mid_finite_tail_cross":
         command.append("--arb")
     temp = dest.with_suffix(".running")
