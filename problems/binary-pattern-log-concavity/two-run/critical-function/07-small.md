@@ -1,4 +1,4 @@
-# 382 对小参数的全轴结果与复算入口
+# 711 对小参数的全轴结果与复算入口
 
 2026-12-21 · [问题与定义](07-overview.md) · [全部已列端点](verification/two_inventory.txt) · [查询程序](two_inventory.py) · [长串一次项](04-critical.md)
 
@@ -8,13 +8,13 @@
 
 | $P$ | 全轴成立 | 成立集 $[0,W_j(P)]$ | 首段由有限串触发，此后一直失效 | 依据 |
 |---:|---|---|---|---|
-| 1 | 1 | 2 至 9 | 10 至 35 | [长串和有限串](07-search.md) · [全轴](07-search-transport.md) |
+| 1 | 1 | 2 至 9 | 10 至 351 | [36 至 351](07-search-tip.md) · [长串和有限串](07-search.md) · [全轴](07-search-transport.md) |
 | 2 | 1 | 2 至 21 | — | [长串](07-search.md) · [全轴](07-search-growth.md) |
 | 3 | 1 至 3 | 4 至 15 | — | [长串](07-search.md) · [全轴之一](07-search-third.md) · [其余两对](07-search-inner.md) |
-| 4 | 1 | 4 至 19 | — | [长串](07-search-more.md) · [全轴](07-search-inner.md) |
-| 5 | — | 23，25 至 27 | 4 至 22，24 | [较低截断](07-search-more.md) · [交替](07-search-bridge.md) |
-| 6 | — | 9 至 27 | 4 至 8 | [短串](07-search-more.md) · [较高截断](07-search-bridge.md) |
-| 7 | — | 8 至 27 | 4，6 | [第 4 列](07-search-more.md) · [第 6 列](07-search-seven.md) · [后段](07-search-bridge.md) |
+| 4 | 1 至 3 | 4 至 19 | — | [长串](07-search-more.md) · [全轴](07-search-inner.md) · [其余两对](07-search-five.md) |
+| 5 | 1 至 3 | 23，25 至 27 | 4 至 22，24 | [较低截断](07-search-more.md) · [交替](07-search-bridge.md) · [首边合并](07-search-five.md) |
+| 6 | 1 至 3 | 9 至 27 | 4 至 8 | [短串](07-search-more.md) · [较高截断](07-search-bridge.md) · [全轴](07-search-six.md) |
+| 7 | 1 至 3，5，7 | 8 至 27 | 4，6 | [第 4 列](07-search-more.md) · [第 6 列](07-search-seven.md) · [后段](07-search-bridge.md) · [全轴](07-search-band.md) |
 | 8 | — | 8 至 33 | — | [低段](07-search-seven.md) · [中段](07-search-mid.md) |
 | 9，10 | — | 10 至 33 | — | [低段](07-search-seven.md) · [中段](07-search-mid.md) |
 | 11 | — | 12 至 33 | — | [低段](07-search-seven.md) · [中段](07-search-mid.md) |
@@ -26,7 +26,9 @@
 | 18 | — | 22 至 33 | — | [补齐](07-search-fill.md) |
 | 19 | — | 28 至 33 | — | [补齐](07-search-fill.md) |
 
-**合计。** 6 对全轴成立，323 对由长串根终止，另有 53 对成立集恰为 $[0,B]$，$B$ 是指定有限中心与 $O_j(P,z)$ 取等的唯一正根。在 376 对有界成立区间中，长串用方向 IV，有限中心在 $P=1$ 的 26 对用方向 IV，在 $P=5,6,7$ 的 27 对用方向 III。端点均属于成立集。表内包括此前由四次式给出的 $(1,2),(1,3)$，不把表长作为新定理的数量。$K\le15,\ j>P$ 的全部 112 对均已覆盖。
+**合计。** 19 对全轴成立，323 对由长串根终止，另有 369 对成立集恰为 $[0,B]$，$B$ 是指定有限中心与 $O_j(P,z)$ 取等的唯一正根。在 692 对有界成立区间中，长串用方向 IV，有限中心在 $P=1$ 的 342 对用方向 IV，在 $P=5,6,7$ 的 27 对用方向 III。端点均属于成立集。表内包括此前由四次式给出的 $(1,2),(1,3)$，不把表长作为新定理的数量。$K\le15,\ j>P$ 的全部 112 对均已覆盖。
+
+$P\le7$ 且 $j\le P$ 的 25 对全部列入，其中 19 对全轴成立，其余六对均由有限中心终止。此处用到[首边合并与中间移位](07-search-five.md)，其余区间见表中各行。
 
 **几个容易混淆的例子。**
 
@@ -49,7 +51,7 @@
 python -B -E -S -X utf8 two_inventory.py 5 24
 python -B -E -S -X utf8 two_inventory.py
 python -B -E -S -X utf8 verify.py two-small
-python -B -E -S -X utf8 verify.py --processes 2 --flint-dir PATH two-small-grid
+python -B -E -S -X utf8 verify.py --processes 2 --flint-dir PATH two-small-grid two-small-edge
 ~~~
 
 前两条使用标准库。输出依次是 $P,K$、触发方向或类型、得分、串长、原权重下端和上端。有限根的两个有理数相距 $10^{-9}$。全轴成立标为 ray，长串根标为 long。未列入表的参数会报出提示。

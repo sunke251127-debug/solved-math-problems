@@ -4,6 +4,7 @@ from collections import Counter
 from fractions import Fraction as Q
 
 from critical import bracket
+from two_search_tip_check import entries as tip_entries
 from two_search_check import GROUPS, entries, record, verify_endpoint
 
 
@@ -43,10 +44,19 @@ def inventory():
         row = tag,score,n or "inf",decimal(lo),decimal(hi)
         assert cases.setdefault((p,k),row) == row
     assert len(cases)==376
-    for p,k in [(1,1),(2,1),(3,1),(3,2),(3,3),(4,1)]:
+    for p,k,j,score,n,lo,hi in tip_entries():
+        assert p == 1 and 36 <= k <= 351 and j == score and (p,k) not in cases
+        cases[p,k] = "IV",score,n,decimal(lo),decimal(hi)
+    assert len(cases)==692
+    rays = [(1,1), (2,1), (7,5), (7,7)]
+    rays.extend((p,k) for p in range(3,8) for k in range(1,4))
+    for p,k in rays:
         assert (p,k) not in cases
         cases[p,k] = "ray","-","-","-","-"
     assert sum(1 for p,k in cases if k<=15 and k+1-k%2>p)==112
+    assert len(cases) == 711
+    assert all((p,k) in cases for p in range(1,8)
+               for k in range(1,p+1) if k+1-k%2 <= p)
     return cases
 
 
