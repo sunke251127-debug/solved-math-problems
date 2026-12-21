@@ -5,7 +5,7 @@ import sys
 from grid_checks import compiled, evaluate
 
 
-def main(jobs):
+def main(jobs, modes=(3,*range(5,25))):
     assert 1<=jobs<=8
     with compiled("two_cone.cpp") as exe:
         def one(pair):
@@ -15,12 +15,12 @@ def main(jobs):
             assert line[4::2]==["pass","calls","depth","nodes","direct","margin"]
             assert int(line[5])>0 and Q(line[-1])>0
             return " ".join(line[:14])
-        pairs=[(p,mode) for p in [3,*range(5,25)] for mode in range(2)]
+        pairs=[(p,mode) for p in modes for mode in range(2)]
         with ThreadPoolExecutor(max_workers=jobs) as pool:
             out=list(pool.map(one,pairs))
         for line in out:
             print(line)
-        print("PASS 42 panels, leaves",sum(int(v.split()[5]) for v in out),
+        print("PASS",len(out),"panels, leaves",sum(int(v.split()[5]) for v in out),
               "nodes",sum(int(v.split()[11]) for v in out))
 
 

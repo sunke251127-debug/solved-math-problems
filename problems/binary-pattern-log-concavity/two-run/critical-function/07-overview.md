@@ -1,8 +1,8 @@
-# 双区间猜想进展
+# 双区间猜想的全参数证明
 
 2026-12-21 · [一般临界函数](README.zh-CN.md) · [英文入口](README.md) · [文献与贡献界限](07-literature.md)
 
-**固定一个最低分数，权重越大，固定列公式能恢复多少次？** 当 $P=1$、$P\ge5$ 或 $K\ge10^{18}$ 时，已证明至多恢复一次。两段成立区间确实能达到。[剩余范围](24-axis.md)满足 $2\le P\le4,\ K<10^{18}$。在这里，[较长模式子族](16-offset.md)对所有实际 $p\ge55$ 的比较已有精确判据。尚未证明所有参数都符合猜想，也没有找到三段的严格反例。
+**固定最低模式参数和最低得分，随着权重增大，固定列极限公式能恢复多少次？** 对所有正整数 $P,K$，至多恢复一次。两段确实可以达到。[全参数证明](25-axis.md)同时说明哪些边界需要有限中心取等，以及最优串长在什么条件下会切换无穷多次。研究稿采用解析论证和计算机辅助证书，尚未经独立同行评审。
 
 ## 已证明的范围
 
@@ -18,7 +18,8 @@ $$
 
 | 参数 | $E(P,K)$ 或指定范围内的交集 | 依据 |
 |---|---|---|
-| $P\ge5$，任意 $K$ | 至多两段。表外 $2\le P\le4,\ K<10^{18}$ 仅余实际 $p=4$ 的短串待比较 | [定理](24-axis.md) · [支撑](24-support.md) · [实积分](24-arc.md) · [误差](24-error.md) |
+| 任意 $P,K\ge1$ | 含零的闭区间，或再加一个闭区间。计入单点和射线 | [总证明](25-axis.md) · [双格数求和](25-edge.md) · [半圆积分](25-four.md) · [记录](verification/two_four.txt) |
+| $P\ge5$，任意 $K$ | 至多两段。此处无需处理实际 $p=4$ 的短串 | [分解](24-axis.md) · [支撑](24-support.md) · [实积分](24-arc.md) · [误差](24-error.md) |
 | 表外 $2\le P\le24,\ K<10^{18}$ | 一段与 $E_+$ 相交后，只剩 $3\le p\le24,\ k\ge192,\ H>2$ 的短串需要检查 | [分解](23-belt.md) · [双根](23-wide.md) · [权重界](verification/two_belt_weight.txt) |
 | $25\le P\le54$，任意 $K$ | $[0,W]\cap E_+$。当 $K<10^{18}$ 时，奇偶分界以下一段，从分界起两段且均有正长度 | [全轴定理](22-axis.md) · [分界表](verification/two_saddle.txt) · [积分](22-integral.md) · [尾部](22-tail.md) |
 | $P\ge55$，任意 $K$ | 至多两段。$88\le K\le277$ 时，$P<B(K)$ 一段，$P\ge B(K)$ 两段 | [全轴定理](16-axis.md) · [分界表](two_curve_cuts.txt) · [曲率](16-curve.md) |
@@ -62,11 +63,13 @@ $$
 
 **小参数的触发机制。** $P=5$ 时，$K=22,23,24,25$ 的有限串和长串触发依次交替。各个截断各自都只有一段成立区间。[小参数总表](07-small.md)区分这两种现象，列出 692 个有界区间的根隔离及 19 个全轴结论。无界权重的排除使用[额外命中次数的超对数凹性](07-search-ulc.md)与[移位求和](07-search-inner.md)。
 
-## 为什么只剩有限多个可能例外
+## 怎样处理有限归约留下的参数
 
 原来的[固定截断论证](07-finite.md)先固定 $K$，把大 $P$ 的整个恢复窗口归约成有限列表。[连续极限的比较](07-finite.md)给出一个统一的穿越方向。在安全权重有候选取等时，所有取等者的差在右侧都变正，其余有限个候选由连续性保持正。因此一旦恢复就不再失效，连孤立安全点也排除了。这个论证只约束处于全局参照值上的候选，允许它们在失效区内部反复切换。
 
-现在结合[统一截断](13-axis.md)、[三位起点](15-axis.md)和[支撑侧积分](24-axis.md)，只需考虑 $2\le P\le4,\ K<10^{18}$。[单对参数算法](03-all-axis.md)保证各对可以逐一判定。也可以把实际模式分成两组。对 $p\ge55$ 的子族，先将每个起点缩到少数相邻截断，再分别沿奇偶方向延伸。例如 $P=38$ 处，偶数截断从 $350$ 起，奇数截断从 $353$ 起，子族出现一个有界失效区间。[实际得分至 191 的约束](17-rows.md)在 $[0,W]$ 上也只给含零的一段。[高列接触定理](18-contact.md)在较小倾斜的一部分参数上给出严格下穿条件，应用时须核对接触点所属的倾斜范围。[实际参数为 2 的所有串](20-double.md)也只给含零的一段。若[最后一组约束](24-axis.md)中的 $p=4$ 短串在 $[0,W]\cap E_+$ 上通过比较，就能排除第三段。
+对[统一截断](13-axis.md)、[三位起点](15-axis.md)、[较大起点](22-axis.md)和[小参数表](07-small.md)之外的参数，先处理全部实际 $p\ge55$ 的[较长模式子族](16-offset.md)。其成立集记作 $E_+$。低于分界时它覆盖 $[0,W]$，达到分界后只缺一个开区间。例如 $P=38$ 的偶、奇截断分别从 $350,353$ 起出现这个空缺。
+
+[低列](17-rows.md)、[实际参数二](20-double.md)和[小倾斜接触](19-tilt.md)共同给出一个含零的闭初段 $[0,B]$。在它与 $E_+$ 的交上，其他有限中心由[中间倾斜](23-belt.md)、[实积分](24-arc.md)和[实际参数四](25-axis.md)逐一排除。因而原成立集恰为 $[0,B]\cap E_+$。即使 $B$ 恰好落在恢复点，保留那个单点也仍至多两段。
 
 [一般恢复点](07-fixed-limit.md)的归一化极限由一个有限实代数判据唯一确定。首个格距修正由连续接触位置的最大修正决定，允许多个候选。这个算法没有假定每个 $K$ 都是方向 I 的第 $K$ 列取胜。
 
@@ -103,7 +106,8 @@ python -B -E -S verify.py two-cross
 python -B -E -S two_inventory.py 5 24
 python -B -E -S verify.py two-small
 python -B -E -S -X utf8 verify.py --processes 3 --flint-dir PATH two-tip
-python -B -E -S -X utf8 verify.py --processes 4 two-curve two-rows two-shallow two-tilt two-double two-inner two-outer
+python -B -E -S -X utf8 verify.py --processes 4 two-curve two-rows two-shallow two-tilt two-double two-inner two-outer two-belt
+python -B -E -S -X utf8 verify.py --processes 4 --flint-dir PATH two-cone two-four
 ~~~
 
-第一条只用标准库。余下命令重新生成报告，前三条重算命令含 C++ 区间检验，two-cross 和 two-tip 使用 python-flint，PATH 指包含该包的目录。环境见[复算说明](README.zh-CN.md)。[Lean 模块](../../Lean/Patterns/TwoIntervals.lean)证明穿越判据和量词合并。解析估计与区间证书尚未形式化。项目由人和 AI 协作研究，文献核查范围与独立性判断见[查新记录](07-literature.md)。
+第一条只用标准库。余下命令重新生成报告，前三条重算命令含 C++ 区间检验，two-cross、two-tip 和 two-cone 使用 python-flint，PATH 指包含该包的目录。环境见[复算说明](README.zh-CN.md)。[Lean 模块](../../Lean/Patterns/TwoIntervals.lean)证明穿越判据和量词合并。解析估计与区间证书尚未形式化。项目由人和 AI 协作研究，文献核查范围与独立性判断见[查新记录](07-literature.md)。

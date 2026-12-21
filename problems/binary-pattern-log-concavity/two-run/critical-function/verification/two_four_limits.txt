@@ -1,0 +1,7 @@
+PASS first half, tail and secondary root
+PASS root separation, secondary root and B lower bounds
+PASS endpoint, bounds .26 and .006
+PASS middle, d from 2 upper ppm 25070
+PASS middle, d from 3 upper ppm 18010
+PASS middle, d from 4 upper ppm 15228
+PASS middle, d from 6 upper ppm 218139

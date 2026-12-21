@@ -16,7 +16,7 @@ bool cover(int p,bool rot,I a,I w,I h,int dep=0){
      if(dep>25||max({da,dw,dh})<=.7){
          double width=max({da,dw,dh});
          nlevel=width>.25?3:width>.13?4:width>.07?5:width>.03?6:7;
-         double cost=p==3 && y.e.l<=.1 ? .27 : 0.;
+         double cost=p==4 ? .48 : (p==3 && y.e.l<=.1 ? .27 : 0.);
          score0=score(y)-cost;
          if(score0<.012 && mainlow<.4 && (score0>-.4||max({da,dw,dh})<.1))score0=score(y,.0625)-cost;
          if(score0<.012 && mainlow<.4 && (score0>-.2||max({da,dw,dh})<.04))score0=score(y,.03125)-cost;
@@ -49,8 +49,8 @@ int run(int argc,char**argv){
    static_assert(numeric_limits<double>::is_iec559 && numeric_limits<double>::digits==53);
    if(argc!=3||fegetround()!=FE_TONEAREST)return 1;
    int p=atoi(argv[1]),rot=atoi(argv[2]);
-   if(p<3||p==4||p>24||rot<0||rot>1)return 1;
-   I a(0,rot?.84:.66),w(0,1),h(0,p==3?.72:.41);
+   if(p<3||p>24||rot<0||rot>1)return 1;
+   I a(0,rot?.84:.66),w(0,1),h(0,p==3?.72:(p==4?.30:.41));
    if(!cover(p,rot,a,w,h))return 2;
    cout<<"PASS "<<p<<" rot "<<rot<<" pass "<<pass<<" calls "<<calls<<" depth "<<deepest<<" nodes "<<nodes0<<" direct "<<nodes1<<" margin "<<best<<endl;
    return 0;

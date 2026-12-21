@@ -2,6 +2,8 @@
 
 2026-12-21 · [模型](03-window-full.md) · [小倾斜](19-tilt.md) · [双根区](23-wide.md) · [下界求积](22-integral.md) · [权重核验](verification/two_belt_weight.txt) · [求积记录](verification/two_belt.txt)
 
+[支撑与实积分](24-axis.md)和[最后的全参数证明](25-axis.md)已完成第 6 节归约出的短串比较。
+
 ## 1　结论
 
 设 $2\le P\le p,\ 3\le p\le24,\ K<10^{18},\ k\ge\max(K,192)$，去掉[小参数表](07-small.md)中已解决的起点与截断。沿用[较长模式子族](16-offset.md)的 $E_+$ 和[小倾斜定理](19-tilt.md)的 $t,H,e,y,F$。两邻列均正，否则直接严格。记 $R=\max(192,K),\ \lambda=z/p^2,\ D=D(P,z,K)$。

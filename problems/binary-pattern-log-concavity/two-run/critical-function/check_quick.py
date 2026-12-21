@@ -69,7 +69,8 @@ def compare_short_reports():
              "compact_bound", "uniform_high", "high_small",
              "uniform_ceiling", "axis_scale",
              "axis_bridge", "mid_finite_pair_low", "mid_finite_tail_low",
-             "two_inventory", "two_search_check", "two_search_ulc", "two_search_flat")
+             "two_inventory", "two_search_check", "two_search_ulc", "two_search_flat",
+             "two_cone_limits", "two_four_edge", "two_four_limits", "two_four_check")
     for name in names:
         expected = (ROOT / "verification" / f"{name}.txt").read_text(encoding="utf-8")
         if run_check(name).splitlines() != expected.splitlines():

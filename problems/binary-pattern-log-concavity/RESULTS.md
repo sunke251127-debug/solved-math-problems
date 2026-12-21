@@ -27,13 +27,15 @@ $$
 
 ## 核心定理
 
+**[全参数双区间定理](two-run/critical-function/25-axis.md)**　对任意正整数 $P,K$，四方向全部合法整数参数和串长下，$\Gamma_{P,K}(z)=D_K(z/P^2)$ 的成立集至多由两个闭区间组成，计入孤立点和射线。两段可达。证明把较小起点的约束写成一个闭初段与实际 $p\ge55$ 子族成立集的交。最后的 $p=4$ 短串分别用[双格数递推](two-run/critical-function/25-edge.md)和[半圆积分](two-run/critical-function/25-four.md)处理。无穷次最优值切换恰在有限长串根 $W$ 属于成立集且没有有限中心在该处严格下穿时发生。新结论依赖解析证明和计算证书，Lean 已验证其中部分条件推论。
+
 **[一般临界函数](two-run/critical-function/README.zh-CN.md)** 令 $p=a+b-2\ge P\ge1$。最短额外模式长度为 $P+2$。四个方向中，全部截断同时符合固定列极限公式，当且仅当 $0\le z\le\zeta_{\rm env}(P)$。[完整分段及证明](two-run/critical-function/03-window-full.md)给出 $P=2$ 的端点 $34.40365248857920037\ldots$、$P=4$ 到 $5$ 的下降以及从 $P=381289$ 起永久决定端点的第 114 列。[计算器](two-run/critical-function/zeta_value.py)同时输出固定起点、所有更大起点和[逐列严格性](two-run/critical-function/03-column.md)三种端点。前两种都含端点。第三种在 $P=1,2$ 时含端点，在 $P\ge3$ 时不含。
 
 **[所有 $P\ge55$ 的双区间定理](two-run/critical-function/16-axis.md)** 对 $88\le K\le277$，用[整数分界表](two-run/critical-function/two_curve_cuts.txt)的 $B(K)$ 分类。$55\le P<B(K)$ 时恰为 $[0,W]$，$P\ge B(K)$ 时恰为 $[0,U]\cup[V,W]$，两段都有正长度。后者只有 $U,V$ 有有限取等。无穷多次切换等价于 $W$ 有限。[较小起点](two-run/critical-function/16-offset.md)保留原参照，对 $p\ge55$ 的子族也给出分界。证明含[多项式逼近](two-run/critical-function/16-model.md)和[区间核验](two-run/critical-function/verification/two_saddle.txt)，未在 Lean 中形式化。
 
-**[短串仅余实际参数四](two-run/critical-function/24-axis.md)**　$P\ge5$ 对任意 $K$ 已得双区间定理。对表外 $2\le P\le4,\ K<10^{18}$，公式成立集是含零的一段与较长模式子族、实际 $p=4$ 的短串条件之交。支撑近端用 3,872 组整系数检验，其余用[三行积分](two-run/critical-function/24-arc.md)、[次根与尾界](two-run/critical-function/24-error.md)和 [42 组区间覆盖](two-run/critical-function/verification/two_cone.txt)。未新增 Lean 形式化。
+**[短串与支撑](two-run/critical-function/24-axis.md)**　$P\ge5$ 对任意 $K$ 已得双区间定理。对表外 $2\le P\le4,\ K<10^{18}$，公式成立集是含零的一段与较长模式子族、实际 $p=4$ 的短串条件之交。支撑近端用 3,872 组整系数检验，其余用[三行积分](two-run/critical-function/24-arc.md)、[次根与尾界](two-run/critical-function/24-error.md)和 [42 组区间覆盖](two-run/critical-function/verification/two_cone.txt)。未新增 Lean 形式化。
 
-**[归约到短串](two-run/critical-function/23-belt.md)**　对表外 $2\le P\le24,\ K<10^{18}$，公式成立集是含零的一段与已分类的较长模式子族及一批短串条件之交。只须比较 $3\le p\le24,\ k\ge192,\ H>2$ 且 $.75p^2<z/p^2<\max(K,192)^2/4$。权重界用有理数，倾斜区间用两种区间积分。尚未解决这些短串的全部比较，未新增 Lean 证明。
+**[归约到短串](two-run/critical-function/23-belt.md)**　对表外 $2\le P\le24,\ K<10^{18}$，公式成立集是含零的一段与已分类的较长模式子族及一批短串条件之交。只须比较 $3\le p\le24,\ k\ge192,\ H>2$ 且 $.75p^2<z/p^2<\max(K,192)^2/4$。权重界用有理数，倾斜区间用两种区间积分。这些比较在[全参数证明](two-run/critical-function/25-axis.md)中合并。
 
 **[起点 25 至 54 的全部截断](two-run/critical-function/22-axis.md)** 若 $25\le P\le54$，成立集恰为 $[0,W]\cap E_+$。当 $K<10^{18}$ 时，[分界表](two-run/critical-function/verification/two_saddle.txt)中相应奇偶分界以下为一段，从分界起恰有两段正长度区间。成立集内的有限取等必须在 $p\ge55$。无穷切换恰在 $W$ 有限且安全时发生。证明结合[有限中心同列比较](two-run/critical-function/21-compare.md)、[格点求积](two-run/critical-function/22-integral.md)和[无界段](two-run/critical-function/22-tail.md)，含[计算证书](two-run/critical-function/verification/two_outer.txt)，未在 Lean 中形式化。
 
@@ -47,7 +49,7 @@ $$
 
 **[实际得分至 191 的全部小模式](two-run/critical-function/17-rows.md)** 在 $2\le P\le54$ 尚待判定的参数上，实际 $k\le191$ 的约束在 $[0,W]$ 上只给出含零的一段。仅 $p=P=2$ 可以取等或触发失效，且每项过零都严格下穿。用[系数核](two-run/critical-function/two_rows.cpp)逐项处理 58,349,609 个有限长度位置和 3,362,780 个长度幂，[整数程序](two-run/critical-function/two_rows.py)给出权重上界。这一结论仍允许得分更高的中心更早失效。
 
-**[双区间猜想的显式有限归约](two-run/critical-function/13-axis.md)** 对任意 $P$ 和 $K\ge10^{18}$，成立集合至多两段。$P\le17$ 时只有一段。$21\le P\le54,\ K=10^{18}$ 时恰有两段有界闭区间，第二段不是单点。若 $P\ge55$，则[十二组密度区间](two-run/critical-function/10-axis.md)将起点降至 $K=278$，还判定了 804 对由长串根终止的参数。配合逐对判定法，得到保证终止的算法。剩余规模仍无法直接穷举。
+**[双区间猜想的显式有限归约](two-run/critical-function/13-axis.md)** 对任意 $P$ 和 $K\ge10^{18}$，成立集合至多两段。$P\le17$ 时只有一段。$21\le P\le54,\ K=10^{18}$ 时恰有两段有界闭区间，第二段不是单点。若 $P\ge55$，则[十二组密度区间](two-run/critical-function/10-axis.md)将起点降至 $K=278$，还判定了 804 对由长串根终止的参数。配合逐对判定法，得到保证终止的算法。[全参数证明](two-run/critical-function/25-axis.md)对小截断另用分区比较。
 
 **[双向延续定理](two-run/critical-function/09-axis.md)** 对所有 $P\ge250,\ K\ge124$，成立集合至多由两个闭区间组成。首段终点在 $50P^2$ 与 $118P^2$ 之间。$[118P^2,185P^2]$ 全部失效。之后能否恢复由长串端点决定。分别利用左右相邻整数长度限定[取等点的穿越方向](two-run/critical-function/09-integral.md)，可排除两次恢复及额外的孤立点。
 
@@ -59,9 +61,9 @@ $$
 
 **[双区间定理，明确的最短模式起点](two-run/critical-function/08-axis.md)** 对 $P\ge381289$ 和所有正整数 $K$，全部非负权重上的成立集合至多有两个闭区间，且上界可达。$K\ge88$ 时一定先失效。若首个保留奇数 $j\le P$，最终永久恢复。若 $j>P$，在长串一次项的根 $W$ 处检验一次即可判定有无第二段。第二段存在时它终止于 $W$，且最优串长在右侧逐一切换。证明用[格点短串斜率](two-run/critical-function/08-integral.md)、[中长串](two-run/critical-function/08-long.md)及[长串严格余量](two-run/critical-function/08-tail.md)，允许孤立恢复点。
 
-**[双区间猜想至多有有限多个例外](two-run/critical-function/07-finite.md)** 固定 $K$ 后存在可计算的 $P_0(K)$，使 $P\ge P_0(K)$ 时，$K\le87$ 的公式始终成立，$K\ge88$ 时恰有两段成立区间。结合对所有 $P$ 一致的大截断定理，超过两段的参数对至多有限，分支数有绝对有限上界。可能的例外已有 $P\le381288$ 的限制。[任意固定高截断的恢复点](two-run/critical-function/07-fixed-limit.md)给出代数极限和格距修正。解析与计算机辅助证明提供具体不等式，Lean 验证[穿越与区间拼接](Lean/Patterns/TwoIntervals.lean)以及有限例外和统一有界的条件推论。
+**[固定截断的渐近分类](two-run/critical-function/07-finite.md)** 固定 $K$ 后存在可计算的 $P_0(K)$，使 $P\ge P_0(K)$ 时，$K\le87$ 的公式始终成立，$K\ge88$ 时恰有两段成立区间。这是后续全参数定理之前的有限归约。[任意固定高截断的恢复点](two-run/critical-function/07-fixed-limit.md)给出代数极限和格距修正。解析与计算机辅助证明提供具体不等式，Lean 验证[穿越与区间拼接](Lean/Patterns/TwoIntervals.lean)以及有限例外和统一有界的条件推论。
 
-**[双区间猜想与精确恢复点](two-run/critical-function/07-overview.md)** 对 $P\ge381289$，$K\le87$ 时公式永久成立，$88\le K\le123$ 时恰好失效一次并永久恢复。$K\ge124$ 的第二段若存在，起点严格大于 $231P^2$。[第 116 至 123 列的全轴定理](two-run/critical-function/07-window.md)给出各端点的最优模式、方向与串长。在 $P=381289,\ K=116$ 时，$200.77189711054362<V/P^2<200.77189711054363$，对应唯一串长 $8822756$。[恢复点的二阶展开](two-run/critical-function/07-limits.md)给出无理极限、取整误差分布和串长跳步频率。证明结合解析、整数多项式与区间证书，尚未形式化。任意 $P,K$ 的两段上界仍是猜想。
+**[双区间猜想与精确恢复点](two-run/critical-function/07-overview.md)** 对 $P\ge381289$，$K\le87$ 时公式永久成立，$88\le K\le123$ 时恰好失效一次并永久恢复。$K\ge124$ 的第二段若存在，起点严格大于 $231P^2$。[第 116 至 123 列的全轴定理](two-run/critical-function/07-window.md)给出各端点的最优模式、方向与串长。在 $P=381289,\ K=116$ 时，$200.77189711054362<V/P^2<200.77189711054363$，对应唯一串长 $8822756$。[恢复点的二阶展开](two-run/critical-function/07-limits.md)给出无理极限、取整误差分布和串长跳步频率。证明结合解析、整数多项式与区间证书，尚未形式化。全参数上界见[双区间定理](two-run/critical-function/25-axis.md)。
 
 **[全权重下的单个截断](two-run/critical-function/03-phase.md)** 对任意 $P\ge1$ 和[充分大的 $K$](two-run/critical-function/03-return-fixed.md)，等式成立的权重集合至多有两段。当 $P,K$ 同时充分大时，若下确界能取到，有限位置只可能来自方向 I 第 $K$ 列，或方向 IV 最短模式的第一保留奇数列。允许无穷次最优串长切换的[最大截断](two-run/critical-function/03-return-integer.md)满足 $K_{\rm sw}(P)\sim\exp(2P+6)/4$。上述极值位置及切换渐近式尚无统一数值起点。另有[明确起点版](two-run/critical-function/03-effective.md)，研究对给定分数以后的所有截断同时有效的首端点。
 

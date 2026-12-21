@@ -1,0 +1,2 @@
+PASS k 19 z 7 directions 4, splits 5, triples 120
+PASS k 192 z 24576 directions 4, splits 5, triples 160

@@ -1,0 +1,3 @@
+PASS 4 rot 0 pass 9201 calls 18599 depth 19 nodes 1651441 direct 1509713
+PASS 4 rot 1 pass 16894 calls 34243 depth 23 nodes 3156519 direct 2849806
+PASS 2 panels, leaves 26095 nodes 4807960

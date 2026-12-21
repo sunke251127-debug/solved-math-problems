@@ -57,6 +57,13 @@ struct Param {
         if(A.h<A.l||h.h<h.l){need=false;return;}
         I z0=(p<=7?I(p*p)/6:I(p*p));
         // (1-e^2) S^2 <= z0 r^2 X^(p-2) e^2.
+        if(p==4){
+            I rhs=z0*sq(w*e)/sq(W);
+            if((om*sq(S)*power(h,4)-rhs).l>0){need=false;return;}
+            if(om.l>1e-15)h.h=min(h.h,rootzero(rootzero(rhs/(sq(S)*om))).h);
+            if((2*sq(h)*W-w).l>0){need=false;return;}
+            h.h=min(h.h,rootzero(w/W/2).h);
+        }
         if(p==3){
             // (1-e^2) S^2 <= r^2 x e^2
             I rhs=rot?w*A*sq(g)/sq(W):w*e2/sq(W);
@@ -129,8 +136,9 @@ inline double block(Param&p,I q,int& mode){
   ++nodes0;
   mode=0;
   int n=p.p;I th=q*p.h;
-  if(th.l>3.14160){mode=2;return 0;}
-  I t=meet(th,I(0,3.14160));
+  double top=n==4?1.57080:3.14160;
+  if(th.l>top){mode=2;return 0;}
+  I t=meet(th,I(0,top));
   if(q.l>=12){
      if((n*t).h<=1)return 0;
      t=meet(t,I((I(1)/n).l,3.14160));
@@ -144,6 +152,7 @@ inline double block(Param&p,I q,int& mode){
   I sv=(v.h<3.14?trig(v.h).s:trig(v).s);
   if(sv.h<0)sv=-sv;
   I sw=positive(b*sv-x*evar*t/2);
+  if(n==4)sw=extend_lo(sw,(b*trig(I(t.h)).s).l);
   if(n==3)sw=extend_lo(sw,(b*trig(I(t.h)/2).s).l);
   I c0=evar*(1-(n-1)*(n-1)*z2/12);
   c0=extend_lo(c0,(si/sq(p.S)).l);
@@ -173,7 +182,7 @@ inline double block(Param&p,I q,int& mode){
   if(p.h.l>1e-10)crd=(I(20)*decay/sq(I(p.h.l)*p.mu)).h;
   if(crd<1e-10)return -crd;
   mode=1;
-  if(th.h>3.14159)return -crd;
+  if(th.h>(n==4?1.57079:3.14159))return -crd;
   try{
     ++nodes1;
     C z(0,t);
@@ -205,7 +214,7 @@ inline double block(Param&p,I q,int& mode){
         D=Em*D0;G=Em*B;
         check(norm(D0).l>.01);
         I mag2=meet(norm(B),1+z2*e*(e*norm(g1)-2*g2.x));
-        bool light=(n==3||A.x.l>=.37);
+        bool light=(n<=4||A.x.l>=.37);
         if(!light)check(((1-e)/(1+e)/rt(mag2)).h<.83);
         Z0=Z0+p.g*(g2-e*square(g1)*ell(e*z*g1));
         I f=p.c+2;Trig tz=trig(f*t);
