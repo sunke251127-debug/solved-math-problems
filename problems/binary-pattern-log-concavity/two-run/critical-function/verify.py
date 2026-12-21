@@ -41,6 +41,10 @@ SUITES = {
                 "two_structure_lattice two_structure_lattice_negative two_structure_tail",
     "two-bridge": "mid_finite_small mid_finite_pair_low mid_finite_tail_low short_scale "
                   "long_scale axis_bridge two_structure_09_bounds two_structure_09",
+    "two-small": "two_search_check two_search_flat two_search_ulc two_search_score "
+                 "two_search_transport two_search_growth two_search_third two_search_inner two_inventory",
+    "two-small-grid": "two_search two_search_more two_search_seven two_search_bridge "
+                      "two_search_mid two_search_low two_search_fill",
     "two-cross": "two_derivative_cross mid_finite_cross mid_finite_tail_cross",
     "two-grid": "check_two_grid check_two_tail check_two_entry_grid",
     "single": "single_low check_single_high check_single_local single_witness single_order check_single_value",
@@ -63,7 +67,8 @@ SUITES = {
 ACCEL = {"range131", "direct131", "range354", "gap354", "direct354", "p4direct", "range435", "direct435", "range841", "direct841"}
 PARALLEL = ACCEL | {"window_upper", "check_window_tail", "check_column_grid", "check_column_high", "check_medium_grid", "check_medium_high", "check_discrete_grid", "check_discrete_high", "smooth131", "order354", "p4order", "nontie", "order435", "order841"}
 
-REQUIRE_FLINT = set(SUITES["slope"].split()) | {"tie_convergents", *SUITES["two-cross"].split()}
+FORKED = set(SUITES["two-small-grid"].split())
+REQUIRE_FLINT = FORKED | set(SUITES["slope"].split()) | {"tie_convergents", *SUITES["two-cross"].split()}
 PARALLEL |= {"two_structure_integral", "two_structure_negative",
              "two_structure_lattice", "two_structure_lattice_negative"}
 PARALLEL |= {"recovery_low","check_recovery_band","check_recovery_high","check_recovery_grid","check_recovery_finite"}
@@ -91,6 +96,10 @@ def check(name):
     command = [executable, "-B", *flags, "-X", "utf8", str(script)]
     if name in PARALLEL:
         command.append(str(args.processes))
+    if name in FORKED:
+        command.extend(["--jobs",str(min(3,args.processes))])
+        if args.flint_dir is not None:
+            command.extend(["--flint-dir", str(args.flint_dir.resolve())])
     if name == "two_structure_09":
         command.append(str(min(4, args.processes)))
     if name == "mid_finite_tail_cross":

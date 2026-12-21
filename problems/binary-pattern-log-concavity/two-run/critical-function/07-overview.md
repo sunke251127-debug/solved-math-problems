@@ -19,6 +19,7 @@ $$
 | 参数 | $E(P,K)$ 或指定范围内的交集 | 依据 |
 |---|---|---|
 | $P\ge250,\ K\ge124$ | $[0,U]$，若有第二段则为 $[V,W]$ 或 $[V,\infty)$，$U<118P^2,\ V>185P^2$ | [双向延续](09-axis.md) · [斜率证书](09-integral.md) |
+| $1\le P\le19$ 中[表列 382 对](07-small.md) | 6 对全轴，53 对由有限串终止，323 对由长串根终止 | [端点表](verification/two_inventory.txt) · [查询程序](two_inventory.py) |
 | 固定任意 $K$，$P\ge P_0(K)$ | $K\le87$ 永远成立，$K\ge88$ 恰有两段 | [有限例外定理](07-finite.md) · [代数极限](07-fixed-limit.md) |
 | $P\ge381289,\ K\le87$ | $[0,\infty)$ | [原全轴证明](03-recovery.md) |
 | $P\ge381289,\ 88\le K\le115$ | $[0,U]\cup[V,\infty)$，$0<U<V$ | [原全轴证明](03-recovery.md) |
@@ -41,6 +42,8 @@ $$
                  z\frac{d}{dz}(G-D)>0.020 .
 $$
 [证明](08-axis.md)同时检验整数串长、实际模式和所有列，靠右邻长度不低于该点来控制[短串的斜率](08-integral.md)。[更长的串](08-long.md)及[可能逃向无穷的串](08-tail.md)在安全点处均严格高于参照，因此一张有限表就足以判定是否安全。由相同的穿越方向，恢复后一直安全到 $W$。若恰好在 $W$ 恢复，第二段就是一个点。这个判定也给出[无穷次最优长度切换的充要条件](08-axis.md)。
+
+**小参数的触发机制。** $P=5$ 时，$K=22,23,24,25$ 的有限串和长串触发依次交替。各个截断各自都只有一段成立区间。[小参数总表](07-small.md)区分这两种现象，列出 376 个有界区间的根隔离及 6 个全轴结论。无界权重的排除使用[额外命中次数的超对数凹性](07-search-ulc.md)与[移位求和](07-search-inner.md)。
 
 ## 为什么只剩有限多个可能例外
 
@@ -80,6 +83,8 @@ python -B -E -S verify.py --jobs 2 --processes 3 two-window
 python -B -E -S verify.py --jobs 1 --processes 4 two-grid
 python -B -E -S verify.py --jobs 1 --processes 4 two-finite two-axis two-bridge
 python -B -E -S verify.py two-cross
+python -B -E -S two_inventory.py 5 24
+python -B -E -S verify.py two-small
 ~~~
 
 第一条只用标准库。余下命令重新生成报告，前三条重算命令含 C++ 区间检验，最后一组是使用 python-flint 的可选交叉核验，环境见[复算说明](README.zh-CN.md)。[Lean 模块](../../Lean/Patterns/TwoIntervals.lean)证明穿越判据和量词合并。解析估计与区间证书尚未形式化。项目由人和 AI 协作研究，文献核查范围与独立性判断见[查新记录](07-literature.md)。

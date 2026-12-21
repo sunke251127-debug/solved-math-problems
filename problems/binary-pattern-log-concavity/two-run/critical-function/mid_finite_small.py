@@ -204,6 +204,8 @@ def second_box(a, A, v, v1, l, u):
 
         def tail(r):
             x = down(w*lo_sqrt(r/r0))
+            if x <= 1:
+                raise ArithmeticError("contracted frequency lost its lower bound")
             return z*K/(84*x)*(1+x*x/K)**(-42)
 
         if r0*tail(r0) < cut:
