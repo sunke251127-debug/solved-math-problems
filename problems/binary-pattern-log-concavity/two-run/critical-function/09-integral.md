@@ -1,6 +1,6 @@
 # $p\ge250$ 的格点短串，低权重与全权重两侧的斜率
 
-2026-12-21 · [格点反演与导数](08-integral.md) · [无鞍点边界](08-integral-tail.md) · [区间核](two_structure_09.cpp) · [有理常数](two_structure_09_bounds.py) · [格点复核](two_structure_09.py)
+2026-12-21 · [格点反演与导数](08-integral.md) · [无鞍点边界](08-integral-tail.md) · [独立驱动](two_structure_09.cpp) · [公共区间核](two_structure_lattice.hpp) · [有理常数](two_structure_09_bounds.py) · [格点复核](two_structure_09.py)
 
 ## 1　适用范围
 
@@ -292,7 +292,7 @@ $$
 
 ## 6　参数覆盖及复算
 
-[区间核](two_structure_09.cpp)通过[连续核](two_structure_integral.cpp)复用 [window_high.cpp](window_high.cpp) 的向外包围算术、指数和三角级数。覆盖变量为
+[独立驱动](two_structure_09.cpp)选取 $p_{\min}=250$，调用[公共区间核](two_structure_lattice.hpp)中按 $H^2$ 控制余项的分支。该核通过[连续核](two_structure_integral.cpp)复用 [window_high.cpp](window_high.cpp) 的向外包围算术、指数和三角级数。覆盖变量为
 $$
       3.5\le t\le64,\qquad 0\le e\le1,\qquad
       0\le q\le0.09,\qquad 0\le v_{250}=250/p\le1 .

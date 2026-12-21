@@ -18,7 +18,8 @@ def small_direct(p, n, A, B, low, hi):
     assert g > 0
     assert A*8*(1-3*x0)**(ell-1)*g**2*x0**(2-ell)/factorial(ell) >= 16*ell**2
     # Large x when d=1, and d>=2
-    assert 16*(ell-1)**2*h0*(1+(ell-1)*h0)**2 < (2-2*h0)*2*(1-2*h0)*4/(4+h0)*Q(4, 5)
+    assert h0 > 0
+    assert 5*(4+h0)*(ell-1)**2*h0*(1+(ell-1)*h0)**2 < (1-h0)*(1-2*h0)*4
     assert 16*B >= 16*ell**2
 
     def rect(x, X, D, F):

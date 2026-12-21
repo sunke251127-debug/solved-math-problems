@@ -41,6 +41,7 @@ SUITES = {
                 "two_structure_lattice two_structure_lattice_negative two_structure_tail",
     "two-bridge": "mid_finite_small mid_finite_pair_low mid_finite_tail_low short_scale "
                   "long_scale axis_bridge two_structure_09_bounds two_structure_09",
+    "two-scale": "axis_scale uniform_ceiling two_structure_10_bounds two_structure_10",
     "two-small": "two_search_check two_search_flat two_search_ulc two_search_score "
                  "two_search_transport two_search_growth two_search_third two_search_inner two_inventory",
     "two-small-grid": "two_search two_search_more two_search_seven two_search_bridge "
@@ -100,7 +101,7 @@ def check(name):
         command.extend(["--jobs",str(min(3,args.processes))])
         if args.flint_dir is not None:
             command.extend(["--flint-dir", str(args.flint_dir.resolve())])
-    if name == "two_structure_09":
+    if name in {"two_structure_09", "two_structure_10"}:
         command.append(str(min(4, args.processes)))
     if name == "mid_finite_tail_cross":
         command.append("--arb")

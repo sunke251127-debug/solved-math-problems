@@ -58,6 +58,7 @@ Two related questions give different functions.
 
 ## One cutoff at a time
 
+* [An explicit reduction to finitely many pairs](12-uniform.md). For every $P$ and $K\ge10^{1300}$ there are at most two closed intervals of validity. For $P\le54$ there is just one, ending below $1\,187\,800$. For $P\ge55$ the [twelve density bands](10-axis.md) give the two-interval conclusion from $K=278$ onwards and identify 804 additional pairs ending at the long-word root. The remaining finite range is too large to enumerate directly. Run `python -B -E -S verify.py --processes 4 two-scale`.
 * [Two directions of continuation](09-axis.md). For $P\ge250,\ K\ge124$ there are at most two closed intervals of validity. The first ends strictly between $50P^2$ and $118P^2$. Every weight in $[118P^2,185P^2]$ fails. Beyond this interval, validity extends to the right up to the long-word threshold. The proof compares each finite contact with its two adjacent lengths. Reproduce the [density](axis_bridge.py) and [interval](09-integral.md) certificates with `python -B -E -S verify.py --processes 4 two-bridge`.
 
 * [Full-axis classification of 382 small pairs](07-small.md). For the listed pairs with $1\le P\le19$, six are always safe, 53 first fail beyond a finite-word contact and 323 beyond a long-word root. All 112 pairs with $K\le15,\ j>P$ are covered. [Endpoint lookup](two_inventory.py) · [Log-concavity of the extra-hit count](07-search-ulc.md) · [A smaller parameter range at high weights](07-search-score.md)
