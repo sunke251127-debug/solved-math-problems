@@ -1,0 +1,8 @@
+PASS g 0 pass 65 calls 122 margin 0.00626437
+PASS g 1 pass 280 calls 556 margin 0.00186415
+PASS g 2 pass 93 calls 182 margin 0.038849
+PASS g 3 pass 32 calls 60 margin 0.295036
+PASS g 4 pass 96 calls 187 margin 0.153784
+PASS l<=19 leaves 62191 attempts 124381 margin 3.37597e-07
+PASS l<=35 leaves 205303 attempts 410605 margin 4.90974e-08
+PASS p=2, all four directions

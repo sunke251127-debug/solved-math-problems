@@ -31,6 +31,8 @@ $$
 
 **[所有 $P\ge55$ 的双区间定理](two-run/critical-function/16-axis.md)** 对 $88\le K\le277$，用[整数分界表](two-run/critical-function/two_curve_cuts.txt)的 $B(K)$ 分类。$55\le P<B(K)$ 时恰为 $[0,W]$，$P\ge B(K)$ 时恰为 $[0,U]\cup[V,W]$，两段都有正长度。后者只有 $U,V$ 有有限取等。无穷多次切换等价于 $W$ 有限。[较小起点](two-run/critical-function/16-offset.md)保留原参照，对 $p\ge55$ 的子族也给出分界。结合两端已证范围，反例只可能在 $2\le P\le54,\ K<10^{18}$。证明含[多项式逼近](two-run/critical-function/16-model.md)和[区间核验](two-run/critical-function/verification/two_saddle.txt)，未在 Lean 中形式化。
 
+**[实际参数为二的全部串](two-run/critical-function/20-double.md)** 在 $P=2,\ 22\le K<10^{18}$，四方向实际 $p=2$ 子族的成立集恰为一段。首个保留奇数 $j\le57$ 时直到长串根 $W$ 都没有有限取等，$j\ge59$ 时右端点严格小于 $W$ 且有有限取等。支撑边缘分别用[低阶系数](two-run/critical-function/20-support.md)、[角度积分](two-run/critical-function/20-arc.md)及[复误差估计](two-run/critical-function/20-error.md)。仍需与更长的模式取交。
+
 **[小倾斜全范围](two-run/critical-function/19-tilt.md)** 对 $2\le p\le24,\ k\ge192,\ K<10^{18}$，在 $t\le6,\ H\le2$ 的全部倾斜范围内，$z\le W$ 时的每个接触都严格下穿。未纳入前一版双根计算的情形全部严格，证明分别用下降幂、[平移积分](two-run/critical-function/two_tilt.cpp)及[第二根估计](two-run/critical-function/19-tiny.md)。
 
 **[较小倾斜下的高列接触](two-run/critical-function/18-contact.md)** 对 $2\le p\le24,\ k\ge192$，在 $0<t\le6,\ H\le2,\ e\le.08,\ y\le40$ 范围内，$z\le W$ 处取等必有 $p=P$、$r$ 为奇数、$F<1$，且 $G-D$ 的左导数严格负。解析部分用不同奇列之间的斜率比较，[双根求积](two-run/critical-function/18-integrals.md)的余项由[矩形及实尾估计](two-run/critical-function/18-error.md)控制，[区间核](two-run/critical-function/two_shallow.hpp)核验四个方向。此处的倾斜依赖中心和权重，还需要处理其余倾斜范围的接触。

@@ -46,6 +46,8 @@ $$
 
 **[$P\ge55$ 的全部截断](16-axis.md)。** 对中间段 $88\le K\le277$，[分界表](two_curve_cuts.txt)给出 $P<B(K)$ 时一段、$P\ge B(K)$ 时两段。有限取等只发生在有界失效区间的两端。对 $2\le P\le54$，[实际 $p\ge55$ 的子族](16-offset.md)与原参照的比较也有精确的奇偶分界。证明使用[一致逼近](16-model.md)和[曲率界](16-curve.md)。用 C++17 编译器复核 two-curve 组。
 
+**[实际参数为二的全部串](20-double.md)。** 在 $P=2,\ 22\le K<10^{18}$，实际 $p=2$ 子族单独给出一段，恰在 $j\ge59$ 时端点有有限取等。用 two-double 组复核[支撑与积分计算](verification/two_double.txt)。
+
 **[小倾斜全范围](19-tilt.md)。** 对 $2\le p\le24,\ k\ge192,\ K<10^{18}$，接触定理覆盖 $t\le6,\ H\le2$ 全范围。用 two-tilt 组复核[平移积分](verification/two_tilt.txt)。
 
 **[较小倾斜下的高列接触](18-contact.md)。** 在 $2\le p\le24,\ k\ge192$ 且满足式 (2) 时，到 $W$ 为止的每个接触都有严格负的左导数。证明比较不同奇列的斜率。用 two-shallow 组复核[积分包围](verification/two_shallow.txt)。
