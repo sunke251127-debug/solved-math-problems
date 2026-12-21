@@ -31,6 +31,8 @@ $$
 
 **[所有 $P\ge55$ 的双区间定理](two-run/critical-function/16-axis.md)** 对 $88\le K\le277$，用[整数分界表](two-run/critical-function/two_curve_cuts.txt)的 $B(K)$ 分类。$55\le P<B(K)$ 时恰为 $[0,W]$，$P\ge B(K)$ 时恰为 $[0,U]\cup[V,W]$，两段都有正长度。后者只有 $U,V$ 有有限取等。无穷多次切换等价于 $W$ 有限。[较小起点](two-run/critical-function/16-offset.md)保留原参照，对 $p\ge55$ 的子族也给出分界。结合两端已证范围，反例只可能在 $2\le P\le54,\ K<10^{18}$。证明含[多项式逼近](two-run/critical-function/16-model.md)和[区间核验](two-run/critical-function/verification/two_saddle.txt)，未在 Lean 中形式化。
 
+**[实际得分至 191 的全部小模式](two-run/critical-function/17-rows.md)** 在 $2\le P\le54$ 尚待判定的参数上，实际 $k\le191$ 的约束在 $[0,W]$ 上只给出含零的一段。仅 $p=P=2$ 可以取等或触发失效，且每项过零都严格下穿。用[系数核](two-run/critical-function/two_rows.cpp)逐项处理 58,349,609 个有限长度位置和 3,362,780 个长度幂，[整数程序](two-run/critical-function/two_rows.py)给出权重上界。这一结论仍允许得分更高的中心更早失效。
+
 **[双区间猜想的显式有限归约](two-run/critical-function/13-axis.md)** 对任意 $P$ 和 $K\ge10^{18}$，成立集合至多两段。$P\le17$ 时只有一段。$21\le P\le54,\ K=10^{18}$ 时恰有两段有界闭区间，第二段不是单点。若 $P\ge55$，则[十二组密度区间](two-run/critical-function/10-axis.md)将起点降至 $K=278$，还判定了 804 对由长串根终止的参数。配合逐对判定法，得到保证终止的算法。剩余规模仍无法直接穷举。
 
 **[双向延续定理](two-run/critical-function/09-axis.md)** 对所有 $P\ge250,\ K\ge124$，成立集合至多由两个闭区间组成。首段终点在 $50P^2$ 与 $118P^2$ 之间。$[118P^2,185P^2]$ 全部失效。之后能否恢复由长串端点决定。分别利用左右相邻整数长度限定[取等点的穿越方向](two-run/critical-function/09-integral.md)，可排除两次恢复及额外的孤立点。
