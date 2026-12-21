@@ -46,6 +46,8 @@ $$
 
 **[$P\ge55$ 的全部截断](16-axis.md)。** 对中间段 $88\le K\le277$，[分界表](two_curve_cuts.txt)给出 $P<B(K)$ 时一段、$P\ge B(K)$ 时两段。有限取等只发生在有界失效区间的两端。对 $2\le P\le54$，[实际 $p\ge55$ 的子族](16-offset.md)与原参照的比较也有精确的奇偶分界。证明使用[一致逼近](16-model.md)和[曲率界](16-curve.md)。用 C++17 编译器复核 two-curve 组。
 
+**[短串仅余实际参数四](24-axis.md)**　$P\ge5$ 和任意 $K$ 已得双区间定理。其余起点只须比较实际参数 $p=4$ 的一类短串。用 two-cone 组复算[整系数](verification/two_support.txt)及 [42 组实积分](verification/two_cone.txt)。
+
 **[归约到短串](23-belt.md)**　除小参数表外，尚未解决的起点只剩实际 $3\le p\le24,\ k\ge192,\ H>2$ 且满足显式权重界的短串要比较。其他条件的交集至多两段。[双根积分](23-wide.md) · [覆盖记录](verification/two_belt.txt)。
 
 **[起点 25 至 54 的全部截断](22-axis.md)。** 对 $25\le P\le54$，成立集为 $[0,W]\cap E_+$。若 $K<10^{18}$，[奇偶分界](verification/two_saddle.txt)以下恰有一段，从分界起恰有两段正长度区间。用 two-inner 和 two-outer 复核[同列比较](21-compare.md)、[格点求积](22-integral.md)和[无界段](22-tail.md)。

@@ -31,6 +31,8 @@ $$
 
 **[所有 $P\ge55$ 的双区间定理](two-run/critical-function/16-axis.md)** 对 $88\le K\le277$，用[整数分界表](two-run/critical-function/two_curve_cuts.txt)的 $B(K)$ 分类。$55\le P<B(K)$ 时恰为 $[0,W]$，$P\ge B(K)$ 时恰为 $[0,U]\cup[V,W]$，两段都有正长度。后者只有 $U,V$ 有有限取等。无穷多次切换等价于 $W$ 有限。[较小起点](two-run/critical-function/16-offset.md)保留原参照，对 $p\ge55$ 的子族也给出分界。证明含[多项式逼近](two-run/critical-function/16-model.md)和[区间核验](two-run/critical-function/verification/two_saddle.txt)，未在 Lean 中形式化。
 
+**[短串仅余实际参数四](two-run/critical-function/24-axis.md)**　$P\ge5$ 对任意 $K$ 已得双区间定理。对表外 $2\le P\le4,\ K<10^{18}$，公式成立集是含零的一段与较长模式子族、实际 $p=4$ 的短串条件之交。支撑近端用 3,872 组整系数检验，其余用[三行积分](two-run/critical-function/24-arc.md)、[次根与尾界](two-run/critical-function/24-error.md)和 [42 组区间覆盖](two-run/critical-function/verification/two_cone.txt)。未新增 Lean 形式化。
+
 **[归约到短串](two-run/critical-function/23-belt.md)**　对表外 $2\le P\le24,\ K<10^{18}$，公式成立集是含零的一段与已分类的较长模式子族及一批短串条件之交。只须比较 $3\le p\le24,\ k\ge192,\ H>2$ 且 $.75p^2<z/p^2<\max(K,192)^2/4$。权重界用有理数，倾斜区间用两种区间积分。尚未解决这些短串的全部比较，未新增 Lean 证明。
 
 **[起点 25 至 54 的全部截断](two-run/critical-function/22-axis.md)** 若 $25\le P\le54$，成立集恰为 $[0,W]\cap E_+$。当 $K<10^{18}$ 时，[分界表](two-run/critical-function/verification/two_saddle.txt)中相应奇偶分界以下为一段，从分界起恰有两段正长度区间。成立集内的有限取等必须在 $p\ge55$。无穷切换恰在 $W$ 有限且安全时发生。证明结合[有限中心同列比较](two-run/critical-function/21-compare.md)、[格点求积](two-run/critical-function/22-integral.md)和[无界段](two-run/critical-function/22-tail.md)，含[计算证书](two-run/critical-function/verification/two_outer.txt)，未在 Lean 中形式化。

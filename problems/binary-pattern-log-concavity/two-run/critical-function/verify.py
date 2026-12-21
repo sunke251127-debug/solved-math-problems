@@ -50,6 +50,7 @@ SUITES = {
     "two-middle": "mid_finite_low_t mid_finite_moment mid_finite_34 two_structure_11_bounds "
                   "two_structure_11 two_structure_11_low two_fixed_87 two_fixed_high axis_low",
     "two-curve": "two_saddle_round two_saddle_limits two_saddle two_focus",
+    "two-cone": "two_cone_limits two_support two_cone",
     "two-belt": "two_belt_weight two_belt two_wide",
     "two-outer": "two_outer_limits two_outer",
     "two-inner": "two_inner_limits two_inner",
@@ -83,7 +84,7 @@ ACCEL = {"range131", "direct131", "range354", "gap354", "direct354", "p4direct",
 PARALLEL = ACCEL | {"window_upper", "check_window_tail", "check_column_grid", "check_column_high", "check_medium_grid", "check_medium_high", "check_discrete_grid", "check_discrete_high", "smooth131", "order354", "p4order", "nontie", "order435", "order841"}
 
 FORKED = set(SUITES["two-small-grid"].split()) | {"two_orthant"}
-EDGE = set(SUITES["two-small-edge"].split()) | {"two_tip_poly"}
+EDGE = set(SUITES["two-small-edge"].split()) | {"two_tip_poly", "two_support"}
 REQUIRE_FLINT = FORKED | EDGE | set(SUITES["slope"].split()) | {"tie_convergents", *SUITES["two-cross"].split()}
 PARALLEL |= {"two_structure_integral", "two_structure_negative",
              "two_structure_lattice", "two_structure_lattice_negative"}
@@ -117,7 +118,7 @@ def check(name):
     if name in (FORKED | EDGE) and args.flint_dir is not None:
         command.extend(["--flint-dir", str(args.flint_dir.resolve())])
     if name in {"two_structure_09", "two_structure_10", "two_tip_body", "two_tip_edge",
-                "two_structure_11", "two_structure_11_low", "two_fixed_87", "two_fixed_high", "two_saddle", "two_focus", "two_rows", "two_shallow", "two_inner", "two_outer", "two_belt", "two_wide"}:
+                "two_structure_11", "two_structure_11_low", "two_fixed_87", "two_fixed_high", "two_saddle", "two_focus", "two_rows", "two_shallow", "two_inner", "two_outer", "two_belt", "two_wide", "two_cone"}:
         command.append(str(min(4, args.processes)))
     if name == "mid_finite_tail_cross":
         command.append("--arb")
