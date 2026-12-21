@@ -33,6 +33,8 @@ $$
 
 **[双向延续定理](two-run/critical-function/09-axis.md)** 对所有 $P\ge250,\ K\ge124$，成立集合至多由两个闭区间组成。首段终点在 $50P^2$ 与 $118P^2$ 之间。$[118P^2,185P^2]$ 全部失效。之后能否恢复由长串端点决定。分别利用左右相邻整数长度限定[取等点的穿越方向](two-run/critical-function/09-integral.md)，可排除两次恢复及额外的孤立点。
 
+**[低截断全轴定理](two-run/critical-function/14-low.md)** 取 $P\ge55$。对所有 $K\le87$，以及 $88\le K\le123$ 中另外 2,538 对，成立集恰为 $[0,W]$。其中 $W$ 是方向 IV 的长串一阶修正根，首个保留奇列不超过 $P$ 时取无穷。成立区间内所有有限中心都严格高于下确界。若 $W$ 有限，则在其右侧失效，最优串长经过每个充分大整数，因而切换无穷多次。新增的[整数差分](two-run/critical-function/11-orthant.md)、[有限列斜率](two-run/critical-function/11-integral.md)和[多项式比较](two-run/critical-function/11-integral-low.md)用解析推导与计算证书，尚未在 Lean 中形式化。
+
 **[最短额外模式为三位的全部截断](two-run/critical-function/15-axis.md)** 对所有 $K\ge1$，$E(1,K)$ 恰为一个含零的闭区间。只有 $K=1$ 全轴成立。$2\le K\le9$ 由长串根终止且有无穷多次最优长度切换。$K\ge10$ 由有限串终止且只有有限次切换。$K\le1\,140\,000$ 的有限触发位置已明确，$K\ge1\,212\,000$ 时触发位置必有实际 $p\ge55$。证明结合[中段积分](two-run/critical-function/15-body.md)、[支撑边缘](two-run/critical-function/15-edge.md)和[有理常数](two-run/critical-function/axis_tip.py)，这些估计尚未在 Lean 中形式化。
 
 **[711 对小参数的全轴判定](two-run/critical-function/07-small.md)** 在 $1\le P\le19$ 内列出的参数中，19 对永久成立，369 对在有限串触发后永久失效，323 对在长串根后永久失效。覆盖所有 $K\le15,\ j>P$ 的 112 对。$P=5$ 时，$K=22,23,24,25$ 的触发依次是短串、长串、短串、长串。固定总得分后，额外命中次数的系数具有[有限阶超对数凹性](two-run/critical-function/07-search-ulc.md)和[反向阶乘界](two-run/critical-function/07-search-score.md)，可用于控制权重导数与高权重下的实际分数。

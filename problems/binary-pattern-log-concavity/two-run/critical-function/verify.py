@@ -47,6 +47,9 @@ SUITES = {
                  "two_search_transport two_search_growth two_search_third two_search_inner two_search_band two_search_tip_check two_inventory",
     "two-small-edge": "two_search_five two_search_six two_search_tip",
     "two-tip": "axis_tip two_tip_poly two_tip_body two_tip_edge",
+    "two-middle": "mid_finite_low_t mid_finite_moment mid_finite_34 two_structure_11_bounds "
+                  "two_structure_11 two_structure_11_low two_fixed_87 two_fixed_high axis_low",
+    "two-orthant": "two_orthant",
     "two-small-grid": "two_search two_search_more two_search_seven two_search_bridge "
                       "two_search_mid two_search_low two_search_fill",
     "two-cross": "two_derivative_cross mid_finite_cross mid_finite_tail_cross",
@@ -71,7 +74,7 @@ SUITES = {
 ACCEL = {"range131", "direct131", "range354", "gap354", "direct354", "p4direct", "range435", "direct435", "range841", "direct841"}
 PARALLEL = ACCEL | {"window_upper", "check_window_tail", "check_column_grid", "check_column_high", "check_medium_grid", "check_medium_high", "check_discrete_grid", "check_discrete_high", "smooth131", "order354", "p4order", "nontie", "order435", "order841"}
 
-FORKED = set(SUITES["two-small-grid"].split())
+FORKED = set(SUITES["two-small-grid"].split()) | {"two_orthant"}
 EDGE = set(SUITES["two-small-edge"].split()) | {"two_tip_poly"}
 REQUIRE_FLINT = FORKED | EDGE | set(SUITES["slope"].split()) | {"tie_convergents", *SUITES["two-cross"].split()}
 PARALLEL |= {"two_structure_integral", "two_structure_negative",
@@ -105,7 +108,8 @@ def check(name):
         command.extend(["--jobs",str(min(3,args.processes))])
     if name in (FORKED | EDGE) and args.flint_dir is not None:
         command.extend(["--flint-dir", str(args.flint_dir.resolve())])
-    if name in {"two_structure_09", "two_structure_10", "two_tip_body", "two_tip_edge"}:
+    if name in {"two_structure_09", "two_structure_10", "two_tip_body", "two_tip_edge",
+                "two_structure_11", "two_structure_11_low", "two_fixed_87", "two_fixed_high"}:
         command.append(str(min(4, args.processes)))
     if name == "mid_finite_tail_cross":
         command.append("--arb")

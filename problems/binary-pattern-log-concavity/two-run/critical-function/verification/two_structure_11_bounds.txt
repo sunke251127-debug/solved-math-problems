@@ -1,0 +1,6 @@
+PASS t >= 36, G > 1 from neighboring binomial ratios
+PASS D_k < 0 and D_k < -2 on the two high-weight intervals
+PASS bounded frequency, analytic remainder, three row bounds
+PASS shifted strip mass, real and complex frequency decay
+PASS large-frequency real derivative and endpoint bound
+PASS truncation at 26.5, quadrature and finite endpoints

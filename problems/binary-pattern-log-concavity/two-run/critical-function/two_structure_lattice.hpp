@@ -1,5 +1,5 @@
-// Shared Fourier inversion, moments and derivative bounds for 09 and 10.
-// The independent drivers select pmin and earlyT before including this file.
+// Shared Fourier inversion, moments and derivative bounds for 09, 10 and 11.
+// The independent drivers select pmin and the required row range before including this file.
 #pragma once
 #define TWO_STRUCTURE_HELPERS_ONLY
 #include "two_structure_integral.cpp"
@@ -10,6 +10,14 @@ using namespace continuous_test;
 // Finite lattice, with both prefix choices.
 static_assert(pmin==250||pmin==55);
 constexpr bool centered=pmin==55;
+#ifdef TWO_STRUCTURE_SMALL_ROWS
+constexpr bool boundedRows=true;
+constexpr int rmin=34;
+static_assert(centered);
+#else
+constexpr bool boundedRows=false;
+constexpr int rmin=124;
+#endif
 constexpr double derivativePad=centered?.08:.02;
 // Endpoint values for four monotone functions of H.
 struct Endpoint { I dH,d2,om,g; };
@@ -57,10 +65,10 @@ struct Param{
         nu=sq(e);mu=1-nu;mu.l=max(0.,mu.l);f=e*mu;
         V=omega+e*(omega-eta)+sq(b)*f;
         x=sq(q);rootr=q.l>0?1/q:I(0);  // used only for q.l>0
-        fr=I(min(4096.,max(124.,(1/I(x.h)).l)));
+        fr=I(min(4096.,max(double(rmin),(1/I(x.h)).l)));
         lim=400*nu*eta/sq(g);
-        // Necessary for lambda <= k^2/36. Larger lambda only needs positivity.
-        if constexpr(centered)need=(9*sq(x)*mu*sq(g)).l<=(nu*eta).h;
+        // Needed for lambda <= k^2/20 (11) or <= k^2/36 (10).
+        if constexpr(centered)need=((boundedRows?5:9)*sq(x)*mu*sq(g)).l<=(nu*eta).h;
     }
 };
 // A frequency node, common to the three values m=0,1,2.
@@ -81,7 +89,7 @@ struct Context{
         if(ty0.l>0){ty=meet(ty,ty0);yy=meet(yy,ty/t);}
         w=sq(yy);z={0,yy};T0={1/(1+w),yy/(1+w)};
         if constexpr(centered){
-            check(yy.h<=2.68);
+            check(yy.h<=(boundedRows?4.65:2.68));
             // Bound the variation from z=0 by the log-sinh series.
             I U=p.H4*yy*(yy.h<=.1?.008:yy.h<=.5?.01:yy.h<=1?.015:yy.h<=1.5?.026:yy.h<=2?.053:.25);
             b2=p.b20+disk(U/p.g);
@@ -91,7 +99,8 @@ struct Context{
             check(yy.h<=3);
             b2=p.B2;phi2=p.phi2;dphi2=p.dphi2;
         }
-        k0=p.k0;
+        if constexpr(boundedRows)k0=I(max(.38,(p.omega*sq(1-sq(p.H*yy)/24)).l));
+        else k0=p.k0;
         X1=p.dH+z*b2;X=1+z*X1;T=T0*X;
         g=trig(ty/2);
         I sin0=meet(g.s*ty/2,I(-1,1));
@@ -238,7 +247,7 @@ struct Context{
     }
     void compute(M3& out,M3& moments){
         Six c=crude();
-        if(c[4].h>1e-6){
+        if((boundedRows&&!p.need ? c[1].h : c[4].h)>1e-6){
             // Near the second peak use the unrotated root first.
             bool x0=e.h<.72 && ty.h<3;
             try{full(out,moments,x0,c);return;}catch(Split&){}
@@ -252,6 +261,7 @@ struct Context{
         }
     }
 };
+#ifndef TWO_STRUCTURE_SMALL_ROWS
 double evaluate(Param& p){
     I k0=p.k0;
     const bool early=(p.mu*sq(p.g)).l<=((centered?8000:472)*p.nu*p.eta).h;
@@ -335,4 +345,5 @@ double evaluate(Param& p){
     }
     return result;
 }
-}
+#endif
+} // namespace lattice_test
