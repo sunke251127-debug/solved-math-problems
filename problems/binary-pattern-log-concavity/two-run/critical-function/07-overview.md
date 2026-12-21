@@ -20,6 +20,7 @@ $$
 |---|---|---|
 | $P\ge55$，任意 $K$ | 至多两段。$88\le K\le277$ 时，$P<B(K)$ 一段，$P\ge B(K)$ 两段 | [全轴定理](16-axis.md) · [分界表](two_curve_cuts.txt) · [曲率](16-curve.md) |
 | $2\le P\le54$，只比较 $p\ge55$ 的子族 | 分奇偶，从表列截断起失效集为一个有界开区间。较低截断在 $[0,W]$ 上全都严格 | [子族定理](16-offset.md) · [记录](verification/two_saddle.txt) |
+| $2\le p\le24,\ k\ge192,\ K<10^{18},\ t\le6,\ H\le2$ | 在 $[0,W]$ 上接触必在下行所列区域，且左导数严格负 | [小倾斜全范围](19-tilt.md) · [小单格参数](19-tiny.md) · [记录](verification/two_tilt.txt) |
 | $2\le p\le24,\ k\ge192$ 且满足接触页式 (2) | 在 $[0,W]$ 上接触只能发生在 $p=P$、$r$ 奇、$F<1$，且左导数严格负 | [接触与斜率](18-contact.md) · [积分](18-integrals.md) · [记录](verification/two_shallow.txt) |
 | $2\le P\le54$ 的待判参数，只比较实际 $k\le191$ 的中心 | 在 $[0,W]$ 内同时弱比较给含零的一段。仅 $p=P=2$ 可以接触，每项均下穿 | [长度多项式](17-rows.md) · [记录](verification/two_rows.txt) |
 | 任意 $P$，$K\ge10^{18}$ | 至多两段。$P\le17$ 时恰有一段。$21\le P\le54,\ K=10^{18}$ 时恰有两段有界区间，均有正长度 | [统一截断](13-axis.md) · [无恢复区](13-uniform.md) · [双根估计](13-high-small.md) |
@@ -97,7 +98,7 @@ python -B -E -S verify.py two-cross
 python -B -E -S two_inventory.py 5 24
 python -B -E -S verify.py two-small
 python -B -E -S -X utf8 verify.py --processes 3 --flint-dir PATH two-tip
-python -B -E -S -X utf8 verify.py --processes 4 two-curve two-rows two-shallow
+python -B -E -S -X utf8 verify.py --processes 4 two-curve two-rows two-shallow two-tilt
 ~~~
 
 第一条只用标准库。余下命令重新生成报告，前三条重算命令含 C++ 区间检验，two-cross 和 two-tip 使用 python-flint，PATH 指包含该包的目录。环境见[复算说明](README.zh-CN.md)。[Lean 模块](../../Lean/Patterns/TwoIntervals.lean)证明穿越判据和量词合并。解析估计与区间证书尚未形式化。项目由人和 AI 协作研究，文献核查范围与独立性判断见[查新记录](07-literature.md)。

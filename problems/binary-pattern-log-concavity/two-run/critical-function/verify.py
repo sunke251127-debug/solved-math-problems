@@ -50,6 +50,7 @@ SUITES = {
     "two-middle": "mid_finite_low_t mid_finite_moment mid_finite_34 two_structure_11_bounds "
                   "two_structure_11 two_structure_11_low two_fixed_87 two_fixed_high axis_low",
     "two-curve": "two_saddle_round two_saddle_limits two_saddle two_focus",
+    "two-tilt": "two_tilt",
     "two-shallow": "two_shallow",
     "two-rows": "two_rows",
     "two-orthant": "two_orthant",
