@@ -33,6 +33,9 @@ SUITES = {
     "window-large": "check_window_middle check_window_top",
     "frontier": "frontier_bounds frontier_tails check_frontier_far check_frontier_grid check_frontier_local frontier_exact frontier_analytic check_frontier_saddle",
     "effective": "discrete_small effective_bounds effective_tails check_effective_far check_effective_grid effective_analytic check_effective_saddle effective_probes check_effective_local check_cutoff_value",
+    "two-window": "two_audit two_audit_prior two_bounds two_witness check_two_local check_two_band "
+                  "check_two_entry_local check_two_entry_band check_two_value two_limit two_modular",
+    "two-grid": "check_two_grid check_two_tail check_two_entry_grid",
     "single": "single_low check_single_high check_single_local single_witness single_order check_single_value",
     "single-grid": "check_single_grid",
     "recovery": "recovery_bounds recovery_low check_recovery_far check_recovery_band check_recovery_high",
@@ -55,6 +58,8 @@ PARALLEL = ACCEL | {"window_upper", "check_window_tail", "check_column_grid", "c
 
 REQUIRE_FLINT = set(SUITES["slope"].split()) | {"tie_convergents"}
 PARALLEL |= {"recovery_low","check_recovery_band","check_recovery_high","check_recovery_grid","check_recovery_finite"}
+PARALLEL |= {"check_two_local", "check_two_band", "check_two_entry_band", "check_two_value",
+             *SUITES["two-grid"].split()}
 PARALLEL |= {"check_single_grid","check_single_high","check_single_local","check_single_value"}
 PARALLEL |= {"check_cutoff_value","check_effective_far","check_effective_grid","check_effective_local","check_effective_saddle"}
 PARALLEL |= {"slope_degree","check_frontier_far","check_frontier_grid","check_frontier_local","frontier_exact","check_frontier_saddle"}

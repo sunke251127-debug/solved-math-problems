@@ -1,6 +1,6 @@
 """Exact single-cutoff intervals for integers P>=381289.
-All z>=0 for K<=115. Through 200 P^2 for K>=116.
-python -B -S single_value.py 381289 87 88 92 114 115 116 142 --digits 8
+All z>=0 for K<=123. Through 225 P^2 for K>=124.
+python -B -S single_value.py 381289 87 88 92 114 115 116 117 123 124 142 --digits 8
 The returned first and last endpoints are in the original weight z.
 """
 from fractions import Fraction as Q
@@ -18,8 +18,11 @@ class Band(Chart):
     def __init__(self,p,k):
         super().__init__(p,k)
         self.right=1+15*k*p//64
+    def window(self,sign):
+        if sign>0:return 561,700
+        return (700,1600) if self.k<=115 else (1600,1800)
     def domain(self,l,h,d,sign):
-        a,b=(561,700) if sign>0 else (700,1600)
+        a,b=self.window(sign)
         return a*d*self.p**2<=8*l<8*h<=b*d*self.p**2
     def acceptable(self,n,l,h,d,sign):
         if not (self.left+1<n<self.right-1 and self.domain(l,h,d,sign)):return False
@@ -32,7 +35,7 @@ class Band(Chart):
         return v[0]>0 and all(x[0]*v[1]>=v[0]*x[1] for x in (u,w))
     def search(self,digits,sign):
         p=self.p
-        l,h=(561,700) if sign>0 else (700,1600)
+        l,h=self.window(sign)
         l*=p*p;h*=p*p;d=8
         assert (self.minimum(l,d)[1][1][0]>0)==(sign>0)
         assert (self.minimum(h,d)[1][1][0]>0)==(sign<0)
@@ -58,10 +61,18 @@ class Band(Chart):
                 i,j=ns
                 if not same_root(Root(self,i,"O"),Root(self,j,"O"),Q(l,d),Q(h,d)):continue
             return Q(l,d),Q(h,d),ns
+    def seed(self, sign):
+        if self.k<=115:
+            return seeds()[self.k][0 if sign>0 else 1]
+        # A rough affine fit is only a starting point for exact Newton steps.
+        # The same bisection handles an unsuccessful or missing prediction.
+        y = 201*10**9 + ((self.k-116)//2)*7500000000
+        u = self.k*(19950000 - (y-200*10**9)*7000//10**9)
+        return u, y
     def edge(self,sign,digits,fallback=False):
         p,k=self.p,self.k
         if not fallback:
-            u,y=seeds()[k][0 if sign>0 else 1]
+            u,y=self.seed(sign)
             d=10**(digits+5)
             n=1+nearest(u*p,10**8)
             a=nearest(y*p*p*d,10**9)
@@ -82,7 +93,9 @@ def solve(p,k,digits=8,fallback=False):
     if not __debug__:raise RuntimeError("assertions required")
     if p<381289 or k<1 or digits<0:raise ValueError("requires P>=381289, K>=1, digits>=0")
     if k<=87:return None,None
-    if k>=116:return high(p,k,digits,True,fallback),None
+    if k>=116:
+        entry=high(p,k,digits,True,fallback)
+        return entry,Band(p,k).edge(-1,digits,fallback) if k<=123 else None
     ch=Band(p,k)
     return ch.edge(1,digits,fallback),ch.edge(-1,digits,fallback)
 def main():
@@ -95,7 +108,7 @@ def main():
     for k in a.k:
         u,v=solve(p,k,a.digits)
         def report(t):return t.data(a.digits) if t else None
-        ans=dict(P=p,K=k,through=None if k<=115 else 200*p*p,entry=report(u),recovery=report(v))
+        ans=dict(P=p,K=k,through=None if k<=123 else 225*p*p,entry=report(u),recovery=report(v))
         if a.json:print(json.dumps(ans),flush=True);continue
         print("P",p,"K",k,"through",ans["through"] or "+infinity",flush=True)
         if not u:print("  safe throughout",flush=True);continue

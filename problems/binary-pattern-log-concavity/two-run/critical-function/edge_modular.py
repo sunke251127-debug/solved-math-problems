@@ -38,26 +38,27 @@ def gcd(*polys):
     for b in polys[1:]:
         while b:a,b=b,rem(a,b)
     return [(v*pow(a[-1],-1,P))%P for v in a]
-def row(i):
+def row(i, length=24):
     f=[]
-    for j in range(25):
+    for j in range(length+1):
         d=2*i-1-2*j
         c=comb(i-j,j)*pow(factorial(d),-1,P)%P
         a=[0]*(d+1)
-        for h in range(25-j):
+        for h in range(length+1-j):
             b=c*(-1)**h*comb(i-2*j,h)%P
             for k in range(d,-1,-1):
                 a[k]=(a[k]+b)%P
                 b=(-b*(j+h))%P
         f.append([x*comb(d,k)%P for k,x in enumerate(a)])
     return f
-def setup():
+def setup(length=24):
     global rows,A,R,S
-    rows=[row(i) for i in (K,K+1,K+2)]
-    A=[comb(K+1-i,i)%P for i in range((K+1)//2+1)]
-    c=(K+1)*(K+3)
+    rows=[row(i,length) for i in (K,K+1,K+2)]
+    j=K+1-K%2
+    A=[comb(j-i,i)%P for i in range(j//2+1)]
+    c=(K+1)*(j+2)
     S=lin(c,prod(A,A),0,[])
-    R=lin(c-K-2,prod(A,A),(K+2)**2,[0]*(K+1)+[1])
+    R=lin(c-j-1,prod(A,A),(j+1)**2,[0]*j+[1])
 def res(x,y,z):
     return lin(1,prod(R,prod(y,y)),-1,prod(S,prod(x,z)))
 def grad(x,y,z,a,b,c):
@@ -89,7 +90,7 @@ def special():
     x,y,z=[[f[-1] for f in t] for t in rows]
     a,b,c=[[f[-2] for f in t] for t in rows]
     A0=gcd(res(x[:1],y[:1],z[:1]),grad(x[:1],y[:1],z[:1],a[:1],b[:1],c[:1]))
-    return [len(A0)-1]+[len(gcd(y,t))-1 for t in [x,z,derivative(y)]]+[0 if all(f[0]*f[-1] for f in (x,y,z)) else 1]+[0 if ev(t[23],24)*t[24][-1] else 1 for t in rows]
+    return [len(A0)-1]+[len(gcd(y,t))-1 for t in [x,z,derivative(y)]]+[0 if all(f[0]*f[-1] for f in (x,y,z)) else 1]+[0 if ev(t[-2],len(t)-1)*t[-1][-1] else 1 for t in rows]
 
 def field():
     import critical100 as t

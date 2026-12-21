@@ -49,6 +49,11 @@ void point(int k,long long u,long long y,int dir){
     }catch(Split&){debug(k,1,x,a,z,w);}
 }
 void run_trial(int k){
+#ifdef TWO_INTERVAL
+    constexpr int begin=198*8,end=225*8;
+    for(int m=begin;m<end;m+=32)shape(k,m,min(m+32,end));
+    for(int m=begin;m<end;m+=4)probe(k,m,m+4);
+#else
     for(int m=561,n;m<1600;m=n){
         n=m==561?584:min(1600,m+32);
         shape(k,m,n);
@@ -57,12 +62,16 @@ void run_trial(int k){
         n=m==561?562:(m==562?564:m+4);
         probe(k,m,n);
     }
+#endif
 }
 }
 int main(int argc,char**argv){
     static_assert(numeric_limits<long double>::is_iec559 && numeric_limits<long double>::digits>=64 && numeric_limits<long double>::max_exponent>=16384);
     if(std::fegetround()!=FE_TONEAREST)return 2;
     local::init();
+#ifdef TWO_INTERVAL
+    if(argc!=3||atoi(argv[1])<116)return 2;
+#endif
     if(argc==2&&std::string(argv[1])=="points"){
         int k;long long x,y,u,v;
         while(cin>>k>>x>>y>>u>>v){

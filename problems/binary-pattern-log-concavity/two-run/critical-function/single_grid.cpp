@@ -7,7 +7,11 @@
 
 D single_allow(D z){
     D h=(z-120)/(z+120);
-    return (93055+h*(-21429+h*(4171+h*(-8118+h*3051))))/100000;
+    return
+#ifdef TWO_ENTRY
+        .00081L+
+#endif
+        (93055+h*(-21429+h*(4171+h*(-8118+h*3051))))/100000;
 }
 void outer(int kval,int d){
     k=kval;dir=d;
@@ -26,6 +30,9 @@ int main(int argc,char**argv){
     init();
     if(argc!=3&&argc!=4)return 2;
     int a=std::atoi(argv[1]),b=std::atoi(argv[2]),m=argc==4?std::atoi(argv[3]):0;
+#ifdef TWO_ENTRY
+    if(a<116)return 2;
+#endif
     if(a<5||a>b||b>239||m<0||m>4)return 2;
     for(int w=a;w<=b;++w){
         neval=nrow=nleaf=0;

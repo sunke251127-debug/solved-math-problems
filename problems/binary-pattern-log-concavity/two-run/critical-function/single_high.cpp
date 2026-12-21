@@ -4,11 +4,21 @@
 
 static I single_target(I z){
     I h=(z-120)/(z+120);
-    return (93055+h*(-21429+h*(4171+h*(-8118+h*3051))))/100000;
+    return
+#ifdef TWO_INTERVAL
+        (1570-3*(z-200))/2000000+
+#elif defined(TWO_ENTRY)
+        I(81)/100000+
+#endif
+        (93055+h*(-21429+h*(4171+h*(-8118+h*3051))))/100000;
 }
 static I single_derivative(I z){
     I h=(z-120)/(z+120);
-    return (-21429+h*(8342+h*(-24354+h*12204)))*240/sq(z+120)/100000;
+    return
+#ifdef TWO_INTERVAL
+        I(-3)/2000000+
+#endif
+        (-21429+h*(8342+h*(-24354+h*12204)))*240/sq(z+120)/100000;
 }
 static I single_bound(Param& p){
     I A=single_target(p.z);
@@ -65,7 +75,11 @@ int main(int argc,char**argv){
         if(!i){t.h=.5;i=1;}
         if(i==256)t.h=200;
         calls=pass=nodes=whole=0;worst=100;
+#ifdef TWO_INTERVAL
+        check_box(t,{198,400});
+#else
         check_box(t,{70.125,200});
+#endif
         std::cout<<"panel "<<i<<" calls "<<calls<<" leaves "<<pass<<" worst "<<worst<<" nodes "<<nodes<<std::endl;
     }
 }

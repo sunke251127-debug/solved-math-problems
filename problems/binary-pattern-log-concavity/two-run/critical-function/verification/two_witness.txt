@@ -1,0 +1,2 @@
+PASS K=124,125: k=125 n=25P+1, 174 positive Bernstein bounds, 0<=P0/P<=1
+PASS K>=126: density < 0.8914 < D_126(225), and uniform density bound for all Lambda>=200

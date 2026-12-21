@@ -7,6 +7,11 @@
 #include <string>
 #include <cassert>
 namespace tail {
+#ifdef TWO_INTERVAL
+constexpr int reference_cap=123;
+#else
+constexpr int reference_cap=115;
+#endif
 constexpr D eps1=1e-11L;
 constexpr int MAX=390,E=3;
 constexpr LL B=1LL<<20;
@@ -179,7 +184,7 @@ void solve1(const End& l,const End& u){
     solve1(l,c);solve1(c,u);
 }
 void cover(int w,int which){
-    k=w;dir=which;r=k+(dir==1);s=k+(dir==4);ep=dir<=2;j=min(115,k+!(k%2));
+    k=w;dir=which;r=k+(dir==1);s=k+(dir==4);ep=dir<=2;j=min(reference_cap,k+!(k%2));
     goal.init(j);
     int g0=(r+1)/2;
     for(int m=1;m<=g0;m++){
@@ -195,7 +200,7 @@ void cover(int w,int which){
 int main(int argc,char**argv){
     init();if(argc<3||argc>4)return 2;
     int a=atoi(argv[1]),b=atoi(argv[2]),h=argc==4?atoi(argv[3]):0;
-    if(a<7||a>b||b>239||h<0||h>4)return 2;
+    if(a<(tail::reference_cap==123?116:7)||a>b||b>239||h<0||h>4)return 2;
     for(int i=a;i<=b;i++){
         tail::ncalls=tail::nsplit=0;
         for(int j=1;j<=4;j++)if(!h||h==j)tail::cover(i,j);

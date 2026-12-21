@@ -80,7 +80,11 @@ struct Row{
 #ifdef SINGLE_LOCAL
         assert(85<=i&&85<=l&&i<=385&&l<=385&&x>15&&x<94);
         assert(a>=0x1p-18L&&a<=.125L&&w>=0x1p-12L&&w<=4);
+#ifdef TWO_INTERVAL
+        assert(z>198&&z<225);
+#else
         assert(z>70&&z<200);
+#endif
 #else
         assert(113<=i&&113<=l&&i<=385&&l<=385&&x>20&&x<94);
         assert(a>=0x1p-18L&&a<=.125L&&w>=0x1p-12L&&w<=1.5L);

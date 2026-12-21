@@ -32,6 +32,21 @@ def check_endpoint_flags():
     print("Checked the endpoint flags and witnesses at P=1..5.", flush=True)
 
 
+def check_two_endpoints():
+    """Distinguish an unbounded safe tail from a finite verified window."""
+    p = 381289
+    result = subprocess.run(
+        [sys.executable, "-B", "-E", "-S", "-X", "utf8", str(ROOT / "single_value.py"),
+         str(p), "116", "123", "124", "--digits", "6", "--json"],
+        cwd=ROOT, check=True, stdout=subprocess.PIPE, encoding="utf-8",
+    )
+    a, b, c = [json.loads(line) for line in result.stdout.splitlines()]
+    assert a["through"] is None and a["recovery"]["n"] == [8822756]
+    assert b["through"] is None and b["recovery"]["n"] == [9292418]
+    assert c["through"] == 225*p*p and c["entry"] and c["recovery"] is None
+    print("Checked the recovery lengths and window at K=116,123,124.", flush=True)
+
+
 def run_check(name):
     result = subprocess.run(
         [sys.executable, "-B", "-E", "-S", "-X", "utf8", str(ROOT / f"{name}.py")],
@@ -47,7 +62,7 @@ def run_check(name):
 def compare_short_reports():
     """Recompute deterministic rational bounds, preserving the submitted reports."""
     names = ("discrete_small", "medium_small", "envelope_tails", "discrete_tails",
-             "frontier_tails", "effective_tails", "medium_tails")
+             "frontier_tails", "effective_tails", "medium_tails", "two_bounds", "two_witness")
     for name in names:
         expected = (ROOT / "verification" / f"{name}.txt").read_text(encoding="utf-8")
         if run_check(name).splitlines() != expected.splitlines():
@@ -66,6 +81,7 @@ def main():
                 raise FileNotFoundError(path)
     print(f"Located {len(tests)} certificate programs and reports.", flush=True)
     check_endpoint_flags()
+    check_two_endpoints()
     compare_short_reports()
     names = ["check_window_records", "check_zeta_value",
              *SUITES["return"].split(), *SUITES["phase"].split()]

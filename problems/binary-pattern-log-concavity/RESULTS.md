@@ -29,6 +29,8 @@ $$
 
 **[一般临界函数](two-run/critical-function/README.zh-CN.md)** 令 $p=a+b-2\ge P\ge1$。最短额外模式长度为 $P+2$。四个方向中，全部截断同时符合固定列极限公式，当且仅当 $0\le z\le\zeta_{\rm env}(P)$。[完整分段及证明](two-run/critical-function/03-window-full.md)给出 $P=2$ 的端点 $34.40365248857920037\ldots$、$P=4$ 到 $5$ 的下降以及从 $P=381289$ 起永久决定端点的第 114 列。[计算器](two-run/critical-function/zeta_value.py)同时输出固定起点、所有更大起点和[逐列严格性](two-run/critical-function/03-column.md)三种端点。前两种都含端点。第三种在 $P=1,2$ 时含端点，在 $P\ge3$ 时不含。
 
+**[双区间猜想与精确恢复点](two-run/critical-function/07-overview.md)** 对 $P\ge381289$，$K\le87$ 时公式永久成立，$88\le K\le123$ 时恰好失效一次并永久恢复。$K\ge124$ 已确定 $0\le z\le225P^2$ 内的全部失效权重。[第 116 至 123 列的全轴定理](two-run/critical-function/07-window.md)给出各端点的最优模式、方向与串长。在 $P=381289,\ K=116$ 时，$200.77189711054362<V/P^2<200.77189711054363$，对应唯一串长 $8822756$。[恢复点的二阶展开](two-run/critical-function/07-limits.md)给出无理极限、取整误差分布和串长跳步频率。证明结合解析、整数多项式与区间证书，尚未形式化。任意 $P,K$ 的两段上界仍是猜想。
+
 **[全权重下的单个截断](two-run/critical-function/03-phase.md)** 对任意 $P\ge1$ 和[充分大的 $K$](two-run/critical-function/03-return-fixed.md)，等式成立的权重集合至多有两段。当 $P,K$ 同时充分大时，若下确界能取到，有限位置只可能来自方向 I 第 $K$ 列，或方向 IV 最短模式的第一保留奇数列。允许无穷次最优串长切换的[最大截断](two-run/critical-function/03-return-integer.md)满足 $K_{\rm sw}(P)\sim\exp(2P+6)/4$。这些渐近结果尚未给出统一数值起点。另有[明确起点版](two-run/critical-function/03-effective.md)，研究对给定分数以后的所有截断同时有效的首端点。
 
 以上两项为 AI 辅助研究稿，以解析推导和计算证书为依据，未作优先权认定，未纳入上方 77 项复核或 Lean 审计。[计算范围](two-run/critical-function/README.zh-CN.md#复核方式) · [切换复核](two-run/critical-function/03-phase-checks.md) · [常规检查](two-run/critical-function/check_quick.py)

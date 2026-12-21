@@ -24,7 +24,9 @@ def one(t):
         for x in (a.lo,a.hi):
             b,c,d=ch.test(n,x.numerator,x.denominator)
             assert b[0]>0 and d[0]>0 and all(u[0]*c[1]>u[1]*c[0] for u in (b,d))
-    assert Q(561,8)*p*p<left.lo<left.hi<Q(175,2)*p*p<right.lo<right.hi<200*p*p
+    assert Q(561,8)*p*p<left.lo<left.hi<Q(175,2)*p*p
+    lo, hi = ch.window(-1)
+    assert Q(lo,8)*p*p<right.lo<right.hi<Q(hi,8)*p*p
     if k in (114,115):
         r=prior(p,k,7,True)
         assert r.lengths==left.lengths and r.lo<=left.hi and r.hi>=left.lo
@@ -45,7 +47,7 @@ def main(jobs):
     for k in range(88,116,2):
         a,b=found[p,k];c,d=found[p,k+1]
         assert a.hi<c.lo and b.lo>d.hi
-    for k in (116,141,384):
+    for k in (124,141,384):
         a,b=solve(p,k,5)
         assert a==prior(p,k,5,True) and b is None
     for a,b in zip(solve(p,88,2,True),found[p,88]):
