@@ -20,6 +20,7 @@ $$
 |---|---|---|
 | $P\ge55$，任意 $K$ | 至多两段。$88\le K\le277$ 时，$P<B(K)$ 一段，$P\ge B(K)$ 两段 | [全轴定理](16-axis.md) · [分界表](two_curve_cuts.txt) · [曲率](16-curve.md) |
 | $2\le P\le54$，只比较 $p\ge55$ 的子族 | 分奇偶，从表列截断起失效集为一个有界开区间。较低截断在 $[0,W]$ 上全都严格 | [子族定理](16-offset.md) · [记录](verification/two_saddle.txt) |
+| $2\le p\le24,\ k\ge192$ 且满足接触页式 (2) | 在 $[0,W]$ 上接触只能发生在 $p=P$、$r$ 奇、$F<1$，且左导数严格负 | [接触与斜率](18-contact.md) · [积分](18-integrals.md) · [记录](verification/two_shallow.txt) |
 | $2\le P\le54$ 的待判参数，只比较实际 $k\le191$ 的中心 | 在 $[0,W]$ 内同时弱比较给含零的一段。仅 $p=P=2$ 可以接触，每项均下穿 | [长度多项式](17-rows.md) · [记录](verification/two_rows.txt) |
 | 任意 $P$，$K\ge10^{18}$ | 至多两段。$P\le17$ 时恰有一段。$21\le P\le54,\ K=10^{18}$ 时恰有两段有界区间，均有正长度 | [统一截断](13-axis.md) · [无恢复区](13-uniform.md) · [双根估计](13-high-small.md) |
 | $P\ge55,\ K\ge278$ | 至多两段，$U<514P^2$，若有恢复则 $V>782P^2$ | [十二组密度区间](10-axis.md) · [相邻整数的斜率](10-integral.md) |
@@ -59,7 +60,7 @@ $$
 
 原来的[固定截断论证](07-finite.md)先固定 $K$，把大 $P$ 的整个恢复窗口归约成有限列表。[连续极限的比较](07-finite.md)给出一个统一的穿越方向。在安全权重有候选取等时，所有取等者的差在右侧都变正，其余有限个候选由连续性保持正。因此一旦恢复就不再失效，连孤立安全点也排除了。这个论证只约束处于全局参照值上的候选，允许它们在失效区内部反复切换。
 
-现在结合[统一截断](13-axis.md)、[三位起点](15-axis.md)和[所有较大起点](16-axis.md)，只需考虑 $2\le P\le54,\ K<10^{18}$。[单对参数算法](03-all-axis.md)保证各对可以逐一判定。也可以把实际模式分成两组。对 $p\ge55$ 的子族，先将每个起点缩到少数相邻截断，再分别沿奇偶方向延伸。例如 $P=38$ 处，偶数截断从 $350$ 起，奇数截断从 $353$ 起，子族出现一个有界失效区间。[实际得分至 191 的约束](17-rows.md)在 $[0,W]$ 上也只给含零的一段。若余下 $P\le p\le54,\ k\ge192$ 的同时弱比较在 $[0,W]$ 上仍从零开始、没有中断，取交就能排除第三段。
+现在结合[统一截断](13-axis.md)、[三位起点](15-axis.md)和[所有较大起点](16-axis.md)，只需考虑 $2\le P\le54,\ K<10^{18}$。[单对参数算法](03-all-axis.md)保证各对可以逐一判定。也可以把实际模式分成两组。对 $p\ge55$ 的子族，先将每个起点缩到少数相邻截断，再分别沿奇偶方向延伸。例如 $P=38$ 处，偶数截断从 $350$ 起，奇数截断从 $353$ 起，子族出现一个有界失效区间。[实际得分至 191 的约束](17-rows.md)在 $[0,W]$ 上也只给含零的一段。[高列接触定理](18-contact.md)在较小倾斜的一部分参数上给出严格下穿条件，应用时须核对接触点所属的倾斜范围。若余下 $P\le p\le54,\ k\ge192$ 的同时弱比较在 $[0,W]$ 上仍从零开始、没有中断，取交就能排除第三段。
 
 [一般恢复点](07-fixed-limit.md)的归一化极限由一个有限实代数判据唯一确定。首个格距修正由连续接触位置的最大修正决定，允许多个候选。这个算法没有假定每个 $K$ 都是方向 I 的第 $K$ 列取胜。
 
@@ -96,7 +97,7 @@ python -B -E -S verify.py two-cross
 python -B -E -S two_inventory.py 5 24
 python -B -E -S verify.py two-small
 python -B -E -S -X utf8 verify.py --processes 3 --flint-dir PATH two-tip
-python -B -E -S -X utf8 verify.py --processes 4 two-curve two-rows
+python -B -E -S -X utf8 verify.py --processes 4 two-curve two-rows two-shallow
 ~~~
 
 第一条只用标准库。余下命令重新生成报告，前三条重算命令含 C++ 区间检验，two-cross 和 two-tip 使用 python-flint，PATH 指包含该包的目录。环境见[复算说明](README.zh-CN.md)。[Lean 模块](../../Lean/Patterns/TwoIntervals.lean)证明穿越判据和量词合并。解析估计与区间证书尚未形式化。项目由人和 AI 协作研究，文献核查范围与独立性判断见[查新记录](07-literature.md)。
