@@ -2258,3 +2258,10 @@ import Patterns
 #print axioms Patterns.Weighted.Eventual.reversal
 #print axioms Patterns.Conv.Johnson.convolve_curvature
 #print axioms Patterns.Conv.Johnson.curvature_via_monotonicity
+#print axioms Patterns.TwoIntervals.isClosed_safe
+#print axioms Patterns.TwoIntervals.crossing_of_intercept
+#print axioms Patterns.TwoIntervals.stays_safe
+#print axioms Patterns.TwoIntervals.recovery_interval
+#print axioms Patterns.TwoIntervals.two_intervals
+#print axioms Patterns.TwoIntervals.finite_exceptions
+#print axioms Patterns.TwoIntervals.uniform_bound

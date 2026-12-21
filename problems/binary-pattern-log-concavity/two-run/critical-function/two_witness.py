@@ -1,4 +1,4 @@
-"""No new safe score above 123 on the extended window [200,225]."""
+"""No new safe score above 123 on the extended window [200,231]."""
 from functools import lru_cache
 from math import comb, factorial
 from single_witness import Q, density, ref
@@ -50,10 +50,10 @@ def product_rows(a, b):
 
 
 def bernstein(a):
-    """Coefficients of (1+t)^d f((200+225t)/(1+t)), d=len(a)-1."""
+    """Coefficients of (1+t)^d f((200+231t)/(1+t)), d=len(a)-1."""
     out = [a[-1]]
     for i, x in enumerate(reversed(a[:-1]), 1):
-        out = minus(times(out, [200, 225]), [comb(i, h)*x for h in range(i+1)], -1)
+        out = minus(times(out, [200, 231]), [comb(i, h)*x for h in range(i+1)], -1)
     return out
 
 
@@ -72,7 +72,7 @@ def finite():
     assert len(coeff) == 9 and all(len(line) == 174 for line in coeff)
     for col in zip(*coeff):
         assert col[0] + sum(min(0, x) for x in col[1:]) > 0
-    print("PASS K=124,125: k=125 n=25P+1, 174 positive Bernstein bounds, 0<=P0/P<=1")
+    print("PASS K=124,125: k=125 n=25P+1 on [200,231], 174 positive Bernstein bounds, 0<=P0/P<=1")
 
 
 def infinite():
@@ -80,6 +80,15 @@ def infinite():
     h = density(Q(13173, 1000), lo, Q(200))
     assert h < Q(8914, 10000) < ref(126, 1800)
     print("PASS K>=126: density < 0.8914 < D_126(225), and uniform density bound for all Lambda>=200")
+    for scale, t, guard in ((225, 13309, 88005), (231, 13340, 87755)):
+        h = density(Q(t, 1000), scale*Q(P0, P0+1)**2, Q(scale))
+        assert h < Q(guard, 100000) < ref(126, 8*231)
+        print("PASS all Lambda >=",scale,"density <",Q(guard, 100000),"< D_126(231)")
+    assert ref(124, 8*200) > Q(92, 100)
+    x = Q(1, 4)
+    a = 93055+x*(-21429+x*(4171+x*(-8118+3051*x)))+81
+    assert a > 87920
+    print("PASS separation at lambda=200: A1 > 0.8792, D124 > 0.92")
 
 
 if __name__ == "__main__":

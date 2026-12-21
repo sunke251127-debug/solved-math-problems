@@ -63,6 +63,12 @@ import Patterns
 
 In the weighted statements, `useDegree = false` selects the original factor $k+1$ and `true` selects the degree-based scale. The [parameter table](../two-run/uniform.md) translates between the four orientations and their Lean representation.
 
+## Two-interval criterion
+
+[TwoIntervals.lean](Patterns/TwoIntervals.lean) proves that a finite family of continuous gaps stays nonnegative after recovery if every active gap has positive derivative whenever all gaps are nonnegative. The derivative test only applies inside the specified window. Given independent proofs for the first window and the final ray, [`Patterns.TwoIntervals.two_intervals`](Patterns/TwoIntervals.lean) gives the exact union of two intervals. [`Patterns.TwoIntervals.uniform_bound`](Patterns/TwoIntervals.lean) combines uniform and fixed-cutoff hypotheses with a finite component count at each pair.
+
+These are conditional deductions. The [binary pattern analysis](../two-run/critical-function/07-overview.md) supplies the parameter reductions and estimates separately. The analytic and interval certificates have not been formalized.
+
 ## Formal scope of the extensions
 
 | Result in Lean | What needs the accompanying proof |
@@ -99,6 +105,7 @@ For the [eventual theorem](../two-run/envelope-eventual.md), the starting length
 | Length profiles and Hermite inequalities | [DensityTest](DensityTest.lean) · [HermiteTest](HermiteTest.lean) |
 | Nested patterns, shifts in length and score | [NestedTest](NestedTest.lean) · [DimerTest](DimerTest.lean) |
 | [Full-support backward ratios](../two-run/johnson.md) via the local inequality and a finite proof of conditional monotonicity, including the sharp Poisson example | [JohnsonTest](JohnsonTest.lean) |
+| Two simultaneous gaps and an infinite family with no common safe right neighborhood | [TwoIntervalsTest](TwoIntervalsTest.lean) |
 | Convolution and sums of scores | [ConvolutionTest](ConvolutionTest.lean) · [LocalConvolutionTest](LocalConvolutionTest.lean) · [DownwardTest](DownwardTest.lean) · [ParityTest](ParityTest.lean) |
 | Compositions and reference sequences | [LengthTest](LengthTest.lean) · [TiltTest](TiltTest.lean) · [BesselTest](BesselTest.lean) |
 

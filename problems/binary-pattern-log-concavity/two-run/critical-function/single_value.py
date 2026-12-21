@@ -1,5 +1,5 @@
 """Exact single-cutoff intervals for integers P>=381289.
-All z>=0 for K<=123. Through 225 P^2 for K>=124.
+All z>=0 for K<=123. Through 231 P^2 for K>=124.
 python -B -S single_value.py 381289 87 88 92 114 115 116 117 123 124 142 --digits 8
 The returned first and last endpoints are in the original weight z.
 """
@@ -108,7 +108,7 @@ def main():
     for k in a.k:
         u,v=solve(p,k,a.digits)
         def report(t):return t.data(a.digits) if t else None
-        ans=dict(P=p,K=k,through=None if k<=123 else 225*p*p,entry=report(u),recovery=report(v))
+        ans=dict(P=p,K=k,through=None if k<=123 else 231*p*p,entry=report(u),recovery=report(v))
         if a.json:print(json.dumps(ans),flush=True);continue
         print("P",p,"K",k,"through",ans["through"] or "+infinity",flush=True)
         if not u:print("  safe throughout",flush=True);continue

@@ -43,7 +43,7 @@ def check_two_endpoints():
     a, b, c = [json.loads(line) for line in result.stdout.splitlines()]
     assert a["through"] is None and a["recovery"]["n"] == [8822756]
     assert b["through"] is None and b["recovery"]["n"] == [9292418]
-    assert c["through"] == 225*p*p and c["entry"] and c["recovery"] is None
+    assert c["through"] == 231*p*p and c["entry"] and c["recovery"] is None
     print("Checked the recovery lengths and window at K=116,123,124.", flush=True)
 
 
@@ -62,7 +62,8 @@ def run_check(name):
 def compare_short_reports():
     """Recompute deterministic rational bounds, preserving the submitted reports."""
     names = ("discrete_small", "medium_small", "envelope_tails", "discrete_tails",
-             "frontier_tails", "effective_tails", "medium_tails", "two_bounds", "two_witness")
+             "frontier_tails", "effective_tails", "medium_tails", "two_bounds", "two_witness",
+             "two_short", "two_structure", "two_derivative", "two_derivative_middle")
     for name in names:
         expected = (ROOT / "verification" / f"{name}.txt").read_text(encoding="utf-8")
         if run_check(name).splitlines() != expected.splitlines():

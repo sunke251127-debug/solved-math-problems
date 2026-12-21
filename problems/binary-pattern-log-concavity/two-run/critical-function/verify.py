@@ -35,6 +35,9 @@ SUITES = {
     "effective": "discrete_small effective_bounds effective_tails check_effective_far check_effective_grid effective_analytic check_effective_saddle effective_probes check_effective_local check_cutoff_value",
     "two-window": "two_audit two_audit_prior two_bounds two_witness check_two_local check_two_band "
                   "check_two_entry_local check_two_entry_band check_two_value two_limit two_modular",
+    "two-finite": "two_structure two_derivative two_derivative_middle two_short "
+                  "two_structure_integral two_structure_negative",
+    "two-cross": "two_derivative_cross",
     "two-grid": "check_two_grid check_two_tail check_two_entry_grid",
     "single": "single_low check_single_high check_single_local single_witness single_order check_single_value",
     "single-grid": "check_single_grid",
@@ -56,7 +59,8 @@ SUITES = {
 ACCEL = {"range131", "direct131", "range354", "gap354", "direct354", "p4direct", "range435", "direct435", "range841", "direct841"}
 PARALLEL = ACCEL | {"window_upper", "check_window_tail", "check_column_grid", "check_column_high", "check_medium_grid", "check_medium_high", "check_discrete_grid", "check_discrete_high", "smooth131", "order354", "p4order", "nontie", "order435", "order841"}
 
-REQUIRE_FLINT = set(SUITES["slope"].split()) | {"tie_convergents"}
+REQUIRE_FLINT = set(SUITES["slope"].split()) | {"tie_convergents", *SUITES["two-cross"].split()}
+PARALLEL |= {"two_structure_integral", "two_structure_negative"}
 PARALLEL |= {"recovery_low","check_recovery_band","check_recovery_high","check_recovery_grid","check_recovery_finite"}
 PARALLEL |= {"check_two_local", "check_two_band", "check_two_entry_band", "check_two_value",
              *SUITES["two-grid"].split()}

@@ -11,21 +11,27 @@ def envelope(i):
     return phi(Q(i - 960, i + 960)) + Q(17360 - 3*i, 16000000)
 
 
+def check_half_step(i):
+    """Enclose the derivative and the barrier on [i/8,(i+4)/8]."""
+    a, b = Q(i-960, i+960), Q(i+4-960, i+4+960)
+    assert 0 < a < b < Q(54, 100)
+    low = 21429 - 8342*b + a*a*(24354 - 12204*b)
+    high = 21429 - 8342*a + b*b*(24354 - 12204*a)
+    lo = Q(240*64*low, (964+i)**2 * 100000) + Q(3, 2000000)
+    hi = Q(240*64*high, (960+i)**2 * 100000) + Q(3, 2000000)
+    assert 0 < lo < hi
+    assert 0 < envelope(i + 4) < envelope(i) < 1
+    if i < 8*225:
+        assert Q(38, 100000) < lo and hi < Q(51, 100000)
+    else:
+        assert ref(123, i, i)[0] < envelope(i + 4)
+
+
 def check_barrier():
-    # On each half-unit interval, enclose -dA*/dz without using samples.
-    for i in range(8*198, 8*400, 4):
-        a, b = Q(i-960, i+960), Q(i+4-960, i+4+960)
-        assert 0 < a < b < Q(54, 100)
-        low = 21429 - 8342*b + a*a*(24354 - 12204*b)
-        high = 21429 - 8342*a + b*b*(24354 - 12204*a)
-        lo = Q(240*64*low, (964+i)**2 * 100000) + Q(3, 2000000)
-        hi = Q(240*64*high, (960+i)**2 * 100000) + Q(3, 2000000)
-        assert 0 < lo < hi
-        assert 0 < envelope(i + 4) < envelope(i) < 1
-        if i < 8*225:
-            assert Q(38, 100000) < lo and hi < Q(51, 100000)
-        else:
-            assert ref(123, i, i)[0] < envelope(i + 4)
+    pieces = range(1584, 3200, 4)
+    assert (pieces[0], pieces[-1]+4, len(pieces)) == (8*198, 8*400, 404)
+    for i in pieces:
+        check_half_step(i)
     assert phi(Q(198 - 120, 198 + 120)) > Q(8793, 10000)
     assert ref(123, 1800, 1800)[0] < Q(867, 1000)
     print("PASS comparison curve on 404 half-unit intervals, odd cap 123 from 225")

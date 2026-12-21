@@ -14,6 +14,7 @@ import Patterns.ConvWitness
 import Patterns.ConvDownUnit
 import Patterns.ConvPowerRange
 import Patterns.ConvJohnson
+import Patterns.TwoIntervals
 import Patterns.WeightedThreeRows
 import Patterns.WeightedMixtures
 import Patterns.SwitchStable
