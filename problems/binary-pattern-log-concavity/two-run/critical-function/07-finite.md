@@ -2,6 +2,8 @@
 
 2026-12-21 · [进展总览](07-overview.md) · [固定截断归约](07-structure.md) · [恢复点的代数极限](07-fixed-limit.md) · [Lean 中的逻辑推论](../../Lean/Patterns/TwoIntervals.lean)
 
+**后续进展。** [实际格点上的双区间定理](08-axis.md)已把“至多两段”的起点推进到 $P\ge381289$，对 $K$ 没有上限。本文固定 $K$ 的证明还定位了充分大 $P$ 下的取等模式，供[恢复点的代数极限](07-fixed-limit.md)使用。
+
 ## 1　定理
 
 沿用[四方向模型](03-window-full.md)。$P,K$ 是正整数，最短额外模式长为 $P+2$，最低分数为 $K$。设 $j$ 是首个不小于 $K$ 的奇数，$\Lambda=z/P^2$。以 $D_K(\Lambda)=D(P,z,K)$ 记[固定列参照](07-window.md)，以 $\Gamma_{P,K}(z)$ 记所有允许的有限中心下确界。记

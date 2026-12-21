@@ -37,7 +37,9 @@ SUITES = {
                   "check_two_entry_local check_two_entry_band check_two_value two_limit two_modular",
     "two-finite": "two_structure two_derivative two_derivative_middle two_short "
                   "two_structure_integral two_structure_negative",
-    "two-cross": "two_derivative_cross",
+    "two-axis": "mid_finite mid_finite_low mid_finite_tail long_lattice short_finite "
+                "two_structure_lattice two_structure_lattice_negative two_structure_tail",
+    "two-cross": "two_derivative_cross mid_finite_cross mid_finite_tail_cross",
     "two-grid": "check_two_grid check_two_tail check_two_entry_grid",
     "single": "single_low check_single_high check_single_local single_witness single_order check_single_value",
     "single-grid": "check_single_grid",
@@ -60,7 +62,8 @@ ACCEL = {"range131", "direct131", "range354", "gap354", "direct354", "p4direct",
 PARALLEL = ACCEL | {"window_upper", "check_window_tail", "check_column_grid", "check_column_high", "check_medium_grid", "check_medium_high", "check_discrete_grid", "check_discrete_high", "smooth131", "order354", "p4order", "nontie", "order435", "order841"}
 
 REQUIRE_FLINT = set(SUITES["slope"].split()) | {"tie_convergents", *SUITES["two-cross"].split()}
-PARALLEL |= {"two_structure_integral", "two_structure_negative"}
+PARALLEL |= {"two_structure_integral", "two_structure_negative",
+             "two_structure_lattice", "two_structure_lattice_negative"}
 PARALLEL |= {"recovery_low","check_recovery_band","check_recovery_high","check_recovery_grid","check_recovery_finite"}
 PARALLEL |= {"check_two_local", "check_two_band", "check_two_entry_band", "check_two_value",
              *SUITES["two-grid"].split()}
@@ -71,7 +74,8 @@ PARALLEL |= {name for suite in ("window-high", "window-grid", "window-direct", "
              for name in SUITES[suite].split()}
 
 def check(name):
-    script = ROOT / (name + ".py")
+    entry = "two_structure_lattice" if name == "two_structure_lattice_negative" else name
+    script = ROOT / (entry + ".py")
     dest = ROOT / "verification" / (name + ".txt")
     now = monotonic()
     print("RUN", name, flush=True)
@@ -86,6 +90,10 @@ def check(name):
     command = [executable, "-B", *flags, "-X", "utf8", str(script)]
     if name in PARALLEL:
         command.append(str(args.processes))
+    if name == "two_structure_lattice_negative":
+        command.append("negative")
+    elif name == "mid_finite_tail_cross":
+        command.append("--arb")
     temp = dest.with_suffix(".running")
     with temp.open("w", encoding="utf-8") as log:
         res = run(command, cwd=ROOT, env=env, stdout=log, stderr=STDOUT)

@@ -1,0 +1,36 @@
+PASS rational bounds, half weight, strip, truncation and pairing
+PASS lattice constants, moment and boundary bounds
+NEGATIVE 8 9 leaves 136 attempts 218 skip 136 margin 0.000363616781
+NEGATIVE 9 10 leaves 926 attempts 1568 skip 253 margin 1.09917739e-05
+NEGATIVE 10 11 leaves 2930 attempts 5388 skip 413 margin 7.1823927e-05
+NEGATIVE 11 12 leaves 5668 attempts 11228 skip 225 margin 7.39126734e-07
+NEGATIVE 12 13 leaves 5278 attempts 10257 skip 145 margin 9.38093176e-06
+NEGATIVE 13 14 leaves 4962 attempts 9557 skip 160 margin 1.23774121e-05
+NEGATIVE 14 15 leaves 5404 attempts 10500 skip 310 margin 2.13297483e-06
+NEGATIVE 15 16 leaves 6787 attempts 13079 skip 161 margin 4.15502139e-06
+NEGATIVE 16 17 leaves 6881 attempts 13455 skip 33 margin 3.44480209e-06
+NEGATIVE 17 18 leaves 6441 attempts 12574 skip 52 margin 1.42387029e-06
+NEGATIVE 18 19 leaves 6255 attempts 12207 skip 55 margin 1.11722431e-05
+NEGATIVE 19 20 leaves 6242 attempts 12190 skip 60 margin 1.73233755e-06
+NEGATIVE 20 21 leaves 6645 attempts 13054 skip 113 margin 7.59042029e-06
+NEGATIVE 21 22 leaves 6874 attempts 13583 skip 169 margin 2.71031596e-06
+NEGATIVE 22 23 leaves 7293 attempts 14442 skip 166 margin 1.10135741e-06
+NEGATIVE 23 24 leaves 9547 attempts 18962 skip 163 margin 3.03206474e-06
+NEGATIVE 24 25 leaves 12939 attempts 25850 skip 239 margin 1.72356373e-07
+NEGATIVE 25 26 leaves 12177 attempts 24604 skip 488 margin 2.97789789e-06
+NEGATIVE 26 27 leaves 7919 attempts 16034 skip 406 margin 4.83643078e-07
+NEGATIVE 27 28 leaves 5120 attempts 10392 skip 326 margin 2.78110207e-06
+NEGATIVE 28 29 leaves 3759 attempts 7632 skip 261 margin 2.56041435e-06
+NEGATIVE 29 30 leaves 3169 attempts 6403 skip 195 margin 6.48096191e-06
+NEGATIVE 30 31 leaves 2425 attempts 4976 skip 188 margin 1.1881312e-06
+NEGATIVE 31 32 leaves 1850 attempts 3829 skip 187 margin 2.02443848e-05
+NEGATIVE 32 36 leaves 6912 attempts 15020 skip 1283 margin 1.12166706e-06
+NEGATIVE 36 40 leaves 3524 attempts 8679 skip 1686 margin 1.21774866e-05
+NEGATIVE 40 44 leaves 1712 attempts 5255 skip 1886 margin 4.04262679e-05
+NEGATIVE 44 48 leaves 1552 attempts 5453 skip 2404 margin 4.63654617e-06
+NEGATIVE 48 52 leaves 1573 attempts 6011 skip 2920 margin 1.46656785e-06
+NEGATIVE 52 56 leaves 1624 attempts 6213 skip 3020 margin 1.66158433e-06
+NEGATIVE 56 60 leaves 1498 attempts 5567 skip 2626 margin 3.09739718e-06
+NEGATIVE 60 64 leaves 1285 attempts 4485 skip 1970 margin 4.88206386e-06
+NEGATIVE lattice 8..64, panels 32 leaves 157307
+PASS all lattice centers G > 0.08 without a neighboring-length hypothesis

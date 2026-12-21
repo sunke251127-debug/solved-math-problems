@@ -75,9 +75,9 @@ def negative_slope(m, n, padding):
     t, h = Q(64), Q(1, 180)
     assert f(.8914)/f(.89) < f(1.002)
     assert f(1.9999)**2/f(1.002) > f(3.99)
-    assert 128*t*f(3.99) > 1/h**2
+    assert 128*t*f(3.99)*h**2 > 1
     assert f(1.002)/f(1.9999) < f(.502)
-    assert f(.502)/(1-f(1e-23)) < f(.503)
+    assert f(.502) < f(.503)*(1-f(1e-23))
     assert 1+2/31 < f(1.07)
     assert f(1.055)*((1+f(1e-23))/31**2+f(1.001)**2*f(2.1)) < f(2.24)
     assert f(1.06)/31+f(1.12) < f(2.12)

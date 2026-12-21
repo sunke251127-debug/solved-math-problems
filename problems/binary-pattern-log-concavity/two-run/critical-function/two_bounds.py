@@ -25,13 +25,14 @@ def check_half_step(i):
         assert Q(38, 100000) < lo and hi < Q(51, 100000)
     else:
         assert ref(123, i, i)[0] < envelope(i + 4)
+    return lo
 
 
 def check_barrier():
     pieces = range(1584, 3200, 4)
     assert (pieces[0], pieces[-1]+4, len(pieces)) == (8*198, 8*400, 404)
-    for i in pieces:
-        check_half_step(i)
+    lower_bounds = [check_half_step(i) for i in pieces]
+    assert len(lower_bounds) == 404 and min(lower_bounds) > 0
     assert phi(Q(198 - 120, 198 + 120)) > Q(8793, 10000)
     assert ref(123, 1800, 1800)[0] < Q(867, 1000)
     print("PASS comparison curve on 404 half-unit intervals, odd cap 123 from 225")

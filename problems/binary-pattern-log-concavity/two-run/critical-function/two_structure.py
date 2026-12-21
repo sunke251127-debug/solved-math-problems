@@ -63,8 +63,8 @@ def reference_check():
 
     P, h = 381289, Q(13173, 1000)
     exp_lo, exp_hi = exp_bounds(h)
-    best = Q(0)
-    for i in range(32):
+
+    def piece(i):
         v0, v1 = Q(i, 32*P), Q(i+1, 32*P)
         x0, x1 = 1-h*v1, 1-h*v0
         r0 = (1-h*h*v1/(2*x0))/exp_hi
@@ -79,7 +79,10 @@ def reference_check():
         assert x0-h*h*y1 > 0 and b1 > b0 > 0 and a0 > 0
         mu = 1+a1+b1*(1-emin)
         var = x0+emin*(x0-h*h*y1)+b0**2*emax*(1-emax**2)
-        best = max(best, mu**2/var)
+        assert var > 0
+        return mu**2/var
+
+    best = max(piece(i) for i in range(32))
     assert best < Q("0.891375")
     assert exp_bounds(Q("4.22"))[1] < Q("68.1")
     assert 4*118**2 > Q("68.1")**2*(Q("0.1086")*118-Q("0.8914"))

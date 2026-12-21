@@ -1,0 +1,4 @@
+PASS tilt in (.35,4.04), marked-row coefficient < 7.55/p
+PASS Fourier moments, discarded tails < 1e-60 H/s^2
+PASS second and third derivative errors < .20 H/s and .36 H/s^(3/2)
+PASS smooth kernel loss < 12 H/s, prefix loss < 22 t exp(t/2)/(sp), margin > .032 t/s
