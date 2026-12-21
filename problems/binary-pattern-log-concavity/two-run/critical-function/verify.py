@@ -42,6 +42,7 @@ SUITES = {
     "two-bridge": "mid_finite_small mid_finite_pair_low mid_finite_tail_low short_scale "
                   "long_scale axis_bridge two_structure_09_bounds two_structure_09",
     "two-scale": "axis_scale uniform_ceiling two_structure_10_bounds two_structure_10",
+    "two-ceiling": "uniform_ceiling compact_bound uniform_high high_small",
     "two-small": "two_search_check two_search_flat two_search_ulc two_search_score "
                  "two_search_transport two_search_growth two_search_third two_search_inner two_inventory",
     "two-small-grid": "two_search two_search_more two_search_seven two_search_bridge "

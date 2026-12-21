@@ -66,6 +66,7 @@ def compare_short_reports():
              "two_short", "two_structure", "two_derivative", "two_derivative_middle",
              "long_lattice", "short_finite", "two_structure_tail", "mid_finite",
              "mid_finite_low", "mid_finite_tail", "short_scale", "long_scale",
+             "compact_bound", "uniform_high", "high_small",
              "uniform_ceiling", "axis_scale",
              "axis_bridge", "mid_finite_pair_low", "mid_finite_tail_low",
              "two_inventory", "two_search_check", "two_search_ulc", "two_search_flat")

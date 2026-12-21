@@ -2,6 +2,8 @@
 
 2026-12-21 · [四方向模型](03-window-full.md) · [定性的大截断定理](03-return-fixed.md) · [双向延续](10-axis.md) · [整数与有理核验](uniform_ceiling.py) · [记录](verification/uniform_ceiling.txt)
 
+**后续改进。** [统一截断](13-axis.md)已将两段上界降至 $K\ge10^{18}$。[无恢复条件](13-uniform.md)按 $P$ 给出更小的无恢复截断。这里保留早期推导和所需的密度、长串估计。
+
 ## 1　结论
 
 令 $E(P,K)$ 表示[固定列极限公式](09-axis.md)在全体非负权重上成立的集合。$P,K$ 都为正整数。

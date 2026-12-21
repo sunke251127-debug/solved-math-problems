@@ -1,0 +1,2 @@
+PASS P=1..54, 10^18 <= M(P) < 2*10^49, low-weight slope and long-word bounds
+PASS 54 density witnesses, each below the high-weight comparison by more than 1/500
