@@ -48,7 +48,7 @@ def disk():
     assert f(1.4)/6 < f(.24)
     assert f(.53)*f(.385)+2/t < f(.25)
     assert 2*f(1.02) + f(1.055)*f(.385)*(1+tiny) < 3
-    assert 4*(1-f(.53)/2)/(1+f(1.02))**2 > Q(2, 3)
+    assert 4*(1-f(.53)/2) > Q(2, 3)*(1+f(1.02))**2
     assert 1+f(1.02)*(1+tiny) < f(1.02)*f(1.9999)
     # The linear combination 1+1.02e + 0.53 t f plus tiny errors is <=1.10 V.
     assert f(.53)*t < f(1.10)*(t/2-1)**2

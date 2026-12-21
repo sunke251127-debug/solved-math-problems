@@ -74,8 +74,7 @@ PARALLEL |= {name for suite in ("window-high", "window-grid", "window-direct", "
              for name in SUITES[suite].split()}
 
 def check(name):
-    entry = "two_structure_lattice" if name == "two_structure_lattice_negative" else name
-    script = ROOT / (entry + ".py")
+    script = ROOT / (name + ".py")
     dest = ROOT / "verification" / (name + ".txt")
     now = monotonic()
     print("RUN", name, flush=True)
@@ -90,9 +89,7 @@ def check(name):
     command = [executable, "-B", *flags, "-X", "utf8", str(script)]
     if name in PARALLEL:
         command.append(str(args.processes))
-    if name == "two_structure_lattice_negative":
-        command.append("negative")
-    elif name == "mid_finite_tail_cross":
+    if name == "mid_finite_tail_cross":
         command.append("--arb")
     temp = dest.with_suffix(".running")
     with temp.open("w", encoding="utf-8") as log:

@@ -14,13 +14,13 @@ def small(t, h, upper, decay):
     gt = 1+h/2+h*h/12
     zeta = 1/expl(t)
     eta = t*t*zeta/(1-zeta)**2
-    assert 2*gt+100*r*r*t*eta/beta**2 < upper
+    assert beta > 0 and 100*r*r*t*eta < (upper-2*gt)*beta**2
     assert 2-eta-h/R > f(1.998)
     assert (1-Q(4, 10000))*(2-5/R)/upper > decay
     assert upper/t < Q(1, 30)
     assert (2+3/R)*h/f(1.998) < f(.11)
     assert 2-2*upper/t-3/R > f(1.9)
-    ratio = (1+4/(f(1.9)*R))/(1-Q(4, 10000))
+    ratio = (1+4/(f(1.9)*R))*Q(10000, 9996)
     assert ratio**4*(upper/(2-2/R))**2 < f(1.5)
     assert ratio**2 < f(1.5)
     assert 2*upper/(2*R-5) < 1
@@ -30,13 +30,13 @@ def small(t, h, upper, decay):
     assert 14*f(5.2)**2/2+2 < 192
     a = 150*r**3*t*t/expl(t*decay)
     assert a < f(2.46)
-    assert 192*a*(1+a)*t*t/(f(1.998)**2*r) < f(.101)
+    assert 192*a*(1+a)*t*t < f(.101)*f(1.998)**2*r
     assert f(1.04)*2*(2+1/R)*h/f(1.998)*a < f(.053)
     assert f(2.08)*a*(1+a)*t/(f(1.998)*r) < f(.0001)
     assert r*r/expl(t*decay) < f(1e-10)
     assert (1+f(.101)/R)/(1-f(.054)/R) < 1+f(.156)/R
     assert (1+f(.156)/R)**2 < 1+f(.32)/R
-    assert (8-2/R)/(2+3/R)**2 > f(1.9)
+    assert 8-2/R > f(1.9)*(2+3/R)**2
     print("PASS short rows, left boundary", t, "H <=", h, "ratio excess < .32/r")
 
 
@@ -48,7 +48,7 @@ def analytic():
     assert 1+Q(1, 20)+Q(1, 1200) < f(1.051)
     assert f(1.051)+T/2 < f(.52)*T
     assert 1-Q(1, 100)/12 > f(.999)
-    assert (1-Q(1, 32))/(1+Q(1, 128)**2) > f(.968)
+    assert Q(31, 32) > f(.968)*(1+Q(1, 128)**2)
     assert f(.968)*f(1.02)**2 > 1 and f(.968)**3*f(1.055)**2 > 1
     assert Q(2, 1)/f(.968) < f(2.1)
     assert 1+(Q(1, 128)+tiny)/b < f(1.001)
@@ -59,7 +59,7 @@ def analytic():
     assert f(1.051)*f(1.02) < f(1.11)*f(.999)
     assert f(.53)*T < f(1.11)*b*b
     assert (f(.1)/f(.95))/(1-tiny) < f(.106)
-    assert 1/(2*f(.968))**2 < f(.27)
+    assert 1 < f(.27)*(2*f(.968))**2
     assert 1 < 4*f(.968)**3*f(.53)**2
     assert f(.53)*(f(.385)+f(.106)) + 2*f(1.051)/T < f(.31)
     assert f(1.051)*f(.106) < f(.112)
@@ -68,7 +68,7 @@ def analytic():
 
 
 def tails():
-    assert Q(4, 1)/f(3.142)**2*f(.999) > f(.4)
+    assert 4*f(.999) > f(.4)*f(3.142)**2
     r = 64*T**3
     assert expl(64*T/240) > r
     assert (Q(1, 21)-Q(8, 240))*64*T > 50
