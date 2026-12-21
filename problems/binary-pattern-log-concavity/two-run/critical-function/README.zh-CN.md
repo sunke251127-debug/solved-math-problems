@@ -46,6 +46,8 @@ $$
 
 **[$P\ge55$ 的全部截断](16-axis.md)。** 对中间段 $88\le K\le277$，[分界表](two_curve_cuts.txt)给出 $P<B(K)$ 时一段、$P\ge B(K)$ 时两段。有限取等只发生在有界失效区间的两端。对 $2\le P\le54$，[实际 $p\ge55$ 的子族](16-offset.md)与原参照的比较也有精确的奇偶分界。证明使用[一致逼近](16-model.md)和[曲率界](16-curve.md)。用 C++17 编译器复核 two-curve 组。
 
+**[起点 25 至 54 的全部截断](22-axis.md)。** 对 $25\le P\le54$，成立集为 $[0,W]\cap E_+$。若 $K<10^{18}$，[奇偶分界](verification/two_saddle.txt)以下恰有一段，从分界起恰有两段正长度区间。用 two-inner 和 two-outer 复核[同列比较](21-compare.md)、[格点求积](22-integral.md)和[无界段](22-tail.md)。
+
 **[固定权重和得分的比较](21-compare.md)。** 在 $34\le p\le54,\ k\ge192,\ 1\,150\,000\le z\le20\,000\,000,\ .81\le e\le.965$，同方向总有 $p'=55$ 的整数串长给出更小间隙。用 two-inner 组复核[多项式和网格](verification/two_inner.txt)。
 
 **[实际参数为二的全部串](20-double.md)。** 在 $P=2,\ 22\le K<10^{18}$，实际 $p=2$ 子族单独给出一段，恰在 $j\ge59$ 时端点有有限取等。用 two-double 组复核[支撑与积分计算](verification/two_double.txt)。

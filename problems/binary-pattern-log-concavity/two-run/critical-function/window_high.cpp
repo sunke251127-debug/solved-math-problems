@@ -415,6 +415,14 @@ static double level(Param& p,SmallArc& arc,I lead,I s,I& detail){
 #endif
     const I q=sq(s)/lowr,scale=s/rt(lowr);
     int rmin=max(lowr,int(min(1e9,(1/I(q.h)).l)));
+#ifdef OUTER_BAND
+    const Node* rule=Q512;
+    const int parts=largeH?8:(p.t.h<=22?0:(p.t.h<=40?1:2));
+    const int N=parts?512*parts:256;
+    const bool smallE=false;
+    const double end=largeH?24:12;
+    I loss=.000008;
+#else
     const Node* rule=largeH?Q848:Q512;
 #ifdef RECOVERY_HIGH
     const int parts=p.t.h<=22?0:(p.t.h<=40?1:(p.t.h<=80?2:4));
@@ -424,8 +432,9 @@ static double level(Param& p,SmallArc& arc,I lead,I s,I& detail){
     const int N=largeH?424:256;
 #endif
     const double end=largeH?20:12;
-    I tot[3]={};
     I loss=largeH?I(.10):I(bridge?.00004:.000008);
+#endif
+    I tot[3]={};
     I shift=1.75+extend_hi(3*p.H,1.25);
     I info=0;
     for(int idx=0;idx<N;++idx){
@@ -433,8 +442,9 @@ static double level(Param& p,SmallArc& arc,I lead,I s,I& detail){
 #ifdef RECOVERY_HIGH
         const Node &u1=rule[idx%256];
         const int j1=idx/512;
-        I v=parts?(6./parts)*(I(2*j1+1)+(idx%512<256?-u1.x:u1.x)):12*u1.x;
-        I step=(parts?6./parts:12)*u1.w;
+        const double halfstep=parts?(end/2)/parts:end;
+        I v=parts?halfstep*(I(2*j1+1)+(idx%512<256?-u1.x:u1.x)):12*u1.x;
+        I step=halfstep*u1.w;
 #else
         I v=end*rule[idx].x,step=end*rule[idx].w;
 #endif
@@ -498,14 +508,22 @@ static double level(Param& p,SmallArc& arc,I lead,I s,I& detail){
 #endif
                 sec=penalty(sn,factor*expneg((1-q)*x*p0),rmin);
             }
-            I u=expneg(x*d.P),psi=shift+x*d.F,ang=y*psi;
+            I u=expneg(x*d.P);
+#ifndef UNSHIFTED
+            I psi=shift+x*d.F,ang=y*psi;
             Trig t=trig(ang);
             I co=meet(t.e,1-sq(ang)*t.c);
+#endif
             I Lpart=hull(u,g)*sq(x)*d.L*P0;
             for(int m=0;m<3;++m){
+#ifdef UNSHIFTED
+                I psi=I(m)+x*d.F,ang=y*psi;
+                Trig t=trig(ang);
+                I co=meet(t.e,1-sq(ang)*t.c);
+#endif
                 auto A=d.a[m];
 #ifdef SINGLE_WEIGHT
-#ifdef RECOVERY_HIGH
+#if defined(RECOVERY_HIGH) && !defined(OUTER_BAND)
                 I e=0;
 #else
                 I e=m==0?I(-38)/100:I(0);
@@ -540,7 +558,11 @@ static double test(Box& box,int div){
 #endif
     if(a.l<=0)return -1;
     I lead=I(1.25331413,1.25331415)*a/(2*p.V*rt(p.V));
+#ifdef OUTER_BAND
+    if(lead.l<.000008)return -1;
+#else
     if(lead.l<(largeH?.10:bridge?.00004:.000008))return -1;
+#endif
     auto group=[&](int mode,int split){
     div=split;
     if(mode==1)p.drift=p.driftmax;
