@@ -219,6 +219,10 @@ struct Knot{
         D V0=-p.B*h;
         Z vv=u*Tn+Z(0,V0); // U - 1
         vv.x=rebox(vv.x,I(-2,0));
+#ifdef GREATER_T
+        vv.y=rebox(vv.y,sym((a.x*h).h));
+        if(q.l>1e-10)vv.y=rebox(vv.y,sym((1/I(q.l)).h));
+#endif
         I cn[15];cn[0]=1;cn[1]=-e2;
         for(int i=1;i<14;i++)cn[i+1]=-e2*((2*i+1)*cn[i]+i*cn[i-1])/(i+1);
         Z P1,P2;
@@ -238,7 +242,16 @@ struct Knot{
         Z Cr=cn[1]*Tn+r2*P1;
         C=Z(1,cn[1]*V0)+u*Cr;
         Zc=Tn+r2*(Z(cn[1]/2,0)+vv*P2);
+#ifdef GREATER_T
+        Zc.x=rebox(Zc.x,I((-I(.53)*sqr0(a.x*h)).l,0));
+        if(u.l>1e-12)Zc.x=rebox(Zc.x,I((-I(2.007)/u.l).l,0));
+#endif
         raw=Z(0,V0)+u*Zc; // delta/e
+#ifdef GREATER_T
+        raw.x=rebox(raw.x,I(-2.007,0));
+        raw.y=rebox(raw.y,sym((1.02*a.x*h).h));
+        if(q.l>1e-10)raw.y=rebox(raw.y,sym((I(1.02)/q.l).h));
+#endif
         // W=(1-U C)/2 = D(delta)/e.
         Z W1=D(-.5)*(Tn+Cr+Z(cn[1],0)*r2+vv*r2*P1);
         WWc=Z(0,-(1-e2)*V0/2)+u*W1;

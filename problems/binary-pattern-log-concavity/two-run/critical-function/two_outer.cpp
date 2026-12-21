@@ -37,6 +37,7 @@ static double bound(double z){
     I D=sq(M)/(y.omega+e*y.W+sq(y.b)*e*(1-sq(e)));
     return min(1.,D.h);
 }
+#ifndef SMALL_MODES
 static int mode=0;
 static int extra=0;
 static double call(int a,int b,I t,I e,int div=-1){
@@ -101,3 +102,4 @@ int main(int argc,char**argv){
        std::cout<<"PASS "<<a<<" "<<b<<" t "<<i<<" mode "<<mode<<" leaves "<<pass<<" calls "<<calls<<" skip "<<skip<<" nodes "<<nodes<<" margin "<<worst<<std::endl;
    }
 }
+#endif

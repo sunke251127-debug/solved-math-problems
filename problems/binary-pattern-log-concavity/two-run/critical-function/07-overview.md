@@ -18,6 +18,7 @@ $$
 
 | 参数 | $E(P,K)$ 或指定范围内的交集 | 依据 |
 |---|---|---|
+| 表外 $2\le P\le24,\ K<10^{18}$ | 一段与 $E_+$ 相交后，只剩 $3\le p\le24,\ k\ge192,\ H>2$ 的短串需要检查 | [分解](23-belt.md) · [双根](23-wide.md) · [权重界](verification/two_belt_weight.txt) |
 | $25\le P\le54$，任意 $K$ | $[0,W]\cap E_+$。当 $K<10^{18}$ 时，奇偶分界以下一段，从分界起两段且均有正长度 | [全轴定理](22-axis.md) · [分界表](verification/two_saddle.txt) · [积分](22-integral.md) · [尾部](22-tail.md) |
 | $P\ge55$，任意 $K$ | 至多两段。$88\le K\le277$ 时，$P<B(K)$ 一段，$P\ge B(K)$ 两段 | [全轴定理](16-axis.md) · [分界表](two_curve_cuts.txt) · [曲率](16-curve.md) |
 | $2\le P\le54$，只比较 $p\ge55$ 的子族 | 分奇偶，从表列截断起失效集为一个有界开区间。较低截断在 $[0,W]$ 上全都严格 | [子族定理](16-offset.md) · [记录](verification/two_saddle.txt) |

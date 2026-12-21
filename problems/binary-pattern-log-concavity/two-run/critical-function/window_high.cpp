@@ -397,6 +397,9 @@ static I basic(I x,I q,Param& p,I& u,I& damp){
     u=c/(2+c*a);
     I p0=u+p.e*g/(2*one);
     I h=extend_lo(1-sq(p.b)*a/6,0);
+#ifdef SMALL_MODES
+    if((p.b*y).h<3.14&&p.b.l>0)h=extend_lo(h,trig((p.b*y).h).s.l);
+#endif
     I b=extend_lo(h*h*sq(p.b),0);
     double t=b.l>0?rt(b).l:0;
     damp=p0+p.f*sq(extend_lo(t-p.W*y/2,0))/2;
@@ -419,7 +422,11 @@ static double level(Param& p,SmallArc& arc,I lead,I s,I& detail){
     const Node* rule=Q512;
     const int parts=largeH?8:(p.t.h<=22?0:(p.t.h<=40?1:2));
     const int N=parts?512*parts:256;
+#ifdef SMALL_MODES
+    const bool smallE=p.e.h<=.004;
+#else
     const bool smallE=false;
+#endif
     const double end=largeH?24:12;
     I loss=.000008;
 #else
@@ -461,6 +468,12 @@ static double level(Param& p,SmallArc& arc,I lead,I s,I& detail){
         I fail=I(250000)*(1+x)*decay;
 #endif
         if(q.l>0)fail=meet(I(0,fail.h),I(0,(I(4.1)*decay/q).h));
+#ifdef SMALL_MODES
+        if(q.l>1e-12&&p.e.h>.3&&fail.h>1e-13){
+            I adj=expneg(x*(1-2*q)*damp);
+            fail=meet(I(0,fail.h),I(0,(I(4.1)*adj/sq(q)).h));
+        }
+#endif
         I g0=1-sq(p.t*y)/8;
         if(!p.far&&g0.l>.04){
             I adj=expneg(x*(1-q)*damp)/(g0*rt(g0));
@@ -503,7 +516,11 @@ static double level(Param& p,SmallArc& arc,I lead,I s,I& detail){
                 d.P.l=max(d.P.l,damp.l);check(d.P.h>=d.P.l);
                 I p0=u0;
 #ifdef RECOVERY_HIGH
+#ifdef SMALL_MODES
+                if(smallE)sec=I(0,1e-8);
+#else
                 if(smallE)sec=I(0,1e-17);
+#endif
                 else
 #endif
                 sec=penalty(sn,factor*expneg((1-q)*x*p0),rmin);
