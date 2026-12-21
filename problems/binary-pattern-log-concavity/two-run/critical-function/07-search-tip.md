@@ -2,6 +2,8 @@
 
 [四方向和记号](07-search.md) · [整数证明程序](two_search_tip.py) · [记录](verification/two_search_tip.txt) · [独立端点核验](two_search_tip_check.py) · [小参数总表](07-small.md)
 
+[任意截断的全轴证明](15-axis.md)已经补上 $K>351$ 时所有更长模式的比较。本文保留独立使用的前三个实际模式引理。
+
 ## 1　结论
 
 取 $P=1$，$j$ 为不小于 $K$ 的首个奇数，$m=j+1$。以原权重 $z$ 定义

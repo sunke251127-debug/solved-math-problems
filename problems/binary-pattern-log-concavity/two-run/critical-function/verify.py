@@ -46,6 +46,7 @@ SUITES = {
     "two-small": "two_search_check two_search_flat two_search_ulc two_search_score "
                  "two_search_transport two_search_growth two_search_third two_search_inner two_search_band two_search_tip_check two_inventory",
     "two-small-edge": "two_search_five two_search_six two_search_tip",
+    "two-tip": "axis_tip two_tip_poly two_tip_body two_tip_edge",
     "two-small-grid": "two_search two_search_more two_search_seven two_search_bridge "
                       "two_search_mid two_search_low two_search_fill",
     "two-cross": "two_derivative_cross mid_finite_cross mid_finite_tail_cross",
@@ -71,7 +72,7 @@ ACCEL = {"range131", "direct131", "range354", "gap354", "direct354", "p4direct",
 PARALLEL = ACCEL | {"window_upper", "check_window_tail", "check_column_grid", "check_column_high", "check_medium_grid", "check_medium_high", "check_discrete_grid", "check_discrete_high", "smooth131", "order354", "p4order", "nontie", "order435", "order841"}
 
 FORKED = set(SUITES["two-small-grid"].split())
-EDGE = set(SUITES["two-small-edge"].split())
+EDGE = set(SUITES["two-small-edge"].split()) | {"two_tip_poly"}
 REQUIRE_FLINT = FORKED | EDGE | set(SUITES["slope"].split()) | {"tie_convergents", *SUITES["two-cross"].split()}
 PARALLEL |= {"two_structure_integral", "two_structure_negative",
              "two_structure_lattice", "two_structure_lattice_negative"}
@@ -104,7 +105,7 @@ def check(name):
         command.extend(["--jobs",str(min(3,args.processes))])
     if name in (FORKED | EDGE) and args.flint_dir is not None:
         command.extend(["--flint-dir", str(args.flint_dir.resolve())])
-    if name in {"two_structure_09", "two_structure_10"}:
+    if name in {"two_structure_09", "two_structure_10", "two_tip_body", "two_tip_edge"}:
         command.append(str(min(4, args.processes)))
     if name == "mid_finite_tail_cross":
         command.append("--arb")

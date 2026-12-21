@@ -22,6 +22,7 @@ $$
 | $P\ge55,\ K\ge278$ | 至多两段，$U<514P^2$，若有恢复则 $V>782P^2$ | [十二组密度区间](10-axis.md) · [相邻整数的斜率](10-integral.md) |
 | $55\le P\le86$ 的表列 804 对 | $[0,W]$，在 $W$ 右侧最优长度无穷次切换 | [定理 B](10-axis.md) · [有理数复核](axis_scale.py) |
 | $P\ge250,\ K\ge124$ | $[0,U]$，若有第二段则为 $[V,W]$ 或 $[V,\infty)$，$U<118P^2,\ V>185P^2$ | [双向延续](09-axis.md) · [斜率证书](09-integral.md) |
+| $P=1$，所有 $K$ | 恰有一段。$K=1$ 全轴成立，$2\le K\le9$ 在长串根终止，$K\ge10$ 由有限串终止 | [全轴证明](15-axis.md) · [短串边缘](15-edge.md) |
 | $1\le P\le19$ 中[表列 711 对](07-small.md) | 19 对全轴，369 对由有限串终止，323 对由长串根终止 | [端点表](verification/two_inventory.txt) · [查询程序](two_inventory.py) |
 | 固定任意 $K$，$P\ge P_0(K)$ | $K\le87$ 永远成立，$K\ge88$ 恰有两段 | [有限例外定理](07-finite.md) · [代数极限](07-fixed-limit.md) |
 | $P\ge381289,\ K\le87$ | $[0,\infty)$ | [原全轴证明](03-recovery.md) |
@@ -54,7 +55,7 @@ $$
 
 原来的[固定截断论证](07-finite.md)先固定 $K$，把大 $P$ 的整个恢复窗口归约成有限列表。[连续极限的比较](07-finite.md)给出一个统一的穿越方向。在安全权重有候选取等时，所有取等者的差在右侧都变正，其余有限个候选由连续性保持正。因此一旦恢复就不再失效，连孤立安全点也排除了。这个论证只约束处于全局参照值上的候选，允许它们在失效区内部反复切换。
 
-现在可用[统一截断](13-axis.md)把余下的参数限制在三个有限范围内。$P\le54$ 时只需考虑 $K<10^{18}$，$55\le P\le249$ 时只需 $K\le277$，$250\le P\le381288$ 时只需 $K\le123$。其中一部分已经由表中更细的范围覆盖。已有的[单对参数算法](03-all-axis.md)保证各对可以逐一判定。
+现在可用[统一截断](13-axis.md)把余下的参数限制在三个有限范围内。扣除[三位起点的全部截断](15-axis.md)后，$2\le P\le54$ 时只需考虑 $K<10^{18}$，$55\le P\le249$ 时只需 $K\le277$，$250\le P\le381288$ 时只需 $K\le123$。其中一部分已经由表中更细的范围覆盖。已有的[单对参数算法](03-all-axis.md)保证各对可以逐一判定。
 
 [一般恢复点](07-fixed-limit.md)的归一化极限由一个有限实代数判据唯一确定。首个格距修正由连续接触位置的最大修正决定，允许多个候选。这个算法没有假定每个 $K$ 都是方向 I 的第 $K$ 列取胜。
 
@@ -90,6 +91,7 @@ python -B -E -S verify.py --jobs 1 --processes 4 two-finite two-axis two-bridge 
 python -B -E -S verify.py two-cross
 python -B -E -S two_inventory.py 5 24
 python -B -E -S verify.py two-small
+python -B -E -S -X utf8 verify.py --processes 3 --flint-dir PATH two-tip
 ~~~
 
-第一条只用标准库。余下命令重新生成报告，前三条重算命令含 C++ 区间检验，最后一组是使用 python-flint 的可选交叉核验，环境见[复算说明](README.zh-CN.md)。[Lean 模块](../../Lean/Patterns/TwoIntervals.lean)证明穿越判据和量词合并。解析估计与区间证书尚未形式化。项目由人和 AI 协作研究，文献核查范围与独立性判断见[查新记录](07-literature.md)。
+第一条只用标准库。余下命令重新生成报告，前三条重算命令含 C++ 区间检验，two-cross 和 two-tip 使用 python-flint，PATH 指包含该包的目录。环境见[复算说明](README.zh-CN.md)。[Lean 模块](../../Lean/Patterns/TwoIntervals.lean)证明穿越判据和量词合并。解析估计与区间证书尚未形式化。项目由人和 AI 协作研究，文献核查范围与独立性判断见[查新记录](07-literature.md)。

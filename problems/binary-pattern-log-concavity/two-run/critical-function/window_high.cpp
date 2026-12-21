@@ -701,7 +701,7 @@ static void direct(I t,I v,I e,int dep=0){
         direct(t,v,{c,e.h},dep+1);
     }
 }
-#ifndef SINGLE_WEIGHT
+#if !defined(SINGLE_WEIGHT) && !defined(TIP_BODY)
 int main(int argc,char**argv){
     static_assert(std::numeric_limits<double>::is_iec559 && std::numeric_limits<double>::digits==53);
     if(std::fegetround()!=FE_TONEAREST)return 2;
