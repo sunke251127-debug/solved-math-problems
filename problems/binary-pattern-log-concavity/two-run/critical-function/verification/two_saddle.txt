@@ -1,0 +1,105 @@
+PASS 0 rho 1.62 A 5.75 goal 0.25 leaves 12699 tries 22838 min 0.25009188
+PASS 1 rho 6 A 5.75 goal 0.25 leaves 54069 tries 87658 min 0.25000709
+PASS 2 rho 2.05 A 5.75 goal -0.35 leaves 18260 tries 33960 min -0.34999986
+PASS 3 rho 1.06 A 5.75 goal 0.25 leaves 20120 tries 38192 min 0.250005713
+PASS 0 rho 1.17 A 1.7 goal 1.08 leaves 11962 tries 21748 min 1.08012075
+PASS 1 rho 1.17 A 1.7 goal 1.08 leaves 66919 tries 116430 min 1.08001559
+PASS 2 rho 1.17 A 1.7 goal 1.08 leaves 15523 tries 28870 min 1.08005611
+PASS integer coefficient bounds
+PASS panel 0 absolute residuals < 1e-15 2e-6
+PASS panel 1 absolute residuals < 1e-15 2e-6
+PASS panel 2 absolute residuals < 1e-15 2e-6
+PASS panel 3 absolute residuals < 1e-15 2e-6
+PASS panel 4 absolute residuals < 1e-15 2e-6
+PASS panel 5 absolute residuals < 1e-15 2e-6
+PASS panel 6 absolute residuals < 1e-15 2e-6
+PASS panel 7 absolute residuals < 1e-15 2e-6
+PASS panel 8 absolute residuals < 1e-15 2e-6
+PASS panel 9 absolute residuals < 1e-15 2e-6
+PASS panel 10 absolute residuals < 1e-15 2e-6
+PASS panel 11 absolute residuals < 1e-15 2e-6
+PASS panel 12 absolute residuals < 1e-15 2e-6
+PASS panel 13 absolute residuals < 1e-15 2e-6
+PASS panel 14 absolute residuals < 1e-15 2e-6
+PASS panel 15 absolute residuals < 1e-15 2e-6
+PASS panel 16 absolute residuals < 1e-15 2e-6
+PASS panel 17 absolute residuals < 1e-15 2e-6
+PASS panel 18 absolute residuals < 1e-15 2e-6
+PASS panel 19 absolute residuals < 1e-15 2e-6
+PASS panel 20 absolute residuals < 1e-15 2e-6
+PASS panel 21 absolute residuals < 1e-15 2e-6
+PASS panel 22 absolute residuals < 1e-15 2e-6
+PASS panel 23 absolute residuals < 1e-15 2e-6
+PASS panel 24 absolute residuals < 1e-15 2e-6
+PASS panel 25 absolute residuals < 1e-15 2e-6
+PASS panel 26 absolute residuals < 1e-15 2e-6
+PASS panel 27 absolute residuals < 1e-15 2e-6
+PASS panel 28 absolute residuals < 1e-15 2e-6
+PASS panel 29 absolute residuals < 1e-15 2e-6
+PASS 30 x 108 x 460 x 115 nodes, all four directions
+PASS panel 1100 slope 3908 rank 9 Hessian 40243
+PASS panel 1300 slope 2353 rank 7 Hessian 20172
+PASS panel 1375 slope 2127 rank 9 Hessian 18466
+PASS panel 1425 slope 1618 rank 7 Hessian 7077
+PASS panel 1475 slope 482 rank 7 Hessian 2187
+PASS panel 1525 slope 64 rank 5 Hessian 9
+PASS panel 1575 slope 24 rank 4 Hessian 0
+PASS 190 upper endpoints, slopes and negative references
+PASS positive lower margin > 1.2e-6 and cut deficit > 2.2e-7
+PASS all support and rounding tests
+PASS offset rows by class 107 81 106 lower margin > 7e-8
+P first_even first_odd
+2 8646 8647
+3 5592 5593
+4 4102 4103
+5 3224 3225
+6 2648 2649
+7 2240 2241
+8 1938 1939
+9 1706 1707
+10 1522 1523
+11 1372 1373
+12 1248 1249
+13 1144 1145
+14 1054 1055
+15 978 979
+16 912 913
+17 852 853
+18 802 803
+19 754 755
+20 714 715
+21 676 677
+22 642 643
+23 612 613
+24 584 585
+25 558 559
+26 534 535
+27 512 513
+28 492 493
+29 474 475
+30 456 457
+31 440 441
+32 424 425
+33 410 411
+34 398 399
+35 384 385
+36 372 373
+37 362 363
+38 350 353
+39 340 341
+40 332 333
+41 322 323
+42 314 315
+43 306 307
+44 298 299
+45 290 291
+46 284 285
+47 276 277
+48 270 271
+49 264 265
+50 258 259
+51 252 253
+52 248 249
+53 242 243
+54 236 237
+PASS 53 offset thresholds in each parity

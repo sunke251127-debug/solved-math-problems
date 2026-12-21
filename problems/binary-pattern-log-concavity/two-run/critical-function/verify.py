@@ -49,6 +49,7 @@ SUITES = {
     "two-tip": "axis_tip two_tip_poly two_tip_body two_tip_edge",
     "two-middle": "mid_finite_low_t mid_finite_moment mid_finite_34 two_structure_11_bounds "
                   "two_structure_11 two_structure_11_low two_fixed_87 two_fixed_high axis_low",
+    "two-curve": "two_saddle_round two_saddle_limits two_saddle two_focus",
     "two-orthant": "two_orthant",
     "two-small-grid": "two_search two_search_more two_search_seven two_search_bridge "
                       "two_search_mid two_search_low two_search_fill",
@@ -109,7 +110,7 @@ def check(name):
     if name in (FORKED | EDGE) and args.flint_dir is not None:
         command.extend(["--flint-dir", str(args.flint_dir.resolve())])
     if name in {"two_structure_09", "two_structure_10", "two_tip_body", "two_tip_edge",
-                "two_structure_11", "two_structure_11_low", "two_fixed_87", "two_fixed_high"}:
+                "two_structure_11", "two_structure_11_low", "two_fixed_87", "two_fixed_high", "two_saddle", "two_focus"}:
         command.append(str(min(4, args.processes)))
     if name == "mid_finite_tail_cross":
         command.append("--arb")
