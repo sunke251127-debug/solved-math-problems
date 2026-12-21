@@ -35,17 +35,17 @@ int main(int argc,char**argv){
   int first=atoi(argv[2]),last=atoi(argv[3]);
   if(first<0||last>grid[0]||first>=last)return 5;
   std::vector<F> e;
-  for(int i=0;i<grid[3];i++)e.push_back(.875L+.075L*node(i,grid[3]));
+  for(int i=0;i<grid[3];i++)e.push_back(coordE(node(i,grid[3])));
   for(int i=first;i<last;i++){
       auto pg=g.panel(i),pi=auxI.panel(i);
-      F H=.15L*(1+node(i,grid[0]));
+      F H=coordH(node(i,grid[0]));
       F sg=0,si=0,lo=10,hi=0,sm=0;
       int aj=0,ak=0,al=0,ar=0;
       for(int j=0;j<grid[1];j++){
-          F t=13.625L+2.625L*node(j,grid[1]);
+          F t=coordT(node(j,grid[1]));
           for(int k=0;k<grid[2];k++){
               Vec a[grid[3]];V v[grid[3]],b[grid[3]];
-              F q=.107L*node(k,2*grid[2]);
+              F q=coordQ(node(k,2*grid[2]));
               sample(H,t,q,e,a);
               int row=j*grid[2]+k;
               g.last(pg,row,v);auxI.last(pi,row,b);

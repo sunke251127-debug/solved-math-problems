@@ -8,9 +8,22 @@ using V=std::array<F,4>;
 using IV=std::array<int64_t,4>;
 using Shape=std::array<int,4>;
 using Table=std::vector<V>;
+#ifdef INNER_BAND
+constexpr Shape raw{10,29,196,92},aux{6,10,40,26};
+constexpr Shape grid{40,142,412,135};
+inline F coordH(F a){return .42L+.2L*a;}
+inline F coordT(F a){return 17.L+4.L*a;}
+inline F coordQ(F a){return .073L*a;}
+inline F coordE(F a){return .8875L+.0775L*a;}
+#else
 constexpr Shape raw{10,26,212,64},aux{5,7,48,18};
 // Coordinates H, t, 2 q²/(.107)²-1 and e, all rescaled to [-1,1].
 constexpr Shape grid{30,108,460,115};
+inline F coordH(F a){return .15L*(1+a);}
+inline F coordT(F a){return 13.625L+2.625L*a;}
+inline F coordQ(F a){return .107L*a;}
+inline F coordE(F a){return .875L+.075L*a;}
+#endif
 constexpr F scale=0x1p60L;
 int count(Shape s){return s[0]*s[1]*s[2]*s[3];}
 void addv(V&d,const V&a,F c){for(int i=0;i<4;i++)d[i]+=c*a[i];}
@@ -70,7 +83,11 @@ inline Vec* sample(F H,F t,F q,const std::vector<F>&e,Vec *a){
 }
 inline void info(const Table&a,Shape s,const char* label){
     int terms=0;
+#ifdef INNER_BAND
+    std::array<F,4> rho{3.25L,1.4L,1.1236L,1.5L};
+#else
     std::array<F,4> rho{6.,1.62L,1.1236L,2.05L};
+#endif
     F sn=0,dt=0,base=0;V moment{},weight{};
     for(int j=0;j<(int)a.size();j++){
         F v=0;
@@ -113,12 +130,12 @@ inline Table load(FILE* in,Shape s){
 inline void produce(FILE* out){
     Table x(count(raw)),y(count(raw));
     std::vector<F> e;
-    for(int j=0;j<raw[3];j++)e.push_back(.875L+.075L*node(j,raw[3]));
+    for(int j=0;j<raw[3];j++)e.push_back(coordE(node(j,raw[3])));
     Vec vals[raw[3]];
     int d=0;
     for(int j=0;j<raw[0];j++)for(int k=0;k<raw[1];k++)for(int l=0;l<raw[2];l++){
-        F q=.107L*node(l,2*raw[2]);
-        sample(.15L*(1+node(j,raw[0])),13.625L+2.625L*node(k,raw[1]),q,e,vals);
+        F q=coordQ(node(l,2*raw[2]));
+        sample(coordH(node(j,raw[0])),coordT(node(k,raw[1])),q,e,vals);
         for(int i=0;i<raw[3];i++,d++)for(int h=0;h<4;h++){
             x[d][h]=result(vals[i],h,q); y[d][h]=vals[i][3*h];
         }

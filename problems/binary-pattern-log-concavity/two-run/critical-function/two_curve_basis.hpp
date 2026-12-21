@@ -13,8 +13,13 @@ using continuous_test::sym;
 using Id=std::array<int,4>;
 using D=std::array<double,4>;
 using Block=std::vector<D>;
+#ifdef INNER_BAND
+constexpr Id dim={10,29,196,92};
+constexpr int size=10*29*196*92;
+#else
 constexpr Id dim={10,26,212,64};
 constexpr int size=10*26*212*64;
+#endif
 void require(bool a){if(!a) throw std::runtime_error("failed condition");}
 struct Rng {int l,u,r;};
 constexpr Rng panels[]={{1100,1300,88},{1300,1375,88},{1375,1425,88},
@@ -82,6 +87,26 @@ Block shrink(const Block& x,int j,F alpha,F beta){
     require(m<2.99&&r<20);
     return y;
 }
+#ifdef INNER_BAND
+struct Data{
+    Block data;
+    int l,u;
+    bool narrow;
+    Data(const Block&a,int l,int u,bool thin):l(l),u(u),narrow(thin){
+        data=shrink(a,1,(l+u-3400)/800.L,(u-l)/800.L);
+        if(narrow)data=shrink(data,3,-7.L/31,8.L/31);
+    }
+    F factor(int j)const{
+        if(j==0)return 5.L;
+        if(j==1)return 200.L/(u-l);
+        if(j==2)return 2000000.L/5329;
+        return narrow?50.L:400.L/31;
+    }
+    std::array<I,4> basis(I H,I t,I q,I e)const{
+        return {5*H-I(21)/10,(200*t-u-l)/(u-l),q*2000000/5329-1,narrow?(100*e-87)/2:(400*e-355)/31};
+    }
+};
+#else
 // The transformed polynomial acts only on the indicated subbox.
 struct Data{
     Rng panel;
@@ -108,4 +133,5 @@ struct Data{
             narrow?(1000*e-885)/25:(1000*e-875)/75};
     }
 };
+#endif
 }

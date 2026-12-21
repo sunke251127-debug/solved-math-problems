@@ -20,6 +20,7 @@ $$
 |---|---|---|
 | $P\ge55$，任意 $K$ | 至多两段。$88\le K\le277$ 时，$P<B(K)$ 一段，$P\ge B(K)$ 两段 | [全轴定理](16-axis.md) · [分界表](two_curve_cuts.txt) · [曲率](16-curve.md) |
 | $2\le P\le54$，只比较 $p\ge55$ 的子族 | 分奇偶，从表列截断起失效集为一个有界开区间。较低截断在 $[0,W]$ 上全都严格 | [子族定理](16-offset.md) · [记录](verification/two_saddle.txt) |
+| $34\le p\le54,\ k\ge192,\ 1\,150\,000\le z\le20\,000\,000,\ .81\le e\le.965$ | 同方向、同得分、同权重存在 $p'=55$ 的整数串长，间隙严格更小 | [比较](21-compare.md) · [模型](21-model.md) · [积分](21-error.md) |
 | $P=2,\ 22\le K<10^{18}$，只比较实际 $p=2$ | $j\le57$ 时为 $[0,W]$，$j\ge59$ 时为 $[0,B]$，$B<W$ 且有有限取等 | [子族证明](20-double.md) · [整数偏移](20-support.md) · [角度积分](20-arc.md) |
 | $2\le p\le24,\ k\ge192,\ K<10^{18},\ t\le6,\ H\le2$ | 在 $[0,W]$ 上接触必在下行所列区域，且左导数严格负 | [小倾斜全范围](19-tilt.md) · [小单格参数](19-tiny.md) · [记录](verification/two_tilt.txt) |
 | $2\le p\le24,\ k\ge192$ 且满足接触页式 (2) | 在 $[0,W]$ 上接触只能发生在 $p=P$、$r$ 奇、$F<1$，且左导数严格负 | [接触与斜率](18-contact.md) · [积分](18-integrals.md) · [记录](verification/two_shallow.txt) |
@@ -99,7 +100,7 @@ python -B -E -S verify.py two-cross
 python -B -E -S two_inventory.py 5 24
 python -B -E -S verify.py two-small
 python -B -E -S -X utf8 verify.py --processes 3 --flint-dir PATH two-tip
-python -B -E -S -X utf8 verify.py --processes 4 two-curve two-rows two-shallow two-tilt two-double
+python -B -E -S -X utf8 verify.py --processes 4 two-curve two-rows two-shallow two-tilt two-double two-inner
 ~~~
 
 第一条只用标准库。余下命令重新生成报告，前三条重算命令含 C++ 区间检验，two-cross 和 two-tip 使用 python-flint，PATH 指包含该包的目录。环境见[复算说明](README.zh-CN.md)。[Lean 模块](../../Lean/Patterns/TwoIntervals.lean)证明穿越判据和量词合并。解析估计与区间证书尚未形式化。项目由人和 AI 协作研究，文献核查范围与独立性判断见[查新记录](07-literature.md)。
