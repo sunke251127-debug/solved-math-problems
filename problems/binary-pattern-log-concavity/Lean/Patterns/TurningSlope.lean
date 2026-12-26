@@ -15,12 +15,13 @@ open Joint Filter Topology Set
 
 variable {t a b : ℝ} {F : Point → ℝ} {w u : ℕ → ℝ} {Q : ℕ → ℝ → ℝ}
 
-theorem Crossing.derivative (h : Crossing t a b F)
+theorem derivative_of_slopes {r s : Pair → ℝ}
+    (hr : Tendsto r (𝓝 (diagonal t)) (𝓝 (-a)))
+    (hl : ∀ᶠ p in 𝓝 (diagonal t), slopeLaw F r s p)
     (hw : Tendsto w atTop (𝓝 t)) (hu : ∀ᶠ n in atTop, u n ≠ 0)
     (hd : ∀ᶠ n in atTop, DifferentiableAt ℝ (Q n) (w n))
     (he : ∀ᶠ n in atTop, ∀ᶠ z in 𝓝 (w n), Q n z = u n * F (z,invN n)) :
     Tendsto (fun n => deriv (Q n) (w n) / u n) atTop (𝓝 (-a)) := by
-  obtain ⟨r,s,hr,_,hl⟩ := h.slopes
   let p (z : ℝ) (n : ℕ) : Pair := ((z, invN n),(w n,invN n))
   have hp : Tendsto (fun x : ℝ × ℕ => p x.1 x.2) (around t) (𝓝 (diagonal t)) :=
     (tendsto_pair t).prodMk_nhds ((hw.prodMk_nhds invN_tendsto).comp tendsto_snd)
@@ -50,5 +51,13 @@ theorem Crossing.derivative (h : Crossing t a b F)
   change dist (slope (Q n) (w n) z / u n) (-a) ≤ _
   rw [hs]
   exact hr'.le
+
+theorem Crossing.derivative (h : Crossing t a b F)
+    (hw : Tendsto w atTop (𝓝 t)) (hu : ∀ᶠ n in atTop, u n ≠ 0)
+    (hd : ∀ᶠ n in atTop, DifferentiableAt ℝ (Q n) (w n))
+    (he : ∀ᶠ n in atTop, ∀ᶠ z in 𝓝 (w n), Q n z = u n * F (z,invN n)) :
+    Tendsto (fun n => deriv (Q n) (w n) / u n) atTop (𝓝 (-a)) := by
+  obtain ⟨r,s,hr,_,hl⟩ := h.slopes
+  exact derivative_of_slopes hr hl hw hu hd he
 
 end Patterns.Weighted.Turning

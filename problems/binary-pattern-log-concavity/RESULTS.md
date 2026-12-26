@@ -75,6 +75,10 @@ $$
 
 **[从首次失效到最优串长](Lean/Turning.zh-CN.md)**　方向 IV、$p=P$、首个保留奇数列 $j>P$，设根处间隙的二阶项为正。[`Patterns.Weighted.Turning.certified_switches`](Lean/Patterns/TurningCertified.lean)覆盖 486 组确定正号的 $(P,K)$。从右边靠近一阶根时，在该列的长串中，[每个充分大整数都单独最优一段](Lean/Patterns/TurningMinima.lean)。[最优长度除以首次失效长度趋于 2](Lean/Patterns/TurningValue.lean)，[取整误差极限区间宽度为 1](Lean/Patterns/TurningSharp.lean)，两种[阈值的代数次数均至多 $2j$](Lean/Patterns/TurningAlgebraic.lean)。
 
+**[即使短串与基准相切，什么时候仍会无穷切换？](Lean/CriticalOrder.zh-CN.md)**　Lean 证明，对任意 $K\le k\le J$ 且 $j\le J$，正权重的左侧总有有限多个有理公式。右侧若需要无穷多个公式，只可能在有效的一阶根处。在这里，[全部失效中心](Lean/Patterns/CriticalOrderEarly.lean)恰为一张固定有限表和方向 IV 的长串尾部。每个充分小的右邻域内，都能找到一个权重使长串最优值严格胜过整张表，当且仅当右侧需要无穷多个公式。若首次失效长度发散，首个非零修正项的阶数为 $r$，则任意最优长度与首次失效长度之比[趋于 $r^{1/(r-1)}$](Lean/Patterns/CriticalOrderCounts.lean)。这里允许二阶项为零，没有断言存在这样的参数。
+
+给定有限列覆盖，[全得分判据](Lean/Patterns/CriticalOrderSwitching.lean)允许分别对每个固定取等中心选权重。只要右邻域内的最小值都能取到，[有限多个实系数有理公式等价于同一固定中心持续最优](Lean/Patterns/CriticalOrderFormula.lean)，这一步无需覆盖、导数或得分界。
+
 **何时给出全局最优？** 若反例串长都趋于无穷，且有有限列覆盖，[`Patterns.Weighted.Turning.Ladder.global_rate`](Lean/Patterns/TurningGlobal.lean)给出全局最优值偏离参照的二阶极限，[`Patterns.Weighted.Turning.Ladder.global_count`](Lean/Patterns/TurningCount.lean)用整数最优长度之差精确计数局部折点。判定全部并列和全局最短反例所需的界见[假设表](Lean/Turning.zh-CN.md#global)。
 
 **[有限取等的次数和位置](Lean/Contacts.zh-CN.md)**　任意正整数 $P,K$ 下，[每个得分 $k$ 的固定中心至多有 $3(k+1)$ 个非负取等权重](Lean/Patterns/ContactCount.lean)，均为大于 1 的代数数。若 $p\ge2$，[代数次数严格小于串长](Lean/Patterns/ContactMinimal.lean)。[`Patterns.Weighted.Joint.recurrent_boundary`](Lean/Patterns/ContactNearby.lean)只需某个有界的模式和分数范围能给出任意近的反例，就能推出有效边界点为代数数。给定有效性或有限最优性，[有理权重给出有理最优值](Lean/Patterns/ContactField.lean)。这些论证不依赖外部区间证书。

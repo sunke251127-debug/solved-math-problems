@@ -6,6 +6,8 @@
 
 [Scope](#scope) · [Two thresholds](#cuts) · [Lengths and errors](#rates) · [Global hypotheses](#global) · [Reproduce](#check)
 
+If the entire column passes at the root, the [length and corner laws at any order](CriticalOrder.md#rates) allow a zero second correction and include competition from fixed contacts.
+
 <a name="scope"></a>
 
 ## One fixed column

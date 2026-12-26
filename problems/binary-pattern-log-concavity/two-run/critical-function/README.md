@@ -16,6 +16,7 @@ These are AI-assisted research notes. The arguments combine analysis, integer co
 | When is eight the shortest failing length? | [Quintic threshold and persistence through length fifteen](../../Lean/ShortWords.md) |
 | What if only the score is bounded? | [Explicit pattern cutoff](../../Lean/LongPattern.md) · [One finite length list on the first-order cap when the root exists](../../Lean/ScoreBands.md) |
 | How do I find every minimizer at a fixed weight? | [Selection and proof for bounded scores](../../Lean/IntegerSearch.md) · [Rational solver](../score_band.py) |
+| Can a short word prevent infinite switching? | [A finite list at the root](../../Lean/CriticalOrder.md#list) · [Exact criterion, including tangencies](../../Lean/CriticalOrder.md#switch) |
 | Where can equality occur? | [Discrete proof of the neighboring-score test](04-discrete.md) · [Second-order signs and strict bounds](../../Lean/Second.md) · [Finite ties and degree bounds](../../Lean/Contacts.md) |
 | When do optimal lengths change? | [Shortest failures and rational formulas](../../Lean/Joint.md) · [Exact example at score five](../../Lean/Fifth.md) · [First failure and the optimal length](../../Lean/Turning.md) |
 | How can I verify the formal scope? | [Run the Lean checks](../../Lean/Axis.md#check) · [All tests](../../Lean/README.md#independent-tests) · [中文形式化导读](../../Lean/Axis.zh-CN.md) |

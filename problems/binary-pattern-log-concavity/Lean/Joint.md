@@ -6,6 +6,8 @@ A **shortest counterexample** needs only to have $G<D$. An **optimizer** must at
 
 Fix positive integers $P,K$ and let $j$ be the first odd score at least $K$. A center fixes an orientation, a split of the runs, a score and a word length. A column allows the length to vary. Retain $p\ge P,\ k\ge K$ with positive center count. Write $E=\{z\ge0:\Gamma(z)=D(z)\}$. When $j>P$, let $W$ be the unique positive zero of the first correction for orientation IV with $p=P,\ k=j$. [`Patterns.Weighted.Joint.algebraic`](Patterns/JointRoot.lean) proves that $W$ is algebraic.
 
+For tangent contacts, see the [switching criterion without a derivative assumption](CriticalOrder.md#switch). Under right-hand attainment it also proves that a finite list of rational formulas is equivalent to one persistent optimizer.
+
 <a name="first"></a>
 ## An unconditional dichotomy for the first failure
 

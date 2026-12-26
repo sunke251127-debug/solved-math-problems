@@ -14,6 +14,7 @@
 | How long can the pattern be at score $k$? | [An explicit cutoff](LongPattern.md) | [显式模式长度界](LongPattern.zh-CN.md) |
 | When does a single finite list give the infimum? | [Bounded scores](ScoreBands.md) | [得分范围与有限表](ScoreBands.zh-CN.md) |
 | Which lengths attain the infimum at a given weight? | [All minimizers in a score band](IntegerSearch.md) | [任意权重下的最优串长](IntegerSearch.zh-CN.md) |
+| Can a short word prevent infinite switching? | [Finite contacts and moving lengths](CriticalOrder.md) | [有限取等与无穷切换](CriticalOrder.zh-CN.md) |
 | Which columns are needed? | [Density bounds and the minimum](Bulk.md) | [密度界与全局最小值](Bulk.zh-CN.md) |
 | What happens at a zero of the first correction? | [Second order](Second.md) | [二阶项与端点](Second.zh-CN.md) |
 | Can a finite word attain the bound? | [Ties and degrees](Contacts.md) | [有限取等与代数次数](Contacts.zh-CN.md) |
@@ -80,6 +81,10 @@ Run `lake build` in this directory. A Lean file with `import Patterns` can use a
 | --- | --- |
 | [Shortest failures](Joint.md#first) at every finite first-order root and all ties among fixed column limits at $z\ge1$ | [`Patterns.Weighted.Joint.root_dichotomy`](Patterns/JointFirst.lean) · [`Patterns.Weighted.Joint.active_iff`](Patterns/JointActive.lean) · [`Patterns.Weighted.Joint.negative_stable`](Patterns/JointExamples.lean) |
 | [Rational formulas near a root](Joint.md#switch) with a finite cover and transverse contacts | [`Patterns.Weighted.Joint.escapes.no_finite`](Patterns/JointRational.lean) · [`Patterns.Weighted.Joint.infinite_iff`](Patterns/JointSwitch.lean) |
+| [Finite formulas and a fixed optimizer](CriticalOrder.md#switch) under attainment, with no slope condition | [`Patterns.Weighted.CriticalOrder.global_formulas`](Patterns/CriticalOrderFormula.lean) · [`Patterns.Weighted.CriticalOrder.Literal.formulas_iff`](Patterns/CriticalOrderFormula.lean) |
+| [Exact finite exceptions](CriticalOrder.md#list) and all ties in a band at a valid root | [`Patterns.Weighted.CriticalOrder.early_table`](Patterns/CriticalOrderEarly.lean) · [`Patterns.Weighted.CriticalOrder.Switches.split`](Patterns/CriticalOrderEarly.lean) · [`Patterns.Weighted.CriticalOrder.Split.winners`](Patterns/CriticalOrderEnvelope.lean) |
+| [Where infinite switching is possible](CriticalOrder.md#switch) in any band, and [all scores](CriticalOrder.md#full) under a finite cover | [`Patterns.Weighted.CriticalOrder.band_switching_iff`](Patterns/CriticalOrderLocation.lean) · [`Patterns.Weighted.CriticalOrder.global_switching_iff`](Patterns/CriticalOrderSwitching.lean) · [`Patterns.Weighted.CriticalOrder.two_sides`](Patterns/CriticalOrderLocal.lean) |
+| [Length ratios and corners](CriticalOrder.md#rates) without assuming a nonzero second term | [`Patterns.Weighted.CriticalOrder.positive_order`](Patterns/CriticalOrderSign.lean) · [`Patterns.Weighted.CriticalOrder.Switches.band_ratio`](Patterns/CriticalOrderCounts.lean) · [`Patterns.Weighted.CriticalOrder.Switches.count`](Patterns/CriticalOrderCounts.lean) |
 | [First failure vs. optimal length](Turning.md) on the active column tail for a positive second correction, including 486 certified pairs | [`Patterns.Weighted.Turning.certified_switches`](Patterns/TurningCertified.lean) · [`Patterns.Weighted.Turning.Ladder.ratio`](Patterns/TurningValue.lean) · [`Patterns.Weighted.Turning.Ladder.next_phase`](Patterns/TurningSharp.lean) |
 | [Value and corners](Turning.md#global) under escape and a finite cover. All minimizing lengths with bounded winning columns | [`Patterns.Weighted.Turning.Ladder.global_least`](Patterns/TurningGlobal.lean) · [`Patterns.Weighted.Turning.Ladder.ties`](Patterns/TurningAll.lean) · [`Patterns.Weighted.Turning.Ladder.global_count`](Patterns/TurningCount.lean) |
 | Score five of $10$ with $1000$, $1100$ or $1110$. All finite lengths at the root and all fixed odd scores eventually | [`Patterns.Weighted.Fifth.tail_iff`](Patterns/FifthEndpoint.lean) · [`Patterns.Weighted.Fifth.columns_iff`](Patterns/FifthOptimal.lean) |
@@ -216,6 +221,7 @@ For the [eventual theorem](../two-run/envelope-eventual.md), the starting length
 | All columns through score three, both endpoints and exact first lengths | [ThirdTest](ThirdTest.lean) |
 | The minimizing length, switches, equality cases and exact pairs | [ThirdOptimalTest](ThirdOptimalTest.lean) |
 | Constant tails, selection at any weight, all minimizers and the value at algebraic weights | [IntegerSearchTest](IntegerSearchTest.lean) |
+| Finite exceptions, all orders, corner counts, tangent contacts and the hypotheses for all scores | [CriticalOrderTest](CriticalOrderTest.lean) |
 | Shortest failing length, its exact root and persistent failures | [ShortWordsTest](ShortWordsTest.lean) |
 | Explicit pattern cutoffs, the endpoint margin and zero neighbors | [LongPatternTest](LongPatternTest.lean) |
 | Even starting score, unbounded cap and two signs at a critical root | [ScoreBandsTest](ScoreBandsTest.lean) |

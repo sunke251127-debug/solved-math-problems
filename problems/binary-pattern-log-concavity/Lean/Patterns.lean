@@ -42,6 +42,8 @@ import Patterns.ScoreTwoOptimal
 import Patterns.ScoreThreeSamples
 import Patterns.ThirdExamples
 import Patterns.IntegerSearchField
+import Patterns.CriticalOrderCounts
+import Patterns.CriticalOrderLocal
 import Patterns.FiniteAxisFifteen
 import Patterns.WeightedThreeRows
 import Patterns.WeightedMixtures

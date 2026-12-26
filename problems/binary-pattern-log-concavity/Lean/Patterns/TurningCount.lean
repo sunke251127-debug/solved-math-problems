@@ -19,39 +19,45 @@ def cornersIn (g : ℝ → ℝ) (z y : ℝ) :=
 
 variable {t c d z : ℝ} {N M : ℕ} {r : ℕ → ℝ} {g : ℝ → ℝ}
 
-theorem Cuts.count (h : Cuts t d N r c) (hM : N ≤ M)
+theorem Turn.count {i : ℕ} (ht : Turn N r z i)
+    (ha : ∀ n ≥ N, ∀ m > n, r m < r n) (hM : N ≤ M)
     (hd : ∀ x ∈ Ioc t (r M), ¬DifferentiableAt ℝ g x ↔ ∃ n ≥ N, x = r n)
     (hz : t < z) :
-    (cornersIn g z (r M)).Finite ∧ (cornersIn g z (r M)).ncard = bestLength N r z - M := by
-  let s := (Ico M (bestLength N r z) : Set ℕ)
-  have ht := h.best hz
+    (cornersIn g z (r M)).Finite ∧ (cornersIn g z (r M)).ncard = i - M := by
+  let s := (Ico M i : Set ℕ)
   have he : cornersIn g z (r M) = r '' s := by
     ext x
     constructor
     · rintro ⟨⟨hx,hy⟩,hf⟩
       obtain ⟨n,hn,rfl⟩ := (hd x ⟨hz.trans hx,hy⟩).mp hf
-      refine ⟨n,⟨le_of_not_gt fun hl => hy.not_gt (h.anti n hn M hl),?_⟩,rfl⟩
+      refine ⟨n,⟨le_of_not_gt fun hl => hy.not_gt (ha n hn M hl),?_⟩,rfl⟩
       by_contra! hl
       rcases hl.eq_or_lt with h'|h'
       · rw [← h'] at hx
         exact hx.not_ge ht.lower
-      exact hx.not_ge ((h.anti _ ht.large n h').le.trans ht.lower)
+      exact hx.not_ge ((ha _ ht.large n h').le.trans ht.lower)
     rintro ⟨n,⟨hm,hn⟩,rfl⟩
     have hy : r n ≤ r M := by
       rcases hm.eq_or_lt with rfl|hl
       · exact le_rfl
-      exact (h.anti M hM n hl).le
+      exact (ha M hM n hl).le
     have hu := ht.strict n (hM.trans hm) hn
     exact ⟨⟨hu,hy⟩,(hd _ ⟨hz.trans hu,hy⟩).mpr ⟨n,hM.trans hm,rfl⟩⟩
   have hi : InjOn r s := by
     intro n hn m hm he
     rcases lt_trichotomy n m with hl|hl|hl
-    · exact ((h.anti _ (hM.trans hn.1) m hl).ne' he).elim
+    · exact ((ha _ (hM.trans hn.1) m hl).ne' he).elim
     · exact hl
-    exact ((h.anti _ (hM.trans hm.1) n hl).ne he).elim
+    exact ((ha _ (hM.trans hm.1) n hl).ne he).elim
   rw [he,hi.ncard_image]
   refine ⟨(finite_Ico _ _).image _,?_⟩
-  rw [show s = ↑(Finset.Ico M (bestLength N r z)) by simp [s],ncard_coe_finset,Nat.card_Ico]
+  rw [show s = ↑(Finset.Ico M i) by simp [s],ncard_coe_finset,Nat.card_Ico]
+
+theorem Cuts.count (h : Cuts t d N r c) (hM : N ≤ M)
+    (hd : ∀ x ∈ Ioc t (r M), ¬DifferentiableAt ℝ g x ↔ ∃ n ≥ N, x = r n)
+    (hz : t < z) :
+    (cornersIn g z (r M)).Finite ∧ (cornersIn g z (r M)).ncard = bestLength N r z - M :=
+  (h.best hz).count h.anti hM hd hz
 
 theorem Cuts.count_near (h : Cuts t d N r c)
     (hd : ∀ᶠ z in 𝓝[>] t, ¬DifferentiableAt ℝ g z ↔ ∃ n ≥ N, z = r n) :

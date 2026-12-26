@@ -100,4 +100,31 @@ theorem escapes.no_finite (h : escapes P K t) (ht : 0 ≤ t)
     ⟨⟨c,hc.1,hc',rfl⟩,hx.symm ▸ hg'.1⟩
   exact lt_irrefl _ (hn c hc.1 hc' hs')
 
+/-- For a given finite collection of formulas, choose one representative
+of each identity with an eligible center. Arbitrarily close on the right
+of every nonnegative weight, these representatives account for all exact
+matches. The exceptional weights can be countably infinite. -/
+theorem finite_selection (A : Center → Prop) {S : Set Branch} (hs : S.Finite) :
+    ∃ s : Set Center, s.Finite ∧ ∀ y : ℝ, 0 ≤ y → ∃ᶠ z in 𝓝[>] y,
+      ∀ f ∈ S, f.den.eval z ≠ 0 → ∀ c : Center, A c → 0 < c.row z c.k →
+        c.gap z = f.value z → ∃ d ∈ s, A d ∧ 0 < d.row z d.k ∧ d.gap z = c.gap z := by
+  classical
+  let R (f : Branch) (c : Center) := A c ∧ 0 < c.row 1 c.k ∧ cross c f = 0
+  let T := {f ∈ S | ∃ c, R f c}
+  have hT : T.Finite := hs.subset fun _ hf => hf.1
+  letI : Fintype T := hT.fintype
+  have h : ∀ f : T, ∃ c, R f c := fun f => f.property.2
+  choose a ha using h
+  refine ⟨range a,finite_range _,fun y hy => ?_⟩
+  refine ((avoid S hs y).and_eventually self_mem_nhdsWithin).mono ?_
+  rintro z ⟨hz,hz'⟩ f hf hd c hc hi he
+  have hp : 0 < z := hy.trans_lt hz'
+  have hm : f ∈ T := ⟨hf,c,hc,(c.row_transfer _ hp.le one_pos).2 hi,
+    hz f hf c ((cross_iff hi hd).mpr he)⟩
+  let j : T := ⟨f,hm⟩
+  have hi' := ((a j).row_transfer _ zero_le_one hp).2 (ha j).2.1
+  refine ⟨a j,mem_range_self _,(ha j).1,hi',?_⟩
+  have hx : cross (a j) f = 0 := (ha j).2.2
+  exact ((cross_iff hi' hd).mp (by rw [hx,eval_zero])).trans he.symm
+
 end Patterns.Weighted.Joint

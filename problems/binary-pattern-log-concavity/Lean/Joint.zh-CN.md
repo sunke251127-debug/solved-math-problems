@@ -6,6 +6,8 @@
 
 固定正整数 $P,K$，令 $j$ 为不小于 $K$ 的首个奇数。中心指定方向、模式拆分、得分和串长，列则允许串长变化。只取 $p\ge P,\ k\ge K$ 且中心计数为正的候选。记 $E=\{z\ge0:\Gamma(z)=D(z)\}$。当 $j>P$ 时，令 $W$ 为方向 IV、$p=P,\ k=j$ 的一阶修正项的唯一正根。[`Patterns.Weighted.Joint.algebraic`](Patterns/JointRoot.lean)证明 $W$ 是代数数。
 
+若有限中心与基准相切，见[无导数假设的切换判据](CriticalOrder.zh-CN.md#switch)。其中也证明了只要右侧最小值都能取到，有限多个有理公式就等价于同一个固定中心持续最优。
+
 <a name="first"></a>
 ## 最短反例的无条件二分
 
