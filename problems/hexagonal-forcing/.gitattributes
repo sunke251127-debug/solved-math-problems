@@ -1,0 +1,4 @@
+*.gz binary
+*.pdf binary
+*.lean text eol=lf
+*.html text eol=lf -diff

@@ -1,0 +1,299 @@
+Python 3.14.2
+> g++ -std=c++17 -O3 code/graphcheck.cpp -o TEMP/graphcheck.exe
+> g++ -std=c++17 -O3 code/blocks.cpp -o TEMP/blocks.exe
+> python -B -u -X utf8 code/examples.py --exe TEMP/graphcheck.exe
+witness 9 h 75 V 270 E 344 id 24 weights [0, 0, 1] all 2598576 minimizers 3656
+witness 10 h 84 V 308 E 391 id 8 weights [-1, 1, 1] all 16156160 minimizers 5760
+branch examples PASS
+> python -B -u -X utf8 code/layers.py --exe TEMP/graphcheck.exe
+Direct enumeration 93,332,424,51,11,11,11,12156928,11=16688 12=137280 13=541904 14=1339200 15=2274112 16=2762784 17=2443744 18=1580544 19=743024 20=249728 21=58192 22=8896 23=800 24=32
+wheel block 71 family checks 172 PASS
+exact optimal shapes checked for interior forest 6821 PASS
+> python -B -u -X utf8 code/outer.py --exe TEMP/graphcheck.exe --blocks TEMP/blocks.exe
+four-cell trees {'000': {'turns': '444445500111112233', 'cases': [[3, 0], [3, 0], [3, 0]]}, '001': {'turns': '444455500112112233', 'cases': [[3, 1], [4, -2], [2, 1]]}, '010': {'turns': '444545500111212233', 'cases': [[3, 0], [3, 0], [3, 0]]}, '012': {'rejected': 13}, 'Y': {'turns': '445455001011223233', 'cases': [[0, 3], [3, 0], [6, -3]]}} PASS
+contacts {'neighbours': 13, 'distance2': 1, 'distance3': 0, 'distance4': 0} PASS
+outer family 206 direct coordinate and local checks PASS
+unrestricted tree DP 17 PASS
+9-1 full enumeration 76,270,345,40,9,9,9,471296,9=2576 10=16432 11=50472 12=95344 13=119200 14=101072 15=58096 16=22096 17=5264 18=704 19=40
+10-2 full enumeration 86,302,387,45,10,10,10,2874368,10=2464 11=20592 12=97168 13=289664 14=557504 15=712896 16=620224 17=371360 18=152448 19=41936 20=7344 21=736 22=32
+11-1 full enumeration 93,332,424,51,11,11,11,12156928,11=16688 12=137280 13=541904 14=1339200 15=2274112 16=2762784 17=2443744 18=1580544 19=743024 20=249728 21=58192 22=8896 23=800 24=32
+12-2 full enumeration 103,364,466,56,12,12,12,79478784,12=12544 13=142240 14=862656 15=3268320 16=8196992 17=14231328 18=17687616 19=16094816 20=10856960 21=5446368 22=2018880 23=543392 24=102784 25=12896 26=960 27=32
+outer PASS
+> python -B -u -X utf8 code/polynomial.py
+Local transfer, two-dimensional reduction, counts and polynomials through k=100 PASS.
+> python -B -u -X utf8 code/terminal.py
+1 1 1 0 0
+2 10 8 2 0
+3 48 36 12 0
+4 196 144 48 4
+5 735 540 180 15
+> python -B -u -X utf8 code/least.py
+check 0 0 patterns 4 inequalities 16 equal 16 PASS
+check 0 1 patterns 1 inequalities 32 equal 0 PASS
+check 6 0 patterns 141 inequalities 416 equal 12 PASS
+check 6 1 patterns 352 inequalities 3968 equal 0 PASS
+check 6 2 patterns 115 inequalities 5152 equal 0 PASS
+check 6 3 patterns 5 inequalities 960 equal 0 PASS
+check 8 1 patterns 197 inequalities 544 equal 24 PASS
+check 8 2 patterns 1652 inequalities 19964 equal 0 PASS
+check 8 3 patterns 2109 inequalities 110384 equal 0 PASS
+check 10 2 patterns 2306 inequalities 9389 equal 48 PASS
+check 10 3 patterns 26706 inequalities 410056 equal 0 PASS
+check 12 3 patterns 18451 inequalities 84451 equal 132 PASS
+root 2 2 patterns 3 tests 19 PASS
+root 2 3 patterns 1 tests 16 PASS
+root 4 3 patterns 41 tests 537 PASS
+root 5 2 patterns 28 tests 3408 PASS
+root 5 3 patterns 63 tests 6136 PASS
+root 7 3 patterns 934 tests 97792 PASS
+checks 753240
+p 3 standalone min 44 admissible large units 1
+p 4 standalone min 128 admissible large units 2
+p 5 standalone min 256 admissible large units 4
+p 6 standalone min 512 admissible large units 11
+> python -B -u -X utf8 code/least_independent.py
+q,D 4 0 partial checks 48 PASS
+q,D 6 0 partial checks 10544 PASS
+q,D 8 0 partial checks 141436 PASS
+q,D 10 0 partial checks 560881 PASS
+q,D 12 0 partial checks 645332 PASS
+q,D 2 2 partial checks 645367 PASS
+q,D 4 2 partial checks 645904 PASS
+q,D 5 1 partial checks 655448 PASS
+q,D 7 1 partial checks 753240 PASS
+Full numerical local inequalities checked twice. 317 original graphs.
+> python -B -u -X utf8 code/multiplicity.py
+p 3 choices 9 fixed 7
+p 4 choices 17 fixed 11
+p 5 choices 77 fixed 27
+p 6 choices 410 fixed 66
+k 7 two directions 3 expanded 45
+k 8 two directions 4 expanded 153
+k 9 two directions 7 expanded 846
+k 10 two directions 8 expanded 4999
+k 11 two directions 6 expanded 396
+k 12 two directions 14 expanded 2115
+k 13 two directions 28 expanded 13438
+k 14 two directions 44 expanded 88005
+k 15 two directions 10 expanded 3321
+k 16 two directions 32 expanded 24786
+k 17 two directions 84 expanded 182646
+k 18 two directions 160 expanded 1322388
+k 19 two directions 20 expanded 29808
+k 20 two directions 84 expanded 279288
+k 21 two directions 252 expanded 2318562
+k 22 two directions 572 expanded 18261756
+k 23 two directions 36 expanded 266085
+> python -B -u -X utf8 code/footprint.py
+views 2 10
+2 0 0 8 {'omit#1': 4, 'omit#2': 4, 'regular': 2}
+2 1 0 1 {'omit#1': 1, 'omit#2': 1, 'regular': 1}
+3 0 0 24 {'omit#2': 6}
+3 1 0 4 {'omit#1': 2, 'omit#2': 2, 'omit#3': 4, 'regular': 2}
+4 0 0 72 {}
+4 1 0 12 {'omit#3': 4}
+4 1 1 2 {'omit#1': 1, 'omit#2': 1, 'omit#3': 1, 'omit#4': 1}
+views 3 340
+2 0 0 8 {'omit#1': 4, 'omit#2': 4, 'regular': 2}
+2 1 0 1 {'omit#1': 1, 'omit#2': 1, 'regular': 1}
+3 0 0 24 {'omit#2': 6}
+3 1 0 4 {'omit#1': 2, 'omit#2': 2}
+4 0 0 72 {}
+4 1 0 12 {}
+4 1 1 2 {}
+> python -B -u -X utf8 code/junction.py
+Anchored arms: {(0, 0, 0): 2, (0, 1, -1): 2, (0, 1, 0): 2, (2, 2, 1): 1, (2, 3, 0): 1, (4, 3, 1): 12, (5, 2, 0): 10, (5, 2, 1): 10, (5, 3, -1): 10, (5, 3, 0): 25, (5, 3, 1): 10, (6, 0, 1): 10, (6, 1, 0): 23, (6, 1, 1): 10, (7, 3, 0): 176, (7, 3, 1): 182, (8, 1, 1): 36}
+first (2, 2, 1) (0, 0, 0) (0, 0, 0) T [(-2, 2), (-1, 2), (0, 1), (1, 0), (2, -2), (2, -1)] roots [(-2, 3), (3, -2)] shape 4:-5 6:-5 3:-4 4:-4 5:-4 6:-4 4:-3 2:-2 3:-2 4:-2 5:-2 0:-1 2:-1 4:-1 -1:0 0:0 1:0 0:1 -2:2 -1:2 -2:3 0:3 -4:4 -3:4 -2:4 -1:4 0:4 -4:5 -2:5 -3:6 -2:6
+first (2, 2, 1) (0, 0, 0) (0, 1, 0) T [(-2, 2), (-1, 2), (0, 1), (1, 0), (2, -2), (2, -1)] roots [(-2, 3), (3, -2)] shape 4:-5 6:-5 3:-4 4:-4 5:-4 6:-4 4:-3 2:-2 3:-2 4:-2 5:-2 0:-1 2:-1 4:-1 -1:0 0:0 1:0 0:1 -2:2 -1:2 -2:3 0:3 -4:4 -3:4 -2:4 -1:4 0:4 -4:5 -2:5 -3:6 -2:6
+first (2, 2, 1) (0, 0, 0) (6, 1, 0) T [(-2, 2), (-1, 2), (0, 1), (1, 0), (2, -2), (2, -1)] roots [(-2, 3), (3, -2)] shape 4:-4 5:-4 4:-3 6:-3 2:-2 3:-2 4:-2 5:-2 6:-2 0:-1 2:-1 4:-1 -1:0 0:0 1:0 4:0 6:0 0:1 2:1 3:1 4:1 5:1 6:1 -2:2 -1:2 2:2 4:2 -2:3 0:3 3:3 4:3 -4:4 -3:4 -2:4 -1:4 0:4 -4:5 -2:5 -3:6 -2:6
+first (2, 2, 1) (0, 1, -1) (6, 0, 1) T [(-2, 2), (-1, 2), (0, 1), (1, 0), (2, -2), (2, -1)] roots [(-2, 3), (3, -2)] shape 4:-5 6:-5 7:-5 9:-5 3:-4 4:-4 6:-4 8:-4 9:-4 4:-3 5:-3 6:-3 7:-3 2:-2 3:-2 5:-2 7:-2 8:-2 0:-1 2:-1 4:-1 5:-1 7:-1 -1:0 0:0 1:0 0:1 -2:2 -1:2 -2:3 0:3 -4:4 -3:4 -2:4 -1:4 0:4 -4:5 -2:5 -3:6 -2:6
+first (2, 3, 0) (0, 0, 0) (6, 0, 1) T [(-2, 2), (-1, 2), (0, 1), (1, 0), (2, -2), (2, -1)] roots [(-2, 3), (3, -2)] shape 4:-5 6:-5 7:-5 9:-5 3:-4 4:-4 6:-4 8:-4 9:-4 4:-3 5:-3 6:-3 7:-3 2:-2 3:-2 5:-2 7:-2 8:-2 0:-1 2:-1 4:-1 5:-1 7:-1 -1:0 0:0 1:0 0:1 -2:2 -1:2 -2:3 0:3 -4:4 -3:4 -2:4 -1:4 0:4 -4:5 -2:5 -3:6 -2:6
+first (4, 3, 1) (0, 0, 0) (0, 0, 0) T [(-2, 2), (-1, 2), (0, 1), (1, 0), (2, 0), (2, 1)] roots [(-2, 3), (3, 0)] shape -1:-3 1:-3 4:-3 6:-3 -2:-2 -1:-2 0:-2 1:-2 3:-2 4:-2 5:-2 6:-2 -1:-1 4:-1 -3:0 -2:0 -1:0 0:0 1:0 2:0 3:0 4:0 5:0 -3:1 0:1 2:1 4:1 -2:2 -1:2 -2:3 0:3 -4:4 -3:4 -2:4 -1:4 0:4 -4:5 -2:5 -3:6 -2:6
+first (5, 2, 1) (0, 0, 0) (0, 0, 0) T [(-2, 2), (-1, 2), (0, 1), (1, 0), (2, 0), (2, 1)] roots [(-2, 3), (3, 0)] shape 0:-4 1:-4 -2:-3 0:-3 2:-3 -3:-2 -2:-2 -1:-2 0:-2 1:-2 2:-2 4:-2 5:-2 -2:-1 0:-1 4:-1 6:-1 -3:0 -2:0 0:0 1:0 2:0 3:0 4:0 5:0 6:0 0:1 2:1 4:1 -2:2 -1:2 3:2 4:2 -2:3 0:3 -4:4 -3:4 -2:4 -1:4 0:4 -4:5 -2:5 -3:6 -2:6
+first (5, 2, 1) (0, 0, 0) (0, 1, 0) T [(-2, 2), (-1, 2), (0, 1), (1, 0), (2, 0), (2, 1)] roots [(-2, 3), (3, 0)] shape 0:-4 1:-4 -2:-3 0:-3 2:-3 -3:-2 -2:-2 -1:-2 0:-2 1:-2 2:-2 4:-2 5:-2 -2:-1 0:-1 4:-1 6:-1 -3:0 -2:0 0:0 1:0 2:0 3:0 4:0 5:0 6:0 0:1 2:1 4:1 -2:2 -1:2 3:2 4:2 -2:3 0:3 -4:4 -3:4 -2:4 -1:4 0:4 -4:5 -2:5 -3:6 -2:6
+first (5, 2, 1) (0, 0, 0) (6, 1, 0) T [(-2, 2), (-1, 2), (0, 1), (1, 0), (2, 0), (2, 1)] roots [(-2, 3), (3, 0)] shape 0:-4 1:-4 -2:-3 0:-3 2:-3 -3:-2 -2:-2 -1:-2 0:-2 1:-2 2:-2 4:-2 5:-2 -2:-1 0:-1 4:-1 6:-1 -3:0 -2:0 0:0 1:0 2:0 3:0 4:0 5:0 6:0 0:1 2:1 4:1 -2:2 -1:2 4:2 6:2 -2:3 0:3 2:3 3:3 4:3 5:3 6:3 -4:4 -3:4 -2:4 -1:4 0:4 2:4 4:4 -4:5 -2:5 3:5 4:5 -3:6 -2:6
+first (5, 2, 1) (0, 1, -1) (6, 0, 1) T [(-2, 2), (-1, 2), (0, 1), (1, 0), (2, 0), (2, 1)] roots [(-2, 3), (3, 0)] shape 0:-4 1:-4 7:-4 8:-4 -2:-3 0:-3 2:-3 5:-3 7:-3 9:-3 -3:-2 -2:-2 -1:-2 0:-2 1:-2 2:-2 4:-2 5:-2 7:-2 8:-2 9:-2 -2:-1 0:-1 5:-1 6:-1 -3:0 -2:0 0:0 1:0 2:0 3:0 4:0 6:0 7:0 0:1 2:1 4:1 6:1 -2:2 -1:2 3:2 4:2 -2:3 0:3 -4:4 -3:4 -2:4 -1:4 0:4 -4:5 -2:5 -3:6 -2:6
+first (5, 3, 0) (0, 0, 0) (6, 0, 1) T [(-2, 2), (-1, 2), (0, 1), (1, 0), (2, 0), (2, 1)] roots [(-2, 3), (3, 0)] shape 0:-4 1:-4 7:-4 8:-4 -2:-3 0:-3 2:-3 5:-3 7:-3 9:-3 -3:-2 -2:-2 -1:-2 0:-2 1:-2 2:-2 4:-2 5:-2 7:-2 8:-2 9:-2 -2:-1 0:-1 5:-1 6:-1 -3:0 -2:0 0:0 1:0 2:0 3:0 4:0 6:0 7:0 0:1 2:1 4:1 6:1 -2:2 -1:2 3:2 4:2 -2:3 0:3 -4:4 -3:4 -2:4 -1:4 0:4 -4:5 -2:5 -3:6 -2:6
+first (5, 3, 1) (0, 0, 0) (0, 0, 0) T [(-2, 2), (-1, 2), (0, 1), (1, 0), (2, 0), (2, 1)] roots [(-2, 3), (3, 0)] shape 0:-4 1:-4 -2:-3 0:-3 2:-3 -3:-2 -2:-2 -1:-2 0:-2 1:-2 2:-2 4:-2 5:-2 -2:-1 0:-1 4:-1 6:-1 -3:0 -2:0 0:0 1:0 2:0 3:0 4:0 5:0 6:0 0:1 2:1 4:1 -2:2 -1:2 3:2 4:2 -2:3 0:3 -4:4 -3:4 -2:4 -1:4 0:4 -4:5 -2:5 -3:6 -2:6
+first (7, 3, 0) (0, 0, 0) (6, 0, 1) T [(-2, 2), (-1, 2), (0, 1), (1, 0), (2, 0), (2, 1)] roots [(-2, 3), (3, 0)] shape 4:-8 5:-8 2:-7 4:-7 1:-6 2:-6 3:-6 5:-6 3:-5 4:-5 5:-5 0:-4 2:-4 7:-4 8:-4 -1:-3 0:-3 1:-3 2:-3 3:-3 5:-3 7:-3 9:-3 0:-2 2:-2 4:-2 5:-2 7:-2 8:-2 9:-2 -2:-1 -1:-1 0:-1 5:-1 6:-1 -2:0 0:0 1:0 2:0 3:0 4:0 6:0 7:0 0:1 2:1 4:1 6:1 -2:2 -1:2 3:2 4:2 -2:3 0:3 -4:4 -3:4 -2:4 -1:4 0:4 -4:5 -2:5 -3:6 -2:6
+first (7, 3, 1) (0, 0, 0) (0, 0, 0) T [(-2, 2), (-1, 2), (0, 1), (1, 0), (2, 0), (2, 1)] roots [(-2, 3), (3, 0)] shape 2:-8 3:-8 0:-7 2:-7 -1:-6 0:-6 1:-6 3:-6 1:-5 2:-5 3:-5 -1:-4 1:-4 -2:-3 -1:-3 0:-3 2:-3 0:-2 1:-2 2:-2 4:-2 5:-2 -2:-1 -1:-1 0:-1 4:-1 6:-1 -2:0 0:0 1:0 2:0 3:0 4:0 5:0 6:0 0:1 2:1 4:1 -2:2 -1:2 3:2 4:2 -2:3 0:3 -4:4 -3:4 -2:4 -1:4 0:4 -4:5 -2:5 -3:6 -2:6
+20 combinations; 14 remain:
+((2, 2, 1), (0, 0, 0), (0, 0, 0)) 7
+((2, 2, 1), (0, 0, 0), (0, 1, 0)) 7
+((2, 2, 1), (0, 0, 0), (6, 1, 0)) 7
+((2, 2, 1), (0, 1, -1), (6, 0, 1)) 7
+((2, 3, 0), (0, 0, 0), (6, 0, 1)) 7
+((4, 3, 1), (0, 0, 0), (0, 0, 0)) 6
+((5, 2, 1), (0, 0, 0), (0, 0, 0)) 4
+((5, 2, 1), (0, 0, 0), (0, 1, 0)) 4
+((5, 2, 1), (0, 0, 0), (6, 1, 0)) 4
+((5, 2, 1), (0, 1, -1), (6, 0, 1)) 4
+((5, 3, 0), (0, 0, 0), (6, 0, 1)) 4
+((5, 3, 1), (0, 0, 0), (0, 0, 0)) 4
+((7, 3, 0), (0, 0, 0), (6, 0, 1)) 6
+((7, 3, 1), (0, 0, 0), (0, 0, 0)) 4
+> python -B -u -X utf8 code/branch.py
+k 9 roots 13 endcap 60
+9 final 5561
+profile ((2, 2, 2), (4, 0, 0), (4, 0, 0), (6, 0, 0), (6, 0, 0))
+w [[1, 1], [0, 0, 1, 1], [0, 0, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1]]
+example 4:-5 5:-5 4:-4 6:-4 2:-3 4:-3 5:-3 6:-3 1:-2 2:-2 3:-2 3:-1 4:-1 5:-1 0:0 1:0 2:0 4:0 0:1 2:1 1:2 2:2 4:2 0:3 1:3 2:3 3:3 4:3 2:4 5:4 0:5 1:5 2:5 3:5 4:5 5:5 0:6 2:6 3:6 2:7 2:8 3:8 2:9 4:9 0:10 1:10 2:10 3:10 4:10 0:11 2:11 1:12 2:12 4:12 5:12 0:13 1:13 2:13 4:13 6:13 2:14 3:14 5:14 6:14 0:15 1:15 3:15 4:15 0:16 2:16 4:16 5:16 1:17 2:17 4:17
+k 10 roots 108 endcap 60
+10 final 1950
+profile ((2, 2, 2), (4, 0, 1), (6, 0, 0), (6, 0, 0), (6, 0, 0))
+w [[1, 1], [-1, 0, 0, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1]]
+example 6:-14 7:-14 9:-14 4:-13 6:-13 8:-13 9:-13 3:-12 4:-12 6:-12 7:-12 4:-11 5:-11 7:-11 8:-11 2:-10 3:-10 5:-10 7:-10 14:-10 15:-10 2:-9 4:-9 5:-9 14:-9 16:-9 5:-8 7:-8 9:-8 12:-8 14:-8 15:-8 16:-8 3:-7 4:-7 5:-7 6:-7 7:-7 8:-7 9:-7 11:-7 12:-7 13:-7 3:-6 7:-6 12:-6 13:-6 14:-6 4:-5 5:-5 6:-5 7:-5 8:-5 9:-5 10:-5 11:-5 13:-5 4:-4 5:-4 7:-4 9:-4 11:-4 2:-3 4:-3 10:-3 11:-3 1:-2 2:-2 3:-2 5:-2 3:-1 4:-1 5:-1 0:0 1:0 2:0 0:1 2:1 3:1 4:1 1:2 3:2 0:3 1:3
+> python -B -u -X utf8 code/blockcheck.py --exe TEMP/blocks.exe --earlier --k 9 10 11 12
+earlier 3 4 PASS
+earlier 4 8 PASS
+earlier 5 232 PASS
+earlier 6 4309 PASS
+earlier 7 167 PASS
+earlier 8 2101 PASS
+k9_6-6-8 12041 MIS 179200 13738496 triples/negative [((0, 0), 12041)] PASS
+k9_F-5-6-6 23316 MIS 663552 6832128 triples/negative [((0, 0), 23316)] PASS
+k9_F-6-10 5936 MIS 107520 8677760 triples/negative [((0, 0), 5936)] PASS
+k9_F-8-8 2309 MIS 107520 3358720 triples/negative [((0, 0), 2309)] PASS
+k9_F-F-2-6-6 38415 MIS 431872 2936832 triples/negative [((0, 0), 32854), ((1, 0), 5561)] PASS
+blocks 9 82017 PASS
+k10_5-6-6-6 147284 MIS 2207744 99615744 triples/negative [((0, 0), 147284)] PASS
+k10_6-6-10 69302 MIS 358400 186624480 triples/negative [((0, 0), 69302)] PASS
+k10_6-8-8 52341 MIS 358400 65191936 triples/negative [((0, 0), 52341)] PASS
+k10_F-2-6-6-6 817172 MIS 1401344 42218496 triples/negative [((0, 0), 714541), ((1, 0), 100681), ((1, 1), 1950)] PASS
+k10_F-5-6-8 168013 MIS 1327104 31168512 triples/negative [((0, 0), 168013)] PASS
+k10_F-6-12 33531 MIS 215040 58476288 triples/negative [((0, 0), 33531)] PASS
+k10_F-6-6-7 323675 MIS 1601536 60110336 triples/negative [((0, 0), 321637), ((1, 0), 2038)] PASS
+k10_F-8-10 22464 MIS 215040 38002432 triples/negative [((0, 0), 22464)] PASS
+k10_F-F-2-6-8 273748 MIS 863744 13375488 triples/negative [((0, 0), 231658), ((1, 0), 42090)] PASS
+k10_F-F-4-6-6 303270 MIS 2791424 39583744 triples/negative [((0, 0), 290900), ((1, 0), 12370)] PASS
+k10_F-F-5-5-6 0 MIS 0 0 triples/negative [] PASS
+blocks 10 2210800 PASS
+k11_F-F-6-6-6 35561 MIS 11165696 193560576 triples/negative [((0, 0), 35561)] PASS
+blocks 11 35561 PASS
+k12_F-6-6-6-6 412656 MIS 37158912 2656694272 triples/negative [((0, 0), 412656)] PASS
+k12_F-F-6-6-8 379580 MIS 22331392 880574464 triples/negative [((0, 0), 379580)] PASS
+blocks 12 792236 PASS
+> python -B -u -X utf8 code/trees.py compare 3 4 5 6 7 8
+k3_6 6 unfiltered 4 4 placed, unique 4
+k3_6 4
+3 4 PASS
+k4_8 8 unfiltered 8 8 placed, unique 8
+k4_8 8
+4 8 PASS
+k5_10 10 unfiltered 29 29 placed, unique 29
+k5_10 29
+k5_F-2-6 F[0:2^1,0:6^1] unfiltered 624 576 placed, unique 144
+k5_F-2-6 144
+k5_5-6 5[0:6^1] unfiltered 70 70 placed, unique 59
+k5_5-6 59
+5 232 PASS
+k6_12 12 unfiltered 128 128 placed, unique 128
+k6_12 128
+k6_F-2-8 F[0:2^1,0:8^1] unfiltered 2496 2220 placed, unique 555
+k6_F-2-8 555
+k6_F-4-6 F[0:4^1,0:6^1] unfiltered 4368 3884 placed, unique 971
+k6_F-4-6 971
+k6_F-5-5 0
+k6_5-8 5[0:8^1] unfiltered 266 266 placed, unique 225
+k6_5-8 225
+k6_6-7 6[1:7^0] unfiltered 2672 2672 placed, unique 823
+k6_6-7 823
+k6_2-6-6 2[1:6^1+6^-1] unfiltered 0 0 placed, unique 0
+k6_2-6-6 2[0:6^1,0:6^1] unfiltered 6728 4008 placed, unique 521
+k6_2-6-6 2[-1:6^1+6^1] unfiltered 0 0 placed, unique 0
+k6_2-6-6 6[0:2^1,0:6^1] unfiltered 3246 2710 placed, unique 1086
+k6_2-6-6 1607
+6 4309 PASS
+k7_F-6-6 F[0:6^1,0:6^1] unfiltered 676 620 placed, unique 167
+k7_F-6-6 167
+7 167 PASS
+k8_F-6-8 F[0:6^1,0:8^1] unfiltered 5408 4752 placed, unique 1188
+k8_F-6-8 1188
+k8_6-6-6 6[0:6^1,0:6^1] unfiltered 2344 2116 placed, unique 913
+k8_6-6-6 913
+8 2101 PASS
+> python -B -u -X utf8 code/trees.py check 9 10 11 12
+k9_F-6-10 F[0:6^1,0:10^1] unfiltered 27248 23744 placed, unique 5936
+k9_F-6-10 5936
+k9_F-8-8 F[0:8^1,0:8^1] unfiltered 10816 9050 placed, unique 2309
+k9_F-8-8 2309
+k9_F-F-2-6-6 F[0:F^0[0:6^1]+2^1,0:6^1] unfiltered 56264 44340 placed, unique 5561
+k9_F-F-2-6-6 2[1:F^0[0:6^1],1:F^0[0:6^1]] unfiltered 0 0 placed, unique 0
+k9_F-F-2-6-6 6[1:F^0[0:2^1],1:F^0[0:6^1]] unfiltered 123360 105808 placed, unique 32854
+k9_F-F-2-6-6 38415
+k9_F-5-6-6 F[0:5^1[0:6^1],0:6^1] unfiltered 49400 39276 placed, unique 9819
+k9_F-5-6-6 F[0:5^0+6^1,0:6^1] unfiltered 0 0 placed, unique 0
+k9_F-5-6-6 F[0:6^1,0:6^1[1:5^0]] unfiltered 61464 53988 placed, unique 13497
+k9_F-5-6-6 23316
+k9_6-6-8 6[0:6^1,0:8^1] unfiltered 19430 16616 placed, unique 6796
+k9_6-6-8 8[0:6^1,0:6^1] unfiltered 8738 7911 placed, unique 5245
+k9_6-6-8 12041
+9 82017 PASS
+k10_F-6-12 F[0:6^1,0:12^1] unfiltered 155792 134124 placed, unique 33531
+k10_F-6-12 33531
+k10_F-8-10 F[0:8^1,0:10^1] unfiltered 108992 89856 placed, unique 22464
+k10_F-8-10 22464
+k10_F-F-2-6-8 F[0:F^0[0:6^1]+2^1,0:8^1] unfiltered 225056 168360 placed, unique 42090
+k10_F-F-2-6-8 2[1:F^0[0:6^1],1:F^0[0:8^1]] unfiltered 0 0 placed, unique 0
+k10_F-F-2-6-8 6[1:F^0[0:2^1],1:F^0[0:8^1]] unfiltered 473592 400856 placed, unique 124360
+k10_F-F-2-6-8 8[1:F^0[0:2^1],1:F^0[0:6^1]] unfiltered 248207 211328 placed, unique 107298
+k10_F-F-2-6-8 273748
+k10_F-F-4-6-6 F[0:F^0[0:6^1]+4^1,0:6^1] unfiltered 142064 98960 placed, unique 12370
+k10_F-F-4-6-6 4[1:F^0[0:6^1],1:F^0[0:6^1]] unfiltered 257959 196349 placed, unique 72437
+k10_F-F-4-6-6 6[1:F^0[0:4^1],1:F^0[0:6^1]] unfiltered 831320 703882 placed, unique 218463
+k10_F-F-4-6-6 303270
+k10_F-F-5-5-6 0
+k10_F-5-6-8 F[0:5^1[0:6^1],0:8^1] unfiltered 197600 148460 placed, unique 37115
+k10_F-5-6-8 F[0:5^1[0:8^1],0:6^1] unfiltered 182416 144748 placed, unique 36187
+k10_F-5-6-8 F[0:5^0+6^1,0:8^1] unfiltered 0 0 placed, unique 0
+k10_F-5-6-8 F[0:5^0+8^1,0:6^1] unfiltered 0 0 placed, unique 0
+k10_F-5-6-8 F[0:6^1,0:8^1[1:5^0]] unfiltered 205608 174048 placed, unique 43512
+k10_F-5-6-8 F[0:6^1[1:5^0],0:8^1] unfiltered 245856 204796 placed, unique 51199
+k10_F-5-6-8 168013
+k10_F-6-6-7 F[0:6^1,0:6^1+7^0] unfiltered 10400 8152 placed, unique 2038
+k10_F-6-6-7 F[0:6^1,0:6^1[1:7^0]] unfiltered 825448 719756 placed, unique 179939
+k10_F-6-6-7 F[0:6^1,0:7^1[0:6^1]] unfiltered 672152 566792 placed, unique 141698
+k10_F-6-6-7 323675
+k10_6-6-10 6[0:6^1,0:10^1] unfiltered 97868 82774 placed, unique 33872
+k10_6-6-10 10[0:6^1,0:6^1] unfiltered 47210 42625 placed, unique 35430
+k10_6-6-10 69302
+k10_6-8-8 6[0:8^1,0:8^1] unfiltered 40597 32687 placed, unique 13398
+k10_6-8-8 8[0:6^1,0:8^1] unfiltered 68311 59589 placed, unique 38943
+k10_6-8-8 52341
+k10_F-2-6-6-6 F[0:2^1,0:6^1,0:6^1,0:6^1] unfiltered 52728 2128 placed, unique 532
+k10_F-2-6-6-6 F[0:2^1+6^0[0:6^1],0:6^1] unfiltered 383448 301240 placed, unique 75310
+k10_F-2-6-6-6 F[0:2^0[0:6^1]+6^1,0:6^1] unfiltered 134264 101484 placed, unique 25371
+k10_F-2-6-6-6 F[0:6^1,0:6^1,-1:2^1+6^1] unfiltered 73008 7800 placed, unique 1950
+k10_F-2-6-6-6 2[1:F^0[0:6^1],1:6^1+6^-1] unfiltered 0 0 placed, unique 0
+k10_F-2-6-6-6 2[1:F^0[0:6^1],1:6^0[0:6^1]] unfiltered 0 0 placed, unique 0
+k10_F-2-6-6-6 2[1:F^0[0:6^1],-1:6^1+6^1] unfiltered 0 0 placed, unique 0
+k10_F-2-6-6-6 6[1:F^0[0:2^1],1:6^0[0:6^1]] unfiltered 689352 579636 placed, unique 180716
+k10_F-2-6-6-6 6[1:F^0[0:2^1],0:6^1,0:6^1] unfiltered 89448 61562 placed, unique 17431
+k10_F-2-6-6-6 6[1:F^0[0:6^1],1:2^1+6^-1] unfiltered 0 0 placed, unique 0
+k10_F-2-6-6-6 6[1:F^0[0:6^1],1:2^0[0:6^1]] unfiltered 863648 700528 placed, unique 219936
+k10_F-2-6-6-6 6[1:F^0[0:6^1],1:2^-1+6^1] unfiltered 0 0 placed, unique 0
+k10_F-2-6-6-6 6[1:F^0[0:6^1],1:6^0[0:2^1]] unfiltered 921184 769434 placed, unique 240433
+k10_F-2-6-6-6 6[1:F^0[0:6^1],0:2^1,0:6^1] unfiltered 362720 184392 placed, unique 55493
+k10_F-2-6-6-6 6[1:F^0[0:6^1],-1:2^1+6^1] unfiltered 0 0 placed, unique 0
+k10_F-2-6-6-6 817172
+k10_5-6-6-6 5[1:6^1+6^-1,0:6^1] unfiltered 0 0 placed, unique 0
+k10_5-6-6-6 5[1:6^0[0:6^1],0:6^1] unfiltered 87752 68281 placed, unique 58635
+k10_5-6-6-6 5[0:6^1,0:6^1,0:6^1] unfiltered 24335 8196 placed, unique 7562
+k10_5-6-6-6 5[0:6^1,-1:6^1+6^1] unfiltered 0 0 placed, unique 0
+k10_5-6-6-6 6[1:5^0,1:6^0[0:6^1]] unfiltered 282732 238668 placed, unique 74285
+k10_5-6-6-6 6[1:5^0,0:6^1,0:6^1] unfiltered 36480 24030 placed, unique 6802
+k10_5-6-6-6 6[0:5^0+6^1,0:6^1] unfiltered 0 0 placed, unique 0
+k10_5-6-6-6 147284
+10 2210800 PASS
+k11_F-F-6-6-6 6[1:F^0[0:6^1],1:F^0[0:6^1]] unfiltered 131608 113182 placed, unique 35561
+k11_F-F-6-6-6 35561
+11 35561 PASS
+k12_F-F-6-6-8 6[1:F^0[0:6^1],1:F^0[0:8^1]] unfiltered 1010528 851352 placed, unique 265436
+k12_F-F-6-6-8 8[1:F^0[0:6^1],1:F^0[0:6^1]] unfiltered 265091 223932 placed, unique 114144
+k12_F-F-6-6-8 379580
+k12_F-6-6-6-6 F[0:6^1,0:6^1,0:6^1,0:6^1] unfiltered 28561 200 placed, unique 55
+k12_F-6-6-6-6 6[1:F^0[0:6^1],1:6^0[0:6^1]] unfiltered 1471192 1214120 placed, unique 380491
+k12_F-6-6-6-6 6[1:F^0[0:6^1],0:6^1,0:6^1] unfiltered 191360 112068 placed, unique 32110
+k12_F-6-6-6-6 412656
+12 792236 PASS
+Research checks PASS. Time in seconds 2006.25

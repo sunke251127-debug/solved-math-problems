@@ -1,0 +1,208 @@
+Python 3.14.2 NetworkX 3.6.1
+128 local tip inequalities PASS
+Construction and decomposition PASS
+> python -B -u -X utf8 code/check14.py
+21 family members PASS
+1 52 {2: 8, 3: 4} [(2, 0)] [(4, 1, 4, 0)] [(2, 1, 1), (2, 1, 1), (2, 1, 1), (3, 1, 1)]
+2 52 {2: 8, 3: 4} [(3, 0)] [(4, 1, 4, 0)] [(2, 1, 1), (2, 1, 1), (2, 1, 1), (3, 1, 1)]
+3 52 {2: 8, 3: 8} [] [(4, 2, 4, 0)] [(2, 1, 1), (2, 1, 1), (2, 1, 1), (2, 1, 1)]
+4 52 {2: 8, 3: 4} [(-4, 2)] [(4, 1, 4, 0)] [(2, 1, 1), (2, 1, 1), (2, 1, 1), (3, 1, 1)]
+5 52 {2: 8, 3: 8, 4: 2} [] [(4, 2, 4, 0)] [(2, 1, 1), (2, 1, 1), (2, 1, 1), (2, 1, 1)]
+6 52 {2: 9, 3: 6, 4: 1} [] [(4, 2, 4, 0)] [(2, 1, 1), (2, 1, 1), (2, 1, 1), (2, 1, 1)]
+7 52 {2: 7, 3: 10, 4: 3} [] [(4, 2, 4, 0)] [(2, 1, 1), (2, 1, 1), (2, 1, 1), (2, 1, 1)]
+8 54 {2: 6, 3: 14, 4: 10} [] [(4, 2, 4, 0)] [(2, 1, 1), (2, 1, 1), (2, 1, 1), (2, 1, 1)]
+9 54 {2: 6, 3: 14, 4: 10, 5: 2} [] [(4, 2, 4, 0)] [(2, 1, 1), (2, 1, 1), (2, 1, 1), (2, 1, 1)]
+353 independent-set instances checked. 9 matchable 14-cell cases. 3 admit deletion to the 13-cell minimum.
+> python -B -u -X utf8 code/independent.py --k 1 2 3 4 5 6 7 8
+cells 1 vertices 6 maximum 3 sets 2 forcing counts {1: 2}
+certificate1.json.gz fa8790d914d5269cf0fca2365390cb2f655dbb997e7d87ff90b680cd8af5b51a
+cells 13 vertices 48 maximum 24 sets 12 forcing counts {2: 8, 3: 4}
+certificate2.json.gz 9bc4c6a346bca4f446cd8af962d737585dfcdf534fc5dbe4caf6faa6708bc602
+cells 22 vertices 82 maximum 41 sets 64 forcing counts {3: 14, 4: 30, 5: 18, 6: 2}
+certificate3.json.gz 1150fe4f15d1217bae1a013344f3e4c920e50f177166191e489786cb45e8757a
+cells 31 vertices 114 maximum 57 sets 128 forcing counts {4: 30, 5: 62, 6: 34, 7: 2}
+certificate4.json.gz 130b68436bf754e76b6d64ee60a213f08cf0ea8ac66b3231c0666ff79bf733f3
+cells 40 vertices 146 maximum 73 sets 256 forcing counts {5: 62, 6: 126, 7: 66, 8: 2}
+certificate5.json.gz 78b764c62ec5e1b95ff67a15de3da88cd4a5d34f3e5fe540a4850406aaf2dbc2
+cells 49 vertices 178 maximum 89 sets 512 forcing counts {6: 126, 7: 254, 8: 130, 9: 2}
+certificate6.json.gz c731d81a57af7ab8de47373eed6f003bb890e248d507d309024486c4e3ea3109
+cells 57 vertices 208 maximum 104 sets 26880 forcing counts {7: 504, 8: 2560, 9: 5872, 10: 7744, 11: 6208, 12: 3008, 13: 848, 14: 128, 15: 8}
+certificate7.json.gz c89129809316e869829b45c090bf6a86fd5fe6dcab488c07d16726acb266efe8
+cells 66 vertices 240 maximum 120 sets 53760 forcing counts {8: 1072, 9: 5408, 10: 12232, 11: 15760, 12: 12168, 13: 5536, 14: 1400, 15: 176, 16: 8}
+certificate8.json.gz 5e80975d09d26bf2f7b92f5da8a0ab022f29cc7f0e36a615a7e8658744b28e0d
+> python -B -u -X utf8 code/recheck22.py
+All connected four-cell cores up to symmetry: 7
+Choices of six positions: 5292 surviving shapes: 10
+Hall deficit 20 19 in 81 vertices
+Hall deficit 30 28 in 82 vertices
+Hall deficit 29 28 in 81 vertices
+Hall deficit 21 20 in 82 vertices
+Hall deficit 42 39 in 81 vertices
+With perfect matching: 5
+1 80 56 {2: 1, 3: 24, 4: 22, 5: 8, 6: 1}
+2 84 160 {3: 16, 4: 52, 5: 64, 6: 28}
+3 80 44 {3: 24, 4: 20}
+4 84 128 {3: 14, 4: 44, 5: 48, 6: 20, 7: 2}
+5 82 64 {3: 14, 4: 30, 5: 18, 6: 2}
+> python -B -u -X utf8 code/lean57.py
+PASS | 57 faces | 208 vertices | 264 edges | 104 matched pairs | 32 groups | 36 generators
+> python -B -u -X utf8 code/tiles.py
+PASS | 5 initial tiles, 1 additional tile | 52206 bytes
+> python -B -u -X utf8 code/robust.py
+piece 1 eligible 0 maximal []
+piece 2 eligible 64 maximal [(0, 1, 3, 4, 15, 17)]
+piece 3 eligible 1 maximal [()]
+piece 4 eligible 64 maximal [(0, 1, 3, 6, 13, 15)]
+piece 5 eligible 16 maximal [(0, 2, 6, 12)]
+> python -B -u -X utf8 tools/atlas.py
+k 9 82017 chain index 40850 compressed groups 22
+k 10 2210800 chain index 1285307 compressed groups 567
+k 11 35561 chain index 34211 compressed groups 576
+k 12 792236 chain index 772643 compressed groups 770
+Atlas: 3127437 optimal systems and 13 supplements. 42647309 bytes
+Two regional computations: 4 terminals 1 spectra agree
+Two regional computations: 6 terminals 5 spectra agree
+Two regional computations: 8 terminals 20 spectra agree
+Two regional computations: 10 terminals 182 spectra agree
+Two regional computations: 12 terminals 1817 spectra agree
+> python -B -u -X utf8 code/catalogue.py
+k3_6.txt.gz 4
+3 total 4
+k4_8.txt.gz 8
+4 total 8
+k5_10.txt.gz 29
+5 {'pattern': (0, 2, 6), 'star': False, 'signatures': 8, 'placements': 576, 'new': 144}
+k5_F-2-6.txt.gz 144
+5 {'pattern': (5, 6), 'star': False, 'signatures': 6, 'placements': 70, 'new': 59}
+k5_5-6.txt.gz 59
+5 total 232
+k6_12.txt.gz 128
+6 {'pattern': (0, 2, 8), 'star': False, 'signatures': 8, 'placements': 2220, 'new': 555}
+k6_F-2-8.txt.gz 555
+6 {'pattern': (0, 4, 6), 'star': False, 'signatures': 8, 'placements': 3884, 'new': 971}
+k6_F-4-6.txt.gz 971
+6 {'pattern': (0, 5, 5), 'star': False, 'signatures': 0, 'placements': 0, 'new': 0}
+k6_F-5-5.txt.gz 0
+6 {'pattern': (5, 8), 'star': False, 'signatures': 6, 'placements': 266, 'new': 225}
+k6_5-8.txt.gz 225
+6 {'pattern': (6, 7), 'star': False, 'signatures': 32, 'placements': 2672, 'new': 823}
+k6_6-7.txt.gz 823
+6 {'pattern': (2, 6, 6), 'star': False, 'signatures': 2, 'placements': 4008, 'new': 521}
+6 {'pattern': (6, 2, 6), 'star': False, 'signatures': 84, 'placements': 2710, 'new': 1086}
+6 {'pattern': (2, 6, 6), 'star': True, 'signatures': 0, 'placements': 0, 'new': 0}
+k6_2-6-6.txt.gz 1607
+6 total 4309
+7 {'pattern': (0, 6, 6), 'star': False, 'signatures': 8, 'placements': 1240, 'new': 167}
+k7_F-6-6.txt.gz 167
+7 total 167
+8 {'pattern': (0, 6, 8), 'star': False, 'signatures': 8, 'placements': 4752, 'new': 1188}
+k8_F-6-8.txt.gz 1188
+8 {'pattern': (6, 6, 6), 'star': False, 'signatures': 84, 'placements': 4232, 'new': 913}
+8 {'pattern': (6, 6, 6), 'star': True, 'signatures': 0, 'placements': 0, 'new': 0}
+k8_6-6-6.txt.gz 913
+8 total 2101
+> g++ -std=c++17 -O3 code/graphcheck.cpp -o TEMP/graphcheck.exe
+> g++ -std=c++17 -O3 code/enumerate14.cpp -o TEMP/enumerate14.exe
+> python -B -u -X utf8 code/verifycat.py --exe TEMP/graphcheck.exe
+chain 3 k3_6.txt.gz 4 22,82,103,13,3,3,3,64,3=14 4=30 5=18 6=2
+k3_6.txt.gz 4 PASS
+k 3 counts Counter({3: 4}) vertices [(80, 1), (82, 1), (84, 2)] MIS range 44 160
+spectra3.csv.gz e059363a6be9743ac49c66d2f0ef2b71c4e6113d36352a87d74bddf45426d46e
+chain 4 k4_8.txt.gz 7 31,114,144,15,4,4,4,128,4=30 5=62 6=34 7=2
+k4_8.txt.gz 8 PASS
+k 4 counts Counter({4: 8}) vertices [(112, 1), (114, 4), (116, 3)] MIS range 128 672
+spectra4.csv.gz e55c1a30e944846beb82fcda74e47a3df9c4aa774b8ca08ec91a9a6273503b1f
+chain 5 k5_10.txt.gz 24 40,146,185,17,5,5,5,256,5=62 6=126 7=66 8=2
+k5_10.txt.gz 29 PASS
+k5_5-6.txt.gz 59 PASS
+k5_F-2-6.txt.gz 144 PASS
+k 5 counts Counter({5: 232}) vertices [(142, 3), (144, 25), (146, 83), (148, 102), (150, 18), (152, 1)] MIS range 256 7644
+spectra5.csv.gz 0c7680acebe61ed377cd0b8d89cb3b2b7b6f9c0498e004f4e62873c752e65f2c
+chain 6 k6_12.txt.gz 113 49,178,226,19,6,6,6,512,6=126 7=254 8=130 9=2
+k6_12.txt.gz 128 PASS
+k6_2-6-6.txt.gz 1607 PASS
+k6_5-8.txt.gz 225 PASS
+k6_6-7.txt.gz 823 PASS
+k6_F-2-8.txt.gz 555 PASS
+k6_F-4-6.txt.gz 971 PASS
+k6_F-5-5.txt.gz 0 PASS
+k 6 counts Counter({6: 4309}) vertices [(174, 41), (176, 342), (178, 1064), (180, 1601), (182, 971), (184, 289), (186, 1)] MIS range 512 53360
+spectra6.csv.gz d10b67e6e1d4330b4732d6bc2282deffa6548c0bcbe18a2e58d3cf6a83523717
+chain 7 k7_F-6-6.txt.gz 157 57,208,264,32,7,7,7,26880,7=504 8=2560 9=5872 10=7744 11=6208 12=3008 13=848 14=128 15=8
+k7_F-6-6.txt.gz 167 PASS
+k 7 counts Counter({7: 167}) vertices [(204, 2), (206, 7), (208, 32), (210, 56), (212, 70)] MIS range 26880 175104
+spectra7.csv.gz b03695c44289021f9c55625a33b9828aec8366de7b59278bef2c29a049165784
+k8_6-6-6.txt.gz 913 PASS
+chain 8 k8_F-6-8.txt.gz 1102 66,240,305,34,8,8,8,53760,8=1072 9=5408 10=12232 11=15760 12=12168 13=5536 14=1400 15=176 16=8
+k8_F-6-8.txt.gz 1188 PASS
+k 8 counts Counter({8: 2101}) vertices [(236, 16), (238, 107), (240, 401), (242, 754), (244, 681), (246, 109), (248, 33)] MIS range 53760 2409856
+spectra8.csv.gz 5b902e4557396fad0cfb1667b803a58b557f0e60f6d38a142a63660ef4f8b2be
+> python -B -u -X utf8 code/regenerate.py --exe TEMP/graphcheck.exe
+4 cells 30 templates modulo translation 10 at specified mark
+6 cells 96 templates modulo translation 48 at specified mark
+assembled (5, 6) 332
+k5_5-6.txt.gz PASSED 59 {3: 4, 4: 269, 5: 59}
+assembled (0, 2, 6) 454
+k5_F-2-6.txt.gz PASSED 144 {3: 42, 4: 268, 5: 144}
+assembled (0, 2, 8) 4059
+k6_F-2-8.txt.gz PASSED 555 {3: 278, 4: 1271, 5: 1955, 6: 555}
+assembled (0, 4, 6) 5422
+k6_F-4-6.txt.gz PASSED 971 {4: 937, 5: 3514, 6: 971}
+assembled (0, 5, 5) 2222
+k6_F-5-5.txt.gz PASSED 0 {4: 581, 5: 1641}
+assembled (5, 8) 2975
+k6_5-8.txt.gz PASSED 225 {3: 79, 4: 919, 5: 1752, 6: 225}
+assembled (6, 7) 6810
+k6_6-7.txt.gz PASSED 823 {4: 1545, 5: 4442, 6: 823}
+assembled (2, 6, 6) 2241
+assembled (6, 2, 6) 6900
+assembled star 7890
+k6_2-6-6.txt.gz PASSED 1607 {4: 467, 5: 5816, 6: 1607}
+assembled (0, 6, 6) 953
+k7_F-6-6.txt.gz PASSED 167 {5: 260, 6: 526, 7: 167}
+assembled (0, 6, 8) 16589
+k8_F-6-8.txt.gz PASSED 1188 {4: 34, 5: 2450, 6: 6845, 7: 6072, 8: 1188}
+assembled (6, 6, 6) 7245
+assembled star 7245
+k8_6-6-6.txt.gz PASSED 913 {5: 63, 6: 1368, 7: 4901, 8: 913}
+> python -B -u -X utf8 code/cuts.py --exe TEMP/graphcheck.exe
+3 4 profiles 1 weights {1: 24}
+4 8 profiles 1 weights {1: 64}
+5 232 profiles 3 weights {0: 347, 1: 2320}
+6 4309 profiles 7 weights {0: 7314, 1: 51708}
+7 167 profiles 1 weights {0: 334, 1: 2338}
+8 2101 profiles 2 weights {0: 4202, 1: 33616}
+Additional tests {'chains': 20, 'strict': 148, 'tight': 73, 'unbalanced': 379}
+> python -B -u -X utf8 code/short.py
+q 2 D 2 raw 1 matched 1 f Counter({1: 1})
+q 3 D 1 raw 1 matched 0 f Counter()
+q 4 paired contacts of length two: 0
+q 4 D 2 raw 12 matched 6 f Counter({2: 6})
+q 5 paired contacts of length two: 0
+q 5 D 1 raw 13 matched 3 f Counter({2: 3})
+q 7 paired contacts of length two: 0
+q 7 D 1 raw 315 matched 48 f Counter({3: 35, 2: 13})
+> TEMP/enumerate14.exe
+summary14.csv reproduced
+hard14.csv reproduced
+> python -B -u -X utf8 code/stress.py --exe TEMP/enumerate14.exe
+small {'F': 0, 'analysed': 18360, 'clique': 951, 'double': 2346, 'expanded': 1278, 'faces': 177933, 'four_edges': 1, 'g=0': 8338, 'g=1': 745, 'g>=2': 65, 'long': 155, 'long3': 1, 'one_SCC': 13788, 'several_SCCs': 4572, 'several_long': 2, 'surplus': 6682, 'terminals': 9148}
+fourteen {'F': 3, 'analysed': 9, 'expanded': 9, 'faces': 126, 'g=0': 36, 'several_SCCs': 9, 'surplus': 3, 'terminals': 36}
+alternative {'F': 0, 'analysed': 46, 'double': 506, 'faces': 3063, 'g=0': 550, 'one_SCC': 2, 'several_SCCs': 44, 'surplus': 484, 'terminals': 550}
+all_optima {'F': 3025, 'analysed': 6821, 'double': 2306, 'expanded': 16712, 'faces': 368942, 'g=0': 87698, 'g=1': 2372, 'several_SCCs': 6821, 'terminals': 90070}
+random {'F': 0, 'analysed': 1046, 'clique': 8, 'double': 51, 'expanded': 82, 'faces': 36637, 'four_edges': 3, 'g=0': 154, 'g=1': 37, 'g>=2': 100, 'long': 70, 'long3': 10, 'one_SCC': 917, 'repeated': 43, 'several_SCCs': 129, 'several_long': 12, 'surplus': 224, 'terminals': 291}
+series {'F': 648, 'analysed': 144, 'expanded': 1428, 'faces': 27784, 'g=0': 6352, 'one_SCC': 4, 'several_SCCs': 140, 'surplus': 105, 'terminals': 6352}
+shared_three {'F': 0, 'T_degree_ge3': 100, 'analysed': 100, 'double': 100, 'expanded': 200, 'faces': 4900, 'g=0': 1200, 'several_SCCs': 100, 'terminals': 1200}
+all_F {'F': 91, 'analysed': 13, 'expanded': 91, 'faces': 1183, 'g=0': 286, 'several_SCCs': 13, 'several_switches': 19, 'switch_possible': 23, 'terminals': 286}
+artificial cores 35 with holes after expansion 14
+> python -B -u -X utf8 code/discrete.py --exe TEMP/enumerate14.exe
+small {'graphs': 18360, 'terminals': 9148, 'expansions': 1278, 'long_interfaces': 117}
+fourteen {'graphs': 9, 'terminals': 36, 'expansions': 9, 'long_interfaces': 0}
+alternative {'graphs': 46, 'terminals': 550}
+all_optima {'graphs': 6821, 'terminals': 90070, 'expansions': 16712, 'long_interfaces': 0}
+random {'graphs': 1046, 'terminals': 291, 'expansions': 82, 'long_interfaces': 52, 'parallel': 139}
+series {'graphs': 144, 'terminals': 6352, 'expansions': 1428, 'long_interfaces': 0}
+shared_three {'graphs': 100, 'terminals': 1200, 'expansions': 200, 'long_interfaces': 0}
+all_F {'graphs': 13, 'terminals': 286, 'expansions': 91, 'long_interfaces': 0}
+extra cells with holes tested {'parallel': 97, 'two_cell_holes': 91}
+Checks passed. Time in seconds 523.36

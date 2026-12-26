@@ -1,0 +1,74 @@
+name: Verify hexagonal forcing
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "problems/hexagonal-forcing/**"
+      - ".github/workflows/hexagonal-forcing.yml"
+  pull_request:
+    paths:
+      - "problems/hexagonal-forcing/**"
+      - ".github/workflows/hexagonal-forcing.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lean:
+    name: Hexagonal forcing · Lean 4.28 and kernel replay
+    runs-on: ubuntu-24.04
+    timeout-minutes: 140
+    defaults:
+      run:
+        shell: bash
+        working-directory: problems/hexagonal-forcing/formal
+    env:
+      MATHLIB_NO_CACHE_ON_UPDATE: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0 # v6.0.3
+        with:
+          persist-credentials: false
+
+      - name: Recompute the finite certificates and test both constructions
+        working-directory: problems/hexagonal-forcing
+        run: |
+          python3 code/lean57.py
+          python3 code/tiles.py
+          python3 code/chain.py 7 --spectrum --file "$RUNNER_TEMP/case57.json"
+          python3 - "$RUNNER_TEMP/case57.json" <<'PY'
+          import json, sys
+          case = json.load(open(sys.argv[1]))
+          assert (case['h'], case['vertices'], case['blocks']) == (57, 208, 32)
+          assert case['max_sets'] == 26880 and case['force']['7'] == 504
+          print("k=7 witness checked from cells")
+          PY
+          g++ -std=c++17 -O3 code/blocks.cpp -o "$RUNNER_TEMP/blocks"
+          python3 code/offset.py --blocks "$RUNNER_TEMP/blocks"
+
+      - name: Install elan
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl --fail --silent --show-error --location --retry 3 \
+            https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz \
+            --output elan.tar.gz
+          echo "797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan.tar.gz" | sha256sum --check
+          tar -xzf elan.tar.gz elan-init
+          ./elan-init -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Load pinned Lean and the mathlib import closure
+        run: |
+          lean --version
+          mapfile -t modules < <(awk '/^import Mathlib\./ {print $2}' *.lean | sort -u)
+          (( ${#modules[@]} > 0 ))
+          lake exe cache get "${modules[@]}"
+          test -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Finset/Card.olean
+
+      - name: Start from empty output, check axiom sets, replay every import of Audit
+        run: |
+          bin="$(lean --print-prefix)/bin"
+          python3 -u check.py --mathlib .lake/packages/mathlib \
+            --lean "$bin/lean" --leanchecker "$bin/leanchecker" --replay

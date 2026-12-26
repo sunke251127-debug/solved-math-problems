@@ -1,0 +1,5 @@
+k 9 82017 chain index 40850 compressed groups 22
+k 10 2210800 chain index 1285307 compressed groups 567
+k 11 35561 chain index 34211 compressed groups 576
+k 12 792236 chain index 772643 compressed groups 770
+Atlas: 3127437 optimal systems and 13 supplements. 42647309 bytes

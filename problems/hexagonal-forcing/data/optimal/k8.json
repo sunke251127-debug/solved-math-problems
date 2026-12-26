@@ -1,0 +1,49 @@
+{
+  "k8_F-6-8.txt.gz": {
+    "number": 1188,
+    "file": "k8_F-6-8.txt.gz",
+    "text_sha256": "145068d1cdcd6c4e85d9f9afada1b79f1d4b6df511315dfb22744037ce33bca9",
+    "cases": [
+      {
+        "pattern": [
+          0,
+          6,
+          8
+        ],
+        "star": false,
+        "signatures": 8,
+        "placements": 4752,
+        "new": 1188
+      }
+    ]
+  },
+  "k8_6-6-6.txt.gz": {
+    "number": 913,
+    "file": "k8_6-6-6.txt.gz",
+    "text_sha256": "f99b1c7eb01f168b30b77404c6bee1962378d2a11a2307e6a272c08c4550a4fa",
+    "cases": [
+      {
+        "pattern": [
+          6,
+          6,
+          6
+        ],
+        "star": false,
+        "signatures": 84,
+        "placements": 4232,
+        "new": 913
+      },
+      {
+        "pattern": [
+          6,
+          6,
+          6
+        ],
+        "star": true,
+        "signatures": 0,
+        "placements": 0,
+        "new": 0
+      }
+    ]
+  }
+}

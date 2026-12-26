@@ -1,0 +1,26 @@
+{
+  "q": 4,
+  "z": 1,
+  "stats": {
+    "trees": 1,
+    "placements": 3,
+    "matched_before_dedup": 1,
+    "distinct": 1
+  },
+  "list": [
+    {
+      "neutral": "0:0",
+      "shape": "1:-2 2:-2 -1:-1 1:-1 -2:0 -1:0 0:0 1:0 2:0 -1:1 1:1 -2:2 -1:2",
+      "q": 4,
+      "s": 2,
+      "t": 2,
+      "k": 2,
+      "dist": {
+        "2": 8,
+        "3": 4
+      },
+      "blocks": 8,
+      "private": 0
+    }
+  ]
+}

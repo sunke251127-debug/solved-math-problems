@@ -1,0 +1,24 @@
+{
+  "total": 323675,
+  "sha256": "a3b79409dcbc07a59dd5d5b9267e98f87ddb912bed1e3fffe4d900da727c286e",
+  "trees": [
+    {
+      "root": "F[0:6^1,0:6^1+7^0]",
+      "potential": 10400,
+      "placed": 8152,
+      "optimal": 2038
+    },
+    {
+      "root": "F[0:6^1,0:6^1[1:7^0]]",
+      "potential": 825448,
+      "placed": 719756,
+      "optimal": 179939
+    },
+    {
+      "root": "F[0:6^1,0:7^1[0:6^1]]",
+      "potential": 672152,
+      "placed": 566792,
+      "optimal": 141698
+    }
+  ]
+}

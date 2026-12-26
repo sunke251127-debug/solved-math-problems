@@ -1,5 +1,23 @@
 <a name="数学问题与证明"></a>
 
+# 已解决的数学问题
+
+[English](README.md) · **简体中文** · [六角系统](problems/hexagonal-forcing/RESULTS.md) · [二进制模式与卷积](#二进制模式计数与卷积的最优对数凹界)
+
+## 六角系统中最大独立集强迫数的精确极值
+
+在有完美匹配的无孔六角系统中，若唯一确定某个最大独立集最少需要指定 $k$ 个顶点，系统最少需要多少个六边形？
+
+$$
+H(1)=1,\qquad H(2)=13,\qquad H(k)=\left\lceil\frac{35k-17}{4}\right\rceil\quad(k\ge3).
+$$
+
+每个更大的整数规模都可实现。**首次小于 $9k-5$ 是 $k=7$ 时的 57 面图**。Lean 验证了精确阈值、极限 $35/4$ 以及附加源汇差条件的极值。至 $k=12$ 的最优形状计数另用有限计算核验。
+
+[结论与反例](problems/hexagonal-forcing/RESULTS.md) · [论文 PDF](problems/hexagonal-forcing/output/pdf/六角系统中最大独立集强迫数的精确极值.pdf) · [Lean 主定理](problems/hexagonal-forcing/formal/Direct.lean) · [GitHub 验证](https://github.com/sunke251127-debug/solved-math-problems/actions/workflows/hexagonal-forcing.yml)
+
+---
+
 # 二进制模式计数与卷积的最优对数凹界
 
 [English](README.md) · **简体中文** · [研究结果与证明索引](problems/binary-pattern-log-concavity/RESULTS.md) · [多模式导读](problems/binary-pattern-log-concavity/two-run/overview.zh-CN.md) · [Lean 定理与测试](problems/binary-pattern-log-concavity/Lean/README.md) · [贡献与文献](CONTRIBUTIONS.zh-CN.md)

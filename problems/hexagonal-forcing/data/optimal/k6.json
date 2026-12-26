@@ -1,0 +1,136 @@
+{
+  "k6_12.txt.gz": {
+    "number": 128,
+    "file": "k6_12.txt.gz",
+    "text_sha256": "d9d828651556a0b04cd26324515bd44d40dc01241672b769247f2c470f9811f2",
+    "cases": []
+  },
+  "k6_F-2-8.txt.gz": {
+    "number": 555,
+    "file": "k6_F-2-8.txt.gz",
+    "text_sha256": "2bd6b2ab4f2255a67cbba538c1ed4cabe3ebfb5f3df2a36f948b747cb73257ed",
+    "cases": [
+      {
+        "pattern": [
+          0,
+          2,
+          8
+        ],
+        "star": false,
+        "signatures": 8,
+        "placements": 2220,
+        "new": 555
+      }
+    ]
+  },
+  "k6_F-4-6.txt.gz": {
+    "number": 971,
+    "file": "k6_F-4-6.txt.gz",
+    "text_sha256": "87b647c8b2925b2892902b848a9051562c92197b6e59a0e1f146b74e2be5f56b",
+    "cases": [
+      {
+        "pattern": [
+          0,
+          4,
+          6
+        ],
+        "star": false,
+        "signatures": 8,
+        "placements": 3884,
+        "new": 971
+      }
+    ]
+  },
+  "k6_F-5-5.txt.gz": {
+    "number": 0,
+    "file": "k6_F-5-5.txt.gz",
+    "text_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "cases": [
+      {
+        "pattern": [
+          0,
+          5,
+          5
+        ],
+        "star": false,
+        "signatures": 0,
+        "placements": 0,
+        "new": 0
+      }
+    ]
+  },
+  "k6_5-8.txt.gz": {
+    "number": 225,
+    "file": "k6_5-8.txt.gz",
+    "text_sha256": "81e5df5b0594592ef291518eebcf7392443dc733060c14eaefb03525162c037b",
+    "cases": [
+      {
+        "pattern": [
+          5,
+          8
+        ],
+        "star": false,
+        "signatures": 6,
+        "placements": 266,
+        "new": 225
+      }
+    ]
+  },
+  "k6_6-7.txt.gz": {
+    "number": 823,
+    "file": "k6_6-7.txt.gz",
+    "text_sha256": "236dd23acbc0091827b0231754c7b650f7476704f80c8a2638d4e9472b4c18d6",
+    "cases": [
+      {
+        "pattern": [
+          6,
+          7
+        ],
+        "star": false,
+        "signatures": 32,
+        "placements": 2672,
+        "new": 823
+      }
+    ]
+  },
+  "k6_2-6-6.txt.gz": {
+    "number": 1607,
+    "file": "k6_2-6-6.txt.gz",
+    "text_sha256": "70e12c52765884c7cc7a3aed8be31cbf7202fd59b02a888e3136d4bdfea13015",
+    "cases": [
+      {
+        "pattern": [
+          2,
+          6,
+          6
+        ],
+        "star": false,
+        "signatures": 2,
+        "placements": 4008,
+        "new": 521
+      },
+      {
+        "pattern": [
+          6,
+          2,
+          6
+        ],
+        "star": false,
+        "signatures": 84,
+        "placements": 2710,
+        "new": 1086
+      },
+      {
+        "pattern": [
+          2,
+          6,
+          6
+        ],
+        "star": true,
+        "signatures": 0,
+        "placements": 0,
+        "new": 0
+      }
+    ]
+  }
+}

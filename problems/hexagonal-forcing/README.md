@@ -1,0 +1,48 @@
+# How many hexagons force $k$ choices?
+
+[中文结果与复核](RESULTS.md) · [Paper in Chinese, PDF](output/pdf/六角系统中最大独立集强迫数的精确极值.pdf) · [Proof in Markdown](论文.md) · [Lean proof](formal/README.md) · [Prior work](notes/03-文献查新.md)
+
+For a maximum independent set $I$ of a graph $G$, a forcing set is a subset of $I$ contained in no other maximum independent set. Let $f(G)$ be the minimum size over **all** $I$ and their forcing sets. We consider finite, connected, hole-free patches of the hexagonal tiling with a perfect matching. The graph consists of the vertices and edges of the cells. Only membership in the independent set is prescribed.
+
+## Exact minimum
+
+Let $H(k)$ be the fewest hexagons in a patch with $f(G)=k$. For positive integers $k$,
+
+$$
+H(1)=1,\qquad H(2)=13,\qquad H(k)=\left\lceil\frac{35k-17}{4}\right\rceil \quad(k\ge3).
+$$
+
+Every integer size at least $H(k)$ occurs. For $k\ge3$ the four successive increments starting at $k=3$ are $9,9,9,8$, repeated indefinitely. Thus $H(k+4)=H(k)+35$ and $H(k)/k\to35/4$.
+
+| $k$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| $H(k)$ | 1 | 13 | 22 | 31 | 40 | 49 | **57** | 66 | 75 | 84 | 92 | 101 |
+
+![Two 22-hexagon patches joined by a 13-hexagon patch. The two shared sides are highlighted.](figures/chain57.svg)
+
+**The first saving occurs at $k=7$.** The two 22-cell pieces need at least three pins each. Even with the states at both seams fixed, the middle piece needs one more. Pinning seven source components suffices. The resulting 57-cell system has 208 vertices, 264 edges and 26,880 maximum independent sets. Exactly 504 of the sets have forcing number seven. The last two counts are independent finite checks. [Coordinates, maximum sets and forcing certificates](data/certificate7.json.gz) · [Lean witness](formal/Bridge57.lean)
+
+## Why the bound is sharp
+
+A maximum independent set chooses one end of each edge in a perfect matching. Edges between pairs impose implications. After contracting strongly connected components, solutions are monotone binary states on a poset. To force a state, pin its minimal ones and maximal zeros.
+
+The source and sink components, together with the remaining connected regions, form an incidence tree. Charging boundary vertices to the terminal components and expanding each remaining region by one layer gives an exact area identity. The cheapest four-terminal region has a small, rigid order. Its ability to change the forcing cost at both sources at once limits how many such regions can appear. Sections 2–10 give the lower bound. Sections 11–14 construct a chain whose area meets it for every parameter.
+
+A second counting argument in sections 36–38 also accounts for surplus terminals. If $s,t$ are the source and sink counts and $0\le d\le k-2$, the minimum subject to $f(G)\ge k$ and $s+t\ge2k+d$ is
+
+$$
+H(k-d)+13d.
+$$
+
+The same minimum holds with the condition $|s-t|\ge d$ in place of the condition on the sum. A single construction has $s=f(G)=k$, $t=k+d$ and every cell on the outside. [Proof notes](notes/15-源汇约束与稳定性.md) · [Lean theorem](formal/Offset.lean) · [Coordinates](code/offset.py)
+
+## Verification
+
+- [`Hex.Honey.answer`](formal/Direct.lean) starts from finite cell sets and maximum independent sets. [`main_result`](formal/Exact.lean) and [`limit`](formal/Asymptotic.lean) give the period and limit. [Run the 156-module Lean check and fresh kernel replay](formal/README.md).
+- With Python 3.10+ and the standard library, `python3 code/chain.py 7 --spectrum` reconstructs the example and its histogram. [The direct vertex-level checker](code/independent.py) also verifies it without contracting matching edges.
+- The complete catalogue through $k=12$ contains 3,127,437 optimal shapes up to translation, rotation and reflection. Its completeness uses structural reductions and finite computations. [Scope and method](notes/12-最优形状的树上分类.md) · [Offline viewer, download the raw HTML](图册.html) · [Reproduction commands](RESULTS.md)
+- The subsidiary minimum number of maximum independent sets uses a separate [computer-assisted proof](notes/11-最优规模下的最大独立集最少数.md). The complete classification of sizes attaining the minimum outer layer has a [separate proof](notes/14-外层取等的全部规模.md). Neither is needed to establish $H(k)$.
+
+## Background
+
+Larson and Van Cleemput asked whether a perfect matching guarantees forcing number one in a benzenoid and discussed realizability of larger forcing numbers in [Forcing Independence, pp. 474–475](https://hrcak.srce.hr/file/166555#page=6). Their Table 2 already reports the unrestricted counts at 13 and 14 hexagons. The normal-component digraph has precedents in [Bo and Chen, 2010](https://match.pmf.kg.ac.rs/electronic_versions/Match64/n2/match64n2_497-511.pdf#page=5). The [literature comparison](notes/03-文献查新.md) records the scope and limitations of the search.

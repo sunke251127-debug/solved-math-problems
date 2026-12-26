@@ -1,0 +1,20 @@
+{
+  "k7_F-6-6.txt.gz": {
+    "number": 167,
+    "file": "k7_F-6-6.txt.gz",
+    "text_sha256": "294201e6bad9cbcf64690c7d4235f6a962ca88c277e6b0ea1f18e01911880cce",
+    "cases": [
+      {
+        "pattern": [
+          0,
+          6,
+          6
+        ],
+        "star": false,
+        "signatures": 8,
+        "placements": 1240,
+        "new": 167
+      }
+    ]
+  }
+}

@@ -1,0 +1,89 @@
+"""Rebuild every local module in an empty directory, and check the printed axiom sets.
+Requires Lean 4.28.0 and a prebuilt mathlib v4.28.0. Does not install or download anything.
+"""
+import argparse
+from pathlib import Path
+import os
+import re
+import shutil
+import subprocess
+import tempfile
+
+HERE = Path(__file__).resolve().parent
+LOCAL = Path(os.environ.get("LOCALAPPDATA", str(Path.home()))) / "LeanToolchains"
+DEFAULT_LEAN = LOCAL / "lean-4.28.0-windows" / "bin" / "lean.exe"
+NAMES = "Basics Matching Collapse Geometry Switch Colour Panel ApplyPanel Marking BothSides Lower Modules Vary Result Table Data57 Shape57 Graph57 Projection57 Bridge57 Honey Seam Pins Slide Grow Sized Meaning Shell Mesh LocalOrder Moves Tile Insert Cases Actual Band ChainStates Extend Thirteen AllSizes Net CycleCount Grid Orbit Border Flat World OrderMap Extrema Star WorldGraph NoBridge Loads Balance Room Valence Joins FaceEdges FreeSide Masks BalanceCount CapBound WorldGuard Runs WorldRun RunCount Pieces Components Partition RootTree TreeExact Arrange Clique Prune Sector Core Double Coat CoatBound OffsetData ExpandRegion Accounting Facing Sites Four Fold HubGeometry Arm NearOrder SidesOrder Pivot Hourglass LiftTree TreeSides LocalSource JoinPanel DiskLower DiskFlat Exact Asymptotic Enclosing Outside Boundary Direct Variation ExtraPins Balanced SingleArea AreaLimit Long Short NoTriangle Rare Inverse DeepCells LayerEnd LayerLine LayerArea OuterLayer Fringe BuriedGap OuterPrice WheelBase OuterWheel OuterNodes OuterBranches OuterEstimate Branches Charges WeightedLocal Disable AcrossCorner WeightCap SumGaps Standard WeightedRare RankMarks RootSwitch RootGain Tone BillSet ContactCount PayCell OnePay HubPay ToneBound Excess Joint Coupling ReflectGrid ReflectSize Inlet Stretch OffsetBound Offset Audit".split()
+EXPECTED = {"Hex."+name for name in "Bipartite.forcing_iff scc_forcing Rim.separators offset_bound terminal_bound Region.budget Panel.apply_switch Boards.switch_bound Certificate.accounting Certificate.strong Certificate.lower Certificate.optimal Modules.exact_count Modules.achievability Modules.chain_size minimum_from_data period first_failure Witness57.disk Witness57.vertices Witness57.diag Witness57.reduction Witness57.threshold Witness57.counterexample Honey.Disk.size Honey.cut Honey.Seam.perfect Honey.required_paste Honey.repeat35 Honey.Ready.threshold Honey.Layout.shell Honey.Mesh.physical Honey.QuotientData.read Honey.Moves.vary Honey.Cases.start3 Honey.Cases.start4 Honey.Cases.start5 Honey.Cases.start6 Honey.Cases.more Honey.build_exact Honey.actual_upper Honey.band_pm Honey.band_one Honey.extend Honey.thirteen Honey.all_sizes Net.Good.count Net.Good.on_cycle Net.Complex.exact_iff OrderLaw.pin_iff Net.root_exists Honey.edge_repr Honey.live_repr Honey.Flat.fill Honey.World.pin_transfer Honey.World.bridgeless Honey.World.trapped Honey.World.end_flat Honey.local_inequality Honey.Guard.bound Honey.World.end_bound Honey.RunsOn.count Honey.World.end_runs Honey.Partition.is_tree Honey.Partition.exact_join Honey.Partition.remaining_flat Honey.World.tree_count Honey.Flat.prune Honey.Flat.expansion Honey.Flat.offset Honey.Sector.valid Honey.World.lower_two Honey.World.port_cover Honey.World.local_source Honey.World.source_sole Honey.World.asTree Honey.Sector.frame Honey.World.Arm.forced Honey.World.Arm.forced_side Honey.World.Arm.throughout Honey.World.through Honey.World.explicit_area Honey.World.stability Honey.World.tight Honey.World.lower Honey.Disk.flat Honey.exact_sizes Honey.is_minimum Honey.formula Honey.main_result Honey.first_counterexample Honey.error_bound Honey.limit Honey.enclosing Honey.Flat.holeFree Honey.HoleFree.flat Honey.no_holes_iff_euler Honey.flat_iff_holeFree Honey.flat_iff_simple Honey.some_maximum Honey.some_witness Honey.forcing_minimum Honey.witness_iff Honey.realizes_iff Honey.answer Honey.graph_minimum Honey.boundary_answer Honey.World.actual_lower Honey.World.actual_tight Honey.World.actual_stability Honey.World.variation Honey.World.variation_ok Honey.World.constant_shift Honey.World.extra_total Honey.World.active_total Honey.World.pin_count Honey.World.has_best Honey.World.one_area_bound Honey.World.one_area_test Honey.World.variation_unique Honey.World.direct_test Honey.World.sharp_iff Region.size_limit Certificate.optimum_slack Certificate.regional_limit Honey.World.area_limit Honey.convex_capacity Honey.Sector.long_penalty Honey.Sector.no_neutral Honey.Sector.all_short Honey.Sector.triple Honey.World.no_triangle Honey.World.contact_one Honey.World.gate_size Honey.World.region_list Honey.World.rare Honey.spectrum Honey.maximum_at Honey.increments Honey.small_values Honey.enclosed_strict Honey.World.terminal_extra Honey.Sector.three_contacts Honey.Sector.expansion_gap Honey.Sector.dark_cost Honey.Sector.dark_positive Certificate.plus_slack Honey.World.outer_stability Honey.outer_bound Honey.all_outer Honey.fringe_min Honey.buried_fringe Honey.Sector.endpoints Honey.Sector.dark_gap Honey.World.outer_price Honey.World.outer_region Honey.World.outer_end Honey.Sector.sides_exact Honey.wheel_only Honey.World.wrapped_end Honey.World.outer_wheel Honey.World.outer_centres Panel.needs_neighbour Honey.World.tight_contacts Honey.World.hub_degree Honey.World.centre_charge Honey.World.side_totals Honey.World.branch_bounds Honey.World.outer_identity Honey.World.outer_estimate Honey.World.outer_two_plain Honey.World.weight_sum Honey.World.side_balance Honey.World.target_sum Honey.World.weighted_pins Honey.World.weighted_test Honey.World.hub_weight Honey.World.weight_bound Honey.World.target_bound Honey.World.shared_hub Honey.World.gaps Honey.World.gap_rule Honey.World.normal_iff Honey.World.weight_pattern Honey.World.optimal_weights Honey.World.mark_gain Honey.World.root_stability Honey.World.strong_stability Honey.World.layer_valid Honey.World.pay_double Honey.World.pay_unique Honey.World.pay_single Honey.World.hub_single Honey.World.region_payment Honey.World.all_payments Honey.World.area_account Honey.World.direct_charge Honey.World.all_hubs Honey.World.gates_charge Honey.World.price_by_excess Honey.World.new_lower Honey.World.white_cost Honey.World.price_interval Honey.World.cap_exact Honey.World.gap_cost Honey.Sector.inner_extent Honey.Sector.contact_bill Honey.Joint.perfect Honey.Joint.size Honey.Joint.need Honey.Joint.white Honey.Reflect.rev_perfect Honey.Reflect.rev_need Honey.Reflect.rev_size Honey.Reflect.holds_two Honey.Reflect.fits Honey.Reflect.outgoing_chain Honey.prescribed_ports Honey.offset_minimum".split()}
+
+
+def run():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--mathlib", type=Path, default=LOCAL/"mathlib4-v4.28.0")
+    p.add_argument("--lean", default=str(DEFAULT_LEAN) if DEFAULT_LEAN.is_file() else shutil.which("lean"))
+    p.add_argument("--replay", action="store_true",
+                   help="After building, also replay Audit and all its imports from an empty kernel environment.")
+    p.add_argument("--leanchecker", type=Path, help="Optional path to the Lean 4.28.0 leanchecker binary.")
+    args = p.parse_args()
+    if not args.lean:
+        p.error("Supply --lean and --mathlib, using local v4.28.0 installations.")
+    root = args.mathlib.resolve()
+    lib = root/".lake"/"build"/"lib"/"lean"
+    if not (lib/"Mathlib"/"Data"/"Finset"/"Card.olean").is_file():
+        p.error("A prebuilt mathlib v4.28.0 checkout is required. Pass --mathlib PATH.")
+    # A standalone mathlib checkout keeps dependencies below its own .lake.
+    # In a project created with Lake it instead sits next to them.
+    packages = root.parent if root.parent.name == "packages" else root/".lake"/"packages"
+    deps = [d for d in sorted(packages.glob("*/.lake/build/lib/lean")) if d != lib]
+    version = subprocess.check_output([args.lean, "--version"], encoding="utf-8").strip()
+    print(version, flush=True)
+    if "version 4.28.0," not in version:
+        raise RuntimeError("This proof was checked with Lean 4.28.0.")
+    with tempfile.TemporaryDirectory(prefix="hex-minimum-") as d:
+        env = os.environ.copy()
+        env["LEAN_PATH"] = os.pathsep.join(map(str, [d,lib,*deps]))
+        if (set(NAMES) != {f.stem for f in HERE.glob("*.lean")} or len(set(NAMES)) != len(NAMES)):
+            raise RuntimeError("Unexpected module list.")
+        # Also check that every module is included in the transitive imports of Audit.
+        reached = {"Audit"}
+        for name in reversed(NAMES):
+            if name not in reached:
+                raise RuntimeError(f"Module {name} not imported by Audit.")
+            for s in (HERE/(name+".lean")).read_text(encoding="utf-8").splitlines():
+                if s.startswith("import ") and s.split()[1] in NAMES:
+                    reached.add(s.split()[1])
+        print(f"Project sources: {len(NAMES)} modules. Axiom checks: {len(EXPECTED)}.",flush=True)
+        for name in NAMES:
+            source = HERE/(name+".lean")
+            if re.search(r"\b(sorry|admit|native_decide|axiom)\b",source.read_text(encoding="utf-8")):
+                raise ValueError(f"Unexpected trusted primitive in {name}")
+            args_list = [args.lean, "-M", "3400", "-o",str(Path(d)/(name+".olean")),source.name]
+            r = subprocess.run(args_list, cwd=HERE, env=env, encoding="utf-8",
+                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+            print(r.stdout, end="", flush=True)
+            if r.returncode or "warning:" in r.stdout:
+                raise RuntimeError(f"{name}.lean did not pass the clean build.")
+            print(source.name, "PASS", flush=True)
+        reports = re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", r.stdout)
+        no_axioms = re.findall(r"'([^']+)' does not depend on any axioms", r.stdout)
+        found = set(no_axioms) | {name for name,_ in reports}
+        if found != EXPECTED or len(reports)+len(no_axioms) != len(EXPECTED):
+            raise RuntimeError(f"Unexpected theorem list. Difference: {found ^ EXPECTED}")
+        for name, axioms in reports:
+            if set(axioms.split(", ")) - {"propext","Classical.choice","Quot.sound"}:
+                raise RuntimeError(f"Additional axiom found: {name} {axioms}")
+        print("Audit PASS. Only the standard axioms appear.", flush=True)
+        if args.replay:
+            tool = args.leanchecker
+            if not tool:
+                lean = Path(shutil.which(str(args.lean)) or args.lean)
+                tool = lean.with_name("leanchecker"+lean.suffix)
+            if not tool.is_file():
+                raise FileNotFoundError("Use --leanchecker PATH to give the location of leanchecker.")
+            print("Starting full kernel replay of Audit with all imported declarations.", flush=True)
+            subprocess.run([str(tool.resolve()), "--fresh", "-v", "Audit"],
+                           cwd=HERE, env=env, check=True)
+            print("Replay PASS.", flush=True)
+
+
+if __name__ == "__main__":
+    run()

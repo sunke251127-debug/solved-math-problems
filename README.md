@@ -1,5 +1,23 @@
 <a name="solved-math-problems"></a>
 
+# Solved math problems
+
+**English** · [简体中文](README.zh-CN.md) · [Hexagonal systems](problems/hexagonal-forcing/README.md) · [Binary patterns and convolutions](#sharp-log-concavity-bounds-for-binary-patterns-and-convolutions)
+
+## Minimum size for forcing a maximum independent set
+
+For a hole-free hexagonal system with a perfect matching, how many hexagons are needed if the smallest subset that singles out a maximum independent set has size $k$? The exact threshold is
+
+$$
+H(1)=1,\qquad H(2)=13,\qquad H(k)=\left\lceil\frac{35k-17}{4}\right\rceil\quad (k\ge3).
+$$
+
+All larger sizes occur. The first improvement on $9k-5$ is **57 hexagons at $k=7$**. Lean verifies the threshold, the limit $35/4$ and the sharper minimum with a prescribed source/sink gap. The catalogue through $k=12$ uses separate finite computations.
+
+[Proof guide and example](problems/hexagonal-forcing/README.md) · [Paper, Chinese PDF](problems/hexagonal-forcing/output/pdf/六角系统中最大独立集强迫数的精确极值.pdf) · [Lean theorem](problems/hexagonal-forcing/formal/Direct.lean) · [GitHub checks](https://github.com/sunke251127-debug/solved-math-problems/actions/workflows/hexagonal-forcing.yml)
+
+---
+
 # Sharp log-concavity bounds for binary patterns and convolutions
 
 **English** · [简体中文](README.zh-CN.md) · [Proof guide](problems/binary-pattern-log-concavity/two-run/README.md) · [Results index (中文)](problems/binary-pattern-log-concavity/RESULTS.md) · [Lean theorems and tests](problems/binary-pattern-log-concavity/Lean/README.md) · [Contributions and sources](CONTRIBUTIONS.md)
