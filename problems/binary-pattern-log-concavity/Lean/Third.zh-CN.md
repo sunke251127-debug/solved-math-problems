@@ -78,7 +78,7 @@ $$
 | 1 | $4.413436023838113249$ | 19,766,416,387,819,171,188 | [`Patterns.Weighted.ScoreThree.just_above_one`](Patterns/ScoreThreeSamples.lean) |
 | 2 | $45.695533723655195862$ | 9,788,372,796,582,397,401,210 | [`Patterns.Weighted.ScoreThree.just_above_two`](Patterns/ScoreThreeSamples.lean) |
 
-表中的十进制输入均为精确有理数。最短失效长度回答的是何时第一次出现 $G<D$。求最小的 $G$ 还要比较相邻长度的间隙。
+表中的十进制输入均为精确有理数。最短失效长度回答的是何时第一次出现 $G<D$。求最小的 $G$ 还要比较相邻长度的间隙。 [最优长度的精确范围](ThirdOptimal.zh-CN.md)说明，只需再比较至多三个长度。在 $P=1,\ K=2,\ z=5$ 的例子中，首次失效在 27，最小值在 48。
 
 <a name="full"></a>
 

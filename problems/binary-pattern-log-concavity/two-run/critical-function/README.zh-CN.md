@@ -10,6 +10,7 @@
 | 还不知道串长截断，如何检验双区间？ | [两张表与准确极限](../../Lean/FiniteAxis.zh-CN.md) · [独立复算](universal_tables.py) |
 | 为什么能略去得分 1 和 2？ | [严格比较、下确界和最优串长](../../Lean/LowScores.zh-CN.md) |
 | 得分 3 的首次失效可以有多晚？ | [精确区间与最短长度](../../Lean/Third.zh-CN.md) · [计算器](third_score.py) |
+| 知道首次失效长度后怎样找最优串长？ | [三个候选长度与反向计算](../../Lean/ThirdOptimal.zh-CN.md) |
 | 最短失效串长何时为八？ | [五次方程与长度至十五的失效保持](../../Lean/ShortWords.zh-CN.md) |
 | 得分有界时，模式长度与串长怎样截断？ | [模式的显式上界](../../Lean/LongPattern.zh-CN.md) · [有根时一阶许可区间上的共用有限表](../../Lean/ScoreBands.zh-CN.md) |
 | 哪些根和权重可能取等？ | [相邻列判据的离散证明](04-discrete.zh-CN.md) · [二阶符号与严格上界](../../Lean/Second.zh-CN.md) · [有限取等与代数次数](../../Lean/Contacts.zh-CN.md) |

@@ -78,7 +78,7 @@ See [`Patterns.Weighted.ScoreThree.Track.cut_decreases`](Patterns/ScoreThreeLimi
 | 1 | $4.413436023838113249$ | 19,766,416,387,819,171,188 | [`Patterns.Weighted.ScoreThree.just_above_one`](Patterns/ScoreThreeSamples.lean) |
 | 2 | $45.695533723655195862$ | 9,788,372,796,582,397,401,210 | [`Patterns.Weighted.ScoreThree.just_above_two`](Patterns/ScoreThreeSamples.lean) |
 
-All decimal inputs here are exact rationals. The first failing length identifies the earliest $G<D$. Finding the minimum of $G$ also requires comparing gaps at different lengths.
+All decimal inputs here are exact rationals. The first failing length identifies the earliest $G<D$. Finding the minimum of $G$ also requires comparing gaps at different lengths. [The sharp bounds](ThirdOptimal.md) reduce the comparison to at most three lengths. In the example $P=1,\ K=2,\ z=5$, the first failure is at 27 and the minimum is at 48.
 
 <a name="full"></a>
 

@@ -9,6 +9,7 @@
 | Is a uniform length cutoff necessary? | [Two finite tables](FiniteAxis.md) | [两张有限表的等价式](FiniteAxis.zh-CN.md) |
 | Can either of the first two scores attain the bound? | [Scores one and two](LowScores.md) | [最低两个得分](LowScores.zh-CN.md) |
 | Which words can fail through score three? | [Exact interval and first failure](Third.md) | [得分至 3 的精确分类](Third.zh-CN.md) |
+| How does the first failure constrain the optimum? | [Three possible lengths](ThirdOptimal.md) | [最短失效与最优长度](ThirdOptimal.zh-CN.md) |
 | When is eight the shortest failing length? | [Short words](ShortWords.md) | [最短失效串与恢复点](ShortWords.zh-CN.md) |
 | How long can the pattern be at score $k$? | [An explicit cutoff](LongPattern.md) | [显式模式长度界](LongPattern.zh-CN.md) |
 | When does a single finite list give the infimum? | [Bounded scores](ScoreBands.md) | [得分范围与有限表](ScoreBands.zh-CN.md) |
@@ -55,6 +56,9 @@ Run `lake build` in this directory. A Lean file with `import Patterns` can use a
 | [All possible contacts](Third.md#columns) and the sign on each side | [`Patterns.Weighted.ScoreThree.eligible_iff`](Patterns/ScoreThreeClassify.lean) · [`Patterns.Weighted.ScoreThree.Eligible.threshold`](Patterns/ScoreThreeClassify.lean) |
 | [The first failing length](Third.md#length) and its limiting weight | [`Patterns.Weighted.ScoreThree.first_length`](Patterns/ScoreThreeLengths.lean) · [`Patterns.Weighted.ScoreThree.Track.cut_limit`](Patterns/ScoreThreeLimit.lean) · [`Patterns.Weighted.ScoreThree.located`](Patterns/ScoreThreeSamples.lean) |
 | [Reduced interlacing test](Third.md#full) for the full question | [`Patterns.Weighted.ScoreThree.mixed_iff`](Patterns/ScoreThreeReduced.lean) · [`Patterns.Weighted.ScoreThree.reduced_universal`](Patterns/ScoreThreeReduced.lean) |
+| [Every optimizer through score three](ThirdOptimal.md#minima), including all splits | [`Patterns.Weighted.ScoreThree.Track.FirstSwitch.winners`](Patterns/ThirdMinima.lean) · [`Patterns.Weighted.ScoreThree.Track.all_lengths`](Patterns/ThirdMinima.lean) |
+| [Ordering of failure and switching weights](ThirdOptimal.md#bounds) | [`Patterns.Weighted.ScoreThree.Track.interlace`](Patterns/ThirdOffset.lean) · [`Patterns.Weighted.ScoreThree.Track.switch_limit`](Patterns/ThirdLimit.lean) |
+| [The three possible lengths](ThirdOptimal.md#examples) and the inverse calculation | [`Patterns.Weighted.ScoreThree.Track.twice_first`](Patterns/ThirdOffset.lean) · [`Patterns.Weighted.ScoreThree.Track.attainable`](Patterns/ThirdSharp.lean) |
 | [The first possible failure](ShortWords.md#onset) and its quintic | [`Patterns.Weighted.FiniteAxis.shortest_eight`](Patterns/FiniteAxisFirst.lean) · [`Patterns.Weighted.FiniteAxis.quintic_enclosure`](Patterns/FiniteAxisQuintic.lean) |
 | [Persistent failure through length fifteen](ShortWords.md#kernel), verified by kernel reduction | [`Patterns.Weighted.FiniteAxis.irreversible`](Patterns/FiniteAxisFifteen.lean) · [`Patterns.Weighted.FiniteAxis.before_valid`](Patterns/FiniteAxisFifteen.lean) |
 | [Explicit exclusion](LongPattern.md) for every supported length, weight and orientation | [`Patterns.Weighted.LongPattern.third`](Patterns/LongPatternReference.lean) · [`Patterns.Weighted.LongPattern.optimizer_lt`](Patterns/LongPatternBound.lean) |
@@ -206,6 +210,7 @@ For the [eventual theorem](../two-run/envelope-eventual.md), the starting length
 | A shared comparison bound, a singleton and ordered returns | [FiniteAxisTest](FiniteAxisTest.lean) |
 | First two scores, the infimum and coincident optimizers | [LowScoresTest](LowScoresTest.lean) |
 | All columns through score three, both endpoints and exact first lengths | [ThirdTest](ThirdTest.lean) |
+| The minimizing length, switches, equality cases and exact pairs | [ThirdOptimalTest](ThirdOptimalTest.lean) |
 | Shortest failing length, its exact root and persistent failures | [ShortWordsTest](ShortWordsTest.lean) |
 | Explicit pattern cutoffs, the endpoint margin and zero neighbors | [LongPatternTest](LongPatternTest.lean) |
 | Even starting score, unbounded cap and two signs at a critical root | [ScoreBandsTest](ScoreBandsTest.lean) |
