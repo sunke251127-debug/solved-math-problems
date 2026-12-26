@@ -1,0 +1,4 @@
+k 3 prime 31 dimensions 9 87 rank 9
+k 114 prime 786433 dimensions 18 18 rank 18
+k 116 prime 5767169 dimensions 18 26 rank 18
+PASS affine rank of local critical data

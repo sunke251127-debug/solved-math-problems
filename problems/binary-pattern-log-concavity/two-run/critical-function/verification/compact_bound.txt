@@ -1,0 +1,9 @@
+density: M(H-1) > 2.5e-7 k
+complex discs: (r,C,A0) = (.004,3,2), (.1,2,3)
+outer arcs: error after normalization and multiplying by M < 1
+Gaussian: M >= 220000000 error times M < 96360338 <= 100000000
+Gaussian: M >= 2000000 error times M < 125270 <= 130000
+series at zero: normalized amplitudes and logarithms checked
+small radii: bounds (6)-(8) checked
+full circle: Delta >= .05 gamma^2 / M_* when M_* >= 1000
+edge: relative error < .00025, G > 1

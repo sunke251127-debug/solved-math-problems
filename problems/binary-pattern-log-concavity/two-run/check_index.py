@@ -3,6 +3,7 @@
 import csv
 import re
 from datetime import date
+from fractions import Fraction
 from functools import cache
 from pathlib import Path
 from urllib.parse import unquote
@@ -189,6 +190,81 @@ def check_examples(repo, base):
     print(f"{len(en[0])} bilingual result rows and the path matching example checked.")
 
 
+def check_axis_guides(base):
+    """Keep the formulas and linked Lean statements in the bilingual guides in sync."""
+    for path in (
+        base / "Lean" / "Axis",
+        base / "Lean" / "Fifth",
+        base / "Lean" / "Second",
+        base / "Lean" / "Joint",
+        base / "Lean" / "Contacts",
+        base / "Lean" / "Turning",
+        base / "Lean" / "LocalAxis",
+        base / "Lean" / "Bulk",
+        base / "Lean" / "LongPattern",
+        base / "Lean" / "ScoreBands",
+        base / "Lean" / "FiniteAxis",
+        base / "Lean" / "LowScores",
+        base / "Lean" / "Third",
+        base / "Lean" / "ThirdOptimal",
+        base / "Lean" / "ShortWords",
+        base / "two-run" / "critical-function" / "04-discrete",
+    ):
+        def extract(suffix):
+            content = path.with_name(path.name + suffix + ".md").read_text(encoding="utf-8")
+            formulas = sorted(re.findall(r"\$\$([^$]+)\$\$|\$([^$\n]+)\$", content))
+            statements = sorted(re.findall(r"`(Patterns\.[^`]+)`", content))
+            return formulas, statements
+
+        english = extract("")
+        if not english[0] or english != extract(".zh-CN"):
+            raise ValueError(f"Check bilingual formulas or Lean statements in {path.name}")
+        print(f"{path.name}: {len(english[0])} bilingual formulas checked.")
+
+
+def check_critical_table(base):
+    """The 14-place brackets in the paper must be exactly the rows certified in Lean."""
+    report = base / "two-run" / "critical-function" / "verification" / "critical.txt"
+    lean = (base / "Lean" / "Patterns" / "AxisTable.lean").read_text(encoding="utf-8")
+    rows = []
+    for row in report.read_text(encoding="utf-8").splitlines()[1:]:
+        p, j, a, b = (field.strip() for field in row.split("|"))
+        if not all(re.fullmatch(r"\d+\.\d{14}", v) for v in (a, b)):
+            raise ValueError(f"Expected 14 decimal places in {row}")
+        rows.append((int(p), int(j), int(a.replace(".", "")), int(b.replace(".", ""))))
+    table = lean.split("def table : List Row :=", 1)[1].split("def passes", 1)[0]
+    entries = re.findall(r"⟨(\d+),\s*(\d+),\s*(\d+),\s*(\d+)⟩", table)
+    if not entries or [tuple(map(int, row)) for row in entries] != rows:
+        raise ValueError("Critical-weight table differs from the Lean certificates")
+    print(f"{len(rows)} critical-weight brackets matched to Lean.")
+
+
+def check_fifth_table(base):
+    """Match decimal weights and minimizing lengths to the actual Lean statements."""
+    lean = base / "Lean"
+    note = base / "two-run" / "critical-function" / "05-switches.md"
+    row = re.compile(r"^\| (\d+(?:\.\d+)?) \| ([\d,]+) \| 无 \|$", re.MULTILINE)
+    expected = [(Fraction(z), int(n.replace(",", "")))
+                for z, n in row.findall(note.read_text(encoding="utf-8"))]
+    proof = re.compile(r"^theorem (at_35|length_\d+)\b[^\n]*\n? *\(h\w+ : w\.z = (\d+(?:/\d+)?)\)"
+                       r"\s*:\s*winners w = \{(\d+)\}", re.MULTILINE)
+    certified = {}
+    for filename in ("FifthExamples.lean", "FifthLengths.lean"):
+        source = (lean / "Patterns" / filename).read_text(encoding="utf-8")
+        for name, z, n in proof.findall(source):
+            certified[name] = (Fraction(z), int(n))
+    if len(expected) != 5 or sorted(certified.values()) != sorted(expected):
+        raise ValueError("Fifth-score table differs from the Lean singleton theorems")
+    entry = re.compile(r"^\| \$(\d+(?:\.\d+)?)\$ \| ([\d,]+) \| "
+                       r"\[`Patterns\.Weighted\.Fifth\.Steps\.(\w+)`\]", re.MULTILINE)
+    for guide in (lean / "Fifth.md", lean / "Fifth.zh-CN.md"):
+        rows = entry.findall(guide.read_text(encoding="utf-8"))
+        actual = [(Fraction(z), int(n.replace(",", ""))) for z, n, _ in rows]
+        if actual != expected or [certified.get(name) for _, _, name in rows] != expected:
+            raise ValueError(f"Check the minimizing lengths and theorem links in {guide.name}")
+    print(f"{len(expected)} fifth-score minima matched to Lean and both guides.")
+
+
 def main():
     base = Path(__file__).resolve().parents[1]
     repo = base.parents[1]
@@ -200,7 +276,11 @@ def main():
     registers = repo / "CONTRIBUTIONS.md", repo / "CONTRIBUTIONS.zh-CN.md"
     check_translations(*registers, base / "two-run")
     check_examples(repo, base)
-    pages = {index, guide, *registers, repo / "README.md", repo / "README.zh-CN.md",
+    check_critical_table(base)
+    check_fifth_table(base)
+    check_axis_guides(base)
+    lean_guides = set(lean.glob("*.md"))
+    pages = {index, *lean_guides, *registers, repo / "README.md", repo / "README.zh-CN.md",
              *base.glob("*.md"), *(base / "paper").glob("*.md"), *(base / "two-run").rglob("*.md")}
     tests = set()
     count = 0
@@ -208,11 +288,11 @@ def main():
         seen = set()
         for text, path in links(page):
             count += 1
-            if page in (index, guide) and text.startswith("`Patterns."):
+            if (page == index or page in lean_guides) and text.startswith("`Patterns."):
                 seen.add(check_declaration(text, path, audited))
             if page == guide and path.name.endswith("Test.lean"):
                 tests.add(path)
-        if page in (index, guide):
+        if page in (index, guide) or seen:
             if not seen:
                 raise ValueError(f"No Lean declarations found in {page}")
             print(f"{page.relative_to(base)}: {len(seen)} audited declarations checked.")

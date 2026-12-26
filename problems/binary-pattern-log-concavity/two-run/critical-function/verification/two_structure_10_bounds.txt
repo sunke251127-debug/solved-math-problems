@@ -1,0 +1,4 @@
+PASS p >= 55, variance, prefix, half weight and lambda >= k^2/36
+PASS six log-sinh variations and centered derivatives
+PASS shifted variance, positive masses and combined Fourier bound
+PASS truncation at 29, quadrature and finite endpoints

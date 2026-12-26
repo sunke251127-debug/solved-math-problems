@@ -1,0 +1,7 @@
+PASS 4 direct 236 ratio 0
+PASS 5 direct 4 ratio 48
+PASS 6 direct 0 ratio 44
+PASS 7 direct 4 ratio 40
+PASS 8 direct 8 ratio 36
+PASS 9 direct 12 ratio 32
+PASS lower support 4..9, cases 464

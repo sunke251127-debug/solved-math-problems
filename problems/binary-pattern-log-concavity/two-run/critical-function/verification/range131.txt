@@ -1,0 +1,247 @@
+arithmetic FLINT
+progress 3 20 21 0
+progress 3 20 20 0
+progress 3 20 20 1
+progress 3 20 19 1
+progress 4 20 21 0
+progress 4 20 20 0
+progress 3 40 41 0
+progress 3 40 40 0
+progress 3 40 39 1
+progress 3 40 40 1
+progress 4 40 41 0
+progress 4 40 40 0
+progress 3 60 60 0
+progress 3 60 59 1
+progress 3 60 61 0
+progress 3 60 60 1
+progress 4 60 60 0
+progress 4 60 61 0
+progress 3 80 80 0
+progress 3 80 79 1
+progress 3 80 81 0
+progress 3 80 80 1
+progress 4 80 81 0
+progress 4 80 80 0
+fixed 4 0 0 0 1 90 2017470
+progress 4 20 20 1
+fixed 4 0 1 0 1 90 2025660
+progress 4 20 19 1
+progress 4 40 40 1
+progress 4 40 39 1
+progress 4 60 59 1
+progress 4 60 60 1
+progress 3 100 100 0
+progress 3 100 99 1
+progress 3 100 101 0
+progress 3 100 100 1
+progress 4 80 79 1
+progress 4 80 80 1
+fixed 4 1 0 1 2 90 2017452
+G>1 (5, 4, 5, 0, 11)
+progress 5 20 21 0
+fixed 4 0 0 1 1 90 2025660
+G>1 (5, 4, 4, 0, 10)
+progress 5 20 20 0
+progress 5 40 41 0
+progress 5 40 40 0
+progress 5 60 61 0
+progress 5 60 60 0
+fixed 5 0 1 0 1 68 1104184
+progress 5 20 20 1
+fixed 5 0 0 0 1 68 1099492
+G>1 (5, 4, 3, 1, 8)
+progress 5 20 19 1
+progress 5 40 40 1
+progress 5 40 39 1
+progress 5 60 59 1
+progress 5 60 60 1
+fixed 5 1 0 1 2 68 1099470
+fixed 5 0 0 1 1 68 1104184
+G>1 (6, 4, 4, 0, 11)
+progress 6 20 21 0
+progress 6 20 20 0
+progress 6 40 41 0
+progress 6 40 40 0
+progress 3 120 120 0
+progress 3 120 119 1
+fixed 6 0 1 0 1 54 671220
+fixed 6 0 0 0 1 54 668250
+G>1 (6, 4, 3, 1, 9)
+progress 6 20 20 1
+progress 6 20 19 1
+progress 3 120 121 0
+progress 3 120 120 1
+progress 6 40 40 1
+progress 6 40 39 1
+fixed 6 1 0 1 2 54 668224
+fixed 6 0 0 1 1 54 671220
+progress 7 20 21 0
+progress 7 20 20 0
+progress 7 40 40 0
+progress 7 40 41 0
+fixed 7 0 0 0 9 46 483018
+progress 7 20 20 1
+fixed 7 0 1 0 9 46 485108
+progress 7 20 19 1
+progress 7 40 40 1
+progress 7 40 39 1
+fixed 7 0 0 1 9 46 485108
+fixed 7 1 0 1 9 46 483018
+progress 8 20 21 0
+progress 8 20 20 0
+fixed 8 0 1 0 9 38 315140
+progress 8 20 20 1
+fixed 8 0 0 0 9 38 313730
+progress 8 20 19 1
+fixed 8 0 0 1 9 38 315140
+progress 9 20 21 0
+fixed 8 1 0 1 9 38 313730
+progress 9 20 20 0
+fixed 9 0 1 0 9 34 254956
+progress 9 20 20 1
+fixed 9 0 0 0 9 34 253838
+progress 9 20 19 1
+fixed 9 0 0 1 9 34 254956
+progress 10 20 21 0
+fixed 9 1 0 1 9 34 253838
+progress 10 20 20 0
+fixed 10 0 1 0 9 30 195316
+progress 10 20 20 1
+fixed 10 0 0 0 9 30 194458
+progress 10 20 19 1
+fixed 10 0 0 1 9 30 195316
+progress 11 20 21 0
+fixed 10 1 0 1 9 30 194458
+progress 11 20 20 0
+fixed 11 0 1 0 9 28 174840
+fixed 11 0 0 0 9 28 174100
+progress 11 20 20 1
+progress 11 20 19 1
+fixed 11 0 0 1 9 28 174840
+fixed 11 1 0 1 9 28 174100
+progress 12 20 21 0
+progress 12 20 20 0
+fixed 12 0 1 0 9 24 120096
+fixed 12 0 0 0 9 24 119568
+progress 12 20 20 1
+progress 12 20 19 1
+fixed 12 0 0 1 9 24 120096
+fixed 12 1 0 1 9 24 119568
+progress 13 20 21 0
+progress 13 20 20 0
+fixed 13 0 1 0 9 22 99876
+fixed 13 0 0 0 9 22 99442
+progress 13 20 20 1
+progress 13 20 19 1
+fixed 13 0 0 1 9 22 99876
+fixed 13 1 0 1 9 22 99442
+progress 14 20 20 0
+progress 14 20 21 0
+fixed 14 0 0 0 9 22 107058
+fixed 14 0 1 0 9 22 107492
+progress 14 20 20 1
+progress 14 20 19 1
+fixed 14 0 0 1 9 22 107492
+fixed 14 1 0 1 9 22 107058
+progress 15 20 21 0
+fixed 15 0 1 0 9 20 85896
+progress 15 20 20 0
+fixed 15 0 0 0 9 20 85548
+progress 15 20 20 1
+fixed 15 0 0 1 9 20 85896
+progress 15 20 19 1
+fixed 15 1 0 1 9 20 85548
+fixed 16 0 0 0 9 18 65550
+fixed 16 0 1 0 9 18 65820
+fixed 16 1 0 1 9 18 65550
+fixed 16 0 0 1 9 18 65820
+fixed 17 0 1 0 9 18 69900
+fixed 17 0 0 0 9 18 69630
+fixed 17 1 0 1 9 18 69630
+fixed 17 0 0 1 9 18 69900
+fixed 18 0 1 0 9 16 50512
+fixed 18 0 0 0 9 16 50312
+fixed 18 0 0 1 9 16 50512
+fixed 18 1 0 1 9 16 50312
+fixed 19 0 0 0 9 16 53096
+fixed 19 0 1 0 9 16 53296
+fixed 19 0 0 1 9 16 53296
+fixed 19 1 0 1 9 16 53096
+fixed 20 0 1 0 9 14 35476
+fixed 20 0 0 0 9 14 35338
+fixed 20 0 0 1 9 14 35476
+fixed 20 1 0 1 9 14 35338
+fixed 21 0 1 0 9 14 37236
+fixed 21 0 0 0 9 14 37098
+fixed 21 0 0 1 9 14 37236
+fixed 21 1 0 1 9 14 37098
+fixed 22 0 1 0 9 14 38996
+fixed 22 0 0 0 9 14 38858
+fixed 22 0 0 1 9 14 38996
+fixed 22 1 0 1 9 14 38858
+fixed 23 0 0 0 9 14 40618
+fixed 23 0 1 0 9 14 40756
+fixed 23 0 0 1 9 14 40756
+fixed 23 1 0 1 9 14 40618
+fixed 24 0 1 0 9 12 23592
+fixed 24 0 0 0 9 12 23508
+fixed 24 0 0 1 9 12 23592
+fixed 24 1 0 1 9 12 23508
+fixed 25 0 1 0 9 12 24568
+fixed 25 0 0 0 9 12 24484
+fixed 25 0 0 1 9 12 24568
+fixed 25 1 0 1 9 12 24484
+fixed 26 0 1 0 9 12 25544
+fixed 26 0 0 0 9 12 25460
+fixed 26 0 0 1 9 12 25544
+fixed 26 1 0 1 9 12 25460
+fixed 27 0 1 0 9 12 26520
+fixed 27 0 0 0 9 12 26436
+fixed 27 0 0 1 9 12 26520
+fixed 27 1 0 1 9 12 26436
+fixed 28 0 1 0 9 12 27496
+fixed 28 0 0 0 9 12 27412
+fixed 28 0 0 1 9 12 27496
+fixed 29 0 1 0 9 10 11676
+fixed 28 1 0 1 9 12 27412
+fixed 29 0 0 0 9 10 11638
+fixed 29 0 0 1 9 10 11676
+fixed 29 1 0 1 9 10 11638
+fixed 30 0 1 0 9 10 12076
+fixed 30 0 0 0 9 10 12038
+fixed 30 1 0 1 9 10 12038
+fixed 30 0 0 1 9 10 12076
+fixed 31 0 1 0 9 10 12476
+fixed 31 0 0 0 9 10 12438
+fixed 31 0 0 1 9 10 12476
+fixed 31 1 0 1 9 10 12438
+fixed 32 0 1 0 9 10 12876
+fixed 32 0 0 0 9 10 12838
+fixed 32 0 0 1 9 10 12876
+fixed 32 1 0 1 9 10 12838
+fixed 33 0 1 0 9 10 13276
+fixed 33 0 0 0 9 10 13238
+fixed 33 0 0 1 9 10 13276
+fixed 33 1 0 1 9 10 13238
+fixed 34 0 0 0 9 10 13638
+fixed 34 0 1 0 9 10 13676
+fixed 34 1 0 1 9 10 13638
+fixed 34 0 0 1 9 10 13676
+fixed 35 0 0 0 9 10 14038
+fixed 35 0 1 0 9 10 14076
+fixed 35 0 0 1 9 10 14076
+fixed 35 1 0 1 9 10 14038
+fixed 36 0 1 0 9 10 14476
+fixed 36 0 0 0 9 10 14438
+fixed 36 1 0 1 9 10 14438
+fixed 36 0 0 1 9 10 14476
+fixed 37 0 0 0 9 10 14838
+fixed 37 0 1 0 9 10 14876
+fixed 37 0 0 1 9 10 14876
+fixed 37 1 0 1 9 10 14838
+fixed 3 0 0 0 1 130 4512950
+fixed 3 1 0 1 2 130 4512936
+fixed 3 0 1 0 1 130 4529980
+fixed 3 0 0 1 1 130 4529980
+PASS all fixed rows 43149568

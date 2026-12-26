@@ -1,0 +1,14 @@
+PASS reverse small-s charts 102 7032
+PASS reverse orientation, sqrt coefficient 672
+p  minimum K  degree  threshold divisor  total nonlinear coefficient (ceil)
+5 76 3 28 9999
+6 76 4 40 13776
+15 17 4 40 8285
+p=5, interval for t, left-edge constant (ceil, thousandths)
+0 1/2 58420
+1/2 7/10 61619
+7/10 4/5 60342
+4/5 9/10 60054
+9/10 1 59502
+PASS both edges
+PASS high-weight rectangle

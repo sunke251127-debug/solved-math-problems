@@ -1,0 +1,12 @@
+PASS odd bounds, ordered contacts, caps, lengths, reference domination 2590
+PASS high charts 86 transition charts 32
+PASS all score ranges, in/out of length band and weight intervals 36748
+direct 46052363040 segments
+middle 330272828704 segments
+peak 4023806691 segments
+short 857779710 segments
+shoulder 211567378 segments
+top 108647706708 segments
+wide 12158653879 segments
+totals 502224706110 max index, (K+2)*p, length, score 92 631902 173052 800
+PASS scalar conversion and square root 3032 grids 68919 nodes, maximum residuals 8.67409e-20 1.08418e-19

@@ -1,0 +1,16 @@
+strong convexity after division by u^16 boxes 1
+upper second derivative boxes 1
+negative lambda derivative boxes 1
+real minimum slope below 17 boxes 1
+below boxes 1
+outside boxes 1
+outside boxes 1
+nearest integer at cap boxes 1
+nearest integer at cap boxes 1
+Descartes term 0 boxes 1
+Descartes term 1 boxes 1
+Descartes term 2 boxes 1
+Descartes term 4 boxes 1
+Descartes term 5 boxes 1
+Descartes term 6 boxes 1
+PASS p>=24 local, r=4 s=3 type I

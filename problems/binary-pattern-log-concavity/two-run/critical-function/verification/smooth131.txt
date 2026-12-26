@@ -1,0 +1,181 @@
+marked 7 7 0 686
+marked 6 8 0 976
+marked 7 7 1 1274
+marked 6 8 1 1760
+verified 7 tensor 1274 direct 6841
+marked 8 6 0 458
+marked 8 6 1 878
+verified 6 tensor 1760 direct 8524
+verified 8 tensor 878 direct 5216
+marked 5 11 0 2288
+marked 9 6 0 458
+marked 10 6 0 458
+marked 9 6 1 878
+marked 10 6 1 878
+verified 9 tensor 878 direct 5300
+verified 10 tensor 878 direct 5384
+marked 11 5 0 285
+marked 11 5 1 565
+marked 12 5 0 285
+marked 12 5 1 565
+verified 11 tensor 565 direct 4071
+marked 5 11 1 3828
+verified 12 tensor 565 direct 4096
+marked 13 5 0 285
+marked 13 5 1 565
+marked 14 5 0 285
+marked 14 5 1 565
+verified 13 tensor 565 direct 4225
+marked 15 5 0 200
+verified 14 tensor 565 direct 4458
+marked 15 5 1 480
+marked 16 4 0 160
+marked 16 4 1 328
+verified 15 tensor 480 direct 3609
+verified 16 tensor 328 direct 3096
+marked 17 4 0 160
+marked 18 4 0 160
+marked 17 4 1 328
+marked 18 4 1 328
+verified 17 tensor 328 direct 3242
+verified 18 tensor 328 direct 3308
+marked 19 4 0 160
+marked 20 4 0 160
+marked 19 4 1 328
+marked 20 4 1 328
+verified 19 tensor 328 direct 3454
+verified 20 tensor 328 direct 4164
+marked 21 4 0 160
+marked 22 4 0 160
+marked 21 4 1 328
+marked 22 4 1 328
+verified 21 tensor 328 direct 4339
+verified 22 tensor 328 direct 4514
+marked 23 4 0 160
+marked 23 4 1 328
+marked 24 4 0 160
+verified 23 tensor 328 direct 4689
+marked 24 4 1 328
+verified 24 tensor 328 direct 5448
+marked 25 4 0 160
+marked 25 4 1 328
+marked 26 4 0 160
+verified 25 tensor 328 direct 5648
+marked 26 4 1 328
+verified 5 tensor 3828 direct 14431
+marked 28 4 0 106
+marked 28 4 1 274
+verified 26 tensor 328 direct 5848
+marked 27 4 0 160
+verified 28 tensor 274 direct 4084
+marked 29 4 0 106
+marked 27 4 1 328
+marked 30 4 0 106
+marked 29 4 1 274
+marked 30 4 1 274
+verified 27 tensor 328 direct 6048
+verified 29 tensor 274 direct 4814
+marked 31 3 0 76
+marked 31 3 1 160
+verified 30 tensor 274 direct 4964
+marked 32 3 0 76
+marked 32 3 1 160
+verified 31 tensor 160 direct 3456
+verified 32 tensor 160 direct 3556
+marked 33 3 0 76
+marked 33 3 1 160
+marked 34 3 0 76
+marked 34 3 1 160
+verified 33 tensor 160 direct 3656
+marked 35 3 0 76
+marked 35 3 1 160
+verified 34 tensor 160 direct 3756
+marked 36 3 0 76
+verified 35 tensor 160 direct 3856
+marked 36 3 1 160
+marked 37 3 0 76
+marked 37 3 1 160
+verified 36 tensor 160 direct 3956
+marked 38 3 0 76
+verified 37 tensor 160 direct 4056
+marked 38 3 1 160
+marked 39 3 0 76
+marked 39 3 1 160
+verified 38 tensor 160 direct 4794
+marked 40 3 0 76
+marked 40 3 1 160
+verified 39 tensor 160 direct 4911
+marked 41 3 0 76
+verified 40 tensor 160 direct 5028
+marked 41 3 1 160
+marked 42 3 0 76
+marked 42 3 1 160
+verified 41 tensor 160 direct 5145
+marked 43 3 0 76
+verified 42 tensor 160 direct 5262
+marked 43 3 1 160
+marked 44 3 0 76
+verified 43 tensor 160 direct 5379
+marked 44 3 1 160
+marked 45 3 0 76
+marked 45 3 1 160
+verified 44 tensor 160 direct 5496
+marked 46 3 0 76
+verified 45 tensor 160 direct 5613
+marked 46 3 1 160
+marked 47 3 0 76
+verified 46 tensor 160 direct 5730
+marked 47 3 1 160
+marked 48 3 0 76
+marked 48 3 1 160
+verified 47 tensor 160 direct 5847
+marked 49 3 0 76
+marked 49 3 1 160
+verified 48 tensor 160 direct 5964
+verified 49 tensor 160 direct 6081
+marked 50 3 0 76
+marked 50 3 1 160
+marked 51 3 0 76
+marked 51 3 1 160
+verified 50 tensor 160 direct 6198
+marked 52 3 0 76
+verified 51 tensor 160 direct 6315
+marked 52 3 1 160
+marked 53 3 0 76
+verified 52 tensor 160 direct 6432
+marked 53 3 1 160
+marked 54 3 0 76
+marked 54 3 1 160
+verified 53 tensor 160 direct 6549
+verified 54 tensor 160 direct 6666
+marked 55 3 0 76
+marked 55 3 1 160
+marked 56 3 0 76
+verified 55 tensor 160 direct 6783
+marked 56 3 1 160
+marked 57 3 0 76
+marked 57 3 1 160
+verified 56 tensor 160 direct 6900
+marked 58 3 0 76
+verified 57 tensor 160 direct 7017
+marked 58 3 1 160
+marked 59 3 0 76
+verified 58 tensor 160 direct 7134
+marked 59 3 1 160
+marked 60 3 0 76
+marked 60 3 1 160
+verified 59 tensor 160 direct 7251
+verified 60 tensor 160 direct 7368
+marked 61 3 0 76
+marked 61 3 1 160
+marked 62 3 0 76
+verified 61 tensor 160 direct 7485
+marked 62 3 1 160
+marked 63 3 0 76
+marked 63 3 1 160
+verified 62 tensor 160 direct 7602
+verified 63 tensor 160 direct 7719
+marked 3 56 0 15403
+marked 3 56 1 58523
+verified 3 tensor 58523 direct 48664
+PASS tensor 80797 direct 371440

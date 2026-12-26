@@ -1,0 +1,16 @@
+p>=32 2 0 False coefficient vectors 2873
+p>=32 3 0 False coefficient vectors 6925
+p>=32 2 0 True coefficient vectors 2873
+p>=32 2 1 True coefficient vectors 4641
+p>=32 small 2 0 1995
+p>=32 small 2 1 1995
+p>=32 small 3 0 3243
+p>=32 small 3 1 3243
+p>=32 small 4 0 4725
+p>=32 small 4 1 4725
+p>=32 small 5 0 6453
+p>=32 small 5 1 6453
+p>=32 small 6 0 8439
+p>=32 small 6 1 8439
+p>=32 small 7 0 10695
+p>=32 small 7 1 10695

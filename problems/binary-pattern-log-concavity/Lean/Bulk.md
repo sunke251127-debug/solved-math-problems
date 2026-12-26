@@ -1,0 +1,105 @@
+# From the density profile to finitely many columns
+
+[中文](Bulk.zh-CN.md) · [Lean index](README.md#critical) · [Two-interval test](LocalAxis.md) · [Optimal lengths](Turning.md) · [Analytic argument in Chinese](../two-run/envelope-effective.md)
+
+**Which pattern lengths can matter?** For every actual pattern parameter $p\ge1$, radius $0<x<1$ and weight $z>0$, Lean proves
+
+$$
+H_p(x,z)\le1\quad\Longrightarrow\quad p\ge14,\qquad (p+2)^2<16z .
+$$
+
+Up to weight $U$, only lengths $16\le p+2<4\sqrt U$ can give a density dip. Lean proves the [first three steps](#proof) for the continuous function in full. [Returning to integer counts](#columns) needs a high-score estimate and a strict improvement in a specified case. [The pattern cutoff](LongPattern.md) is now explicit. Here $x$ is the generating function radius and $z$ is the original weight.
+
+[Length bound](#proof) · [Strict separation](#separation) · [Global optimum](#columns) · [Two intervals](#side) · [Reproduction](#check)
+
+<a name="proof"></a>
+
+## 1. A length bound from geometric sums
+
+Use the [profile](Patterns/DensityKernel.lean) $H_p=\mu^2/V$, where $\mu,V$ are the first two logarithmic derivatives of the log of the positive-root generating function. See the [connection with word generating functions](Patterns/DensitySharp.lean). Write $S_\ell=\sum_{i=0}^{\ell-1}x^i$, $S=S_p$, $T=(1-x)^{-1}$, let $m$ be the mean on $0,\ldots,p-1$ weighted by $x^i$, and put $e=xS/\sqrt{(xS)^2+4zx^p}$.
+
+**Step one.** Pairing the outer terms gives $xS_\ell^2\ge\ell^2x^\ell$. For $\ell=2p$ this yields $2px^p\le S_{2p}$, equivalently $S\le2(1+m)$. Together with $S\le T$ this gives $S^2\le2T(1+m)$ in [`Patterns.Weighted.LocalAxis.series_bound`](Patterns/LocalGeometric.lean). For any positive integer split $r+s=p$, use the first $r$ and the first $s$ terms respectively and multiply to get $(rs)^2x^p\le x^2S^4$ in [`Patterns.Weighted.LocalAxis.series_fourth`](Patterns/LocalGeometric.lean).
+
+**Step two.** The [short-pattern theorem](Patterns/DensityLength.lean) excludes $p\le13$. For the remaining parameters set $M=e(1-e^2)(p/2-1-m)^2$. The truncated geometric variance is at most $m(1+m)$, while $\mu\ge T+1/2+m$ and $0\le2m\le p-1$. [`Patterns.Weighted.LocalAxis.diagonal`](Patterns/LocalSpread.lean) and [`Patterns.Weighted.LocalAxis.mixed`](Patterns/LocalSpread.lean) give
+
+$$
+\mu^2-V\ge2T(1+m)+1/4-M,\qquad M(xS)^2\le(p-2)^2zx^p.
+$$
+
+Thus $H_p\le1$ forces $(rs)^2x^p\le x^2S^4<(p-2)^2zx^p$. Taking $r=\lfloor p/2\rfloor,\ s=\lceil p/2\rceil$ and using $4rs\ge(p+2)(p-2)$ gives [`Patterns.Weighted.LocalAxis.weight_bound`](Patterns/LocalProfile.lean). Keeping [`Patterns.Weighted.LocalAxis.split_bound`](Patterns/LocalProfile.lean) can help. For $p=15$ and $z=37/2$, the inequality $56^2>13^2z$ rules out a dip.
+
+**Step three.** Write $d=(p-2)^2$. If $H_p\le1$ and $z\le U$, then [`Patterns.Weighted.LocalAxis.dip_radius`](Patterns/LocalRadius.lean) gives
+
+$$
+\frac{1}{1+dU}\le x\le\frac{d}{1+d}.
+$$
+
+The left bound uses $S\ge1$ and $x^p\le x^3$, and the right uses $T-1\le d$. Both avoid the singular endpoints. For $P\ge1$ define
+
+$$
+h_P(z)=\inf\big(\{1\}\cup\{H_p(x,z):p\ge P,\ 0<x<1\}\big).
+$$
+
+[`Patterns.Weighted.LocalAxis.compact_least`](Patterns/LocalFloor.lean) gives a minimum over finitely many closed radius intervals together with the constant $1$. By [`Patterns.Weighted.LocalAxis.bulk_continuous`](Patterns/LocalTube.lean), $h_P$ is continuous at every positive weight. If $16z\le\max(16,P+2)^2$, [`Patterns.Weighted.LocalAxis.bulk_one`](Patterns/LocalBelow.lean) gives $h_P(z)=1$, including equality.
+
+<a name="separation"></a>
+
+## A strict gap from pointwise estimates
+
+Let $D$ be the [fixed-column reference](Axis.md) and $G_c$ the actual gap at a finite center $c$. We want some $G_c<h_P$ at each weight. If $D<h_P$, [approximation by literal observations](Patterns/AxisWords.lean) suffices. Since $D<1$, only $h_P\le D$ requires a [separate strict improvement](Patterns/LocalBelow.lean). An interior density minimum then exists. If some sequence of admissible values satisfies $k(G_k-h_P)\to a<0$, [`Patterns.Weighted.LocalAxis.improvement_of_limit`](Patterns/LocalBelow.lean) gives the strict comparison. This limit uses a separate [saddle-point argument](../two-run/density-onset.md).
+
+[`Patterns.Weighted.LocalAxis.uniform_sample`](Patterns/LocalMargin.lean) proves that on any compact set of positive weights, pointwise separation gives a single integer $N$ such that at each weight a finite center satisfies
+
+$$
+p,k,n\le N,\qquad G_c(z)+\frac1{N+2}<h_P(z).
+$$
+
+The selected center can change with the weight. In particular this holds on $[1,16]$ for all $P,K\ge1$ without extra assumptions.
+
+<a name="columns"></a>
+
+## From a score bound to the global optimum
+
+Take $1\le z\le U$. Once strict separation is known, the high-score estimate is the only external input in the next step. The fixed-score estimate holds for every word length by a direct comparison with zero weight.
+
+| Range | Estimate and status | Lean consequence |
+|---|---|---|
+| [High scores](../two-run/envelope-tail.md) | For each $m\ge0$, all sufficiently high scores satisfy $G_c\ge(1-1/(m+2))h_P$, uniformly in weights, patterns and word lengths. | [`Patterns.Weighted.LocalAxis.ScoreTail.cut`](Patterns/LocalScore.lean) uses $m=N$ to beat every high score with a bounded observation. High scores may still violate the reference. |
+| [Long patterns at fixed scores](LongPattern.md) | Lean proves $G_c\ge D+1/(3n)$ when $p\ge5$ and $32(k+3)^2z\le p$. | [`Patterns.Weighted.LongPattern.pattern_tail`](Patterns/LongPatternBound.lean) discharges the pattern bound in the rectangle argument. |
+
+[`Patterns.Weighted.LongPattern.rectangles`](Patterns/LongPatternApplications.lean) combines strict improvement at low density with the high-score estimate. Each value outside the rectangle at or below the reference is strictly beaten inside it by a center with bounded word length. Write the rectangle as $p,k\le B$. On any bounded interval $[0,U]$, [`Patterns.Weighted.LocalAxis.Rectangles.uniform_minimum`](Patterns/LocalMinimum.lean) gives a common $B$ such that
+
+$$
+\Gamma_{P,K}(z)=\min\big(\{D(z)\}\cup
+ \{G_c(z):P\le p\le B,\ K\le k\le B,\ b_{n,k}>0\}\big).
+$$
+
+Every finite optimizer lies in the rectangle. If only the reference term realizes the minimum, the infimum over literal observations may be unattained. This formula allows unrestricted word lengths. [On the first-order cap](ScoreBands.md#all), [`Patterns.Weighted.LongPattern.full`](Patterns/LongPatternFull.lean) also gives a common finite list of lengths on each compact interval. If $16U\le\max(16,P+2)^2$, only the high-score estimate is needed there. [`Patterns.Weighted.LocalAxis.Rectangles.failures`](Patterns/LocalApplications.lean) further shows that if the shortest failing length diverges to the right of a root, **every** failure sufficiently close on that side lies inside the rectangle. This supplies the stronger input for the [length-switch criterion](Turning.md#global).
+
+<a name="side"></a>
+
+## Which estimates enter the two-interval question?
+
+At a valid weight $t>1$, every finite value is at least $D(t)$. Strict separation therefore gives $D(t)<h_P(t)$. Continuity and the high-score estimate rule out all sufficiently high failing scores immediately to the left of $t$ by [`Patterns.Weighted.LocalAxis.ScoreTail.left`](Patterns/LocalScoreSide.lean). [`Patterns.Weighted.LocalAxis.two_of_estimates`](Patterns/LocalScoreSide.lean) combines this fact with the [return criterion for short patterns](LocalAxis.md#transfer). This route uses the shape of the long subfamily, the left sign at short contacts, strict improvement at valid weights and the high-score estimate. The explicit cutoff in the second row is unnecessary for this step.
+
+With only the shape of the long subfamily, the sign at short contacts and the high-score estimate, [`Patterns.Weighted.LocalAxis.Obstruction.dip`](Patterns/LocalDip.lean) shows that a new return $t$ must satisfy
+
+$$
+16t>\max(16,P+2)^2,\qquad h_P(t)\le D(t)<1.
+$$
+
+The finite ranges above locate the interior density minimum in this case. The high-score asymptotic estimate, the sign of the saddle correction and the interval computations in the full two-interval proof remain outside Lean.
+
+<a name="check"></a>
+
+## Reproduction
+
+The [focused tests](BulkTest.lean) cover the boundary $p=14,\ z=16$, the improved split at $p=15$, a genuine interior dip and the finite-column conclusion.
+
+~~~sh
+lake build
+lake env lean BulkTest.lean
+lake env lean LocalAxisTest.lean
+lake env lean InventoryTest.lean
+python3 -B -E -S -X utf8 ../two-run/check_index.py
+~~~

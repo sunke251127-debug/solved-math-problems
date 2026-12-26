@@ -1,0 +1,20 @@
+PASS p>=20, integer-square separation
+PASS p=2 cubic all x>=3
+PASS p t0 L H denominator border 3 4097 76749 77302 100000 7
+PASS p t0 L H denominator border 4 4097 191788 192533 100000 4
+PASS p t0 L H denominator border 5 4097 341107 342203 100000 3
+PASS p t0 L H denominator border 6 4097 524087 525655 100000 2
+PASS p t0 L H denominator border 7 4097 740546 742765 100000 2
+PASS p t0 L H denominator border 8 4097 990413 993485 100000 2
+PASS p t0 L H denominator border 9 4097 1273656 1277790 100000 1
+PASS p t0 L H denominator border 10 4097 1590259 1595682 100000 1
+PASS p t0 L H denominator border 11 4097 1940212 1947183 100000 1
+PASS p t0 L H denominator border 12 4097 2323509 2332343 100000 1
+PASS p t0 L H denominator border 13 4097 2740148 2751137 100000 1
+PASS p t0 L H denominator border 14 4097 3190126 3203590 100000 1
+PASS p t0 L H denominator border 15 4097 3673442 3689775 100000 1
+PASS p t0 L H denominator border 16 4097 4190095 4209667 100000 1
+PASS p t0 L H denominator border 17 4097 4740083 4763292 100000 1
+PASS p t0 L H denominator border 18 4097 5323406 5350697 100000 1
+PASS p t0 L H denominator border 19 4097 5940065 5971908 100000 1
+PASS finite pairs 34701 only ties in full saturated classification (1,5,4), (1,7,3)

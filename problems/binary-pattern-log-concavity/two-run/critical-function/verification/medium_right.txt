@@ -1,0 +1,3 @@
+PASS density at 2623 lambda < 76, deficit > 1/2000
+Right-hand margin in units 1e-13 19399826 error ceiling in 1e-13 1
+PASS fixed k=116, rounded u=24.716, 70.25+5400v <= lambda <= 76

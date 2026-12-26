@@ -1,0 +1,6 @@
+PASS 2.6 edge, elementary binomial and integral estimates
+PASS p>=30, k>=160, n/k<=2.6
+PASS small p, branch and binomial comparison
+PASS B>=100, real-axis integral, total errors <.367
+PASS small p, branch and binomial comparison
+PASS B>=100, real-axis integral, total errors <.367

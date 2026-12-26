@@ -1,0 +1,20 @@
+arithmetic FLINT
+rows 1 19 4032
+rows 0 19 4032
+rows 0 39 10032
+rows 1 39 10032
+rows 0 59 17632
+rows 1 59 17632
+rows 0 79 26832
+rows 1 79 26832
+rows 0 99 43412
+rows 1 99 43412
+rows 0 119 69772
+rows 1 119 69772
+rows 0 139 100932
+rows 1 139 100932
+PASS direct p4 0 2 143 107740
+rows 1 159 136892
+rows 1 179 177652
+PASS direct p4 1 2 191 204412
+PASS all 312152

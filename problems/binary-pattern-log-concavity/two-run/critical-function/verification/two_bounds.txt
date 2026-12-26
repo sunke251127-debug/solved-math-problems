@@ -1,0 +1,3 @@
+PASS comparison curve on 404 half-unit intervals, odd cap 123 from 225
+PASS long rows, Fourier comparison beyond 5000 and coefficient tail
+PASS 104 exact kernel bounds, minimum ratio > 1079890 / 10^6

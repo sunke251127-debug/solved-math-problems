@@ -1,0 +1,9 @@
+K 116 boxes 154 trials 54 return in unit interval starting at 200
+K 117 boxes 161 trials 54 return in unit interval starting at 200
+K 118 boxes 161 trials 54 return in unit interval starting at 208
+K 119 boxes 161 trials 54 return in unit interval starting at 208
+K 120 boxes 161 trials 54 return in unit interval starting at 215
+K 121 boxes 168 trials 54 return in unit interval starting at 215
+K 122 boxes 168 trials 54 return in unit interval starting at 223
+K 123 boxes 168 trials 54 return in unit interval starting at 223
+PASS K=116..123 boxes 1302 trials 432 adjacent gap > units 1e-6 76

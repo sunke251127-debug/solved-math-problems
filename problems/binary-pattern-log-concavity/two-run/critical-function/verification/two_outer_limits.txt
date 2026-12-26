@@ -1,0 +1,4 @@
+PASS binomial rows and support losses, 25..54
+PASS Gaussian comparison, relative lower factor .81
+PASS five density witnesses for t >= 64
+PASS quadrature tails and Gauss errors < .000008

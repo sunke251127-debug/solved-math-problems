@@ -1,0 +1,2 @@
+PASS reference derivative, parity cutoff, saddle coordinate overlap
+PASS central probes and strict adjacent-k loss <0.01/(k(k+1))

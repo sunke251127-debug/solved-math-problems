@@ -1,0 +1,8 @@
+PASS 116 piece 23 prime 251 exponent 187 finite coordinates, infinity, base loci
+PASS 117 piece 23 prime 269 exponent 189 finite coordinates, infinity, base loci
+PASS 118 piece 23 prime 251 exponent 191 finite coordinates, infinity, base loci
+PASS 119 piece 23 prime 269 exponent 193 finite coordinates, infinity, base loci
+PASS 120 piece 23 prime 257 exponent 195 finite coordinates, infinity, base loci
+PASS 121 piece 24 prime 271 exponent 195 finite coordinates, infinity, base loci
+PASS 122 piece 24 prime 257 exponent 197 finite coordinates, infinity, base loci
+PASS 123 piece 24 prime 257 exponent 199 finite coordinates, infinity, base loci

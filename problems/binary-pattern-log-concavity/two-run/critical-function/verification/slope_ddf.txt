@@ -1,0 +1,9 @@
+smoke factors [2, 4, 4, 4, 5, 82, 100, 172, 258, 320]
+BABY 18 0.029019
+MATRIX 11 93 0.035027
+DDF 1 18 [2, 4, 4, 4, 5] left 932 0.048926
+DDF 73 90 [82] left 850 0.099885
+DDF 91 108 [100] left 750 0.112496
+DDF 163 180 [172] left 578 0.168598
+DDF 253 270 [258] left 320 0.24417
+PASS reference DDF, direct Frobenius powers and modular composition 786433

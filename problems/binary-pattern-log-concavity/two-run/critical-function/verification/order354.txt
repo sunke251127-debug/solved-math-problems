@@ -1,0 +1,351 @@
+regular 7 10
+regular 8 10
+regular 9 10
+regular 6 12
+pass 7 10 12 80
+pass 8 10 12 70
+regular 11 8
+regular 10 10
+regular 5 16
+pass 6 12 14 85
+regular 12 8
+pass 12 8 10 10
+regular 13 8
+pass 9 10 16 60
+regular 14 6
+pass 13 8 10 0
+regular 15 6
+pass 14 6 10 0
+regular 16 6
+pass 10 10 16 45
+regular 17 6
+pass 11 8 16 30
+regular 18 6
+pass 5 16 20 85
+regular 19 6
+pass 15 6 16 0
+regular 20 6
+pass 16 6 16 0
+regular 21 6
+pass 17 6 16 0
+regular 22 6
+pass 18 6 16 0
+regular 23 6
+pass 19 6 16 0
+regular 24 6
+pass 20 6 16 0
+regular 25 6
+pass 21 6 16 0
+regular 26 6
+pass 22 6 16 0
+regular 27 6
+pass 26 6 10 0
+regular 28 6
+pass 23 6 16 0
+regular 29 6
+pass 27 6 10 0
+regular 30 4
+pass 28 6 10 0
+regular 31 4
+pass 29 6 10 0
+regular 32 4
+pass 24 6 16 0
+regular 33 4
+pass 30 4 10 0
+regular 34 4
+pass 31 4 10 0
+regular 35 4
+pass 32 4 10 0
+regular 36 4
+pass 33 4 10 0
+regular 37 4
+pass 25 6 16 0
+regular 38 4
+pass 34 4 10 0
+regular 39 4
+pass 35 4 10 0
+regular 40 4
+pass 36 4 10 0
+regular 41 4
+pass 37 4 10 0
+regular 42 4
+pass 40 4 8 0
+regular 43 4
+pass 38 4 10 0
+regular 44 4
+pass 39 4 10 0
+pass 41 4 8 0
+regular 45 4
+regular 46 4
+pass 42 4 8 0
+regular 47 4
+pass 43 4 8 0
+regular 48 4
+pass 44 4 8 0
+regular 49 4
+pass 45 4 8 0
+regular 50 4
+pass 46 4 8 0
+regular 51 4
+pass 47 4 8 0
+regular 52 4
+pass 48 4 8 0
+regular 53 4
+pass 49 4 8 0
+regular 54 4
+pass 50 4 8 0
+regular 55 4
+pass 51 4 8 0
+regular 56 4
+pass 52 4 8 0
+regular 57 4
+pass 53 4 8 0
+regular 58 4
+pass 54 4 8 0
+regular 59 4
+pass 55 4 8 0
+regular 60 4
+pass 56 4 8 0
+regular 61 4
+pass 57 4 8 0
+regular 62 4
+pass 58 4 8 0
+regular 63 4
+pass 59 4 8 0
+regular 64 4
+pass 60 4 8 0
+regular 65 4
+pass 61 4 8 0
+regular 66 4
+pass 62 4 8 0
+regular 67 4
+pass 63 4 8 0
+regular 68 4
+pass 64 4 8 0
+regular 69 4
+pass 65 4 8 0
+regular 70 4
+pass 66 4 8 0
+pass 68 4 6 0
+regular 71 4
+regular 72 4
+pass 69 4 6 0
+regular 73 4
+pass 67 4 8 0
+regular 74 4
+pass 70 4 6 0
+regular 75 4
+pass 71 4 6 0
+pass 72 4 6 0
+regular 76 4
+regular 77 4
+pass 73 4 6 0
+regular 78 4
+pass 74 4 6 0
+regular 79 4
+pass 75 4 6 0
+regular 80 4
+pass 76 4 6 0
+pass 77 4 6 0
+regular 81 4
+regular 82 4
+pass 78 4 6 0
+regular 83 4
+pass 79 4 6 0
+regular 84 4
+pass 80 4 6 0
+regular 85 4
+pass 81 4 6 0
+pass 82 4 6 0
+regular 86 4
+regular 87 4
+pass 83 4 6 0
+regular 88 4
+pass 84 4 6 0
+regular 89 4
+pass 85 4 6 0
+regular 90 4
+pass 86 4 6 0
+pass 87 4 6 0
+regular 91 4
+regular 92 4
+pass 88 4 6 0
+regular 93 4
+pass 89 4 6 0
+regular 94 4
+pass 90 4 6 0
+regular 95 4
+pass 91 4 6 0
+pass 92 4 6 0
+regular 96 4
+regular 97 4
+pass 93 4 6 0
+regular 98 4
+pass 94 4 6 0
+regular 99 4
+pass 95 4 6 0
+regular 100 3
+pass 96 4 6 0
+pass 97 4 6 0
+regular 101 3
+regular 102 3
+pass 98 4 6 0
+regular 103 3
+pass 99 4 6 0
+regular 104 3
+pass 100 3 6 0
+regular 105 3
+pass 101 3 6 0
+pass 102 3 6 0
+regular 106 3
+regular 107 3
+pass 103 3 6 0
+regular 108 3
+pass 104 3 6 0
+regular 109 3
+pass 105 3 6 0
+regular 110 3
+pass 106 3 6 0
+pass 107 3 6 0
+regular 111 3
+regular 112 3
+pass 108 3 6 0
+regular 113 3
+pass 109 3 6 0
+regular 114 3
+pass 110 3 6 0
+regular 115 3
+pass 111 3 6 0
+pass 112 3 6 0
+regular 116 3
+regular 117 3
+pass 113 3 6 0
+regular 118 3
+pass 114 3 6 0
+regular 119 3
+pass 115 3 6 0
+regular 120 3
+pass 116 3 6 0
+pass 117 3 6 0
+regular 121 3
+regular 122 3
+pass 118 3 6 0
+regular 123 3
+pass 119 3 6 0
+regular 124 3
+pass 120 3 6 0
+regular 125 3
+pass 121 3 6 0
+pass 122 3 6 0
+regular 126 3
+regular 127 3
+pass 123 3 6 0
+regular 128 3
+pass 124 3 6 0
+regular 129 3
+pass 125 3 6 0
+regular 130 3
+pass 126 3 6 0
+pass 127 3 6 0
+regular 131 3
+regular 132 3
+pass 128 3 6 0
+regular 133 3
+pass 129 3 6 0
+regular 134 3
+pass 130 3 6 0
+regular 135 3
+pass 131 3 6 0
+pass 132 3 6 0
+regular 136 3
+regular 137 3
+pass 133 3 6 0
+regular 138 3
+pass 134 3 6 0
+regular 139 3
+pass 135 3 6 0
+regular 140 3
+pass 136 3 6 0
+regular 141 3
+pass 137 3 6 0
+regular 142 3
+pass 138 3 6 0
+regular 143 3
+pass 139 3 6 0
+regular 144 3
+pass 140 3 6 0
+regular 145 3
+pass 141 3 6 0
+regular 146 3
+pass 142 3 6 0
+regular 147 3
+pass 143 3 6 0
+regular 148 3
+pass 144 3 6 0
+regular 149 3
+pass 145 3 6 0
+regular 150 3
+pass 146 3 6 0
+regular 151 3
+pass 147 3 6 0
+regular 152 3
+pass 148 3 6 0
+regular 153 3
+pass 149 3 6 0
+regular 154 3
+pass 150 3 6 0
+regular 155 3
+pass 151 3 6 0
+regular 156 3
+pass 152 3 6 0
+regular 157 3
+pass 153 3 6 0
+regular 158 3
+pass 154 3 6 0
+regular 159 3
+pass 155 3 6 0
+regular 160 3
+pass 156 3 6 0
+regular 161 3
+pass 157 3 6 0
+regular 162 3
+pass 158 3 6 0
+regular 163 3
+pass 159 3 6 0
+regular 164 3
+pass 160 3 6 0
+regular 165 3
+pass 161 3 6 0
+regular 166 3
+pass 162 3 6 0
+regular 167 3
+pass 163 3 6 0
+regular 168 3
+pass 164 3 6 0
+regular 169 3
+pass 165 3 6 0
+regular 170 3
+pass 166 3 6 0
+regular 171 3
+pass 167 3 6 0
+regular 172 3
+pass 168 3 6 0
+regular 173 3
+pass 169 3 6 0
+regular 174 3
+pass 170 3 6 0
+regular 175 3
+pass 171 3 6 0
+regular 176 3
+pass 172 3 6 0
+regular 177 3
+pass 173 3 6 0
+regular 178 3
+pass 174 3 6 0
+regular 179 3
+pass 175 3 6 0
+pass 176 3 6 0
+pass 177 3 6 0
+pass 178 3 6 0
+pass 179 3 6 0
+PASS blocks 175

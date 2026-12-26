@@ -1,0 +1,17 @@
+p>=240 2 0 False coefficient vectors 17017
+p>=240 3 0 False coefficient vectors 38125
+p>=240 2 0 True coefficient vectors 17017
+p>=240 2 1 True coefficient vectors 26481
+p>=240 small 2 0 10731
+p>=240 small 2 1 10731
+p>=240 small 3 0 17595
+p>=240 small 3 1 17595
+p>=240 small 4 0 25525
+p>=240 small 4 1 25525
+p>=240 small 5 0 34533
+p>=240 small 5 1 34533
+p>=240 small 6 0 44631
+p>=240 small 6 1 44631
+p>=240 small 7 0 55831
+p>=240 small 7 1 55831
+PASS p>=240 integer cones at 841

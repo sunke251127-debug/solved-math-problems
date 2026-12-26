@@ -1,0 +1,39 @@
+PASS P=3 saturated beats V5 whenever V5 contributes
+PASS P=4,5,V5 leading slope beats saturated on the indicated tail
+flat 4 6 5 7 16 11/360
+flat 4 7 5 7 16 11/360
+flat 4 8 5 8 18 26/867
+flat 4 9 5 9 20 21/722
+flat 4 10 5 10 22 136/4851
+flat 4 11 5 11 24 57/2116
+flat 4 12 5 12 26 42/1625
+flat 4 13 5 13 28 253/10206
+flat 4 14 5 14 30 20/841
+flat 4 15 5 15 32 351/15376
+flat 5 4 5 7 16 11/360
+flat 5 5 5 7 16 11/360
+flat 5 6 5 7 16 11/360
+flat 5 7 5 7 16 11/360
+flat 5 8 5 8 18 26/867
+flat 5 9 5 9 20 21/722
+flat 5 10 5 10 22 136/4851
+flat 5 11 5 11 24 57/2116
+flat 5 12 5 12 26 42/1625
+flat 5 13 5 13 28 253/10206
+flat 5 14 5 14 30 20/841
+flat 5 15 5 15 32 351/15376
+flat 6 4 6 4 11 2/99
+flat 6 5 6 5 13 63/3146
+flat 6 6 6 6 15 108/5915
+flat 6 7 6 7 17 11/680
+flat 6 8 6 8 19 78/5491
+flat 6 9 6 9 21 9/722
+flat 6 10 6 10 23 136/12397
+flat 6 11 6 11 25 513/52900
+flat 6 12 6 12 27 14/1625
+flat 6 13 6 13 29 253/32886
+flat 6 14 6 14 31 180/26071
+flat 7 4 7 4 12 4/297
+flat 7 6 7 6 16 54/5915
+PASS subleading tie comparisons at p=1
+PASS literal top coefficient checks

@@ -1,0 +1,5 @@
+PASS short rows, left boundary 64 H <= 1/100 ratio excess < .32/r
+PASS short rows, left boundary 100 H <= 1/10 ratio excess < .32/r
+PASS disk, amplitude, tilt derivative and phase bounds
+PASS 64 t^3, secondary root, exterior arc and Gaussian tail
+PASS scaled integral errors, derivatives and one-step lower bound > -.17

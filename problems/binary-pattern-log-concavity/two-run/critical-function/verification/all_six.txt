@@ -1,0 +1,14 @@
+PASS F unimodal 1295
+PASS J skew 1293
+PASS J alternating 1294
+PASS J middle 1 33
+PASS J middle -1 33
+PASS B skew 1292
+PASS B alternating 1293
+PASS B middle 1 33
+PASS B middle -1 33
+PASS kernel certificate entries 6599
+p rho 4 0 m=1 differences [11655, 7765, 3125, 675, 60] m>=2 625 minimum 0
+p rho 4 1 m=1 differences [1045, 330, 35, 0, 0] m>=2 625 minimum 0
+PASS even-centre differences 1250
+PASS literal (p, split, direction, n, z, k) checks 4620

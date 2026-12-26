@@ -1,0 +1,4 @@
+Jet 118 digits 56 size 32509 relative error units 1e-30 1378 78543 4476907
+118: lower f, upper abs(fx-2.4f) units 1e-14 6536592 169580
+114: lower residual against 0.9908, truncation error in 1e-14 15874704 1
+PASS secondary plateau

@@ -1,0 +1,5 @@
+kernel -1 discriminant margin floor *10^6 6188
+kernel 0 discriminant margin floor *10^6 16077
+kernel 1 discriminant margin floor *10^6 79541
+leaves by depth 5340 101 43 30 14 4 0 total 5532
+margin floors *10^6 other / low a 70389 808769

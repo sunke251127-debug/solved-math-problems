@@ -1,0 +1,6 @@
+n, n-1, crossing bracket / 10^6 2651 2650 8298418699 8298418700
+n, n-1, crossing bracket / 10^6 2698 2697 8266300005 8266300006
+n, n-1, crossing bracket / 10^6 2699 2698 8265632534 8265632535
+n, n-1, crossing bracket / 10^6 2750 2749 8232429052 8232429053
+PASS p=8 k=31 direction IV, 303 exact row checks and 100 ordered simple switches
+Restricted to 2650<=n<=2750 and 8150<=z<=8400.

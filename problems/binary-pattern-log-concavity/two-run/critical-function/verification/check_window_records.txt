@@ -1,0 +1,11 @@
+PASS high 86 charts 1351934 476386 933292705 2179
+PASS bridge 32 charts 313266 79564 303664732 159
+PASS grid 12..95 49402820 leaves
+PASS direct 88 groups 46052363040 segments 0 contacts
+PASS middle 155 groups 330272828704 segments 0 contacts
+PASS peak 289 groups 4023806691 segments 216 contacts
+PASS short 22 groups 857779710 segments 0 contacts
+PASS shoulder 37 groups 211567378 segments 0 contacts
+PASS top 2372 groups 108647706708 segments 2372 contacts
+PASS wide 69 groups 12158653879 segments 0 contacts
+PASS 502224706110 segments in 3032 groups; 3245 integer checks; 2588 finite contacts

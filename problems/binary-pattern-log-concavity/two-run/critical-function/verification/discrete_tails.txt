@@ -1,0 +1,5 @@
+actual upper bounds in micro-units [1, 11138, 7692, 2294]
+t<10 micro-units [1, 11140, 7750, 2350] 21241
+actual upper bounds in micro-units [1, 15, 14, 2]
+t>=10 micro-units [1, 15, 15, 3] 34
+PASS all constants

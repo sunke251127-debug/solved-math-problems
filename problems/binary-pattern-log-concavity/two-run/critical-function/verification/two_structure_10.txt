@@ -1,0 +1,41 @@
+PASS 14 15 leaves 156007 attempts 311323 skip 26 margin 2.35554368e-07
+PASS 13 14 leaves 151841 attempts 303012 skip 30 margin 1.91600954e-07
+PASS 15 16 leaves 164014 attempts 327324 skip 20 margin 1.2303173e-08
+PASS 12 13 leaves 143328 attempts 285991 skip 27 margin 8.20269418e-08
+PASS 16 17 leaves 163174 attempts 325935 skip 7 margin 1.67515157e-08
+PASS 11 12 leaves 136165 attempts 271669 skip 15 margin 1.69023414e-07
+PASS 17 18 leaves 137005 attempts 273624 skip 54 margin 6.42285166e-08
+PASS 10 11 leaves 204641 attempts 408648 skip 42 margin 1.61554065e-08
+PASS 18 19 leaves 47480 attempts 94589 skip 69 margin 3.15053348e-07
+PASS 9 10 leaves 184578 attempts 368413 skip 61 margin 7.37690268e-08
+PASS 19 20 leaves 28384 attempts 56396 skip 63 margin 3.99187568e-07
+PASS 8 9 leaves 57303 attempts 114339 skip 41 margin 8.90835541e-07
+PASS 20 21 leaves 28258 attempts 56156 skip 69 margin 1.42838941e-07
+PASS 7 8 leaves 26049 attempts 51850 skip 60 margin 1.37938928e-06
+PASS 21 22 leaves 27274 attempts 54226 skip 96 margin 1.9373968e-07
+PASS 6 7 leaves 12962 attempts 25629 skip 69 margin 3.19559136e-06
+PASS 22 23 leaves 26913 attempts 53579 skip 160 margin 1.23168818e-07
+PASS 5 6 leaves 5592 attempts 11003 skip 171 margin 3.30991777e-05
+PASS 23 24 leaves 25461 attempts 50646 skip 110 margin 2.12614234e-07
+PASS 4 5 leaves 1131 attempts 2054 skip 200 margin 0.000196011411
+PASS 24 25 leaves 21767 attempts 43285 skip 110 margin 1.56304512e-07
+PASS 3.5 4 leaves 109 attempts 124 skip 47 margin 0.00156059993
+PASS 25 26 leaves 20516 attempts 40868 skip 165 margin 2.46592801e-07
+PASS 26 27 leaves 14293 attempts 28487 skip 186 margin 1.27165443e-06
+PASS 27 28 leaves 7090 attempts 14094 skip 146 margin 2.42907304e-06
+PASS 28 29 leaves 3958 attempts 7809 skip 79 margin 1.35774464e-06
+PASS 29 30 leaves 2971 attempts 5850 skip 56 margin 7.49369242e-07
+PASS 30 31 leaves 4845 attempts 9693 skip 67 margin 4.22284586e-06
+PASS 31 32 leaves 2989 attempts 6032 skip 115 margin 4.75908437e-05
+PASS 32 36 leaves 10880 attempts 25085 skip 3413 margin 2.60102115e-06
+PASS 36 40 leaves 16149 attempts 42912 skip 10670 margin 7.59000177e-07
+PASS 40 44 leaves 19308 attempts 55915 skip 17355 margin 5.08755879e-07
+PASS 44 48 leaves 22517 attempts 68413 skip 23435 margin 6.85670264e-07
+PASS 48 52 leaves 26635 attempts 82867 skip 29653 margin 6.64226887e-07
+PASS 52 56 leaves 30825 attempts 97436 skip 35856 margin 3.58698122e-08
+PASS 56 60 leaves 31815 attempts 100308 skip 36756 margin 6.0662977e-07
+PASS 60 64 leaves 28482 attempts 88322 skip 31436 margin 1.95114738e-08
+PASS lattice 3.5..64, panels 37 leaves 1992709
+PASS p >= 55, k >= 124, G > .01
+PASS lambda <= k^2/36, G <= 1, one-sided tests > -.25 and < -.001
+PASS with lambda <= 2000 as well, 8 < t < 20 and left test < -.03
