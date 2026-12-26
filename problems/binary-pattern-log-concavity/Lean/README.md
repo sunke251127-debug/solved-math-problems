@@ -1,6 +1,6 @@
 # Lean proofs for binary pattern counts
 
-[Main theorems](../../../README.md) · [中文证明索引](../RESULTS.md) · [Full import](Patterns.lean) · [Axiom audit](Audit.lean)
+[Main theorems](../../../README.md) · [中文证明索引](../RESULTS.md) · [Full import](Patterns.lean) · [Axiom audit](Audit.lean) · [Expected dependencies](AxiomProfiles.txt)
 
 [Two intervals and critical roots](Axis.md) · [双区间定理形式化导读](Axis.zh-CN.md) · [Focused checks](Axis.md#check)
 
@@ -144,7 +144,17 @@ for test in *Test.lean
 do
   lake env lean "$test"
 done
-lake env lean Audit.lean
+python3 check_axioms.py
 ~~~
 
-`Audit.lean` prints the dependencies of every listed declaration. The [verification workflow](../../../.github/workflows/verify.yml) compares that output line by line with an explicit list of expected dependencies. The [integer and interval checks](../README.md#复算) run separately.
+### What the audit checks
+
+[Audit.lean](Audit.lean) requests the axioms of each named declaration. The independent [profile list](AxiomProfiles.txt) specifies the expected dependency set for each name in the same order. [The checker](check_axioms.py) runs Lean, checks the names and compares every output line. A missing or extra declaration, different order, unexpected warning or changed dependency fails the check.
+
+* `python3 check_axioms.py --list-only` checks the two name lists without compiling Lean.
+* `python3 check_axioms.py` runs the full audit after the build.
+* `python3 check_axioms.py path/to/axioms.txt` verifies saved output from `lake env lean Audit.lean`.
+
+When adding a theorem, include its `#print axioms` request and inspect the exact dependencies before adding a profile. Put examples in a file ending in `Test.lean` and link it in the [test guide](#independent-tests).
+
+The [workflow](../../../.github/workflows/verify.yml) runs the [integer, interval and documentation checks](../README.md#复算) alongside the Lean build, examples and audit. Both jobs must pass.
