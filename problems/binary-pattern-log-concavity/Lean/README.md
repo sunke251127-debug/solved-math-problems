@@ -6,6 +6,8 @@
 |---|---|---|
 | Where is the formula valid? | [The model and the first root](Axis.md) | [原始模型与一阶根](Axis.zh-CN.md) |
 | How can we test for two intervals? | [Returns and finite tests](LocalAxis.md) | [恢复点与有限检验](LocalAxis.zh-CN.md) |
+| Is a uniform length cutoff necessary? | [Two finite tables](FiniteAxis.md) | [两张有限表的等价式](FiniteAxis.zh-CN.md) |
+| When is eight the shortest failing length? | [Short words](ShortWords.md) | [最短失效串与恢复点](ShortWords.zh-CN.md) |
 | How long can the pattern be at score $k$? | [An explicit cutoff](LongPattern.md) | [显式模式长度界](LongPattern.zh-CN.md) |
 | When does a single finite list give the infimum? | [Bounded scores](ScoreBands.md) | [得分范围与有限表](ScoreBands.zh-CN.md) |
 | Which columns are needed? | [Density bounds and the minimum](Bulk.md) | [密度界与全局最小值](Bulk.zh-CN.md) |
@@ -42,6 +44,10 @@ Run `lake build` in this directory. A Lean file with `import Patterns` can use a
 | [Returns and rational probes](LocalAxis.md) for any positive $P,K$. A supplied length table gives a finite two-interval test | [`Patterns.Weighted.LocalAxis.returns_iff`](Patterns/LocalShape.lean) · [`Patterns.Weighted.LocalAxis.Table.probe_iff`](Patterns/LocalFinite.lean) · [`Patterns.Weighted.LocalAxis.Table.full_test`](Patterns/LocalFinite.lean) |
 | [Finite detection](LocalAxis.md#table) on compact sets and a quartic contact bound for a given table | [`Patterns.Weighted.LocalAxis.compact_iff`](Patterns/LocalCompact.lean) · [`Patterns.Weighted.LocalAxis.cuts_count`](Patterns/LocalCount.lean) |
 | [Capped density](Bulk.md#proof) for all positive weights. Every dip has $16\le p+2<4\sqrt z$ | [`Patterns.Weighted.LocalAxis.weight_bound`](Patterns/LocalProfile.lean) · [`Patterns.Weighted.LocalAxis.compact_least`](Patterns/LocalFloor.lean) · [`Patterns.Weighted.LocalAxis.bulk_continuous`](Patterns/LocalTube.lean) |
+| [One comparison length for all parameters](FiniteAxis.md#box) at each fixed horizon | [`Patterns.Weighted.FiniteAxis.universal_counts`](Patterns/FiniteAxisUniversal.lean) · [`Patterns.Weighted.FiniteAxis.cofinal`](Patterns/FiniteAxisUniversal.lean) |
+| [Counting and locating the returns](FiniteAxis.md#limit) that have short witnesses | [`Patterns.Weighted.FiniteAxis.count_all`](Patterns/FiniteAxisCount.lean) · [`Patterns.Weighted.FiniteAxis.positions`](Patterns/FiniteAxisPositions.lean) |
+| [The first possible failure](ShortWords.md#onset) and its quintic | [`Patterns.Weighted.FiniteAxis.shortest_eight`](Patterns/FiniteAxisFirst.lean) · [`Patterns.Weighted.FiniteAxis.quintic_enclosure`](Patterns/FiniteAxisQuintic.lean) |
+| [Persistent failure through length fifteen](ShortWords.md#kernel), verified by kernel reduction | [`Patterns.Weighted.FiniteAxis.irreversible`](Patterns/FiniteAxisFifteen.lean) · [`Patterns.Weighted.FiniteAxis.before_valid`](Patterns/FiniteAxisFifteen.lean) |
 | [Explicit exclusion](LongPattern.md) for every supported length, weight and orientation | [`Patterns.Weighted.LongPattern.third`](Patterns/LongPatternReference.lean) · [`Patterns.Weighted.LongPattern.optimizer_lt`](Patterns/LongPatternBound.lean) |
 | [One length cutoff for a score band](ScoreBands.md#compact) on compact subsets of the first-order cap | [`Patterns.Weighted.LongPattern.compact_minimum`](Patterns/LongPatternMinimum.lean) · [`Patterns.Weighted.LongPattern.test_global`](Patterns/LongPatternWindow.lean) |
 | [Locally finite active contact weights](ScoreBands.md#ties) at bounded scores | [`Patterns.Weighted.LongPattern.ties_compact`](Patterns/LongPatternContacts.lean) · [`Patterns.Weighted.LongPattern.score_diverges`](Patterns/LongPatternContacts.lean) |
@@ -139,7 +145,7 @@ In the weighted statements, `useDegree = false` selects the original factor $k+1
 
 ## Two-interval criterion
 
-The [word model](Axis.md#model) handles all positive starting parameters and cutoffs. The [conditional reduction](Axis.md#reduction) uses a left derivative at equality, including at a corner in the reference. It intersects the individual tests over infinitely many centers. The [return criterion](LocalAxis.md#transfer) uses only signs at valid contacts and high-score control near them. The [finite sampling criterion](LocalAxis.md#probe) takes a proven word-length table as input. [Bounded scores](ScoreBands.md) already admit finite tests on compact sets without analytic assumptions. The [density argument](Bulk.md) specifies the additional inputs used to remove the score bound.
+The [word model](Axis.md#model) handles all positive starting parameters and cutoffs. The [conditional reduction](Axis.md#reduction) uses a left derivative at equality, including at a corner in the reference. It intersects the individual tests over infinitely many centers. The [return criterion](LocalAxis.md#transfer) uses only signs at valid contacts and high-score control near them. The [finite sampling criterion](LocalAxis.md#probe) takes a proven word-length table as input. [Two length bounds](FiniteAxis.md) give a criterion without a prior cutoff. The remaining quantifier requires a successful test for arbitrarily large horizons. [Bounded scores](ScoreBands.md) already admit finite tests on compact sets without analytic assumptions. The [density argument](Bulk.md) specifies the additional inputs used to remove the score bound.
 
 The following earlier criterion concerns finite families.
 
@@ -188,6 +194,8 @@ For the [eventual theorem](../two-run/envelope-eventual.md), the starting length
 | Fixed columns, first failures, algebraic boundaries and the hypotheses for rational switching | [JointTest](JointTest.lean) |
 | Algebraic degrees, tie counts, transcendental weights and the contact hypotheses | [ContactTest](ContactTest.lean) |
 | Isolated returns, rational probes, split reduction and escaping failures | [LocalAxisTest](LocalAxisTest.lean) |
+| A shared comparison bound, a singleton and ordered returns | [FiniteAxisTest](FiniteAxisTest.lean) |
+| Shortest failing length, its exact root and persistent failures | [ShortWordsTest](ShortWordsTest.lean) |
 | Explicit pattern cutoffs, the endpoint margin and zero neighbors | [LongPatternTest](LongPatternTest.lean) |
 | Even starting score, unbounded cap and two signs at a critical root | [ScoreBandsTest](ScoreBandsTest.lean) |
 | The density cutoff, an interior minimum and finite-column reduction | [BulkTest](BulkTest.lean) |

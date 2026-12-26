@@ -37,6 +37,8 @@ import Patterns.LocalApplications
 import Patterns.LocalCount
 import Patterns.LocalDip
 import Patterns.LongPatternFull
+import Patterns.FiniteAxisPositions
+import Patterns.FiniteAxisFifteen
 import Patterns.WeightedThreeRows
 import Patterns.WeightedMixtures
 import Patterns.SwitchStable

@@ -41,6 +41,10 @@ $$
 
 **[只数恢复点](Lean/LocalAxis.zh-CN.md)。** [`Patterns.Weighted.LocalAxis.returns_iff`](Lean/Patterns/LocalShape.lean)把双区间判据化为至多一个恢复点，孤立点计入。[`Patterns.Weighted.LocalAxis.compact_iff`](Lean/Patterns/LocalCompact.lean)证明每个紧集都有统一的串长检验表，当且仅当每个有效点两侧在一阶许可范围内的失效若任意靠近，就能由有界的模式参数与得分反复见证。此处没有假定二阶项非零。若 $j>P$，可取同一张表覆盖全轴。
 
+**[两张表，无须预先知道截断](Lean/FiniteAxis.zh-CN.md)。** 把串长不超过 $M$ 的严格失效与串长不超过 $N$ 的全部通过交替排列。全参数双区间命题等价于对每个 $M$ 都有同一个 $N\ge M$，使所有参数在 $[0,M]$ 上都没有这样的四点。[`Patterns.Weighted.FiniteAxis.universal_counts`](Lean/Patterns/FiniteAxisUniversal.lean) 给出有限参数范围与计数检验。[`Patterns.Weighted.FiniteAxis.positions`](Lean/Patterns/FiniteAxisPositions.lean) 证明固定短串上界后，标记与有短串见证的真实恢复点最终按序一一对应，位置从左侧逼近。[独立程序](two-run/critical-function/universal_tables.py)已核对 $M=N=150$。无界量词仍须单独证明。
+
+**[最短失效串](Lean/ShortWords.zh-CN.md)。** [`Patterns.Weighted.FiniteAxis.shortest_eight`](Lean/Patterns/FiniteAxisFirst.lean) 证明最短失效串长为八当且仅当 $P=1,\ K\in\{2,3\}$ 且权重超过 $24z^5-276z^4-502z^3-259z^2-52z-4$ 的唯一正根 $13.15352631758\ldots$。这只刻画串长八的起点。[`Patterns.Weighted.FiniteAxis.irreversible`](Lean/Patterns/FiniteAxisFifteen.lean) 证明串长不超过 15 的任何观测一旦失效就永远失效。故在任一有效权重之前，失效只能来自[串长至少 16](Lean/Patterns/FiniteAxisFifteen.lean) 的观测。
+
 **[给定表的有限检验](Lean/LocalAxis.zh-CN.md#probe)。** 设串长界为 $N$。四个方向各自只取一种拆分，至多有 $8N^3$ 项比较。[`Patterns.Weighted.LocalAxis.cuts_count`](Lean/Patterns/LocalCount.lean)把候选接触权重限制在 $24N^3(2N+1)$ 个以内。[`Patterns.Weighted.LocalAxis.Table.full_test`](Lean/Patterns/LocalFinite.lean)仅检查每个候选权重和它左侧的一个有理数。[短模式的另一种归约](Lean/LocalAxis.zh-CN.md#transfer)在 $1\le P\le55$ 时只用有效点处的接触符号、局部高得分估计和长模式子族的形状。
 
 **[模式有多长就够了](Lean/LongPattern.zh-CN.md)。** $p\ge5,\ 32(k+3)^2z\le p$ 时，四方向所有正支撑串长都满足 $G\ge D+1/(3n)$。证明比较加权行与零权重行，包含邻项为零的情形。[`Patterns.Weighted.LongPattern.third`](Lean/Patterns/LongPatternReference.lean) 与 [`Patterns.Weighted.LongPattern.below`](Lean/Patterns/LongPatternBound.lean) 给出 $k\le J,\ 0\le z\le U$ 时所有失效和取等位置都满足 $p<\max\{5,\lceil32(J+3)^2U\rceil\}$。

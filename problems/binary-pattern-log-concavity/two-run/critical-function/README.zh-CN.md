@@ -7,6 +7,8 @@
 | 要核对的问题 | 证明入口 |
 |---|---|
 | 双区间如何判定？ | [恢复点与有限检验](../../Lean/LocalAxis.zh-CN.md) · [连续密度与得分截断](../../Lean/Bulk.zh-CN.md) |
+| 还不知道串长截断，如何检验双区间？ | [两张表与准确极限](../../Lean/FiniteAxis.zh-CN.md) · [独立复算](universal_tables.py) |
+| 最短失效串长何时为八？ | [五次方程与长度至十五的失效保持](../../Lean/ShortWords.zh-CN.md) |
 | 得分有界时，模式长度与串长怎样截断？ | [模式的显式上界](../../Lean/LongPattern.zh-CN.md) · [有根时一阶许可区间上的共用有限表](../../Lean/ScoreBands.zh-CN.md) |
 | 哪些根和权重可能取等？ | [相邻列判据的离散证明](04-discrete.zh-CN.md) · [二阶符号与严格上界](../../Lean/Second.zh-CN.md) · [有限取等与代数次数](../../Lean/Contacts.zh-CN.md) |
 | 串长什么时候切换？ | [最短反例与有理函数切换](../../Lean/Joint.zh-CN.md) · [第 5 列的精确实例](../../Lean/Fifth.zh-CN.md) · [首次失效和最优串长](../../Lean/Turning.zh-CN.md) |
