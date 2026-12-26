@@ -207,6 +207,7 @@ def check_axis_guides(base):
         base / "Lean" / "LowScores",
         base / "Lean" / "Third",
         base / "Lean" / "ThirdOptimal",
+        base / "Lean" / "IntegerSearch",
         base / "Lean" / "ShortWords",
         base / "two-run" / "critical-function" / "04-discrete",
     ):

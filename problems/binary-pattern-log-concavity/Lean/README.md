@@ -13,6 +13,7 @@
 | When is eight the shortest failing length? | [Short words](ShortWords.md) | [最短失效串与恢复点](ShortWords.zh-CN.md) |
 | How long can the pattern be at score $k$? | [An explicit cutoff](LongPattern.md) | [显式模式长度界](LongPattern.zh-CN.md) |
 | When does a single finite list give the infimum? | [Bounded scores](ScoreBands.md) | [得分范围与有限表](ScoreBands.zh-CN.md) |
+| Which lengths attain the infimum at a given weight? | [All minimizers in a score band](IntegerSearch.md) | [任意权重下的最优串长](IntegerSearch.zh-CN.md) |
 | Which columns are needed? | [Density bounds and the minimum](Bulk.md) | [密度界与全局最小值](Bulk.zh-CN.md) |
 | What happens at a zero of the first correction? | [Second order](Second.md) | [二阶项与端点](Second.zh-CN.md) |
 | Can a finite word attain the bound? | [Ties and degrees](Contacts.md) | [有限取等与代数次数](Contacts.zh-CN.md) |
@@ -59,6 +60,9 @@ Run `lake build` in this directory. A Lean file with `import Patterns` can use a
 | [Every optimizer through score three](ThirdOptimal.md#minima), including all splits | [`Patterns.Weighted.ScoreThree.Track.FirstSwitch.winners`](Patterns/ThirdMinima.lean) · [`Patterns.Weighted.ScoreThree.Track.all_lengths`](Patterns/ThirdMinima.lean) |
 | [Ordering of failure and switching weights](ThirdOptimal.md#bounds) | [`Patterns.Weighted.ScoreThree.Track.interlace`](Patterns/ThirdOffset.lean) · [`Patterns.Weighted.ScoreThree.Track.switch_limit`](Patterns/ThirdLimit.lean) |
 | [The three possible lengths](ThirdOptimal.md#examples) and the inverse calculation | [`Patterns.Weighted.ScoreThree.Track.twice_first`](Patterns/ThirdOffset.lean) · [`Patterns.Weighted.ScoreThree.Track.attainable`](Patterns/ThirdSharp.lean) |
+| [Why a whole tail cannot minimize](IntegerSearch.md#constant) and the number of ties | [`Patterns.Weighted.LastShift.flat_failure`](Patterns/LastShiftWitness.lean) · [`Patterns.Weighted.LastShift.band_count`](Patterns/LastShiftTotal.lean) |
+| [All minimizers at a given weight](IntegerSearch.md#search) and the value of the infimum | [`Patterns.Weighted.IntegerSearch.all_weights`](Patterns/IntegerSearchMinimum.lean) · [`Patterns.Weighted.IntegerSearch.band_field`](Patterns/IntegerSearchField.lean) |
+| [Comparison count and higher scores](IntegerSearch.md#search) | [`Patterns.Weighted.IntegerSearch.search_count`](Patterns/IntegerSearchTable.lean) · [`Patterns.Weighted.IntegerSearch.full_iff`](Patterns/IntegerSearchAll.lean) |
 | [The first possible failure](ShortWords.md#onset) and its quintic | [`Patterns.Weighted.FiniteAxis.shortest_eight`](Patterns/FiniteAxisFirst.lean) · [`Patterns.Weighted.FiniteAxis.quintic_enclosure`](Patterns/FiniteAxisQuintic.lean) |
 | [Persistent failure through length fifteen](ShortWords.md#kernel), verified by kernel reduction | [`Patterns.Weighted.FiniteAxis.irreversible`](Patterns/FiniteAxisFifteen.lean) · [`Patterns.Weighted.FiniteAxis.before_valid`](Patterns/FiniteAxisFifteen.lean) |
 | [Explicit exclusion](LongPattern.md) for every supported length, weight and orientation | [`Patterns.Weighted.LongPattern.third`](Patterns/LongPatternReference.lean) · [`Patterns.Weighted.LongPattern.optimizer_lt`](Patterns/LongPatternBound.lean) |
@@ -211,6 +215,7 @@ For the [eventual theorem](../two-run/envelope-eventual.md), the starting length
 | First two scores, the infimum and coincident optimizers | [LowScoresTest](LowScoresTest.lean) |
 | All columns through score three, both endpoints and exact first lengths | [ThirdTest](ThirdTest.lean) |
 | The minimizing length, switches, equality cases and exact pairs | [ThirdOptimalTest](ThirdOptimalTest.lean) |
+| Constant tails, selection at any weight, all minimizers and the value at algebraic weights | [IntegerSearchTest](IntegerSearchTest.lean) |
 | Shortest failing length, its exact root and persistent failures | [ShortWordsTest](ShortWordsTest.lean) |
 | Explicit pattern cutoffs, the endpoint margin and zero neighbors | [LongPatternTest](LongPatternTest.lean) |
 | Even starting score, unbounded cap and two signs at a critical root | [ScoreBandsTest](ScoreBandsTest.lean) |

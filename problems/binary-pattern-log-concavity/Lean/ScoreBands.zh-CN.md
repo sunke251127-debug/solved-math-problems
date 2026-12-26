@@ -9,7 +9,7 @@
 | $j>P$ | 整个 $[0,W]$，含一阶根 | 整个 $[0,\infty)$，超出 $W$ 必失效 |
 | $j\le P$ | 任意给定 $[0,U]$ | 任意给定 $[0,U]$ |
 
-上表中 $W$ 是最短下降方向第 $j$ 列的[一阶根](Axis.zh-CN.md#model)。下文把一阶修正非负的权重集记作 $C$，即第一行的闭区间或第二行的整个非负轴。Lean 对模式参数 $p$ 给出[显式上界](LongPattern.zh-CN.md)，对共用串长上界 $N$ 证明存在性。这里没有给出求 $N$ 的数值程序。
+上表中 $W$ 是最短下降方向第 $j$ 列的[一阶根](Axis.zh-CN.md#model)。下文把一阶修正非负的权重集记作 $C$，即第一行的闭区间或第二行的整个非负轴。Lean 对模式参数 $p$ 给出[显式上界](LongPattern.zh-CN.md)，对共用串长上界 $N$ 证明存在性。这里没有给出求 $N$ 的数值程序。另有[逐个权重选点的公式](IntegerSearch.zh-CN.md)，它在一阶根右侧也能找到全部最优中心。
 
 [有限表](#compact) · [取等与并列](#ties) · [是否只需有限个得分](#all) · [复算](#check)
 
@@ -48,8 +48,8 @@ $$
 
 [`Patterns.Weighted.LongPattern.Retains.shorter`](Patterns/LongPatternList.lean) 说明，表以外的竞争者只可能有两种处境。有一个表内更短的串严格胜过它，或它恰好取到 $D$，表内有同值代表，且同一列从某处起恒等于 $D$。
 
-* [`Patterns.Weighted.LongPattern.Flat.forces`](Patterns/LongPatternRigidity.lean) 证明，若出现后一种情况，必有 $z>1$，方向为 IV，$p=P,\ k=j$，一阶项和二阶项同时为零。[`Patterns.Weighted.LongPattern.Flat.excludes_certified`](Patterns/LongPatternRigidity.lean) 用 [512 组截断的二阶符号](Second.zh-CN.md#signs)排除这一情形。对全部整数参数的[不消失证明](../two-run/critical-function/04-rigidity.md)仍在 Lean 之外。
-* 现在回到**所有得分都参与**的成立集 $E$。若某个 $k\le J$ 的有限中心在 $z\in E$ 与参照相等，那么表内有同一得分和模式长度的代表。由 [`Patterns.Weighted.LongPattern.ties_compact`](Patterns/LongPatternContacts.lean) 和 [`Patterns.Weighted.LongPattern.ties_count`](Patterns/LongPatternContacts.lean)，每个紧权重集上的这类权重只有有限多个，最多 $24N^3(2N+1)$ 个。这个计数是不同权重的个数。[`Patterns.Weighted.LongPattern.ties_global`](Patterns/LongPatternContacts.lean) 在 $j>P$ 时覆盖整个非负轴。
+* **全部并列最优中心都在表内。** 后一种情况由 [`Patterns.Weighted.LastShift.flat_failure`](Patterns/LastShiftWitness.lean) 导出同列较短的严格失效，故该竞争者不可能最优。[`Patterns.Weighted.LastShift.compact_complete`](Patterns/LastShiftList.lean) 和 [`Patterns.Weighted.LastShift.cap_complete`](Patterns/LastShiftList.lean) 对所有正整数参数成立。[把长串公式往前推一步](IntegerSearch.zh-CN.md#constant)就足够，无需[已有的二阶符号](Second.zh-CN.md#signs)。[二阶项本身在一般参数处不消失](../two-run/critical-function/04-rigidity.md)仍是独立的外部证明。
+* 现在回到**所有得分都参与**的成立集 $E$。若某个 $k\le J$ 的有限中心在 $z\in E$ 与参照相等，那么该中心由 [`Patterns.Weighted.LastShift.contacts_in_list`](Patterns/LastShiftList.lean) 保证在表内。由 [`Patterns.Weighted.LongPattern.ties_compact`](Patterns/LongPatternContacts.lean) 和 [`Patterns.Weighted.LongPattern.ties_count`](Patterns/LongPatternContacts.lean)，每个紧权重集上的这类权重只有有限多个，最多 $24N^3(2N+1)$ 个。这个计数是不同权重的个数。[`Patterns.Weighted.LongPattern.ties_global`](Patterns/LongPatternContacts.lean) 在 $j>P$ 时覆盖整个非负轴。
 * 因此，若一列两两不同的有效取等权重收敛到有限值，任意选择相应的取等中心，其得分都趋于无穷，见 [`Patterns.Weighted.LongPattern.score_diverges`](Patterns/LongPatternContacts.lean)。
 
 <a name="all"></a>
@@ -66,7 +66,7 @@ $$
 
 要用一个 $J$ 判定所有得分，必须另证这列集合从某处起不再变化。[`Patterns.Weighted.LongPattern.compact_iff_table`](Patterns/LongPatternStable.lean) 证明，在任意紧集上，这与[一张正确的串长表](LocalAxis.zh-CN.md#table)存在等价。[`Patterns.Weighted.LongPattern.global_iff_table`](Patterns/LongPatternStable.lean) 在 $j>P$ 时给出全轴等价。若只需区间数上界，可以另外利用递减交的结构。
 
-**全局最小值的条件结论。** 给定[高得分估计和低密度处的严格改进](Bulk.zh-CN.md#columns)，[`Patterns.Weighted.LongPattern.full`](Patterns/LongPatternFull.lean) 把上面的有限最小值公式推广到整个 $C\cap[0,U]$ 上的全部得分，两个上界 $J,N$ 同时存在。[`Patterns.Weighted.LongPattern.full_cap`](Patterns/LongPatternFull.lean) 在 $j>P$ 时取整个 $C$。若 $16U\le\max(16,P+2)^2$，[`Patterns.Weighted.LongPattern.full_small`](Patterns/LongPatternFull.lean) 只需高得分估计。[`Patterns.Weighted.LongPattern.FullList.certified`](Patterns/LongPatternFull.lean) 在已有二阶符号的参数上还保留全部并列最优中心。
+**全局最小值的条件结论。** 给定[高得分估计和低密度处的严格改进](Bulk.zh-CN.md#columns)，[`Patterns.Weighted.LongPattern.full`](Patterns/LongPatternFull.lean) 把上面的有限最小值公式推广到整个 $C\cap[0,U]$ 上的全部得分，两个上界 $J,N$ 同时存在。[`Patterns.Weighted.LongPattern.full_cap`](Patterns/LongPatternFull.lean) 在 $j>P$ 时取整个 $C$。若 $16U\le\max(16,P+2)^2$，[`Patterns.Weighted.LongPattern.full_small`](Patterns/LongPatternFull.lean) 只需高得分估计。[`Patterns.Weighted.LastShift.full_list`](Patterns/LastShiftList.lean) 说明在这些假设下还保留所有并列最优中心。
 
 <a name="check"></a>
 

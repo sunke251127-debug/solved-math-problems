@@ -26,7 +26,7 @@ if __name__ == "__main__":
                    "verify_bessel.py", "verify_parity.py", "verify_four.py", "verify_dimer.py",
                    "verify_strip.py", "verify_wide.py", "verify_density.py", "verify_hermite.py",
                    "verify_activity.py", "verify_envelope_shape.py", "verify_envelope_series.py",
-                   "verify_envelope.py", "verify_envelope_minimum.py", "verify_envelope_steps.py",
+                   "verify_envelope.py", "verify_envelope_minimum.py", "check_score_band.py", "verify_envelope_steps.py",
                    "verify_envelope_low.py", "verify_envelope_endpoint.py",
                    "verify_envelope_endpoint_words.py", "verify_eventual.py",
                    "verify_global_activity.py",
