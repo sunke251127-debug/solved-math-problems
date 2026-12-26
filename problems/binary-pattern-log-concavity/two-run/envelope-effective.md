@@ -4,6 +4,8 @@
 
 即使不知道大截断公式的起点，仍然能在任意指定的截断上判定最优界。这里保留四种方向，固定 $P,K\ge1$，允许所有额外长度 $p+2\ge P+2$、所有串长、所有 $k\ge K$。记 $\Gamma_{P,K}(z)$ 为[原来的下确界](envelope.md)，$D(P,z,K)$ 为[两项公式](envelope-exact.md) (1)。本页用到实闭域的[有效量词消去，Basu 综述第 2.1 节](https://arxiv.org/pdf/1409.1534#page=5)。以下算法讨论可计算性，所用上界可以很大。
 
+[Lean 归约与范围](../Lean/Bulk.zh-CN.md#columns) · [English guide](../Lean/Bulk.md) · [给定串长表的双区间检验](../Lean/LocalAxis.zh-CN.md#probe)
+
 **比较范围。** 有限个实代数比较可用量词消去。先取得有效的模式和分数界、再处理整数串长，才使这项工具可用。本页只证明可计算性，不给出实用复杂度保证。[命题、来源与验证范围](../../../CONTRIBUTIONS.zh-CN.md#effective)
 
 ## 1. 定理
@@ -32,23 +34,29 @@ $$
  H_p=\mu^2/V .
 $$
 
-**先把连续问题变成有限问题。** 当 $p\ge10\sqrt U$ 时 $H_p>1$。用[密度公式](density-shape.md) (1)，置 $T=(1-x)^{-1},\ S=1+\cdots+x^{p-1},\ a=zx^{p-2}/S^2$。该式中 $m$ 是截断几何均值，$w\le m(m+1)$，$-1/2\le b\le p/2$，$f\le4a$。由 $\mu\ge T+1/2+m$ 得
+**先把连续问题变成有限问题。** 只需检查实际长度 $16\le p+2<4\sqrt U$，并保留常数 $1$。下面的[长度界、半径界、取到最小值和连续性](../Lean/Bulk.zh-CN.md#proof)已由 Lean 证明。
 
+设 $H_p(x,z)\le1$。由[短模式界](../Lean/Patterns/DensityLength.lean)知 $p\ge14$。用[密度公式](density-shape.md) (1)，置 $T=(1-x)^{-1}$、$S_\ell=(1-x^\ell)/(1-x)$、$S=S_p$。把几何和的首尾配对得 $xS_\ell^2\ge\ell^2x^\ell$。特别地，$2px^p\le S_{2p}$，即 $S\le2(1+m)$，其中 $m=T-1-px^p/(1-x^p)$。对任意正整数 $r+s=p$，还有
 $$
- \mu^2-V\ \ge\ 2T(1+m)+1/4-p^2a .
-$$
-
-令 $\sigma=p/T$。若 $\sigma\le1$，则 $T\ge p$，$x^{p-1}\ge(1-1/p)^{p-1}\ge1/e$，所以 $m\ge(p-1)/(2e)$。又 $\sum_{i=1}^p x^{i-p/2}\ge\lfloor p/2\rfloor$，故 $p^2a\le9U$，足以推出正号。若 $\sigma\ge1$，由 $x^p\le e^{-\sigma}$ 得
-
-$$
- 1+m\ge T\left(1-\frac{\sigma}{e^\sigma-1}\right)>0.4T,\qquad
- S>T/2,\qquad
- p^2a\le4U\sigma^2 e^{-0.8\sigma}.
+ (rs)^2x^p\le x^2 S_r^2 S_s^2\le x^2 S^4,\qquad S^2\le2T(1+m).
 $$
 
-因为 $\max_{\sigma>0}\sigma^4 e^{-0.8\sigma}=625e^{-4}<12$，而 $0.8p^2\ge80U$，结论仍成立。
+写 $e=xS/\sqrt{x^2S^2+4zx^p}$，$M=e(1-e^2)(p/2-1-m)^2$。利用 $w\le m(1+m)$、$0\le2m\le p-1$ 及 $\mu\ge T+1/2+m$ 得
+$$
+ 0\ge\mu^2-V\ge2T(1+m)+1/4-M,\qquad
+ Mx^2S^2\le(p-2)^2zx^p.
+$$
+第二式来自 $1-e^2\le4zx^p/(x^2S^2)$ 及 $|p/2-1-m|\le(p-2)/2$。因此
+$$
+ (rs)^2x^p\le x^2S^4<(p-2)^2zx^p.
+$$
+取 $r=\lfloor p/2\rfloor,\ s=\lceil p/2\rceil$，则 $4rs\ge(p+2)(p-2)$，故 $(p+2)^2<16z\le16U$。
 
-因此 $h$ 只需在有限多个 $p$ 上计算。各项 $\min(1,H_p)$ 在 $x=0,1$ 连续延拓为 1，对紧权重区间一致，直接由根式或[大列估计](envelope-tail.md)第 1 节可见。其图像由多项式等式、不等式和正平方根给出。紧集取最小值及量词消去表明 $h$ 是连续半代数函数，能有效写出定义它的公式。
+再令 $d=(p-2)^2$。由 $S\ge1$、$x^p\le x^3$ 得 $1<dUx$。另一方面 $2T(1+m)<M\le d/4$，特别地 $T-1\le d$。所以候选半径都落在闭区间
+$$
+  \frac{1}{1+dU}\le x\le\frac{d}{1+d}.
+$$
+这些区间不依赖单个权重，且避开 $0,1$。在每个非空区间上，$H_p$ 由多项式、除法和正平方根连续给出。有限多个紧集上的最小值再与 $1$ 取小即为 $h$，所以 $h$ 连续。有效量词消去给出它的半代数定义。
 
 **求一个严格分离量。** 对整数 $s\ge1$，令 $B_s(z)$ 为 $D(P,z,K)$ 和全部满足 $p,k,n\le s$ 的允许中心值的最小值。空集时仅用 $D$。在 $[1,U]$ 上各个支持条件与 $z$ 无关，故 $B_s$ 连续。必能找到一个 $s$ 使
 
@@ -71,6 +79,8 @@ $$
 $$
 
 最后一个不等式利用 $D$ 本身可由合法位置逼近。这就同时排除了大列取等和大列改进下确界的可能。
+
+**Lean 对照。** [有限串的统一余量](../Lean/Patterns/LocalMargin.lean)还把 $D$ 换成有限串见证，用紧性取得共同的正余量。[得分截断](../Lean/Patterns/LocalScore.lean)和[矩形归约](../Lean/Patterns/LocalRectangle.lean)保留了三个外部条件，即上面的鞍点严格改进、有效大列估计和下一节的长模式估计。若 $16U\le\max(16,P+2)^2$，则 $h=1>D$，可直接省去鞍点严格改进。
 
 ## 3. 再截断模式长度
 

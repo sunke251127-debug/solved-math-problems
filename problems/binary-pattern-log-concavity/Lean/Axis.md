@@ -6,6 +6,8 @@
 
 **Separate inputs.** The [all-parameter theorem](../two-run/critical-function/25-axis.md) also uses short-word estimates, a classification for the long extras and interval computations. Given the local hypotheses below, Lean proves the intersection formula and interval count in Section 2 of that argument.
 
+**Checking just the number of intervals?** The [return criterion](LocalAxis.md) gives a second conditional reduction. With a proven word-length table each candidate needs only a test at the weight itself and one rational probe to its left. [Density and finite columns](Bulk.md) explains which tail estimates ensure such a table exists.
+
 <a name="model"></a>
 
 ## From binary words to validity

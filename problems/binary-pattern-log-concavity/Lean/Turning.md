@@ -98,6 +98,8 @@ Keep the first-order root and $C>0$ as above. All rows also assume `escapes` as 
 | Finite column cover and a common bound on $p,k$ of all optimizers | [`Patterns.Weighted.Turning.Ladder.cells`](Patterns/TurningAll.lean) and [`Patterns.Weighted.Turning.Ladder.ties`](Patterns/TurningAll.lean) identify every optimizer on each interval and at each switch, including equivalent splits. |
 | A common bound on $p,k$ of all failures | This implies the preceding inputs. [`Patterns.Weighted.Turning.Ladder.all_failures`](Patterns/TurningAll.lean) and [`Patterns.Weighted.Turning.Ladder.shortest`](Patterns/TurningAll.lean) identify all failures and all shortest witnesses. The shortest length is $m(z)$. |
 
+The [finite-column reduction](Bulk.md#columns) connects these three bounds. Suppose each center outside a rectangle at or below the reference is strictly beaten by a bounded-length word inside it. When the shortest failing length diverges, all failures must then lie inside the rectangle.
+
 Column bounds leave word length unrestricted. Coverage alone allows ties outside the list. The general [effective cutoff](../two-run/envelope-effective.md), [nonzero second correction](../two-run/critical-function/04-rigidity.md) and [validity classification](../two-run/critical-function/25-axis.md) still use separate analysis and certificates. This page gives no explicit starting length or interval width in general. See [score five](Fifth.md) for exact numerical instances.
 
 <a name="check"></a>

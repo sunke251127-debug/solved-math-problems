@@ -2,15 +2,16 @@
 
 [Main theorems](../../../README.md) · [中文证明索引](../RESULTS.md) · [Full import](Patterns.lean) · [Axiom audit](Audit.lean) · [Expected dependencies](AxiomProfiles.txt)
 
-[Two intervals and critical roots](Axis.md) · [双区间定理形式化导读](Axis.zh-CN.md) · [Focused checks](Axis.md#check)
-
-[Score-five switches](Fifth.md) · [第 5 列切换](Fifth.zh-CN.md) · [Second order](Second.md) · [二阶项与端点](Second.zh-CN.md)
-
-[Shortest failures and rational formulas](Joint.md) · [最短反例与有理函数切换](Joint.zh-CN.md)
-
-[Finite ties and algebraic weights](Contacts.md) · [有限取等与代数权重](Contacts.zh-CN.md)
-
-[First failure and optimal length](Turning.md) · [首次失效与最优串长](Turning.zh-CN.md)
+| Question | English guide | 中文导读 |
+|---|---|---|
+| Where is the formula valid? | [The model and the first root](Axis.md) | [原始模型与一阶根](Axis.zh-CN.md) |
+| How can we test for two intervals? | [Returns and finite tests](LocalAxis.md) | [恢复点与有限检验](LocalAxis.zh-CN.md) |
+| Which columns are needed? | [Density bounds and the minimum](Bulk.md) | [密度界与全局最小值](Bulk.zh-CN.md) |
+| What happens at a zero of the first correction? | [Second order](Second.md) | [二阶项与端点](Second.zh-CN.md) |
+| Can a finite word attain the bound? | [Ties and degrees](Contacts.md) | [有限取等与代数次数](Contacts.zh-CN.md) |
+| Can the shortest failure diverge? | [Failures and rational formulas](Joint.md) | [最短反例与有理函数切换](Joint.zh-CN.md) |
+| How do the optimal lengths change? | [Length switches and rounding](Turning.md) | [串长切换与取整误差](Turning.zh-CN.md) |
+| Is there a worked example? | [Score five](Fifth.md) | [第 5 列](Fifth.zh-CN.md) |
 
 [Attribution by theorem](../../../CONTRIBUTIONS.md) · [中文贡献表](../../../CONTRIBUTIONS.zh-CN.md)
 
@@ -36,6 +37,11 @@ Run `lake build` in this directory. A Lean file with `import Patterns` can use a
 | [Finite ties, count and algebraic degree](Contacts.md#bounds) for every orientation and every positive cutoff | [`Patterns.Weighted.Joint.contact.algebraic`](Patterns/ContactFinite.lean) · [`Patterns.Weighted.Joint.contact_bound`](Patterns/ContactCount.lean) · [`Patterns.Weighted.Joint.contact.length_degree`](Patterns/ContactMinimal.lean) |
 | [Boundary and value](Contacts.md#boundary) under explicit detection or attainment conditions | [`Patterns.Weighted.Joint.recurrent_boundary`](Patterns/ContactNearby.lean) · [`Patterns.Weighted.Joint.Decided.in_field`](Patterns/ContactField.lean) |
 | Two-interval reduction for $2\le P\le24$ under [explicit analytic hypotheses](Axis.md#reduction) | [`Patterns.Weighted.Axis.Contacts.factor`](Patterns/AxisRecovery.lean) · [`Patterns.Weighted.Axis.Contacts.two_intervals`](Patterns/AxisRecovery.lean) |
+| [Returns and rational probes](LocalAxis.md) for any positive $P,K$. A supplied length table gives a finite two-interval test | [`Patterns.Weighted.LocalAxis.returns_iff`](Patterns/LocalShape.lean) · [`Patterns.Weighted.LocalAxis.Table.probe_iff`](Patterns/LocalFinite.lean) · [`Patterns.Weighted.LocalAxis.Table.full_test`](Patterns/LocalFinite.lean) |
+| [Finite detection](LocalAxis.md#table) on compact sets and a quartic contact bound for a given table | [`Patterns.Weighted.LocalAxis.compact_iff`](Patterns/LocalCompact.lean) · [`Patterns.Weighted.LocalAxis.cuts_count`](Patterns/LocalCount.lean) |
+| [Capped density](Bulk.md#proof) for all positive weights. Every dip has $16\le p+2<4\sqrt z$ | [`Patterns.Weighted.LocalAxis.weight_bound`](Patterns/LocalProfile.lean) · [`Patterns.Weighted.LocalAxis.compact_least`](Patterns/LocalFloor.lean) · [`Patterns.Weighted.LocalAxis.bulk_continuous`](Patterns/LocalTube.lean) |
+| [Bounded columns](Bulk.md#columns) under explicit separation and tail estimates | [`Patterns.Weighted.LocalAxis.rectangles_of_estimates`](Patterns/LocalRectangle.lean) · [`Patterns.Weighted.LocalAxis.Rectangles.uniform_minimum`](Patterns/LocalMinimum.lean) |
+| [Return criterion](LocalAxis.md#transfer) for $1\le P\le55$ under long-family, contact and high-score hypotheses | [`Patterns.Weighted.LocalAxis.two_intervals`](Patterns/LocalTwo.lean) · [`Patterns.Weighted.LocalAxis.two_of_estimates`](Patterns/LocalScoreSide.lean) |
 | [Location of short contacts](Contacts.md#location) and a switch test in the remaining small-parameter case | [`Patterns.Weighted.Joint.contact.location`](Patterns/ContactLocation.lean) · [`Patterns.Weighted.Joint.short_switch`](Patterns/ContactSwitch.lean) |
 
 <a name="switches"></a>
@@ -128,7 +134,9 @@ In the weighted statements, `useDegree = false` selects the original factor $k+1
 
 ## Two-interval criterion
 
-The [word model](Axis.md#model) handles all positive starting parameters and cutoffs. The [conditional reduction](Axis.md#reduction) uses a left derivative at equality, including at a corner in the reference. It intersects the individual tests over infinitely many centers. The following earlier criterion concerns finite families.
+The [word model](Axis.md#model) handles all positive starting parameters and cutoffs. The [conditional reduction](Axis.md#reduction) uses a left derivative at equality, including at a corner in the reference. It intersects the individual tests over infinitely many centers. The [return criterion](LocalAxis.md#transfer) uses only signs at valid contacts and high-score control near them. The [finite sampling criterion](LocalAxis.md#probe) takes a proven word-length table as input. A separate [density argument](Bulk.md) specifies how the analytic tail estimates enter and what is known unconditionally.
+
+The following earlier criterion concerns finite families.
 
 [TwoIntervals.lean](Patterns/TwoIntervals.lean) proves that a finite family of continuous gaps stays nonnegative after recovery if every active gap has positive derivative whenever all gaps are nonnegative. The derivative test only applies inside the specified window. Given independent proofs for the first window and the final ray, [`Patterns.TwoIntervals.two_intervals`](Patterns/TwoIntervals.lean) gives the exact union of two intervals. [`Patterns.TwoIntervals.uniform_bound`](Patterns/TwoIntervals.lean) combines uniform and fixed-cutoff hypotheses with a finite component count at each pair.
 
@@ -174,6 +182,8 @@ For the [eventual theorem](../two-run/envelope-eventual.md), the starting length
 | Four orientations, valid and invalid sign certificates, and strict endpoint bounds | [SecondTest](SecondTest.lean) |
 | Fixed columns, first failures, algebraic boundaries and the hypotheses for rational switching | [JointTest](JointTest.lean) |
 | Algebraic degrees, tie counts, transcendental weights and the contact hypotheses | [ContactTest](ContactTest.lean) |
+| Isolated returns, rational probes, split reduction and escaping failures | [LocalAxisTest](LocalAxisTest.lean) |
+| The density cutoff, an interior minimum and finite-column reduction | [BulkTest](BulkTest.lean) |
 | Integer switches, rounding errors, global hypotheses and the score-689 example | [TurningTest](TurningTest.lean) |
 | Compare public theorems reported by Lean with the audit list | [InventoryTest](InventoryTest.lean) |
 | The fifth score, exact switches, optimal lengths, spacing and the conditional cross-pattern result | [FifthTest](FifthTest.lean) |

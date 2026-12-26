@@ -33,6 +33,9 @@ import Patterns.TurningCertified
 import Patterns.TurningAll
 import Patterns.TurningCount
 import Patterns.TurningSharp
+import Patterns.LocalApplications
+import Patterns.LocalCount
+import Patterns.LocalDip
 import Patterns.WeightedThreeRows
 import Patterns.WeightedMixtures
 import Patterns.SwitchStable

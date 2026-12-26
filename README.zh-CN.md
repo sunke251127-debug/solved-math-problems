@@ -31,13 +31,15 @@ $$
 
 **验证范围**　临界权重系列为 AI 辅助研究稿，尚未经独立同行评审，未纳入此前的优先权复核。Lean 已从原始计数证明有限取等和长串上界。全参数双区间定理的[条件归约](problems/binary-pattern-log-concavity/Lean/Axis.zh-CN.md#reduction)还需要[解析估计与区间证书](problems/binary-pattern-log-concavity/two-run/critical-function/README.zh-CN.md#复核方式)。
 
-**按问题查 Lean 证明**　[临界根](problems/binary-pattern-log-concavity/Lean/Axis.zh-CN.md) · [二阶项](problems/binary-pattern-log-concavity/Lean/Second.zh-CN.md) · [取等与代数次数](problems/binary-pattern-log-concavity/Lean/Contacts.zh-CN.md) · [最短反例](problems/binary-pattern-log-concavity/Lean/Joint.zh-CN.md) · [第 5 列](problems/binary-pattern-log-concavity/Lean/Fifth.zh-CN.md) · [串长切换](problems/binary-pattern-log-concavity/Lean/Turning.zh-CN.md)
+**按问题查 Lean 证明**　[成立集](problems/binary-pattern-log-concavity/Lean/Axis.zh-CN.md) · [恢复点检验](problems/binary-pattern-log-concavity/Lean/LocalAxis.zh-CN.md) · [密度与截断](problems/binary-pattern-log-concavity/Lean/Bulk.zh-CN.md) · [取等与代数次数](problems/binary-pattern-log-concavity/Lean/Contacts.zh-CN.md) · [二阶项](problems/binary-pattern-log-concavity/Lean/Second.zh-CN.md) · [最短反例](problems/binary-pattern-log-concavity/Lean/Joint.zh-CN.md) · [第 5 列](problems/binary-pattern-log-concavity/Lean/Fifth.zh-CN.md) · [串长切换](problems/binary-pattern-log-concavity/Lean/Turning.zh-CN.md)
 
 <details>
-<summary>临界根、最短反例与最优串长的切换</summary>
+<summary>有限检验、密度界、临界根与串长切换</summary>
 
 | 研究范围 | 核心结论 | 证明 |
 |---|---|---|
+| [怎样用有限表检验双区间？](problems/binary-pattern-log-concavity/Lean/LocalAxis.zh-CN.md#probe) | 对任意 $P,K\ge1$，给定正确的串长上界 $N$，只需逐个检验接触点及各自左侧的一个有理数。候选点至多 $24N^3(2N+1)$ 个 | [Lean 判据](problems/binary-pattern-log-concavity/Lean/Patterns/LocalFinite.lean) · [计数](problems/binary-pattern-log-concavity/Lean/Patterns/LocalCount.lean) · [表存在的条件](problems/binary-pattern-log-concavity/Lean/LocalAxis.zh-CN.md#table) |
+| [连续密度何时可能降到 1？](problems/binary-pattern-log-concavity/Lean/Bulk.zh-CN.md) | 对任意 $z>0$、$0<x<1$，若 $H_p(x,z)\le1$，则额外模式长度满足 $16\le p+2<4\sqrt z$。截在 1 的密度下确界连续且能取到 | [Lean 长度界](problems/binary-pattern-log-concavity/Lean/Patterns/LocalProfile.lean) · [紧集最小值](problems/binary-pattern-log-concavity/Lean/Patterns/LocalFloor.lean) · [回到整数计数的前提](problems/binary-pattern-log-concavity/Lean/Bulk.zh-CN.md#columns) |
 | [首个变号的奇数列](problems/binary-pattern-log-concavity/two-run/critical-function/04-discrete.zh-CN.md) | 对每个 $P\ge1$，方向 IV 在 $p=P$ 的一阶修正中，只比较相邻两个奇数列就能验证候选根的全局最小性。25 组有理区间同时验证了最优列唯一 | [Lean 三点比较](problems/binary-pattern-log-concavity/Lean/Patterns/AxisSecant.lean) · [整数证书](problems/binary-pattern-log-concavity/Lean/Patterns/AxisTable.lean) |
 | [一阶项消失后](problems/binary-pattern-log-concavity/Lean/Second.zh-CN.md) | 二阶项判定 256 组临界根处的长串逼近方向。对 $P=1,\ 10\le K\le31$ 或 $(P,K)=(2,58),(2,59),(3,690),(3,691)$，最大有效权重严格小于一阶根 | [Lean 展开式](problems/binary-pattern-log-concavity/Lean/Patterns/SecondGap.lean) · [严格上界](problems/binary-pattern-log-concavity/Lean/Patterns/SecondEndpoints.lean) · [整数复算](problems/binary-pattern-log-concavity/Lean/check_second.py) |
 | [临界根附近哪些串长最优？](problems/binary-pattern-log-concavity/Lean/Turning.zh-CN.md) | 方向 IV、$p=P$ 的首个保留奇数列在二阶项为正时，每个充分大串长都在一段开区间内独自取得该列长串最小值。最优串长与首次失效串长之比趋于 **2**。Lean 已核实 486 组截断的正号 | [整数比较](problems/binary-pattern-log-concavity/Lean/Patterns/TurningMinima.lean) · [取整误差](problems/binary-pattern-log-concavity/Lean/Patterns/TurningSharp.lean) · [推广到全局的条件](problems/binary-pattern-log-concavity/Lean/Turning.zh-CN.md#global) |

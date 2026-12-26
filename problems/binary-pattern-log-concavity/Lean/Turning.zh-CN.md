@@ -98,6 +98,8 @@ $$
 | 有限列覆盖，且所有最优中心的 $p,k$ 有统一界 | [`Patterns.Weighted.Turning.Ladder.cells`](Patterns/TurningAll.lean)和[`Patterns.Weighted.Turning.Ladder.ties`](Patterns/TurningAll.lean)确定每段及每个切换点的全部最优中心，包括等价拆分。 |
 | 所有反例的 $p,k$ 有统一界 | 这蕴含上面两行的输入。[`Patterns.Weighted.Turning.Ladder.all_failures`](Patterns/TurningAll.lean)和[`Patterns.Weighted.Turning.Ladder.shortest`](Patterns/TurningAll.lean)给出全部反例及最短反例，最短长度为 $m(z)$。 |
 
+[有限列归约](Bulk.zh-CN.md#columns)把上表的三种界联系起来。若矩形外任何不超过参照的中心都能被矩形内长度有界的中心严格改进，那么最短反例长度发散时，所有失效中心都只能在矩形内。
+
 列的界允许任意串长。有限列覆盖本身允许表外并列。一般参数的[有效截断](../two-run/envelope-effective.md)、[二阶项非零](../two-run/critical-function/04-rigidity.md)及[有效性判定](../two-run/critical-function/25-axis.md)仍另用分析和证书。本页不给出一般参数的显式起始串长或区间宽度。要看带具体数值的实例，可从[第 5 列](Fifth.zh-CN.md)开始。
 
 <a name="check"></a>

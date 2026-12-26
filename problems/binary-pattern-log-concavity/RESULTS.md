@@ -4,7 +4,7 @@
 
 **第一次阅读**　[用路径图和子集复算一个串](matchings.zh-CN.md) · [English walkthrough](matchings.md) · [双向编码测试](verify_matchings.py) · [从游程求和到有限锐界](main-theorem.md#all-cutoffs)
 
-**直接查结论**　[双区间与临界根](#critical) · [有限取等与切换](#finite-contacts) · [按参数找证明](#ranges) · [与 Lean 对照](#coverage) · [原题与其他模式](#按问题查找) · [复现与审计](#verify)
+**直接查结论**　[双区间与临界根](#critical) · [恢复点与截断](#return-test) · [有限取等与切换](#finite-contacts) · [按参数找证明](#ranges) · [与 Lean 对照](#coverage) · [原题与其他模式](#按问题查找) · [复现与审计](#verify)
 
 在末位为 1 的二进制串中，按连续模式的总命中数计分，允许重叠。对计数行 $b$ 的正列 $k\ge1$，写
 
@@ -36,6 +36,14 @@ $$
 **[全参数双区间定理](two-run/critical-function/25-axis.md)**　对任意正整数 $P,K$，四方向全部合法整数参数和串长下，$\Gamma_{P,K}(z)=D_K(z/P^2)$ 的成立集至多由两个闭区间组成，计入孤立点和射线。两段可达。证明把较小起点的约束写成一个闭初段与实际 $p\ge55$ 子族成立集的交。最后的 $p=4$ 短串分别用[双格数递推](two-run/critical-function/25-edge.md)和[半圆积分](two-run/critical-function/25-four.md)处理。无穷次最优值切换恰在有限长串根 $W$ 属于成立集且没有有限中心在该处严格下穿时发生。全参数结论仍依赖解析证明和区间证书。见[Lean 已验证的范围](Lean/Axis.zh-CN.md)。
 
 **从原始计数到双区间归约。** [`Patterns.Weighted.Axis.valid_iff`](Lean/Patterns/AxisWords.lean)与[`Patterns.Weighted.Axis.valid_closed`](Lean/Patterns/AxisClosed.lean)证明逐一比较有限中心的等价性和成立集的闭性。[`Patterns.Weighted.Axis.endpoint`](Lean/Patterns/AxisFailure.lean)证明当首个保留奇数列 $j>P$ 时，所有超过长串根的权重均失效。对剩余 $2\le P\le24$，[`Patterns.Weighted.Axis.Contacts.factor`](Lean/Patterns/AxisRecovery.lean)和[`Patterns.Weighted.Axis.Contacts.two_intervals`](Lean/Patterns/AxisRecovery.lean)在[三组明确的外部输入](Lean/Axis.zh-CN.md#reduction)下给出交集公式和区间数上界。
+
+<a name="return-test"></a>
+
+**[只数恢复点](Lean/LocalAxis.zh-CN.md)。** [`Patterns.Weighted.LocalAxis.returns_iff`](Lean/Patterns/LocalShape.lean)把双区间判据化为至多一个恢复点，孤立点计入。[`Patterns.Weighted.LocalAxis.compact_iff`](Lean/Patterns/LocalCompact.lean)证明每个紧集都有统一的串长检验表，当且仅当每个有效点两侧在一阶许可范围内的失效若任意靠近，就能由有界的模式参数与得分反复见证。此处没有假定二阶项非零。若 $j>P$，可取同一张表覆盖全轴。
+
+**[给定表的有限检验](Lean/LocalAxis.zh-CN.md#probe)。** 设串长界为 $N$。四个方向各自只取一种拆分，至多有 $8N^3$ 项比较。[`Patterns.Weighted.LocalAxis.cuts_count`](Lean/Patterns/LocalCount.lean)把候选接触权重限制在 $24N^3(2N+1)$ 个以内。[`Patterns.Weighted.LocalAxis.Table.full_test`](Lean/Patterns/LocalFinite.lean)仅检查每个候选权重和它左侧的一个有理数。[短模式的另一种归约](Lean/LocalAxis.zh-CN.md#transfer)在 $1\le P\le55$ 时只用有效点处的接触符号、局部高得分估计和长模式子族的形状。
+
+**[连续密度与全局最优](Lean/Bulk.zh-CN.md)。** 对 $p\ge1$、$z>0$、$0<x<1$，[`Patterns.Weighted.LocalAxis.weight_bound`](Lean/Patterns/LocalProfile.lean)和[短模式界](Lean/Patterns/DensityLength.lean)证明 $H_p(x,z)\le1$ 只可能发生于 $16\le p+2<4\sqrt z$。截在 1 的下确界[在紧集上取到](Lean/Patterns/LocalFloor.lean)，且[连续](Lean/Patterns/LocalTube.lean)。[`Patterns.Weighted.LocalAxis.Rectangles.uniform_minimum`](Lean/Patterns/LocalMinimum.lean)在[有限列条件](Lean/Bulk.zh-CN.md#columns)下给出有界权重区间上的矩形归约，并保留全部最优中心。所需[解析尾界与鞍点修正](two-run/envelope-effective.md)另证。
 
 **哪个奇数列的一阶项最先变号？** [离散证明](two-run/critical-function/04-discrete.zh-CN.md)给出统一曲率下界。[`Patterns.Weighted.Axis.first_exists`](Lean/Patterns/AxisMinimum.lean)和[`Patterns.Weighted.Axis.sole_iff`](Lean/Patterns/AxisMinimum.lean)证明最小正根存在及相邻两列的判据。[`Patterns.Weighted.Axis.IntegerTest.table_correct`](Lean/Patterns/AxisTable.lean)用整数递推核验[25 组区间与唯一最优列](two-run/critical-function/verification/critical.txt)，包括 $P=500,\ j=867$。一般无并列性另见[消元证明](two-run/critical-function/04-rigidity.md)。
 
