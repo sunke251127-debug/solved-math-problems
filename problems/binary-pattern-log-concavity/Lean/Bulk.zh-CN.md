@@ -8,7 +8,7 @@ $$
 H_p(x,z)\le1\quad\Longrightarrow\quad p\ge14,\qquad (p+2)^2<16z .
 $$
 
-因此权重不超过 $U$ 时，只需在长度 $16\le p+2<4\sqrt U$ 中寻找密度低谷。下文[前三步](#proof)对连续函数的结论已全部形式化。[从密度回到整数计数](#columns)还需高得分估计、长模式估计和特定情形下的严格改进。全文中的 $x$ 是生成函数的半径，权重始终为原始的 $z$。
+因此权重不超过 $U$ 时，只需在长度 $16\le p+2<4\sqrt U$ 中寻找密度低谷。下文[前三步](#proof)对连续函数的结论已全部形式化。[从密度回到整数计数](#columns)还需高得分估计和特定情形下的严格改进。[长模式界](LongPattern.zh-CN.md)已有显式公式。全文中的 $x$ 是生成函数的半径，权重始终为原始的 $z$。
 
 [长度界](#proof) · [严格分离](#separation) · [全局最优](#columns) · [双区间](#side) · [复算](#check)
 
@@ -60,25 +60,25 @@ $$
 
 ## 从得分上界到全局最优值
 
-除了严格分离，还要输入两条估计。取 $1\le z\le U$。下表中尾部命题本身由解析证明提供，右栏是核实过的 Lean 推论。
+取 $1\le z\le U$。有了严格分离，下一步只需从外部输入高得分估计。固定得分的长模式界已通过与零权重直接比较，对所有串长成立。
 
-| 来源 | 要输入的估计 | Lean 推论 |
+| 范围 | 估计与验证范围 | Lean 推论 |
 |---|---|---|
 | [高得分](../two-run/envelope-tail.md) | 每给定 $m\ge0$，所有充分高的得分处都有 $G_c\ge(1-1/(m+2))h_P$，一致覆盖权重、模式和串长。 | [`Patterns.Weighted.LocalAxis.ScoreTail.cut`](Patterns/LocalScore.lean)取 $m=N$，用有限清单严格改进任何高得分。高得分本身仍可能失效。 |
-| [固定得分的长模式](../two-run/envelope-effective.md) | 给定得分上界，充分大的 $p$ 处有 $G_c>D$。只需考虑 $n\ge p+2$。 | [`Patterns.Weighted.LocalAxis.rectangle`](Patterns/LocalRectangle.lean)在此范围外也可排除未命中的长模式。得到一个只限制 $p,k$ 的矩形。 |
+| [固定得分的长模式](LongPattern.zh-CN.md) | Lean 证明，当 $p\ge5$ 且 $32(k+3)^2z\le p$ 时，$G_c\ge D+1/(3n)$。 | [`Patterns.Weighted.LongPattern.pattern_tail`](Patterns/LongPatternBound.lean)直接给出矩形归约所需的模式界。 |
 
-[`Patterns.Weighted.LocalAxis.rectangles_of_estimates`](Patterns/LocalRectangle.lean)把三项输入合在一起。所得矩形具有以下性质。若矩形外某个值不超过参照，矩形内总有一个串长也有界的中心严格胜过它。设矩形为 $p,k\le B$。在每个有界区间 $[0,U]$ 上，[`Patterns.Weighted.LocalAxis.Rectangles.uniform_minimum`](Patterns/LocalMinimum.lean)给出一个共同的 $B$，使
+[`Patterns.Weighted.LongPattern.rectangles`](Patterns/LongPatternApplications.lean)把低密度处的严格改进和高得分估计合在一起。所得矩形具有以下性质。若矩形外某个值不超过参照，矩形内总有一个串长也有界的中心严格胜过它。设矩形为 $p,k\le B$。在每个有界区间 $[0,U]$ 上，[`Patterns.Weighted.LocalAxis.Rectangles.uniform_minimum`](Patterns/LocalMinimum.lean)给出一个共同的 $B$，使
 
 $$
 \Gamma_{P,K}(z)=\min\big(\{D(z)\}\cup
  \{G_c(z):P\le p\le B,\ K\le k\le B,\ b_{n,k}>0\}\big).
 $$
 
-所有有限取等中心都在矩形内。若只有参照项取到最小值，原计数的下确界可以不取到。串长仍允许无界。[`Patterns.Weighted.LocalAxis.Rectangles.failures`](Patterns/LocalApplications.lean)进一步证明，若在根右侧最短反例长度趋于无穷，那么该侧足够近的**所有**反例都在矩形内。这给出[串长切换判据](Turning.zh-CN.md#global)所需的更强输入。
+所有有限取等中心都在矩形内。若只有参照项取到最小值，原计数的下确界可以不取到。这个公式仍允许串长无界。在[一阶修正非负的范围](ScoreBands.zh-CN.md#all)内，[`Patterns.Weighted.LongPattern.full`](Patterns/LongPatternFull.lean)还在每个紧区间上给出共用的有限串长表。若 $16U\le\max(16,P+2)^2$，只需高得分估计。[`Patterns.Weighted.LocalAxis.Rectangles.failures`](Patterns/LocalApplications.lean)进一步证明，若在根右侧最短反例长度趋于无穷，那么该侧足够近的**所有**反例都在矩形内。这给出[串长切换判据](Turning.zh-CN.md#global)所需的更强输入。
 
 <a name="side"></a>
 
-## 只判定双区间时可以少用一项
+## 判定双区间用到哪些估计
 
 在有效权重 $t>1$，所有有限值都至少为 $D(t)$。严格分离于是保证 $D(t)<h_P(t)$。由连续性和高得分估计，[`Patterns.Weighted.LocalAxis.ScoreTail.left`](Patterns/LocalScoreSide.lean)排除 $t$ 左侧足够近的一切高得分失效。[`Patterns.Weighted.LocalAxis.two_of_estimates`](Patterns/LocalScoreSide.lean)把它接到[短模式的恢复判据](LocalAxis.zh-CN.md#transfer)。这条路线只需长模式子族的区间形状、短模式接触的左侧符号、有效点处的严格改进和高得分估计，不用上表第二行。
 

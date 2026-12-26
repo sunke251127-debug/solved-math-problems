@@ -6,6 +6,8 @@
 |---|---|---|
 | Where is the formula valid? | [The model and the first root](Axis.md) | [原始模型与一阶根](Axis.zh-CN.md) |
 | How can we test for two intervals? | [Returns and finite tests](LocalAxis.md) | [恢复点与有限检验](LocalAxis.zh-CN.md) |
+| How long can the pattern be at score $k$? | [An explicit cutoff](LongPattern.md) | [显式模式长度界](LongPattern.zh-CN.md) |
+| When does a single finite list give the infimum? | [Bounded scores](ScoreBands.md) | [得分范围与有限表](ScoreBands.zh-CN.md) |
 | Which columns are needed? | [Density bounds and the minimum](Bulk.md) | [密度界与全局最小值](Bulk.zh-CN.md) |
 | What happens at a zero of the first correction? | [Second order](Second.md) | [二阶项与端点](Second.zh-CN.md) |
 | Can a finite word attain the bound? | [Ties and degrees](Contacts.md) | [有限取等与代数次数](Contacts.zh-CN.md) |
@@ -40,7 +42,10 @@ Run `lake build` in this directory. A Lean file with `import Patterns` can use a
 | [Returns and rational probes](LocalAxis.md) for any positive $P,K$. A supplied length table gives a finite two-interval test | [`Patterns.Weighted.LocalAxis.returns_iff`](Patterns/LocalShape.lean) · [`Patterns.Weighted.LocalAxis.Table.probe_iff`](Patterns/LocalFinite.lean) · [`Patterns.Weighted.LocalAxis.Table.full_test`](Patterns/LocalFinite.lean) |
 | [Finite detection](LocalAxis.md#table) on compact sets and a quartic contact bound for a given table | [`Patterns.Weighted.LocalAxis.compact_iff`](Patterns/LocalCompact.lean) · [`Patterns.Weighted.LocalAxis.cuts_count`](Patterns/LocalCount.lean) |
 | [Capped density](Bulk.md#proof) for all positive weights. Every dip has $16\le p+2<4\sqrt z$ | [`Patterns.Weighted.LocalAxis.weight_bound`](Patterns/LocalProfile.lean) · [`Patterns.Weighted.LocalAxis.compact_least`](Patterns/LocalFloor.lean) · [`Patterns.Weighted.LocalAxis.bulk_continuous`](Patterns/LocalTube.lean) |
-| [Bounded columns](Bulk.md#columns) under explicit separation and tail estimates | [`Patterns.Weighted.LocalAxis.rectangles_of_estimates`](Patterns/LocalRectangle.lean) · [`Patterns.Weighted.LocalAxis.Rectangles.uniform_minimum`](Patterns/LocalMinimum.lean) |
+| [Explicit exclusion](LongPattern.md) for every supported length, weight and orientation | [`Patterns.Weighted.LongPattern.third`](Patterns/LongPatternReference.lean) · [`Patterns.Weighted.LongPattern.optimizer_lt`](Patterns/LongPatternBound.lean) |
+| [One length cutoff for a score band](ScoreBands.md#compact) on compact subsets of the first-order cap | [`Patterns.Weighted.LongPattern.compact_minimum`](Patterns/LongPatternMinimum.lean) · [`Patterns.Weighted.LongPattern.test_global`](Patterns/LongPatternWindow.lean) |
+| [Locally finite active contact weights](ScoreBands.md#ties) at bounded scores | [`Patterns.Weighted.LongPattern.ties_compact`](Patterns/LongPatternContacts.lean) · [`Patterns.Weighted.LongPattern.score_diverges`](Patterns/LongPatternContacts.lean) |
+| [All scores](Bulk.md#columns) under the high-score estimate and strict improvement at low density | [`Patterns.Weighted.LongPattern.uniform_minimum`](Patterns/LongPatternApplications.lean) · [`Patterns.Weighted.LongPattern.full_cap`](Patterns/LongPatternFull.lean) |
 | [Return criterion](LocalAxis.md#transfer) for $1\le P\le55$ under long-family, contact and high-score hypotheses | [`Patterns.Weighted.LocalAxis.two_intervals`](Patterns/LocalTwo.lean) · [`Patterns.Weighted.LocalAxis.two_of_estimates`](Patterns/LocalScoreSide.lean) |
 | [Location of short contacts](Contacts.md#location) and a switch test in the remaining small-parameter case | [`Patterns.Weighted.Joint.contact.location`](Patterns/ContactLocation.lean) · [`Patterns.Weighted.Joint.short_switch`](Patterns/ContactSwitch.lean) |
 
@@ -134,7 +139,7 @@ In the weighted statements, `useDegree = false` selects the original factor $k+1
 
 ## Two-interval criterion
 
-The [word model](Axis.md#model) handles all positive starting parameters and cutoffs. The [conditional reduction](Axis.md#reduction) uses a left derivative at equality, including at a corner in the reference. It intersects the individual tests over infinitely many centers. The [return criterion](LocalAxis.md#transfer) uses only signs at valid contacts and high-score control near them. The [finite sampling criterion](LocalAxis.md#probe) takes a proven word-length table as input. A separate [density argument](Bulk.md) specifies how the analytic tail estimates enter and what is known unconditionally.
+The [word model](Axis.md#model) handles all positive starting parameters and cutoffs. The [conditional reduction](Axis.md#reduction) uses a left derivative at equality, including at a corner in the reference. It intersects the individual tests over infinitely many centers. The [return criterion](LocalAxis.md#transfer) uses only signs at valid contacts and high-score control near them. The [finite sampling criterion](LocalAxis.md#probe) takes a proven word-length table as input. [Bounded scores](ScoreBands.md) already admit finite tests on compact sets without analytic assumptions. The [density argument](Bulk.md) specifies the additional inputs used to remove the score bound.
 
 The following earlier criterion concerns finite families.
 
@@ -183,6 +188,8 @@ For the [eventual theorem](../two-run/envelope-eventual.md), the starting length
 | Fixed columns, first failures, algebraic boundaries and the hypotheses for rational switching | [JointTest](JointTest.lean) |
 | Algebraic degrees, tie counts, transcendental weights and the contact hypotheses | [ContactTest](ContactTest.lean) |
 | Isolated returns, rational probes, split reduction and escaping failures | [LocalAxisTest](LocalAxisTest.lean) |
+| Explicit pattern cutoffs, the endpoint margin and zero neighbors | [LongPatternTest](LongPatternTest.lean) |
+| Even starting score, unbounded cap and two signs at a critical root | [ScoreBandsTest](ScoreBandsTest.lean) |
 | The density cutoff, an interior minimum and finite-column reduction | [BulkTest](BulkTest.lean) |
 | Integer switches, rounding errors, global hypotheses and the score-689 example | [TurningTest](TurningTest.lean) |
 | Compare public theorems reported by Lean with the audit list | [InventoryTest](InventoryTest.lean) |

@@ -37,28 +37,48 @@ theorem strict_test (h : Rate (quotient c) t a) :
   rw [hx,sub_self,zero_mul,add_zero]
   exact mul_pos_of_neg_of_neg (sub_neg.mpr hl) hx'
 
-theorem root_test (hp : 1 ≤ P) (hk : 1 ≤ K) (ht : 0 < t)
-    (he : firstCoeff P (firstOddAtLeast K) t = 0) (hv : t ∈ valid P K)
+/-- At one weight, every supported length in a single column passes. -/
+def ColumnPass (P K : ℕ) (c : Center) (t : ℝ) :=
+  ∀ n : ℕ, 1 ≤ n → 0 < counts c t n c.k → reference P K t ≤ trial c t n
+
+theorem column_pass (hp : 1 ≤ P) (hk : 1 ≤ K) (hv : t ∈ valid P K)
+    (hc : c.fits P K) : ColumnPass P K c t :=
+  fun n hn hi => (valid_iff hp hk hv.1).mp hv (resize c n hn) hc hi
+
+theorem root_test_of_column (ht : 0 < t)
+    (he : firstCoeff P (firstOddAtLeast K) t = 0) (hv : ColumnPass P K c t)
     (hc : Target P K c) :
     ∀ᶠ n in atTop, 0 ≤ limitTest c (t, invN n) := by
   obtain ⟨N,hN⟩ := Joint.rectangle (p:=Identities c) (identities c ht)
   filter_upwards [eventually_ge_atTop N,eventually_gt_atTop 0] with n hn hm
   have hi := hN.self_of_nhds n hn
   have hg : reference P K t ≤ trial c t n :=
-    (valid_iff hp hk ht.le).mp hv (resize c n hm) hc.fits hi.support
+    hv n hm hi.support
   have hl := hi.limit
   rw [hc.right ht he le_rfl] at hl
   exact nonneg_of_mul_nonneg_right ((sub_nonneg.mpr hg).trans_eq hl) (invN_pos hm)
 
-theorem strict_root (hp : 1 ≤ P) (hk : 1 ≤ K) (ht : 0 < t)
+theorem root_test (hp : 1 ≤ P) (hk : 1 ≤ K) (ht : 0 < t)
     (he : firstCoeff P (firstOddAtLeast K) t = 0) (hv : t ∈ valid P K)
+    (hc : Target P K c) :
+    ∀ᶠ n in atTop, 0 ≤ limitTest c (t, invN n) :=
+  root_test_of_column ht he (column_pass hp hk hv hc.fits) hc
+
+theorem strict_root_of_column (hp : 1 ≤ P) (hk : 1 ≤ K) (ht : 0 < t)
+    (he : firstCoeff P (firstOddAtLeast K) t = 0) (hv : ColumnPass P K c t)
     (hc : Target P K c) :
     ∀ᶠ x in around t, x.1 < t → reference P K x.1 < trial c x.1 x.2 := by
   obtain ⟨a,ha⟩ := hc.rate ht he
-  filter_upwards [strict_test ha,tendsto_snd.eventually (root_test hp hk ht he hv hc),
+  filter_upwards [strict_test ha,tendsto_snd.eventually (root_test_of_column ht he hv hc),
     identities c ht,tendsto_fst.eventually (lt_mem_nhds ht),
     tendsto_snd.eventually (eventually_gt_atTop 0)] with x hx hs hi hz hn hl
   have hn' := mul_pos (invN_pos hn) (hs.trans_lt (hx hl))
   exact (reference_le hp hk hz.le c hc.fits).trans_lt (sub_pos.mp (hi.limit.symm ▸ hn'))
+
+theorem strict_root (hp : 1 ≤ P) (hk : 1 ≤ K) (ht : 0 < t)
+    (he : firstCoeff P (firstOddAtLeast K) t = 0) (hv : t ∈ valid P K)
+    (hc : Target P K c) :
+    ∀ᶠ x in around t, x.1 < t → reference P K x.1 < trial c x.1 x.2 :=
+  strict_root_of_column hp hk ht he (column_pass hp hk hv hc.fits) hc
 
 end Patterns.Weighted.LocalAxis

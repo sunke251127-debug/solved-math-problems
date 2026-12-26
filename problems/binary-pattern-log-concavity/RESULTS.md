@@ -43,7 +43,13 @@ $$
 
 **[给定表的有限检验](Lean/LocalAxis.zh-CN.md#probe)。** 设串长界为 $N$。四个方向各自只取一种拆分，至多有 $8N^3$ 项比较。[`Patterns.Weighted.LocalAxis.cuts_count`](Lean/Patterns/LocalCount.lean)把候选接触权重限制在 $24N^3(2N+1)$ 个以内。[`Patterns.Weighted.LocalAxis.Table.full_test`](Lean/Patterns/LocalFinite.lean)仅检查每个候选权重和它左侧的一个有理数。[短模式的另一种归约](Lean/LocalAxis.zh-CN.md#transfer)在 $1\le P\le55$ 时只用有效点处的接触符号、局部高得分估计和长模式子族的形状。
 
-**[连续密度与全局最优](Lean/Bulk.zh-CN.md)。** 对 $p\ge1$、$z>0$、$0<x<1$，[`Patterns.Weighted.LocalAxis.weight_bound`](Lean/Patterns/LocalProfile.lean)和[短模式界](Lean/Patterns/DensityLength.lean)证明 $H_p(x,z)\le1$ 只可能发生于 $16\le p+2<4\sqrt z$。截在 1 的下确界[在紧集上取到](Lean/Patterns/LocalFloor.lean)，且[连续](Lean/Patterns/LocalTube.lean)。[`Patterns.Weighted.LocalAxis.Rectangles.uniform_minimum`](Lean/Patterns/LocalMinimum.lean)在[有限列条件](Lean/Bulk.zh-CN.md#columns)下给出有界权重区间上的矩形归约，并保留全部最优中心。所需[解析尾界与鞍点修正](two-run/envelope-effective.md)另证。
+**[模式有多长就够了](Lean/LongPattern.zh-CN.md)。** $p\ge5,\ 32(k+3)^2z\le p$ 时，四方向所有正支撑串长都满足 $G\ge D+1/(3n)$。证明比较加权行与零权重行，包含邻项为零的情形。[`Patterns.Weighted.LongPattern.third`](Lean/Patterns/LongPatternReference.lean) 与 [`Patterns.Weighted.LongPattern.below`](Lean/Patterns/LongPatternBound.lean) 给出 $k\le J,\ 0\le z\le U$ 时所有失效和取等位置都满足 $p<\max\{5,\lceil32(J+3)^2U\rceil\}$。
+
+**[得分有界的有限最小值](Lean/ScoreBands.zh-CN.md)。** $K\le k\le J$ 且 $j\le J$ 时，[`Patterns.Weighted.LongPattern.compact_minimum`](Lean/Patterns/LongPatternMinimum.lean) 在一阶修正非负的紧权重集上给出一张有限的串长表，加上 $D$ 后取最小值即为下确界。若 $j>P$，[`Patterns.Weighted.LongPattern.test_global`](Lean/Patterns/LongPatternWindow.lean) 判定这一得分范围在全轴上的成立集。共用串长上界的存在性已证明，未给数值公式。
+
+**取等权重的聚点。** 对原来的全得分成立集，[`Patterns.Weighted.LongPattern.ties_compact`](Lean/Patterns/LongPatternContacts.lean) 证明紧集上得分有界的有效取等权重只有有限多个。[`Patterns.Weighted.LongPattern.score_diverges`](Lean/Patterns/LongPatternContacts.lean) 说明若一列不同的有效取等权重收敛到有限值，取等得分必趋于无穷。
+
+**[连续密度与全局最优](Lean/Bulk.zh-CN.md)。** 对 $p\ge1$、$z>0$、$0<x<1$，[`Patterns.Weighted.LocalAxis.weight_bound`](Lean/Patterns/LocalProfile.lean)和[短模式界](Lean/Patterns/DensityLength.lean)证明 $H_p(x,z)\le1$ 只可能发生于 $16\le p+2<4\sqrt z$。截在 1 的下确界[在紧集上取到](Lean/Patterns/LocalFloor.lean)，且[连续](Lean/Patterns/LocalTube.lean)。[`Patterns.Weighted.LocalAxis.Rectangles.uniform_minimum`](Lean/Patterns/LocalMinimum.lean)在[有限列条件](Lean/Bulk.zh-CN.md#columns)下给出有界权重区间上的矩形归约，并保留全部最优中心。[长模式条件已消去](Lean/Patterns/LongPatternApplications.lean)。[高得分尾界与低密度处的严格改进](two-run/envelope-effective.md)仍由解析证明提供。在一阶许可范围的紧子集上，[全局值也可归约到有限个串长和参照](Lean/Patterns/LongPatternFull.lean)。
 
 **哪个奇数列的一阶项最先变号？** [离散证明](two-run/critical-function/04-discrete.zh-CN.md)给出统一曲率下界。[`Patterns.Weighted.Axis.first_exists`](Lean/Patterns/AxisMinimum.lean)和[`Patterns.Weighted.Axis.sole_iff`](Lean/Patterns/AxisMinimum.lean)证明最小正根存在及相邻两列的判据。[`Patterns.Weighted.Axis.IntegerTest.table_correct`](Lean/Patterns/AxisTable.lean)用整数递推核验[25 组区间与唯一最优列](two-run/critical-function/verification/critical.txt)，包括 $P=500,\ j=867$。一般无并列性另见[消元证明](two-run/critical-function/04-rigidity.md)。
 

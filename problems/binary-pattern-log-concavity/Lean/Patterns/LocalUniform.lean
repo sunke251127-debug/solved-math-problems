@@ -15,17 +15,18 @@ open Turning Joint Axis Filter Topology Set
 
 variable {P K B : ℕ} {t : ℝ} {c : Center}
 
-theorem strict_column (hp : 1 ≤ P) (hk : 1 ≤ K) (ht : 1 ≤ t) (hv : t ∈ valid P K)
+theorem strict_column_of_pass (hp : 1 ≤ P) (hk : 1 ≤ K) (ht : 1 ≤ t) (hc₀ : t ∈ cap P K)
+    (hv : ColumnPass P K c t)
     (hc : c.fits P K) :
     ∀ᶠ x in around t, x.1 ∈ cap P K → x.1 ≠ t →
       reference P K x.1 < trial c x.1 x.2 := by
-  rcases (valid_nonneg hp hk hv).eq_or_lt with he|he
+  rcases hc₀.2.eq_or_lt with he|he
   · have ht' := zero_lt_one.trans_le ht
     rcases (reference_le hp hk ht'.le c hc).eq_or_lt with he'|he'
     · have hh := (quotient_limit c ht'.le).symm.trans he'.symm
       obtain ⟨hb,hs,hl,hk'⟩ := active (c.atWeight t ht'.le) hp hk hc.1 hc.2 ht hh
       have htgt : Target P K c := ⟨hb,hs,hl,hk'⟩
-      filter_upwards [strict_root hp hk ht' he.symm hv htgt] with x hx hm hn
+      filter_upwards [strict_root_of_column hp hk ht' he.symm hv htgt] with x hx hm hn
       rw [cap_eq hp hk ht' he.symm] at hm
       exact hx (hm.2.lt_of_ne hn)
     have h₁ := (quotient c).joint (quotient_origin c ht'.le)
@@ -34,6 +35,12 @@ theorem strict_column (hp : 1 ≤ P) (hk : 1 ≤ K) (ht : 1 ≤ t) (hv : t ∈ v
     filter_upwards [supported c ht',h₂.eventually_lt h₁ he'] with x hx hh _ _
     exact hh.trans_eq hx.2
   exact (strict_long hp hk ht he c hc).mono fun _ hh _ _ => hh.2
+
+theorem strict_column (hp : 1 ≤ P) (hk : 1 ≤ K) (ht : 1 ≤ t) (hv : t ∈ valid P K)
+    (hc : c.fits P K) :
+    ∀ᶠ x in around t, x.1 ∈ cap P K → x.1 ≠ t →
+      reference P K x.1 < trial c x.1 x.2 :=
+  strict_column_of_pass hp hk ht (valid_subset_cap hp hk hv) (column_pass hp hk hv hc) hc
 
 theorem strict_near (hp : 1 ≤ P) (hk : 1 ≤ K) (hv : t ∈ valid P K) (B : ℕ) :
     ∃ N : ℕ, ∀ᶠ z in 𝓝 t, z ∈ cap P K → z ≠ t →

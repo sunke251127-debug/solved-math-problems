@@ -8,7 +8,7 @@ $$
 H_p(x,z)\le1\quad\Longrightarrow\quad p\ge14,\qquad (p+2)^2<16z .
 $$
 
-Up to weight $U$, only lengths $16\le p+2<4\sqrt U$ can give a density dip. Lean proves the [first three steps](#proof) for the continuous function in full. [Returning to integer counts](#columns) requires estimates for high scores and long patterns, plus a strict improvement in a specified case. Here $x$ is the generating function radius and $z$ is the original weight.
+Up to weight $U$, only lengths $16\le p+2<4\sqrt U$ can give a density dip. Lean proves the [first three steps](#proof) for the continuous function in full. [Returning to integer counts](#columns) needs a high-score estimate and a strict improvement in a specified case. [The pattern cutoff](LongPattern.md) is now explicit. Here $x$ is the generating function radius and $z$ is the original weight.
 
 [Length bound](#proof) · [Strict separation](#separation) · [Global optimum](#columns) · [Two intervals](#side) · [Reproduction](#check)
 
@@ -60,27 +60,27 @@ The selected center can change with the weight. In particular this holds on $[1,
 
 ## From a score bound to the global optimum
 
-Two further estimates are needed in addition to strict separation. Take $1\le z\le U$. The tail estimates in the middle column come from the analytic proof. Lean verifies the deductions in the last column.
+Take $1\le z\le U$. Once strict separation is known, the high-score estimate is the only external input in the next step. The fixed-score estimate holds for every word length by a direct comparison with zero weight.
 
-| Source | Estimate to supply | Lean consequence |
+| Range | Estimate and status | Lean consequence |
 |---|---|---|
 | [High scores](../two-run/envelope-tail.md) | For each $m\ge0$, all sufficiently high scores satisfy $G_c\ge(1-1/(m+2))h_P$, uniformly in weights, patterns and word lengths. | [`Patterns.Weighted.LocalAxis.ScoreTail.cut`](Patterns/LocalScore.lean) uses $m=N$ to beat every high score with a bounded observation. High scores may still violate the reference. |
-| [Long patterns at fixed scores](../two-run/envelope-effective.md) | Given a score bound, all sufficiently large $p$ give $G_c>D$. Only $n\ge p+2$ is needed. | [`Patterns.Weighted.LocalAxis.rectangle`](Patterns/LocalRectangle.lean) also handles words too short to contain the extra pattern. The resulting rectangle bounds only $p,k$. |
+| [Long patterns at fixed scores](LongPattern.md) | Lean proves $G_c\ge D+1/(3n)$ when $p\ge5$ and $32(k+3)^2z\le p$. | [`Patterns.Weighted.LongPattern.pattern_tail`](Patterns/LongPatternBound.lean) discharges the pattern bound in the rectangle argument. |
 
-[`Patterns.Weighted.LocalAxis.rectangles_of_estimates`](Patterns/LocalRectangle.lean) combines the three inputs. Each value outside the rectangle at or below the reference is strictly beaten inside it by a center with bounded word length. Write the rectangle as $p,k\le B$. On any bounded interval $[0,U]$, [`Patterns.Weighted.LocalAxis.Rectangles.uniform_minimum`](Patterns/LocalMinimum.lean) gives a common $B$ such that
+[`Patterns.Weighted.LongPattern.rectangles`](Patterns/LongPatternApplications.lean) combines strict improvement at low density with the high-score estimate. Each value outside the rectangle at or below the reference is strictly beaten inside it by a center with bounded word length. Write the rectangle as $p,k\le B$. On any bounded interval $[0,U]$, [`Patterns.Weighted.LocalAxis.Rectangles.uniform_minimum`](Patterns/LocalMinimum.lean) gives a common $B$ such that
 
 $$
 \Gamma_{P,K}(z)=\min\big(\{D(z)\}\cup
  \{G_c(z):P\le p\le B,\ K\le k\le B,\ b_{n,k}>0\}\big).
 $$
 
-Every finite optimizer lies in the rectangle. If only the reference term realizes the minimum, the infimum over literal observations may be unattained. Word lengths remain unrestricted. [`Patterns.Weighted.LocalAxis.Rectangles.failures`](Patterns/LocalApplications.lean) further shows that if the shortest failing length diverges to the right of a root, **every** failure sufficiently close on that side lies inside the rectangle. This supplies the stronger input for the [length-switch criterion](Turning.md#global).
+Every finite optimizer lies in the rectangle. If only the reference term realizes the minimum, the infimum over literal observations may be unattained. This formula allows unrestricted word lengths. [On the first-order cap](ScoreBands.md#all), [`Patterns.Weighted.LongPattern.full`](Patterns/LongPatternFull.lean) also gives a common finite list of lengths on each compact interval. If $16U\le\max(16,P+2)^2$, only the high-score estimate is needed there. [`Patterns.Weighted.LocalAxis.Rectangles.failures`](Patterns/LocalApplications.lean) further shows that if the shortest failing length diverges to the right of a root, **every** failure sufficiently close on that side lies inside the rectangle. This supplies the stronger input for the [length-switch criterion](Turning.md#global).
 
 <a name="side"></a>
 
-## One fewer estimate for the two-interval question
+## Which estimates enter the two-interval question?
 
-At a valid weight $t>1$, every finite value is at least $D(t)$. Strict separation therefore gives $D(t)<h_P(t)$. Continuity and the high-score estimate rule out all sufficiently high failing scores immediately to the left of $t$ by [`Patterns.Weighted.LocalAxis.ScoreTail.left`](Patterns/LocalScoreSide.lean). [`Patterns.Weighted.LocalAxis.two_of_estimates`](Patterns/LocalScoreSide.lean) combines this fact with the [return criterion for short patterns](LocalAxis.md#transfer). This route uses the shape of the long subfamily, the left sign at short contacts, strict improvement at valid weights and the high-score estimate. It omits the second row of the table.
+At a valid weight $t>1$, every finite value is at least $D(t)$. Strict separation therefore gives $D(t)<h_P(t)$. Continuity and the high-score estimate rule out all sufficiently high failing scores immediately to the left of $t$ by [`Patterns.Weighted.LocalAxis.ScoreTail.left`](Patterns/LocalScoreSide.lean). [`Patterns.Weighted.LocalAxis.two_of_estimates`](Patterns/LocalScoreSide.lean) combines this fact with the [return criterion for short patterns](LocalAxis.md#transfer). This route uses the shape of the long subfamily, the left sign at short contacts, strict improvement at valid weights and the high-score estimate. The explicit cutoff in the second row is unnecessary for this step.
 
 With only the shape of the long subfamily, the sign at short contacts and the high-score estimate, [`Patterns.Weighted.LocalAxis.Obstruction.dip`](Patterns/LocalDip.lean) shows that a new return $t$ must satisfy
 

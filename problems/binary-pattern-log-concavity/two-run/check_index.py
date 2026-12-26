@@ -201,6 +201,8 @@ def check_axis_guides(base):
         base / "Lean" / "Turning",
         base / "Lean" / "LocalAxis",
         base / "Lean" / "Bulk",
+        base / "Lean" / "LongPattern",
+        base / "Lean" / "ScoreBands",
         base / "two-run" / "critical-function" / "04-discrete",
     ):
         def extract(suffix):

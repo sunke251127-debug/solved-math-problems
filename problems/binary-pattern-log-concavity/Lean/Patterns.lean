@@ -36,6 +36,7 @@ import Patterns.TurningSharp
 import Patterns.LocalApplications
 import Patterns.LocalCount
 import Patterns.LocalDip
+import Patterns.LongPatternFull
 import Patterns.WeightedThreeRows
 import Patterns.WeightedMixtures
 import Patterns.SwitchStable
