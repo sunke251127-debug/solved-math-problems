@@ -4,6 +4,8 @@ The command outputs have been normalized to UTF-8 with local Python and temporar
 
 | File | Scope |
 |---|---|
+| [github-lean.txt](github-lean.txt) | [GitHub Actions, Linux](https://github.com/sunke251127-debug/solved-math-problems/actions/runs/51995261379/job/160762528825), commit eb2e4e3. Project output from the module count through the final replay, without timestamps. The same Lean sources are used in the subsequent spectrum tests. |
+| [frontier.txt](frontier.txt) | Memoized histograms against 30 transfer-polynomial checks, C++ enumeration of the 61 offset examples and 39 alternative layouts, and all archived spectra for $k=3$ through 8. |
 | [audit.txt](audit.txt) | Output of Audit.lean for the 219 checked declarations. The build script verifies both the set of names and the allowed axioms. |
 | [reproduce-full.txt](reproduce-full.txt) | Latest core and C++ tests with `reproduce.py --full`, including the full 14-cell census and both seams of the 13-cell tile. |
 | [reproduce-slow.txt](reproduce-slow.txt) | Earlier `reproduce.py --slow`, including regeneration of all regional catalogues through 12 terminals. The 13-cell matching table was subsequently extended to mark a second seam. No regional catalogue uses that table. |

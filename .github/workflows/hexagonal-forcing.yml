@@ -72,3 +72,21 @@ jobs:
           bin="$(lean --print-prefix)/bin"
           python3 -u check.py --mathlib .lake/packages/mathlib \
             --lean "$bin/lean" --leanchecker "$bin/leanchecker" --replay
+
+  spectra:
+    name: Verify forcing histograms independently
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+        working-directory: problems/hexagonal-forcing
+    steps:
+      - uses: actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0 # v6.0.3
+        with:
+          persist-credentials: false
+
+      - name: Compare dynamic programming with exhaustive enumeration and archived spectra
+        run: |
+          g++ -std=c++17 -O3 -DWIDE_MASK code/graphcheck.cpp -o "$RUNNER_TEMP/wide"
+          python3 -B -S -u code/frontier.py --wide "$RUNNER_TEMP/wide" --catalogue

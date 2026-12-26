@@ -12,7 +12,7 @@ $$
 H(1)=1,\qquad H(2)=13,\qquad H(k)=\left\lceil\frac{35k-17}{4}\right\rceil\quad (k\ge3).
 $$
 
-All larger sizes occur. The first improvement on $9k-5$ is **57 hexagons at $k=7$**. Lean verifies the threshold, the limit $35/4$ and the sharper minimum with a prescribed source/sink gap. The catalogue through $k=12$ uses separate finite computations.
+All larger sizes occur. The first improvement on $9k-5$ is **57 hexagons at $k=7$**. Lean verifies the threshold, the limit $35/4$ and the sharper minimum with a prescribed source/sink gap. The catalogue through $k=12$ uses separate [finite computations and histogram checks](problems/hexagonal-forcing/notes/16-强迫谱的状态压缩算法.md).
 
 [Proof guide and example](problems/hexagonal-forcing/README.md) · [Paper, Chinese PDF](problems/hexagonal-forcing/output/pdf/六角系统中最大独立集强迫数的精确极值.pdf) · [Lean theorem](problems/hexagonal-forcing/formal/Direct.lean) · [GitHub checks](https://github.com/sunke251127-debug/solved-math-problems/actions/workflows/hexagonal-forcing.yml)
 

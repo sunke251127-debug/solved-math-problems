@@ -12,22 +12,35 @@
 #include <set>
 #include <sstream>
 #include <string>
+#include <stdexcept>
 #include <vector>
 
 namespace {
 using XY=std::pair<int,int>;
+// Optional 128-bit masks for the larger offset examples. Counts stay 64-bit.
+// The verifier checks the count range and accepts at most 256 pairs.
+#ifdef WIDE_MASK
+using Mask=__uint128_t;
+#else
 using Mask=std::uint64_t;
+#endif
+constexpr int width=8*sizeof(Mask);
 constexpr int limit=256;
 Mask bit(int x){return Mask(1)<<x;}
 int first(Mask x){
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(WIDE_MASK)
+    const auto lo=std::uint64_t(x);
+    return lo?__builtin_ctzll(lo):64+__builtin_ctzll(std::uint64_t(x>>64));
+#elif defined(__GNUC__) || defined(__clang__)
     return __builtin_ctzll(x);
 #else
     int d=0;while(!(x&1)){d++;x>>=1;}return d;
 #endif
 }
 int weight(Mask x){
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(WIDE_MASK)
+    return __builtin_popcountll(std::uint64_t(x))+__builtin_popcountll(std::uint64_t(x>>64));
+#elif defined(__GNUC__) || defined(__clang__)
     return __builtin_popcountll(x);
 #else
     int r=0;while(x){r++;x&=x-1;}return r;
@@ -36,8 +49,8 @@ int weight(Mask x){
 
 struct Verify{
     int n=0;
-    Mask dn[64]={},up[64]={};
-    std::uint64_t hist[65]={};
+    Mask dn[width]={},up[width]={};
+    std::uint64_t hist[width+1]={};
     std::array<std::vector<int>,limit> adj;
     std::array<int,limit> mate;
     std::bitset<limit> reach[limit];
@@ -68,7 +81,11 @@ struct Verify{
     // all its strict predecessors. At a leaf precisely the other variables
     // can be flipped individually. Every completion has a unique branch.
     void generate(Mask undecided,Mask frozen){
-        if(!undecided){hist[n-weight(frozen)]++;return;}
+        if(!undecided){
+            auto& entry=hist[n-weight(frozen)];
+            if(++entry==0)throw std::overflow_error("histogram overflow");
+            return;
+        }
         int x=first(undecided);
         undecided^=bit(x);
         generate(undecided&~up[x],frozen|up[x]);
@@ -104,17 +121,20 @@ struct Verify{
             if(fresh)roots.push_back(x);
         }
         n=int(roots.size());
-        assert(n>0&&n<=64);
+        assert(n>0&&n<=width);
         std::sort(roots.begin(),roots.end(),[&](int a,int b){return reach[a].count()>reach[b].count();});
         for(int i=0;i<n;i++)for(int j=0;j<n;j++)
             if(i!=j&&reach[roots[i]][roots[j]]){up[i]|=bit(j);dn[j]|=bit(i);}
-        generate(n==64?~Mask(0):bit(n)-1,0);
+        generate(n==width?~Mask(0):bit(n)-1,0);
         int s=0,t=0,f=0;
         for(int i=0;i<n;i++){s+=!dn[i];t+=!up[i];}
         std::uint64_t count=0;
         while(f<=n&&hist[f]==0)f++;
         assert(f<=n);
-        for(int i=f;i<=n;i++)count+=hist[i];
+        for(int i=f;i<=n;i++){
+            if(~std::uint64_t(0)-count<hist[i])throw std::overflow_error("total overflow");
+            count+=hist[i];
+        }
         std::cout<<h<<','<<2*N<<','<<e<<','<<n<<','<<s<<','<<t<<','<<f<<','<<count<<',';
         for(int i=f;i<=n;i++)if(hist[i])std::cout<<(i==f?"":" ")<<i<<'='<<hist[i];
         std::cout<<'\n';

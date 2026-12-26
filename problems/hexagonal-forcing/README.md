@@ -40,6 +40,7 @@ The same minimum holds with the condition $|s-t|\ge d$ in place of the condition
 
 - [`Hex.Honey.answer`](formal/Direct.lean) starts from finite cell sets and maximum independent sets. [`main_result`](formal/Exact.lean) and [`limit`](formal/Asymptotic.lean) give the period and limit. [Run the 156-module Lean check and fresh kernel replay](formal/README.md).
 - With Python 3.10+ and the standard library, `python3 code/chain.py 7 --spectrum` reconstructs the example and its histogram. [The direct vertex-level checker](code/independent.py) also verifies it without contracting matching edges.
+- [A memoized algorithm](code/frontier.py) computes the full forcing histogram from coordinates. Try `python3 code/frontier.py --chain 100` or `python3 code/frontier.py --offset 10 8`. Its [recurrence and tests](notes/16-强迫谱的状态压缩算法.md) are separate from the Lean proof.
 - The complete catalogue through $k=12$ contains 3,127,437 optimal shapes up to translation, rotation and reflection. Its completeness uses structural reductions and finite computations. [Scope and method](notes/12-最优形状的树上分类.md) · [Offline viewer, download the raw HTML](图册.html) · [Reproduction commands](RESULTS.md)
 - The subsidiary minimum number of maximum independent sets uses a separate [computer-assisted proof](notes/11-最优规模下的最大独立集最少数.md). The complete classification of sizes attaining the minimum outer layer has a [separate proof](notes/14-外层取等的全部规模.md). Neither is needed to establish $H(k)$.
 
