@@ -52,21 +52,25 @@ def limit(P, n):
 def observations(n, P=1, K=1):
     """Return squared center mass and cleared gap, once per observation.
 
+    Scores one and two are always strict (Lean/LowScores.md).
+    This changes only the first center. Keep the original K for
+    the reference and keep the score-two neighbor at k=3.
     Only scores with three supported terms can fail. For p>=2 the
     upper neighbor needs n>=2(k+1). For p=1 it needs 2n>=3(k+1).
     For p>=2 and 2k+p>n+4, all three counts equal their zero-weight
     values. A positive-weight row vanishes exactly when all coefficients vanish.
     """
+    first = max(K, 3)
     for p in range(P, n - 1):
         last = limit(p, n)
-        if K > last:
+        if first > last:
             continue
         for label, (e, shift, degree) in zip(("IV", "III", "II", "I"), CASES):
             def count(i):
                 return trim(row(i + shift, i + degree, n - e, p, e))
 
-            before, center = count(K - 1), count(K)
-            for k in range(K, last + 1):
+            before, center = count(first - 1), count(first)
+            for k in range(first, last + 1):
                 after = count(k + 1)
                 if before and center and after:
                     sq = poly(center, center)

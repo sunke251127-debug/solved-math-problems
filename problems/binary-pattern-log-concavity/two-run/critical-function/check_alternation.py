@@ -88,7 +88,7 @@ def brute_checks():
                     splits += 1
                 data[n, p, label] = [counts(coeff, z, n) for z in samples]
 
-    checked = failures = 0
+    checked = failures = low = 0
     for P, K in cases:
         limits = [reference(P, K, z) for z in samples]
         seen = [False]*len(samples)
@@ -96,6 +96,7 @@ def brute_checks():
             if n == 0:
                 continue
             forms = {(s.p, s.direction, s.k): (a, b) for s, a, b in tests(P, K, n)}
+            assert all(k >= max(3, K) for _, _, k in forms)
             for p in range(P, last-1):
                 for label in ("I", "II", "III", "IV"):
                     for m, (z, row) in enumerate(zip(samples, data[n, p, label])):
@@ -103,6 +104,10 @@ def brute_checks():
                             if not row[k]:
                                 continue
                             g = (k+1)*(1-row[k-1]*row[k+1]/row[k]**2)
+                            if k <= 2:
+                                # The independent enumeration keeps every supported center.
+                                assert g > limits[m], (P, K, n, p, label, k, z)
+                                low += 1
                             fail = g < limits[m]
                             expected = forms.get((p, label, k))
                             actual = expected is not None and all(sign(f, z) > 0 for f in expected)
@@ -112,7 +117,8 @@ def brute_checks():
                             failures += int(fail)
             assert [any(g.left < z < g.right for g in gaps) for z in samples] == seen
         assert check(P, K, last, last, samples[-1])[1] == gaps
-    assert failures
+    assert failures and low
+    print(f"{low:,} omitted low-score observations checked for strict inequality.")
     print(f"{splits:,} split comparisons, {checked:,} supported observations, "
           f"{failures:,} strict failures and all cumulative tables agree.")
 
@@ -132,6 +138,19 @@ def shortest():
         assert not check(1, K, 8, 8, lo)[1]
         assert check(1, K, 8, 8, hi)[1]
     print("Length-eight onset agrees with both rational bounds in the Lean proof.")
+
+
+def equal_cutoffs():
+    """Check endpoints and shortest lengths, allowing ties in the witnesses."""
+    def bounds(k):
+        for n, gaps in scan(1, k, 19, F(241, 2)):
+            yield n, [(g.left, g.right, g.source.n) for g in gaps]
+
+    a, b = list(bounds(2)), list(bounds(3))
+    assert len(a) == 20 and a == b and a[-1][1]
+    assert reference(1, 2, F(0)) == F(3, 4)
+    assert reference(1, 3, F(0)) == F(4, 5)
+    print("P=1: identical failure intervals and shortest lengths at cutoffs 2 and 3.")
 
 
 def table_checks():
@@ -164,4 +183,5 @@ if __name__ == "__main__":
     polynomial_tests()
     brute_checks()
     shortest()
+    equal_cutoffs()
     table_checks()

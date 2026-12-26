@@ -7,6 +7,7 @@
 | Where is the formula valid? | [The model and the first root](Axis.md) | [原始模型与一阶根](Axis.zh-CN.md) |
 | How can we test for two intervals? | [Returns and finite tests](LocalAxis.md) | [恢复点与有限检验](LocalAxis.zh-CN.md) |
 | Is a uniform length cutoff necessary? | [Two finite tables](FiniteAxis.md) | [两张有限表的等价式](FiniteAxis.zh-CN.md) |
+| Can either of the first two scores attain the bound? | [Scores one and two](LowScores.md) | [最低两个得分](LowScores.zh-CN.md) |
 | When is eight the shortest failing length? | [Short words](ShortWords.md) | [最短失效串与恢复点](ShortWords.zh-CN.md) |
 | How long can the pattern be at score $k$? | [An explicit cutoff](LongPattern.md) | [显式模式长度界](LongPattern.zh-CN.md) |
 | When does a single finite list give the infimum? | [Bounded scores](ScoreBands.md) | [得分范围与有限表](ScoreBands.zh-CN.md) |
@@ -46,6 +47,9 @@ Run `lake build` in this directory. A Lean file with `import Patterns` can use a
 | [Capped density](Bulk.md#proof) for all positive weights. Every dip has $16\le p+2<4\sqrt z$ | [`Patterns.Weighted.LocalAxis.weight_bound`](Patterns/LocalProfile.lean) · [`Patterns.Weighted.LocalAxis.compact_least`](Patterns/LocalFloor.lean) · [`Patterns.Weighted.LocalAxis.bulk_continuous`](Patterns/LocalTube.lean) |
 | [One comparison length for all parameters](FiniteAxis.md#box) at each fixed horizon | [`Patterns.Weighted.FiniteAxis.universal_counts`](Patterns/FiniteAxisUniversal.lean) · [`Patterns.Weighted.FiniteAxis.cofinal`](Patterns/FiniteAxisUniversal.lean) |
 | [Counting and locating the returns](FiniteAxis.md#limit) that have short witnesses | [`Patterns.Weighted.FiniteAxis.count_all`](Patterns/FiniteAxisCount.lean) · [`Patterns.Weighted.FiniteAxis.positions`](Patterns/FiniteAxisPositions.lean) |
+| [Strict comparison at all lengths and weights](LowScores.md#proof) | [`Patterns.Weighted.SingleScore.strict`](Patterns/SingleScoreStrict.lean) · [`Patterns.Weighted.ScoreTwo.strict`](Patterns/ScoreTwoStrict.lean) · [`Patterns.Weighted.ScoreTwo.score_ge_three`](Patterns/ScoreTwoStrict.lean) |
+| [Removing low scores](LowScores.md#infimum) while preserving the reference | [`Patterns.Weighted.ScoreTwo.lower_iff`](Patterns/ScoreTwoBounds.lean) · [`Patterns.Weighted.ScoreTwo.infimum`](Patterns/ScoreTwoBounds.lean) · [`Patterns.Weighted.ScoreTwo.optimizer_iff`](Patterns/ScoreTwoOptimal.lean) |
+| [Coincident tests and optimizers](LowScores.md#same) for cutoffs two and three at $P=1$ | [`Patterns.Weighted.ScoreTwo.shortest_equal`](Patterns/ScoreTwoCutoffs.lean) · [`Patterns.Weighted.ScoreTwo.shortest_first`](Patterns/ScoreTwoOptimal.lean) · [`Patterns.Weighted.ScoreTwo.shortest_optimizer`](Patterns/ScoreTwoOptimal.lean) |
 | [The first possible failure](ShortWords.md#onset) and its quintic | [`Patterns.Weighted.FiniteAxis.shortest_eight`](Patterns/FiniteAxisFirst.lean) · [`Patterns.Weighted.FiniteAxis.quintic_enclosure`](Patterns/FiniteAxisQuintic.lean) |
 | [Persistent failure through length fifteen](ShortWords.md#kernel), verified by kernel reduction | [`Patterns.Weighted.FiniteAxis.irreversible`](Patterns/FiniteAxisFifteen.lean) · [`Patterns.Weighted.FiniteAxis.before_valid`](Patterns/FiniteAxisFifteen.lean) |
 | [Explicit exclusion](LongPattern.md) for every supported length, weight and orientation | [`Patterns.Weighted.LongPattern.third`](Patterns/LongPatternReference.lean) · [`Patterns.Weighted.LongPattern.optimizer_lt`](Patterns/LongPatternBound.lean) |
@@ -195,6 +199,7 @@ For the [eventual theorem](../two-run/envelope-eventual.md), the starting length
 | Algebraic degrees, tie counts, transcendental weights and the contact hypotheses | [ContactTest](ContactTest.lean) |
 | Isolated returns, rational probes, split reduction and escaping failures | [LocalAxisTest](LocalAxisTest.lean) |
 | A shared comparison bound, a singleton and ordered returns | [FiniteAxisTest](FiniteAxisTest.lean) |
+| First two scores, the infimum and coincident optimizers | [LowScoresTest](LowScoresTest.lean) |
 | Shortest failing length, its exact root and persistent failures | [ShortWordsTest](ShortWordsTest.lean) |
 | Explicit pattern cutoffs, the endpoint margin and zero neighbors | [LongPatternTest](LongPatternTest.lean) |
 | Even starting score, unbounded cap and two signs at a critical root | [ScoreBandsTest](ScoreBandsTest.lean) |

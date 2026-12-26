@@ -10,6 +10,7 @@ These are AI-assisted research notes. The arguments combine analysis, integer co
 |---|---|
 | When are there at most two intervals? | [Returns and finite tests](../../Lean/LocalAxis.md) · [Density and score cutoffs](../../Lean/Bulk.md) |
 | Can we test the shape without a prior length bound? | [Two tables and an exact limit](../../Lean/FiniteAxis.md) · [Independent computation](universal_tables.py) |
+| Can scores one and two be omitted? | [Strict comparison, infimum and optimizers](../../Lean/LowScores.md) |
 | When is eight the shortest failing length? | [Quintic threshold and persistence through length fifteen](../../Lean/ShortWords.md) |
 | What if only the score is bounded? | [Explicit pattern cutoff](../../Lean/LongPattern.md) · [One finite length list on the first-order cap when the root exists](../../Lean/ScoreBands.md) |
 | Where can equality occur? | [Discrete proof of the neighboring-score test](04-discrete.md) · [Second-order signs and strict bounds](../../Lean/Second.md) · [Finite ties and degree bounds](../../Lean/Contacts.md) |
