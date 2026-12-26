@@ -950,7 +950,69 @@ jobs:
             standard Weighted.Fifth.failure Weighted.Fifth.three_entries Weighted.Fifth.certificate
             standard Weighted.Fifth.target Weighted.Fifth.strict Weighted.Fifth.above Weighted.Fifth.tail_iff
             standard Weighted.Fifth.sole Weighted.Fifth.odd_range Weighted.Fifth.columns_iff
-            standard Weighted.Axis.Initial.down Weighted.Axis.initial_of_down
+            standard Weighted.Fifth.Horner.eval_mono Weighted.Fifth.Horner.eval_strict
+            standard Weighted.Fifth.Horner.link_at Weighted.Fifth.Horner.sum_continuous
+            standard Weighted.Fifth.Horner.sum_mono Weighted.Fifth.Horner.sum_strict
+            standard Weighted.Fifth.Horner.propagate Weighted.Fifth.Horner.negative_after
+            standard Weighted.Fifth.Steps.continuous Weighted.Fifth.Steps.strict Weighted.Fifth.Steps.chain
+            standard Weighted.Fifth.Steps.later Weighted.Fifth.Steps.identity Weighted.Fifth.Steps.at_zero
+            standard Weighted.Fifth.Steps.short Weighted.Fifth.Steps.long Weighted.Fifth.Steps.center_pos
+            standard Weighted.Fifth.Steps.literal Weighted.Fifth.Steps.all_lengths Weighted.Fifth.Steps.limit
+            standard Weighted.Fifth.Steps.at_root Weighted.Fifth.Steps.past_root Weighted.Fifth.Steps.difference
+            standard Weighted.Fifth.Steps.falls_iff Weighted.Fifth.Steps.ties_iff Weighted.Fifth.Steps.rises_iff
+            standard Weighted.Fifth.Steps.early Weighted.Fifth.Steps.at_root_pos
+            standard Weighted.Fifth.Steps.negative_somewhere Weighted.Fifth.Steps.weight_order
+            standard Weighted.Fifth.Steps.unique Weighted.Fifth.Steps.switch_spec Weighted.Fifth.Steps.switch_gt
+            standard Weighted.Fifth.Steps.switch_sign Weighted.Fifth.Steps.switch_anti
+            standard Weighted.Fifth.Steps.switch_limit Weighted.Fifth.Steps.adjacent
+            standard Weighted.Fifth.Steps.band_zero Weighted.Fifth.Steps.band_succ Weighted.Fifth.Steps.at_switch
+            standard Weighted.Fifth.Steps.band_pos Weighted.Fifth.Steps.band_unique
+            standard Weighted.Fifth.Steps.partition Weighted.Fifth.Steps.minimum
+            standard Weighted.Fifth.Steps.words_minimum Weighted.Fifth.Steps.classification
+            standard Weighted.Fifth.Steps.none Weighted.Fifth.Steps.winners_iff Weighted.Fifth.Steps.tie
+            standard Weighted.Fifth.Steps.single Weighted.Fifth.Steps.each_length Weighted.Fifth.Steps.escape
+            standard Weighted.Fifth.Steps.first_switch Weighted.Fifth.Steps.around_35 Weighted.Fifth.Steps.at_35
+            standard Weighted.Fifth.Steps.from_686 Weighted.Fifth.Steps.isolated Weighted.Fifth.Steps.length_5537
+            standard Weighted.Fifth.Steps.length_83735 Weighted.Fifth.Steps.length_1529099
+            standard Weighted.Fifth.Steps.length_1039011070 Weighted.Fifth.Steps.value_35
+            standard Weighted.Fifth.Steps.first_below Weighted.Fifth.Steps.continuous_length
+            standard Weighted.Fifth.Steps.real_unique Weighted.Fifth.Steps.X_spec Weighted.Fifth.Steps.X_sign
+            standard Weighted.Fifth.Steps.X_lower Weighted.Fifth.Steps.X_anti Weighted.Fifth.Steps.X_at_switch
+            standard Weighted.Fifth.Steps.ceiling Weighted.Fifth.Steps.rounding Weighted.Fifth.Steps.X_continuous
+            standard Weighted.Fifth.Steps.X_diverges Weighted.Fifth.Steps.alpha_spec Weighted.Fifth.Steps.X_above
+            standard Weighted.Fifth.Steps.X_limit Weighted.Fifth.Horner.length_diff
+            standard Weighted.Fifth.Horner.weight_diff Weighted.Fifth.Horner.weight_slope
+            standard Weighted.Fifth.Horner.length_slope Weighted.Fifth.Steps.simple Weighted.Fifth.Steps.range_eq
+            standard Weighted.Fifth.Steps.least Weighted.Fifth.Steps.value_band Weighted.Fifth.Steps.value_small
+            standard Weighted.Fifth.Steps.value_glb Weighted.Fifth.Steps.value_le
+            standard Weighted.Fifth.Steps.below_limit Weighted.Fifth.Steps.value_switch
+            standard Weighted.Fifth.Steps.G_diff Weighted.Fifth.Steps.transversal Weighted.Fifth.Steps.corner
+            standard Weighted.Fifth.Steps.local_branch Weighted.Fifth.Steps.local_min
+            standard Weighted.Fifth.Steps.value_continuous Weighted.Fifth.Steps.value_diff_iff
+            standard Weighted.Fifth.Horner.append Weighted.Fifth.Horner.reverse Weighted.Fifth.Horner.joint
+            standard Weighted.Fifth.Steps.reverse_zero Weighted.Fifth.Steps.rest_zero
+            standard Weighted.Fifth.Steps.quotient_mono Weighted.Fifth.Steps.quotient_eq
+            standard Weighted.Fifth.Steps.scale_pos Weighted.Fifth.Steps.scale_diff Weighted.Fifth.Steps.top_row
+            standard Weighted.Fifth.Steps.next_row Weighted.Fifth.Steps.speed_pos Weighted.Fifth.Steps.normalized
+            standard Weighted.Fifth.Steps.main_diff Weighted.Fifth.Steps.remainder_limit
+            standard Weighted.Fifth.Steps.X_speed Weighted.Fifth.Steps.X_offset Weighted.Fifth.Steps.switch_right
+            standard Weighted.Fifth.Steps.switch_speed Weighted.Fifth.Steps.switch_offset
+            standard Weighted.Fifth.Steps.divisor_pos Weighted.Fifth.Steps.speed_formula
+            standard Weighted.Fifth.Steps.speed_bracket Weighted.Fifth.Steps.integer_speed
+            standard Weighted.Fifth.Steps.shifted_speed Weighted.Fifth.Steps.spacing
+            standard Weighted.Fifth.Steps.main_analytic Weighted.Fifth.Steps.main_slope
+            standard Weighted.Fifth.Steps.rho_diff Weighted.Fifth.Steps.sum_diff Weighted.Fifth.Steps.regular_at
+            standard Weighted.Fifth.Steps.regular_eq Weighted.Fifth.Steps.regular_diff
+            standard Weighted.Fifth.Steps.X_linear Weighted.Fifth.Steps.X_error Weighted.Fifth.Steps.switch_cubic
+            standard Weighted.Fifth.Steps.switch_error Weighted.Fifth.Steps.G_deriv Weighted.Fifth.Steps.G_anti
+            standard Weighted.Fifth.Steps.value_anti Weighted.Fifth.Steps.value_exact
+            standard Weighted.Fifth.Steps.uniform_lower Weighted.Fifth.Steps.reference_le
+            standard Weighted.Fifth.Steps.low_cutoff Weighted.Fifth.Steps.active Weighted.Fifth.Steps.obstruction
+            standard Weighted.Fifth.Steps.OtherColumns.strict Weighted.Fifth.Steps.selected_strict
+            standard Weighted.Fifth.Steps.ordinary Weighted.Fifth.Steps.selected_minimum
+            standard Weighted.Fifth.Steps.value_mem Weighted.Fifth.Steps.exceptional
+            standard Weighted.Fifth.Steps.classification_35 Weighted.Fifth.Steps.length_floor
+            standard Weighted.Fifth.Steps.window Weighted.Axis.Initial.down Weighted.Axis.initial_of_down
             standard Weighted.Axis.AtMostTwo.no_alternation Weighted.Axis.shape_iff Weighted.Axis.valid_shape_iff
             standard Weighted.Axis.Drops.left_pos Weighted.Axis.relaxed_closed Weighted.Axis.relaxed_down
             standard Weighted.Axis.cap_initial Weighted.Axis.Initial.closed Weighted.Axis.valid_subset_longer

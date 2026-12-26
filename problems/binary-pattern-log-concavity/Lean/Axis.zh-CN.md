@@ -64,6 +64,8 @@ $$
 * [`Patterns.Weighted.Fifth.columns_iff`](Patterns/FifthOptimal.lean) 判定每个固定奇数列最终严格高于各自极限的范围。长度下限可以依赖列号。
 * [`Patterns.Weighted.Fifth.failure`](Patterns/FifthRoot.lean) 排除 $K=4,5$ 时 $t$ 以上的权重。要证明全体模式在 $t$ 及以下同时成立，仍需[其他列和方向的比较](../two-run/critical-function/01-zeta2.md)。
 
+下一步见[第 5 列的最优串长与切换速度](Fifth.zh-CN.md)。
+
 <a name="reduction"></a>
 
 ## 双区间的条件归约
@@ -92,9 +94,11 @@ $B<V$ 时第二段为空，$B=V$ 时保留单点。[`Patterns.Weighted.Axis.Cont
 
 ~~~sh
 lake build Patterns.AxisRecovery Patterns.AxisTable Patterns.FifthOptimal
+lake build Patterns.FifthLengths Patterns.FifthLocal Patterns.FifthWindow
+lake build Patterns.FifthAsymptotic Patterns.FifthConstant
 lake env lean AxisTest.lean
 lake env lean FifthTest.lean
 python -B -E -S -X utf8 ../two-run/check_index.py
 ~~~
 
-[AxisTest](AxisTest.lean) 包括折点、单点、射线、错误候选和 $P=500$。[FifthTest](FifthTest.lean) 检查端点及两侧的判定。完整构建后执行 `lake env lean Audit.lean` 可查看公理依赖。[持续集成](../../../.github/workflows/verify.yml)逐行比较实际输出与预期列表。
+[AxisTest](AxisTest.lean) 包括折点、单点、射线、错误候选和 $P=500$。[FifthTest](FifthTest.lean) 检查临界值、最优长度、间距和跨模式条件归约。完整构建后执行 `lake env lean Audit.lean` 可查看公理依赖。[持续集成](../../../.github/workflows/verify.yml)逐行比较实际输出与预期列表。

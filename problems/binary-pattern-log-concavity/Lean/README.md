@@ -19,6 +19,8 @@ Run `lake build` in this directory. A Lean file with `import Patterns` can use a
 | Validity for literal word counts, closedness and the sharp long-word obstruction at every positive $P,K$ | [`Patterns.Weighted.Axis.valid_iff`](Patterns/AxisWords.lean) · [`Patterns.Weighted.Axis.valid_closed`](Patterns/AxisClosed.lean) · [`Patterns.Weighted.Axis.endpoint`](Patterns/AxisFailure.lean) |
 | Least odd first-correction root, neighbor criterion and 25 exact brackets | [`Patterns.Weighted.Axis.sole_iff`](Patterns/AxisMinimum.lean) · [`Patterns.Weighted.Axis.IntegerTest.table_correct`](Patterns/AxisTable.lean) |
 | Score five of $10$ with $1000$, $1100$ or $1110$. All finite lengths at the root and all fixed odd scores eventually | [`Patterns.Weighted.Fifth.tail_iff`](Patterns/FifthEndpoint.lean) · [`Patterns.Weighted.Fifth.columns_iff`](Patterns/FifthOptimal.lean) |
+| [Minimizing lengths at score five](Fifth.md) for all weights, all ties and all five examples | [`Patterns.Weighted.Fifth.Steps.rounding`](Patterns/FifthReal.lean) · [`Patterns.Weighted.Fifth.Steps.tie`](Patterns/FifthWinners.lean) · [`Patterns.Weighted.Fifth.Steps.length_1039011070`](Patterns/FifthLengths.lean) |
+| Nondifferentiability at every switch, rate of escape and asymptotic spacing | [`Patterns.Weighted.Fifth.Steps.corner`](Patterns/FifthCorner.lean) · [`Patterns.Weighted.Fifth.Steps.integer_speed`](Patterns/FifthSpacing.lean) · [`Patterns.Weighted.Fifth.Steps.spacing`](Patterns/FifthSpacing.lean) |
 | Two-interval reduction for $2\le P\le24$ under [explicit analytic hypotheses](Axis.md#reduction) | [`Patterns.Weighted.Axis.Contacts.factor`](Patterns/AxisRecovery.lean) · [`Patterns.Weighted.Axis.Contacts.two_intervals`](Patterns/AxisRecovery.lean) |
 | Arbitrary activity, minimum length and cutoff. Each fixed column is eventually strict exactly under the stated test for the full family | [`Patterns.Weighted.Eventual.FirstOpen.columns`](Patterns/EventualSwitch.lean) · [`Patterns.Weighted.Eventual.rejected_words`](Patterns/EventualColumns.lean) |
 | First variation at any literal column and isolation of the critical column | [`Patterns.Weighted.Eventual.gap_first`](Patterns/EventualRate.lean) · [`Patterns.Weighted.Eventual.only_zero`](Patterns/EventualIsolation.lean) |
@@ -118,7 +120,7 @@ For the [eventual theorem](../two-run/envelope-eventual.md), the starting length
 | Nested patterns, shifts in length and score | [NestedTest](NestedTest.lean) · [DimerTest](DimerTest.lean) |
 | [Full-support backward ratios](../two-run/johnson.md) via the local inequality and a finite proof of conditional monotonicity, including the sharp Poisson example | [JohnsonTest](JohnsonTest.lean) |
 | Literal support, a derivative at a corner, a singleton, a ray and integer certificates through $P=500$ | [AxisTest](AxisTest.lean) |
-| The fifth score, the exact septic root and both sides of the threshold | [FifthTest](FifthTest.lean) |
+| The fifth score, exact switches, optimal lengths, spacing and the conditional cross-pattern result | [FifthTest](FifthTest.lean) |
 | Two simultaneous gaps and an infinite family with no common safe right neighborhood | [TwoIntervalsTest](TwoIntervalsTest.lean) |
 | Convolution and sums of scores | [ConvolutionTest](ConvolutionTest.lean) · [LocalConvolutionTest](LocalConvolutionTest.lean) · [DownwardTest](DownwardTest.lean) · [ParityTest](ParityTest.lean) |
 | Compositions and reference sequences | [LengthTest](LengthTest.lean) · [TiltTest](TiltTest.lean) · [BesselTest](BesselTest.lean) |

@@ -18,6 +18,11 @@ import Patterns.TwoIntervals
 import Patterns.AxisRecovery
 import Patterns.AxisTable
 import Patterns.FifthOptimal
+import Patterns.FifthLengths
+import Patterns.FifthLocal
+import Patterns.FifthConstant
+import Patterns.FifthAsymptotic
+import Patterns.FifthWindow
 import Patterns.WeightedThreeRows
 import Patterns.WeightedMixtures
 import Patterns.SwitchStable

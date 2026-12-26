@@ -64,6 +64,8 @@ The [rational enclosure](Patterns/FifthRoot.lean) is $34.40365248857920037<t<34.
 * [`Patterns.Weighted.Fifth.columns_iff`](Patterns/FifthOptimal.lean) determines when each fixed odd column eventually beats its own limit. The length cutoff may depend on the column.
 * [`Patterns.Weighted.Fifth.failure`](Patterns/FifthRoot.lean) excludes weights above $t$ for $K=4,5$. Sufficiency across the entire family through $t$ also uses the [remaining scores and orientations](../two-run/critical-function/01-zeta2.md).
 
+Read on in [Optimal lengths and switch spacing](Fifth.md).
+
 <a name="reduction"></a>
 
 ## The conditional interval reduction
@@ -92,9 +94,11 @@ Prepare Lean 4.28.0 and Mathlib using the [dependency instructions](README.md). 
 
 ~~~sh
 lake build Patterns.AxisRecovery Patterns.AxisTable Patterns.FifthOptimal
+lake build Patterns.FifthLengths Patterns.FifthLocal Patterns.FifthWindow
+lake build Patterns.FifthAsymptotic Patterns.FifthConstant
 lake env lean AxisTest.lean
 lake env lean FifthTest.lean
 python -B -E -S -X utf8 ../two-run/check_index.py
 ~~~
 
-[AxisTest](AxisTest.lean) checks a corner, a singleton, a ray, an incorrect candidate and $P=500$. [FifthTest](FifthTest.lean) checks the endpoint and both sides. After a full build, `lake env lean Audit.lean` prints the axiom dependencies. [CI](../../../.github/workflows/verify.yml) compares every line against an explicit list.
+[AxisTest](AxisTest.lean) checks a corner, a singleton, a ray, an incorrect candidate and $P=500$. [FifthTest](FifthTest.lean) checks the root, minimizing lengths, spacing and the conditional comparison across patterns. After a full build, `lake env lean Audit.lean` prints the axiom dependencies. [CI](../../../.github/workflows/verify.yml) compares every line against an explicit list.

@@ -3,6 +3,7 @@
 import csv
 import re
 from datetime import date
+from fractions import Fraction
 from functools import cache
 from pathlib import Path
 from urllib.parse import unquote
@@ -191,7 +192,11 @@ def check_examples(repo, base):
 
 def check_axis_guides(base):
     """Keep the formulas and linked Lean statements in the bilingual guides in sync."""
-    for path in (base / "Lean" / "Axis", base / "two-run" / "critical-function" / "04-discrete"):
+    for path in (
+        base / "Lean" / "Axis",
+        base / "Lean" / "Fifth",
+        base / "two-run" / "critical-function" / "04-discrete",
+    ):
         def extract(suffix):
             content = path.with_name(path.name + suffix + ".md").read_text(encoding="utf-8")
             formulas = sorted(re.findall(r"\$\$([^$]+)\$\$|\$([^$\n]+)\$", content))
@@ -221,6 +226,32 @@ def check_critical_table(base):
     print(f"{len(rows)} critical-weight brackets matched to Lean.")
 
 
+def check_fifth_table(base):
+    """Match decimal weights and minimizing lengths to the actual Lean statements."""
+    lean = base / "Lean"
+    note = base / "two-run" / "critical-function" / "05-switches.md"
+    row = re.compile(r"^\| (\d+(?:\.\d+)?) \| ([\d,]+) \| 无 \|$", re.MULTILINE)
+    expected = [(Fraction(z), int(n.replace(",", "")))
+                for z, n in row.findall(note.read_text(encoding="utf-8"))]
+    proof = re.compile(r"^theorem (at_35|length_\d+)\b[^\n]*\n? *\(h\w+ : w\.z = (\d+(?:/\d+)?)\)"
+                       r"\s*:\s*winners w = \{(\d+)\}", re.MULTILINE)
+    certified = {}
+    for filename in ("FifthExamples.lean", "FifthLengths.lean"):
+        source = (lean / "Patterns" / filename).read_text(encoding="utf-8")
+        for name, z, n in proof.findall(source):
+            certified[name] = (Fraction(z), int(n))
+    if len(expected) != 5 or sorted(certified.values()) != sorted(expected):
+        raise ValueError("Fifth-score table differs from the Lean singleton theorems")
+    entry = re.compile(r"^\| \$(\d+(?:\.\d+)?)\$ \| ([\d,]+) \| "
+                       r"\[`Patterns\.Weighted\.Fifth\.Steps\.(\w+)`\]", re.MULTILINE)
+    for guide in (lean / "Fifth.md", lean / "Fifth.zh-CN.md"):
+        rows = entry.findall(guide.read_text(encoding="utf-8"))
+        actual = [(Fraction(z), int(n.replace(",", ""))) for z, n, _ in rows]
+        if actual != expected or [certified.get(name) for _, _, name in rows] != expected:
+            raise ValueError(f"Check the minimizing lengths and theorem links in {guide.name}")
+    print(f"{len(expected)} fifth-score minima matched to Lean and both guides.")
+
+
 def main():
     base = Path(__file__).resolve().parents[1]
     repo = base.parents[1]
@@ -233,6 +264,7 @@ def main():
     check_translations(*registers, base / "two-run")
     check_examples(repo, base)
     check_critical_table(base)
+    check_fifth_table(base)
     check_axis_guides(base)
     lean_guides = set(lean.glob("*.md"))
     pages = {index, *lean_guides, *registers, repo / "README.md", repo / "README.zh-CN.md",

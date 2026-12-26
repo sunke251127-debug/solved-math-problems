@@ -1,6 +1,6 @@
 # 两种临界行为与最优长度的取整误差
 
-[第 5 列](05-switches.md) · [第 7 列](02-third.md) · [第 9 列和短串](02-fourth.md) · [相邻差证书](switch34.py) · [运行记录](verification/switch34.txt)
+[第 5 列](05-switches.md) · [第 5 列的 Lean 证明](../../Lean/Fifth.zh-CN.md) · [第 7 列](02-third.md) · [第 9 列和短串](02-fourth.md) · [相邻差证书](switch34.py) · [运行记录](verification/switch34.txt)
 
 ## 1　三个全权重的单列定理
 
