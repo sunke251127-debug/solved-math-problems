@@ -36,6 +36,8 @@ import Patterns.TurningSharp
 import Patterns.LocalApplications
 import Patterns.LocalCount
 import Patterns.LocalDip
+import Patterns.BulkAxis
+import Patterns.BulkWitness
 import Patterns.LongPatternFull
 import Patterns.FiniteAxisPositions
 import Patterns.ScoreTwoOptimal

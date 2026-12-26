@@ -9,6 +9,7 @@ These are AI-assisted research notes. The arguments combine analysis, integer co
 | What to check | Proofs |
 |---|---|
 | When are there at most two intervals? | [Returns and finite tests](../../Lean/LocalAxis.md) · [Density and score cutoffs](../../Lean/Bulk.md) |
+| When can density reach 1? | [Thresholds and witnesses](../../Lean/Barrier.md) · [One tail estimate for finite words](../../Lean/Barrier.md#tail) |
 | Can we test the shape without a prior length bound? | [Two tables and an exact limit](../../Lean/FiniteAxis.md) · [Independent computation](universal_tables.py) |
 | Can scores one and two be omitted? | [Strict comparison, infimum and optimizers](../../Lean/LowScores.md) |
 | How far can the first failure be at score three? | [Exact interval and first length](../../Lean/Third.md) · [Calculator](third_score.py) |

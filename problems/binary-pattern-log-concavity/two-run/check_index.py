@@ -209,6 +209,7 @@ def check_axis_guides(base):
         base / "Lean" / "ThirdOptimal",
         base / "Lean" / "IntegerSearch",
         base / "Lean" / "CriticalOrder",
+        base / "Lean" / "Barrier",
         base / "Lean" / "ShortWords",
         base / "two-run" / "critical-function" / "04-discrete",
     ):
