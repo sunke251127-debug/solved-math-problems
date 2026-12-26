@@ -63,6 +63,11 @@ jobs:
           mapfile -t modules < <(awk '/^import Mathlib\./ {print $2}' Patterns/*.lean | sort -u)
           (( ${#modules[@]} > 0 ))
           lake exe cache get "${modules[@]}"
+          # Build one direction at a time to limit peak memory during kernel checks.
+          for dir in I II III IV
+          do
+            lake build "Patterns.ScoreThreeNear${dir}" "Patterns.ScoreThreeFar${dir}"
+          done
           lake build
 
       - name: Run every Lean test in the guide
@@ -76,8 +81,7 @@ jobs:
 
       - name: Check the exact axiom dependencies
         run: |
-          lake env lean Audit.lean | tee "$RUNNER_TEMP/axioms.txt"
-          python3 check_axioms.py "$RUNNER_TEMP/axioms.txt"
+          python3 check_axioms.py --jobs 3
 
   # Preserve the original status name for pull requests.
   verify:

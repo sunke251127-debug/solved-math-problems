@@ -6,6 +6,7 @@ names and order without starting Lean.
 """
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import difflib
 from pathlib import Path
 import subprocess
@@ -46,10 +47,49 @@ def compare(left, right, source):
         raise ValueError(f"Mismatch in {source}")
 
 
+def groups(source, jobs):
+    """Split only plain #print requests, retaining the exact import in each run."""
+    if jobs < 1:
+        raise ValueError("--jobs must be positive")
+    code = [line for line in source.splitlines() if line.strip() and not line.startswith("--")]
+    if not code or code[0] != "import Patterns" or any(
+            not line.startswith("#print axioms Patterns.") for line in code[1:]):
+        raise ValueError("Parallel audit requires import Patterns and plain #print axioms requests")
+    requests = code[1:]
+    # Interleave expensive neighboring proofs instead of piling them into one job.
+    return [requests[i::jobs] for i in range(min(len(requests), jobs))]
+
+
+def check_group(lines, entries):
+    """Run Lean's original commands and compare every output line, in order."""
+    code = "import Patterns\n" + "".join(f"{line}\n" for line in lines)
+    run = subprocess.run(["lake", "env", "lean", "--stdin"], cwd=HERE, input=code,
+                         stdout=subprocess.PIPE, encoding="utf-8")
+    if run.returncode:
+        sys.stderr.write(run.stdout)
+        raise ValueError(f"Lean failed in group beginning with {lines[0]}")
+    wanted = [entries[line.removeprefix("#print axioms ")] for line in lines]
+    compare(wanted, run.stdout.splitlines(keepends=True), f"Lean output for {lines[0]} ...")
+    return len(lines)
+
+
+def parallel(source, entries, jobs):
+    parts = groups(source, jobs)
+    with ThreadPoolExecutor(max_workers=len(parts)) as pool:
+        tasks = [pool.submit(check_group, part, entries) for part in parts]
+        checked = 0
+        for task in as_completed(tasks):
+            checked += task.result()
+            print(f"{checked}/{len(entries)} declarations checked.", flush=True)
+    if checked != len(entries):
+        raise ValueError("Incomplete parallel audit")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     choose = parser.add_mutually_exclusive_group()
     choose.add_argument("--list-only", action="store_true", help="compare the two declaration lists")
+    choose.add_argument("--jobs", type=int, help="run this many Lean processes in parallel")
     choose.add_argument("log", nargs="?", type=Path, help="saved output of lake env lean Audit.lean")
     options = parser.parse_args()
     entries = expected(HERE / "AxiomProfiles.txt")
@@ -61,6 +101,10 @@ def main():
         print(f"{len(entries)} declarations in the same order. No Lean output checked.")
         return
 
+    if options.jobs is not None:
+        parallel(source, entries, options.jobs)
+        print(f"Exact axiom dependencies verified for {len(entries)} declarations.")
+        return
     if options.log is not None:
         output = options.log.read_text(encoding="utf-8-sig")
     else:

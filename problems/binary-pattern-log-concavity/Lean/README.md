@@ -8,6 +8,7 @@
 | How can we test for two intervals? | [Returns and finite tests](LocalAxis.md) | [恢复点与有限检验](LocalAxis.zh-CN.md) |
 | Is a uniform length cutoff necessary? | [Two finite tables](FiniteAxis.md) | [两张有限表的等价式](FiniteAxis.zh-CN.md) |
 | Can either of the first two scores attain the bound? | [Scores one and two](LowScores.md) | [最低两个得分](LowScores.zh-CN.md) |
+| Which words can fail through score three? | [Exact interval and first failure](Third.md) | [得分至 3 的精确分类](Third.zh-CN.md) |
 | When is eight the shortest failing length? | [Short words](ShortWords.md) | [最短失效串与恢复点](ShortWords.zh-CN.md) |
 | How long can the pattern be at score $k$? | [An explicit cutoff](LongPattern.md) | [显式模式长度界](LongPattern.zh-CN.md) |
 | When does a single finite list give the infimum? | [Bounded scores](ScoreBands.md) | [得分范围与有限表](ScoreBands.zh-CN.md) |
@@ -50,6 +51,10 @@ Run `lake build` in this directory. A Lean file with `import Patterns` can use a
 | [Strict comparison at all lengths and weights](LowScores.md#proof) | [`Patterns.Weighted.SingleScore.strict`](Patterns/SingleScoreStrict.lean) · [`Patterns.Weighted.ScoreTwo.strict`](Patterns/ScoreTwoStrict.lean) · [`Patterns.Weighted.ScoreTwo.score_ge_three`](Patterns/ScoreTwoStrict.lean) |
 | [Removing low scores](LowScores.md#infimum) while preserving the reference | [`Patterns.Weighted.ScoreTwo.lower_iff`](Patterns/ScoreTwoBounds.lean) · [`Patterns.Weighted.ScoreTwo.infimum`](Patterns/ScoreTwoBounds.lean) · [`Patterns.Weighted.ScoreTwo.optimizer_iff`](Patterns/ScoreTwoOptimal.lean) |
 | [Coincident tests and optimizers](LowScores.md#same) for cutoffs two and three at $P=1$ | [`Patterns.Weighted.ScoreTwo.shortest_equal`](Patterns/ScoreTwoCutoffs.lean) · [`Patterns.Weighted.ScoreTwo.shortest_first`](Patterns/ScoreTwoOptimal.lean) · [`Patterns.Weighted.ScoreTwo.shortest_optimizer`](Patterns/ScoreTwoOptimal.lean) |
+| [Validity through score three](Third.md#window) and the test for all scores | [`Patterns.Weighted.ScoreThree.exact_window`](Patterns/ScoreThreeWindow.lean) · [`Patterns.Weighted.ScoreThree.valid_test`](Patterns/ScoreThreeWindow.lean) |
+| [All possible contacts](Third.md#columns) and the sign on each side | [`Patterns.Weighted.ScoreThree.eligible_iff`](Patterns/ScoreThreeClassify.lean) · [`Patterns.Weighted.ScoreThree.Eligible.threshold`](Patterns/ScoreThreeClassify.lean) |
+| [The first failing length](Third.md#length) and its limiting weight | [`Patterns.Weighted.ScoreThree.first_length`](Patterns/ScoreThreeLengths.lean) · [`Patterns.Weighted.ScoreThree.Track.cut_limit`](Patterns/ScoreThreeLimit.lean) · [`Patterns.Weighted.ScoreThree.located`](Patterns/ScoreThreeSamples.lean) |
+| [Reduced interlacing test](Third.md#full) for the full question | [`Patterns.Weighted.ScoreThree.mixed_iff`](Patterns/ScoreThreeReduced.lean) · [`Patterns.Weighted.ScoreThree.reduced_universal`](Patterns/ScoreThreeReduced.lean) |
 | [The first possible failure](ShortWords.md#onset) and its quintic | [`Patterns.Weighted.FiniteAxis.shortest_eight`](Patterns/FiniteAxisFirst.lean) · [`Patterns.Weighted.FiniteAxis.quintic_enclosure`](Patterns/FiniteAxisQuintic.lean) |
 | [Persistent failure through length fifteen](ShortWords.md#kernel), verified by kernel reduction | [`Patterns.Weighted.FiniteAxis.irreversible`](Patterns/FiniteAxisFifteen.lean) · [`Patterns.Weighted.FiniteAxis.before_valid`](Patterns/FiniteAxisFifteen.lean) |
 | [Explicit exclusion](LongPattern.md) for every supported length, weight and orientation | [`Patterns.Weighted.LongPattern.third`](Patterns/LongPatternReference.lean) · [`Patterns.Weighted.LongPattern.optimizer_lt`](Patterns/LongPatternBound.lean) |
@@ -200,6 +205,7 @@ For the [eventual theorem](../two-run/envelope-eventual.md), the starting length
 | Isolated returns, rational probes, split reduction and escaping failures | [LocalAxisTest](LocalAxisTest.lean) |
 | A shared comparison bound, a singleton and ordered returns | [FiniteAxisTest](FiniteAxisTest.lean) |
 | First two scores, the infimum and coincident optimizers | [LowScoresTest](LowScoresTest.lean) |
+| All columns through score three, both endpoints and exact first lengths | [ThirdTest](ThirdTest.lean) |
 | Shortest failing length, its exact root and persistent failures | [ShortWordsTest](ShortWordsTest.lean) |
 | Explicit pattern cutoffs, the endpoint margin and zero neighbors | [LongPatternTest](LongPatternTest.lean) |
 | Even starting score, unbounded cap and two signs at a critical root | [ScoreBandsTest](ScoreBandsTest.lean) |
@@ -227,6 +233,16 @@ done
 python3 check_axioms.py
 ~~~
 
+On machines with limited memory, build the score-three coefficient proofs in pairs before the main build. CI follows this order to avoid running all eight kernel checks at once.
+
+~~~sh
+for dir in I II III IV
+do
+  lake build "Patterns.ScoreThreeNear${dir}" "Patterns.ScoreThreeFar${dir}"
+done
+lake build
+~~~
+
 ### What the audit checks
 
 [InventoryTest.lean](InventoryTest.lean) reads the compiled `Patterns` environment and uses source positions to identify public declarations written with `theorem`, `lemma` or `alias`. It compares those names with [Audit.lean](Audit.lean). This separates authored results from generated projections and equation lemmas. Run `lake env lean InventoryTest.lean` after the build to check coverage.
@@ -235,6 +251,7 @@ python3 check_axioms.py
 
 * `python3 check_axioms.py --list-only` checks the two name lists without compiling Lean.
 * `python3 check_axioms.py` runs the full audit after the build.
+* `python3 check_axioms.py --jobs 3` runs the same requests in three Lean processes, as in CI. It checks the full source order before splitting and compares every output line in each group. Use the single process on machines with less memory.
 * `python3 check_axioms.py path/to/axioms.txt` verifies saved output from `lake env lean Audit.lean`.
 
 When adding a theorem, include its `#print axioms` request and inspect the exact dependencies before adding a profile. Put examples in a file ending in `Test.lean` and link it in the [test guide](#independent-tests).
