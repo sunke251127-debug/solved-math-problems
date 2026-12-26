@@ -4,6 +4,8 @@
 
 [Two intervals and critical roots](Axis.md) · [双区间定理形式化导读](Axis.zh-CN.md) · [Focused checks](Axis.md#check)
 
+[Score-five switches](Fifth.md) · [第 5 列切换](Fifth.zh-CN.md) · [Second order](Second.md) · [二阶项与端点](Second.zh-CN.md)
+
 [Attribution by theorem](../../../CONTRIBUTIONS.md) · [中文贡献表](../../../CONTRIBUTIONS.zh-CN.md)
 
 The project name Ronova refers to the cutoff theorem below. The audit checks logical dependencies of these declarations. Ordinary strictness, the fixed-column Fibonacci term, Liu's diagonal sufficiency, the shifted integer convolution bounds and classical Turán recurrences all have earlier sources or direct derivations. The Lean development gives separate proofs. See the [prior-work comparison](../two-run/convolution-prior.md), including the distinction between the elementary proof and Lorentzian operators.
@@ -18,6 +20,7 @@ Run `lake build` in this directory. A Lean file with `import Patterns` can use a
 | --- | --- |
 | Validity for literal word counts, closedness and the sharp long-word obstruction at every positive $P,K$ | [`Patterns.Weighted.Axis.valid_iff`](Patterns/AxisWords.lean) · [`Patterns.Weighted.Axis.valid_closed`](Patterns/AxisClosed.lean) · [`Patterns.Weighted.Axis.endpoint`](Patterns/AxisFailure.lean) |
 | Least odd first-correction root, neighbor criterion and 25 exact brackets | [`Patterns.Weighted.Axis.sole_iff`](Patterns/AxisMinimum.lean) · [`Patterns.Weighted.Axis.IntegerTest.table_correct`](Patterns/AxisTable.lean) |
+| [Second order at a critical root](Second.md) for four orientations, 256 signs and 26 strict upper bounds | [`Patterns.Weighted.Second.gap_error`](Patterns/SecondGap.lean) · [`Patterns.Weighted.Second.Bounds.certify`](Patterns/SecondCertificate.lean) · [`Patterns.Weighted.Second.strict_endpoint`](Patterns/SecondEndpoints.lean) |
 | Score five of $10$ with $1000$, $1100$ or $1110$. All finite lengths at the root and all fixed odd scores eventually | [`Patterns.Weighted.Fifth.tail_iff`](Patterns/FifthEndpoint.lean) · [`Patterns.Weighted.Fifth.columns_iff`](Patterns/FifthOptimal.lean) |
 | [Minimizing lengths at score five](Fifth.md) for all weights, all ties and all five examples | [`Patterns.Weighted.Fifth.Steps.rounding`](Patterns/FifthReal.lean) · [`Patterns.Weighted.Fifth.Steps.tie`](Patterns/FifthWinners.lean) · [`Patterns.Weighted.Fifth.Steps.length_1039011070`](Patterns/FifthLengths.lean) |
 | Nondifferentiability at every switch, rate of escape and asymptotic spacing | [`Patterns.Weighted.Fifth.Steps.corner`](Patterns/FifthCorner.lean) · [`Patterns.Weighted.Fifth.Steps.integer_speed`](Patterns/FifthSpacing.lean) · [`Patterns.Weighted.Fifth.Steps.spacing`](Patterns/FifthSpacing.lean) |
@@ -49,6 +52,8 @@ import Patterns
 
 #check Patterns.Weighted.Axis.endpoint
 #check Patterns.Weighted.Axis.IntegerTest.certify
+#check Patterns.Weighted.Second.gap_error
+#check Patterns.Weighted.Second.strict_endpoint
 #check Patterns.Weighted.Fifth.tail_iff
 #check Patterns.Weighted.Axis.Contacts.two_intervals
 #check Patterns.Weighted.Threshold.third_endpoint
@@ -120,6 +125,7 @@ For the [eventual theorem](../two-run/envelope-eventual.md), the starting length
 | Nested patterns, shifts in length and score | [NestedTest](NestedTest.lean) · [DimerTest](DimerTest.lean) |
 | [Full-support backward ratios](../two-run/johnson.md) via the local inequality and a finite proof of conditional monotonicity, including the sharp Poisson example | [JohnsonTest](JohnsonTest.lean) |
 | Literal support, a derivative at a corner, a singleton, a ray and integer certificates through $P=500$ | [AxisTest](AxisTest.lean) |
+| Four orientations, valid and invalid sign certificates, and strict endpoint bounds | [SecondTest](SecondTest.lean) |
 | The fifth score, exact switches, optimal lengths, spacing and the conditional cross-pattern result | [FifthTest](FifthTest.lean) |
 | Two simultaneous gaps and an infinite family with no common safe right neighborhood | [TwoIntervalsTest](TwoIntervalsTest.lean) |
 | Convolution and sums of scores | [ConvolutionTest](ConvolutionTest.lean) · [LocalConvolutionTest](LocalConvolutionTest.lean) · [DownwardTest](DownwardTest.lean) · [ParityTest](ParityTest.lean) |
@@ -127,10 +133,11 @@ For the [eventual theorem](../two-run/envelope-eventual.md), the starting length
 
 ## Reproduce the checks
 
-The [toolchain](lean-toolchain) and [manifest](lake-manifest.json) pin Lean and Mathlib to 4.28.0. Run the following in Bash from this directory with elan installed. The first command fetches compiled dependencies for the Mathlib imports used in the project.
+The [toolchain](lean-toolchain) and [manifest](lake-manifest.json) pin Lean and Mathlib to 4.28.0. Run the following in Bash from this directory with elan installed. The Python command checks the 256 second-order signs before the build. The cache command fetches compiled dependencies for the Mathlib imports used here.
 
 ~~~sh
 set -e
+python3 check_second.py
 lake exe cache get $(awk '/^import Mathlib\./ {print $2}' Patterns/*.lean | sort -u)
 lake build
 for test in *Test.lean

@@ -6,7 +6,7 @@ The [minimum-length-three result](../envelope-endpoint.md) has a cutoff at $4.41
 
 These are AI-assisted research notes. The arguments combine analysis, integer computations and outward-rounded interval certificates. Most detailed proofs are in Chinese. They have not been independently peer reviewed. Lean proves [closedness, the long-word obstruction, all 25 odd-root brackets and the score-five endpoint](../../Lean/Axis.md). The [interval reduction](../../Lean/Axis.md#reduction) is conditional on analytic inputs supplied separately. The earlier 77-entry literature review does not cover this extension. We make no priority claim. Ronova is a project name.
 
-[Discrete proof of the neighboring-score test](04-discrete.md) · [Optimal lengths and switch spacing](../../Lean/Fifth.md) · [Run the Lean checks](../../Lean/Axis.md#check) · [中文形式化导读](../../Lean/Axis.zh-CN.md)
+[Discrete proof of the neighboring-score test](04-discrete.md) · [Optimal lengths and switch spacing](../../Lean/Fifth.md) · [Second-order signs and strict bounds](../../Lean/Second.md) · [Run the Lean checks](../../Lean/Axis.md#check) · [中文形式化导读](../../Lean/Axis.zh-CN.md)
 
 ## The simultaneous cutoff
 

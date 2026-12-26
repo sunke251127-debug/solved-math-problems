@@ -106,9 +106,12 @@ private theorem word_ratio (k n : ℕ) (hk : 1 ≤ k) (hn : 1 ≤ n) (hi : 0 < w
 def bend (k : ℕ) : ℝ :=
   wordDeficit w (k-1) + wordDeficit w (k+1) - (wordDeficit w k + wordDeficit w k)
 
-theorem gap_first (k : ℕ) (hk : 1 ≤ k) :
-    Tendsto (fun n : ℕ => (n:ℝ)*(w.gap false n k - column w.model (w.correction false) k))
-      atTop (𝓝 (((k:ℝ)+1 - column w.model (w.correction false) k) * bend w k)) := by
+/-- The difference from the column limit is an exact multiple of
+the deviation of the normalized product from one. -/
+theorem gap_scaled (k n : ℕ) (hk : 1 ≤ k) (hn : 1 ≤ n) (hi : 0 < w.words n k) :
+    let g := column w.model (w.correction false) k
+    w.gap false n k - g = ((k:ℝ)+1-g) *
+      (1 - scaled w n (k-1)*scaled w n (k+1)/(scaled w n k*scaled w n k)) := by
   have h := ((words_near w (k-1)).mul (words_near w (k+1))).div
     ((words_near w k).mul (words_near w k))
   have eq : column w.model (w.correction false) k = ((k:ℝ)+1)*(1-constant w k) := by
@@ -117,12 +120,19 @@ theorem gap_first (k : ℕ) (hk : 1 ≤ k) :
       (h.1.const_mul (constant w k))).const_mul ((k:ℝ)+1)
     rw [mul_one] at ha
     apply ha.congr'
-    filter_upwards [eventually_ge_atTop 1,w.supported_eventually k] with n hn hi
-    simp only [Family.gap,Bool.false_eq_true,if_false,word_ratio w k n hk hn hi]
-  rw [eq]
-  apply (h.2.const_mul ((k:ℝ)+1-((k:ℝ)+1)*(1-constant w k))).congr'
+    filter_upwards [eventually_ge_atTop 1,w.supported_eventually k] with m hm hm'
+    simp only [Family.gap,Bool.false_eq_true,if_false,word_ratio w k m hk hm hm']
+  simp only [eq,Family.gap,Bool.false_eq_true,if_false,word_ratio w k n hk hn hi]
+  ring
+
+theorem gap_first (k : ℕ) (hk : 1 ≤ k) :
+    Tendsto (fun n : ℕ => (n:ℝ)*(w.gap false n k - column w.model (w.correction false) k))
+      atTop (𝓝 (((k:ℝ)+1 - column w.model (w.correction false) k) * bend w k)) := by
+  have h := ((words_near w (k-1)).mul (words_near w (k+1))).div
+    ((words_near w k).mul (words_near w k))
+  apply (h.2.const_mul ((k:ℝ)+1-column w.model (w.correction false) k)).congr'
   filter_upwards [eventually_ge_atTop 1,w.supported_eventually k] with n hn hi
-  simp only [Family.gap,Bool.false_eq_true,if_false,word_ratio w k n hk hn hi]
+  rw [gap_scaled w k n hk hn hi]
   ring
 
 end Patterns.Weighted.Eventual

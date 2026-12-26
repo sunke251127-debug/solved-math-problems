@@ -23,6 +23,7 @@ import Patterns.FifthLocal
 import Patterns.FifthConstant
 import Patterns.FifthAsymptotic
 import Patterns.FifthWindow
+import Patterns.SecondEndpoints
 import Patterns.WeightedThreeRows
 import Patterns.WeightedMixtures
 import Patterns.SwitchStable

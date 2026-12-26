@@ -30,6 +30,7 @@ jobs:
           python3 ../verify.py
           python3 ../two-run/check_proof.py
           python3 ../two-run/check_extensions.py
+          python3 check_second.py
 
       - name: Install elan
         working-directory: ${{ runner.temp }}
@@ -90,6 +91,7 @@ jobs:
           lake env lean TwoIntervalsTest.lean
           lake env lean AxisTest.lean
           lake env lean FifthTest.lean
+          lake env lean SecondTest.lean
 
       - name: Check the exact axiom dependencies
         run: |
@@ -1021,6 +1023,33 @@ jobs:
             standard Weighted.Axis.split_iff Weighted.Axis.Contacts.contains Weighted.Axis.Contacts.unit
             standard Weighted.Axis.Contacts.segment_closed Weighted.Axis.Contacts.segment_initial
             standard Weighted.Axis.Contacts.factor Weighted.Axis.Contacts.single Weighted.Axis.Contacts.clip
-            standard Weighted.Axis.Contacts.unbounded Weighted.Axis.Contacts.two_intervals
+            standard Weighted.Axis.Contacts.unbounded Weighted.Axis.Contacts.two_intervals Weighted.Axis.model_eq
+            standard Weighted.Axis.words_eq Weighted.Axis.gap_eq Weighted.Second.Expands.second
+            standard Weighted.Second.Expands.first Weighted.Second.Expands.leading Weighted.Second.Expands.error
+            standard Weighted.Second.Expands.congr Weighted.Second.Expands.const Weighted.Second.Expands.linear
+            standard Weighted.Second.Expands.add Weighted.Second.Expands.smul Weighted.Second.Expands.div_const
+            standard Weighted.Second.Expands.mul Weighted.Second.Expands.div Weighted.Second.pairs_step
+            standard Weighted.Second.CountExpansion.translate Weighted.Second.CountExpansion.add
+            standard Weighted.Second.CountExpansion.smul Weighted.Second.CountExpansion.monomers
+            standard Weighted.Second.shift Weighted.Second.row_expansion Weighted.Second.normalize
+            standard Weighted.Second.words Weighted.Second.neighbors Weighted.Second.gap_expansion
+            standard Weighted.Second.gap_second Weighted.Second.gap_error Weighted.Second.zero_bend
+            standard Weighted.Second.critical_limit Weighted.Second.critical_error Weighted.Second.critical_side
+            standard Weighted.Second.excludes Weighted.Second.maximum Weighted.Second.maximum_lt
+            standard Weighted.Second.Bounds.run_cast Weighted.Second.Bounds.totals_cast
+            standard Weighted.Second.Bounds.advance_order Weighted.Second.Bounds.run_order
+            standard Weighted.Second.Bounds.totals_order Weighted.Second.Bounds.interval
+            standard Weighted.Second.Bounds.update Weighted.Second.Bounds.registers_eq
+            standard Weighted.Second.Bounds.positive_mass Weighted.Second.Bounds.log_down
+            standard Weighted.Second.Bounds.register_log Weighted.Second.Bounds.correct
+            standard Weighted.Second.Bounds.sign Weighted.Second.Bounds.locate Weighted.Second.Bounds.certify
+            standard Weighted.Second.Bounds.root_sign
+            without_choice Weighted.Second.Bounds.small_check
+            standard Weighted.Second.Bounds.small_sign
+            without_choice Weighted.Second.Bounds.two_check
+            only_propext Weighted.Second.Bounds.three_checks
+            standard Weighted.Second.Bounds.two_sign Weighted.Second.Bounds.three_sign
+            standard Weighted.Second.negative_sign Weighted.Second.positive_sign Weighted.Second.strict_endpoint
+            standard Weighted.Second.above_endpoint Weighted.Eventual.shift_step Weighted.Eventual.gap_scaled
           } > "$RUNNER_TEMP/expected-axioms.txt"
           diff -u "$RUNNER_TEMP/expected-axioms.txt" "$RUNNER_TEMP/axioms.txt"

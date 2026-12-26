@@ -195,6 +195,7 @@ def check_axis_guides(base):
     for path in (
         base / "Lean" / "Axis",
         base / "Lean" / "Fifth",
+        base / "Lean" / "Second",
         base / "two-run" / "critical-function" / "04-discrete",
     ):
         def extract(suffix):
