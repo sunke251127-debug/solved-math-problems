@@ -58,10 +58,12 @@ theorem slope_charge (hp : 0 < p) (hp' : p ≤ 74) (hx : 0 < x) (h : x < 1)
     have h0 : 7/(8*y) ≤ 1/y-geom (x^p) := by
       field_simp
       linarith only [hb,mul_le_mul_of_nonneg_right hu hy'.le]
-    linarith only [hm,mul_le_mul_of_nonneg_left h0 (Nat.cast_nonneg p)]
+    rw [hm]
+    convert mul_le_mul_of_nonneg_left h0 (Nat.cast_nonneg p) using 1 <;> ring
   apply le_trans _ (mean_square hp hx h he he')
   have hn := sub_pos.mpr he'
-  linarith only [mul_le_mul_of_nonneg_left ht
-    (show 0 ≤ (1+e)^2*(1-e)*p by positivity)]
+  convert mul_le_mul_of_nonneg_left ht
+    (show 0 ≤ (1+e)^2*(1-e)*p by positivity) using 1
+  ring
 
 end Patterns.Density.Peak

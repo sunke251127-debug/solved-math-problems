@@ -48,7 +48,9 @@ theorem absorbY {m : ℝ} (hy : 12 ≤ y) (hA : 0 < A) (hm : 0 ≤ m) :
       4*m*1.000003/(12*A^2)*(y-A)^2 := by
   have ht := div_le_div_of_nonneg_left (sq_nonneg (y-A)) (by positivity)
     (mul_le_mul_of_nonneg_right hy (sq_nonneg A))
-  linarith only [mul_le_mul_of_nonneg_left ht (show (0:ℝ) ≤ 4*m*1.000003 by positivity)]
+  convert mul_le_mul_of_nonneg_left ht
+    (show (0:ℝ) ≤ 4*m*1.000003 by positivity) using 1
+  ring
 
 theorem absorbA {m : ℝ} (ha : 0 < a) (hu : a ≤ 2) (hB : 0 < B)
     (hc : 1.05 ≤ coefA N m B) :
@@ -59,6 +61,7 @@ theorem absorbA {m : ℝ} (ha : 0 < a) (hu : a ≤ 2) (hB : 0 < B)
     exact (show (0:ℝ) ≤ 1.05*(2*B^2) by positivity).trans hc
   have ht := div_le_div_of_nonneg_left (sq_nonneg (a-B)) (by positivity)
     (mul_le_mul_of_nonneg_right hu (sq_nonneg B))
-  linarith only [mul_le_mul_of_nonneg_left ht hi]
+  convert mul_le_mul_of_nonneg_left ht hi using 1
+  ring
 
 end Patterns.Density.Peak

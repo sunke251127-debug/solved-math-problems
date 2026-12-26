@@ -39,8 +39,12 @@ theorem tail_support {A B : ℝ} (hy : 0 < y) (ha : 0 < a) (hA : 0 < A) (hB : 0 
     tailGap A B + tailY A B*(y-A) + tailA A B*(a-B) -
       4*((y-A)^2/(y*A^2)+(a-B)^2/(a*B^2)) ≤ tailGap y a := by
   unfold tailGap tailY tailA
-  linarith only [perspective ha hB (y-2) (A-2),perspective hy hA (a-2) (B-2),
-    reciprocal hy hA,reciprocal ha hB]
+  have h1 := perspective ha hB (y-2) (A-2)
+  have h2 := perspective hy hA (a-2) (B-2)
+  have h3 := reciprocal hy hA
+  have h4 := reciprocal ha hB
+  simp only [div_eq_mul_inv] at h1 h2 h3 h4 ⊢
+  linarith only [h1,h2,h3,h4]
 
 def baseY (s A B : ℝ) := -B^2/A^2-4*B/A^3+(2/B-2*B/A^2)*s-1+4/A^2
 def baseA (s A B : ℝ) := -2/B^2+2+2*B/A+2/A^2+2*s*(1/A-A/B^2)
@@ -48,8 +52,10 @@ def cross (s A B : ℝ) := 2*s/B^2+4/A^3+2*s/A^2
 
 private lemma mixed (hy : 12 ≤ y) (ha : 0 < a) (hb : 0 < b) :
     y/b - y*(a-b)/b^2 + 12*((a-b)^2/(a*b^2)) ≤ y/a := by
-  linarith only [congrArg (fun u => y*u) (reciprocal ha hb),
-    mul_le_mul_of_nonneg_right hy (show 0 ≤ (a-b)^2/(a*b^2) by positivity)]
+  have h1 := congrArg (fun u => y*u) (reciprocal ha hb)
+  have h2 := mul_le_mul_of_nonneg_right hy (show 0 ≤ (a-b)^2/(a*b^2) by positivity)
+  simp only [div_eq_mul_inv] at h1 h2 ⊢
+  linarith only [h1,h2]
 
 theorem base_support {A B s : ℝ} (hy : 12 ≤ y) (ha : 0 < a) (hA : 0 < A)
     (hB : 0 < B) (hs : 0 ≤ s) :
@@ -58,9 +64,13 @@ theorem base_support {A B s : ℝ} (hy : 12 ≤ y) (ha : 0 < a) (hA : 0 < A)
       cross s A B*(y-A)*(a-B) ≤ baseGap s y a := by
   have hi : 0 < y := by linarith
   unfold baseGap baseY baseA cross
-  linarith only [perspective hi hA a B,reciprocal hi hA,reciprocal ha hB,
-    mul_le_mul_of_nonneg_left (mixed hy ha hB) hs,
-    mul_le_mul_of_nonneg_left (inverse_linear hi hA) (mul_nonneg ha.le hs),
-    mul_le_mul_of_nonneg_left (inverse_square hi hA) ha.le]
+  have h1 := perspective hi hA a B
+  have h2 := reciprocal hi hA
+  have h3 := reciprocal ha hB
+  have h4 := mul_le_mul_of_nonneg_left (mixed hy ha hB) hs
+  have h5 := mul_le_mul_of_nonneg_left (inverse_linear hi hA) (mul_nonneg ha.le hs)
+  have h6 := mul_le_mul_of_nonneg_left (inverse_square hi hA) ha.le
+  simp only [div_eq_mul_inv] at h1 h2 h3 h4 h5 h6 ⊢
+  linarith only [h1,h2,h3,h4,h5,h6]
 
 end Patterns.Density.Peak

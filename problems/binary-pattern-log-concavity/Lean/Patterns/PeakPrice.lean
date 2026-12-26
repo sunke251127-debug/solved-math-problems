@@ -37,7 +37,7 @@ private lemma size (hp : 37 ≤ p) (hx : 0 < x) (h : x < 1) (hz : 0 < z)
   have he : (p:ℝ)^2*a*(1-x^p)^2 = z*(y*(y-a)^2*x^(p-2)) := by
     conv_rhs => rw [ht,price,factor]
     rw [show x^2/x^p = 1/x^(p-2) by rw [hw]; field_simp]
-    field_simp <;> ring
+    field_simp
   rw [he]
   apply mul_le_mul_of_nonneg_left _ hz.le
   apply mul_le_mul_of_nonneg_right _ (by positivity)
