@@ -196,6 +196,8 @@ def check_axis_guides(base):
         base / "Lean" / "Axis",
         base / "Lean" / "Fifth",
         base / "Lean" / "Second",
+        base / "Lean" / "Joint",
+        base / "Lean" / "Contacts",
         base / "two-run" / "critical-function" / "04-discrete",
     ):
         def extract(suffix):

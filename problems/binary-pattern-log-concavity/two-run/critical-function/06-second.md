@@ -2,7 +2,7 @@
 
 2026-12-19 · [一阶临界根](04-critical.md) · [小列证书](smallsecond.py) · [导数证书](monotone.py) · [分界求值](second.py)
 
-**Lean 验证范围。** [四方向的二阶展开](../../Lean/Second.zh-CN.md#formula)从原始计数给出第 2 节公式，余项为 $O(n^{-3})$。[内核整数核验](../../Lean/Second.zh-CN.md#signs)覆盖 $j\le31$ 的 240 组、$P=2$ 时从 33 到 59 的 14 个奇数列，以及 $P=3$ 的 689、691 两列。另可用[按双格数分组的整数和](../../Lean/check_second.py)复算。全参数唯一变号和第 6 节的指数渐近仍用下文的解析估计。
+**Lean 验证范围。** [四方向的二阶展开](../../Lean/Second.zh-CN.md#formula)从原始计数给出第 2 节公式，余项为 $O(n^{-3})$。[内核整数核验](../../Lean/Second.zh-CN.md#signs)覆盖 $j\le31$ 的 240 组、$P=2$ 时从 33 到 59 的 14 个奇数列，以及 $P=3$ 的 689、691 两列。另可用[按双格数分组的整数和](../../Lean/check_second.py)复算。负号还给出[26 组截断的最短反例稳定性](../../Lean/Joint.zh-CN.md#first)。全参数唯一变号和第 6 节的指数渐近仍用下文的解析估计。
 
 ## 1　定理
 

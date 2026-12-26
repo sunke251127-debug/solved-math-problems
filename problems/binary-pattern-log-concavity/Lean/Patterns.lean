@@ -23,7 +23,11 @@ import Patterns.FifthLocal
 import Patterns.FifthConstant
 import Patterns.FifthAsymptotic
 import Patterns.FifthWindow
-import Patterns.SecondEndpoints
+import Patterns.JointExamples
+import Patterns.ContactMinimal
+import Patterns.ContactNearby
+import Patterns.ContactField
+import Patterns.ContactSwitch
 import Patterns.WeightedThreeRows
 import Patterns.WeightedMixtures
 import Patterns.SwitchStable

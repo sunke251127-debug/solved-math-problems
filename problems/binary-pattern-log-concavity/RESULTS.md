@@ -4,6 +4,8 @@
 
 **第一次阅读**　[用路径图和子集复算一个串](matchings.zh-CN.md) · [English walkthrough](matchings.md) · [双向编码测试](verify_matchings.py) · [从游程求和到有限锐界](main-theorem.md#all-cutoffs)
 
+**直接查结论**　[双区间与临界根](#critical) · [有限取等与切换](#finite-contacts) · [按参数找证明](#ranges) · [与 Lean 对照](#coverage) · [原题与其他模式](#按问题查找) · [复现与审计](#verify)
+
 在末位为 1 的二进制串中，按连续模式的总命中数计分，允许重叠。对计数行 $b$ 的正列 $k\ge1$，写
 
 $$
@@ -27,6 +29,10 @@ $$
 
 ## 核心定理
 
+<a name="critical"></a>
+
+### 双区间与临界根
+
 **[全参数双区间定理](two-run/critical-function/25-axis.md)**　对任意正整数 $P,K$，四方向全部合法整数参数和串长下，$\Gamma_{P,K}(z)=D_K(z/P^2)$ 的成立集至多由两个闭区间组成，计入孤立点和射线。两段可达。证明把较小起点的约束写成一个闭初段与实际 $p\ge55$ 子族成立集的交。最后的 $p=4$ 短串分别用[双格数递推](two-run/critical-function/25-edge.md)和[半圆积分](two-run/critical-function/25-four.md)处理。无穷次最优值切换恰在有限长串根 $W$ 属于成立集且没有有限中心在该处严格下穿时发生。全参数结论仍依赖解析证明和区间证书。见[Lean 已验证的范围](Lean/Axis.zh-CN.md)。
 
 **从原始计数到双区间归约。** [`Patterns.Weighted.Axis.valid_iff`](Lean/Patterns/AxisWords.lean)与[`Patterns.Weighted.Axis.valid_closed`](Lean/Patterns/AxisClosed.lean)证明逐一比较有限中心的等价性和成立集的闭性。[`Patterns.Weighted.Axis.endpoint`](Lean/Patterns/AxisFailure.lean)证明当首个保留奇数列 $j>P$ 时，所有超过长串根的权重均失效。对剩余 $2\le P\le24$，[`Patterns.Weighted.Axis.Contacts.factor`](Lean/Patterns/AxisRecovery.lean)和[`Patterns.Weighted.Axis.Contacts.two_intervals`](Lean/Patterns/AxisRecovery.lean)在[三组明确的外部输入](Lean/Axis.zh-CN.md#reduction)下给出交集公式和区间数上界。
@@ -35,11 +41,36 @@ $$
 
 **[一阶临界根处的二阶项](Lean/Second.zh-CN.md)**　[`Patterns.Weighted.Second.gap_error`](Lean/Patterns/SecondGap.lean)从四方向原始计数给出任意固定模式、分数 $k\ge1$ 与权重 $z\ge0$ 的二阶公式，余项为 $O(n^{-3})$。[`Patterns.Weighted.Second.Bounds.certify`](Lean/Patterns/SecondCertificate.lean)用整数矩递推核验[256 组符号](Lean/Second.zh-CN.md#signs)。对 $P=1,\ 10\le K\le31$，$P=2,\ K=58,59$ 和 $P=3,\ K=690,691$，[`Patterns.Weighted.Second.strict_endpoint`](Lean/Patterns/SecondEndpoints.lean)无条件证明 $1\le\max E<W$。正号只给出该列长串的严格性。全参数的[二阶唯一变号](two-run/critical-function/06-second.md)另用解析论证和区间证书。
 
+<a name="finite-contacts"></a>
+
+### 有限取等与最优串长
+
+**[最短反例与最优值公式](Lean/Joint.zh-CN.md)**　对任意正整数 $P,K$，在 $z\ge1$ 时，[`Patterns.Weighted.Joint.active_iff`](Lean/Patterns/JointActive.lean)刻画所有极限等于参照的固定列。在任意有限一阶根 $W$ 的右侧，[`Patterns.Weighted.Joint.root_dichotomy`](Lean/Patterns/JointFirst.lean)证明最短反例可取固定中心，或所有反例长度趋于无穷。上述 26 组负号参数均属[第一种](Lean/Patterns/JointExamples.lean)。给定有限列覆盖和有限接触点的非零右导数，[`Patterns.Weighted.Joint.infinite_iff`](Lean/Patterns/JointSwitch.lean)把无穷多有理分支的必要性等价地化为 $W\in E$ 且没有严格下穿的有限取等。一般参数下这两项输入见[全轴归约](two-run/critical-function/03-all-axis.md)和[取等分类](two-run/critical-function/25-axis.md)。
+
+**[有限取等的次数和位置](Lean/Contacts.zh-CN.md)**　任意正整数 $P,K$ 下，[每个得分 $k$ 的固定中心至多有 $3(k+1)$ 个非负取等权重](Lean/Patterns/ContactCount.lean)，均为大于 1 的代数数。若 $p\ge2$，[代数次数严格小于串长](Lean/Patterns/ContactMinimal.lean)。[`Patterns.Weighted.Joint.recurrent_boundary`](Lean/Patterns/ContactNearby.lean)只需某个有界的模式和分数范围能给出任意近的反例，就能推出有效边界点为代数数。给定有效性或有限最优性，[有理权重给出有理最优值](Lean/Patterns/ContactField.lean)。这些论证不依赖外部区间证书。
+
+**取等中心的定位。** 对 $2\le P\le24$，[`Patterns.Weighted.Joint.contact.location`](Lean/Patterns/ContactLocation.lean)在接触与恢复假设下排除中等长度的额外模式取等。除可能的换支点外，实际 $p<55$ 的有效取等必在最右端。结合[长模式接触与覆盖假设](Lean/Contacts.zh-CN.md#location)，[`Patterns.Weighted.Joint.short_switch`](Lean/Patterns/ContactSwitch.lean)给出短模式的切换判据。
+
 **四位额外模式的第 5 列。** [`Patterns.Weighted.Fifth.tail_iff`](Lean/Patterns/FifthEndpoint.lean)证明方向 IV 三种拆分在 $0\le z\le34.40365248857920037\ldots$ 直至七次根本身，每个有限正中心都严格高于该列极限。超过根后，所有充分长串都严格失效。[`Patterns.Weighted.Fifth.columns_iff`](Lean/Patterns/FifthOptimal.lean)给出每一固定奇数列最终严格成立的充要条件。其余列及方向的统一充分性仍需[四位起点证明](two-run/critical-function/01-zeta2.md)。
 
 **[第 5 列怎样切换最优串长](Lean/Fifth.zh-CN.md)**　对上述三种拆分，超过正根后，[`Patterns.Weighted.Fifth.Steps.rounding`](Lean/Patterns/FifthReal.lean)从唯一正实根给出所有最优串长。每个 $n\ge24$ 都在开区间上独自最优。切换点恰有相邻两种长度并列，且[`Patterns.Weighted.Fifth.Steps.corner`](Lean/Patterns/FifthCorner.lean)证明列最优值不可微。[`Patterns.Weighted.Fifth.Steps.spacing`](Lean/Patterns/FifthSpacing.lean)证明 $n^2(z_n-z_{n+1})\to c$，其中 $531.37186119469<c<531.37186119470$。在 $z=35$ 时，[首次低于列极限](Lean/Patterns/FifthLengths.lean)在串长 461，[唯一最小值](Lean/Patterns/FifthExamples.lean)在 913。[跨模式最优性](two-run/critical-function/05-switches.md)还须排除其他列。
 
+<a name="ranges"></a>
+
+### 按参数查找双区间证明
+
 **[一般临界函数](two-run/critical-function/README.zh-CN.md)** 令 $p=a+b-2\ge P\ge1$。最短额外模式长度为 $P+2$。四个方向中，全部截断同时符合固定列极限公式，当且仅当 $0\le z\le\zeta_{\rm env}(P)$。[完整分段及证明](two-run/critical-function/03-window-full.md)给出 $P=2$ 的端点 $34.40365248857920037\ldots$、$P=4$ 到 $5$ 的下降以及从 $P=381289$ 起永久决定端点的第 114 列。[计算器](two-run/critical-function/zeta_value.py)同时输出固定起点、所有更大起点和[逐列严格性](two-run/critical-function/03-column.md)三种端点。前两种都含端点。第三种在 $P=1,2$ 时含端点，在 $P\ge3$ 时不含。
+
+| 需要核对的范围 | 阅读入口 |
+|---|---|
+| 对每个 $P,K$ 先确定适用分区 | [总证明第 2 节](two-run/critical-function/25-axis.md) · [分区总览](two-run/critical-function/07-overview.md) |
+| $P=1$ 或小参数表中的例子 | [三位起点](two-run/critical-function/15-axis.md) · [711 对参数表](two-run/critical-function/07-small.md) |
+| $2\le P\le24$ 的剩余情形 | [接触与恢复](two-run/critical-function/25-axis.md) · [Lean 条件归约](Lean/Axis.zh-CN.md#reduction) |
+| $25\le P\le54$ 或 $P\ge55$ | [中间起点](two-run/critical-function/22-axis.md) · [较大起点](two-run/critical-function/16-axis.md) |
+| $2\le P\le54$ 且 $K\ge10^{18}$ | [统一大截断证明](two-run/critical-function/13-axis.md) |
+
+<details>
+<summary>展开各分区的条件、先前归约与计算证书</summary>
 
 **[所有 $P\ge55$ 的双区间定理](two-run/critical-function/16-axis.md)** 对 $88\le K\le277$，用[整数分界表](two-run/critical-function/two_curve_cuts.txt)的 $B(K)$ 分类。$55\le P<B(K)$ 时恰为 $[0,W]$，$P\ge B(K)$ 时恰为 $[0,U]\cup[V,W]$，两段都有正长度。后者只有 $U,V$ 有有限取等。无穷多次切换等价于 $W$ 有限。[较小起点](two-run/critical-function/16-offset.md)保留原参照，对 $p\ge55$ 的子族也给出分界。证明含[多项式逼近](two-run/critical-function/16-model.md)和[区间核验](two-run/critical-function/verification/two_saddle.txt)，未在 Lean 中形式化。
 
@@ -78,6 +109,12 @@ $$
 **[全权重下的单个截断](two-run/critical-function/03-phase.md)** 对任意 $P\ge1$ 和[充分大的 $K$](two-run/critical-function/03-return-fixed.md)，等式成立的权重集合至多有两段。当 $P,K$ 同时充分大时，若下确界能取到，有限位置只可能来自方向 I 第 $K$ 列，或方向 IV 最短模式的第一保留奇数列。允许无穷次最优串长切换的[最大截断](two-run/critical-function/03-return-integer.md)满足 $K_{\rm sw}(P)\sim\exp(2P+6)/4$。上述极值位置及切换渐近式尚无统一数值起点。另有[明确起点版](two-run/critical-function/03-effective.md)，研究对给定分数以后的所有截断同时有效的首端点。
 
 以上两项为 AI 辅助研究稿，以解析推导和计算证书为依据，未作优先权认定，未纳入上方 77 项复核或 Lean 审计。[计算范围](two-run/critical-function/README.zh-CN.md#复核方式) · [切换复核](two-run/critical-function/03-phase-checks.md) · [常规检查](two-run/critical-function/check_quick.py)
+
+</details>
+
+<a name="coverage"></a>
+
+### 全轴最优值、整行性质和 Lean 验证范围
 
 **[跨模式长度的最佳常数与精确端点](two-run/envelope-endpoint.md)** 同时优化四种方向、模式长度、串长和保留列。令 $\zeta=4.413436023838113\ldots$ 为 $4z^4-10z^3-30z^2-16z-3$ 的唯一正根。所有截断都适用两项公式，当且仅当 $0\le z\le\zeta$。对 $z\le9/2$ 的所有例外，[第三列的有限串长规则](two-run/envelope-steps.md)给出最优值与取等位置。[第三列的一阶展开](two-run/PRIOR_ART.md#critical)直接给出端点必要性，主要的有限估计用于包括临界根在内的统一充分性。可用[精确计算器](two-run/sharp_bound.py)直接复算。
 

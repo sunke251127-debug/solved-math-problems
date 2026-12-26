@@ -6,6 +6,10 @@
 
 [Score-five switches](Fifth.md) · [第 5 列切换](Fifth.zh-CN.md) · [Second order](Second.md) · [二阶项与端点](Second.zh-CN.md)
 
+[Shortest failures and rational formulas](Joint.md) · [最短反例与有理函数切换](Joint.zh-CN.md)
+
+[Finite ties and algebraic weights](Contacts.md) · [有限取等与代数权重](Contacts.zh-CN.md)
+
 [Attribution by theorem](../../../CONTRIBUTIONS.md) · [中文贡献表](../../../CONTRIBUTIONS.zh-CN.md)
 
 The project name Ronova refers to the cutoff theorem below. The audit checks logical dependencies of these declarations. Ordinary strictness, the fixed-column Fibonacci term, Liu's diagonal sufficiency, the shifted integer convolution bounds and classical Turán recurrences all have earlier sources or direct derivations. The Lean development gives separate proofs. See the [prior-work comparison](../two-run/convolution-prior.md), including the distinction between the elementary proof and Lorentzian operators.
@@ -16,15 +20,40 @@ The [second review](../../../CONTRIBUTIONS.md#section-review) separates the all-
 
 Run `lake build` in this directory. A Lean file with `import Patterns` can use all the declarations below.
 
+[Critical weights](#critical) · [Contacts](Contacts.md) · [Switches](#switches) · [Weighted columns](#columns) · [Cutoff and convolution](#original) · [Tests](#tests) · [Reproduce](#reproduce-the-checks)
+
+<a name="critical"></a>
+
+### Critical weights and the validity set
+
 | Statement | Declarations |
 | --- | --- |
 | Validity for literal word counts, closedness and the sharp long-word obstruction at every positive $P,K$ | [`Patterns.Weighted.Axis.valid_iff`](Patterns/AxisWords.lean) · [`Patterns.Weighted.Axis.valid_closed`](Patterns/AxisClosed.lean) · [`Patterns.Weighted.Axis.endpoint`](Patterns/AxisFailure.lean) |
 | Least odd first-correction root, neighbor criterion and 25 exact brackets | [`Patterns.Weighted.Axis.sole_iff`](Patterns/AxisMinimum.lean) · [`Patterns.Weighted.Axis.IntegerTest.table_correct`](Patterns/AxisTable.lean) |
 | [Second order at a critical root](Second.md) for four orientations, 256 signs and 26 strict upper bounds | [`Patterns.Weighted.Second.gap_error`](Patterns/SecondGap.lean) · [`Patterns.Weighted.Second.Bounds.certify`](Patterns/SecondCertificate.lean) · [`Patterns.Weighted.Second.strict_endpoint`](Patterns/SecondEndpoints.lean) |
+| [Finite ties, count and algebraic degree](Contacts.md#bounds) for every orientation and every positive cutoff | [`Patterns.Weighted.Joint.contact.algebraic`](Patterns/ContactFinite.lean) · [`Patterns.Weighted.Joint.contact_bound`](Patterns/ContactCount.lean) · [`Patterns.Weighted.Joint.contact.length_degree`](Patterns/ContactMinimal.lean) |
+| [Boundary and value](Contacts.md#boundary) under explicit detection or attainment conditions | [`Patterns.Weighted.Joint.recurrent_boundary`](Patterns/ContactNearby.lean) · [`Patterns.Weighted.Joint.Decided.in_field`](Patterns/ContactField.lean) |
+| Two-interval reduction for $2\le P\le24$ under [explicit analytic hypotheses](Axis.md#reduction) | [`Patterns.Weighted.Axis.Contacts.factor`](Patterns/AxisRecovery.lean) · [`Patterns.Weighted.Axis.Contacts.two_intervals`](Patterns/AxisRecovery.lean) |
+| [Location of short contacts](Contacts.md#location) and a switch test in the remaining small-parameter case | [`Patterns.Weighted.Joint.contact.location`](Patterns/ContactLocation.lean) · [`Patterns.Weighted.Joint.short_switch`](Patterns/ContactSwitch.lean) |
+
+<a name="switches"></a>
+
+### First failures, optimal lengths and changes of formula
+
+| Statement | Declarations |
+| --- | --- |
+| [Shortest failures](Joint.md#first) at every finite first-order root and all ties among fixed column limits at $z\ge1$ | [`Patterns.Weighted.Joint.root_dichotomy`](Patterns/JointFirst.lean) · [`Patterns.Weighted.Joint.active_iff`](Patterns/JointActive.lean) · [`Patterns.Weighted.Joint.negative_stable`](Patterns/JointExamples.lean) |
+| [Rational formulas near a root](Joint.md#switch) with a finite cover and transverse contacts | [`Patterns.Weighted.Joint.escapes.no_finite`](Patterns/JointRational.lean) · [`Patterns.Weighted.Joint.infinite_iff`](Patterns/JointSwitch.lean) |
 | Score five of $10$ with $1000$, $1100$ or $1110$. All finite lengths at the root and all fixed odd scores eventually | [`Patterns.Weighted.Fifth.tail_iff`](Patterns/FifthEndpoint.lean) · [`Patterns.Weighted.Fifth.columns_iff`](Patterns/FifthOptimal.lean) |
 | [Minimizing lengths at score five](Fifth.md) for all weights, all ties and all five examples | [`Patterns.Weighted.Fifth.Steps.rounding`](Patterns/FifthReal.lean) · [`Patterns.Weighted.Fifth.Steps.tie`](Patterns/FifthWinners.lean) · [`Patterns.Weighted.Fifth.Steps.length_1039011070`](Patterns/FifthLengths.lean) |
 | Nondifferentiability at every switch, rate of escape and asymptotic spacing | [`Patterns.Weighted.Fifth.Steps.corner`](Patterns/FifthCorner.lean) · [`Patterns.Weighted.Fifth.Steps.integer_speed`](Patterns/FifthSpacing.lean) · [`Patterns.Weighted.Fifth.Steps.spacing`](Patterns/FifthSpacing.lean) |
-| Two-interval reduction for $2\le P\le24$ under [explicit analytic hypotheses](Axis.md#reduction) | [`Patterns.Weighted.Axis.Contacts.factor`](Patterns/AxisRecovery.lean) · [`Patterns.Weighted.Axis.Contacts.two_intervals`](Patterns/AxisRecovery.lean) |
+
+<a name="columns"></a>
+
+### Weighted columns, endpoints and asymptotic comparisons
+
+| Statement | Declarations |
+| --- | --- |
 | Arbitrary activity, minimum length and cutoff. Each fixed column is eventually strict exactly under the stated test for the full family | [`Patterns.Weighted.Eventual.FirstOpen.columns`](Patterns/EventualSwitch.lean) · [`Patterns.Weighted.Eventual.rejected_words`](Patterns/EventualColumns.lean) |
 | First variation at any literal column and isolation of the critical column | [`Patterns.Weighted.Eventual.gap_first`](Patterns/EventualRate.lean) · [`Patterns.Weighted.Eventual.only_zero`](Patterns/EventualIsolation.lean) |
 | Critical roots, no quadratic coincidence and the strict eventual sign | [`Patterns.Weighted.Eventual.odd_root_no_quadratic`](Patterns/EventualQuadratic.lean) · [`Patterns.Weighted.Eventual.critical_words`](Patterns/EventualDecision.lean) |
@@ -40,6 +69,13 @@ Run `lake build` in this directory. A Lean file with `import Patterns` can use a
 | Exact strict test for score 3 of $10$ paired with $100$ or $110$, all nonnegative weights and targets | [`Patterns.Weighted.Low.third_test`](Patterns/LowThird.lean) · [`Patterns.Weighted.Low.third_positive`](Patterns/LowThird.lean) · [`Patterns.Weighted.Low.third_eighth`](Patterns/LowThird.lean) |
 | From ordered rows and a growth bound to the quantitative gap | [`Patterns.Weighted.Low.Growth.product`](Patterns/LowSlope.lean) · [`Patterns.Weighted.Low.Growth.neighbors`](Patterns/LowSlope.lean) · [`Patterns.Weighted.Low.Growth.tail`](Patterns/LowTail.lean) |
 | Column 3 of $10$ paired with $100$ or $110$, every minimizing length from 283 on | [`Patterns.Weighted.Threshold.words_winning_interval`](Patterns/ThresholdSwitches.lean) · [`Patterns.Weighted.Threshold.large_integer`](Patterns/ThresholdSwitches.lean) · [`Patterns.Weighted.Threshold.quartic_limit`](Patterns/ThresholdInfimum.lean) · [`Patterns.Weighted.Threshold.quartic_minimum`](Patterns/ThresholdInfimum.lean) |
+
+<a name="original"></a>
+
+### Original cutoff and convolution
+
+| Statement | Declarations |
+| --- | --- |
 | Ronova theorem from literal word counts | [`Patterns.wordCount_cutoff_bound`](Patterns/CutoffOptimal.lean) · [`Patterns.wordCount_cutoff_sInf`](Patterns/CutoffOptimal.lean) |
 | Only the first retained odd column approaches the bound | [`Patterns.wordCount_cutoff_extremizing_sequence`](Patterns/CutoffExtremizers.lean) |
 | Four orientations at every cutoff, extra length at least three and $0\le z\le1$ | [`Patterns.Weighted.Family.all_column_bound`](Patterns/StripFamily.lean) · [`Patterns.Weighted.Family.all_sInf`](Patterns/StripFamily.lean) |
@@ -54,6 +90,10 @@ import Patterns
 #check Patterns.Weighted.Axis.IntegerTest.certify
 #check Patterns.Weighted.Second.gap_error
 #check Patterns.Weighted.Second.strict_endpoint
+#check Patterns.Weighted.Joint.root_dichotomy
+#check Patterns.Weighted.Joint.contact.algebraic
+#check Patterns.Weighted.Joint.contact.length_degree
+#check Patterns.Weighted.Joint.infinite_iff
 #check Patterns.Weighted.Fifth.tail_iff
 #check Patterns.Weighted.Axis.Contacts.two_intervals
 #check Patterns.Weighted.Threshold.third_endpoint
@@ -102,9 +142,9 @@ These are conditional deductions. The [binary pattern analysis](../two-run/criti
 
 The [results index](../RESULTS.md) distinguishes the finite inequalities, exact examples and limiting statements for the other families.
 
-<a name="tests"></a>
-
 For the [eventual theorem](../two-run/envelope-eventual.md), the starting length in `FirstOpen.columns` may depend on the family, weight and score. [`Patterns.Weighted.Eventual.necessary`](Patterns/EventualColumns.lean) also rules out a common bound on any unbounded subsequence when the test fails. Sufficiency with a common starting length, the [general target](../two-run/eventual-targets.md) and [row minimizers](../two-run/eventual-minimum.md) use separate analysis.
+
+<a name="tests"></a>
 
 ## Independent tests
 
@@ -126,6 +166,9 @@ For the [eventual theorem](../two-run/envelope-eventual.md), the starting length
 | [Full-support backward ratios](../two-run/johnson.md) via the local inequality and a finite proof of conditional monotonicity, including the sharp Poisson example | [JohnsonTest](JohnsonTest.lean) |
 | Literal support, a derivative at a corner, a singleton, a ray and integer certificates through $P=500$ | [AxisTest](AxisTest.lean) |
 | Four orientations, valid and invalid sign certificates, and strict endpoint bounds | [SecondTest](SecondTest.lean) |
+| Fixed columns, first failures, algebraic boundaries and the hypotheses for rational switching | [JointTest](JointTest.lean) |
+| Algebraic degrees, tie counts, transcendental weights and the contact hypotheses | [ContactTest](ContactTest.lean) |
+| Compare public theorems reported by Lean with the audit list | [InventoryTest](InventoryTest.lean) |
 | The fifth score, exact switches, optimal lengths, spacing and the conditional cross-pattern result | [FifthTest](FifthTest.lean) |
 | Two simultaneous gaps and an infinite family with no common safe right neighborhood | [TwoIntervalsTest](TwoIntervalsTest.lean) |
 | Convolution and sums of scores | [ConvolutionTest](ConvolutionTest.lean) · [LocalConvolutionTest](LocalConvolutionTest.lean) · [DownwardTest](DownwardTest.lean) · [ParityTest](ParityTest.lean) |
@@ -148,6 +191,8 @@ python3 check_axioms.py
 ~~~
 
 ### What the audit checks
+
+[InventoryTest.lean](InventoryTest.lean) reads the compiled `Patterns` environment and uses source positions to identify public declarations written with `theorem`, `lemma` or `alias`. It compares those names with [Audit.lean](Audit.lean). This separates authored results from generated projections and equation lemmas. Run `lake env lean InventoryTest.lean` after the build to check coverage.
 
 [Audit.lean](Audit.lean) requests the axioms of each named declaration. The independent [profile list](AxiomProfiles.txt) specifies the expected dependency set for each name in the same order. [The checker](check_axioms.py) runs Lean, checks the names and compares every output line. A missing or extra declaration, different order, unexpected warning or changed dependency fails the check.
 
