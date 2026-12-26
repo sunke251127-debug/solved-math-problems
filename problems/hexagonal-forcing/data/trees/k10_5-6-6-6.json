@@ -1,0 +1,48 @@
+{
+  "total": 147284,
+  "sha256": "70a994948c0c5cfcf4520c7f5bc65a3a50b91990b3909be96b0f2c14ad36807e",
+  "trees": [
+    {
+      "root": "5[1:6^1+6^-1,0:6^1]",
+      "potential": 0,
+      "placed": 0,
+      "optimal": 0
+    },
+    {
+      "root": "5[1:6^0[0:6^1],0:6^1]",
+      "potential": 87752,
+      "placed": 68281,
+      "optimal": 58635
+    },
+    {
+      "root": "5[0:6^1,0:6^1,0:6^1]",
+      "potential": 24335,
+      "placed": 8196,
+      "optimal": 7562
+    },
+    {
+      "root": "5[0:6^1,-1:6^1+6^1]",
+      "potential": 0,
+      "placed": 0,
+      "optimal": 0
+    },
+    {
+      "root": "6[1:5^0,1:6^0[0:6^1]]",
+      "potential": 282732,
+      "placed": 238668,
+      "optimal": 74285
+    },
+    {
+      "root": "6[1:5^0,0:6^1,0:6^1]",
+      "potential": 36480,
+      "placed": 24030,
+      "optimal": 6802
+    },
+    {
+      "root": "6[0:5^0+6^1,0:6^1]",
+      "potential": 0,
+      "placed": 0,
+      "optimal": 0
+    }
+  ]
+}

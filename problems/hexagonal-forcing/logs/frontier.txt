@@ -1,0 +1,4 @@
+30 chain spectra through k=100 PASS
+Offset spectra: 61 total assignments 3352227076 (C++ full enumeration) PASS
+Comparison with second layout: 39 pairs, 25 noncongruent pairs, 1109172996 assignments PASS
+All k=3..8 spectra: 6821 PASS

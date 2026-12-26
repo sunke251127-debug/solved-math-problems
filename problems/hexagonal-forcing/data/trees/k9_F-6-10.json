@@ -1,0 +1,12 @@
+{
+  "total": 5936,
+  "sha256": "b19b5c85cb3f9307a3670c7702da6b849ad885ed7777cb922e132e0abe33372d",
+  "trees": [
+    {
+      "root": "F[0:6^1,0:10^1]",
+      "potential": 27248,
+      "placed": 23744,
+      "optimal": 5936
+    }
+  ]
+}

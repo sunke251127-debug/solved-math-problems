@@ -1,0 +1,43 @@
+{
+  "k5_10.txt.gz": {
+    "number": 29,
+    "file": "k5_10.txt.gz",
+    "text_sha256": "2ce246499868fac290e09cfc11fe09e323472e4961b115970d480a4b6f789b19",
+    "cases": []
+  },
+  "k5_F-2-6.txt.gz": {
+    "number": 144,
+    "file": "k5_F-2-6.txt.gz",
+    "text_sha256": "d6f540b128e0db6872d9d1516f9eaab887065a67b5fcdddada6045b0279c0101",
+    "cases": [
+      {
+        "pattern": [
+          0,
+          2,
+          6
+        ],
+        "star": false,
+        "signatures": 8,
+        "placements": 576,
+        "new": 144
+      }
+    ]
+  },
+  "k5_5-6.txt.gz": {
+    "number": 59,
+    "file": "k5_5-6.txt.gz",
+    "text_sha256": "9e19d7faf4f89c0aa96a6dc432de3adc5fd57cf552f406ec091b6125d12bdabb",
+    "cases": [
+      {
+        "pattern": [
+          5,
+          6
+        ],
+        "star": false,
+        "signatures": 6,
+        "placements": 70,
+        "new": 59
+      }
+    ]
+  }
+}

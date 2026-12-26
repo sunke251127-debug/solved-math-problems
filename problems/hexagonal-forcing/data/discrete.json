@@ -1,0 +1,53 @@
+{
+  "all_F": {
+    "expansions": 91,
+    "graphs": 13,
+    "long_interfaces": 0,
+    "terminals": 286
+  },
+  "all_optima": {
+    "expansions": 16712,
+    "graphs": 6821,
+    "long_interfaces": 0,
+    "terminals": 90070
+  },
+  "alternative": {
+    "graphs": 46,
+    "terminals": 550
+  },
+  "artificial": {
+    "parallel": 97,
+    "two_cell_holes": 91
+  },
+  "fourteen": {
+    "expansions": 9,
+    "graphs": 9,
+    "long_interfaces": 0,
+    "terminals": 36
+  },
+  "random": {
+    "expansions": 82,
+    "graphs": 1046,
+    "long_interfaces": 52,
+    "parallel": 139,
+    "terminals": 291
+  },
+  "series": {
+    "expansions": 1428,
+    "graphs": 144,
+    "long_interfaces": 0,
+    "terminals": 6352
+  },
+  "shared_three": {
+    "expansions": 200,
+    "graphs": 100,
+    "long_interfaces": 0,
+    "terminals": 1200
+  },
+  "small": {
+    "expansions": 1278,
+    "graphs": 18360,
+    "long_interfaces": 117,
+    "terminals": 9148
+  }
+}

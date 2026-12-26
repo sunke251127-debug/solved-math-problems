@@ -1,0 +1,40 @@
+name = "hexagonalForcing"
+version = "1.0.0"
+defaultTargets = ["HexagonalForcing"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.28.0"
+
+[[lean_lib]]
+name = "HexagonalForcing"
+roots = [
+  "Basics", "Matching", "Collapse", "Geometry", "Switch", "Colour",
+  "Panel", "ApplyPanel", "Marking", "BothSides", "Lower", "Modules",
+  "Vary", "Result", "Table", "Data57", "Shape57", "Graph57",
+  "Projection57", "Bridge57", "Honey", "Seam", "Pins", "Slide",
+  "Grow", "Sized", "Meaning", "Shell", "Mesh", "LocalOrder",
+  "Moves", "Tile", "Insert", "Cases", "Actual", "Band",
+  "ChainStates", "Extend", "Thirteen", "AllSizes", "Net", "CycleCount",
+  "Grid", "Orbit", "Border", "Flat", "World", "OrderMap",
+  "Extrema", "Star", "WorldGraph", "NoBridge", "Loads", "Balance",
+  "Room", "Valence", "Joins", "FaceEdges", "FreeSide", "Masks",
+  "BalanceCount", "CapBound", "WorldGuard", "Runs", "WorldRun", "RunCount",
+  "Pieces", "Components", "Partition", "RootTree", "TreeExact", "Arrange",
+  "Clique", "Prune", "Sector", "Core", "Double", "Coat",
+  "CoatBound", "OffsetData", "ExpandRegion", "Accounting", "Facing", "Sites",
+  "Four", "Fold", "HubGeometry", "Arm", "NearOrder", "SidesOrder",
+  "Pivot", "Hourglass", "LiftTree", "TreeSides", "LocalSource", "JoinPanel",
+  "DiskLower", "DiskFlat", "Exact", "Asymptotic", "Enclosing", "Outside",
+  "Boundary", "Direct", "Variation", "ExtraPins", "Balanced", "SingleArea",
+  "AreaLimit", "Long", "Short", "NoTriangle", "Rare", "Inverse",
+  "DeepCells", "LayerEnd", "LayerLine", "LayerArea", "OuterLayer", "Fringe",
+  "BuriedGap", "OuterPrice", "WheelBase", "OuterWheel", "OuterNodes", "OuterBranches",
+  "OuterEstimate", "Branches", "Charges", "WeightedLocal", "Disable", "AcrossCorner",
+  "WeightCap", "SumGaps", "Standard", "WeightedRare", "RankMarks", "RootSwitch",
+  "RootGain", "Tone", "BillSet", "ContactCount", "PayCell", "OnePay",
+  "HubPay", "ToneBound", "Excess", "Joint", "Coupling", "ReflectGrid",
+  "ReflectSize", "Inlet", "Stretch", "OffsetBound", "Offset", "Audit",
+]

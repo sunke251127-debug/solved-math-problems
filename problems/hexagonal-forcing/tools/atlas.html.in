@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>六角系统与强迫数 · 最优形状图册</title>
+<style>
+:root{color-scheme:light dark;--fg:#143343;--bg:#f6f8f6;--paper:#fff;--sub:#52666c;--rule:#cfdbd8;--accent:#00675f;--src:#ade3d1;--snk:#facda5;--mid:#eaf0f1;--third:#f4f7fa;--hot:#952e11;--high:#1864a1;--ink:#133646;--on:#fff}
+@media(prefers-color-scheme:dark){:root{--fg:#e6f0f4;--bg:#0f1a20;--paper:#14262e;--sub:#b6c9d1;--rule:#385159;--accent:#80dec7;--src:#27685b;--snk:#835739;--mid:#31454f;--third:#202f38;--hot:#ffb08f;--high:#84ccf9;--ink:#ddedf1;--on:#0f242b}}
+*{box-sizing:border-box}body{margin:0;color:var(--fg);background:var(--bg);font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1070px;margin:0 auto;padding:28px 28px 40px}
+header,.row,.marks,nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header{justify-content:space-between;border-bottom:1px solid var(--rule);padding-bottom:16px}
+h1,h2,p{margin:0}h1{font-size:clamp(22px,4vw,29px);font-family:serif,"STSong";font-weight:650;letter-spacing:1px}h2{font-size:16px;font-weight:650}
+.eyebrow,small,.muted{color:var(--sub);font-size:13px}
+.eyebrow{color:var(--accent);letter-spacing:.16em;font-weight:650;margin-bottom:3px}button,select,input{font:inherit;background:var(--paper);color:var(--fg);border:1px solid var(--rule);border-radius:6px;padding:7px 12px}
+button,select{cursor:pointer}button:hover,button:focus-visible,select:focus-visible,input:focus-visible{border-color:var(--accent)}button:disabled{cursor:default;opacity:.45}button[aria-pressed=true]{background:var(--accent);color:var(--on);border-color:var(--accent)}input{width:88px;text-align:center}
+nav{justify-content:space-between;padding:18px 0}nav .row{gap:7px;min-width:0}#num{width:116px}#jump{max-width:min(98%,430px)}#extra{margin:0 0 16px}#status:empty{display:none}#status{color:var(--hot);margin-bottom:10px}#allOn{font-size:13px}#step{max-width:60%}select{max-width:100%}#count{min-width:44px;color:var(--sub)}
+.panel{border:1px solid var(--rule);border-radius:10px;background:var(--paper);padding:16px 20px}
+.chart{display:block;width:100%;height:clamp(260px,35vw,418px);margin:8px 0 10px}
+.marks{justify-content:center;gap:12px 20px;color:var(--sub);font-size:13px}
+.marks span{display:flex;align-items:center;gap:7px}.swatch{height:13px;width:14px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--mid)}
+.rule{margin:15px 0 12px;border-top:1px solid var(--rule)}
+.split{justify-content:space-between}
+#view{gap:7px}
+#graph[data-large="true"]{touch-action:none;cursor:grab;user-select:none}#graph[data-large="true"]:active{cursor:grabbing}
+#drag{text-align:center;margin:-6px 0 11px}
+#step{width:min(330px,97%);padding:0;accent-color:var(--accent)}#steps>div{display:flex;align-items:center;gap:12px;flex:1 1 200px}
+#steps{gap:16px}#stepValue{font-weight:650;color:var(--accent);min-width:92px}
+#explainer{margin-top:9px;font-size:14px;color:var(--sub)}
+.stats{display:grid;grid-template-columns:1fr 1.5fr;gap:29px;margin:22px 0 16px}
+dl{margin:9px 0 0}dl div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--rule)}dt{color:var(--sub)}dd{margin:0;font-weight:620}
+#hist{display:grid;grid-template-columns:1fr;gap:3px;margin-top:9px;font-size:14px}
+.pick{display:grid;grid-template-columns:2em 1fr minmax(5.3em,auto);align-items:center;gap:10px;line-height:1.3;border-color:transparent;border-radius:4px;width:100%;padding:3px 5px;font-size:14px;background:transparent}.pick[data-current="1"]{border-color:var(--accent);background:var(--paper);color:var(--accent)}.pick:focus-visible{outline:2px solid var(--accent)}.pick:hover{border-color:var(--sub)}.hbar{display:block;height:10px;background:var(--accent)}.barbg{display:block;background:var(--mid)}.num{text-align:right}.best{color:var(--accent);font-weight:700}
+summary{cursor:pointer;font-weight:600}pre{white-space:pre-wrap;font-size:14px;line-height:1.65;overflow-wrap:anywhere;user-select:all;padding:10px 12px;border-radius:6px;background:var(--third)}
+details{border-top:1px solid var(--rule);padding-top:12px}
+[hidden]{display:none!important}svg .live{stroke:var(--ink);fill:var(--paper)}svg .choice{fill:var(--accent);stroke:var(--paper)}
+@media(max-width:710px){main{padding:18px 13px}.panel{padding:12px 10px}nav{gap:12px}.stats{grid-template-columns:1fr;gap:18px}input,button,select{min-height:44px;font-size:14px;padding:6px 9px}.row{gap:7px}.marks{font-size:12px;gap:6px 10px}.chart{height:255px}#num{width:96px}#jump{width:100%}nav .row{max-width:100%}nav select{max-width:min(100%,205px)}.pick{min-height:34px}#count{font-size:13px}#explainer{font-size:13px}}
+@media(max-width:420px){.chart{height:288px}.row[role=group]{display:grid;grid-template-columns:1fr 1fr;width:100%}nav .row{display:grid;width:100%;grid-template-columns:auto 1fr auto}nav .row:last-child{grid-template-columns:auto 1fr 1fr auto}nav .row:last-child label,#view label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#num{width:100%;min-width:0;padding:5px 1px;font-size:16px}nav select{width:100%;min-width:0}nav .row:last-child button{padding:5px}#count{min-width:0;font-size:12px}#view{display:grid;grid-template-columns:1fr 1fr 1fr;width:100%}#view>*{min-width:0;padding:6px}#extra{display:block}#jump{margin:5px 0 0;max-width:100%}.stats{gap:22px}}
+@media print{body{background:white}main{padding:0}.panel{break-inside:avoid}button,#step{display:none}.chart{height:320px}}
+</style>
+</head>
+<body>
+<main>
+<header><div><div class="eyebrow">集合与图论　/　最优形状图册</div><h1>六角系统与强迫数</h1></div><small>3,127,437 种最优形状　·　13 种补充图</small></header>
+<nav aria-label="选图"><div class="row"><label for="group">图集</label><select id="group"></select><button id="main">论文构造</button></div>
+<div class="row"><button id="prev" aria-label="上一图">上一图</button><label for="num">编号</label><input id="num" type="number" min="1" step="1"><span id="count"></span><button id="next" aria-label="下一图">下一图</button></div></nav>
+<div id="extra" class="row" hidden><label for="jump">直接定位</label><select id="jump"></select></div>
+<p id="status" role="status"></p>
+<section class="panel" aria-label="系统结构">
+<div class="row split"><h2 id="title" aria-live="polite"></h2><div class="row" role="group" aria-label="显示方式"><button id="s0">分量</button><button id="s3">共享与内层</button><button id="s1">完美匹配</button><button id="s2">强迫过程</button></div></div>
+<svg class="chart" id="graph" role="img" xmlns="http://www.w3.org/2000/svg"></svg>
+<p class="muted" id="drag" hidden>拖动图形查看细节。选回全图可还原视野。</p>
+<div class="row split"><div class="marks" id="legend"></div><div class="row" id="view"><label for="zoom">视角</label><select id="zoom" aria-label="放大倍数"><option value="1">全图</option><option value="2">2 倍</option><option value="4">4 倍</option><option value="8">8 倍</option></select><label for="angle" hidden>角度</label><select id="angle" aria-label="顺时针旋转图形"><option value="0">原方向</option><option value="1">60°</option><option value="2">120°</option><option value="3">180°</option><option value="4">240°</option><option value="5">300°</option></select><button id="mirror" aria-pressed="false">左右镜像</button></div></div>
+<div class="rule"></div>
+<div class="row" id="steps" hidden><span id="stepValue"></span><div><input type="range" min="0" max="8" id="step" aria-label="已指定的顶点数"><span id="forced" class="muted" aria-live="polite"></span></div><button id="allOn">改用全体源</button></div>
+<p id="explainer"></p>
+</section>
+<div class="stats"><section><h2>图的结构</h2><dl id="summary"></dl></section><section><div class="row split"><h2>强迫数分布</h2><span class="muted" id="total"></span></div><p class="muted">选择一行，查看一个恰好需要该数量指定点的最大独立集。</p><div id="hist"></div></section></div>
+<details><summary>轴坐标与数据来源</summary><p class="muted" id="source"></p><pre id="coords"></pre><p class="muted">每格写作 q:r。沿水平向右和斜向右上分别为两个正轴。旋转和镜像只改变视角，标注及上方坐标保持原值。各区域组合内按存档行号排序，论文构造保留文中的方向。格坐标已平移到两轴最小值均为零。程序离线重建匹配和收缩偏序，按双连通块合并，重新计算每一行。</p></details>
+</main>
+<script>
+"use strict";
+const groups=/*CATALOGUE*/;
+const bank=/*PACKED*/;
+/*LOGIC*/
+const alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+function unpack(encoded){
+ const S=[[0,0]], seen=new Set(["0,0"]), D=[[1,0],[0,1],[-1,1],[-1,0],[0,-1],[1,-1]];
+ let i=0;
+ for(const [x,y] of S)for(const [u,v] of D){
+  const a=x+u,b=y+v,key=a+","+b;
+  if(seen.has(key))continue;
+  if(i>=6*encoded.length)throw Error("坐标数据不完整");
+  seen.add(key);
+  if((alphabet.indexOf(encoded[Math.floor(i/6)])>>(i%6))&1)S.push([a,b]);
+  i++
+ }
+ const q=Math.min(...S.map(p=>p[0])),r=Math.min(...S.map(p=>p[1]));
+ return S.map(([x,y])=>[x-q,y-r]).sort(([a,b],[c,d])=>a-c||b-d)
+}
+function model(item){
+ const S=Array.isArray(item[3])?item[3]:unpack(item[3]),raw=S.map(([x,y])=>alphabet[x]+alphabet[y]),vertices=[],adj=[],ids=new Map(),polygons=[],edges=[];
+ function vertex(x,y){
+  const tag=x+","+y;
+  if(ids.has(tag))return ids.get(tag);
+  const id=vertices.length;
+  vertices.push([x*Math.sqrt(3),-y,(y%3+3)%3===1]);
+  adj.push(new Set());ids.set(tag,id);return id
+ }
+ for(const [q,r] of S){
+  const vs=[[0,2],[1,1],[1,-1],[0,-2],[-1,-1],[-1,1]].map(([x,y])=>vertex(x+2*q+r,y+3*r));
+  polygons.push(vs);
+  vs.forEach((v,i)=>{const w=vs[(i+1)%6];adj[v].add(w);adj[w].add(v)})
+ }
+ const black=vertices.map((p,i)=>p[2]?i:-1).filter(i=>i>=0),n=black.length;
+ const mate=vertices.map(()=>-1);
+ function augment(v,seen){
+  for(const w of adj[v]){
+   if(seen.has(w))continue;
+   seen.add(w);
+   if(mate[w]===-1||augment(mate[w],seen)){mate[v]=w;mate[w]=v;return true}
+  }
+  return false
+ }
+ for(const v of black){if(!augment(v,new Set()))throw Error("缺少匹配");for(const w of adj[v])edges.push([v,w])}
+ const idx=Array(2*n);
+ black.forEach((v,i)=>{idx[v]=i;idx[mate[v]]=i});
+ const reach=black.map(v=>Array.from(adj[v]).reduce((acc,w)=>acc | (1n << BigInt(idx[w])),0n));
+ for(let j=0;j<n;j++){const pivot=1n<<BigInt(j);for(let i=0;i<n;i++)if(reach[i]&pivot)reach[i]|=reach[j]}
+ const blocks=Array.from(new Set(reach)),owner=idx.map(i=>blocks.indexOf(reach[i]));
+ const reps=blocks.map(a=>black[reach.indexOf(a)]);
+ const src=new Set(blocks.map((a,i)=>i)), snk=new Set(src);
+ for(const [v,w] of edges){const i=owner[v],j=owner[w];if(i!==j){src.delete(j);snk.delete(i)}}
+ const sources=Array.from(src).sort((i,j)=>vertices[reps[i]][0]-vertices[reps[j]][0]);
+ const colors=polygons.map(vs=>{
+  const i=owner[vs[0]];
+  if(blocks.length===1||vs.some(v=>owner[v]!==i))return "mid";
+  return src.has(i)?"src":snk.has(i)?"snk":"mid"
+ });
+ if((item[1]&&(item[1]!==vertices.length||blocks.length!==item[2]))||2*n+S.length!==edges.length+1||2*n!==vertices.length||mate.some((x,i)=>mate[x]!==i))throw Error("结构数据不一致");
+ return {S,raw,vertices,adj,edges,polygons,black,n,mate,idx,blocks,owner,reps,src,snk,sources,colors}
+}
+const el=s=>document.getElementById(s);
+const fmt=n=>n.toLocaleString("en-US");
+let g=6,id=groups[g].anchor,mode=0,step=0,angle=0,mirrored=false,M,shown,pins,scores,L,selected=-1,request=0;
+let cacheIdx=-1,cacheData;
+function locate(meta,i){return meta.files.find(x=>x.base<=i&&i<x.base+x.size)}
+async function inflate(which){
+ if(which===cacheIdx)return cacheData;
+ if(typeof DecompressionStream!=="function")throw Error('请在支持 DecompressionStream 的较新浏览器中打开完整目录。');
+ const code=Uint8Array.from(atob(bank[which]),c=>c.charCodeAt(0));
+ const body=new Blob([code]).stream().pipeThrough(new DecompressionStream('deflate'));
+ const data=new Uint8Array(await new Response(body).arrayBuffer());
+ cacheIdx=which;cacheData=data;return data
+}
+async function recover(meta,i){
+ const file=locate(meta,i),d=i-file.base;
+ const data=await inflate(file.start+Math.floor(d/meta.chunk));
+ let p=(d%meta.chunk)*(meta.h-1),x=0,y=0,min=0;
+ const cells=[[0,0]];
+ for(let j=1;j<meta.h;j++){
+  const b=data[p++];
+  if(b>=64){x++;y+=b-128}else y+=b;
+  min=Math.min(min,y);cells.push([x,y])
+ }
+ if(!Number.isFinite(min))throw Error("解压后行数不符");
+ return [file.kind,0,0,cells.map(([a,b])=>[a,b-min]),[]]
+}
+function allSources(){
+ selected=-1; pins=M.sources.map(b=>[b,true]);step=pins.length;el('step').max=step
+}
+function selectWitness(d){
+ const trial=witness(M,scores.get(d).one);
+ if(trial.length!==d||propagate(M,trial,d).chosen.length!==M.n)throw Error('强迫证书校验失败');
+ pins=trial;step=d;selected=d;el('step').max=d;mode=2;paint()
+}
+function buildMenu(meta){
+ el('extra').hidden=!meta.files;
+ if(!meta.files)return;
+ const add=(v,s)=>'<option value="'+v+'">'+s+'</option>';
+ let text=add('','选一个例子或区域组合');
+ if(meta.star!=null)text+=add(meta.star,'三方共用 · 第 '+fmt(meta.star+1)+' 图');
+ if(meta.negative!=null)text+=add(meta.negative,'负权重 · 第 '+fmt(meta.negative+1)+' 图');
+ for(const b of [0,1]){
+  const t=meta.files.slice().sort((p,q)=>(b?-1:1)*(p.limits[b]-q.limits[b]))[0];
+  text+=add(b?t.max:t.min,'最大独立集'+(b?'最多':'最少')+' · '+fmt(t.limits[b])+' 个')
+ }
+ text+='<optgroup label="按区域组合定位到该组首图">';
+ text+=meta.files.map(t=>add(t.base,t.kind+'　'+fmt(t.size)+' 种')).join('');
+ el('jump').innerHTML=text+'</optgroup>';el('jump').value=''
+}
+async function choose(v,i){
+ const ticket=++request,meta=groups[v],size=meta.count||meta.items.length;
+ const j=Math.min(size-1,Math.max(0,Math.floor(i)||0));
+ el('status').textContent='';
+ try{
+  const item=meta.files?(j===meta.anchor?meta.representative:await recover(meta,j)):meta.items[j];
+  if(ticket!==request)return;
+  const candidate=model(item);
+  if(candidate.src.size!==meta.k||candidate.snk.size!==meta.k||candidate.S.length!==meta.h)throw Error("面数或源汇数不一致");
+  const computed=spectra(candidate),stats=layers(candidate);
+  if(computed.keys().next().value!==meta.k||stats.enclosed.filter(Boolean).length!==(meta.layers||0))throw Error('最小强迫数或内层格数校验失败');
+  if(item[4].length&&[...computed].some(([d,t])=>Number(t.count)!==item[4][d-meta.k]))throw Error("解数校验失败");
+  g=v;id=j;M=candidate;resetView();L=stats;shown=item;scores=computed;allSources();buildMenu(meta);
+  el('group').value=g;el('num').value=id+1;el('num').max=size;el('count').textContent="/ "+fmt(size);
+  el('prev').disabled=id===0;el('next').disabled=id===size-1;
+  el('main').hidden=g===8||!!meta.layers;el('main').disabled=id===meta.anchor;
+  const label=meta.layers?"外层取等 · k = "+meta.k:g===8?"补充图谱":"H("+meta.k+")";
+  const suffix=meta.layers?"内层 "+meta.layers+" 格":(g!==8&&id===meta.anchor)?"论文构造":"第 "+fmt(id+1)+" 图";
+  const title=meta.h+" 面 · "+label+" · "+suffix;
+  el('title').textContent=title;el("graph").setAttribute("aria-label",title);
+  let origin;
+  if(meta.files){
+   const t=locate(meta,id);origin='data/trees/'+t.name+'　第 '+fmt(id-t.base+1)+' 行'
+  }else if(meta.layers)origin='data/outer.json　k = '+meta.k+'，j = '+meta.layers;
+  else if(g===8)origin='data/nine14.json　编号 '+(id+1);
+  else if(g<2)origin='code/chain.py　k = '+meta.k;
+  else{
+   const row=1+meta.items.slice(0,id).filter(x=>x[0]===item[0]).length;
+   origin="data/optimal/k"+meta.k+"_"+item[0]+".txt.gz　第 "+row+" 行"
+  }
+  el('source').textContent=origin;el('coords').textContent=M.S.map(ab=>ab.join(":")).join(" ");
+  const table=[["顶点 / 边",M.vertices.length+" / "+M.edges.length],["最大独立集大小",M.n],["强连通分量",M.blocks.length],["源 / 汇",M.src.size+" / "+M.snk.size],["共享端分量 / 三方共用",L.joins+" / "+L.triples],["外层格 / 内层格",(meta.h-(meta.layers||0))+" / "+(meta.layers||0)],["最小强迫数",meta.k]];
+  el("summary").innerHTML=table.map(([u,w])=>"<div><dt>"+u+"</dt><dd>"+w+"</dd></div>").join("");
+  let total=0n,top=0n;
+  for(const {count} of scores.values()){total+=count;if(count>top)top=count}
+  el('total').textContent=fmt(total)+" 个最大独立集";
+  el("hist").innerHTML=[...scores].map(([d,t])=>'<button type="button" class="pick '+(d===meta.k?'best':'')+'" data-k="'+d+'" aria-label="需 '+d+' 点，共 '+t.count+' 个，查看实例"><span>'+d+'</span><span class="barbg"><span class="hbar" style="width:'+Number(t.count*100000n/top)/1000+'%;opacity:'+(d===meta.k?1:.56)+'"></span></span><span class="num">'+fmt(t.count)+'</span></button>').join("");
+  for(const a of el('hist').querySelectorAll('button'))a.onclick=()=>selectWitness(+a.dataset.k);
+  paint()
+ }catch(e){
+  if(ticket!==request)return;
+  el('status').textContent='这一图未能载入。'+e.message;
+  el('group').value=g;el('num').value=id+1;
+  console.error(e)
+ }
+}
+let frame,zoom=1,panX=0,panY=0,drag=null;
+function resetView(){
+ panX=panY=0;zoom=1;drag=null;el('zoom').value=1
+}
+function viewport(){
+ const [x,y,w,h]=frame,a=w/zoom,b=h/zoom,s=el('graph');
+ panX=Math.max(-(w-a)/2,Math.min((w-a)/2,panX));
+ panY=Math.max(-(h-b)/2,Math.min((h-b)/2,panY));
+ s.setAttribute("viewBox",[x+(w-a)/2+panX,y+(h-b)/2+panY,a,b].join(" "));
+ s.setAttribute('data-large',String(zoom>1));el('drag').hidden=zoom===1
+}
+el('zoom').onchange=e=>{zoom=Number(e.target.value);drag=null;viewport()};
+el('graph').onpointerdown=e=>{
+ if(zoom===1||!e.isPrimary||e.button!==0)return;
+ const s=el('graph'),scale=s.getScreenCTM().a;
+ drag={id:e.pointerId,x:e.clientX,y:e.clientY,panX,panY,scale};
+ s.setPointerCapture(e.pointerId)
+};
+el('graph').onpointermove=e=>{
+ if(!drag||e.pointerId!==drag.id)return;
+ panX=drag.panX-(e.clientX-drag.x)/drag.scale;
+ panY=drag.panY-(e.clientY-drag.y)/drag.scale;viewport()
+};
+el('graph').onlostpointercapture=()=>{drag=null};
+function paint(){
+ const {S,raw,edges,polygons,mate,black,idx,blocks,reps,sources,colors}=M;
+ const theta=angle*Math.PI/3,co=Math.cos(theta),si=Math.sin(theta),sign=mirrored?-1:1;
+ const vertices=(angle===0&&!mirrored)?M.vertices:M.vertices.map(([x,y,b])=>[sign*(x*co-y*si),x*si+y*co,b]);
+ el('mirror').setAttribute('aria-pressed',String(mirrored));
+ el('angle').value=angle;
+ const meta=groups[g], item=shown, xs=vertices.map(v=>v[0]), ys=vertices.map(v=>v[1]);
+ const x0=Math.min(...xs),x1=Math.max(...xs), y0=Math.min(...ys), y1=Math.max(...ys);
+ const svg=el('graph'), output=[];
+ frame=[x0-1.1,y0-1.1,x1-x0+2.2,y1-y0+2.2];viewport();
+ const {chosen:forced,points:mark}=propagate(M,pins,step);
+ function at(v){return vertices[v].slice(0,2).join(",")}
+ function seg(v,w,stroke,width){output.push('<polyline points="'+at(v)+' '+at(w)+'" fill="none" stroke="var(--'+stroke+')" stroke-width="'+width+'" stroke-linecap="round"/>')}
+ function dot(v,r,style){const [x,y]=vertices[v];output.push('<circle cx="'+x+'" cy="'+y+'" r="'+r+'" '+style+'/>')}
+ polygons.forEach((vs,i)=>{
+  const col=mode===0?(item[5]===raw[i]?'hot':colors[i]):mode===3?(L.degree[i]===3?'snk':L.degree[i]===2?'src':L.degree[i]===1?'mid':'third'):'third';
+  output.push('<polygon points="'+vs.map(at).join(" ")+'" fill="var(--'+col+')"><title>('+S[i].join(", ")+')</title></polygon>')
+ });
+ edges.forEach(([v,w])=>seg(v,w,mode===0?'ink':'sub',mode===0?.088:.068));
+ if(mode===1)edges.forEach(([v,w])=>{if(mate[v]===w)seg(v,w,'hot',.265)});
+ if(mode===3)polygons.forEach((vs,i)=>{
+  const x=vs.reduce((a,v)=>a+vertices[v][0],0)/6,y=vs.reduce((a,v)=>a+vertices[v][1],0)/6;
+  if(L.enclosed[i])output.push('<circle cx="'+x+'" cy="'+y+'" r=".66" fill="var(--hot)" stroke="var(--paper)" stroke-width=".16"/>');
+  if(L.labels[i].length){
+   const caption=L.labels[i].join('/');
+   output.push('<text x="'+x+'" y="'+(y+.43)+'" text-anchor="middle" font-family="system-ui" font-size="'+(caption.length>2?.86:1.27)+'" font-weight="700" fill="var(--'+(caption.includes('-')?'hot':'ink')+')">'+caption+'</text>')
+  }
+ });
+ if(mode===1||mode===2)vertices.forEach((v,j)=>dot(j,.169,'class="live" stroke-width=".07"'));
+ if(mode===2){
+  forced.forEach(v=>dot(v,.245,'class="choice" stroke-width=".043"'));
+  mark.forEach(b=>dot(b,.406,'fill="none" stroke="var(--hot)" stroke-width=".161"'));
+ }
+ svg.innerHTML=output.join("");
+ const removed=!!item[5];
+ const theme=mode===0?(g===0?[["mid","唯一分量"]]:[["src","源端分量"],["snk","汇端分量"],["mid","剩余区域"],...(removed?[["hot","可删格"]]:[])]):mode===1?[["hot","匹配边"],["sub","其他边"]]:mode===3?[["src","两方共用"],["snk","三方共用"],["hot","圆点 · 内层格"]]:[["hot","环圈 · 指定点"],["accent","实点 · 确定入选"],["mid","空心 · 其余顶点"]];
+ el('legend').innerHTML=theme.map(([c,t])=>'<span><i class="swatch" style="background:var(--'+c+')"></i>'+t+'</span>').join("");
+ for(const b of [0,1,2,3])el('s'+b).setAttribute('aria-pressed',String(mode===b));
+ for(const b of el('hist').querySelectorAll('button')){
+  const flag=mode===2&&+b.dataset.k===selected;
+  b.dataset.current=flag?'1':'0';b.setAttribute('aria-pressed',String(flag))
+ }
+ el('steps').hidden=mode!==2;el('step').value=step;
+ el('stepValue').textContent="已指定 "+step+" / "+pins.length;
+ el('forced').textContent="已确定入选 "+forced.length+" / "+black.length;
+ el('allOn').hidden=selected<0;
+ const desc=meta.layers?"每个有六个邻格的格子都是七格端分量的中心。外层格的数量恰好是 H("+meta.k+")。":g===8?(removed?"删去标记格可以得到唯一的 13 面最优图。":"无论删去哪一格，都不会得到 13 面最优图。"):g===0?"单格的两个最大独立集分别取黑点和白点。":("剩余区域的类型为 "+item[0].split('-').join('、')+"。F 表示四端零余量区域。数字表示接触的端分量数。");
+ const sides=L.joins?("接触格上的数字是所在区域对共享端分量的权重，共有 "+L.neg+" 处负权重。每个共享端分量上的权重和为 1。"):"这幅图没有共享端分量。";
+ el("explainer").textContent=mode===0?desc:mode===1?"粗线给出一组完美匹配。每个顶点恰好接到一条粗线，最大独立集在每条粗线上恰取一个端点。":mode===3?sides+"圆点只标记六面都被包围的格。":selected<0?"每个源选一个黑点，沿偏序向上确定其他分量。拖动滑块改变指定点数。全部源都指定后，全体黑点组成唯一相容的最大独立集。":"当前解恰需 "+selected+" 个指定点。每个标记点都代表一个能在此解中单独翻转的分量。若要唯一确定此解，这些分量各至少要指定一点。"
+}
+function entry(i){
+ const t=groups[i];
+ return '<option value="'+i+'">'+(i===8?'14 面 · 九种图':t.layers?'k = '+t.k+' · '+t.h+' 面，内层 '+t.layers+' 格':'k = '+t.k+'　'+t.h+' 面')+'</option>'
+}
+el("group").innerHTML='<optgroup label="最小规模">'+[0,1,2,3,4,5,6,7,9,10,11,12].map(entry).join("")+'</optgroup><optgroup label="补充图谱">'+[8,13,14,15,16].map(entry).join("")+'</optgroup>';
+el('group').onchange=e=>{const v=+e.target.value;return choose(v,groups[v].anchor)};
+el('jump').onchange=async e=>{
+ const v=e.target.value;if(v==='')return;
+ const special=Number(v)===groups[g].star||Number(v)===groups[g].negative;
+ if(special)mode=3;
+ return choose(g,+v)
+};
+el('angle').onchange=e=>{angle=Number(e.target.value);panX=panY=0;paint()};
+el('mirror').onclick=()=>{mirrored=!mirrored;panX=-panX;paint()};
+el('main').onclick=()=>choose(g,groups[g].anchor);
+el('num').onchange=e=>choose(g,e.target.valueAsNumber-1);
+el('prev').onclick=()=>choose(g,id-1);el('next').onclick=()=>choose(g,id+1);
+el('step').oninput=e=>{step=e.target.valueAsNumber;paint()};
+el('allOn').onclick=()=>{allSources();paint()};
+for(const m of [0,1,2,3])el('s'+m).onclick=()=>{mode=m;paint()};
+choose(g,id);
+</script>
+</body>
+</html>

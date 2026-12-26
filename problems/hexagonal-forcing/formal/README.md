@@ -1,0 +1,43 @@
+# Lean proof of the threshold for hexagonal systems
+
+[中文说明](../notes/06-形式化验证说明.md) · [Results](../RESULTS.md) · [All checked declarations](Audit.lean)
+
+The main result is [`Hex.Honey.answer`](Direct.lean). Its quantifiers range over the requested forcing number and the total number of cells. The graph is the union of the six edges of every cell. Exterior connectivity is defined by paths of missing cells that escape every finite set.
+
+~~~lean
+theorem answer (k h : ℕ) :
+    (∃ A : Finset Pt, A.card=h ∧ Hexagonal A ∧ HasPerfect A ∧ forcing A=k) ↔
+    (k=1 ∧ 1 ≤ h) ∨ (k=2 ∧ 13 ≤ h) ∨ (3 ≤ k ∧ 35*k ≤ 4*h+17)
+~~~
+
+The left side uses [`Maximum` and `Witness`](Sized.lean) on the original vertices. Incident cells can share coordinates, so the graph is constructed using sets. [`forcing`](Direct.lean) is implemented with `Nat.find` and characterized by `forcing_minimum`. [`H`](Exact.lean) is also a minimum defined by existence. In particular, neither integer is defined by the proposed formula.
+
+| Read in order | What it proves |
+|---|---|
+| [Honey](Honey.lean), [Grid](Grid.lean), [Outside](Outside.lean), [Boundary](Boundary.lean) | Coordinate model and equivalence of the hole, Euler and simple-boundary tests |
+| [World](World.lean), [OrderMap](OrderMap.lean), [Extrema](Extrema.lean) | Matched pairs, strongly connected components and the cost of forcing an order state |
+| [TreeExact](TreeExact.lean), [ExpandRegion](ExpandRegion.lean), [Hourglass](Hourglass.lean), [DiskLower](DiskLower.lean) | Decomposition, cell bounds and the general lower bound |
+| [AllSizes](AllSizes.lean), [Exact](Exact.lean), [Direct](Direct.lean) | Constructions at every admissible size, the minimum and the first counterexample |
+| [Asymptotic](Asymptotic.lean), [Inverse](Inverse.lean) | Limit and attainable forcing numbers at a fixed size |
+| [WeightedLocal](WeightedLocal.lean), [WeightedRare](WeightedRare.lean) | One-region criterion with signed weights and bounds on exceptional regions |
+| [OuterLayer](OuterLayer.lean), [OuterWheel](OuterWheel.lean), [OuterEstimate](OuterEstimate.lean) | Outer-cell lower bound and necessary conditions for equality |
+| [Excess](Excess.lean), [Coupling](Coupling.lean), [Offset](Offset.lean) | Sharper source/sink bound and optimal reflected extensions for $0\le d\le k-2$ |
+
+## Run the same check locally
+
+Use Lean 4.28.0, Python 3.10+ and Git. From this directory, with elan installed, run the following Bash commands. The first phase obtains mathlib at the revision in [lake-manifest.json](lake-manifest.json) and the cached files needed by the imports. The second phase uses the local toolchain and does not download anything.
+
+~~~bash
+set -euo pipefail
+export MATHLIB_NO_CACHE_ON_UPDATE=1
+lean --version
+mapfile -t modules < <(awk '/^import Mathlib\./ {print $2}' *.lean | sort -u)
+lake exe cache get "${modules[@]}"
+bin="$(lean --print-prefix)/bin"
+python3 -B -u check.py --lean "$bin/lean" --leanchecker "$bin/leanchecker" \
+  --mathlib .lake/packages/mathlib --replay
+~~~
+
+With a prebuilt standalone checkout, pass its root to `--mathlib`. The checker also accepts the path to the Lean executable on Windows. [check.py](check.py) starts with empty project output. It checks the source inventory, imports, build order, exit statuses, warnings and the axiom sets of 219 declarations. All 156 project modules must occur in the transitive import closure of `Audit`. The only allowed axioms are `propext`, `Classical.choice` and `Quot.sound`. The final step runs `leanchecker --fresh -v Audit` using the same Lean kernel. It provides a replay of the proof terms.
+
+The generation of the small integer tables can be checked with `python3 ../code/lean57.py` and `python3 ../code/tiles.py`. The tables are part of the source, and Lean verifies their needed properties. The proof of the threshold does not call Python, C++ or the large catalogue. The catalogue counts, auxiliary enumerations and the complete range of possible interior counts at a minimum outer layer have separate arguments in the research notes.
