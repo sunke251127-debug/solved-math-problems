@@ -1,8 +1,9 @@
 """Compare Lean's axiom output against the reviewed dependency list.
 
 Run from the Lean directory after a successful build. By default this runs
-Lean once. Pass a log to check saved output, or --list-only to check the
-names and order without starting Lean.
+#print axioms for each declaration in one Lean process. Pass --batch for
+a shared traversal of the kernel environment, a log for saved output, or
+--list-only to check the names and order without starting Lean.
 """
 
 import argparse
@@ -54,7 +55,7 @@ def groups(source, jobs):
     code = [line for line in source.splitlines() if line.strip() and not line.startswith("--")]
     if not code or code[0] != "import Patterns" or any(
             not line.startswith("#print axioms Patterns.") for line in code[1:]):
-        raise ValueError("Parallel audit requires import Patterns and plain #print axioms requests")
+        raise ValueError("Grouped audit requires import Patterns and plain #print axioms requests")
     requests = code[1:]
     # Interleave expensive neighboring proofs instead of piling them into one job.
     return [requests[i::jobs] for i in range(min(len(requests), jobs))]
@@ -89,6 +90,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     choose = parser.add_mutually_exclusive_group()
     choose.add_argument("--list-only", action="store_true", help="compare the two declaration lists")
+    choose.add_argument("--batch", action="store_true", help="share dependency traversals in Lean")
     choose.add_argument("--jobs", type=int, help="run this many Lean processes in parallel")
     choose.add_argument("log", nargs="?", type=Path, help="saved output of lake env lean Audit.lean")
     options = parser.parse_args()
@@ -108,7 +110,10 @@ def main():
     if options.log is not None:
         output = options.log.read_text(encoding="utf-8-sig")
     else:
-        command = ["lake", "env", "lean", "Audit.lean"]
+        if options.batch:
+            groups(source, 1)  # The batch reader accepts only the same plain requests.
+        driver = "BatchAudit.lean" if options.batch else "Audit.lean"
+        command = ["lake", "env", "lean", driver]
         run = subprocess.run(command, cwd=HERE, stdout=subprocess.PIPE, encoding="utf-8")
         if run.returncode:
             sys.stderr.write(run.stdout)

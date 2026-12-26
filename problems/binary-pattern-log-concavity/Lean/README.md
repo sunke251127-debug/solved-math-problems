@@ -261,8 +261,11 @@ lake build
 
 * `python3 check_axioms.py --list-only` checks the two name lists without compiling Lean.
 * `python3 check_axioms.py` runs the full audit after the build.
+* `python3 check_axioms.py --batch` shares work across declarations for quick local feedback. It still compares each output line with the same expected list.
 * `python3 check_axioms.py --jobs 3` runs the same requests in three Lean processes, as in CI. It checks the full source order before splitting and compares every output line in each group. Use the single process on machines with less memory.
 * `python3 check_axioms.py path/to/axioms.txt` verifies saved output from `lake env lean Audit.lean`.
+
+[BatchAudit.lean](BatchAudit.lean) starts with Lean's own axiom collector on the requested names. For each axiom it traces the reverse dependencies in the checked kernel environment. Every reported dependency therefore has a path from the declaration. To check for omissions it runs the original collector again on each group of names with identical results, using a fresh visited set. The union for that group must equal the reported set. The Lean script does not read the expected profiles. Use the original commands above to check it independently.
 
 When adding a theorem, include its `#print axioms` request and inspect the exact dependencies before adding a profile. Put examples in a file ending in `Test.lean` and link it in the [test guide](#independent-tests).
 
