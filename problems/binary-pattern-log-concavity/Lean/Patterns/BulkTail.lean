@@ -20,7 +20,7 @@ def Tail (P K J : ℕ) (U : ℝ) : Prop :=
 variable {P K J : ℕ} {z U : ℝ}
 
 theorem higher (hp : 1 ≤ P) (hk : 1 ≤ K) (hs : Tail P K J U)
-    (hr : Region P K ∨ U ≤ window P) (hz : z ∈ Icc 0 U) :
+    (hr : Region P K ∨ U ≤ Peak.improved P) (hz : z ∈ Icc 0 U) :
     Higher P K J z (reference P K z) := by
   intro c hc hi hb
   rcases le_total z 1 with he|he
@@ -29,7 +29,7 @@ theorem higher (hp : 1 ≤ P) (hk : 1 ≤ K) (hs : Tail P K J U)
   exact hm.trans_le (hs z ⟨he,hz.2⟩ c hc hi hb)
 
 theorem solve (hp : 1 ≤ P) (hk : 1 ≤ K) (hs : Tail P K J U)
-    (hr : Region P K ∨ U ≤ window P) (hz : z ∈ Icc 0 U) :
+    (hr : Region P K ∨ U ≤ Peak.improved P) (hz : z ∈ Icc 0 U) :
     Solves P K J U z := by
   obtain ⟨y,hy⟩ := tested_least P K J U z
   apply (full_iff hp hk hz.1 hz.2 hy).mpr
@@ -37,7 +37,7 @@ theorem solve (hp : 1 ≤ P) (hk : 1 ≤ K) (hs : Tail P K J U)
   exact (hy.2 (mem_insert _ _)).trans_lt (higher hp hk hs hr hz c hc hi hb)
 
 theorem uniform_search (hp : 1 ≤ P) (hk : 1 ≤ K) (hs : ScoreTail P K U)
-    (hr : Region P K ∨ U ≤ window P) :
+    (hr : Region P K ∨ U ≤ Peak.improved P) :
     ∃ J, ∀ z ∈ Icc 0 U, Solves P K J U z := by
   obtain ⟨J,hJ⟩ := hs (level K)
   exact ⟨J,fun _ hz => solve hp hk hJ hr hz⟩

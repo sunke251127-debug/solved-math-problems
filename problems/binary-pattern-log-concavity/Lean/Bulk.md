@@ -2,7 +2,7 @@
 
 [中文](Bulk.zh-CN.md) · [Lean index](README.md#critical) · [Two-interval test](LocalAxis.md) · [Optimal lengths](Turning.md) · [Analytic argument in Chinese](../two-run/envelope-effective.md)
 
-**For an explicit cutoff**, see the [threshold proof](Barrier.md). A dip requires $z>72p^2\exp(70/p+800/p^2)>10^6$. For $K\le89$ and [further parameters](Barrier.md#region), the reference lies strictly below the capped minimum for all positive weights. In that range [one high-score estimate](Barrier.md#tail) suffices for the search below.
+**For an explicit cutoff**, see the [threshold proof](Barrier.md). A dip requires $z>72p^2\exp(70/p+800/p^2)>10^6$. The [first threshold](Peak.md) lies strictly between $1187190.2024$ and $1187190.20276$. For $K\le89$ and [further parameters](Barrier.md#region), the reference lies strictly below the capped minimum for all positive weights. In that range [one high-score estimate](Barrier.md#tail) suffices for the search below.
 
 **Which pattern lengths can matter?** For every actual pattern parameter $p\ge1$, radius $0<x<1$ and weight $z>0$, Lean proves
 

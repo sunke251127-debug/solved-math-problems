@@ -18,7 +18,7 @@ variable {P K J : ℕ} {t U : ℝ}
 
 theorem safety (hp : 1 ≤ P) (hk : 1 ≤ K)
     (hs : ∀ t ∈ valid P K, 1 < t → ∃ J, Tail P K J t)
-    (hr : ∀ t ∈ valid P K, Region P K ∨ t ≤ window P) : HighSafe P K := by
+    (hr : ∀ t ∈ valid P K, Region P K ∨ t ≤ Peak.improved P) : HighSafe P K := by
   intro t hv p _
   rcases le_or_gt t 1 with ht|ht
   · refine ⟨0,?_⟩
@@ -34,12 +34,12 @@ theorem safety (hp : 1 ≤ P) (hk : 1 ≤ K)
 theorem two (hp : 1 ≤ P) (hu : P ≤ 55) (hk : 1 ≤ K)
     (hl : LongAlternative P K) (hc : ShortPass P K)
     (hs : ∀ t ∈ valid P K, 1 < t → ∃ J, Tail P K J t)
-    (hr : ∀ t ∈ valid P K, Region P K ∨ t ≤ window P) :
+    (hr : ∀ t ∈ valid P K, Region P K ∨ t ≤ Peak.improved P) :
     AtMostTwo (valid P K) :=
   LocalAxis.two_intervals hp hu hk hl hc (safety hp hk hs hr)
 
 theorem bounded (hp : 1 ≤ P) (hk : 1 ≤ K) (ht : 0 ≤ t) (hu : t < U)
-    (hs : Tail P K J U) (hr : Region P K ∨ U ≤ window P) :
+    (hs : Tail P K J U) (hr : Region P K ∨ U ≤ Peak.improved P) :
     Turning.Bounded P K t := by
   refine ⟨max J (LongPattern.bound J U),?_⟩
   filter_upwards [Ioo_mem_nhdsGT hu] with z hz
@@ -50,7 +50,7 @@ theorem bounded (hp : 1 ≤ P) (hk : 1 ≤ K) (ht : 0 ≤ t) (hu : t < U)
 
 theorem switches {c : Center} (hp : 1 ≤ P) (hk : 1 ≤ K)
     (hc : Target P K c) (ht : 0 ≤ t) (hu : t < U) (hs : Tail P K J U)
-    (hr : Region P K ∨ U ≤ window P) :
+    (hr : Region P K ∨ U ≤ Peak.improved P) :
     ¬FiniteFormulas P K t ↔ t ∈ valid P K ∧
       ∃ h : Switches P K c t, ∀ d, contact P K d t → h.Overtakes d :=
   global_switching_iff hp hk ht hc (bounded hp hk ht hu hs hr).cover

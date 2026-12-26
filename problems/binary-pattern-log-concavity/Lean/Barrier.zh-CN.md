@@ -2,7 +2,7 @@
 
 [English](Barrier.md) · [模型与参照](Axis.zh-CN.md#model) · [紧集上的最小值](Bulk.zh-CN.md) · [整数搜索](IntegerSearch.zh-CN.md) · [Lean 导航](README.md#critical)
 
-**先看两个数。** 权重不超过 $10^6$ 时，任何半径、任何模式的连续密度都严格大于 $1$。权重到 $1187190.20276$ 时，额外模式长度 $57$ 已经能使密度严格低于 $1$。这两个结论只用连续密度公式。要把它们用于有限串，最后还需要一条[高得分估计](#tail)。
+**先看两个数。** 权重不超过 $1187190.2024$ 时，任何半径、任何模式的连续密度都严格大于 $1$。权重到 $1187190.20276$ 时，额外模式长度 $57$ 已经能使密度严格低于 $1$。这两个结论只用连续密度公式。要把它们用于有限串，最后还需要一条[高得分估计](#tail)。
 
 [临界值](#contact) · [下界证明](#cost) · [上界证书](#witness) · [得分范围](#region) · [整数结论和前提](#tail)
 
@@ -102,7 +102,17 @@ $$
 - [`Patterns.Density.Barrier.fifty_five`](Patterns/BulkWitness.lean) 取 $p=55$，$x=0.77431075$，$e=0.87256908170515$ 和 $z=1187190.20276$。[`Patterns.Density.Barrier.small_bracket`](Patterns/BulkWitness.lean) 因而给出 $P\le55$ 时的 $L_P<Z_{\ge P}<1187190.20276$。
 - 对 $p\ge300000$，取 $x=1-12.013/p$，$e=0.8925$。[`Patterns.Density.Barrier.test_powers`](Patterns/BulkBracket.lean) 给出 $1/164980\le x^p\le1/160000$。[`Patterns.Density.Barrier.bracket`](Patterns/BulkCritical.lean) 得到 $B(p)<Z_p<73p^2$，[`Patterns.Density.Barrier.tail_bracket`](Patterns/BulkGlobal.lean) 也给出所有更长模式的首次接触范围。
 
-请区别两个整数。$51$ 使显式下界最小。要证明实际的临界权重最早出现在 $55$，仍需[另文的区间证书](../two-run/density.md)。本页没有假设这一数值分类。
+请区别两个整数。$51$ 使光滑下界最小。[用有理数逐项控制全部半径](Peak.zh-CN.md)得到真实的首次接触发生在 $55$，其次是 $56$。该证明也保留了随 $d$ 增长的指数因子。
+
+为下面两节记 $L_P^*=\max(L_P,T_P)$。由[改进的下界](Patterns/PeakWindow.lean)，当 $p\ge P$、$d\ge0$ 且 $(1+d)H_p(x,z)\le1$ 时，有 $z>L_P^*\exp(5.89d)$。其中
+
+$$
+T_P=\begin{cases}
+1187190.2024 & P\le55,\\
+1187224.0945 & P=56,\\
+1187300 & P\ge57.
+\end{cases}
+$$
 
 <a name="region"></a>
 
@@ -116,19 +126,19 @@ O_i(t)=Q_i\left(1-\frac{(i+1)t^i}{C_i(t)^2}\right),\qquad
 D=\min(Q_K,O_j(t)).
 $$
 
-**参数检验。** 如果存在奇数 $i\ge\max(K,89)$ 使 $((i+1)P)^2\le112.5L_P$，称条件 [Region](Patterns/BulkRegion.lean) 成立。[`Patterns.Density.Barrier.Region.test`](Patterns/BulkRegion.lean) 给出纯整数的充分条件
+**参数检验。** 如果存在奇数 $i\ge\max(K,89)$ 使 $((i+1)P)^2\le112.5L_P^*$，称条件 [Region](Patterns/BulkRegion.lean) 成立。[`Patterns.Density.Barrier.Region.test`](Patterns/BulkRegion.lean) 给出纯整数的充分条件
 
 $$
-(j+1)P\le\max(10606,90(P+35)).
+(j+1)P\le\max(11556,90(P+35)).
 $$
 
 | 允许的参数 | 可以直接取 |
 |---|---|
 | 任意 $P$，$K\le89$ | $i=89$ |
-| $P\le55$，$K\le191$ | $i=191$ |
-| $P=1$，$K\le10605$ | $i=10605$ |
+| $P\le55$，$K\le209$ | $i=209$ |
+| $P=1$，$K\le11555$ | $i=11555$ |
 
-**结论。** 若上述条件成立，[`Patterns.Density.Barrier.margin`](Patterns/BulkMargin.lean) 对所有正权重给出同一个相对余量。对于任意 $P,K$，在 $0<z\le L_P$ 上也有此结论。
+**结论。** 若上述条件成立，[`Patterns.Density.Barrier.margin`](Patterns/BulkMargin.lean) 对所有正权重给出同一个相对余量。对于任意 $P,K$，在 $0<z\le L_P^*$ 上也有此结论。
 
 $$
 \delta_K=\frac{1}{\max(10000,K+3)},\qquad D<(1-\delta_K)h_P(z).
@@ -146,7 +156,7 @@ $$
 
 ## 5　回到整数串还需要什么？
 
-以下将 $U$ 用作权重上界。假定 Region 成立或 $U\le L_P$。对每个 $z\in[1,U]$ 和每个符合参数、中心计数为正且得分 $k>J$ 的中心 $c$，只需这一条 [Tail](Patterns/BulkTail.lean) 估计
+以下将 $U$ 用作权重上界。假定 Region 成立或 $U\le L_P^*$。对每个 $z\in[1,U]$ 和每个符合参数、中心计数为正且得分 $k>J$ 的中心 $c$，只需这一条 [Tail](Patterns/BulkTail.lean) 估计
 
 $$
 G_c(z)\ge(1-\delta_K)h_P(z).

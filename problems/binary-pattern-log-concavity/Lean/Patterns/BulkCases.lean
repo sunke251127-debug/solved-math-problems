@@ -15,14 +15,14 @@ open Weighted Weighted.Axis Weighted.LocalAxis Weighted.IntegerSearch Set
 variable {P K J : ℕ} {z U : ℝ}
 
 theorem locate (hp : 1 ≤ P) (hk : 1 ≤ K) (hs : Tail P K J U)
-    (hr : Region P K ∨ U ≤ window P) (hz : z ∈ Icc 0 U)
+    (hr : Region P K ∨ U ≤ Peak.improved P) (hz : z ∈ Icc 0 U)
     {c : Center} (hc : c.fits P K) (hb : 0 < c.row z c.k) (he : c.gap z ≤ reference P K z) :
     c.k ≤ J ∧ c.p < LongPattern.bound J U := by
   have hi : c.k ≤ J := le_of_not_gt fun h => he.not_gt (higher hp hk hs hr hz c hc h hb)
   exact ⟨hi,LongPattern.below hp hk hz.1 hz.2 hc hi hb he⟩
 
 theorem finite_test (hp : 1 ≤ P) (hk : 1 ≤ K) (hs : Tail P K J U)
-    (hr : Region P K ∨ U ≤ window P) (hz : z ∈ Icc 0 U) :
+    (hr : Region P K ∨ U ≤ Peak.improved P) (hz : z ∈ Icc 0 U) :
     z ∈ valid P K ↔ ∀ c ∈ search P K J U z, 0 < c.row z c.k →
       reference P K z ≤ c.gap z := by
   constructor
@@ -38,7 +38,7 @@ theorem finite_test (hp : 1 ≤ P) (hk : 1 ≤ K) (hs : Tail P K J U)
   exact ⟨hz.1,(hy.unique hm) ▸ hl⟩
 
 theorem all_on_cap (hp : 1 ≤ P) (hk : 1 ≤ K) (hs : Tail P K J U)
-    (hr : Region P K ∨ U ≤ window P) :
+    (hr : Region P K ∨ U ≤ Peak.improved P) :
     ∃ B N, ∀ z ∈ Icc 0 U, z ∈ cap P K → LastShift.AllScores P K B N z := by
   let B := max J (LongPattern.bound J U)
   have hb : ∀ z ∈ Icc 0 U, Rectangle P K B z := by

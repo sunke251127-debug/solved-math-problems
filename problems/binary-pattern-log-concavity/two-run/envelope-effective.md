@@ -82,7 +82,7 @@ $$
 
 **Lean 对照。** [有限串的统一余量](../Lean/Patterns/LocalMargin.lean)还把 $D$ 换成有限串见证，用紧性取得共同的正余量。[得分截断](../Lean/Patterns/LocalScore.lean)和[矩形归约](../Lean/Patterns/LongPatternApplications.lean)现只需两个外部条件，即上面的鞍点严格改进和大列估计。下一节的长模式界已无条件形式化。若 $16U\le\max(16,P+2)^2$，则 $h=1>D$，可直接省去鞍点严格改进。
 
-**直接给出相对余量。** 令 $L_P=B(\max(51,P))$，其中 $B(p)=72p^2\exp(70/p+800/p^2)$。当 $U\le L_P$ 或满足[整数参数检验](../Lean/Barrier.zh-CN.md#region)时，例如任意 $P$ 和 $K\le89$，有 $D<(1-1/\max(10000,K+3))h$。因此这里可以直接用[固定精度的大列估计](../Lean/Barrier.zh-CN.md#tail)得到有效的得分截断。该估计仍需由解析部分提供。
+**直接给出相对余量。** 令 $L_P=\max(1187190.2024,B(\max(51,P)))$，其中 $B(p)=72p^2\exp(70/p+800/p^2)$，常数项见[临界值排序和深度界](../Lean/Peak.zh-CN.md)。当 $U\le L_P$ 或满足[整数参数检验](../Lean/Barrier.zh-CN.md#region)时，例如任意 $P$ 和 $K\le89$ 或 $P\le55,K\le209$，有 $D<(1-1/\max(10000,K+3))h$。因此这里可以直接用[固定精度的大列估计](../Lean/Barrier.zh-CN.md#tail)得到有效的得分截断。该估计仍需由解析部分提供。
 
 ## 3. 再截断模式长度
 

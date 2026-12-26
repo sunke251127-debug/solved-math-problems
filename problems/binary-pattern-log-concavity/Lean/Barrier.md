@@ -2,7 +2,7 @@
 
 [中文](Barrier.zh-CN.md) · [Model and reference](Axis.md#model) · [Compact minimum](Bulk.md) · [Integer search](IntegerSearch.md) · [Lean index](README.md#critical)
 
-**Two useful weights.** Up to weight $10^6$, the continuous density is strictly above $1$ at every radius and for every pattern. At weight $1187190.20276$, an extra pattern of length $57$ already gives a value strictly below $1$. Both results use the continuous density formula. The last step for finite words needs a [high-score estimate](#tail).
+**Two useful weights.** Up to weight $1187190.2024$, the continuous density is strictly above $1$ at every radius and for every pattern. At weight $1187190.20276$, an extra pattern of length $57$ already gives a value strictly below $1$. Both results use the continuous density formula. The last step for finite words needs a [high-score estimate](#tail).
 
 [Thresholds](#contact) · [Lower bound](#cost) · [Upper certificates](#witness) · [Score range](#region) · [Finite words and hypotheses](#tail)
 
@@ -102,7 +102,17 @@ $$
 - [`Patterns.Density.Barrier.fifty_five`](Patterns/BulkWitness.lean) uses $p=55$, $x=0.77431075$, $e=0.87256908170515$ and $z=1187190.20276$. Hence [`Patterns.Density.Barrier.small_bracket`](Patterns/BulkWitness.lean) gives $L_P<Z_{\ge P}<1187190.20276$ for $P\le55$.
 - For $p\ge300000$, take $x=1-12.013/p$ and $e=0.8925$. [`Patterns.Density.Barrier.test_powers`](Patterns/BulkBracket.lean) gives $1/164980\le x^p\le1/160000$. [`Patterns.Density.Barrier.bracket`](Patterns/BulkCritical.lean) yields $B(p)<Z_p<73p^2$ and [`Patterns.Density.Barrier.tail_bracket`](Patterns/BulkGlobal.lean) also bounds the first contact over all longer patterns.
 
-Two integers play different roles. The explicit lower bound is minimized at $51$. Locating the first actual threshold at $55$ still uses [separate interval certificates](../two-run/density.md). This page assumes no such numerical classification.
+Two integers play different roles. The smooth lower bound is minimized at $51$. A [rational certificate covering all radii](Peak.md) puts the first actual contact at $55$, followed by $56$. The proof retains the exponential factor in $d$.
+
+For the next two sections put $L_P^*=\max(L_P,T_P)$. The [improved bound](Patterns/PeakWindow.lean) for $p\ge P$, $d\ge0$ and $(1+d)H_p(x,z)\le1$ gives $z>L_P^*\exp(5.89d)$, with
+
+$$
+T_P=\begin{cases}
+1187190.2024 & P\le55,\\
+1187224.0945 & P=56,\\
+1187300 & P\ge57.
+\end{cases}
+$$
 
 <a name="region"></a>
 
@@ -116,19 +126,19 @@ O_i(t)=Q_i\left(1-\frac{(i+1)t^i}{C_i(t)^2}\right),\qquad
 D=\min(Q_K,O_j(t)).
 $$
 
-**Parameter test.** The condition [Region](Patterns/BulkRegion.lean) asks for an odd $i\ge\max(K,89)$ with $((i+1)P)^2\le112.5L_P$. A sufficient test using only integers is [`Patterns.Density.Barrier.Region.test`](Patterns/BulkRegion.lean).
+**Parameter test.** The condition [Region](Patterns/BulkRegion.lean) asks for an odd $i\ge\max(K,89)$ with $((i+1)P)^2\le112.5L_P^*$. A sufficient test using only integers is [`Patterns.Density.Barrier.Region.test`](Patterns/BulkRegion.lean).
 
 $$
-(j+1)P\le\max(10606,90(P+35)).
+(j+1)P\le\max(11556,90(P+35)).
 $$
 
 | Parameters | A choice that works |
 |---|---|
 | Any $P$, $K\le89$ | $i=89$ |
-| $P\le55$, $K\le191$ | $i=191$ |
-| $P=1$, $K\le10605$ | $i=10605$ |
+| $P\le55$, $K\le209$ | $i=209$ |
+| $P=1$, $K\le11555$ | $i=11555$ |
 
-**Result.** Under this condition [`Patterns.Density.Barrier.margin`](Patterns/BulkMargin.lean) gives one relative margin for every positive weight. It also holds for arbitrary $P,K$ throughout $0<z\le L_P$.
+**Result.** Under this condition [`Patterns.Density.Barrier.margin`](Patterns/BulkMargin.lean) gives one relative margin for every positive weight. It also holds for arbitrary $P,K$ throughout $0<z\le L_P^*$.
 
 $$
 \delta_K=\frac{1}{\max(10000,K+3)},\qquad D<(1-\delta_K)h_P(z).
@@ -146,7 +156,7 @@ Thus $(1+d)O_i(t)<0.9999$. The [bound from any allowed odd score](Patterns/Finit
 
 ## 5　What remains for finite words?
 
-Use $U$ now for the weight ceiling. Assume Region holds or $U\le L_P$. For each $z\in[1,U]$ and every admissible center $c$ with positive middle count and score $k>J$, the single estimate [Tail](Patterns/BulkTail.lean) suffices.
+Use $U$ now for the weight ceiling. Assume Region holds or $U\le L_P^*$. For each $z\in[1,U]$ and every admissible center $c$ with positive middle count and score $k>J$, the single estimate [Tail](Patterns/BulkTail.lean) suffices.
 
 $$
 G_c(z)\ge(1-\delta_K)h_P(z).

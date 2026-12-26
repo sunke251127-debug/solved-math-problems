@@ -17,6 +17,7 @@
 | Can a short word prevent infinite switching? | [Finite contacts and moving lengths](CriticalOrder.md) | [有限取等与无穷切换](CriticalOrder.zh-CN.md) |
 | Which columns are needed? | [Density bounds and the minimum](Bulk.md) | [密度界与全局最小值](Bulk.zh-CN.md) |
 | When does the density first reach 1? | [Thresholds and a uniform margin](Barrier.md) | [临界权重和统一余量](Barrier.zh-CN.md) |
+| Which lengths are first and second? | [Rational certificates for 57 and 58](Peak.md) | [长度 57、58 的有理数证书](Peak.zh-CN.md) |
 | What happens at a zero of the first correction? | [Second order](Second.md) | [二阶项与端点](Second.zh-CN.md) |
 | Can a finite word attain the bound? | [Ties and degrees](Contacts.md) | [有限取等与代数次数](Contacts.zh-CN.md) |
 | Can the shortest failure diverge? | [Failures and rational formulas](Joint.md) | [最短反例与有理函数切换](Joint.zh-CN.md) |
@@ -51,6 +52,7 @@ Run `lake build` in this directory. A Lean file with `import Patterns` can use a
 | [Finite detection](LocalAxis.md#table) on compact sets and a quartic contact bound for a given table | [`Patterns.Weighted.LocalAxis.compact_iff`](Patterns/LocalCompact.lean) · [`Patterns.Weighted.LocalAxis.cuts_count`](Patterns/LocalCount.lean) |
 | [Capped density](Bulk.md#proof) for all positive weights. Every dip has $16\le p+2<4\sqrt z$ | [`Patterns.Weighted.LocalAxis.weight_bound`](Patterns/LocalProfile.lean) · [`Patterns.Weighted.LocalAxis.compact_least`](Patterns/LocalFloor.lean) · [`Patterns.Weighted.LocalAxis.bulk_continuous`](Patterns/LocalTube.lean) |
 | [Critical weights](Barrier.md#contact), depth of a dip and rational upper certificates | [`Patterns.Density.Barrier.fixed`](Patterns/BulkCritical.lean) · [`Patterns.Density.Barrier.firstWeight_min`](Patterns/BulkGlobal.lean) · [`Patterns.Density.Barrier.depth_bound`](Patterns/BulkBarrier.lean) · [`Patterns.Density.Barrier.fifty_five`](Patterns/BulkWitness.lean) · [`Patterns.Density.Barrier.bracket`](Patterns/BulkCritical.lean) |
+| [First two pattern lengths](Peak.md) and the [certificate for each row](Peak.md#row) | [`Patterns.Density.Peak.bounds`](Patterns/PeakOrder.lean) · [`Patterns.Density.Peak.earliest`](Patterns/PeakOrder.lean) · [`Patterns.Density.Peak.runner_up`](Patterns/PeakOrder.lean) · [`Patterns.Density.Peak.certify`](Patterns/PeakCertificate.lean) · [`Patterns.Density.Peak.depth`](Patterns/PeakWindow.lean) |
 | [Relative margin](Barrier.md#region) for all $K\le89$ and beyond. [Finite search](Barrier.md#tail) assumes one high-score estimate | [`Patterns.Density.Barrier.Region.test`](Patterns/BulkRegion.lean) · [`Patterns.Density.Barrier.margin`](Patterns/BulkMargin.lean) · [`Patterns.Density.Barrier.finite_test`](Patterns/BulkCases.lean) · [`Patterns.Density.Barrier.solve`](Patterns/BulkTail.lean) · [`Patterns.Density.Barrier.two`](Patterns/BulkAxis.lean) |
 | [One comparison length for all parameters](FiniteAxis.md#box) at each fixed horizon | [`Patterns.Weighted.FiniteAxis.universal_counts`](Patterns/FiniteAxisUniversal.lean) · [`Patterns.Weighted.FiniteAxis.cofinal`](Patterns/FiniteAxisUniversal.lean) |
 | [Counting and locating the returns](FiniteAxis.md#limit) that have short witnesses | [`Patterns.Weighted.FiniteAxis.count_all`](Patterns/FiniteAxisCount.lean) · [`Patterns.Weighted.FiniteAxis.positions`](Patterns/FiniteAxisPositions.lean) |
@@ -226,6 +228,7 @@ For the [eventual theorem](../two-run/envelope-eventual.md), the starting length
 | Constant tails, selection at any weight, all minimizers and the value at algebraic weights | [IntegerSearchTest](IntegerSearchTest.lean) |
 | Finite exceptions, all orders, corner counts, tangent contacts and the hypotheses for all scores | [CriticalOrderTest](CriticalOrderTest.lean) |
 | Strict thresholds, integer parameter tests, the relative margin and conditional search | [BarrierTest](BarrierTest.lean) |
+| Ranking and depth estimates for all radii, with the enlarged score ranges | [PeakTest](PeakTest.lean) |
 | Shortest failing length, its exact root and persistent failures | [ShortWordsTest](ShortWordsTest.lean) |
 | Explicit pattern cutoffs, the endpoint margin and zero neighbors | [LongPatternTest](LongPatternTest.lean) |
 | Even starting score, unbounded cap and two signs at a critical root | [ScoreBandsTest](ScoreBandsTest.lean) |

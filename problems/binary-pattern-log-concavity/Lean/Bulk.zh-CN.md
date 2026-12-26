@@ -2,7 +2,7 @@
 
 [English](Bulk.md) · [Lean 导航](README.md#critical) · [双区间检验](LocalAxis.zh-CN.md) · [切换到最优串长](Turning.zh-CN.md) · [原解析证明](../two-run/envelope-effective.md)
 
-**直接用显式界时**，见[临界权重证明](Barrier.zh-CN.md)。出现密度低谷需要 $z>72p^2\exp(70/p+800/p^2)>10^6$。当 $K\le89$ 或满足[更广的参数条件](Barrier.zh-CN.md#region)时，参照在所有正权重下都严格低于截在 1 的密度下确界。此时下文的搜索只需[一条高得分估计](Barrier.zh-CN.md#tail)。
+**直接用显式界时**，见[临界权重证明](Barrier.zh-CN.md)。出现密度低谷需要 $z>72p^2\exp(70/p+800/p^2)>10^6$。[最小的临界权重](Peak.zh-CN.md)严格介于 $1187190.2024$ 和 $1187190.20276$ 之间。当 $K\le89$ 或满足[更广的参数条件](Barrier.zh-CN.md#region)时，参照在所有正权重下都严格低于截在 1 的密度下确界。此时下文的搜索只需[一条高得分估计](Barrier.zh-CN.md#tail)。
 
 **哪些模式长度值得检查？** 对任意实际模式参数 $p\ge1$、半径 $0<x<1$ 和权重 $z>0$，Lean 证明
 

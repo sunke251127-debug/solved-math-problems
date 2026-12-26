@@ -37,11 +37,20 @@ theorem monotone (hp : 51 ≤ p) (hpq : p ≤ q) : bound p ≤ bound q := by
   field_simp
   linarith only [mul_nonneg (sub_nonneg.mpr hpq) hc]
 
-theorem below_fifty (hq : 0 < q) (hq' : q ≤ 50) : bound 50 ≤ bound q := by
-  apply compare (by norm_num) hq
+theorem decreasing (hq : 0 < q) (h : q ≤ p) (hp : p ≤ 50) :
+    bound p ≤ bound q := by
+  have hi := hq.trans_le h
+  apply compare hi hq
+  have ht : 0 ≤ 70*p+1600-2*p^2 := by
+    linarith only [mul_nonneg (sub_nonneg.mpr hp) (show 0 ≤ 2*p+30 by positivity)]
+  have hc : 0 ≤ (70*p+800-2*p^2)*q+800*p := by
+    linarith only [mul_nonneg ht hq.le,h]
   unfold correction
   field_simp
-  linarith only [mul_nonneg (sub_nonneg.mpr hq') (show 0 ≤ 16-0.28*q by linarith)]
+  linarith only [mul_nonneg (sub_nonneg.mpr h) hc]
+
+theorem below_fifty (hq : 0 < q) (hq' : q ≤ 50) : bound 50 ≤ bound q :=
+  decreasing hq hq' le_rfl
 
 theorem middle : bound 51 ≤ bound 50 := by
   have ht : (51:ℝ)^2 ≤ 50^2 * exp (correction (1/50) - correction (1/51)) := by

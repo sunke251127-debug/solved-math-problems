@@ -7,7 +7,7 @@
 | 要核对的问题 | 证明入口 |
 |---|---|
 | 双区间如何判定？ | [恢复点与有限检验](../../Lean/LocalAxis.zh-CN.md) · [连续密度与得分截断](../../Lean/Bulk.zh-CN.md) |
-| 连续密度何时降到 1？ | [临界权重与检验点](../../Lean/Barrier.zh-CN.md) · [回到有限串的尾界](../../Lean/Barrier.zh-CN.md#tail) |
+| 连续密度何时降到 1？ | [临界权重与检验点](../../Lean/Barrier.zh-CN.md) · [为什么长度 57 最早？](../../Lean/Peak.zh-CN.md) · [回到有限串的尾界](../../Lean/Barrier.zh-CN.md#tail) |
 | 还不知道串长截断，如何检验双区间？ | [两张表与准确极限](../../Lean/FiniteAxis.zh-CN.md) · [独立复算](universal_tables.py) |
 | 为什么能略去得分 1 和 2？ | [严格比较、下确界和最优串长](../../Lean/LowScores.zh-CN.md) |
 | 得分 3 的首次失效可以有多晚？ | [精确区间与最短长度](../../Lean/Third.zh-CN.md) · [计算器](third_score.py) |

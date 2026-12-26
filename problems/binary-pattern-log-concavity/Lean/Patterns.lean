@@ -37,7 +37,7 @@ import Patterns.LocalApplications
 import Patterns.LocalCount
 import Patterns.LocalDip
 import Patterns.BulkAxis
-import Patterns.BulkWitness
+import Patterns.PeakWindow
 import Patterns.LongPatternFull
 import Patterns.FiniteAxisPositions
 import Patterns.ScoreTwoOptimal

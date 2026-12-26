@@ -13,16 +13,16 @@ open Patterns.Weighted.IntegerSearch
 variable {p P K J : ℕ} {x z d U : ℝ}
 
 example (hp : 0 < p) (hx : x ∈ Ioo 0 1) (hz : 0 < z) (hd : 0 ≤ d)
-    (hl : (1+d)*profile p x z ≤ 1) :
+    (hl : (1+d)*Density.profile p x z ≤ 1) :
     Barrier.bound p * Real.exp (5.89*d) < z :=
   depth_bound hp hx.1 hx.2 hz hd hl
 
 example (hp : 0 < p) (hx : x ∈ Ioo 0 1) (hz : 0 < z) (hu : z ≤ 1000000) :
-    1 < profile p x z :=
+    1 < Density.profile p x z :=
   profile_strict hp le_rfl hx.1 hx.2 hz (hu.trans (million p).le)
 
 example (hp : 14 ≤ p) (hz : 0 < z) :
-    IsLeast ((fun x => profile p x z) '' Ioo 0 1) 1 ↔ z = Barrier.critical p :=
+    IsLeast ((fun x => Density.profile p x z) '' Ioo 0 1) 1 ↔ z = Barrier.critical p :=
   (Barrier.fixed hp hz).2.1
 
 example (hp : 300000 ≤ p) :
@@ -61,6 +61,6 @@ example (hp : 1 ≤ P) (hk : 1 ≤ K) (h : K ≤ 89) (hs : Tail P K J U)
       reference P K z ≤ c.gap z :=
   Barrier.finite_test hp hk hs (.inl (Region.low P h)) hz
 
-example (hp : 1 ≤ P) (hk : 1 ≤ K) (hu : U ≤ 1000000) (hs : ScoreTail P K U) :
+example (hp : 1 ≤ P) (hk : 1 ≤ K) (hu : U ≤ 1187190.2024) (hs : ScoreTail P K U) :
     ∃ J, ∀ z ∈ Icc 0 U, Solves P K J U z :=
-  uniform_search hp hk hs (.inr (hu.trans (million P).le))
+  uniform_search hp hk hs (.inr (hu.trans (Peak.universal P)))
