@@ -47,6 +47,10 @@ $$
 
 **[最短反例与最优值公式](Lean/Joint.zh-CN.md)**　对任意正整数 $P,K$，在 $z\ge1$ 时，[`Patterns.Weighted.Joint.active_iff`](Lean/Patterns/JointActive.lean)刻画所有极限等于参照的固定列。在任意有限一阶根 $W$ 的右侧，[`Patterns.Weighted.Joint.root_dichotomy`](Lean/Patterns/JointFirst.lean)证明最短反例可取固定中心，或所有反例长度趋于无穷。上述 26 组负号参数均属[第一种](Lean/Patterns/JointExamples.lean)。给定有限列覆盖和有限接触点的非零右导数，[`Patterns.Weighted.Joint.infinite_iff`](Lean/Patterns/JointSwitch.lean)把无穷多有理分支的必要性等价地化为 $W\in E$ 且没有严格下穿的有限取等。一般参数下这两项输入见[全轴归约](two-run/critical-function/03-all-axis.md)和[取等分类](two-run/critical-function/25-axis.md)。
 
+**[从首次失效到最优串长](Lean/Turning.zh-CN.md)**　方向 IV、$p=P$、首个保留奇数列 $j>P$，设根处间隙的二阶项为正。[`Patterns.Weighted.Turning.certified_switches`](Lean/Patterns/TurningCertified.lean)覆盖 486 组确定正号的 $(P,K)$。从右边靠近一阶根时，在该列的长串中，[每个充分大整数都单独最优一段](Lean/Patterns/TurningMinima.lean)。[最优长度除以首次失效长度趋于 2](Lean/Patterns/TurningValue.lean)，[取整误差极限区间宽度为 1](Lean/Patterns/TurningSharp.lean)，两种[阈值的代数次数均至多 $2j$](Lean/Patterns/TurningAlgebraic.lean)。
+
+**何时给出全局最优？** 若反例串长都趋于无穷，且有有限列覆盖，[`Patterns.Weighted.Turning.Ladder.global_rate`](Lean/Patterns/TurningGlobal.lean)给出全局最优值偏离参照的二阶极限，[`Patterns.Weighted.Turning.Ladder.global_count`](Lean/Patterns/TurningCount.lean)用整数最优长度之差精确计数局部折点。判定全部并列和全局最短反例所需的界见[假设表](Lean/Turning.zh-CN.md#global)。
+
 **[有限取等的次数和位置](Lean/Contacts.zh-CN.md)**　任意正整数 $P,K$ 下，[每个得分 $k$ 的固定中心至多有 $3(k+1)$ 个非负取等权重](Lean/Patterns/ContactCount.lean)，均为大于 1 的代数数。若 $p\ge2$，[代数次数严格小于串长](Lean/Patterns/ContactMinimal.lean)。[`Patterns.Weighted.Joint.recurrent_boundary`](Lean/Patterns/ContactNearby.lean)只需某个有界的模式和分数范围能给出任意近的反例，就能推出有效边界点为代数数。给定有效性或有限最优性，[有理权重给出有理最优值](Lean/Patterns/ContactField.lean)。这些论证不依赖外部区间证书。
 
 **取等中心的定位。** 对 $2\le P\le24$，[`Patterns.Weighted.Joint.contact.location`](Lean/Patterns/ContactLocation.lean)在接触与恢复假设下排除中等长度的额外模式取等。除可能的换支点外，实际 $p<55$ 的有效取等必在最右端。结合[长模式接触与覆盖假设](Lean/Contacts.zh-CN.md#location)，[`Patterns.Weighted.Joint.short_switch`](Lean/Patterns/ContactSwitch.lean)给出短模式的切换判据。
@@ -126,7 +130,7 @@ $$
 
 | 问题 | 数学结果与证明 | Lean 覆盖范围 |
 |---|---|---|
-| 所有 $z\ge0$ 同时取全局最优 | [全权重定理](two-run/global-activity.md)与[大权重估计](two-run/global-tail.md)。模式长度、分数的有限列表只依赖 $P,K$。切换点至多有一个聚点 | 分析与组合证明。[`Patterns.Weighted.Eventual.gap_first`](Lean/Patterns/EventualRate.lean) 给出一阶极限。[整数复核](two-run/verify_global_activity.py)另查七类项对 |
+| 所有 $z\ge0$ 同时取全局最优 | [全权重定理](two-run/global-activity.md)与[大权重估计](two-run/global-tail.md)。模式长度、分数的有限列表只依赖 $P,K$。切换点至多有一个聚点 | 分析与组合证明。[`Patterns.Weighted.Eventual.gap_first`](Lean/Patterns/EventualRate.lean) 给出一阶极限。[局部切换](Lean/Turning.zh-CN.md#global)列明全局假设。[整数复核](two-run/verify_global_activity.py)另查七类项对 |
 | 任意 $P,K$，每个充分大的串长，$0\le z<\infty$ | [首个奇数列的判据](two-run/envelope-eventual.md)。$J(P)\sim e^{2P+2}/4$，$j<J(P)$ 时包含端点，否则排除。可用[整数计算器](two-run/eventual_bound.py) | [`Patterns.Weighted.Eventual.FirstOpen.columns`](Lean/Patterns/EventualSwitch.lean) 逐列充要条件、[`Patterns.Weighted.Eventual.necessary`](Lean/Patterns/EventualColumns.lean) 统一必要性。统一充分性用解析证明 |
 | 临界端点的方向与短串反例 | [前三个分界点](Lean/Patterns/EventualExamples.lean)和权重 17、串长 35 的[字面反例](Lean/Patterns/EventualReversal.lean) | [`Patterns.Weighted.Eventual.first_open_three`](Lean/Patterns/EventualExamples.lean) · [`Patterns.Weighted.Eventual.reversal`](Lean/Patterns/EventualReversal.lean) |
 | 充分长的每一行，任意实目标及最优位置 | [临界权重](two-run/eventual-targets.md)及[精确最小值](two-run/eventual-minimum.md)，每种问题至多五个候选。零权重下限的两列平局另有唯一切换 | [`Patterns.Weighted.Eventual.gap_first`](Lean/Patterns/EventualRate.lean) 证明任意固定列一阶极限。其余用解析证明、密度证书和[独立复核](two-run/verify_eventual.py) |

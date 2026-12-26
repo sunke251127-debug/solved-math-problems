@@ -10,6 +10,8 @@
 
 [Finite ties and algebraic weights](Contacts.md) · [有限取等与代数权重](Contacts.zh-CN.md)
 
+[First failure and optimal length](Turning.md) · [首次失效与最优串长](Turning.zh-CN.md)
+
 [Attribution by theorem](../../../CONTRIBUTIONS.md) · [中文贡献表](../../../CONTRIBUTIONS.zh-CN.md)
 
 The project name Ronova refers to the cutoff theorem below. The audit checks logical dependencies of these declarations. Ordinary strictness, the fixed-column Fibonacci term, Liu's diagonal sufficiency, the shifted integer convolution bounds and classical Turán recurrences all have earlier sources or direct derivations. The Lean development gives separate proofs. See the [prior-work comparison](../two-run/convolution-prior.md), including the distinction between the elementary proof and Lorentzian operators.
@@ -44,6 +46,8 @@ Run `lake build` in this directory. A Lean file with `import Patterns` can use a
 | --- | --- |
 | [Shortest failures](Joint.md#first) at every finite first-order root and all ties among fixed column limits at $z\ge1$ | [`Patterns.Weighted.Joint.root_dichotomy`](Patterns/JointFirst.lean) · [`Patterns.Weighted.Joint.active_iff`](Patterns/JointActive.lean) · [`Patterns.Weighted.Joint.negative_stable`](Patterns/JointExamples.lean) |
 | [Rational formulas near a root](Joint.md#switch) with a finite cover and transverse contacts | [`Patterns.Weighted.Joint.escapes.no_finite`](Patterns/JointRational.lean) · [`Patterns.Weighted.Joint.infinite_iff`](Patterns/JointSwitch.lean) |
+| [First failure vs. optimal length](Turning.md) on the active column tail for a positive second correction, including 486 certified pairs | [`Patterns.Weighted.Turning.certified_switches`](Patterns/TurningCertified.lean) · [`Patterns.Weighted.Turning.Ladder.ratio`](Patterns/TurningValue.lean) · [`Patterns.Weighted.Turning.Ladder.next_phase`](Patterns/TurningSharp.lean) |
+| [Value and corners](Turning.md#global) under escape and a finite cover. All minimizing lengths with bounded winning columns | [`Patterns.Weighted.Turning.Ladder.global_least`](Patterns/TurningGlobal.lean) · [`Patterns.Weighted.Turning.Ladder.ties`](Patterns/TurningAll.lean) · [`Patterns.Weighted.Turning.Ladder.global_count`](Patterns/TurningCount.lean) |
 | Score five of $10$ with $1000$, $1100$ or $1110$. All finite lengths at the root and all fixed odd scores eventually | [`Patterns.Weighted.Fifth.tail_iff`](Patterns/FifthEndpoint.lean) · [`Patterns.Weighted.Fifth.columns_iff`](Patterns/FifthOptimal.lean) |
 | [Minimizing lengths at score five](Fifth.md) for all weights, all ties and all five examples | [`Patterns.Weighted.Fifth.Steps.rounding`](Patterns/FifthReal.lean) · [`Patterns.Weighted.Fifth.Steps.tie`](Patterns/FifthWinners.lean) · [`Patterns.Weighted.Fifth.Steps.length_1039011070`](Patterns/FifthLengths.lean) |
 | Nondifferentiability at every switch, rate of escape and asymptotic spacing | [`Patterns.Weighted.Fifth.Steps.corner`](Patterns/FifthCorner.lean) · [`Patterns.Weighted.Fifth.Steps.integer_speed`](Patterns/FifthSpacing.lean) · [`Patterns.Weighted.Fifth.Steps.spacing`](Patterns/FifthSpacing.lean) |
@@ -94,6 +98,8 @@ import Patterns
 #check Patterns.Weighted.Joint.contact.algebraic
 #check Patterns.Weighted.Joint.contact.length_degree
 #check Patterns.Weighted.Joint.infinite_iff
+#check Patterns.Weighted.Turning.certified_switches
+#check Patterns.Weighted.Turning.Ladder.global_description
 #check Patterns.Weighted.Fifth.tail_iff
 #check Patterns.Weighted.Axis.Contacts.two_intervals
 #check Patterns.Weighted.Threshold.third_endpoint
@@ -168,6 +174,7 @@ For the [eventual theorem](../two-run/envelope-eventual.md), the starting length
 | Four orientations, valid and invalid sign certificates, and strict endpoint bounds | [SecondTest](SecondTest.lean) |
 | Fixed columns, first failures, algebraic boundaries and the hypotheses for rational switching | [JointTest](JointTest.lean) |
 | Algebraic degrees, tie counts, transcendental weights and the contact hypotheses | [ContactTest](ContactTest.lean) |
+| Integer switches, rounding errors, global hypotheses and the score-689 example | [TurningTest](TurningTest.lean) |
 | Compare public theorems reported by Lean with the audit list | [InventoryTest](InventoryTest.lean) |
 | The fifth score, exact switches, optimal lengths, spacing and the conditional cross-pattern result | [FifthTest](FifthTest.lean) |
 | Two simultaneous gaps and an infinite family with no common safe right neighborhood | [TwoIntervalsTest](TwoIntervalsTest.lean) |

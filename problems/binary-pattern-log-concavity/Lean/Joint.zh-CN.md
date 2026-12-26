@@ -50,7 +50,7 @@ $$
   因此有效点处严格下穿的有限中心在紧右侧胜过任何给定有限列中全部充分长的候选，见[`Patterns.Weighted.Joint.downward.dominates`](Patterns/JointDrop.lean)。
 * **如何找到边界？** [`LocalDetection`](Patterns/JointBoundary.lean)只要求一张有限列的表能在邻域中检出每个失效权重。给定它，[`Patterns.Weighted.Joint.boundary_witness`](Patterns/JointBoundary.lean)证明正的有效边界点是代数数。除一阶根外，必有一个有限中心取等且在附近任意近处严格失效。
 
-**验证界限。** 本页的有限列假设和取等导数条件在[全轴论文](../two-run/critical-function/03-all-axis.md)和[取等分类](../two-run/critical-function/25-axis.md)中另行论证。一般参数下最优长度是否逐个经过相邻整数、每对何时切换，仍需进一步论证。第 5 列的[独立形式化](Fifth.zh-CN.md)还给出每次切换的唯一性和间距渐近。
+**验证界限。** 本页的有限列假设和取等导数条件在[全轴论文](../two-run/critical-function/03-all-axis.md)和[取等分类](../two-run/critical-function/25-axis.md)中另行论证。当二阶项为正时，[整数切换规律](Turning.zh-CN.md)给出该列的长串最优次序，并列出[全局结论所需的附加条件](Turning.zh-CN.md#global)。第 5 列的[独立形式化](Fifth.zh-CN.md)还给出每次切换的唯一性和间距渐近。
 
 <a name="check"></a>
 ## 复算

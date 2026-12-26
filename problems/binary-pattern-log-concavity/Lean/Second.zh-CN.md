@@ -17,7 +17,7 @@
 
 [`Patterns.Weighted.Second.strict_endpoint`](Patterns/SecondEndpoints.lean)给出在 $W$ 处对最短同向下降模式的全部拆分通用的串长门槛。从该长度起，指定列的中心计数都为正，且间隙严格低于参照。再用[成立集闭性](Patterns/AxisClosed.lean)、[长串上界](Patterns/AxisFailure.lean)和 $[0,1]$ 内成立，得到最大值的严格界。这里没有给出最大值的公式。
 
-符号反过来时，[`Patterns.Weighted.Second.above_endpoint`](Patterns/SecondEndpoints.lean)证明该列所有充分长串都严格高于参照。例如 $P=2,\ 2\le K\le57$ 就是这种情况。要判定根是否属于 $E$，还须检查有限短串和其他列。完整的单列实例见[第 5 列](Fifth.zh-CN.md)。
+符号反过来时，[`Patterns.Weighted.Second.above_endpoint`](Patterns/SecondEndpoints.lean)证明该列所有充分长串都严格高于参照。例如 $P=2,\ 2\le K\le57$ 就是这种情况。要判定根是否属于 $E$，还须检查有限短串和其他列。这 486 组正号截断都满足[该列的长串切换规律](Turning.zh-CN.md)。完整的单列实例见[第 5 列](Fifth.zh-CN.md)。
 
 <a name="formula"></a>
 ## 四种方向的二阶公式

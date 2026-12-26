@@ -17,7 +17,7 @@ Write $E$ for the weights where the long-word reference is the true infimum over
 
 [`Patterns.Weighted.Second.strict_endpoint`](Patterns/SecondEndpoints.lean) gives a common length threshold for every split of the shortest descending pattern at $W$. Beyond it every center at the indicated score is positive and strictly below the reference. The strict inequality for the maximum uses [closedness](Patterns/AxisClosed.lean), the [upper bound](Patterns/AxisFailure.lean) and validity on $[0,1]$. It gives no formula for the maximum.
 
-With the opposite sign, [`Patterns.Weighted.Second.above_endpoint`](Patterns/SecondEndpoints.lean) proves that all sufficiently long words in this column lie strictly above the reference. For instance, this holds for $P=2,\ 2\le K\le57$. Finite lengths and other columns still have to be checked before including the root in $E$. For a complete single-column example see [score five](Fifth.md).
+With the opposite sign, [`Patterns.Weighted.Second.above_endpoint`](Patterns/SecondEndpoints.lean) proves that all sufficiently long words in this column lie strictly above the reference. For instance, this holds for $P=2,\ 2\le K\le57$. Finite lengths and other columns still have to be checked before including the root in $E$. For all 486 cutoff pairs of positive sign, the next step is [the integer switching law on the tail](Turning.md). For a complete single-column example see [score five](Fifth.md).
 
 <a name="formula"></a>
 ## Second order for all four orientations

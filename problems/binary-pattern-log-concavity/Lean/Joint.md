@@ -50,7 +50,7 @@ $$
   Consequently a finite contact crossing down at a valid point beats all sufficiently long candidates in any given finite list just to the right. See [`Patterns.Weighted.Joint.downward.dominates`](Patterns/JointDrop.lean).
 * **Where is the boundary?** [`LocalDetection`](Patterns/JointBoundary.lean) only requires a finite list of columns detecting each invalid weight in a neighborhood. Under this hypothesis [`Patterns.Weighted.Joint.boundary_witness`](Patterns/JointBoundary.lean) proves algebraicity at any positive valid boundary point. Away from the first-order root, a finite center ties there and fails arbitrarily close by.
 
-**Scope.** The [full-axis argument](../two-run/critical-function/03-all-axis.md) and [contact classification](../two-run/critical-function/25-axis.md) supply the finite-column and derivative inputs separately. The order and timing of successive integer lengths in the general case require further arguments. The [separate score-five formalization](Fifth.md) includes uniqueness of each switch and asymptotics of the spacing.
+**Scope.** The [full-axis argument](../two-run/critical-function/03-all-axis.md) and [contact classification](../two-run/critical-function/25-axis.md) supply the finite-column and derivative inputs separately. For a positive second correction, [the integer switching law](Turning.md) gives the successive minimizers on the column tail and [the additional hypotheses for global conclusions](Turning.md#global). The [separate score-five formalization](Fifth.md) includes uniqueness of each switch and asymptotics of the spacing.
 
 <a name="check"></a>
 ## Check

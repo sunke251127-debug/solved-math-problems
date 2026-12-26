@@ -4,7 +4,7 @@
 
 这一组研究稿把[原来最短三位的结论](../envelope-endpoint.md)推广到任意最短长度。Ronova 是项目内部名称。推导、编程和核查有 AI 参与。证据包括数学论证、整数计算和向外舍入的区间证书。尚未经独立同行评审，未纳入此前 77 项文献复核，也未作优先权认定。Lean 已证明[有效集闭性、长串上界、25 组最优列和第 5 列端点](../../Lean/Axis.zh-CN.md)。[双区间条件归约](../../Lean/Axis.zh-CN.md#reduction)所需的解析估计和区间证书另行证明。
 
-[相邻列判据的离散证明](04-discrete.zh-CN.md) · [第 5 列的最优串长与切换速度](../../Lean/Fifth.zh-CN.md) · [二阶符号与严格上界](../../Lean/Second.zh-CN.md) · [最短反例与有理函数切换](../../Lean/Joint.zh-CN.md) · [有限取等与代数次数](../../Lean/Contacts.zh-CN.md) · [Lean 复算](../../Lean/Axis.zh-CN.md#check) · [English formalization guide](../../Lean/Axis.md)
+[相邻列判据的离散证明](04-discrete.zh-CN.md) · [第 5 列的最优串长与切换速度](../../Lean/Fifth.zh-CN.md) · [二阶符号与严格上界](../../Lean/Second.zh-CN.md) · [最短反例与有理函数切换](../../Lean/Joint.zh-CN.md) · [有限取等与代数次数](../../Lean/Contacts.zh-CN.md) · [Lean 复算](../../Lean/Axis.zh-CN.md#check) · [English formalization guide](../../Lean/Axis.md) · [首次失效和最优串长](../../Lean/Turning.zh-CN.md)
 
 ## 哪个权重开始需要考虑有限串？
 

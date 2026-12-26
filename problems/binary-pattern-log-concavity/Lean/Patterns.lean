@@ -28,6 +28,11 @@ import Patterns.ContactMinimal
 import Patterns.ContactNearby
 import Patterns.ContactField
 import Patterns.ContactSwitch
+import Patterns.TurningAlgebraic
+import Patterns.TurningCertified
+import Patterns.TurningAll
+import Patterns.TurningCount
+import Patterns.TurningSharp
 import Patterns.WeightedThreeRows
 import Patterns.WeightedMixtures
 import Patterns.SwitchStable
