@@ -2,7 +2,9 @@
 
 [English](README.md) · [上级导读](../overview.zh-CN.md) · [分段定理与证明](03-window-full.md) · [端点计算器](zeta_value.py) · [切换判据](03-return-fixed.md)
 
-这一组研究稿把[原来最短三位的结论](../envelope-endpoint.md)推广到任意最短长度。Ronova 是项目内部名称。推导、编程和核查有 AI 参与。证据包括数学论证、整数计算和向外舍入的区间证书。尚未经独立同行评审，未纳入此前 77 项文献复核，也未作优先权认定。Lean 覆盖[恢复判据的逻辑部分](../../Lean/Patterns/TwoIntervals.lean)，解析估计和计算证书另行证明。
+这一组研究稿把[原来最短三位的结论](../envelope-endpoint.md)推广到任意最短长度。Ronova 是项目内部名称。推导、编程和核查有 AI 参与。证据包括数学论证、整数计算和向外舍入的区间证书。尚未经独立同行评审，未纳入此前 77 项文献复核，也未作优先权认定。Lean 已证明[有效集闭性、长串上界、25 组最优列和第 5 列端点](../../Lean/Axis.zh-CN.md)。[双区间条件归约](../../Lean/Axis.zh-CN.md#reduction)所需的解析估计和区间证书另行证明。
+
+[相邻列判据的离散证明](04-discrete.zh-CN.md) · [Lean 复算](../../Lean/Axis.zh-CN.md#check) · [English formalization guide](../../Lean/Axis.md)
 
 ## 哪个权重开始需要考虑有限串？
 

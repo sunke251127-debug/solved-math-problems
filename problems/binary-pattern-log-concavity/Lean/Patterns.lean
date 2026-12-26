@@ -15,6 +15,9 @@ import Patterns.ConvDownUnit
 import Patterns.ConvPowerRange
 import Patterns.ConvJohnson
 import Patterns.TwoIntervals
+import Patterns.AxisRecovery
+import Patterns.AxisTable
+import Patterns.FifthOptimal
 import Patterns.WeightedThreeRows
 import Patterns.WeightedMixtures
 import Patterns.SwitchStable

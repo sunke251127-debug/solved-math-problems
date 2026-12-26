@@ -88,6 +88,8 @@ jobs:
           lake env lean EventualTest.lean
           lake env lean JohnsonTest.lean
           lake env lean TwoIntervalsTest.lean
+          lake env lean AxisTest.lean
+          lake env lean FifthTest.lean
 
       - name: Check the exact axiom dependencies
         run: |
@@ -901,5 +903,62 @@ jobs:
             standard TwoIntervals.isClosed_safe TwoIntervals.crossing_of_intercept
             standard TwoIntervals.stays_safe TwoIntervals.recovery_interval TwoIntervals.two_intervals
             standard TwoIntervals.finite_exceptions TwoIntervals.uniform_bound
+            standard Weighted.Axis.Center.gap_eq
+            without_choice Weighted.Axis.odd_le_succ
+            standard Weighted.Axis.reference_eq Weighted.Axis.sharp_tail Weighted.Axis.value_lt
+            standard Weighted.Axis.values_nonempty Weighted.Axis.valid_iff Weighted.Axis.failure_iff
+            standard Weighted.Axis.valid_sInf_iff Weighted.Axis.unit_strict Weighted.Axis.unit_valid
+            standard Weighted.Axis.Center.continuous_row Weighted.Axis.Center.row_transfer
+            standard Weighted.Axis.Center.row_nonneg Weighted.Axis.Center.support_fixed
+            standard Weighted.Axis.Center.gap_continuousAt Weighted.Axis.reference_continuousAt
+            standard Weighted.Axis.witness_open Weighted.Axis.valid_closed Weighted.Axis.lower_mem
+            standard Weighted.Axis.upper_mem Weighted.Axis.upper_pos Weighted.Axis.paired
+            standard Weighted.Axis.lower_strict Weighted.Axis.upper_mono Weighted.Axis.upper_strict
+            standard Weighted.Axis.lower_continuous Weighted.Axis.upper_continuous Weighted.Axis.lower_zero
+            standard Weighted.Axis.upper_zero Weighted.Axis.lower_one Weighted.Axis.upper_one
+            standard Weighted.Axis.width_step Weighted.Axis.width_nonneg Weighted.Axis.width_anti
+            standard Weighted.Axis.left_difference Weighted.Axis.right_difference Weighted.Axis.left_anti
+            standard Weighted.Axis.right_anti Weighted.Axis.profile_continuous Weighted.Axis.profile_strict
+            standard Weighted.Axis.profile_zero Weighted.Axis.profile_one Weighted.Axis.coord_pos
+            standard Weighted.Axis.coord_mem Weighted.Axis.coord_zero Weighted.Axis.coord_anti
+            standard Weighted.Axis.coeff_strict Weighted.Axis.coeff_zero Weighted.Axis.coeff_lower
+            standard Weighted.Axis.coeff_pos_of_le Weighted.Axis.root_iff Weighted.Axis.coeff_sign
+            standard Weighted.Axis.ratio_parity Weighted.Axis.model_coord Weighted.Axis.bend_eq
+            standard Weighted.Axis.limit_eq Weighted.Axis.first_limit Weighted.Axis.left_loss
+            standard Weighted.Axis.odd_active Weighted.Axis.odd_lt_factor Weighted.Axis.reference_odd
+            standard Weighted.Axis.word_tail Weighted.Axis.negative_failure Weighted.Axis.valid_nonneg
+            standard Weighted.Axis.valid_subset_cap Weighted.Axis.cap_unbounded Weighted.Axis.cap_eq
+            standard Weighted.Axis.endpoint Weighted.Axis.Curve.v_step Weighted.Axis.Curve.v_nonneg
+            standard Weighted.Axis.Curve.v_sq Weighted.Axis.Curve.v_bound Weighted.Axis.Curve.v_lt
+            standard Weighted.Axis.Curve.v_prev Weighted.Axis.Curve.v_inc Weighted.Axis.Curve.q_bounds
+            standard Weighted.Axis.Curve.q_dec Weighted.Axis.Curve.v_dd Weighted.Axis.Curve.v_dd_lower
+            standard Weighted.Axis.Curve.v_ddd Weighted.Axis.Curve.D_nn Weighted.Axis.Curve.C_nn
+            standard Weighted.Axis.Curve.D_step Weighted.Axis.Curve.C_step Weighted.Axis.Curve.D_inc
+            standard Weighted.Axis.Curve.C_inc Weighted.Axis.Curve.D_dd Weighted.Axis.Curve.C_dd
+            standard Weighted.Axis.Curve.H_zero Weighted.Axis.Curve.H_ddd Weighted.Axis.Curve.quotient_dd
+            standard Weighted.Axis.Curve.curvature Weighted.Axis.Curve.between Weighted.Axis.Curve.eventually_pos
+            standard Weighted.Axis.Curve.rescale Weighted.Axis.Curve.sign Weighted.Axis.coord_interior
+            standard Weighted.Axis.middle_neg Weighted.Axis.high_scores Weighted.Axis.FirstRoot.range
+            standard Weighted.Axis.FirstRoot.same Weighted.Axis.first_exists Weighted.Axis.adjacent
+            standard Weighted.Axis.neighbors_iff Weighted.Axis.sole_iff Weighted.Axis.bracket
+            standard Weighted.Axis.IntegerTest.correct Weighted.Axis.IntegerTest.positive_iff
+            standard Weighted.Axis.IntegerTest.certify
+            only_propext Weighted.Axis.IntegerTest.table_passes
+            standard Weighted.Axis.IntegerTest.table_correct Weighted.Fifth.denominator_pos
+            standard Weighted.Fifth.coefficient Weighted.Fifth.positive_iff Weighted.Fifth.zero_iff
+            standard Weighted.Fifth.root Weighted.Fifth.range_iff Weighted.Fifth.enclosure Weighted.Fifth.upper
+            standard Weighted.Fifth.failure Weighted.Fifth.three_entries Weighted.Fifth.certificate
+            standard Weighted.Fifth.target Weighted.Fifth.strict Weighted.Fifth.above Weighted.Fifth.tail_iff
+            standard Weighted.Fifth.sole Weighted.Fifth.odd_range Weighted.Fifth.columns_iff
+            standard Weighted.Axis.Initial.down Weighted.Axis.initial_of_down
+            standard Weighted.Axis.AtMostTwo.no_alternation Weighted.Axis.shape_iff Weighted.Axis.valid_shape_iff
+            standard Weighted.Axis.Drops.left_pos Weighted.Axis.relaxed_closed Weighted.Axis.relaxed_down
+            standard Weighted.Axis.cap_initial Weighted.Axis.Initial.closed Weighted.Axis.valid_subset_longer
+            standard Weighted.Axis.longer_closed Weighted.Axis.reference_lt Weighted.Axis.Center.three_iff
+            standard Weighted.Axis.Center.diff_continuousAt Weighted.Axis.Center.strict_of_not_three
+            standard Weighted.Axis.split_iff Weighted.Axis.Contacts.contains Weighted.Axis.Contacts.unit
+            standard Weighted.Axis.Contacts.segment_closed Weighted.Axis.Contacts.segment_initial
+            standard Weighted.Axis.Contacts.factor Weighted.Axis.Contacts.single Weighted.Axis.Contacts.clip
+            standard Weighted.Axis.Contacts.unbounded Weighted.Axis.Contacts.two_intervals
           } > "$RUNNER_TEMP/expected-axioms.txt"
           diff -u "$RUNNER_TEMP/expected-axioms.txt" "$RUNNER_TEMP/axioms.txt"

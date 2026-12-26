@@ -1,0 +1,100 @@
+# Which parts of the two-interval theorem does Lean verify?
+
+[简体中文](Axis.zh-CN.md) · [Full argument (中文)](../two-run/critical-function/25-axis.md) · [Discrete proof](../two-run/critical-function/04-discrete.md) · [Lean index](README.md) · [Run the checks](#check)
+
+**Proved from counts.** The validity set is closed and contains $[0,1]$. When the first retained odd score satisfies $j>P$, a unique long-word root $W$ excludes all $z>W$. For each $P$, two neighboring odd scores suffice to certify the least first-correction root. At $P=2$, the fifth score in direction IV admits a proof through the root itself for every finite length and all three splits.
+
+**Separate inputs.** The [all-parameter theorem](../two-run/critical-function/25-axis.md) also uses short-word estimates, a classification for the long extras and interval computations. Given the local hypotheses below, Lean proves the intersection formula and interval count in Section 2 of that argument.
+
+<a name="model"></a>
+
+## From binary words to validity
+
+Words of length $n\ge1$ end in 1. Pair $10$ or $01$ with $1^a0^b$ or $0^a1^b$, where $a,b\ge1$. Count every hit, including overlaps. A word with $h$ hits of the extra pattern has weight $z^h$. Write $b_{n,k}$ for the total weight at score $k$. Require $p=a+b-2\ge P,\ k\ge K$ and $b_{n,k}>0$. Both neighbors use the original counts.
+
+$$
+G=(k+1)\left(1-\frac{b_{n,k-1}b_{n,k+1}}{b_{n,k}^2}\right).
+$$
+
+Let $j$ be the first odd score at least $K$, $x=z/P^2$ and $Q_i=(i+1)/(i+2)$. The reference takes the smaller of two terms,
+
+$$
+C_0=C_1=1,\quad C_{i+2}=C_{i+1}+x C_i,\qquad
+D=\min\left\{Q_K,Q_j\left(1-\frac{(j+1)x^j}{C_j^2}\right)\right\}.
+$$
+
+In [AxisWords](Patterns/AxisWords.lean), `Center.a` and `Center.b` are one less than the exponents above. Direction IV means `base = start = true`, giving $10$ with $1^a0^b$. The terms `reference P K z` and `valid P K` denote $D$ and the validity set $E$. The definition uses `IsGLB` to say that $D$ is the greatest lower bound of all admissible finite gaps. A reformulation using real `sInf` must retain the bounded-below condition.
+
+| Question | Checked statement | Entry points |
+|---|---|---|
+| Why do pointwise comparisons suffice? | Every number above $D$ fails along an entire tail of one fixed column. Thus validity is equivalent to $G\ge D$ at every finite center. | [`Patterns.Weighted.Axis.sharp_tail`](Patterns/AxisWords.lean) · [`Patterns.Weighted.Axis.valid_iff`](Patterns/AxisWords.lean) |
+| Can support change at zero? | For $p\ge2$, a single integer inequality detects three positive counts at every weight. At any $P,K$ a strict witness persists nearby. | [`Patterns.Weighted.Axis.Center.three_iff`](Patterns/AxisFamilies.lean) · [`Patterns.Weighted.Axis.witness_open`](Patterns/AxisClosed.lean) |
+| What forces a third interval? | $[0,1]\subseteq E$ and $E$ is closed. A third interval requires four increasing weights with two failures alternating with two successes. | [`Patterns.Weighted.Axis.unit_valid`](Patterns/AxisWords.lean) · [`Patterns.Weighted.Axis.valid_closed`](Patterns/AxisClosed.lean) · [`Patterns.Weighted.Axis.valid_shape_iff`](Patterns/AxisShape.lean) |
+
+## First corrections and integer arithmetic
+
+Fix direction IV, $p=P$ and an odd score $j$. Let $g$ denote the column limit. The first correction $d_j$ satisfies
+
+$$
+n(G_{n,j}-g)\longrightarrow(j+1-g)d_j(P,z).
+$$
+
+| Checked statement | Entry points |
+|---|---|
+| The limit follows from literal counts. The coefficient $d_j$ decreases strictly with the original weight and has a unique positive root exactly when $j>P$. | [`Patterns.Weighted.Axis.first_limit`](Patterns/AxisRatio.lean) · [`Patterns.Weighted.Axis.root_iff`](Patterns/AxisRoot.lean) |
+| At the first retained odd score, if $j>P$ every shortest split fails at all sufficiently large lengths for $z>W$. If $j\le P$, this coefficient gives no finite cap. | [`Patterns.Weighted.Axis.endpoint`](Patterns/AxisFailure.lean) · [`Patterns.Weighted.Axis.cap_unbounded`](Patterns/AxisFailure.lean) |
+| A least root exists. Two neighbors suffice to test minimality. Strict signs certify uniqueness. | [`Patterns.Weighted.Axis.first_exists`](Patterns/AxisMinimum.lean) · [`Patterns.Weighted.Axis.sole_iff`](Patterns/AxisMinimum.lean) |
+| Four integer signs prove a bracket and a unique optimal score. The kernel rechecks [25 rows](../two-run/critical-function/verification/critical.txt). | [`Patterns.Weighted.Axis.IntegerTest.correct`](Patterns/AxisInteger.lean) · [`Patterns.Weighted.Axis.IntegerTest.certify`](Patterns/AxisBracket.lean) · [`Patterns.Weighted.Axis.IntegerTest.table_correct`](Patterns/AxisTable.lean) |
+
+This minimum concerns the first correction for long words in direction IV. For general $P$ the [common endpoint for all finite centers](../two-run/critical-function/03-window-full.md) requires further comparisons. The [general exclusion of ties](../two-run/critical-function/04-rigidity.md) uses separate elimination and interval calculations.
+
+<a name="fifth"></a>
+
+## An endpoint that can be included at score five for $P=2$
+
+For $10$ paired with $1000$, $1100$ or $1110$, the first correction at score five vanishes at the unique positive root $t$ of
+
+$$
+9t^7-120t^6-5328t^5-37376t^4-123392t^3-215040t^2-188416t-65536=0.
+$$
+
+The [rational enclosure](Patterns/FifthRoot.lean) is $34.40365248857920037<t<34.40365248857920038$. For $n\ge12$, substitute the [three counts](Patterns/FifthWords.lean) into $G$, clear denominators and put $x=n-12$. The leading term cancels and the $x^{11}$ term vanishes at the root. The remainder has nonnegative coefficients in $x,z,35-z$ and a positive constant term. The [polynomial certificate](Patterns/FifthCertificate.lean) proves strictness. At shorter supported lengths the right neighbor is zero.
+
+* [`Patterns.Weighted.Fifth.tail_iff`](Patterns/FifthEndpoint.lean) gives the exact statement for any minimum length $N$. Throughout $0\le z\le t$ the column limit is the greatest lower bound and no finite length attains it. For $z>t$ every sufficiently long length falls strictly below it.
+* [`Patterns.Weighted.Fifth.columns_iff`](Patterns/FifthOptimal.lean) determines when each fixed odd column eventually beats its own limit. The length cutoff may depend on the column.
+* [`Patterns.Weighted.Fifth.failure`](Patterns/FifthRoot.lean) excludes weights above $t$ for $K=4,5$. Sufficiency across the entire family through $t$ also uses the [remaining scores and orientations](../two-run/critical-function/01-zeta2.md).
+
+<a name="reduction"></a>
+
+## The conditional interval reduction
+
+For the remaining $2\le P\le24$, the set $E_+$ restricts the actual parameter to $p\ge55$ while computing $D$ with the original $P$. An [unconditional split](Patterns/AxisFamilies.lean) removes rows with a zero neighbor. At the positive triples with $p\le24$ temporarily require only $t\ge6$ or $G\ge D$. Here $t$ is a tilt parameter, taken to be zero for the low scores or $p=2$.
+
+| Input in Lean | Local statement | External proof |
+|---|---|---|
+| [Contacts](Patterns/AxisPrefix.lean) | The tilt is continuous. At $t=6$ the comparison is strict. At $t<6$ equality implies $(G-D)'_-<0$. | [Low scores](../two-run/critical-function/17-rows.md) · [Small tilt](../two-run/critical-function/19-tilt.md) · [Actual parameter two](../two-run/critical-function/20-double.md) · [Boundary](../two-run/critical-function/23-belt.md) |
+| [Restoration](Patterns/AxisRecovery.lean) | Inside $E_+$ and the cap, the comparison is strict for $25\le p\le54$ and in the high-tilt region $t>6$. | [Middle extras](../two-run/critical-function/22-axis.md) · [Short words](../two-run/critical-function/23-belt.md) · [Remaining estimates](../two-run/critical-function/25-axis.md) |
+| [LongAlternative](Patterns/AxisRecovery.lean) | Up to the cap, $E_+$ covers the whole range or omits only one open interval, possibly clipped by the cap. | [Long extras](../two-run/critical-function/16-offset.md) |
+
+[`Patterns.Weighted.Axis.relaxed_down`](Patterns/AxisContact.lean) uses a left derivative to exclude recovery, allowing a corner in the reference. [`Patterns.Weighted.Axis.Contacts.segment_initial`](Patterns/AxisPrefix.lean) intersects arbitrarily many tests to obtain a closed initial interval $[0,B]$, allowing $B=\infty$. [`Patterns.Weighted.Axis.Contacts.factor`](Patterns/AxisRecovery.lean) gives $E=[0,B]\cap E_+$. If $E_+=[0,U]\cup[V,\infty)$ and $B$ is finite, [`Patterns.Weighted.Axis.Contacts.clip`](Patterns/AxisRecovery.lean) gives
+
+$$
+E=[0,\min(B,U)]\cup[V,B].
+$$
+
+The second interval is empty when $B<V$ and a singleton when $B=V$. [`Patterns.Weighted.Axis.Contacts.two_intervals`](Patterns/AxisRecovery.lean) also covers the unbounded case.
+
+<a name="check"></a>
+
+## Run the checks
+
+Prepare Lean 4.28.0 and Mathlib using the [dependency instructions](README.md). Run these commands in this directory.
+
+~~~sh
+lake build Patterns.AxisRecovery Patterns.AxisTable Patterns.FifthOptimal
+lake env lean AxisTest.lean
+lake env lean FifthTest.lean
+python -B -E -S -X utf8 ../two-run/check_index.py
+~~~
+
+[AxisTest](AxisTest.lean) checks a corner, a singleton, a ray, an incorrect candidate and $P=500$. [FifthTest](FifthTest.lean) checks the endpoint and both sides. After a full build, `lake env lean Audit.lean` prints the axiom dependencies. [CI](../../../.github/workflows/verify.yml) compares every line against an explicit list.

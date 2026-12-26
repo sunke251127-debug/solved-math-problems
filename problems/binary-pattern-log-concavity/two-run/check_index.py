@@ -189,6 +189,38 @@ def check_examples(repo, base):
     print(f"{len(en[0])} bilingual result rows and the path matching example checked.")
 
 
+def check_axis_guides(base):
+    """Keep the formulas and linked Lean statements in the bilingual guides in sync."""
+    for path in (base / "Lean" / "Axis", base / "two-run" / "critical-function" / "04-discrete"):
+        def extract(suffix):
+            content = path.with_name(path.name + suffix + ".md").read_text(encoding="utf-8")
+            formulas = sorted(re.findall(r"\$\$([^$]+)\$\$|\$([^$\n]+)\$", content))
+            statements = sorted(re.findall(r"`(Patterns\.[^`]+)`", content))
+            return formulas, statements
+
+        english = extract("")
+        if not english[0] or english != extract(".zh-CN"):
+            raise ValueError(f"Check bilingual formulas or Lean statements in {path.name}")
+        print(f"{path.name}: {len(english[0])} bilingual formulas checked.")
+
+
+def check_critical_table(base):
+    """The 14-place brackets in the paper must be exactly the rows certified in Lean."""
+    report = base / "two-run" / "critical-function" / "verification" / "critical.txt"
+    lean = (base / "Lean" / "Patterns" / "AxisTable.lean").read_text(encoding="utf-8")
+    rows = []
+    for row in report.read_text(encoding="utf-8").splitlines()[1:]:
+        p, j, a, b = (field.strip() for field in row.split("|"))
+        if not all(re.fullmatch(r"\d+\.\d{14}", v) for v in (a, b)):
+            raise ValueError(f"Expected 14 decimal places in {row}")
+        rows.append((int(p), int(j), int(a.replace(".", "")), int(b.replace(".", ""))))
+    table = lean.split("def table : List Row :=", 1)[1].split("def passes", 1)[0]
+    entries = re.findall(r"⟨(\d+),\s*(\d+),\s*(\d+),\s*(\d+)⟩", table)
+    if not entries or [tuple(map(int, row)) for row in entries] != rows:
+        raise ValueError("Critical-weight table differs from the Lean certificates")
+    print(f"{len(rows)} critical-weight brackets matched to Lean.")
+
+
 def main():
     base = Path(__file__).resolve().parents[1]
     repo = base.parents[1]
@@ -200,7 +232,10 @@ def main():
     registers = repo / "CONTRIBUTIONS.md", repo / "CONTRIBUTIONS.zh-CN.md"
     check_translations(*registers, base / "two-run")
     check_examples(repo, base)
-    pages = {index, guide, *registers, repo / "README.md", repo / "README.zh-CN.md",
+    check_critical_table(base)
+    check_axis_guides(base)
+    lean_guides = set(lean.glob("*.md"))
+    pages = {index, *lean_guides, *registers, repo / "README.md", repo / "README.zh-CN.md",
              *base.glob("*.md"), *(base / "paper").glob("*.md"), *(base / "two-run").rglob("*.md")}
     tests = set()
     count = 0
@@ -208,11 +243,11 @@ def main():
         seen = set()
         for text, path in links(page):
             count += 1
-            if page in (index, guide) and text.startswith("`Patterns."):
+            if (page == index or page in lean_guides) and text.startswith("`Patterns."):
                 seen.add(check_declaration(text, path, audited))
             if page == guide and path.name.endswith("Test.lean"):
                 tests.add(path)
-        if page in (index, guide):
+        if page in (index, guide) or seen:
             if not seen:
                 raise ValueError(f"No Lean declarations found in {page}")
             print(f"{page.relative_to(base)}: {len(seen)} audited declarations checked.")

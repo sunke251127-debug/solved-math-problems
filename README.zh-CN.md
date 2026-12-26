@@ -4,7 +4,9 @@
 
 [English](README.md) · **简体中文** · [研究结果与证明索引](problems/binary-pattern-log-concavity/RESULTS.md) · [多模式导读](problems/binary-pattern-log-concavity/two-run/overview.zh-CN.md) · [Lean 定理与测试](problems/binary-pattern-log-concavity/Lean/README.md) · [贡献与文献](CONTRIBUTIONS.zh-CN.md)
 
-**从一个例子开始。** 串 `1011` 的前两位是 `10`，末三位是 `011`。两次命中共用一个位置，得分为 2。[用路径图和子集复算](problems/binary-pattern-log-concavity/matchings.zh-CN.md) · [原题的斐波那契界](#ronova) · [计算示例](#examples) · [复现实验](#reproduce)
+**双区间定理**　[定理与量词](problems/binary-pattern-log-concavity/two-run/critical-function/25-axis.md) · [中文导读](problems/binary-pattern-log-concavity/two-run/critical-function/07-overview.md) · [Lean 已验证的范围](problems/binary-pattern-log-concavity/Lean/Axis.zh-CN.md) · [复算与审计](#reproduce)
+
+**从一个例子开始。** 串 `1011` 的前两位是 `10`，末三位是 `011`。两次命中共用一个位置，得分为 2。[用路径图和子集复算](problems/binary-pattern-log-concavity/matchings.zh-CN.md) · [原题的斐波那契界](#ronova) · [计算示例](#examples)
 
 对末位为 1 的二进制串，把 $10$ 或 $01$ 与长度至少为 3 的 $0^a1^b$ 或 $1^a0^b$ 配对，$a,b\ge1$。每次命中计一分，允许重叠。较长的模式每出现一次，串的权重就乘以 $z\ge0$。记 $b_{n,k}$ 为串长 $n$、得分 $k$ 的总权重。保留 $k\ge K$ 后，下面这个量的**最优统一下界**是多少？
 
@@ -17,36 +19,59 @@ $$
 
 ## 主要成果
 
+令 $P+2$ 为额外模式的最短长度。对四种搭配、所有允许的长度和分数取 $G_{n,k}$ 的下确界，记为 $\Gamma_{P,K}(z)$。由首列和首个奇数列的长串极限得到[两项公式](problems/binary-pattern-log-concavity/Lean/Axis.zh-CN.md#model) $D_K(z/P^2)$。
+
 | 研究范围 | 核心结论 | 证明 |
 |---|---|---|
+| [固定截断的双区间定理](problems/binary-pattern-log-concavity/two-run/critical-function/25-axis.md) | 任意正整数 $P,K$ 下，$\Gamma_{P,K}(z)=D_K(z/P^2)$ 的成立集至多由两个闭区间组成。两段可达，允许单点和无界区间 | [解析与证书](problems/binary-pattern-log-concavity/two-run/critical-function/25-axis.md) · [Lean 条件归约](problems/binary-pattern-log-concavity/Lean/Patterns/AxisRecovery.lean) |
 | [任意最短模式长度](problems/binary-pattern-log-concavity/two-run/critical-function/README.zh-CN.md) | 给定 $P\ge1$，最短额外模式长为 $P+2$。两项公式对全部截断同时成立的范围恰为 $[0,\zeta_{\rm env}(P)]$。$P=2$ 时端点为 $34.4036524885\ldots$。$P\ge381289$ 时由第 114 列决定 | [分段证明](problems/binary-pattern-log-concavity/two-run/critical-function/03-window-full.md) · [计算器](problems/binary-pattern-log-concavity/two-run/critical-function/zeta_value.py) · 解析与计算证书 |
-| [全参数双区间定理](problems/binary-pattern-log-concavity/two-run/critical-function/25-axis.md) | 任意正整数 $P,K$ 下，使 $\Gamma_{P,K}(z)=D_K(z/P^2)$ 成立的权重至多组成两个闭区间。两段可达，计入单点和无界区间 | [双格数求和](problems/binary-pattern-log-concavity/two-run/critical-function/25-edge.md) · [半圆积分](problems/binary-pattern-log-concavity/two-run/critical-function/25-four.md) · [计算证书](problems/binary-pattern-log-concavity/two-run/critical-function/verification/two_four.txt) · [条件推论的 Lean 证明](problems/binary-pattern-log-concavity/Lean/Patterns/TwoIntervals.lean) |
-| [$P\ge55$ 的全部截断](problems/binary-pattern-log-concavity/two-run/critical-function/16-axis.md) | 对 $88\le K\le277$ 给出精确分界 $B(K)$，下方一段，从分界起两段。对 $2\le P\le54$，实际 $p\ge55$ 的全部中心与原参照的比较由奇偶分界表判定 | [分界表](problems/binary-pattern-log-concavity/two-run/critical-function/two_curve_cuts.txt) · [较小起点](problems/binary-pattern-log-concavity/two-run/critical-function/16-offset.md) · [区间核验](problems/binary-pattern-log-concavity/two-run/critical-function/verification/two_saddle.txt) |
-| [短串与支撑](problems/binary-pattern-log-concavity/two-run/critical-function/24-axis.md) | 对 $P\ge5$ 和任意 $K$，至多两段。表外 $2\le P\le4,\ K<10^{18}$ 归约到 $p=4,\ k\ge192,\ H>2$，由[最后一步](problems/binary-pattern-log-concavity/two-run/critical-function/25-axis.md)完成比较 | [支撑](problems/binary-pattern-log-concavity/two-run/critical-function/24-support.md) · [积分](problems/binary-pattern-log-concavity/two-run/critical-function/24-arc.md) · [误差](problems/binary-pattern-log-concavity/two-run/critical-function/24-error.md) · [记录](problems/binary-pattern-log-concavity/two-run/critical-function/verification/two_cone.txt) |
-| [归约到短串](problems/binary-pattern-log-concavity/two-run/critical-function/23-belt.md) | 对表外 $2\le P\le24,\ K<10^{18}$，先得到至多两段的候选集，再用 $3\le p\le24,\ k\ge192,\ H>2$ 的短串与之比较 | [双根](problems/binary-pattern-log-concavity/two-run/critical-function/23-wide.md) · [权重界](problems/binary-pattern-log-concavity/two-run/critical-function/verification/two_belt_weight.txt) · [求积](problems/binary-pattern-log-concavity/two-run/critical-function/verification/two_belt.txt) |
-| [起点 25 至 54 的全部截断](problems/binary-pattern-log-concavity/two-run/critical-function/22-axis.md) | 对 $25\le P\le54$，任意截断至多两段。$K<10^{18}$ 时由奇偶分界准确判定一段或两段，后一情形两段均有正长度 | [分界表](problems/binary-pattern-log-concavity/two-run/critical-function/verification/two_saddle.txt) · [积分](problems/binary-pattern-log-concavity/two-run/critical-function/22-integral.md) · [尾部](problems/binary-pattern-log-concavity/two-run/critical-function/22-tail.md) |
-| [固定权重和得分的比较](problems/binary-pattern-log-concavity/two-run/critical-function/21-compare.md) | 对 $34\le p\le54,\ k\ge192$，当 $1\,150\,000\le z\le20\,000\,000$ 且 $.81\le e\le.965$ 时，同方向存在 $p'=55$ 的整数长度给出严格更小的间隙 | [误差界](problems/binary-pattern-log-concavity/two-run/critical-function/21-model.md) · [记录](problems/binary-pattern-log-concavity/two-run/critical-function/verification/two_inner.txt) |
-| [实际参数为二的全部串](problems/binary-pattern-log-concavity/two-run/critical-function/20-double.md) | 对 $P=2$、$22\le K<10^{18}$，实际 $p=2$ 子族的成立集只有一段。$j\le57$ 时止于 $W$，$j\ge59$ 时提前止于有限取等 | [支撑端](problems/binary-pattern-log-concavity/two-run/critical-function/20-support.md) · [记录](problems/binary-pattern-log-concavity/two-run/critical-function/verification/two_double.txt) |
-| [小倾斜全范围](problems/binary-pattern-log-concavity/two-run/critical-function/19-tilt.md) | 对 $2\le p\le24$、$k\ge192$ 和 $K<10^{18}$，在 $t\le6$、$H\le2$ 下到 $W$ 为止的所有接触都严格下穿。实际得分没有上界 | [第二根](problems/binary-pattern-log-concavity/two-run/critical-function/19-tiny.md) · [记录](problems/binary-pattern-log-concavity/two-run/critical-function/verification/two_tilt.txt) |
-| [较小倾斜下的高列接触](problems/binary-pattern-log-concavity/two-run/critical-function/18-contact.md) | 对 $2\le p\le24$ 和 $k\ge192$，在式 (2) 的范围内到 $W$ 为止的每个接触都有严格负的左导数。证明用到了不同奇列的斜率比较 | [积分估计](problems/binary-pattern-log-concavity/two-run/critical-function/18-integrals.md) · [记录](problems/binary-pattern-log-concavity/two-run/critical-function/verification/two_shallow.txt) |
-| [实际得分至 191](problems/binary-pattern-log-concavity/two-run/critical-function/17-rows.md) | 在 $2\le P\le54$ 的待判情形，实际得分 $k\le191$ 的中心到 $W$ 为止全部严格，唯一可能的例外是 $p=P=2$，该处每个接触都严格下穿 | [系数检验](problems/binary-pattern-log-concavity/two-run/critical-function/two_rows.cpp) · [记录](problems/binary-pattern-log-concavity/two-run/critical-function/verification/two_rows.txt) |
-| [低截断全轴定理](problems/binary-pattern-log-concavity/two-run/critical-function/14-low.md) | $P\ge55,\ K\le87$ 及 $88\le K\le123$ 中另列的 2,538 对恰在 $[0,W]$ 成立，区间内没有有限串达到下确界。$W<\infty$ 时失效侧有无穷多个最优长度 | [整数差分](problems/binary-pattern-log-concavity/two-run/critical-function/11-orthant.md) · [接触斜率](problems/binary-pattern-log-concavity/two-run/critical-function/11-integral.md) · 解析证明与计算证书 |
+| [首个变号的奇数列](problems/binary-pattern-log-concavity/two-run/critical-function/04-discrete.zh-CN.md) | 对每个 $P\ge1$，方向 IV 在 $p=P$ 的一阶修正中，只比较相邻两个奇数列就能验证候选根的全局最小性。25 组有理区间同时验证了最优列唯一 | [Lean 三点比较](problems/binary-pattern-log-concavity/Lean/Patterns/AxisSecant.lean) · [整数证书](problems/binary-pattern-log-concavity/Lean/Patterns/AxisTable.lean) |
+| [四位模式的第 5 列](problems/binary-pattern-log-concavity/Lean/Axis.zh-CN.md#fifth) | $p=2$ 的方向 IV 全部拆分，在七次方程的正根 $34.40365248\ldots$ 处，每个有限正中心仍严格高于列极限。超过根时，所有充分长串严格失效 | [Lean 端点](problems/binary-pattern-log-concavity/Lean/Patterns/FifthEndpoint.lean) · [最优列](problems/binary-pattern-log-concavity/Lean/Patterns/FifthOptimal.lean) |
+| [原题 $10,011$](problems/binary-pattern-log-concavity/main-theorem.md#all-cutoffs) | 取满足 $j\ge K$ 的最小奇数，最佳常数为 **$1-j/F_{j+3}^2$**。有限串严格高于此值。前三个值为 $8/9,\ 61/64,\ 436/441$ | [Lean](problems/binary-pattern-log-concavity/Lean/Patterns/CutoffOptimal.lean) · [极值序列](problems/binary-pattern-log-concavity/Lean/Patterns/CutoffExtremizers.lean) |
+| [卷积与独立计分](problems/binary-pattern-log-concavity/two-run/power-convolution.md) | 两端阶乘指数的可行范围恰为 **$[0,1]^2$**。独立分数求和保留 $[0,1]$ 内的共同下界 | [Lean 充要条件](problems/binary-pattern-log-concavity/Lean/Patterns/ConvPowerSharp.lean) · [逐系数界](problems/binary-pattern-log-concavity/Lean/Patterns/ConvSum.lean) |
+
+**证明范围**　临界权重系列为 AI 辅助研究稿，未纳入此前的优先权复核。Lean 从原始计数证明了[有效集闭性、长串上界和表中两项逐列结论](problems/binary-pattern-log-concavity/Lean/Axis.zh-CN.md)。全参数双区间定理还依赖[解析估计与区间证书](problems/binary-pattern-log-concavity/two-run/critical-function/README.zh-CN.md#复核方式)。
+
+<details>
+<summary>按起点、截断和实际模式长度查找双区间证明</summary>
+
+**各起点和截断**　[最后的双格数求和](problems/binary-pattern-log-concavity/two-run/critical-function/25-edge.md) · [半圆积分](problems/binary-pattern-log-concavity/two-run/critical-function/25-four.md) · [积分证书](problems/binary-pattern-log-concavity/two-run/critical-function/verification/two_four.txt) · [有限族的 Lean 判据](problems/binary-pattern-log-concavity/Lean/Patterns/TwoIntervals.lean)
+
+| 研究范围 | 核心结论 | 证明 |
+|---|---|---|
 | [三位起点的全部截断](problems/binary-pattern-log-concavity/two-run/critical-function/15-axis.md) | $P=1$ 时任意 $K$ 恰有一个成立区间。$10\le K\le1\,140\,000$ 的端点由指定有限串决定，$K\ge1\,212\,000$ 时由实际 $p\ge55$ 的有限串决定 | [中段](problems/binary-pattern-log-concavity/two-run/critical-function/15-body.md) · [支撑端](problems/binary-pattern-log-concavity/two-run/critical-function/15-edge.md) · 解析证明与计算证书 |
 | [小参数的完整分类](problems/binary-pattern-log-concavity/two-run/critical-function/07-small.md) | $1\le P\le19$ 内指定的 711 对参数都只有一个成立区间。19 对全轴成立，369 对的端点由有限串决定，323 对由长串极限决定 | [端点表](problems/binary-pattern-log-concavity/two-run/critical-function/verification/two_inventory.txt) · [查询](problems/binary-pattern-log-concavity/two-run/critical-function/two_inventory.py) · [额外命中次数的对数凹性](problems/binary-pattern-log-concavity/two-run/critical-function/07-search-ulc.md) · 解析与计算证书 |
+| [起点 25 至 54 的全部截断](problems/binary-pattern-log-concavity/two-run/critical-function/22-axis.md) | 对 $25\le P\le54$，任意截断至多两段。$K<10^{18}$ 时由奇偶分界准确判定一段或两段，后一情形两段均有正长度 | [分界表](problems/binary-pattern-log-concavity/two-run/critical-function/verification/two_saddle.txt) · [积分](problems/binary-pattern-log-concavity/two-run/critical-function/22-integral.md) · [尾部](problems/binary-pattern-log-concavity/two-run/critical-function/22-tail.md) |
+| [$P\ge55$ 的全部截断](problems/binary-pattern-log-concavity/two-run/critical-function/16-axis.md) | 对 $88\le K\le277$ 给出精确分界 $B(K)$，下方一段，从分界起两段。对 $2\le P\le54$，实际 $p\ge55$ 的全部中心与原参照的比较由奇偶分界表判定 | [分界表](problems/binary-pattern-log-concavity/two-run/critical-function/two_curve_cuts.txt) · [较小起点](problems/binary-pattern-log-concavity/two-run/critical-function/16-offset.md) · [区间核验](problems/binary-pattern-log-concavity/two-run/critical-function/verification/two_saddle.txt) |
+| [低截断全轴定理](problems/binary-pattern-log-concavity/two-run/critical-function/14-low.md) | $P\ge55,\ K\le87$ 及 $88\le K\le123$ 中另列的 2,538 对恰在 $[0,W]$ 成立，区间内没有有限串达到下确界。$W<\infty$ 时失效侧有无穷多个最优长度 | [整数差分](problems/binary-pattern-log-concavity/two-run/critical-function/11-orthant.md) · [接触斜率](problems/binary-pattern-log-concavity/two-run/critical-function/11-integral.md) · 解析证明与计算证书 |
 | [公式何时恢复？](problems/binary-pattern-log-concavity/two-run/critical-function/07-overview.md) | 对 $P\ge381289$，$K\le87$ 时始终成立。对 $K\ge88$，令 $j$ 为不小于 $K$ 的最小奇数。$j\le P$ 时永久恢复，$j>P$ 时只需检验一个代数权重就能判定有无第二段 | [八列精确端点](problems/binary-pattern-log-concavity/two-run/critical-function/07-window.md) · [取整规律](problems/binary-pattern-log-concavity/two-run/critical-function/07-limits.md) · [长串比较](problems/binary-pattern-log-concavity/two-run/critical-function/08-tail.md) · 解析与区间证书 |
 | [单个截断的全部权重](problems/binary-pattern-log-concavity/two-run/critical-function/03-phase.md) | $P,K$ 同时充分大时，有限最优位置只可能是方向 I 的 $k=K$，或方向 IV、$p=P$ 的首个奇数列 $j\ge K$。对任意 $P\ge1$ 和充分大的 $K$，公式成立的权重至多有两个区间 | [两段定理](problems/binary-pattern-log-concavity/two-run/critical-function/03-return-fixed.md) · [切换分界](problems/binary-pattern-log-concavity/two-run/critical-function/03-return-count.md) · 解析证明 |
+
+**实际得分、权重与短串比较**
+
+| 研究范围 | 核心结论 | 证明 |
+|---|---|---|
+| [实际得分至 191](problems/binary-pattern-log-concavity/two-run/critical-function/17-rows.md) | 在 $2\le P\le54$ 的待判情形，实际得分 $k\le191$ 的中心到 $W$ 为止全部严格，唯一可能的例外是 $p=P=2$，该处每个接触都严格下穿 | [系数检验](problems/binary-pattern-log-concavity/two-run/critical-function/two_rows.cpp) · [记录](problems/binary-pattern-log-concavity/two-run/critical-function/verification/two_rows.txt) |
+| [实际参数为二的全部串](problems/binary-pattern-log-concavity/two-run/critical-function/20-double.md) | 对 $P=2$、$22\le K<10^{18}$，实际 $p=2$ 子族的成立集只有一段。$j\le57$ 时止于 $W$，$j\ge59$ 时提前止于有限取等 | [支撑端](problems/binary-pattern-log-concavity/two-run/critical-function/20-support.md) · [记录](problems/binary-pattern-log-concavity/two-run/critical-function/verification/two_double.txt) |
+| [固定权重和得分的比较](problems/binary-pattern-log-concavity/two-run/critical-function/21-compare.md) | 对 $34\le p\le54,\ k\ge192$，当 $1\,150\,000\le z\le20\,000\,000$ 且 $.81\le e\le.965$ 时，同方向存在 $p'=55$ 的整数长度给出严格更小的间隙 | [误差界](problems/binary-pattern-log-concavity/two-run/critical-function/21-model.md) · [记录](problems/binary-pattern-log-concavity/two-run/critical-function/verification/two_inner.txt) |
+| [较小倾斜下的高列接触](problems/binary-pattern-log-concavity/two-run/critical-function/18-contact.md) | 对 $2\le p\le24$ 和 $k\ge192$，在式 (2) 的范围内到 $W$ 为止的每个接触都有严格负的左导数。证明用到了不同奇列的斜率比较 | [积分估计](problems/binary-pattern-log-concavity/two-run/critical-function/18-integrals.md) · [记录](problems/binary-pattern-log-concavity/two-run/critical-function/verification/two_shallow.txt) |
+| [小倾斜全范围](problems/binary-pattern-log-concavity/two-run/critical-function/19-tilt.md) | 对 $2\le p\le24$、$k\ge192$ 和 $K<10^{18}$，在 $t\le6$、$H\le2$ 下到 $W$ 为止的所有接触都严格下穿。实际得分没有上界 | [第二根](problems/binary-pattern-log-concavity/two-run/critical-function/19-tiny.md) · [记录](problems/binary-pattern-log-concavity/two-run/critical-function/verification/two_tilt.txt) |
+| [归约到短串](problems/binary-pattern-log-concavity/two-run/critical-function/23-belt.md) | 对表外 $2\le P\le24,\ K<10^{18}$，先得到至多两段的候选集，再用 $3\le p\le24,\ k\ge192,\ H>2$ 的短串与之比较 | [双根](problems/binary-pattern-log-concavity/two-run/critical-function/23-wide.md) · [权重界](problems/binary-pattern-log-concavity/two-run/critical-function/verification/two_belt_weight.txt) · [求积](problems/binary-pattern-log-concavity/two-run/critical-function/verification/two_belt.txt) |
+| [短串与支撑](problems/binary-pattern-log-concavity/two-run/critical-function/24-axis.md) | 对 $P\ge5$ 和任意 $K$，至多两段。表外 $2\le P\le4,\ K<10^{18}$ 归约到 $p=4,\ k\ge192,\ H>2$，由[最后一步](problems/binary-pattern-log-concavity/two-run/critical-function/25-axis.md)完成比较 | [支撑](problems/binary-pattern-log-concavity/two-run/critical-function/24-support.md) · [积分](problems/binary-pattern-log-concavity/two-run/critical-function/24-arc.md) · [误差](problems/binary-pattern-log-concavity/two-run/critical-function/24-error.md) · [记录](problems/binary-pattern-log-concavity/two-run/critical-function/verification/two_cone.txt) |
+
+</details>
+
+<details>
+<summary>查找其他模式、整行性质和相对对数凹卷积的定理</summary>
+
+| 研究范围 | 核心结论 | 证明 |
+|---|---|---|
 | [所有额外长度与方向](#joint-lengths) | 两项公式对任意截断都成立，直至 **$\zeta=4.413436\ldots$**，含端点。$0\le z\le9/2$ 时求出全部最优值和取等位置 | [端点证明](problems/binary-pattern-log-concavity/two-run/envelope-endpoint.md) · [决定性一列的 Lean 证明](problems/binary-pattern-log-concavity/Lean/Patterns/EndpointQuartic.lean) |
-| [原题 $10,011$](problems/binary-pattern-log-concavity/main-theorem.md#all-cutoffs) | 取满足 $j\ge K$ 的最小奇数，最佳常数为 **$1-j/F_{j+3}^2$**。有限串严格高于此值。前三个值为 $8/9,\ 61/64,\ 436/441$ | [Lean](problems/binary-pattern-log-concavity/Lean/Patterns/CutoffOptimal.lean) · [极值序列](problems/binary-pattern-log-concavity/Lean/Patterns/CutoffExtremizers.lean) |
 | [整个非负权重轴](#global-activity) | 固定最短模式长度和截断后，所有 $z\ge0$ 共用有限个模式长度和分数。串长切换至多有一个聚点 | [全局证明](problems/binary-pattern-log-concavity/two-run/global-activity.md) · [大权重估计](problems/binary-pattern-log-concavity/two-run/global-tail.md) |
 | [充分长的每一行](#eventual) | **任意截断、任意权重**，一个正根决定严格对数凹性。极限端点只切换一次 | [解析证明](problems/binary-pattern-log-concavity/two-run/envelope-eventual.md) · [Lean 分界定理](problems/binary-pattern-log-concavity/Lean/Patterns/EventualSwitch.lean) |
 | [相对对数凹卷积](problems/binary-pattern-log-concavity/two-run/tilts.md) | 对两个有限正参考，若含自然零端点的正反相邻比均离散凸，两个任意区间截断可化为一个正参数。正形状、正尺度的双 Bessel 参考恰在 $a=b\ge3/2,\ t=s$ 时保持到参考卷积 | [分类](problems/binary-pattern-log-concavity/two-run/bessel.md) · [Lean 范围](CONTRIBUTIONS.zh-CN.md#tilts) · [单侧比较](problems/binary-pattern-log-concavity/two-run/review.zh-CN.md#r3) |
-| [卷积与独立计分](problems/binary-pattern-log-concavity/two-run/power-convolution.md) | 两端阶乘指数的可行范围恰为 **$[0,1]^2$**。独立分数求和保留 $[0,1]$ 内的共同下界 | [Lean 充要条件](problems/binary-pattern-log-concavity/Lean/Patterns/ConvPowerSharp.lean) · [逐系数界](problems/binary-pattern-log-concavity/Lean/Patterns/ConvSum.lean) |
 
-临界权重系列为 AI 辅助研究稿，未纳入此前的优先权复核。Lean 覆盖恢复判据的逻辑部分，具体模型估计依赖解析证明与计算证书。[验证范围](problems/binary-pattern-log-concavity/two-run/critical-function/README.zh-CN.md#复核方式)
-
-[**17 组贡献复核**](CONTRIBUTIONS.zh-CN.md#section-review)　从[临界权重处的统一充分性](problems/binary-pattern-log-concavity/two-run/review.zh-CN.md#r1)、[所有权重共用的有限表](problems/binary-pattern-log-concavity/two-run/review.zh-CN.md#r2)和[同时去掉两侧截断](problems/binary-pattern-log-concavity/two-run/review.zh-CN.md#r3)看哪些步骤超出已知结果。
-
-[**精确计算器**](problems/binary-pattern-log-concavity/two-run/sharp_bound.py) · [复算示例](problems/binary-pattern-log-concavity/two-run/envelope.md#checks) · [嵌套模式](problems/binary-pattern-log-concavity/RESULTS.md#multiple) · [任意模式集合](problems/binary-pattern-log-concavity/two-run/bulk-laws.md) · [临界权重](problems/binary-pattern-log-concavity/two-run/activity.md) · [完整索引及证明状态](problems/binary-pattern-log-concavity/RESULTS.md) · [复算与审计](problems/binary-pattern-log-concavity/RESULTS.md#verify)
+</details>
 
 <details>
 <summary>按问题查找另外 10 项结论与证明</summary>
@@ -77,6 +102,10 @@ $$
 | [带权有序拆分](problems/binary-pattern-log-concavity/two-run/compositions.md) | 步长为整数，段数增加 $u>0$，总长改变 $v$，允许减少，三个位置均合法。对所有支撑无空档的对数凹段长权重，平均权重保持对数凹当且仅当 $v\le u$ | [非负步长](problems/binary-pattern-log-concavity/Lean/Patterns/LengthDirection.lean) · [覆盖所有步长的矩形比较](problems/binary-pattern-log-concavity/Lean/Patterns/LengthRectangle.lean) |
 
 </details>
+
+[**17 组贡献复核**](CONTRIBUTIONS.zh-CN.md#section-review)　从[临界权重处的统一充分性](problems/binary-pattern-log-concavity/two-run/review.zh-CN.md#r1)、[所有权重共用的有限表](problems/binary-pattern-log-concavity/two-run/review.zh-CN.md#r2)和[同时去掉两侧截断](problems/binary-pattern-log-concavity/two-run/review.zh-CN.md#r3)看哪些步骤超出已知结果。
+
+[**精确计算器**](problems/binary-pattern-log-concavity/two-run/sharp_bound.py) · [复算示例](problems/binary-pattern-log-concavity/two-run/envelope.md#checks) · [嵌套模式](problems/binary-pattern-log-concavity/RESULTS.md#multiple) · [任意模式集合](problems/binary-pattern-log-concavity/two-run/bulk-laws.md) · [临界权重](problems/binary-pattern-log-concavity/two-run/activity.md) · [完整索引及证明状态](problems/binary-pattern-log-concavity/RESULTS.md) · [复算与审计](problems/binary-pattern-log-concavity/RESULTS.md#verify)
 
 <a name="comparisons"></a>
 

@@ -1,0 +1,100 @@
+# 双区间定理中哪些步骤已经过 Lean 验证？
+
+[English](Axis.md) · [全参数证明](../two-run/critical-function/25-axis.md) · [离散差分证明](../two-run/critical-function/04-discrete.zh-CN.md) · [全部 Lean 结果](README.md) · [复算](#check)
+
+**已经证明。** 有效集闭、包含 $[0,1]$。若首个保留奇数列 $j>P$，则长串给出唯一的临界根 $W$，所有 $z>W$ 都严格失效。对每个 $P$，判断哪一奇数列的一阶修正最先变号，只需比较相邻列。在 $P=2$ 的方向 IV，第 5 列可一直验证到根本身，覆盖全部有限串长与三种拆分。
+
+**仍需外部证明。** [双区间定理](../two-run/critical-function/25-axis.md)的全参数结论还要用短串估计、长模式子族分类和严格区间计算。Lean 已从这些局部假设推出第 2 节的交集公式和区间数上界。下文把假设与无条件定理分列。
+
+<a name="model"></a>
+
+## 从二进制串到有效集
+
+串长 $n\ge1$，末位为 1。基本模式为 $10$ 或 $01$，额外模式为 $1^a0^b$ 或 $0^a1^b$，$a,b\ge1$。所有出现均计分，允许重叠。额外模式出现 $h$ 次的串权重为 $z^h$。记按得分 $k$ 汇总的权重为 $b_{n,k}$，令 $p=a+b-2\ge P,\ k\ge K$。只要求中心 $b_{n,k}>0$，邻列沿用原始计数。
+
+$$
+G=(k+1)\left(1-\frac{b_{n,k-1}b_{n,k+1}}{b_{n,k}^2}\right).
+$$
+
+令 $j$ 是不小于 $K$ 的首个奇数，$x=z/P^2$，$Q_i=(i+1)/(i+2)$。参照由两项取小，
+
+$$
+C_0=C_1=1,\quad C_{i+2}=C_{i+1}+x C_i,\qquad
+D=\min\left\{Q_K,Q_j\left(1-\frac{(j+1)x^j}{C_j^2}\right)\right\}.
+$$
+
+[AxisWords](Patterns/AxisWords.lean) 中 `Center.a`、`Center.b` 各比文中的指数小 1。`base = start = true` 表示方向 IV，即 $10$ 与 $1^a0^b$。`reference P K z` 表示 $D$，`valid P K` 表示有效集 $E$。定义用 `IsGLB` 写明 $D$ 是所有合法有限中心的最大下界。用实数 `sInf` 改写时须保留有下界这一条件。
+
+| 问题 | 已证结论 | 入口 |
+|---|---|---|
+| 为什么逐一验证有限中心就够了？ | 任意大于 $D$ 的数，都会被某个固定列的所有充分长串严格突破。故有效当且仅当每个中心都满足 $G\ge D$ | [`Patterns.Weighted.Axis.sharp_tail`](Patterns/AxisWords.lean) · [`Patterns.Weighted.Axis.valid_iff`](Patterns/AxisWords.lean) |
+| 零权重会改变支撑吗？ | 对 $p\ge2$，三列均正等价于一个与权重无关的整数不等式。对全部 $P,K$，严格反例在邻域内仍有效 | [`Patterns.Weighted.Axis.Center.three_iff`](Patterns/AxisFamilies.lean) · [`Patterns.Weighted.Axis.witness_open`](Patterns/AxisClosed.lean) |
+| 区间的端点需要补入吗？ | $[0,1]\subseteq E$ 且 $E$ 闭。要出现第三段，必须出现失效、成立、失效、成立四个递增权重 | [`Patterns.Weighted.Axis.unit_valid`](Patterns/AxisWords.lean) · [`Patterns.Weighted.Axis.valid_closed`](Patterns/AxisClosed.lean) · [`Patterns.Weighted.Axis.valid_shape_iff`](Patterns/AxisShape.lean) |
+
+## 一阶根与整数计算
+
+固定方向 IV、$p=P$ 和奇数列 $j$。令列极限为 $g$，一阶项为 $d_j$。
+
+$$
+n(G_{n,j}-g)\longrightarrow(j+1-g)d_j(P,z).
+$$
+
+| 已证结论 | 入口 |
+|---|---|
+| 从加权串计数得到极限。$d_j$ 随原权重严格递减，有唯一正根当且仅当 $j>P$ | [`Patterns.Weighted.Axis.first_limit`](Patterns/AxisRatio.lean) · [`Patterns.Weighted.Axis.root_iff`](Patterns/AxisRoot.lean) |
+| 对首个保留奇数列，若 $j>P$，每种最短拆分在 $z>W$ 时都在所有充分大串长上给出严格反例。$j\le P$ 时这一项不给有限上界 | [`Patterns.Weighted.Axis.endpoint`](Patterns/AxisFailure.lean) · [`Patterns.Weighted.Axis.cap_unbounded`](Patterns/AxisFailure.lean) |
+| 最小根存在。其余列只需检查左右相邻奇数列。严格比较保证最优列唯一 | [`Patterns.Weighted.Axis.first_exists`](Patterns/AxisMinimum.lean) · [`Patterns.Weighted.Axis.sole_iff`](Patterns/AxisMinimum.lean) |
+| 用 4 个整数符号证明根区间和唯一最优列。[25 组数据](../two-run/critical-function/verification/critical.txt)已由内核重算 | [`Patterns.Weighted.Axis.IntegerTest.correct`](Patterns/AxisInteger.lean) · [`Patterns.Weighted.Axis.IntegerTest.certify`](Patterns/AxisBracket.lean) · [`Patterns.Weighted.Axis.IntegerTest.table_correct`](Patterns/AxisTable.lean) |
+
+这里的最小根只比较方向 IV 的长串一阶修正。对一般 $P$，它不能直接给出[全体有限中心的共同端点](../two-run/critical-function/03-window-full.md)。[无并列的通用证明](../two-run/critical-function/04-rigidity.md)另用消元和有限区间计算。
+
+<a name="fifth"></a>
+
+## 端点实例，$P=2$ 的第 5 列
+
+对 $10$ 配 $1000$、$1100$ 或 $1110$，第 5 列的一阶项在下式唯一正根 $t$ 处消失，
+
+$$
+9t^7-120t^6-5328t^5-37376t^4-123392t^3-215040t^2-188416t-65536=0.
+$$
+
+[根的有理包围](Patterns/FifthRoot.lean)是 $34.40365248857920037<t<34.40365248857920038$。在 $n\ge12$ 时，[三列计数](Patterns/FifthWords.lean)代入 $G$，清分母并取 $x=n-12$。最高次项相消，$x^{11}$ 项在根处消失，余项在 $x,z,35-z$ 中系数非负且常数项严格正。[多项式证书](Patterns/FifthCertificate.lean)证明严格性。更短的正中心右邻为零。
+
+* [`Patterns.Weighted.Fifth.tail_iff`](Patterns/FifthEndpoint.lean) 给出任意串长下限 $N$ 的精确结论。在 $0\le z\le t$ 时，该列的最大下界为列极限，没有有限串长取等。$z>t$ 时，所有充分长串都严格低于该极限。
+* [`Patterns.Weighted.Fifth.columns_iff`](Patterns/FifthOptimal.lean) 判定每个固定奇数列最终严格高于各自极限的范围。长度下限可以依赖列号。
+* [`Patterns.Weighted.Fifth.failure`](Patterns/FifthRoot.lean) 排除 $K=4,5$ 时 $t$ 以上的权重。要证明全体模式在 $t$ 及以下同时成立，仍需[其他列和方向的比较](../two-run/critical-function/01-zeta2.md)。
+
+<a name="reduction"></a>
+
+## 双区间的条件归约
+
+对剩余的 $2\le P\le24$，$E_+$ 只保留实际 $p\ge55$ 的中心，仍然使用原来的 $P$ 计算 $D$。先由[无条件拆分](Patterns/AxisFamilies.lean)去掉零邻列。再对 $p\le24$ 的三列正中心，暂时只要求 $t\ge6$ 或 $G\ge D$。这里 $t$ 是倾斜参数，在低列或 $p=2$ 时可取 0。
+
+| Lean 的输入 | 输入的数学内容 | 对应证明 |
+|---|---|---|
+| [Contacts](Patterns/AxisPrefix.lean) | 倾斜参数连续。$t=6$ 时严格成立。$t<6$ 时每次取等都有 $(G-D)'_-<0$ | [低列](../two-run/critical-function/17-rows.md) · [小倾斜](../two-run/critical-function/19-tilt.md) · [实际参数二](../two-run/critical-function/20-double.md) · [分界](../two-run/critical-function/23-belt.md) |
+| [Restoration](Patterns/AxisRecovery.lean) | 在 $E_+$ 和长串上界内，$25\le p\le54$ 及 $t>6$ 时严格成立 | [中等模式](../two-run/critical-function/22-axis.md) · [短串归约](../two-run/critical-function/23-belt.md) · [剩余证明](../two-run/critical-function/25-axis.md) |
+| [LongAlternative](Patterns/AxisRecovery.lean) | 在长串上界内，$E_+$ 覆盖全段或删去一个开区间与该段的交集 | [长模式子族](../two-run/critical-function/16-offset.md) |
+
+[`Patterns.Weighted.Axis.relaxed_down`](Patterns/AxisContact.lean) 从左导数排除恢复，允许参照换支。[`Patterns.Weighted.Axis.Contacts.segment_initial`](Patterns/AxisPrefix.lean) 对任意多个中心取交，得到闭初段 $[0,B]$，允许 $B=\infty$。[`Patterns.Weighted.Axis.Contacts.factor`](Patterns/AxisRecovery.lean) 给出 $E=[0,B]\cap E_+$。若 $E_+=[0,U]\cup[V,\infty)$ 且 $B$ 有限，则 [`Patterns.Weighted.Axis.Contacts.clip`](Patterns/AxisRecovery.lean) 给出
+
+$$
+E=[0,\min(B,U)]\cup[V,B].
+$$
+
+$B<V$ 时第二段为空，$B=V$ 时保留单点。[`Patterns.Weighted.Axis.Contacts.two_intervals`](Patterns/AxisRecovery.lean) 覆盖所有这些情况，包括无界右端。
+
+<a name="check"></a>
+
+## 复算
+
+在本目录按[依赖说明](README.md)准备 Lean 4.28.0 和 Mathlib，再运行
+
+~~~sh
+lake build Patterns.AxisRecovery Patterns.AxisTable Patterns.FifthOptimal
+lake env lean AxisTest.lean
+lake env lean FifthTest.lean
+python -B -E -S -X utf8 ../two-run/check_index.py
+~~~
+
+[AxisTest](AxisTest.lean) 包括折点、单点、射线、错误候选和 $P=500$。[FifthTest](FifthTest.lean) 检查端点及两侧的判定。完整构建后执行 `lake env lean Audit.lean` 可查看公理依赖。[持续集成](../../../.github/workflows/verify.yml)逐行比较实际输出与预期列表。

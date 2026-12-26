@@ -110,4 +110,4 @@ python -B -E -S -X utf8 verify.py --processes 4 two-curve two-rows two-shallow t
 python -B -E -S -X utf8 verify.py --processes 4 --flint-dir PATH two-cone two-four
 ~~~
 
-第一条只用标准库。余下命令重新生成报告，前三条重算命令含 C++ 区间检验，two-cross、two-tip 和 two-cone 使用 python-flint，PATH 指包含该包的目录。环境见[复算说明](README.zh-CN.md)。[Lean 模块](../../Lean/Patterns/TwoIntervals.lean)证明穿越判据和量词合并。解析估计与区间证书尚未形式化。项目由人和 AI 协作研究，文献核查范围与独立性判断见[查新记录](07-literature.md)。
+第一条只用标准库。余下命令重新生成报告，前三条重算命令含 C++ 区间检验，two-cross、two-tip 和 two-cone 使用 python-flint，PATH 指包含该包的目录。环境见[复算说明](README.zh-CN.md)。[Lean 导读](../../Lean/Axis.zh-CN.md)列出已从串计数证明的闭性、长串上界和第 5 列端点，另有[离散差分证明](04-discrete.zh-CN.md)与整数证书。双区间的[交集归约](../../Lean/Patterns/AxisRecovery.lean)仍需外部解析估计和区间证书。项目由人和 AI 协作研究，文献核查范围与独立性判断见[查新记录](07-literature.md)。

@@ -4,7 +4,9 @@
 
 The [minimum-length-three result](../envelope-endpoint.md) has a cutoff at $4.413436\ldots$. Increasing the minimum length to four moves it to $34.40365248857920037\ldots$. Does increasing the minimum length always raise that cutoff? **No.** At lengths six and seven the cutoffs are about $353.34$ and $280.43$, respectively. The first comes from arbitrarily long words. The second comes from a word length of just 14.
 
-These are AI-assisted research notes. The arguments combine analysis, integer computations and outward-rounded interval certificates. The detailed proofs are in Chinese. They have not been independently peer reviewed. Lean covers [the logical criterion for recovery](../../Lean/Patterns/TwoIntervals.lean). The analytic estimates and certificates are outside that formalization. The earlier 77-entry literature review does not cover this extension. We make no priority claim. Ronova is a project name.
+These are AI-assisted research notes. The arguments combine analysis, integer computations and outward-rounded interval certificates. Most detailed proofs are in Chinese. They have not been independently peer reviewed. Lean proves [closedness, the long-word obstruction, all 25 odd-root brackets and the score-five endpoint](../../Lean/Axis.md). The [interval reduction](../../Lean/Axis.md#reduction) is conditional on analytic inputs supplied separately. The earlier 77-entry literature review does not cover this extension. We make no priority claim. Ronova is a project name.
+
+[Discrete proof of the neighboring-score test](04-discrete.md) · [Run the Lean checks](../../Lean/Axis.md#check) · [中文形式化导读](../../Lean/Axis.zh-CN.md)
 
 ## The simultaneous cutoff
 

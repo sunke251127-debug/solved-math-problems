@@ -2,6 +2,8 @@
 
 2026-12-19 · [联合取整分布](03-arithmetic.md) · [精确整数判定](critical.py) · [渐近常数的有理包围](scales.py)
 
+[整数格上的另一种证明](04-discrete.zh-CN.md)用分式递推和差分证明下文的三点比较，适用于所有正权重。[Lean 证明](../../Lean/Patterns/AxisMinimum.lean)包含最小根存在性和相邻列判据，[整数验证](../../Lean/Patterns/AxisTable.lean)覆盖所列 25 组数据。下文的渐近展开另行推导。
+
 ## 1　研究对象
 
 对方向 IV 固定 $p=P$，取正奇数 $j$。令 $m=j+1$ 为偶数，$L=P+1,\ t=z/P^2$。用 $A_0=A_1=1,\ A_{i+2}=A_{i+1}+t A_i,\ f_i=tA_i'/A_i$，定义

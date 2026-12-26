@@ -2,6 +2,8 @@
 
 [Main theorems](../../../README.md) · [中文证明索引](../RESULTS.md) · [Full import](Patterns.lean) · [Axiom audit](Audit.lean)
 
+[Two intervals and critical roots](Axis.md) · [双区间定理形式化导读](Axis.zh-CN.md) · [Focused checks](Axis.md#check)
+
 [Attribution by theorem](../../../CONTRIBUTIONS.md) · [中文贡献表](../../../CONTRIBUTIONS.zh-CN.md)
 
 The project name Ronova refers to the cutoff theorem below. The audit checks logical dependencies of these declarations. Ordinary strictness, the fixed-column Fibonacci term, Liu's diagonal sufficiency, the shifted integer convolution bounds and classical Turán recurrences all have earlier sources or direct derivations. The Lean development gives separate proofs. See the [prior-work comparison](../two-run/convolution-prior.md), including the distinction between the elementary proof and Lorentzian operators.
@@ -14,6 +16,10 @@ Run `lake build` in this directory. A Lean file with `import Patterns` can use a
 
 | Statement | Declarations |
 | --- | --- |
+| Validity for literal word counts, closedness and the sharp long-word obstruction at every positive $P,K$ | [`Patterns.Weighted.Axis.valid_iff`](Patterns/AxisWords.lean) · [`Patterns.Weighted.Axis.valid_closed`](Patterns/AxisClosed.lean) · [`Patterns.Weighted.Axis.endpoint`](Patterns/AxisFailure.lean) |
+| Least odd first-correction root, neighbor criterion and 25 exact brackets | [`Patterns.Weighted.Axis.sole_iff`](Patterns/AxisMinimum.lean) · [`Patterns.Weighted.Axis.IntegerTest.table_correct`](Patterns/AxisTable.lean) |
+| Score five of $10$ with $1000$, $1100$ or $1110$. All finite lengths at the root and all fixed odd scores eventually | [`Patterns.Weighted.Fifth.tail_iff`](Patterns/FifthEndpoint.lean) · [`Patterns.Weighted.Fifth.columns_iff`](Patterns/FifthOptimal.lean) |
+| Two-interval reduction for $2\le P\le24$ under [explicit analytic hypotheses](Axis.md#reduction) | [`Patterns.Weighted.Axis.Contacts.factor`](Patterns/AxisRecovery.lean) · [`Patterns.Weighted.Axis.Contacts.two_intervals`](Patterns/AxisRecovery.lean) |
 | Arbitrary activity, minimum length and cutoff. Each fixed column is eventually strict exactly under the stated test for the full family | [`Patterns.Weighted.Eventual.FirstOpen.columns`](Patterns/EventualSwitch.lean) · [`Patterns.Weighted.Eventual.rejected_words`](Patterns/EventualColumns.lean) |
 | First variation at any literal column and isolation of the critical column | [`Patterns.Weighted.Eventual.gap_first`](Patterns/EventualRate.lean) · [`Patterns.Weighted.Eventual.only_zero`](Patterns/EventualIsolation.lean) |
 | Critical roots, no quadratic coincidence and the strict eventual sign | [`Patterns.Weighted.Eventual.odd_root_no_quadratic`](Patterns/EventualQuadratic.lean) · [`Patterns.Weighted.Eventual.critical_words`](Patterns/EventualDecision.lean) |
@@ -39,6 +45,10 @@ Run `lake build` in this directory. A Lean file with `import Patterns` can use a
 ~~~lean
 import Patterns
 
+#check Patterns.Weighted.Axis.endpoint
+#check Patterns.Weighted.Axis.IntegerTest.certify
+#check Patterns.Weighted.Fifth.tail_iff
+#check Patterns.Weighted.Axis.Contacts.two_intervals
 #check Patterns.Weighted.Threshold.third_endpoint
 #check Patterns.Weighted.Threshold.envelope_failure
 #check Patterns.Weighted.Endpoint.insertion_gap
@@ -64,6 +74,8 @@ import Patterns
 In the weighted statements, `useDegree = false` selects the original factor $k+1$ and `true` selects the degree-based scale. The [parameter table](../two-run/uniform.md) translates between the four orientations and their Lean representation.
 
 ## Two-interval criterion
+
+The [word model](Axis.md#model) handles all positive starting parameters and cutoffs. The [conditional reduction](Axis.md#reduction) uses a left derivative at equality, including at a corner in the reference. It intersects the individual tests over infinitely many centers. The following earlier criterion concerns finite families.
 
 [TwoIntervals.lean](Patterns/TwoIntervals.lean) proves that a finite family of continuous gaps stays nonnegative after recovery if every active gap has positive derivative whenever all gaps are nonnegative. The derivative test only applies inside the specified window. Given independent proofs for the first window and the final ray, [`Patterns.TwoIntervals.two_intervals`](Patterns/TwoIntervals.lean) gives the exact union of two intervals. [`Patterns.TwoIntervals.uniform_bound`](Patterns/TwoIntervals.lean) combines uniform and fixed-cutoff hypotheses with a finite component count at each pair.
 
@@ -105,6 +117,8 @@ For the [eventual theorem](../two-run/envelope-eventual.md), the starting length
 | Length profiles and Hermite inequalities | [DensityTest](DensityTest.lean) · [HermiteTest](HermiteTest.lean) |
 | Nested patterns, shifts in length and score | [NestedTest](NestedTest.lean) · [DimerTest](DimerTest.lean) |
 | [Full-support backward ratios](../two-run/johnson.md) via the local inequality and a finite proof of conditional monotonicity, including the sharp Poisson example | [JohnsonTest](JohnsonTest.lean) |
+| Literal support, a derivative at a corner, a singleton, a ray and integer certificates through $P=500$ | [AxisTest](AxisTest.lean) |
+| The fifth score, the exact septic root and both sides of the threshold | [FifthTest](FifthTest.lean) |
 | Two simultaneous gaps and an infinite family with no common safe right neighborhood | [TwoIntervalsTest](TwoIntervalsTest.lean) |
 | Convolution and sums of scores | [ConvolutionTest](ConvolutionTest.lean) · [LocalConvolutionTest](LocalConvolutionTest.lean) · [DownwardTest](DownwardTest.lean) · [ParityTest](ParityTest.lean) |
 | Compositions and reference sequences | [LengthTest](LengthTest.lean) · [TiltTest](TiltTest.lean) · [BesselTest](BesselTest.lean) |

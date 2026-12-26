@@ -27,7 +27,13 @@ $$
 
 ## 核心定理
 
-**[全参数双区间定理](two-run/critical-function/25-axis.md)**　对任意正整数 $P,K$，四方向全部合法整数参数和串长下，$\Gamma_{P,K}(z)=D_K(z/P^2)$ 的成立集至多由两个闭区间组成，计入孤立点和射线。两段可达。证明把较小起点的约束写成一个闭初段与实际 $p\ge55$ 子族成立集的交。最后的 $p=4$ 短串分别用[双格数递推](two-run/critical-function/25-edge.md)和[半圆积分](two-run/critical-function/25-four.md)处理。无穷次最优值切换恰在有限长串根 $W$ 属于成立集且没有有限中心在该处严格下穿时发生。新结论依赖解析证明和计算证书，Lean 已验证其中部分条件推论。
+**[全参数双区间定理](two-run/critical-function/25-axis.md)**　对任意正整数 $P,K$，四方向全部合法整数参数和串长下，$\Gamma_{P,K}(z)=D_K(z/P^2)$ 的成立集至多由两个闭区间组成，计入孤立点和射线。两段可达。证明把较小起点的约束写成一个闭初段与实际 $p\ge55$ 子族成立集的交。最后的 $p=4$ 短串分别用[双格数递推](two-run/critical-function/25-edge.md)和[半圆积分](two-run/critical-function/25-four.md)处理。无穷次最优值切换恰在有限长串根 $W$ 属于成立集且没有有限中心在该处严格下穿时发生。全参数结论仍依赖解析证明和区间证书。见[Lean 已验证的范围](Lean/Axis.zh-CN.md)。
+
+**从原始计数到双区间归约。** [`Patterns.Weighted.Axis.valid_iff`](Lean/Patterns/AxisWords.lean)与[`Patterns.Weighted.Axis.valid_closed`](Lean/Patterns/AxisClosed.lean)证明逐一比较有限中心的等价性和成立集的闭性。[`Patterns.Weighted.Axis.endpoint`](Lean/Patterns/AxisFailure.lean)证明当首个保留奇数列 $j>P$ 时，所有超过长串根的权重均失效。对剩余 $2\le P\le24$，[`Patterns.Weighted.Axis.Contacts.factor`](Lean/Patterns/AxisRecovery.lean)和[`Patterns.Weighted.Axis.Contacts.two_intervals`](Lean/Patterns/AxisRecovery.lean)在[三组明确的外部输入](Lean/Axis.zh-CN.md#reduction)下给出交集公式和区间数上界。
+
+**哪个奇数列的一阶项最先变号？** [离散证明](two-run/critical-function/04-discrete.zh-CN.md)给出统一曲率下界。[`Patterns.Weighted.Axis.first_exists`](Lean/Patterns/AxisMinimum.lean)和[`Patterns.Weighted.Axis.sole_iff`](Lean/Patterns/AxisMinimum.lean)证明最小正根存在及相邻两列的判据。[`Patterns.Weighted.Axis.IntegerTest.table_correct`](Lean/Patterns/AxisTable.lean)用整数递推核验[25 组区间与唯一最优列](two-run/critical-function/verification/critical.txt)，包括 $P=500,\ j=867$。一般无并列性另见[消元证明](two-run/critical-function/04-rigidity.md)。
+
+**四位额外模式的第 5 列。** [`Patterns.Weighted.Fifth.tail_iff`](Lean/Patterns/FifthEndpoint.lean)证明方向 IV 三种拆分在 $0\le z\le34.40365248857920037\ldots$ 直至七次根本身，每个有限正中心都严格高于该列极限。超过根后，所有充分长串都严格失效。[`Patterns.Weighted.Fifth.columns_iff`](Lean/Patterns/FifthOptimal.lean)给出每一固定奇数列最终严格成立的充要条件。其余列及方向的统一充分性仍需[四位起点证明](two-run/critical-function/01-zeta2.md)。
 
 **[一般临界函数](two-run/critical-function/README.zh-CN.md)** 令 $p=a+b-2\ge P\ge1$。最短额外模式长度为 $P+2$。四个方向中，全部截断同时符合固定列极限公式，当且仅当 $0\le z\le\zeta_{\rm env}(P)$。[完整分段及证明](two-run/critical-function/03-window-full.md)给出 $P=2$ 的端点 $34.40365248857920037\ldots$、$P=4$ 到 $5$ 的下降以及从 $P=381289$ 起永久决定端点的第 114 列。[计算器](two-run/critical-function/zeta_value.py)同时输出固定起点、所有更大起点和[逐列严格性](two-run/critical-function/03-column.md)三种端点。前两种都含端点。第三种在 $P=1,2$ 时含端点，在 $P\ge3$ 时不含。
 
