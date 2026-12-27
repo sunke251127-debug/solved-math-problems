@@ -197,7 +197,9 @@ Lean 稿用 [`Patterns.Weighted.FixedRate.limit`](Lean/Patterns/FixedRateScore.l
 
 **[所有起点的高截断](Lean/Axis.zh-CN.md#high)。** 记 $M=\max(P,55)$。若 $K\ge278$ 且 $P\ge55$ 或 $PK\ge45000$（两种情形都要求 $K\ge278$），则 [`Patterns.Weighted.AxisPressure.full_strip`](Lean/Patterns/AxisPressureOffsetStrip.lean) 给出 $506M^2\le z\le756M^2$ 整段失效。额外模式用 $p=M$，参照保留 $P$。若有第三段，[`Patterns.Weighted.AxisPressure.high_obstruction`](Lean/Patterns/AxisPressureHigh.lean) 要求 $p<55$ 的恢复，或 $p\ge55$ 且 $G>0.966$ 的缓慢恢复，或 $p\ge55$ 且 $G<0.944$ 的快速离开。对 $k\ge124$，[负参照界](Lean/Patterns/AxisPressureNegative.lean) 再把 $G\ge0$ 的接触限制在 $z/p^2<k^2/36$。
 
-**[长串的条件方差](Lean/Axis.zh-CN.md#reserve)。** 对含 $i$ 个槽、初始偏移 $a$ 的行，按每种铺法的权重和二项式阶数 $s$ 加权，考察选完 $s$ 个位置后的剩余长度。在 $p\ge4$、$1\le R$、$i,s\le R$、$a+(i+2R)p\le n$ 时，其方差不超过 $ip^2/4$。若偏移加一后仍在范围内，均值下降至少 $11/12$ 且至多 $1$。证明只用有限递推，容许任意非负标记权重和边界权重。此处控制同一行的分布，双区间定理还需要相邻行之间的比较。
+**[长串的条件方差](Lean/Axis.zh-CN.md#reserve)。** 对含 $i$ 个槽、初始偏移 $a$ 的行，按每种铺法的权重和二项式阶数 $s$ 加权，考察选完 $s$ 个位置后的剩余长度。在 $p\ge4$、$1\le R$、$i,s\le R$、$a+(i+2R)p\le n$ 时，其方差不超过 $ip^2/4$。若偏移加一后仍在范围内，均值下降至少 $11/12$ 且至多 $1$。证明只用有限递推，容许任意非负标记权重和边界权重。
+
+**[长串的三行比较](Lean/Axis.zh-CN.md#diagonal)。** 若 $1\le r,s\le R$、$p\ge4$ 且 $n\ge a+(r+1+2R)p$，上下相邻行改用中心阶数 $s$ 时，乘积上界除阶乘因子外还严格省下 $p/(8n)$ 的比例。若串长下界再增加 $p$，则可在同阶行列式上逐次移走两槽，直到奇行或偶行初值。这是有限长度比较，仍需控制末端项与参照值之差。
 
 **[连续密度与全局最优](Lean/Bulk.zh-CN.md)。** 对 $p\ge1$、$z>0$、$0<x<1$，[`Patterns.Weighted.LocalAxis.weight_bound`](Lean/Patterns/LocalProfile.lean)和[短模式界](Lean/Patterns/DensityLength.lean)证明 $H_p(x,z)\le1$ 只可能发生于 $16\le p+2<4\sqrt z$。截在 1 的下确界[在紧集上取到](Lean/Patterns/LocalFloor.lean)，且[连续](Lean/Patterns/LocalTube.lean)。[`Patterns.Weighted.LocalAxis.Rectangles.uniform_minimum`](Lean/Patterns/LocalMinimum.lean)在[有限列条件](Lean/Bulk.zh-CN.md#columns)下给出有界权重区间上的矩形归约，并保留全部最优中心。[长模式条件已消去](Lean/Patterns/LongPatternApplications.lean)。[高得分尾界与低密度处的严格改进](two-run/envelope-effective.md)可由解析证明提供。在一阶许可范围的紧子集上，[全局值也可归约到有限个串长和参照](Lean/Patterns/LongPatternFull.lean)。
 

@@ -268,7 +268,24 @@ $$
 当 $s+1\le R$ 且两处偏移都满足长度条件时，用方差界及 $H_s\ge R(2p-1)$ 得下降量与一的偏差至多为 $1/12$。
 2. 增加一槽时，各分支均值介于前一步偏移为 $a+p$ 和 $a$ 时的均值之间。双槽跳跃由前一步的[交错界](Patterns/AxisFlowBranches.lean)落在同一区间。在[共同中点](Patterns/AxisFlowMixing.lean)处估计二阶矩，每一步至多增加 $p^2/4$。
 
-以上都是有限不等式。比较三个相邻得分还要控制行比值。
+<a name="diagonal"></a>
+
+## 三个相邻行化到同一二项式阶数
+
+把槽数 $i$ 时的行写作 $B_i^s=F_s$，暂略偏移参数。取 $1\le r,s\le R$ 且 $p\ge4$。若 $n\ge a+(r+1+2R)p$，[`Patterns.Weighted.AxisFlow.diagonal`](Patterns/AxisFlowDiagonal.lean) 给出
+$$
+ (s+1)B_{r-1}^{s-1} B_{r+1}^{s+1}
+ <s\left(1-\frac{p}{8n}\right)B_{r-1}^s B_{r+1}^s.
+$$
+
+每个普通分支的质量至少是任一其他普通分支的[七分之三](Patterns/AxisFlowRetention.lean)。把两端的平移两两配对，[平均位移](Patterns/AxisFlowReflected.lean)至少为 $3p/10$。扣除帕斯卡修正后，跨两行的均值下降至少为 $11p/40$。改变阶数时，除去一位的变化，最多再损失 $p/7$，还剩[超过](Patterns/AxisFlowCharge.lean) $p/8$ 的下降量。
+
+若 $n\ge a+(r+2+2R)p$，用相邻行的[比值顺序](Patterns/AxisFlowLikelihood.lean)可以得到 $r\ge3$ 时的 [Cassini 不等式](Patterns/AxisFlowCassini.lean)
+$$
+ D_r(a)\ge z^2 D_{r-2}(a+p),\qquad
+ D_r(a)=(B_r^s)^2-B_{r-1}^s B_{r+1}^s.
+$$
+`deltaRow` 的指标为 $r-1$。[奇偶行的末端界](Patterns/AxisFlowDescentLong.lean)在偶行情形保留了边界权重。还需把这些末端项与参照值比较。
 
 <a name="three"></a>
 

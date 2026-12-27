@@ -84,3 +84,16 @@ example {Z : ℝ} (m : Model Z) :
     le_rfl (by decide) le_rfl (by unfold Room; decide) le_rfl).1
   norm_num at h
   linarith
+
+example {Z : ℝ} (m : Model Z) :
+    3*row m 4 1 28 1 0*row m 4 3 28 3 0 <
+    2*(1-4/(8*28))*row m 4 2 28 1 0*row m 4 2 28 3 0 := by
+  have h := diagonal m (p:=4) (R:=2) (i:=1) (s:=1) (n:=28) (a:=0)
+    le_rfl (by decide) le_rfl (by unfold Room; decide) le_rfl
+  norm_num at h ⊢
+  exact h
+
+example {Z : ℝ} (m : Model Z) :
+    m.z^2*deltaRow m 4 32 0 4 2 ≤ deltaRow m 4 32 2 0 2 :=
+  cassini_step m (p:=4) (R:=2) (i:=0) le_rfl (by decide) le_rfl
+    (by unfold Room; decide) le_rfl

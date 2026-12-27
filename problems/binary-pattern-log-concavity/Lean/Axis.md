@@ -268,7 +268,24 @@ $$
 The variance bound and $H_s\ge R(2p-1)$ bound the defect by $1/12$ whenever $s+1\le R$ and both offsets fit.
 2. The next slot has branches with means between the previous means at $a+p$ and $a$. The two-slot jump lies in this interval by [interlacing](Patterns/AxisFlowBranches.lean) at the preceding step. Testing second moments at the [common midpoint](Patterns/AxisFlowMixing.lean) costs at most $p^2/4$ per step.
 
-These are finite inequalities. Comparing three adjacent scores still requires control of the row ratios.
+<a name="diagonal"></a>
+
+## Three adjacent rows at a common binomial order
+
+Write $B_i^s=F_s$ at slot count $i$, leaving the offset implicit. Take $1\le r,s\le R$ and $p\ge4$. When $n\ge a+(r+1+2R)p$, [`Patterns.Weighted.AxisFlow.diagonal`](Patterns/AxisFlowDiagonal.lean) gives
+$$
+ (s+1)B_{r-1}^{s-1} B_{r+1}^{s+1}
+ <s\left(1-\frac{p}{8n}\right)B_{r-1}^s B_{r+1}^s.
+$$
+
+To see the margin, each ordinary branch has at least [three sevenths](Patterns/AxisFlowRetention.lean) of the mass of any other. Pairing opposite shifts gives a [mean displacement](Patterns/AxisFlowReflected.lean) of at least $3p/10$. After the Pascal correction the mean drops by at least $11p/40$ over two rows. Changing the order costs at most $p/7$ beyond the unit change, leaving [more than](Patterns/AxisFlowCharge.lean) $p/8$.
+
+When $n\ge a+(r+2+2R)p$, the [ratio order](Patterns/AxisFlowLikelihood.lean) of neighboring rows gives the [Cassini inequality](Patterns/AxisFlowCassini.lean) for $r\ge3$,
+$$
+ D_r(a)\ge z^2 D_{r-2}(a+p),\qquad
+ D_r(a)=(B_r^s)^2-B_{r-1}^s B_{r+1}^s.
+$$
+The index in `deltaRow` is $r-1$. The [odd and even endpoints](Patterns/AxisFlowDescentLong.lean) include the boundary weight in the even case. The remaining comparison is between these endpoint terms and the reference value.
 
 <a name="three"></a>
 
