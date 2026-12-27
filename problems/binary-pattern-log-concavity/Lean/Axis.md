@@ -481,6 +481,22 @@ Let $H,V$ be the free mean and variance at $r-1$ slots and order $s-1$. Write $T
 
 Two singles therefore provide $(43/75)T$. A double step provides at least three single-step gains. The branches starting with a single then a double have [no greater total mass](Patterns/AxisFlowCentralAdvance.lean) than the branches starting with a double. The extra gain covers the missing single and $43/75-57/100=1/300$.
 
+<a name="only-short"></a>
+
+## A short-length reduction for every pair of cutoffs
+
+Let $p$ and $k$ be the actual width and score, $r$ the slot count and $n$ the usable length. For $p\ge55$ and $k\ge278$, [`Patterns.Weighted.AxisFlow.central_strict`](Patterns/AxisFlowCentralStrict.lean) excludes
+$$
+    3rp/4\le n\le(3r+4)p
+$$
+at every nonnegative weight. In even parity a boundary term remains. Shifting by $p$ units costs at most [$(1+5/p)^p\le243$](Patterns/AxisFlowCentralBinomial.lean). The endpoint has the right sign if $z\ge5p^2$ or the initial weight vanishes. Otherwise $6z/5\le p^2+z$, so [even pairs](Patterns/AxisFlowCentralPowers.lean) absorb the error up to $1/(r(r+2))$. That allowance is available in both orientations with a nonzero boundary.
+
+Combine this with the long-word test. [`Patterns.Weighted.AxisFlow.above_valid`](Patterns/AxisFlowOnlyShort.lean) gives strict comparison whenever $4n\ge3rp$ at any valid weight. More precisely, after imposing the same necessary conditions on the weight, [`Patterns.Weighted.AxisFlow.valid_reduced`](Patterns/AxisFlowOnlyShortRows.lean) retains only rows satisfying
+$$
+    4n<3rp,\qquad z/P^2<85(k+1)(j+2)
+$$
+in this range, with $j$ the first odd integer at least $K$. For $P\ge55$ and $K\ge278$ this applies to all rows. [`Patterns.Weighted.AxisFlow.universal_reduced`](Patterns/AxisFlowOnlyShortRows.lean) is an equivalence. The short rows and the smaller widths and scores still require an argument.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

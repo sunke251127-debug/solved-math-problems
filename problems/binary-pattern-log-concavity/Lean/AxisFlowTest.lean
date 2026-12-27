@@ -269,3 +269,14 @@ example {Z : ℝ} (m : Model Z) (n : ℕ) (h : Central 55 n 280 279) :
   have ht := h.diagonal m
   norm_num at ht
   exact ht
+
+example (hc : c.fits 55 278) (hl : 3*(slotsAt c*c.p) ≤ 4*usable c)
+    (hv : z ∈ valid 55 278) : reference 55 278 z < c.gap z :=
+  above_valid (by decide) (by decide) hc hc.1 hc.2 hl hv
+
+example : valid 1 1 = reducedSet 1 1 := valid_reduced (by decide) (by decide)
+
+example (hc : c.fits 1 1) (hp : 55 ≤ c.p) (hk : 278 ≤ c.k)
+    (hl : 3*(slotsAt c*c.p) ≤ 4*usable c) (hu : usable c ≤ (3*slotsAt c+4)*c.p)
+    (hz : 0 ≤ z) : reference 1 1 z < c.gap z :=
+  central_strict (by decide) (by decide) hc hp hk hl hu hz

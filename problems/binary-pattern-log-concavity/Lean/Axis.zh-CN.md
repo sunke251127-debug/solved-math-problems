@@ -481,6 +481,22 @@ $$
 
 连续两个单步提供 $(43/75)T$ 的下降。一个双步能提供至少三个单步的下降量。先单后双的分支总权重[不超过](Patterns/AxisFlowCentralAdvance.lean)首步为双的分支总权重。因此双步的多余部分可以补上缺的一步，且 $43/75-57/100=1/300$。
 
+<a name="only-short"></a>
+
+## 任意起点下的短串归约
+
+记实际宽度和得分为 $p$、$k$，槽数为 $r$，可用长度为 $n$。当 $p\ge55$ 且 $k\ge278$ 时，[`Patterns.Weighted.AxisFlow.central_strict`](Patterns/AxisFlowCentralStrict.lean) 对每个非负权重排除
+$$
+    3rp/4\le n\le(3r+4)p
+$$
+这一段。偶数槽留下一个首边项。平移 $p$ 个单位的代价至多为 [$(1+5/p)^p\le243$](Patterns/AxisFlowCentralBinomial.lean)。若 $z\ge5p^2$ 或首边为零，端点符号已满足要求。其余情形有 $6z/5\le p^2+z$，由[成对增长](Patterns/AxisFlowCentralPowers.lean)把误差压到 $1/(r(r+2))$ 以内。首边非零的两个方向都有这份余量。
+
+再结合长串判据，[`Patterns.Weighted.AxisFlow.above_valid`](Patterns/AxisFlowOnlyShort.lean) 给出任意有效权重下 $4n\ge3rp$ 时的严格比较。具体地，在保留对权重本身的必要条件后，[`Patterns.Weighted.AxisFlow.valid_reduced`](Patterns/AxisFlowOnlyShortRows.lean) 在上述宽度和得分范围内只保留
+$$
+    4n<3rp,\qquad z/P^2<85(k+1)(j+2)
+$$
+的行，$j$ 是不小于 $K$ 的首个奇数。若 $P\ge55$ 且 $K\ge278$，这适用于全部行。[`Patterns.Weighted.AxisFlow.universal_reduced`](Patterns/AxisFlowOnlyShortRows.lean) 给出等价归约。短串、较小宽度与较低得分仍需处理。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较
