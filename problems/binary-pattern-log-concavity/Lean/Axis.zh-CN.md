@@ -624,6 +624,35 @@ $$
 $$
 被舍去的圆弧上有 $U(\theta)\le4/5$。对 $k\ge278$，[有理数比较](Patterns/AxisFlowWaveFifth.lean)给出 $10^{12}\cdot76(k+3)^5(4/5)^{k-3}\le1$。于是 [`Patterns.Weighted.AxisFlow.SaddlePoint.truncate`](Patterns/AxisFlowWaveSpan.lean) 给出的每个圆周平均值的改变量不超过 $3\cdot10^{-12}M/\sigma$。仍须估计中央圆弧，并给出归一化所用中心计数的下界。
 
+<a name="centered-roots"></a>
+
+## 中央计算可以省去哪一部分？
+
+对[高截断候选](Patterns/AxisFlowSaddleRange.lean)，将九个圆周平均值乘以 $\sigma/M$。[消去正的中心量](Patterns/AxisFlowCoreForms.lean)后，间隙检验是二次式，斜率检验是四次式。若 $P\ge55,\ K\ge278$ 时出现第三段，则以该单位下的九个截断平均值为中心、各坐标半径为 $3\cdot10^{-12}$ 的盒内必有点满足[两种符号组合之一](Patterns/AxisFlowCoreWitness.lean)。仍须排除这些组合。
+
+记 $\mu=(N+1)/r$、$V=\sigma^2/r$、$u=\sigma\theta$、$\rho=(1-e)/(1+e)$。把原有的两个特征根各乘以
+$$
+ \frac{T e^{-i\mu\theta}}{R},\qquad
+ T=\frac{e^{i\theta}(1-x)}{1-xe^{i\theta}}.
+$$
+新根 $A,B$ 按到一的距离从近到远排序。[单格与双格的居中项](Patterns/AxisFlowPhaseMixture.lean)按各自权重相加后一次项抵消。用二阶矩可得
+$$
+ |A-1|+|B-1|\ge1+\rho,\qquad
+ |A-1||B-1|\le (1+\rho)V\theta^2/2 .
+$$
+在 $k\ge278$、$|u|\le10$ 时推出[根的统一间距](Patterns/AxisFlowPhaseWindow.lean)，
+$$
+ |A-1|\le 2u^2/(3r),\qquad |A-B|\ge 1/2 .
+$$
+[按质量归一的被积函数](Patterns/AxisFlowFrameSlice.lean)精确等于两项之和。若 $e\ge1/4$，则 $|B|\le4/5$。在上述中央区间内，对九个被积函数逐点估计，[第二项](Patterns/AxisFlowSecondMain.lean)的模均至多为 $10^{-16}$。比例更小时保留两项。
+
+第一项含有因子 $A^{r-1}$。即使得分无上界，[对数的三十项多项式](Patterns/AxisFlowFramePolynomial.lean)也给出
+$$
+ \left|A^{r-1}-\exp\left((r-1)(A-1)
+ \sum_{j=0}^{29}\frac{(1-A)^j}{j+1}\right)\right|\le 2\cdot10^{-17}.
+$$
+[合并误差](Patterns/AxisFlowFrameEstimate.lean)还计入剩余振幅的模。保留圆弧上的积分仍待估计。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

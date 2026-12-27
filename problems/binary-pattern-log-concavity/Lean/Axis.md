@@ -624,6 +624,35 @@ $$
 $$
 On the omitted arcs $U(\theta)\le4/5$. For $k\ge278$, [the rational comparison](Patterns/AxisFlowWaveFifth.lean) gives $10^{12}\cdot76(k+3)^5(4/5)^{k-3}\le1$. Thus [`Patterns.Weighted.AxisFlow.SaddlePoint.truncate`](Patterns/AxisFlowWaveSpan.lean) bounds the change in each circle average by $3\cdot10^{-12}M/\sigma$. The central arc and a lower bound on the normalizing count still require estimates.
 
+<a name="centered-roots"></a>
+
+## What can be removed from the central calculation?
+
+For the [high-cutoff candidates](Patterns/AxisFlowSaddleRange.lean), multiply the nine circle averages by $\sigma/M$. [Clearing the positive center](Patterns/AxisFlowCoreForms.lean) gives a quadratic gap test and a quartic slope test. A third component for $P\ge55,\ K\ge278$ requires [one of two sign patterns](Patterns/AxisFlowCoreWitness.lean) somewhere in a box of radius $3\cdot10^{-12}$ around the nine retained averages in these units. The signs still have to be ruled out.
+
+Write $\mu=(N+1)/r$, $V=\sigma^2/r$, $u=\sigma\theta$ and $\rho=(1-e)/(1+e)$. Multiply each of the two original roots by
+$$
+ \frac{T e^{-i\mu\theta}}{R},\qquad
+ T=\frac{e^{i\theta}(1-x)}{1-xe^{i\theta}}.
+$$
+Order the new roots $A,B$ by distance to one, nearest first. The [centered one-slot and two-slot terms](Patterns/AxisFlowPhaseMixture.lean) have opposite weighted drifts. Their second moments give
+$$
+ |A-1|+|B-1|\ge1+\rho,\qquad
+ |A-1||B-1|\le (1+\rho)V\theta^2/2 .
+$$
+For $k\ge278$ and $|u|\le10$ this implies [uniform separation](Patterns/AxisFlowPhaseWindow.lean),
+$$
+ |A-1|\le 2u^2/(3r),\qquad |A-B|\ge 1/2 .
+$$
+The [exact integrand divided by the mass](Patterns/AxisFlowFrameSlice.lean) is the sum of two contributions. If $e\ge1/4$, then $|B|\le4/5$. For each of the nine integrands the [second contribution](Patterns/AxisFlowSecondMain.lean) has modulus at most $10^{-16}$ in these units. This is a pointwise bound on the stated central interval. For smaller fractions keep both contributions.
+
+The first contribution has the factor $A^{r-1}$. Even for unbounded scores the [30-term logarithmic polynomial](Patterns/AxisFlowFramePolynomial.lean) gives
+$$
+ \left|A^{r-1}-\exp\left((r-1)(A-1)
+ \sum_{j=0}^{29}\frac{(1-A)^j}{j+1}\right)\right|\le 2\cdot10^{-17}.
+$$
+The [combined error](Patterns/AxisFlowFrameEstimate.lean) includes the modulus of the remaining amplitude. These estimates leave the evaluation of the retained integrals open.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

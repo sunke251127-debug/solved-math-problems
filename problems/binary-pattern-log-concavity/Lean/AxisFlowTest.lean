@@ -361,3 +361,23 @@ example {x : ℝ} (h : SaddlePoint c z x) (hr : h.range)
     (d : ArcSide) (m : WaveMode) (w : WavePart) :
     10^12*waveSD c z x*‖waveOmission w m (h.panel d) c z (waveSpan x)‖ ≤
       3*waveMass c z x c.k := h.truncate hr d w m
+
+example {P K : ℕ} (hp : 55 ≤ P) (hk : 278 ≤ K) (hn : ¬AtMostTwo (valid P K)) :
+    ∃ a : Center, a.fits P K ∧ ∃ u, CoreContact a u :=
+  core_wide hp hk hn
+
+example {x t : ℝ} (h : SaddlePoint c z x) (hk : 278 ≤ c.k)
+    (ht : |waveSD c z x*t| ≤ 10) :
+    ∃ A B : ℂ, PhasePair c.p x (Patterns.Density.share c.p x z) t A B ∧
+      1/2 ≤ ‖A-B‖ ∧ ‖A^(slotsAt c-1)-Complex.exp (framePotential (slotsAt c-1) A)‖ ≤
+        2/10^17 := by
+  obtain ⟨A,B,hh⟩ := phase_roots c.p x (Patterns.Density.share c.p x z) t
+  exact ⟨A,B,hh,(h.central_pair hk ht hh).2.2,h.leading_power hk ht hh⟩
+
+example {x t : ℝ} {A B : ℂ} (h : SaddlePoint c z x) (hr : h.range)
+    (he : 1/4 ≤ Patterns.Density.share c.p x z) (ht : |waveSD c z x*t| ≤ 10)
+    (hh : PhasePair c.p x (Patterns.Density.share c.p x z) t A B)
+    (d : ArcSide) (w : WavePart) (m : WaveMode) :
+    ‖h.atAngle d w m t-frameEstimate w m d c z x t A B‖ ≤
+      1/10^16+2/10^17*‖frameAmp w m d c z x t A B‖ :=
+  h.frame_single hr he ht hh d w m
