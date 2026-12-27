@@ -701,6 +701,23 @@ $$
 $$
 When $a\le10$, [keeping only](Patterns/AxisFlowTrackCut.lean) $[0,10]$ and $[v,b]$ costs at most $1.1\cdot10^{-6}$ per normalized reading, including the original truncation. These two intervals and the smaller shares still require bounds.
 
+<a name="large-circle"></a>
+
+## One bounded integral at large scores
+
+Keep the high-cutoff saddle hypotheses above. Write $H=\mu^2/V$ for the pressure profile, $Q=p^2(1-x)^2/x$ and $U(\theta)=(1-x)/\lvert1-xe^{i\theta}\rvert$. The [tilt bound](Patterns/AxisFlowOuterScale.lean) gives $Q^{11}\le55^{22}(k+2)^2$. For $k\ge5\,000\,000$ it follows that $Q^2\le512(k+3)$. At the angle $2/p$ the [chord estimate](Patterns/AxisFlowOuterCosine.lean) gives $U(2/p)^2(1+3.9/Q)\le1$. Grouping the steps into [200 blocks](Patterns/AxisFlowOuterFast.lean) yields
+$$
+ 10^{12}\cdot76(k+3)^5 U(2/p)^{k-3}\le1 .
+$$
+For **every** share, [stopping the integral](Patterns/AxisFlowOuterLimit.lean) at $2\sigma/p$ costs at most $3\cdot10^{-12}$ per reading. With $e\ge1/4$ and $a\le10$, [stopping at ten](Patterns/AxisFlowOuterCenter.lean) costs at most $1.1\cdot10^{-6}$ in total.
+
+For the three count coordinates, assume just $e\ge1/4$ in addition to the large score. Their [errors at ten](Patterns/AxisFlowFocusRead.lean) are at most $23\cdot10^{-12}(1+H)$ each. Write $f_0,f_2$ for the middle and curvature integrands. An [arithmetic mean bound](Patterns/AxisFlowFocusArithmetic.lean) on the adjacent counts gives this [necessary condition](Patterns/AxisFlowFocusSigned.lean)
+$$
+ \int_0^{10}\big(2f_2(u)-qf_0(u)\big)\,du
+ \le69\cdot10^{-12}(1+H)\pi .
+$$
+Use $q=1$ at every candidate or $q=0.948$ if $G<0.944$. A lower bound on this integral is still needed to exclude a contact.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

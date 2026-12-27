@@ -402,3 +402,25 @@ example {x : ℝ} (h : SaddlePoint c z x) (hr : h.range)
     (d : ArcSide) (m : WaveMode) (w : WavePart) :
     |w.read (h.full d m)-(h.centralTrack d m w+h.outerTrack d m w)| ≤ 11/10^7 :=
   h.track_ten hr he hl d m w
+
+example {x : ℝ} (h : SaddlePoint c z x) (hr : h.range) (hk : 5000000 ≤ c.k)
+    (d : ArcSide) (m : WaveMode) (w : WavePart) :
+    |w.read (h.full d m)-h.prefixTrack d m w (2*waveSD c z x/c.p)| ≤ 3/10^12 :=
+  h.outer_main hr hk d m w
+
+example {x : ℝ} (h : SaddlePoint c z x) (hr : h.range)
+    (he : 1/4 ≤ Patterns.Density.share c.p x z) (hk : 5000000 ≤ c.k)
+    (hl : trackRatio c z x ≤ 10) (d : ArcSide) (m : WaveMode) (w : WavePart) :
+    |w.read (h.full d m)-h.centralTrack d m w| ≤ 11/10^7 :=
+  h.central_large_ten hr he hk hl d m w
+
+example {x : ℝ} (h : SaddlePoint c z x) (hr : h.range) (d : ArcSide) :
+    2*(h.full d .count).curv ≤ (h.full d .count).mid :=
+  h.focus_flat hr d
+
+example {x : ℝ} (h : SaddlePoint c z x) (hr : h.range)
+    (he : 1/4 ≤ Patterns.Density.share c.p x z) (hk : 5000000 ≤ c.k) (d : ArcSide)
+    (hg : h.score < 944/1000) :
+    (∫ u in (0:ℝ)..10, h.focus d (948/1000) u) ≤
+      69/10^12*(1+Patterns.Density.profile c.p x z)*Real.pi :=
+  h.focus_signed_late hr he hk d hg

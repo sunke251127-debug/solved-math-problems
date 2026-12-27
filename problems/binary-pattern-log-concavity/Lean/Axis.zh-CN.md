@@ -701,6 +701,23 @@ $$
 $$
 当 $a\le10$ 时，[只保留](Patterns/AxisFlowTrackCut.lean) $[0,10]$ 和 $[v,b]$，计入原截断后每个归一化读数的误差至多为 $1.1\cdot10^{-6}$。这两段积分以及较小单格比例的情形仍待估计。
 
+<a name="large-circle"></a>
+
+## 大得分时只需一段有限区间积分
+
+沿用上文的高截断鞍点条件。记密度函数值为 $H=\mu^2/V$，并记 $Q=p^2(1-x)^2/x$ 与 $U(\theta)=(1-x)/\lvert1-xe^{i\theta}\rvert$。[倾斜上界](Patterns/AxisFlowOuterScale.lean)给出 $Q^{11}\le55^{22}(k+2)^2$。当 $k\ge5\,000\,000$ 时，故有 $Q^2\le512(k+3)$。在角度 $2/p$ 处，[弦长估计](Patterns/AxisFlowOuterCosine.lean)给出 $U(2/p)^2(1+3.9/Q)\le1$。把步数分为 [200 组](Patterns/AxisFlowOuterFast.lean)，得到
+$$
+ 10^{12}\cdot76(k+3)^5 U(2/p)^{k-3}\le1 .
+$$
+对**任意**单格比例，[积分截到](Patterns/AxisFlowOuterLimit.lean) $2\sigma/p$ 时每个读数误差至多 $3\cdot10^{-12}$。若 $e\ge1/4$ 且 $a\le10$，[积分截到十](Patterns/AxisFlowOuterCenter.lean)的总误差至多为 $1.1\cdot10^{-6}$。
+
+对三个计数坐标，大得分时只需另加 $e\ge1/4$。[积分截到十的误差](Patterns/AxisFlowFocusRead.lean)各自至多为 $23\cdot10^{-12}(1+H)$。记中心和曲率的被积函数为 $f_0,f_2$。邻列计数的[算术平均值估计](Patterns/AxisFlowFocusArithmetic.lean)给出以下[必要条件](Patterns/AxisFlowFocusSigned.lean)
+$$
+ \int_0^{10}\big(2f_2(u)-qf_0(u)\big)\,du
+ \le69\cdot10^{-12}(1+H)\pi .
+$$
+全部候选都可以取 $q=1$，若 $G<0.944$ 还可以取 $q=0.948$。要排除接触，还需要这个积分的下界。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较
