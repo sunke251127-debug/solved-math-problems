@@ -218,8 +218,80 @@ theorem six_sizes :
 
 theorem six_length : keys6All.length=4309 := by decide +kernel
 
-theorem six_different : keys6All.Nodup := by
-  apply sparse_keys 26
+-- One initial filter selects bits 23, 24 and 25 of the residue.
+-- Check the eight resulting lists by independent kernel evaluations.
+private def bucket6 (x : ℤ) : Fin 8 :=
+  ⟨(x.toNat % 2147483647 / 8388608) % 8, Nat.mod_lt _ (by decide)⟩
+
+private theorem by_bucket6 (L : List ℤ)
+    (b : ∀ i, (L.filter fun x => bucket6 x == i).Nodup) : L.Nodup := by
+  induction L with
+  | nil => exact List.nodup_nil
+  | cons x L ih =>
+    have t := b (bucket6 x)
+    rw [List.filter_cons_of_pos (by simp),List.nodup_cons] at t
+    refine List.nodup_cons.mpr ⟨fun m => t.1 (List.mem_filter.mpr ⟨m,by simp⟩),ih ?_⟩
+    intro i
+    have a := b i
+    rw [List.filter_cons] at a
+    split at a
+    · exact (List.nodup_cons.mp a).2
+    exact a
+
+private theorem key_slice0 :
+    (keys6All.filter fun x => bucket6 x == 0).Nodup := by
+  apply sparse_keys 23
   decide +kernel
+
+private theorem key_slice1 :
+    (keys6All.filter fun x => bucket6 x == 1).Nodup := by
+  apply sparse_keys 23
+  decide +kernel
+
+private theorem key_slice2 :
+    (keys6All.filter fun x => bucket6 x == 2).Nodup := by
+  apply sparse_keys 23
+  decide +kernel
+
+private theorem key_slice3 :
+    (keys6All.filter fun x => bucket6 x == 3).Nodup := by
+  apply sparse_keys 23
+  decide +kernel
+
+private theorem key_slice4 :
+    (keys6All.filter fun x => bucket6 x == 4).Nodup := by
+  apply sparse_keys 23
+  decide +kernel
+
+private theorem key_slice5 :
+    (keys6All.filter fun x => bucket6 x == 5).Nodup := by
+  apply sparse_keys 23
+  decide +kernel
+
+private theorem key_slice6 :
+    (keys6All.filter fun x => bucket6 x == 6).Nodup := by
+  apply sparse_keys 23
+  decide +kernel
+
+private theorem key_slice7 :
+    (keys6All.filter fun x => bucket6 x == 7).Nodup := by
+  apply sparse_keys 23
+  decide +kernel
+
+theorem six_different : keys6All.Nodup := by
+  apply by_bucket6
+  intro i
+  have p : i=0 ∨ i=1 ∨ i=2 ∨ i=3 ∨ i=4 ∨ i=5 ∨ i=6 ∨ i=7 := by
+    revert i
+    decide
+  rcases p with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
+  · exact key_slice0
+  · exact key_slice1
+  · exact key_slice2
+  · exact key_slice3
+  · exact key_slice4
+  · exact key_slice5
+  · exact key_slice6
+  · exact key_slice7
 
 end Hex.Honey.Grow

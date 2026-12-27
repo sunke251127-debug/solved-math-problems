@@ -58,7 +58,9 @@ def run():
                     prereqs[name].add(s.split()[1])
         print(f"Project sources: {len(NAMES)} modules. Axiom checks: {len(EXPECTED)}.",flush=True)
         def memory(name):
-            return 5000 if name.startswith(("Bank", "TenPart", "WideRows", "Pane20L", "OctKeys", "Pairing20", "Pairing21", "Prints", "Head7", "SixKeys", "Store6x3", "Mat6x3", "Stamp6x3", "Bar7", "BarKeys7")) else 3400
+            if name in ("SixKeys", "Audit"):
+                return 6400
+            return 5000 if name.startswith(("Bank", "TenPart", "WideRows", "Pane20L", "OctKeys", "Pairing20", "Pairing21", "Prints", "Head7", "Store6x3", "Mat6x3", "Stamp6x3", "Bar7", "BarKeys7")) else 3400
 
         def build(name):
             source = HERE/(name+".lean")
