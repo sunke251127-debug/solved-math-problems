@@ -18,7 +18,7 @@ theorem even_value (u : ℝ) (p b s l a : ℕ) :
   | zero => simp [revTable]
   | succ l ih =>
     rw [Nat.mul_succ,revTable,map_add,map_mul,parity_eval,if_pos (by omega),
-      zero_mul,zero_add,ih,show a+p+l*p = a+l.succ*p by ring]
+      zero_mul,zero_add,ih,show a+p+l*p = a+l.succ*p by rw [Nat.succ_mul]; omega]
 
 theorem odd_value (u : ℝ) (p b s l a : ℕ) :
     atPair 0 u (revTable p b s (2*l+1) a) =
@@ -30,7 +30,7 @@ theorem odd_value (u : ℝ) (p b s l a : ℕ) :
     rw [show 2*l.succ+1 = 2*l+1+2 by omega,revTable,map_add,map_mul,parity_eval,
       if_neg (by omega),one_mul,map_sum,ih,
       show 2*l+1+1 = 2*l.succ by omega,Nat.cast_succ,
-      show a+p+l*p = a+l.succ*p by ring]
+      show a+p+l*p = a+l.succ*p by rw [Nat.succ_mul]; omega]
     have he (i : ℕ) : a+i+1+l.succ*p = a+l.succ*p+i+1 := by omega
     simp only [even_value,he]
     ring

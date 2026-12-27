@@ -24,9 +24,12 @@ theorem floor_scale (hm : 0 < M) (hp : 16*M ≤ p) :
 
 theorem width (h : p ≤ N) (M : ℕ) :
     (p/(8*M)+N/(8*M))*(4*M) ≤ N := by
-  have hp := (Nat.div_mul_le_self p (8*M)).trans h
-  have hn := Nat.div_mul_le_self N (8*M)
-  rw [show 8*M = 4*M+4*M by omega,Nat.mul_add] at hp hn
+  have twice (x : ℕ) (hx : x ≤ N) :
+      (x/(8*M))*(4*M) + (x/(8*M))*(4*M) ≤ N := by
+    rw [← Nat.mul_add,show 4*M+4*M = 8*M by omega]
+    exact (Nat.div_mul_le_self x _).trans hx
+  have hp := twice p h
+  have hn := twice N le_rfl
   rw [Nat.add_mul]
   omega
 
