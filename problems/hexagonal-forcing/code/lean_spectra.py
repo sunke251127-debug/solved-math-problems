@@ -22,10 +22,11 @@ attribute [local instance 2500] Hex.Table.bounded
 """
 END = 'end Hex.Honey.Grow\n'
 
-def nodes(P, order, up, down, start=None):
+def nodes(P, order, up, down, start=None, choose_order=None):
     m = P.n
     full = (1 << m)-1
-    sequence = sorted(range(m), key=lambda i:min(P.blocks[order[i]]))
+    sequence = (choose_order(P,order,up,down) if choose_order else
+                sorted(range(m), key=lambda i:min(P.blocks[order[i]])))
     records = []
 
     @lru_cache(None)
@@ -188,10 +189,10 @@ def nextStep (i j : Fin {m}) : Fin {d} :=
   pick {d-1} {F['hop']} ({m}*i.val+j.val)
 """
 
-def instance(label,T):
+def instance(label,T,choose_order=None):
     sizes,F,view = tables(T)
     h,n,m,d,width = sizes
-    p,rs = nodes(*view)
+    p,rs = nodes(*view,choose_order=choose_order)
     name = 'C'+label
     rows = ',\n  '.join(map(row,rs))
     body = mesh_body(name,sizes,F) + f"""def rows : List (Row {m}) := [

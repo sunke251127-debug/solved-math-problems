@@ -143,12 +143,21 @@ theorem pair : mesh.pairedAt {coord(max(S))} := by
 """
     return HEADER+body+f'end {name}\n'+END
 
+# Fixed permutations for the two large certificates, found by local search
+# moving single pivots in a traversal of the cover graph. These choices
+# only reduce the number of rows, and need no optimality assumption.
+PIVOTS = {
+    10: [22, 36, 1, 16, 29, 6, 12, 35, 7, 2, 31, 23, 38, 26, 21, 20, 42, 32, 5, 17, 25, 39, 30, 9, 13, 8, 37, 3, 24, 0, 14, 18, 44, 11, 43, 19, 28, 34, 15, 40, 10, 33, 4, 27, 41],
+    12: [36, 27, 1, 45, 20, 44, 7, 15, 8, 38, 2, 28, 39, 3, 21, 37, 29, 9, 16, 10, 30, 46, 4, 48, 31, 22, 47, 17, 25, 0, 26, 50, 11, 40, 49, 23, 32, 52, 41, 51, 18, 12, 5, 33, 13, 34, 24, 19, 14, 42, 54, 53, 43, 55, 6, 35]
+}
+
 def exception(k):
     name = f'Extra{k}'
     S = build(k,2)
     body,view,index,T = piece(name,S)
     P = view[0]
-    p,rs = nodes(*view)
+    assert sorted(PIVOTS[k]) == list(range(P.n))
+    p,rs = nodes(*view,choose_order=lambda *args: PIVOTS[k])
     assert all(x==0 for x in p[:k]) and p[k]
     body += table('proofRows',P.n,rs)
     body += f"""

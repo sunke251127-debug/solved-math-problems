@@ -56,7 +56,7 @@ def run():
             source = HERE/(name+".lean")
             if re.search(r"\b(sorry|admit|native_decide|axiom)\b",source.read_text(encoding="utf-8")):
                 raise ValueError(f"Unexpected trusted primitive in {name}")
-            args_list = [args.lean, "-M", "3400", "-o",str(Path(d)/(name+".olean")),source.name]
+            args_list = [args.lean, "-j", "1", "-M", "3400", "-o",str(Path(d)/(name+".olean")),source.name]
             r = subprocess.run(args_list, cwd=HERE, env=env, encoding="utf-8",
                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
             print(r.stdout, end="", flush=True)
