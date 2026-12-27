@@ -19,7 +19,7 @@ jobs:
   lean:
     name: Hexagonal forcing · Lean 4.28 and kernel replay
     runs-on: ubuntu-24.04
-    timeout-minutes: 140
+    timeout-minutes: 220
     defaults:
       run:
         shell: bash
@@ -42,6 +42,9 @@ jobs:
           python3 code/lean_wheels.py
           python3 code/lean_banks.py
           python3 code/lean_distribution.py
+          python3 code/lean_five.py
+          python3 code/lean_leaves.py
+          python3 code/lean_join.py
           python3 code/chain.py 7 --spectrum --file "$RUNNER_TEMP/case57.json"
           python3 - "$RUNNER_TEMP/case57.json" <<'PY'
           import json, sys

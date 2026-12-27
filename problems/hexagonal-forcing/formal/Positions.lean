@@ -78,13 +78,13 @@ theorem place_start {B : List Pt} (e : Q.core=B.toFinset.image F.f)
   obtain ⟨j,o⟩ := F.back g.symm
   exact ⟨_,o,_,List.mem_toFinset.mp h,⟨j,rfl⟩⟩
 
-theorem place_one (h : Q.Compact) (d : Q.data.D=0)
+theorem place_open (h : Q.Compact) (full : Q.core.Nonempty)
     {B : List Pt} (e : Q.core=B.toFinset.image F.f) {L : List Seat}
     (r : covers B L=true) {t : Y} (m : t ∈ Q.near) :
     ∃ s ∈ L, Q.Placed F t s := by
   obtain ⟨p,f,g⟩ := Q.chosen m
   have n : p ∉ Q.core := fun v => (card_ne_zero_of_mem g) ((Q.short_core h f).mp v)
-  obtain ⟨a,rfl,b,y,w⟩ := Q.place_start F e (Q.neutral h d).2.1 f n
+  obtain ⟨a,rfl,b,y,w⟩ := Q.place_start F e full f n
   obtain ⟨j,v,z⟩ := Q.sight_dir h f g
   obtain ⟨i,rfl⟩ := F.corners j
   let s : Seat := (a,i)
@@ -100,5 +100,11 @@ theorem place_one (h : Q.Compact) (d : Q.data.D=0)
     rw [e]
     exact wall_in o
   exact ⟨s,cover r y w (far _ (by rw [u]; simp)) (far _ (by rw [u];simp)),f,g,u,z⟩
+
+theorem place_one (h : Q.Compact) (d : Q.data.D=0)
+    {B : List Pt} (e : Q.core=B.toFinset.image F.f) {L : List Seat}
+    (r : covers B L=true) {t : Y} (m : t ∈ Q.near) :
+    ∃ s ∈ L, Q.Placed F t s :=
+  Q.place_open F h (Q.neutral h d).2.1 e r m
 end Sector
 end Hex.Honey

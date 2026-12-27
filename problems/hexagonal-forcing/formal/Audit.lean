@@ -6,13 +6,11 @@ import OuterEstimate
 import WeightedRare
 import RootGain
 import Offset
-import BankResults
 import BareWidth
 import CoreCycles
-import FourSamples
+import FirstFailure
 import LineStats
-import PinForest
-import SingleSeat
+import SharpFibre
 import TightWidth
 
 #print axioms Hex.Bipartite.forcing_iff
@@ -465,3 +463,113 @@ import TightWidth
 #print axioms Hex.Honey.Grow.sixRow99_checked
 #print axioms Hex.Honey.Grow.no_short_reconstruction
 #print axioms Hex.Honey.Grow.mass_and_first_fail
+#print axioms Hex.Honey.Anchored.transform
+#print axioms Hex.Honey.World.max_colour
+#print axioms Hex.Honey.World.lift_anchor
+#print axioms Hex.Honey.World.near_shared
+#print axioms Hex.Honey.World.own_cell
+#print axioms Hex.Honey.World.overlap
+#print axioms Hex.Honey.World.in_interface
+#print axioms Hex.Honey.World.exterior_pins
+#print axioms Hex.Honey.World.private_lower
+#print axioms Hex.Honey.Mesh.anchored
+#print axioms Hex.Honey.domino_match
+#print axioms Hex.Honey.Pieces.perfect
+#print axioms Hex.Honey.Sector.visible_match
+#print axioms Hex.Honey.World.clip_perfect
+#print axioms Hex.Honey.Chart.three
+#print axioms Hex.Honey.Grow.Posed.map
+#print axioms Hex.Honey.Grow.fits_two
+#print axioms Hex.Honey.Grow.bad_root
+#print axioms Hex.Honey.Sector.place_open
+#print axioms Hex.Honey.Sector.placed_list
+#print axioms Hex.Honey.World.Dock.two_cells
+#print axioms Hex.Honey.World.owned_hue
+#print axioms Hex.Honey.World.read_leaf
+#print axioms Hex.Honey.World.leaf_of_model
+#print axioms Hex.Honey.Picks.cover
+#print axioms Hex.Honey.Grow.three_core
+#print axioms Hex.Honey.World.optimal_compact
+#print axioms Hex.Honey.World.leaf_five
+#print axioms Hex.Honey.World.leaf_six
+#print axioms Hex.Honey.Grow.five_leaf
+#print axioms Hex.Honey.Grow.six_leaf
+#print axioms Hex.Honey.Grow.level8
+#print axioms Hex.Honey.Grow.level9
+#print axioms Hex.Honey.Grow.level10
+#print axioms Hex.Honey.Grow.seen10
+#print axioms Hex.Honey.Grow.coverage10
+#print axioms Hex.Honey.Grow.single_five
+#print axioms Hex.Honey.Chart.seat_basis
+#print axioms Hex.Honey.Chart.relative
+#print axioms Hex.Honey.Chart.image_nbr
+#print axioms Hex.Honey.Chart.recover
+#print axioms Hex.Honey.World.trim_optimal
+#print axioms Hex.Honey.World.other_frame
+#print axioms Hex.Honey.World.shared_layout
+#print axioms Hex.Honey.Apart.disj
+#print axioms Hex.Honey.Apart.back
+#print axioms Hex.Honey.World.body_at_gate
+#print axioms Hex.Honey.World.body_free
+#print axioms Hex.Honey.World.body_back
+#print axioms Hex.Honey.World.body_separated
+#print axioms Hex.Honey.World.wing_far
+#print axioms Hex.Honey.World.wing_disjoint
+#print axioms Hex.Honey.World.wings_apart
+#print axioms Hex.Honey.World.wing_size
+#print axioms Hex.Honey.World.two_leaf
+#print axioms Hex.Honey.Grow.reviewed
+#print axioms Hex.Honey.Grow.bumped
+#print axioms Hex.Honey.Grow.tails_of_review
+#print axioms Hex.Honey.Grow.add2_checked
+#print axioms Hex.Honey.Grow.add6_checked
+#print axioms Hex.Honey.World.wing_placed
+#print axioms Hex.Honey.Grow.indexes_sub
+#print axioms Hex.Honey.Grow.pair_of_check
+#print axioms Hex.Honey.Grow.row_of_check
+#print axioms Hex.Honey.Grow.joint_fit
+#print axioms Hex.Honey.Grow.Pair56pass
+#print axioms Hex.Honey.World.single_joint
+#print axioms Hex.Honey.World.pair_regions
+#print axioms Hex.Honey.World.joint_colours
+#print axioms Hex.Honey.World.fork_tree
+#print axioms Hex.Honey.World.five_profiles
+#print axioms Hex.Honey.World.seven_profile
+#print axioms Hex.Honey.World.show_dock
+#print axioms Hex.Honey.World.wing_in_frame
+#print axioms Hex.Honey.Grow.hub_orders
+#print axioms Hex.Honey.Grow.read_hub_order
+#print axioms Hex.Honey.World.hub_form
+#print axioms Hex.Honey.Grow.post_of_review
+#print axioms Hex.Honey.World.wing_filtered
+#print axioms Hex.Honey.World.clip_counts
+#print axioms Hex.Honey.World.pair_five
+#print axioms Hex.Honey.World.whole_fork
+#print axioms Hex.Honey.World.fork_covered
+#print axioms Hex.Honey.Grow.expand_complete
+#print axioms Hex.Honey.Grow.room_complete
+#print axioms Hex.Honey.Grow.link_complete
+#print axioms Hex.Honey.Grow.room_table
+#print axioms Hex.Honey.Grow.lookup_room
+#print axioms Hex.Honey.Grow.Fork5Bpass
+#print axioms Hex.Honey.Grow.Fork5Cpass
+#print axioms Hex.Honey.Grow.Fork7Bpass
+#print axioms Hex.Honey.Grow.Fork7Cpass
+#print axioms Hex.Honey.Grow.cover5
+#print axioms Hex.Honey.Grow.cover7
+#print axioms Hex.Honey.Grow.complete5
+#print axioms Hex.Honey.Grow.complete7
+#print axioms Hex.Honey.Grow.early_massLead
+#print axioms Hex.Honey.Grow.rigid_part
+#print axioms Hex.Honey.Grow.rigidity_until_five
+#print axioms Hex.Honey.Grow.first_prefix_failure
+#print axioms Hex.Honey.Grow.first_total_failure
+#print axioms Hex.Honey.Grow.recovery_at_seven
+#print axioms Hex.Honey.Grow.Summary.function_count
+#print axioms Hex.Honey.Grow.Summary.family
+#print axioms Hex.Honey.Grow.Summary.fit
+#print axioms Hex.Honey.Grow.Summary.fixed_iff
+#print axioms Hex.Honey.Grow.spectrum_counts
+#print axioms Hex.Honey.Grow.classes_at_mass
+#print axioms Hex.Honey.Grow.sharp_size
+#print axioms Hex.Honey.Grow.sharp_mass
