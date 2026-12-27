@@ -8,6 +8,7 @@ import RootGain
 import Offset
 import AtTheRoot
 import BareWidth
+import CompleteJoint8
 import CoreCycles
 import ExtraT
 import MeanOrder
@@ -994,3 +995,40 @@ import TinyT
 #print axioms Hex.Honey.cost_gap
 #print axioms Hex.Honey.cost_strict
 #print axioms Hex.Honey.cost_iff
+#print axioms Hex.Honey.World.placed_key
+#print axioms Hex.Honey.Charge.identify
+#print axioms Hex.Honey.World.display_from_blocks
+#print axioms Hex.Honey.World.read_displays
+#print axioms Hex.Honey.World.marked_branch
+#print axioms Hex.Honey.World.joint_arm_six
+#print axioms Hex.Honey.World.joint_arm_eight
+#print axioms Hex.Honey.Grow.Plan8.blocked
+#print axioms Hex.Honey.Grow.Plan8.restrict
+#print axioms Hex.Honey.Grow.Plan8.plan_count
+#print axioms Hex.Honey.Grow.Plan8.plan_split
+#print axioms Hex.Honey.Grow.Plan8.locate
+#print axioms Hex.Honey.World.locate_joint8
+#print axioms Hex.Honey.Grow.cover_joint8
+#print axioms Hex.Honey.Grow.separated_complete
+#print axioms Hex.Honey.Grow.sandwich
+#print axioms Hex.Honey.Grow.convey_joint
+#print axioms Hex.Honey.Grow.joint_stock
+#print axioms Hex.Honey.Grow.bank8_ok
+#print axioms Hex.Honey.Grow.histogram8
+#print axioms Hex.Honey.Grow.valid_joint8
+#print axioms Hex.Honey.Grow.plan_bijection
+#print axioms Hex.Honey.Grow.all_plans
+#print axioms Hex.Honey.Grow.all_bins8
+#print axioms Hex.Honey.Grow.joint_list
+#print axioms Hex.Honey.Grow.jointN_complete
+#print axioms Hex.Honey.Grow.jointN_lower
+#print axioms Hex.Honey.Grow.jointN_upper
+#print axioms Hex.Honey.Grow.JointCatalogue.number
+#print axioms Hex.Honey.Grow.jointN_bounds
+#print axioms Hex.Honey.Grow.SameClass.joint
+#print axioms Hex.Honey.Grow.complete_joint8
+#print axioms Hex.Honey.Grow.designs8
+#print axioms Hex.Honey.Grow.same_joint8
+#print axioms Hex.Honey.Grow.frequencies8
+#print axioms Hex.Honey.Grow.jointN_initial
+#print axioms Hex.Honey.Grow.jointN_lower_both
