@@ -23,9 +23,15 @@ theorem reference_bound (h : Main P K c) (ht : 0 < t) :
 
 theorem limit_zero (c : Center) :
     Tendsto (fun t : ℝ => (compactGap c).val t 0)
-      (𝓝 0) (𝓝 ((compactGap c).val 0 0)) :=
-  ((compactGap c).continuousAt (regular_zero c)).tendsto.comp
-    (tendsto_id.prodMk_nhds tendsto_const_nhds)
+      (𝓝 0) (𝓝 ((compactGap c).val 0 0)) := by
+  have aux (f : Fraction) (h : atPair 0 0 f.bot ≠ 0) :
+      Tendsto (fun t : ℝ => f.val t 0) (𝓝 0) (𝓝 (f.val 0 0)) := by
+    have ht : Tendsto (fun t : ℝ => (t,(0:ℝ))) (𝓝 0) (𝓝 (0,0)) :=
+      tendsto_id.prodMk_nhds tendsto_const_nhds
+    have he := (f.continuousAt h).tendsto.comp ht
+    simp only [Function.comp_def] at he
+    exact he
+  exact aux (compactGap c) (regular_zero c)
 
 theorem other_tail (hp : 1 ≤ P) (hk : 1 ≤ K) (hc : c.fits P K) (hx : ¬Main P K c) :
     ∀ᶠ x in around 0, 0 < x.1 →
@@ -33,7 +39,10 @@ theorem other_tail (hp : 1 ≤ P) (hk : 1 ≤ K) (hc : c.fits P K) (hx : ¬Main 
   let d := target P K hp hk
   have hd : Main P K d := target_main hp hk
   have h₁ : Tendsto (fun x : ℝ × ℕ => (compactGap d).val x.1 0)
-      (around 0) (𝓝 ((compactGap d).val 0 0)) := (limit_zero d).comp tendsto_fst
+      (around 0) (𝓝 ((compactGap d).val 0 0)) := by
+    have he := (limit_zero d).comp (show Tendsto Prod.fst (around 0) (𝓝 0) from tendsto_fst)
+    simp only [Function.comp_def] at he
+    exact he
   have h₂ := (compactGap c).joint (regular_zero c)
   have hlt := (main_value hd).trans_lt (separate hp hc hx)
   filter_upwards [Ray.supported c,h₁.eventually_lt h₂ hlt] with x hs he ht

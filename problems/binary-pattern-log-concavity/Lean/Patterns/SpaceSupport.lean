@@ -20,7 +20,8 @@ theorem core_nn (p s n r i a : ℕ) : 0 ≤ core p s n r i a :=
 theorem term_nn (p b s n r i a : ℕ) : 0 ≤ term p b s n r i a := by
   cases r with
   | zero => exact core_nn _ _ _ _ _ _
-  | succ r => exact add_nonneg (core_nn _ _ _ _ _ _)
+  | succ r =>
+    exact add_nonneg (core_nn _ _ _ _ _ _)
       (mul_nonneg (Nat.cast_nonneg _) (core_nn _ _ _ _ _ _))
 
 theorem cost (hp : 2 ≤ p) (hr : 2*i ≤ r) (a s : ℕ) :

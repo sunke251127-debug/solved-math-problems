@@ -1,4 +1,5 @@
 import Patterns.RatioThree
+import Patterns.JointEscape
 
 /-!
 # Strictness for every fixed center with full degree
