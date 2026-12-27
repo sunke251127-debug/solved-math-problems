@@ -2,7 +2,8 @@
 trees.py or the SCC solver when extracting the local states. Read the rim-based
 shape catalogue and rebuild all rows directly on the original vertices.
 """
-from independent import encode_graph,find_mate,all_maximal_size,transpose,bits
+from independent import encode_graph,all_maximal_size,transpose,bits
+from hexagons import maximum_matching,graph
 from lattice import ROOT,dec,near,walk
 from itertools import combinations,product
 from functools import lru_cache
@@ -18,7 +19,10 @@ def placements(S):
 
 def measured(S,q,distrib):
     vv,adj=encode_graph(S)
-    rows=all_maximal_size(adj,find_mate(adj))
+    mate=maximum_matching(graph(S))
+    index={v:i for i,v in enumerate(vv)}
+    assert len(mate)==len(vv)
+    rows=all_maximal_size(adj,[index[mate[v]] for v in vv])
     assert len(rows)==sum(distrib.values())
     full=(1<<len(rows))-1
     cols=transpose(rows,len(vv))
