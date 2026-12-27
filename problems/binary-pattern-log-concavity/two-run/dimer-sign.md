@@ -1,6 +1,6 @@
 # Which three-bit counts can lose log-concavity?
 
-[中文](dimer-sign.zh-CN.md) · [Counting paths](weighted-three.md) · [High scores](global-tail.md) · [Exact checks](verify_global_activity.py)
+[中文](dimer-sign.zh-CN.md) · [Counting paths](weighted-three.md) · [High scores](global-tail.md) · [Exact checks](verify_global_activity.py) · [Four to six bits](small-pattern-sign.md)
 
 A finite calculation answers two questions. At a fixed score and length, how often can the sign change as the weight increases? How large can the loss be, even when both the score and the length vary? The proof uses coefficient comparisons for the original counts.
 

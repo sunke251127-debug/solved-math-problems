@@ -1,6 +1,6 @@
 # 哪些三位模式的计数会失去对数凹性？
 
-[English](dimer-sign.md) · [路径计数](weighted-three.md) · [高分估计](global-tail.md) · [精确检验](verify_global_activity.py)
+[English](dimer-sign.md) · [路径计数](weighted-three.md) · [高分估计](global-tail.md) · [精确检验](verify_global_activity.py) · [四到六位](small-pattern-sign.zh-CN.md)
 
 下面用有限计数回答两个问题。得分和串长固定时，增加权重能让对数凹性的符号改变几次？得分和串长都变化时，损失最多能有多大？证明只比较原始计数的系数。
 

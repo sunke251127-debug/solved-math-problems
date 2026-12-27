@@ -44,7 +44,6 @@ theorem cap_lub (K : ℕ) : IsLUB (losses K) (DimerSign.cap K) := by
   · rintro _ ⟨c,z,hp,hk,hz,_,rfl⟩
     exact (DimerSign.cap_bound hp hk hz).le
   intro u hu
-  change DimerSign.cap K ≤ u
   rw [DimerSign.cap]
   split
   next h =>

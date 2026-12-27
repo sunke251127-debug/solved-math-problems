@@ -21,12 +21,26 @@ theorem active_last (hJ : 5 ≤ J) (hz : s < z) :
     Active P K J z k ↔ k=finalScore P K J := by
   by_cases hp : P=5
   · have hr := ordered.2.trans hz
-    simp only [Active,finalScore,if_pos hp,hr.not_ge,hz.not_ge,hr.le,hz.le]
-    rcases le_total J 7 with hj|hj
-    · rw [min_eq_left hj]
+    rw [Active,finalScore,if_pos hp,if_pos hp]
+    constructor
+    · rintro (⟨rfl,h⟩|⟨rfl,h₆,_,h⟩|⟨rfl,h₇,_⟩)
+      · have := h.resolve_right hr.not_ge
+        rw [min_eq_left (show J ≤ 7 by omega)]
+        omega
+      · have := h.resolve_right hz.not_ge
+        rw [min_eq_left (show J ≤ 7 by omega)]
+        omega
+      exact (min_eq_right h₇).symm
+    rintro rfl
+    by_cases h₆ : J < 6
+    · refine .inl ⟨?_,.inl h₆⟩
+      rw [min_eq_left (show J ≤ 7 by omega)]
       omega
-    rw [min_eq_right hj]
-    omega
+    by_cases h₇ : J < 7
+    · refine .inr (.inl ⟨?_,by omega,hr.le,.inl h₇⟩)
+      rw [min_eq_left h₇.le]
+      omega
+    exact .inr (.inr ⟨min_eq_right (by omega),by omega,hz.le⟩)
   rw [Active,finalScore,if_neg hp,if_neg hp]
 
 theorem last_position (hs : Slope.Exceptional P K) (hj : firstOddAtLeast K ≤ J)

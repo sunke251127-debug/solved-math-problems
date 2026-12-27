@@ -101,6 +101,8 @@ $$
 
 **[三位模式的显式得分门槛](two-run/dimer-sign.zh-CN.md#score)。** 对任意正权重和串长，$-G/z<C_\epsilon+4/(k+1)$，其中 $C_0=2/3$、$C_1=40/147$。若余量不在各自的最优集合 $\{3,5\}$、$\{10\}$ 中，常数可依次降至 $3/5$、$15/56$。所以 $(k+1)(u-C_\epsilon)\ge4$ 足以保证损失严格小于 $u$。见[有限修正](Lean/Patterns/DimerSignCorrection.lean)和[`Patterns.Weighted.DimerSign.threshold`](Lean/Patterns/DimerSignPeak.lean)。
 
+**[四至六位模式的完整变号判据](two-run/small-pattern-sign.zh-CN.md)。** 设 $2\le p\le4$，中心有正支撑。记 $r=k+\rho$、$\sigma=\epsilon+d-\rho$。行列式只可能在 $r$ 次出现负系数，恰在 $r=2l+1$ 且 $n\ge\sigma+(p+2)(l+1)$ 时有唯一的正根，根为单根。所有 $z>0$ 均满足 $-G/z<4/(k+1)$，故这些模式的高分上界可直接由有限不等式推出。每个 $p\ge5$ 在方向 IV、$k=4,n=p+6$ 都有负的一次项，恰好排除系数命题的推广。证明用[二元生成函数](two-run/small-pattern-sign.zh-CN.md#kernel)和[奇偶修正](two-run/small-pattern-sign.zh-CN.md#six)，另用[独立整数检验](two-run/verify_small_sign.py)复核。完整证明尚未形式化。
+
 **[怎样推广到无界得分？](Lean/Recovery.zh-CN.md#tail)** 起效权重仍可依赖 $J$。由 [`Patterns.Weighted.Recovery.strict_tail_iff`](Lean/Patterns/RecoveryEscape.lean)，若上述判据成立，只需且必须排除 $z,k$ 同时趋于无穷且 $G\le D$ 的序列。[`Patterns.Weighted.Recovery.valid_of_estimate`](Lean/Patterns/RecoveryTransfer.lean) 以[独立高分估计](two-run/global-tail.md)为假设得到全得分的最终恢复判据。
 
 **[精确斜率与渐近线](Lean/Slope.zh-CN.md#rate)。** 令 $R=4/((j+2)P^2)$。对任意 $0\le x\le y$，[`Patterns.Weighted.Slope.optimal`](Lean/Patterns/SlopeOptimal.lean) 给出最优上界 $D(x)-D(y)\le R(y-x)$，且 $D(z)+Rz$ [非减趋于](Lean/Patterns/SlopeAsymptote.lean) $Q_j+(j-1)(j+3)/(3(j+2))$。[`Patterns.Weighted.Slope.classify`](Lean/Patterns/SlopeParallel.lean) 因而能判定所有始终有支撑、间隙为 $a-bz$ 且 $b\ge R$ 的中心是否唯一一次穿过参照。
