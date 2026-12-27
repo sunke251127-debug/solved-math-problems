@@ -236,6 +236,9 @@ def run():
     with TemporaryDirectory(prefix="hex-twelve-") as tmp:
         work = Path(tmp)
         env = os.environ.copy()
+        # leanchecker calls lean --print-prefix via PATH, including during
+        # fresh replay from a temporary directory outside the elan project.
+        env["PATH"] = os.pathsep.join([str(lean.parent),env.get("PATH","")])
         env["LEAN_PATH"] = os.pathsep.join(map(str,[work,lib,*paths]))
         def memory(n):
             if n.startswith("Case13x"):
@@ -280,7 +283,7 @@ def run():
 
         def replay(n, fresh):
             cmd = [str(checker)] + (["--fresh"] if fresh else []) + ["-v",n]
-            subprocess.run(cmd,cwd=work,env=env,check=True)
+            subprocess.run(cmd,cwd=BASE,env=env,check=True)
             print("Replay PASS.",n,flush=True)
 
         def fresh_replay(modules):
