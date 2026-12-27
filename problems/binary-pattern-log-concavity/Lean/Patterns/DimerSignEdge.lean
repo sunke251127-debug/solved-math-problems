@@ -28,7 +28,7 @@ theorem simplify_edge (l s w M : ℝ) (hs : 0 < s) (hw : 0 ≤ w) :
         M^2 * correction l s w := by
   unfold correction
   field_simp
-  <;> ring
+  ring
 
 theorem edge_eq (hl : 1 ≤ l) (hw : w=N-(s+1:ℕ)-l) (hv : 0 ≤ w) :
     detAt N s (2*l) 1 (2*l-1) =

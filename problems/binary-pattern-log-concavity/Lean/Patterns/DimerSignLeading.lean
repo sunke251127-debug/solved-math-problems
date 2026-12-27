@@ -39,7 +39,6 @@ theorem evaluate_rate {k S b w e M : ℝ} (hM : 0 < M) (hS : 0 < S)
         (M*(b+1+e*(S+w+1)/(w+1)))^2 = upperRate k S b w e := by
   rw [upperRate]
   field_simp
-  <;> ring
 
 theorem Frame.rate_eq (hr : p.r=2*b+1) :
     ((p.k:ℝ)+1) * (D p.s (p.slack+2) * D (p.s+2) (p.slack-1)) /

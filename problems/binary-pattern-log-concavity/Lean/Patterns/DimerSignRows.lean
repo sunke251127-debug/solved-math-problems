@@ -29,7 +29,7 @@ theorem eval_empty (t : ℕ) (N : ℤ) (s : ℕ) (z : ℝ) :
     evaluate t (coef N s (-1)) z = 0 := by
   apply sum_eq_zero
   intro i _
-  rw [coef_out _ _ (by omega : (i:ℤ) < 0 ∨ -1 < 2*i),zero_mul]
+  rw [coef_out _ _ (by omega : (i:ℤ) < 0 ∨ (-1:ℤ) < 2*(i:ℤ)),zero_mul]
 
 theorem model_eval {Z : ℝ} (w : Model Z) (s n a : ℕ) (ht : r ≤ t+1) :
     row w 1 s n r a = evaluate t (block ((n:ℤ)-a) s r w.boundary) w.z := by

@@ -29,7 +29,7 @@ theorem total (a t : ℤ) (hh : 0 ≤ h) :
   simp only [delta_eq,sum_sub_distrib]
   rw [shifted_pad (f:=raw (a-1) (a+h+1) t) hh (t:=t) (fun _ hi => raw_out (a-1) (a+h+1) hi),
     pad (f:=raw a (a+h) t) hh (t:=t) (fun _ hi => raw_out a (a+h) hi),difference,neg_sub]
-  <;> rfl
+  rfl
 
 theorem core (hh : h=0 ∨ h=1) (ht : t ≤ a) (hd : 0 ≤ difference a h t)
     (s : ℕ) (p : ℤ) :
