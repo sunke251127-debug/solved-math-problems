@@ -187,9 +187,17 @@ def board(name,j,c,s,X,k):
         u=ids[i]
         rowname=W+'row'+str(u)
         p=f'BoardLimbs.add (s:=site) (X:={rowname}) (j:={i}) (u:={mask(X[i])}) (v:={mask(closed(X[i]))})\n    Arm{k}x{u}.ready (\n    {p})'
-    out += [f'theorem allow : BoardLimbs site {k//2} panes :=','  '+p,'',
-            f'theorem board : Board {H} site {k//2} {len(X[0])} panes := by',
-            '  refine ⟨?_,allow⟩','  unfold Panel.facts Panel.ok','  decide +kernel','',f'end {name}','']
+    out += [f'theorem allow : BoardLimbs site {k//2} panes :=','  '+p,'']
+    if len(X)>24:
+        out += ['private theorem section_ok {L : List Panel} {P : Panel → Prop} (n : ℕ)',
+                '    (a : ∀ x ∈ L.take n, P x) (b : ∀ x ∈ L.drop n, P x) : ∀ x ∈ L, P x := by',
+                '  intro x m','  rw [← List.take_append_drop n L] at m',
+                '  exact (List.mem_append.mp m).elim (a x) (b x)','']
+    out += [f'theorem board : Board {H} site {k//2} {len(X[0])} panes := by',
+            '  refine ⟨?_,allow⟩','  unfold Panel.facts Panel.ok']
+    if len(X)>24:
+        out += ['  refine section_ok 10 ?_ ?_', '  · decide +kernel']*((len(X)-1)//10)
+    out += ['  decide +kernel','',f'end {name}','']
     end_file(name,out)
 
 @cache

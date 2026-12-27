@@ -192,9 +192,25 @@ theorem allow : BoardLimbs site 4 panes :=
     Arm8x180.ready (
     BoardLimbs.nil site 4))))))))))))))))))))))))))))))))))))))))))))))))))))
 
+private theorem section_ok {L : List Panel} {P : Panel → Prop} (n : ℕ)
+    (a : ∀ x ∈ L.take n, P x) (b : ∀ x ∈ L.drop n, P x) : ∀ x ∈ L, P x := by
+  intro x m
+  rw [← List.take_append_drop n L] at m
+  exact (List.mem_append.mp m).elim (a x) (b x)
+
 theorem board : Board hubCells site 4 31 panes := by
   refine ⟨?_,allow⟩
   unfold Panel.facts Panel.ok
+  refine section_ok 10 ?_ ?_
+  · decide +kernel
+  refine section_ok 10 ?_ ?_
+  · decide +kernel
+  refine section_ok 10 ?_ ?_
+  · decide +kernel
+  refine section_ok 10 ?_ ?_
+  · decide +kernel
+  refine section_ok 10 ?_ ?_
+  · decide +kernel
   decide +kernel
 
 end Pane20L
