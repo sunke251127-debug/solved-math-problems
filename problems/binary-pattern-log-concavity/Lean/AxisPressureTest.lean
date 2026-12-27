@@ -51,3 +51,18 @@ example (hp : 55 ≤ P) (hk : 278 ≤ K) (h : ¬AtMostTwo (valid P K)) :
       ((b/(P:ℝ)^2 < 506 ∧ ∀ᶠ J in atTop, AxisBand.Slow P K J b) ∨
        (756 < b/(P:ℝ)^2 ∧ ∀ᶠ J in atTop, AxisBand.Fast P K J b d)) :=
   AxisPressure.remaining hp hk h
+
+example (hz : 506*55^2 ≤ z) (hu : z ≤ 756*55^2) (N : ℕ) :
+    ∃ c : Center, c.fits 1 45000 ∧ c.p = 55 ∧ N < c.k ∧
+      0 < c.row z c.k ∧ c.gap z < reference 1 45000 z := by
+  have h : High 1 45000 := ⟨by decide,Or.inr (by decide)⟩
+  exact full_strip le_rfl h (by simpa using hz) (by simpa using hu) N
+
+example {c : Center} (hp : 1 ≤ P) (hk : 1 ≤ K) (hc : c.fits P K)
+    (hz : 0 ≤ z) (hs : 124 ≤ c.k) (hg : 0 ≤ c.gap z) (he : c.gap z = reference P K z) :
+    z/(c.p:ℝ)^2 < (c.k:ℝ)^2/36 :=
+  positive_limit hp hk hc hz hs he.le hg
+
+example (hp : 55 ≤ P) (hk : 278 ≤ K) (h : ¬AtMostTwo (valid P K)) :
+    ∃ d ∈ valid P K, AxisPressure.Test P K d :=
+  high_long hp hk h

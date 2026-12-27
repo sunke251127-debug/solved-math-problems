@@ -219,6 +219,31 @@ $$
 
 **当 $P\ge55$、$K\ge278$ 时**，[整段失效](Bulk.zh-CN.md#strip)排除了末行。首行由模式长度下限直接排除。由 [`Patterns.Weighted.AxisPressure.remaining`](Patterns/AxisPressureCases.lean)，其余两种检验中必有同一种对所有足够大的 $J$ 成立。由同一个有效点 $b$ 决定是哪一种。下降慢对应 $b<506P^2$，下降快对应 $b>756P^2$。[解析证明](../two-run/critical-function/10-axis.md)排除了这两类接触。Lean 中仍需无条件排除它们。
 
+<a name="high"></a>
+
+### 任意起点在高截断下的分隔区间
+
+记 $M=\max(P,55)$，假设 $K\ge278$ 且 $(P\ge55\ \text{or}\ PK\ge45000)$。对下列区间中的每个 $z$，
+$$
+ [506M^2,756M^2]
+$$
+[`Patterns.Weighted.AxisPressure.full_strip`](Patterns/AxisPressureOffsetStrip.lean) 给出 $p=M$、得分任意高的有限违例。因此整个闭区间都失效。在 $P<55$ 时，违例使用 $p=55$，参照仍使用 $z/P^2$。这两个参数不能互换。
+
+对较小起点，取 $a=1513/P$、$m=j+1$。[幂次估计](Patterns/AxisPressureOffsetPower.lean)
+$$
+ \frac{a}{a+1}\le(1599/1600)^P,\qquad m^2(1599/1600)^{Pm}<1/500
+$$
+和[奇数列损失公式](Patterns/AxisPressureOffsetLoss.lean)给出 $S<1/100$ 和 $D\ge0.98$，覆盖直至右端点的所有正权重。因此从左端点开始，第一组检验就能覆盖整段。
+
+[`Patterns.Weighted.AxisPressure.high_separation`](Patterns/AxisPressureOffsetSeparate.lean) 表明每个正的有效权重要么在左侧且 $S<3/100$，要么在右侧且 $S>1/4$。若有三段，由 [`Patterns.Weighted.AxisPressure.high_obstruction`](Patterns/AxisPressureHigh.lean)，必有一次 $p<55$ 的恢复，或在 $p\ge55$ 出现以下两种接触之一。
+
+| 方向 | 函数值和斜率 | 同一权重的串长比较 |
+|---|---|---|
+| 恢复 | $G>0.966$、$T<3/100$、$z/p^2<506$ | $G(n)\le G(n-1)$ |
+| 离开 | $G<0.944$、$T>1/4$ | $G(n)\le G(n+1)$ |
+
+两者都要求 $2k+p\le n+2$，且中心行的一次项系数为正。对任意截断，[`Patterns.Weighted.AxisPressure.negative_reference`](Patterns/AxisPressureNegative.lean) 给出 $D<0$，条件为 $k\ge124$ 和 $z/p^2\ge k^2/36$。因此非负接触必须在这个权重界以下。剩余的接触情形尚未在 Lean 中排除。
+
 <a name="three"></a>
 
 ## 首个截断的全部三位模式

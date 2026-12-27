@@ -219,6 +219,31 @@ The last row concerns all scores. It can occur for some cutoffs.
 
 **For $P\ge55$, $K\ge278$**, the [closed interval of failures](Bulk.md#strip) rules out the last row. The first row is impossible by the length cutoff. By [`Patterns.Weighted.AxisPressure.remaining`](Patterns/AxisPressureCases.lean) one of the two remaining tests must apply for all large $J$. A single valid $b$ fixes which one. A small drop requires $b<506P^2$, a large drop requires $b>756P^2$. The [analytic proof](../two-run/critical-function/10-axis.md) excludes these contacts. Their unconditional exclusion in Lean remains open.
 
+<a name="high"></a>
+
+### The same separation for any starting parameter at high cutoffs
+
+Set $M=\max(P,55)$ and assume $K\ge278$ and $(P\ge55\ \text{or}\ PK\ge45000)$. For every $z$ in
+$$
+ [506M^2,756M^2]
+$$
+[`Patterns.Weighted.AxisPressure.full_strip`](Patterns/AxisPressureOffsetStrip.lean) gives finite violations with $p=M$ and arbitrarily high scores. This excludes the entire closed interval. For $P<55$ the witnesses use $p=55$ but the reference uses $z/P^2$. The two quantities cannot be interchanged.
+
+For the smaller starting parameters take $a=1513/P$ and $m=j+1$. The [power estimate](Patterns/AxisPressureOffsetPower.lean)
+$$
+ \frac{a}{a+1}\le(1599/1600)^P,\qquad m^2(1599/1600)^{Pm}<1/500
+$$
+and the [odd loss formula](Patterns/AxisPressureOffsetLoss.lean) give $S<1/100$ and $D\ge0.98$ up to the upper endpoint at positive weights. This suffices for the first trial at the lower endpoint and throughout the interval.
+
+[`Patterns.Weighted.AxisPressure.high_separation`](Patterns/AxisPressureOffsetSeparate.lean) puts every positive valid weight on the left with $S<3/100$ or on the right with $S>1/4$. If there are three components, [`Patterns.Weighted.AxisPressure.high_obstruction`](Patterns/AxisPressureHigh.lean) requires a return at $p<55$ or one of the following two contacts at $p\ge55$.
+
+| Side | Value and slope | Comparison at the same weight |
+|---|---|---|
+| Return | $G>0.966$, $T<3/100$, $z/p^2<506$ | $G(n)\le G(n-1)$ |
+| Departure | $G<0.944$, $T>1/4$ | $G(n)\le G(n+1)$ |
+
+Both require $2k+p\le n+2$ and a positive linear coefficient in the central row. At all cutoffs, [`Patterns.Weighted.AxisPressure.negative_reference`](Patterns/AxisPressureNegative.lean) gives $D<0$ for $k\ge124$ and $z/p^2\ge k^2/36$. Thus a nonnegative contact must lie strictly below this weight threshold. Excluding the remaining contacts is still open in Lean.
+
 <a name="three"></a>
 
 ## The first cutoff and all three-bit patterns
