@@ -343,6 +343,33 @@ $$
 
 本节只约束长串。较短的串仍需处理无界的实际得分。
 
+<a name="pieces"></a>
+
+## 不改变双格数时的逐项比较
+
+对较短的串，按双格数把铺法分组。取 $p\ge1$，记
+$$
+ B(s,q,i,t)=\binom{q+i}{i}D_{s,q}(t),\quad
+ D_{s,q}(t)=[x^t](1-x)^{-s-1}(1+x+\cdots+x^{p-1})^q .
+$$
+这里 $s+1$ 个部件无上界，$q$ 个部件至多为 $p-1$，$t$ 为余量。[原始计数公式](Patterns/AxisFlowTwoPieces.lean)将 $i$ 个双格的放置数与权重分开。[相邻余量的增长界](Patterns/AxisFlowBoxes.lean)为
+$$
+ 1+\frac{s}{t+1}\le \frac{D_{s,q}(t+1)}{D_{s,q}(t)}
+ \le 1+\frac{s+q}{t+1}.
+$$
+
+对非负整数指标，若 $q\le s+2$ 且满足下列任一组条件，[`Patterns.Weighted.AxisFlow.unchanged`](Patterns/AxisFlowTwoPieces.lean) 给出
+$$
+ B(s,q,i,t+2) B(s+2,w+1,j,v)
+ \le 64 B(s+1,q+1,i,t) B(s+1,w,j,v+2).
+$$
+两组条件分别为
+
+* $q+1<3(w+2)$, $w+j+1\le q+i+3$, $6\le q+i+1$, $v+2\le t+1$.
+* $j\le i$, $q\le w$, $2(v+2)\le7(t+1)$.
+
+在 $v+2\le h(t+1)$ 时，[部件比较](Patterns/AxisFlowUnmoved.lean)的代价至多为 $4h(h+1)$。[二项式因子](Patterns/AxisFlowPlacements.lean)在第一组至多为八，第二组至多为一。这里比较单个乘积，整行比较还要覆盖双格数需要改变的项。
+
 <a name="three"></a>
 
 ## 首个截断的全部三位模式

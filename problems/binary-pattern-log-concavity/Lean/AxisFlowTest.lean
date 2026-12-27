@@ -129,3 +129,13 @@ example (x : ℝ) (hx : 0 ≤ x) : Low.oddGap 3 x ≤ Low.oddGap 5 (7*x/5) := by
   apply odd_index (by decide) (by decide) (by decide) hx (by linarith)
   norm_num
   <;> linarith
+
+example (p : ℕ) (hp : 1 ≤ p) :
+    piece p 4 2 3 3*piece p 6 3 3 0 ≤
+    64*(piece p 5 3 3 1*piece p 5 2 3 2) :=
+  unchanged (s:=4) (q:=2) (w:=2) (i:=3) (j:=3) (t:=1) (v:=0)
+    hp (by decide) (.inl (by decide))
+
+example : boxes 5 2 2 3 = 35 := by
+  rw [boxes_near (by decide : 3 < 5)]
+  norm_num [Nat.choose]

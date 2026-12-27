@@ -343,6 +343,33 @@ Use the [reversed odd polynomial](Patterns/AxisFlowInverseSum.lean). Its coeffic
 
 This section bounds long words only. It does not truncate the set of actual scores for shorter words.
 
+<a name="pieces"></a>
+
+## Comparing terms at fixed dimer counts
+
+For shorter words we group tilings by their number of dimers. With $p\ge1$, write
+$$
+ B(s,q,i,t)=\binom{q+i}{i}D_{s,q}(t),\quad
+ D_{s,q}(t)=[x^t](1-x)^{-s-1}(1+x+\cdots+x^{p-1})^q .
+$$
+Here $s+1$ coordinates are unrestricted, $q$ coordinates are bounded by $p-1$, and $t$ is the slack. The [literal count formula](Patterns/AxisFlowTwoPieces.lean) keeps the factor for placing $i$ dimers separate from their weight. The [growth bounds](Patterns/AxisFlowBoxes.lean) are
+$$
+ 1+\frac{s}{t+1}\le \frac{D_{s,q}(t+1)}{D_{s,q}(t)}
+ \le 1+\frac{s+q}{t+1}.
+$$
+
+For nonnegative indices with $q\le s+2$, [`Patterns.Weighted.AxisFlow.unchanged`](Patterns/AxisFlowTwoPieces.lean) gives
+$$
+ B(s,q,i,t+2) B(s+2,w+1,j,v)
+ \le 64 B(s+1,q+1,i,t) B(s+1,w,j,v+2).
+$$
+Either of the following sets of hypotheses suffices.
+
+* $q+1<3(w+2)$, $w+j+1\le q+i+3$, $6\le q+i+1$, $v+2\le t+1$.
+* $j\le i$, $q\le w$, $2(v+2)\le7(t+1)$.
+
+The [component comparison](Patterns/AxisFlowUnmoved.lean) costs at most $4h(h+1)$ when $v+2\le h(t+1)$. The remaining [binomial factor](Patterns/AxisFlowPlacements.lean) is at most eight in the first case and one in the second. This estimate concerns individual products. A bound on the entire comparison must also include pairs for which the dimer counts change.
+
 <a name="three"></a>
 
 ## The first cutoff and all three-bit patterns
