@@ -1,4 +1,5 @@
 import Patterns.AxisFlowCrest
+import Patterns.AxisFlowPairKernels
 
 /-!
 # Sharp threshold for a pair of slots at every length
