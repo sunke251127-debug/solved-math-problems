@@ -116,6 +116,20 @@ $$
 
 **普通导数的次序。** 令 $E=x^j/C_j(x)^2$、$\mu=xE'/E$。由[倒数变量的计算](Patterns/AxisBandGrowth.lean)，除了 $1\le\mu\le j$，还有 $x\mu'\ge1-\mu$ 和 $x(xE')'\ge E(\mu^2-\mu+1)$。因此 $j\ge3$ 时 $E'$ 严格递增。将各支的接触比较分别除以对应权重得 $G_m'(v)\le G_i'(u)$。若 $K\ge2$、$u<v$ 且 $G_i'(u)<0$，则严格，见 [`Patterns.Weighted.AxisBand.Edge.ordinary_strict`](Patterns/AxisBandOrdinary.lean)。
 
+<a name="shorter"></a>
+
+### 用较短的串计算导数
+
+记 $b_{n,i}$ 为长度 $n$、得分 $i$ 的计数，方向和两段长度固定。[计数递推](Patterns/AxisFlowBoundary.lean)里少一个槽位的边界项记为 $F_{n,i}$。方向 I 取 $\rho=1$，其余取 $\rho=0$。扣除边界项后，普通单块的加权总数为
+$$
+ U_{n,i}=(i+\rho)b_{n,i}-2zb'_{n,i}-F_{n,i}.
+$$
+当 $z\ge0$ 时它非负。标记一个双块，再将[相隔一个块长的导数相减](Patterns/AxisFlowDifference.lean)，得到 $b'_{n+p,i+1}-b'_{n,i+1}=U_{n,i}$。从长度 $1$ 到 $p$，这个导数为零。正权重下若相应计数为正，逐次相加即得
+$$
+ a_{i+1}=\frac{z}{b_{n,i+1}}\sum_{1\le l\le (n-1)/p}U_{n-lp,i}.
+$$
+[`Patterns.Weighted.AxisFlow.mean_sum`](Patterns/AxisFlowShares.lean) 按长度递增次序求和。对 $k\ge2$ 且三列均正的中心，将公式代入 $T$ 中的三个均值即可。各均值都是非负项之和，二阶差分的符号仍需另证。
+
 <a name="hole"></a>
 
 ## 一段失效固定一列

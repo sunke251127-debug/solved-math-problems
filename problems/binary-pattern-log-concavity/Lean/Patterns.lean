@@ -103,6 +103,7 @@ import Patterns.FixedRateAll
 import Patterns.ManyRootsAll
 import Patterns.AxisBandAll
 import Patterns.AxisPressureAll
+import Patterns.AxisFlowAll
 
 
 import Patterns.EnvelopeSwitch

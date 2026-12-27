@@ -116,6 +116,20 @@ See [`Patterns.Weighted.AxisBand.gap_deriv`](Patterns/AxisBandGap.lean) and [`Pa
 
 **The ordinary derivatives are ordered too.** Set $E=x^j/C_j(x)^2$ and $\mu=xE'/E$. Along with $1\le\mu\le j$, [the reciprocal calculation](Patterns/AxisBandGrowth.lean) gives $x\mu'\ge1-\mu$ and $x(xE')'\ge E(\mu^2-\mu+1)$. In particular $E'$ increases strictly for $j\ge3$. Applying the branch comparisons after dividing by the respective weights gives $G_m'(v)\le G_i'(u)$. If $K\ge2$, $u<v$ and $G_i'(u)<0$, the order is strict by [`Patterns.Weighted.AxisBand.Edge.ordinary_strict`](Patterns/AxisBandOrdinary.lean).
 
+<a name="shorter"></a>
+
+### Computing a derivative using shorter words
+
+Write $b_{n,i}$ for score $i$ at length $n$, with orientation and run lengths held fixed. In the [row recurrence](Patterns/AxisFlowBoundary.lean), let $F_{n,i}$ be the boundary summand with one fewer tile slot. Let $\rho=1$ in orientation I and $\rho=0$ otherwise. The corrected count of ordinary tiles is
+$$
+ U_{n,i}=(i+\rho)b_{n,i}-2zb'_{n,i}-F_{n,i}.
+$$
+For $z\ge0$ it is nonnegative. Marking a double tile and [subtracting at lengths a block apart](Patterns/AxisFlowDifference.lean) gives $b'_{n+p,i+1}-b'_{n,i+1}=U_{n,i}$. At lengths $1$ through $p$ this derivative vanishes. At a positive weight and a supported score, telescoping gives
+$$
+ a_{i+1}=\frac{z}{b_{n,i+1}}\sum_{1\le l\le (n-1)/p}U_{n-lp,i}.
+$$
+[`Patterns.Weighted.AxisFlow.mean_sum`](Patterns/AxisFlowShares.lean) lists these lengths in increasing order. For $k\ge2$ and three positive rows, apply this to each mean in the formula for $T$. The individual means are sums of nonnegative terms. Their second difference still needs a separate sign argument.
+
 <a name="hole"></a>
 
 ## One column per interval of failure

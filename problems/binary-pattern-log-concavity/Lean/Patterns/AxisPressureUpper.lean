@@ -16,13 +16,13 @@ open Density Axis Set
 variable {p P K : ℕ} {z : ℝ}
 
 theorem trial_profile (hp : 55 ≤ p) (hz : 2000*(p:ℝ)^2 ≤ z) :
-    ∃ x ∈ Ioo (0:ℝ) 1, profile p x z < 23/25 := by
+    ∃ x ∈ Ioo (0:ℝ) 1, Density.profile p x z < 23/25 := by
   have hp' : 0 < p := by omega
   have hz' : 0 < z := lt_of_lt_of_le (by positivity) hz
   obtain ⟨x,hx,ht,he⟩ := test_root hp hz
   have h := ht.trans_lt (trial_range hp).2
   refine ⟨x,⟨hx,h⟩,?_⟩
-  rw [profile,exact_share hp hz' hx h he,
+  rw [Density.profile,exact_share hp hz' hx h he,
     div_lt_iff₀ (spread_pos hp' hx h (by norm_num) (by norm_num)),
     scale_mean hp',scale_spread hp',mul_pow,mul_left_comm (23/25:ℝ)]
   have hd : (1:ℝ)/p ≤ 1/55 :=

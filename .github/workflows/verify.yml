@@ -68,7 +68,7 @@ jobs:
         run: |
           lake build Patterns.AxisBandSwitch Patterns.AxisBandGrowth \
             Patterns.AxisBandPrevious Patterns.AxisPressureProfile \
-            Patterns.AxisPressureStrip
+            Patterns.AxisPressureStrip Patterns.AxisFlowShares
 
       - name: Check the integer bounds, permanent failures and exact switches
         run: |
@@ -88,7 +88,7 @@ jobs:
             Patterns.CoverAll Patterns.HermiteRateSequences Patterns.ExcessUnbounded \
             Patterns.SmallSignAll Patterns.FixedRateAll Patterns.ManyRootsAll \
             Patterns.AxisBandOrdinary Patterns.AxisBandObstruction \
-            Patterns.AxisBandGain Patterns.AxisPressureAll
+            Patterns.AxisBandGain Patterns.AxisPressureAll Patterns.AxisFlowAll
 
       - name: Check the density bounds and the minimizing lengths
         run: lake build Patterns.PeakWindow

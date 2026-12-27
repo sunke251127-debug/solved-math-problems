@@ -41,14 +41,19 @@ theorem Point.adjacent (h : Point P K s z c) {n : ℕ} (hn : c.n ≤ n+1) :
   have hi := h.rows.2.2
   have hp : 1 ≤ c.p := c.hp
   rcases eq_or_ne c.p 1 with he|he
-  · let w := c.atWeight z h.1.1
-    have hu := (w.weighted_three_support he c.n (c.k+1) c.hn (by omega)).mp hi
-    apply (w.weighted_three_support he n c.k hn' c.hk).mpr
-    unfold Family.index at hu ⊢
-    by_cases hz : 0 < w.z
-    · simp only [if_pos hz] at hu ⊢
+  · rcases h.1.1.eq_or_lt with hz|hz
+    · subst z
+      let w : Family := ⟨c.base,c.start,c.a,c.b,c.hp,0,le_rfl,zero_le_one⟩
+      have hu := (w.weighted_three_support he c.n (c.k+1) c.hn (by omega)).mp hi
+      apply (w.weighted_three_support he n c.k hn' c.hk).mpr
+      simp only [if_neg (show ¬ 0 < w.z from lt_irrefl _)] at hu ⊢
       omega
-    simp only [if_neg hz] at hu ⊢
+    let w := c.atWeight 1 zero_le_one
+    have hu := (w.weighted_three_support he c.n (c.k+1) c.hn (by omega)).mp
+      ((c.row_transfer _ hz.le one_pos).2 hi)
+    apply ((resize c n hn').row_transfer c.k zero_le_one hz).2
+    apply (w.weighted_three_support he n c.k hn' c.hk).mpr
+    simp only [if_pos (show 0 < w.z from one_pos),Family.index] at hu ⊢
     omega
   have hl : 2 ≤ c.p := by omega
   have hu := (c.support_fixed h.1.1 hl _).mp hi
