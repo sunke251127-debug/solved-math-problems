@@ -95,7 +95,7 @@ $$
 
 **[余量有界的三位模式](Lean/Excess.zh-CN.md)。** 对 $p=1$ 的实际串计数，任意固定余量上界下，[`Patterns.Weighted.Excess.cutoff`](Lean/Patterns/ExcessCut.lean) 给出对所有 $z>0$ 一致的渐近上界。方向 III、IV 对应 $2/3$，方向 I、II 对应 $40/147$。当 $k\to\infty$ 时，由 [`Patterns.Weighted.Excess.band_iff`](Lean/Patterns/ExcessBounded.lean)，$-G/z$ 趋于相应上界当且仅当 $k/z\to0$ 且余量最终只取上述指定值。[`Patterns.Weighted.Excess.sharp`](Lean/Patterns/ExcessSharp.lean) 用 $z=k^2$ 实现全部三个最优余量。给定 $p\ge2$ 的高分估计，[`Patterns.Weighted.Excess.estimate_iff`](Lean/Patterns/ExcessTransfer.lean) 将余下的高分估计归约到 $p=1$ 且余量趋于无穷。
 
-**[三位模式的有限变号定理](two-run/dimer-sign.zh-CN.md)。** 取 $p=1$，固定正支撑中心。令 $r=k+\rho$、$s=k+d$、$m=2n-2s-r-\epsilon$。行列式 $b_k^2-b_{k-1}b_{k+1}$ 在 $r$ 次以下的系数全非负。仅当 $r$ 为奇数且 $m\ge3$ 时存在正根，根唯一且为单根，此后 $-G/z$ 严格递增至[显式锐界](two-run/dimer-sign.zh-CN.md#limit)。若 $m\ge3$，所有 $z>0$ 下都有 $-G/z<4/(k+1)+12/m$。这直接排除了得分和余量同时趋于无穷时的正极限损失。这里比较的是 $G$ 与零，参照 $D$ 的比较另需论证。证明用有限求和与二项式系数，[自动机](two-run/verify_global_activity.py)独立核对小规模实例，完整系数论证尚未在 Lean 中验证。
+**[三位模式的有限变号定理](two-run/dimer-sign.zh-CN.md)。** 取 $p=1$，固定正支撑中心。令 $r=k+\rho$、$s=k+d$、$m=2n-2s-r-\epsilon$。行列式 $b_k^2-b_{k-1}b_{k+1}$ 在 $r$ 次以下的系数全非负。仅当 $r$ 为奇数且 $m\ge3$ 时存在正根，根唯一且为单根，此后 $-G/z$ 严格递增至[显式锐界](two-run/dimer-sign.zh-CN.md#limit)。若 $m\ge3$，所有 $z>0$ 下都有 $-G/z<4/(k+1)+8/(m+4)$。这直接排除了得分和余量同时趋于无穷时的正极限损失。这里比较的是 $G$ 与零，参照 $D$ 的比较另需论证。证明用有限求和与二项式系数，[自动机](two-run/verify_global_activity.py)独立核对小规模实例，完整系数论证尚未在 Lean 中验证。
 
 **[怎样推广到无界得分？](Lean/Recovery.zh-CN.md#tail)** 起效权重仍可依赖 $J$。由 [`Patterns.Weighted.Recovery.strict_tail_iff`](Lean/Patterns/RecoveryEscape.lean)，若上述判据成立，只需且必须排除 $z,k$ 同时趋于无穷且 $G\le D$ 的序列。[`Patterns.Weighted.Recovery.valid_of_estimate`](Lean/Patterns/RecoveryTransfer.lean) 以[独立高分估计](two-run/global-tail.md)为假设得到全得分的最终恢复判据。
 

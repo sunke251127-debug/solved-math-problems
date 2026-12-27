@@ -36,7 +36,7 @@ $$
 **推论。** 四个方向在 $m\ge3$ 时，对每个 $z>0$ 都有
 
 $$
-\boxed{\displaystyle -\frac Gz < \frac4{k+1}+\frac{12}m.}
+\boxed{\displaystyle -\frac Gz < \frac4{k+1}+\frac8{m+4}.}
 \tag{2}
 $$
 
@@ -182,10 +182,12 @@ $$
  -G/z=(k+1)\frac{-\Delta(z)/z^r}{(b_k/z^l)^2}
 $$
 
-极限值 $(k+1)H/C^2$ 化简即得 (1)。根的另一侧损失为负。由 $2(l+1)\ge k+1$、$s\le k+1$ 和 $2(w+1)\ge m$，(1) 的右端至多为
+极限值 $(k+1)H/C^2$ 化简即得 (1)。根的另一侧损失为负。由 $2(l+1)\ge k+1$、$s\le k+1$ 和 $2(w+1)\ge m$，再用 $w(w+3)\le(w+1)(w+2)$，(1) 的右端至多为
 
 $$
- \frac4{k+1}\left(1+\frac{k+2}{w+1}\right)\le\frac4{k+1}+\frac{12}m .
+ \frac4{k+1}\frac{s+w+1}{w+3}
+ \le \frac4{k+1}+\frac4{w+3}
+ \le \frac4{k+1}+\frac8{m+4}.
 $$
 
 这就证明了 (2)。特别地，[有界余量序列判据](../Lean/Excess.zh-CN.md#result)推广到任意余量。要逼近两个正锐常数中的任何一个，余量必有界，否则可取余量趋于无穷的子列。
@@ -212,3 +214,5 @@ $$
 除以 $k^2$ 后，当 $k,w$ 足够大时右边至少是 $\min(k,w)$ 的一个正常数倍。所以 $Z/k\to\infty$。这已足够处理[三位模式临界证明](hermite.md)中的普通符号问题。若指定正的定量下界，仍须另行估计。
 
 本页是有限组合证明。[独立检验](verify_global_activity.py)用精确算术复核实例。[有界余量的 Lean 结果](../Lean/Excess.zh-CN.md)处理另一条极限论证。本页逐系数比较尚未全部通过 Lean 验证。
+
+Lean 文件分步处理[望远镜求和恒等式](../Lean/Patterns/DimerSignKernel.lean)、[区间端点比较](../Lean/Patterns/DimerSignEndpoint.lean)、[两张边界系数矩阵](../Lean/Patterns/DimerSignBoundary.lean)以及[从 (1) 到 (2)](../Lean/Patterns/DimerSignRate.lean) 的推导。

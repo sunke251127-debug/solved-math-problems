@@ -36,7 +36,7 @@ The right side is the exact limit as $z\to\infty$. For instance, in orientation 
 **Consequences.** In all orientations, for $m\ge3$ and every $z>0$,
 
 $$
-\boxed{\displaystyle -\frac Gz < \frac4{k+1}+\frac{12}m.}
+\boxed{\displaystyle -\frac Gz < \frac4{k+1}+\frac8{m+4}.}
 \tag{2}
 $$
 
@@ -182,10 +182,12 @@ $$
  -G/z=(k+1)\frac{-\Delta(z)/z^r}{(b_k/z^l)^2}
 $$
 
-increases strictly and its positive denominator is nonincreasing. The limiting value $(k+1)H/C^2$ simplifies to (1). On the other side of the root the loss is negative. Since $2(l+1)\ge k+1$, $s\le k+1$ and $2(w+1)\ge m$, the right side of (1) is at most
+increases strictly and its positive denominator is nonincreasing. The limiting value $(k+1)H/C^2$ simplifies to (1). On the other side of the root the loss is negative. Since $2(l+1)\ge k+1$, $s\le k+1$ and $2(w+1)\ge m$, using $w(w+3)\le(w+1)(w+2)$, the right side of (1) is at most
 
 $$
- \frac4{k+1}\left(1+\frac{k+2}{w+1}\right)\le\frac4{k+1}+\frac{12}m .
+ \frac4{k+1}\frac{s+w+1}{w+3}
+ \le \frac4{k+1}+\frac4{w+3}
+ \le \frac4{k+1}+\frac8{m+4}.
 $$
 
 This proves (2). In particular, the [bounded-excess sequence test](../Lean/Excess.md#result) extends to arbitrary excess. A sequence approaching either positive sharp constant must have bounded excess, since an unbounded sequence would contain a subsequence tending to infinity.
@@ -212,3 +214,5 @@ $$
 Dividing by $k^2$, the right side grows at least as fast as a positive constant times $\min(k,w)$ for large $k,w$. This proves $Z/k\to\infty$. The bound suffices for the ordinary sign question in [the three-bit argument](hermite.md). Estimates for a prescribed positive gap require additional work.
 
 This is a finite combinatorial proof. The [independent checks](verify_global_activity.py) test instances with exact arithmetic. The [Lean results on bounded excess](../Lean/Excess.md) cover a separate limiting argument. The full coefficient comparison on this page has not yet been verified in Lean.
+
+The Lean files isolate the [telescoping identity](../Lean/Patterns/DimerSignKernel.lean), the [endpoint comparison](../Lean/Patterns/DimerSignEndpoint.lean), the [two boundary matrices](../Lean/Patterns/DimerSignBoundary.lean) and the [reduction from (1) to (2)](../Lean/Patterns/DimerSignRate.lean).

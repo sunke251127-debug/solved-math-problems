@@ -69,7 +69,8 @@ jobs:
           lake build Patterns.RecoveryExclusion Patterns.RecoveryCeiling \
             Patterns.PermanentCut Patterns.PermanentSigns \
             Patterns.ChampionIntercept Patterns.ChampionActive \
-            Patterns.ThreeBitMargin Patterns.ExcessSharp
+            Patterns.ThreeBitMargin Patterns.ExcessSharp \
+            Patterns.DimerSignEndpoint Patterns.DimerSignBoundary Patterns.DimerSignRate
 
       - name: Check the independent reductions for all weights and the final ray
         run: |

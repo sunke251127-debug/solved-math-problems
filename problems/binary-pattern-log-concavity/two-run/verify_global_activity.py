@@ -297,7 +297,7 @@ def check_dimer_signs(limit=54):
                 rate = F((k+1)*h, b[l]**2)
                 assert rate == F((k+1)*s*w*(s+w+1)*(w+1),
                                  (s+1)*(w+2)*((l+1)*(w+1)+e*(s+w+1))**2)
-                assert rate < F(4, k+1)+F(12, m)
+                assert rate < F(4, k+1)+F(8, m+4)
                 changes += 1
                 if l:
                     assert (24*s*(s+w+1)*det[r-2]

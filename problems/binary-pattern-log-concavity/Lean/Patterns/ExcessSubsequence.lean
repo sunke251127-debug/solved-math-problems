@@ -18,7 +18,7 @@ variable {k r : ℕ → ℕ} {x : ℕ → ℝ}
 
 theorem extraction {p : ℕ → Prop} (h : ¬∀ᶠ i in atTop, p i) :
     ∃ u : ℕ → ℕ, StrictMono u ∧ ∀ i, ¬p (u i) := by
-  apply extraction_of_frequently_atTop
+  apply extraction_of_frequently_atTop (P:=fun i => ¬p i)
   rw [Filter.Frequently]
   exact fun hh => h (hh.mono fun _ he => not_not.mp he)
 
