@@ -24,10 +24,10 @@ theorem gate_fraction (p s q t : ℕ) :
   next h =>
     have hh := delay_le p (s+1) q (t-p) p
     rw [Nat.sub_add_cancel h,Nat.cast_sub h,Nat.cast_succ] at hh
-    linarith only [hh]
+    linarith! only [hh]
   next =>
     rw [sub_zero]
-    linarith only [mul_nonneg (Nat.cast_nonneg (α:=ℝ) t) (boxes_nn p (s+1) q t)]
+    linarith! only [mul_nonneg (Nat.cast_nonneg (α:=ℝ) t) (boxes_nn p (s+1) q t)]
 
 theorem left_component (hp : 1 ≤ p) (s q t : ℕ) :
     ((t:ℝ)+1)*(t+2)*boxes p s q (t+2) ≤
@@ -38,7 +38,7 @@ theorem left_component (hp : 1 ≤ p) (s q t : ℕ) :
   have hh := gate_fraction p (s+1) q t
   rw [Nat.cast_succ] at hh
   rw [add_mul,one_mul,div_mul_eq_mul_div,add_comm (boxes p (s+1) (q+1) t),← sub_le_iff_le_add,le_div_iff₀ (by positivity)]
-  linarith only [hh]
+  linarith! only [hh]
 
 theorem right_component (p s q t : ℕ) :
     ((s:ℝ)+1)*(s+2)*boxes p (s+1) (q+1) t ≤
@@ -52,7 +52,7 @@ theorem right_component (p s q t : ℕ) :
   have hl := (trade p s q t).1
   have ht := boxes_bottom p s q (t+1)
   rw [Nat.cast_succ] at ht
-  linarith only [mul_le_mul_of_nonneg_left hu (show 0 ≤ ((s:ℝ)+1)*(s+t+2) by positivity),
+  linarith! only [mul_le_mul_of_nonneg_left hu (show 0 ≤ ((s:ℝ)+1)*(s+t+2) by positivity),
     mul_le_mul_of_nonneg_left hl (show 0 ≤ (p:ℝ)*(s+t+2) by positivity),
     mul_le_mul_of_nonneg_left ht (show 0 ≤ (p:ℝ)*(t+1) by positivity)]
 

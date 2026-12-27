@@ -150,3 +150,20 @@ example (p : ℕ) (hp : 32 ≤ p) :
     5*((6:ℝ)*p)^2 * (piece p 5 0 2 (0+p+2) * piece p 7 0 3 0) ≤
     9*(piece p 6 1 2 (0+p) * piece p 6 1 2 (0+p)) := by
   simpa using full_piece (s:=5) (i:=2) (k:=6) (t:=0) hp (by omega) (by decide)
+
+example : 24*(∑ i ∈ range 52, boxes 55 0 3 i) = 52*53*54*55 := by
+  rw [show (52:ℕ)=51+1 by decide,four_prefix (by decide : 51 < 55)]
+  norm_num
+
+example (p : ℕ) (hp : 55 ≤ p) :
+    10*((278:ℝ)*p)^2*(piece p 277 0 139 0 * piece p 279 4 138 1) ≤
+    piece p 278 3 138 (0+(p-4))*piece p 278 3 138 (1+2) := by
+  exact drop_dimer (s:=277) (q:=0) (w:=3) (t:=0) (v:=1) (k:=278) (j:=138)
+    hp le_rfl (by decide) (by omega) (by omega) (by decide) (by decide) 138
+
+example :
+    piece 55 277 0 139 0 * piece 55 279 10 135 (160+(55-4)) ≤
+    85*(piece 55 278 3 138 (0+(55-4))*piece 55 278 7 136 160) := by
+  exact return_dimer (p:=55) (s:=277) (q:=0) (w:=7) (t:=0) (v:=160) (k:=278) (j:=135) (i:=138)
+    le_rfl le_rfl (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+    (by decide)

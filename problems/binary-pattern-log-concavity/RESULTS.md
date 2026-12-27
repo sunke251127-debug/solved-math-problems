@@ -211,6 +211,8 @@ Lean 稿用 [`Patterns.Weighted.FixedRate.limit`](Lean/Patterns/FixedRateScore.l
 
 **[从右邻移走一个双格](Lean/Axis.zh-CN.md#to-left)。** 对 $p\ge55$ 和导读所列两组余量及普通格条件，移到左边的逐项代价至多为 $25$。两边都没有普通格时，若 $p\ge32$、$15(t+p)\le4p(s+2)$、$k\le2(i+1)$，移除一个双格后补回非负权重，逐项代价至多为 $9z/(5(kp)^2)$（$k\ge1$）。
 
+**[从左邻移走一个双格](Lean/Axis.zh-CN.md#to-right)。** 在 $p\ge55$、$k\ge278$ 及导读各自的余量和铺法条件下，移到右边的逐项代价至多为 $85$。移除的逐项代价在补回非负权重后至多为 $z/(10(kp)^2)$。
+
 **[连续密度与全局最优](Lean/Bulk.zh-CN.md)。** 对 $p\ge1$、$z>0$、$0<x<1$，[`Patterns.Weighted.LocalAxis.weight_bound`](Lean/Patterns/LocalProfile.lean)和[短模式界](Lean/Patterns/DensityLength.lean)证明 $H_p(x,z)\le1$ 只可能发生于 $16\le p+2<4\sqrt z$。截在 1 的下确界[在紧集上取到](Lean/Patterns/LocalFloor.lean)，且[连续](Lean/Patterns/LocalTube.lean)。[`Patterns.Weighted.LocalAxis.Rectangles.uniform_minimum`](Lean/Patterns/LocalMinimum.lean)在[有限列条件](Lean/Bulk.zh-CN.md#columns)下给出有界权重区间上的矩形归约，并保留全部最优中心。[长模式条件已消去](Lean/Patterns/LongPatternApplications.lean)。[高得分尾界与低密度处的严格改进](two-run/envelope-effective.md)可由解析证明提供。在一阶许可范围的紧子集上，[全局值也可归约到有限个串长和参照](Lean/Patterns/LongPatternFull.lean)。
 
 **[首次接触的权重](Lean/Barrier.zh-CN.md)。** 每个 $p\ge14$ 有唯一的 $Z_p$。在该点，$1$ 是真正取到的最小值。权重更大时密度有严格低于 $1$ 的点。[指数下界](Lean/Patterns/BulkBarrier.lean)给出 $Z_p>72p^2\exp(70/p+800/p^2)>10^6$。在 $p=55$ 时，[有理数检验](Lean/Patterns/BulkWitness.lean)给出 $Z_{55}<1187190.20276$。当 $p\ge300000$ 时有 $Z_p<73p^2$。

@@ -26,10 +26,10 @@ theorem small_right (p s q t : ℕ) :
   have h₁ := boxes_nn p (s+1) (q+1) t
   have h₂ := boxes_nn p s q (t+2)
   constructor
-  · linarith only [hl,mul_nonneg (show 0 ≤ (s:ℝ)+1 by positivity) h₁,
+  · linarith! only [hl,mul_nonneg (show 0 ≤ (s:ℝ)+1 by positivity) h₁,
       mul_nonneg (show 0 ≤ (t:ℝ)+2 by positivity) h₂]
   apply le_of_mul_le_mul_left _ (show 0 < (t:ℝ)+2 by positivity)
-  linarith only [hu,mul_nonneg (show 0 ≤ ((s:ℝ)+1)*s by positivity) h₁]
+  linarith! only [hu,mul_nonneg (show 0 ≤ ((s:ℝ)+1)*s by positivity) h₁]
 
 theorem small_left (hp : 1 ≤ p) (hq : q ≤ s+2) (t : ℕ) :
     ((t:ℝ)+1)*(t+2)*boxes p s q (t+2) ≤
@@ -69,13 +69,13 @@ theorem fixed_box_product (hp : 1 ≤ p) (hq : q ≤ s+2) {h : ℝ}
       rw [mul_comm (t:ℝ)]
       exact mul_le_mul (by linarith) (by linarith) (by positivity)
         (le_trans (by positivity) hy)
-    linarith only [mul_le_mul_of_nonneg_right ht (mul_nonneg (Nat.cast_nonneg (α:=ℝ) p) hd),
+    linarith! only [mul_le_mul_of_nonneg_right ht (mul_nonneg (Nat.cast_nonneg (α:=ℝ) p) hd),
       mul_le_mul_of_nonneg_left h₂ (Nat.cast_nonneg (α:=ℝ) t)]
   have h₅ := mul_le_mul_of_nonneg_right (small_left hp hq t) hb
   have ha := boxes_nn p s q (t+2)
   apply le_of_mul_le_mul_left _ (show 0 < ((t:ℝ)+1)^2 by positivity)
   dsimp only [B,C,D] at h₃ h₄ h₅ hb hc
-  linarith only [h₅,mul_le_mul_of_nonneg_right h₃ hc,mul_le_mul_of_nonneg_right h₄ hc,
+  linarith! only [h₅,mul_le_mul_of_nonneg_right h₃ hc,mul_le_mul_of_nonneg_right h₄ hc,
     mul_nonneg (show 0 ≤ (t:ℝ)+1 by positivity) (mul_nonneg ha hb)]
 
 end Patterns.Weighted.AxisFlow

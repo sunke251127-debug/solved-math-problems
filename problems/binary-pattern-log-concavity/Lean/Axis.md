@@ -388,6 +388,26 @@ $$
 $$
 This comparison leaves one factor of $z$ when the weights are restored. Both statements concern individual products.
 
+<a name="to-right"></a>
+
+## Moving one dimer from the lower neighbor
+
+Take $p\ge55$, $k\ge278$, $H=p-4$ and use the [same counts](#pieces). Removing a lower dimer adds one unrestricted and three bounded coordinates. Their [prefix through a delay](Patterns/AxisFlowFour.lean) $h<p$ contains $\binom{h+4}4$ choices.
+
+* **Transfer.** Suppose $j\le i$, $q+2\le w$, $k\le2(q+i+2)$, $w+j+3\le k+2$, $25(s+1+w)\le51s$, $51t+26H\le25v$ and $25(v+s+2)\le18p(s+2)$. Then [`Patterns.Weighted.AxisFlow.return_dimer`](Patterns/AxisFlowReturnDimer.lean) gives
+$$
+ B(s,q,i+1,t) B(s+2,w+3,j,v+H)
+ \le 85 B(s+1,q+3,i,t+H) B(s+1,w,j+1,v).
+$$
+The [placements](Patterns/AxisFlowLeftCounts.lean) cost at most $41/10$. For the [coordinate counts](Patterns/AxisFlowFourCost.lean), the common part through delay $H-1$ costs one. The tail adds at most $(18/25)/(37/1000)$.
+
+* **Removal.** Suppose $k\le s+1$, $5(t+H)\le11p$, $v+2\le5p$, $q\le w$ and $w+j+1\le2k$. Then [`Patterns.Weighted.AxisFlow.drop_dimer`](Patterns/AxisFlowDropDimer.lean) gives
+$$
+ 10(kp)^2 B(s,q,i+1,t) B(s+2,w+1,j,v)
+ \le B(s+1,q+3,i,t+H) B(s+1,w,j,v+2).
+$$
+Here the [shorter prefix](Patterns/AxisFlowRapid.lean) through $\lfloor p/5\rfloor$ leaves at least $24$ steps of growth. Restoring weights leaves a factor of $z$.
+
 <a name="three"></a>
 
 ## The first cutoff and all three-bit patterns

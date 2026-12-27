@@ -26,7 +26,7 @@ theorem free_cost {A B L S P X : ℝ} (ha : 0 ≤ A) (hb : 0 ≤ B)
       <;> ring
     rwa [hf] at ht
   apply le_of_mul_le_mul_left _ (sq_pos_of_pos hx)
-  linarith only [mul_le_mul_of_nonneg_right he hb,
+  linarith! only [mul_le_mul_of_nonneg_right he hb,
     mul_le_mul_of_nonneg_right hl (mul_nonneg (sq_nonneg P) ha),sq_nonneg (A*X)]
 
 theorem full_boxes (hp : 32 ≤ p) (ht : 15*(t+p) ≤ 4*p*(s+2)) :
@@ -38,7 +38,7 @@ theorem full_boxes (hp : 32 ≤ p) (ht : 15*(t+p) ≤ 4*p*(s+2)) :
   apply free_cost (boxes_nn _ _ _ _) (boxes_nn _ _ _ _) (by positivity) _ hu
   have hl := (double_trade p s 0 (t+p)).2
   rw [Nat.cast_add,Nat.cast_zero] at hl
-  linarith only [hl,
+  linarith! only [hl,
     mul_nonneg (show 0 ≤ 3*((t:ℝ)+p)+2 by positivity) (boxes_nn p s 0 (t+p+2)),
     mul_nonneg (show 0 ≤ (s:ℝ)+2 by positivity) (boxes_nn p (s+2) 0 (t+p))]
 
@@ -55,6 +55,6 @@ theorem full_piece (hp : 32 ≤ p) (ht : 15*(t+p) ≤ 4*p*(s+2)) (hk : k ≤ 2*(
   have hu := pow_le_pow_left₀ (Nat.cast_nonneg _) hk' 2
   have hh := mul_le_mul_of_nonneg_right hu (mul_nonneg (sq_nonneg (p:ℝ))
     (mul_nonneg (boxes_nn p s 0 (t+p+2)) (boxes_nn p (s+2) 0 t)))
-  linarith only [hh,mul_le_mul_of_nonneg_left (full_boxes hp ht) (sq_nonneg ((i:ℝ)+1))]
+  linarith! only [hh,mul_le_mul_of_nonneg_left (full_boxes hp ht) (sq_nonneg ((i:ℝ)+1))]
 
 end Patterns.Weighted.AxisFlow

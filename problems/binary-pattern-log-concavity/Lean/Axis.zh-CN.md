@@ -388,6 +388,26 @@ $$
 $$
 补回权重后，这一项多出一个因子 $z$。上述两个结论均为逐项比较。
 
+<a name="to-right"></a>
+
+## 从左邻移走一个双格
+
+取 $p\ge55$, $k\ge278$, $H=p-4$，沿用[分项计数](#pieces)。左邻移走一个双格后多一个自由部件、三个有界部件。这四个部件的[余量前缀](Patterns/AxisFlowFour.lean)截至 $h<p$ 时有 $\binom{h+4}4$ 种选法。
+
+* **移到右边。** 若 $j\le i$, $q+2\le w$, $k\le2(q+i+2)$, $w+j+3\le k+2$, $25(s+1+w)\le51s$, $51t+26H\le25v$ 且 $25(v+s+2)\le18p(s+2)$，则 [`Patterns.Weighted.AxisFlow.return_dimer`](Patterns/AxisFlowReturnDimer.lean) 给出
+$$
+ B(s,q,i+1,t) B(s+2,w+3,j,v+H)
+ \le 85 B(s+1,q+3,i,t+H) B(s+1,w,j+1,v).
+$$
+[铺法数](Patterns/AxisFlowLeftCounts.lean)至多引入因子 $41/10$。对[部件计数](Patterns/AxisFlowFourCost.lean)，余量不超过 $H-1$ 的公共部分至多引入因子一，尾部至多再加 $(18/25)/(37/1000)$。
+
+* **移除。** 若 $k\le s+1$, $5(t+H)\le11p$, $v+2\le5p$, $q\le w$ 且 $w+j+1\le2k$，则 [`Patterns.Weighted.AxisFlow.drop_dimer`](Patterns/AxisFlowDropDimer.lean) 给出
+$$
+ 10(kp)^2 B(s,q,i+1,t) B(s+2,w+1,j,v)
+ \le B(s+1,q+3,i,t+H) B(s+1,w,j,v+2).
+$$
+这里[短前缀](Patterns/AxisFlowRapid.lean)取到 $\lfloor p/5\rfloor$，仍留下至少 $24$ 步增长。补回权重后多出一个因子 $z$。
+
 <a name="three"></a>
 
 ## 首个截断的全部三位模式

@@ -42,7 +42,7 @@ theorem boxes_compare (hp : 1 ≤ p) (w : ℕ) (hx : 0 ≤ x)
       (mul_nonneg (boxes_nn _ _ _ _) (boxes_nn _ _ _ _))
       (mul_nonneg (by positivity) (mul_nonneg (boxes_nn _ _ _ _) (boxes_nn _ _ _ _)))
     apply le_of_mul_le_mul_right _ (mul_pos (boxes_pos hp s q (t+d)) (boxes_pos hp r w (v+d)))
-    rw [pow_succ]
+    rw [pow_succ,show t+(d+1)=t+d+1 by omega,show v+(d+1)=v+d+1 by omega]
     linarith only [ht]
 
 end Patterns.Weighted.AxisFlow

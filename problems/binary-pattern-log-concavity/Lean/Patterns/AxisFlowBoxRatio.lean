@@ -56,7 +56,7 @@ theorem delay_le (p s q t d : ℕ) :
     have ht := boxes_bottom p s q (t+d)
     have hm := boxes_increasing p s q (Nat.le_add_right t d)
     rw [Nat.cast_add] at ht
-    rw [Nat.cast_succ]
+    rw [Nat.cast_succ,← Nat.add_assoc]
     linarith only [ih,ht,hm,mul_le_mul_of_nonneg_left hm (Nat.cast_nonneg (α:=ℝ) s)]
 
 end Patterns.Weighted.AxisFlow

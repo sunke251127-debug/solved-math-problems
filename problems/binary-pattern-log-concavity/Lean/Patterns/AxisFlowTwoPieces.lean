@@ -36,7 +36,7 @@ theorem unchanged_mul {b h : ℝ} (hp : 1 ≤ p) (hq : q ≤ s+2)
     (mul_nonneg (boxes_nn _ _ _ _) (boxes_nn _ _ _ _))
     (mul_nonneg hb (mul_pos (placements_pos _ _) (placements_pos _ _)).le)
   unfold piece
-  linarith only [ht]
+  linarith! only [ht]
 
 theorem unchanged (hp : 1 ≤ p) (hq : q ≤ s+2)
     (h : (q+1 < 3*(w+2) ∧ w+j+1 ≤ q+i+3 ∧ 6 ≤ q+i+1 ∧ v+2 ≤ t+1) ∨
@@ -50,11 +50,11 @@ theorem unchanged (hp : 1 ≤ p) (hq : q ≤ s+2)
     exact hh
   have hy : (v:ℝ)+2 ≤ 7/2*(t+1) := by
     have ht : 2*((v:ℝ)+2) ≤ 7*(t+1) := by exact_mod_cast h₃
-    linarith only [ht]
+    linarith! only [ht]
   have hm := placements_large h₁ h₂
   rw [← one_mul (placements (q+1) i*placements w j)] at hm
   have hh := unchanged_mul hp hq hy (by norm_num) hm
   have hn := mul_nonneg (piece_nn p (s+1) (q+1) i t) (piece_nn p (s+1) w j (v+2))
-  linarith only [hh,hn]
+  linarith! only [hh,hn]
 
 end Patterns.Weighted.AxisFlow
