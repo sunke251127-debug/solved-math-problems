@@ -64,14 +64,17 @@ jobs:
           (( ${#modules[@]} > 0 ))
           lake exe cache get "${modules[@]}"
 
-      - name: Check the binomial bounds, leading coefficients and six short witnesses
+      - name: Check the coefficient and binomial identities and the short witnesses
         run: |
           lake build Patterns.RatioLeading Patterns.RatioSupport Patterns.UniformCutoff \
             Patterns.RayDerivatives Patterns.RaySeparate Patterns.SlopeParallel \
-            Patterns.SlopeFive Patterns.SlopeSix Patterns.SlopeSeven
+            Patterns.SlopeFive Patterns.SlopeSix Patterns.SlopeSeven \
+            Patterns.SpaceLimit Patterns.SpaceCheck Patterns.SpaceStrip
 
       - name: Build the finite tables, density certificates and final classification criteria
-        run: lake build Patterns.RayGlobal Patterns.SlopeExceptions Patterns.PeakWindow Patterns.RatioDichotomy
+        run: |
+          lake build Patterns.RayGlobal Patterns.SlopeExceptions Patterns.PeakWindow \
+            Patterns.RatioDichotomy Patterns.SpaceDecision
 
       - name: Build all Lean proofs
         run: |

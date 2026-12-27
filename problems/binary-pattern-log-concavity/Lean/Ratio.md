@@ -41,6 +41,8 @@ $$
 
 The upper neighbor forces $n\ge H$ when $p\le2$. For $(P,K)=(5,4)$ the witness at $k=5,n=12$ has $H=16$ and survives the cutoff. The length and pattern bounds are explicit. The weight at which they take effect is existential. To pass to all scores one still needs control of unbounded $k$.
 
+[Two residual lengths](Space.md#strips) reduce this table further. For each column the [integer test](Space.md#test) needs at most $k$ word lengths.
+
 <a name="product"></a>
 ## 3. A direct estimate for the binomial quotient
 

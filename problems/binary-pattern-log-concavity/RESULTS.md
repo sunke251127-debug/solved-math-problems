@@ -73,6 +73,10 @@ $$
 
 **[大权重段的显式串长截断](Lean/Ratio.zh-CN.md#length)。** 若 $j\le P$，对固定得分上界 $J$，一旦权重充分大，所有曾在该权重满足 $G\le D$ 的正支撑中心都满足 $3\le p<B$ 和 $n<\epsilon+\lfloor r/2\rfloor p+s+\mathbf1_{\{r\ \mathrm{odd},\ \epsilon=0\}}$。这里 $B$ 为[全轴模式截断](Lean/Uniform.zh-CN.md)，$r,s,\epsilon$ 为铺法下标、二项式下标和边界偏移。[`Patterns.Weighted.Ratio.table`](Lean/Patterns/RatioTable.lean) 不要求该中心全局最优。起效权重只证明存在。证明用[矩形配对](Lean/Ratio.zh-CN.md#product)直接处理取整和斜率，仍需单独处理更高得分。
 
+**[哪些得分范围最终恢复？](Lean/Space.zh-CN.md)** 取 $K\le k\le J$ 且 $j\le J$。[`Patterns.Weighted.Space.decides`](Lean/Patterns/SpaceDecision.lean) 和 [`Patterns.Weighted.Space.window_bounded`](Lean/Patterns/SpaceDecision.lean) 给出只用整数的充要判定。返回真等价于存在一个固定中心长期失效，也等价于这段得分的有效集有上界。返回假则所有充分大的权重都通过这段得分。要推广到全部得分，仍需一致控制高得分。
+
+若 $j\le P$，连同全部拆分在内的[失效中心集合最终固定](Lean/Patterns/SpaceStable.lean)。写 $m$ 为中项次数，则只剩 $p\ge5,\ r\ge2m+3$ 及 $n=r+s+(p-2)m+p-4+v$，其中 $v=0,1$ 且 $p-4+v\ge2$。按[编号](Lean/Patterns/SpaceProbe.lean) $2m+v<k$，每列至多检验 $k$ 个位置。[三个二项式计数](Lean/Space.zh-CN.md#ties)就能处理斜率不等的情形。平手时再比较消去分母后的整数多项式，从最高非零项决定符号。
+
 **[连续密度与全局最优](Lean/Bulk.zh-CN.md)。** 对 $p\ge1$、$z>0$、$0<x<1$，[`Patterns.Weighted.LocalAxis.weight_bound`](Lean/Patterns/LocalProfile.lean)和[短模式界](Lean/Patterns/DensityLength.lean)证明 $H_p(x,z)\le1$ 只可能发生于 $16\le p+2<4\sqrt z$。截在 1 的下确界[在紧集上取到](Lean/Patterns/LocalFloor.lean)，且[连续](Lean/Patterns/LocalTube.lean)。[`Patterns.Weighted.LocalAxis.Rectangles.uniform_minimum`](Lean/Patterns/LocalMinimum.lean)在[有限列条件](Lean/Bulk.zh-CN.md#columns)下给出有界权重区间上的矩形归约，并保留全部最优中心。[长模式条件已消去](Lean/Patterns/LongPatternApplications.lean)。[高得分尾界与低密度处的严格改进](two-run/envelope-effective.md)可由解析证明提供。在一阶许可范围的紧子集上，[全局值也可归约到有限个串长和参照](Lean/Patterns/LongPatternFull.lean)。
 
 **[首次接触的权重](Lean/Barrier.zh-CN.md)。** 每个 $p\ge14$ 有唯一的 $Z_p$。在该点，$1$ 是真正取到的最小值。权重更大时密度有严格低于 $1$ 的点。[指数下界](Lean/Patterns/BulkBarrier.lean)给出 $Z_p>72p^2\exp(70/p+800/p^2)>10^6$。在 $p=55$ 时，[有理数检验](Lean/Patterns/BulkWitness.lean)给出 $Z_{55}<1187190.20276$。当 $p\ge300000$ 时有 $Z_p<73p^2$。
