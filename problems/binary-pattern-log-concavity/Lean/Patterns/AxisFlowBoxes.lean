@@ -42,7 +42,7 @@ theorem boxes_nn (p s q t : ℕ) : 0 ≤ boxes p s q t := by
 theorem boxes_pos (hp : 1 ≤ p) (s q t : ℕ) : 0 < boxes p s q t := by
   induction q with
   | zero =>
-    rw [boxes]
+    change (0:ℝ) < ((s+t).choose s:ℝ)
     exact_mod_cast Nat.choose_pos (Nat.le_add_right s t)
   | succ q ih =>
     rw [boxes,convolve]

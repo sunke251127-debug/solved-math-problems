@@ -139,3 +139,14 @@ example (p : ℕ) (hp : 1 ≤ p) :
 example : boxes 5 2 2 3 = 35 := by
   rw [boxes_near (by decide : 3 < 5)]
   norm_num [Nat.choose]
+
+example (p : ℕ) (hp : 55 ≤ p) :
+    piece p 8 5 1 (2*p+p)*piece p 10 1 4 0 ≤
+    25*(piece p 9 4 2 (2*p)*piece p 9 2 3 (0+p)) :=
+  transfer (s:=8) (q:=4) (w:=1) (i:=1) (j:=3) (t:=2*p) (v:=0) (d:=2)
+    hp (by decide) (by omega) (by decide) (by omega) (.inr (by decide))
+
+example (p : ℕ) (hp : 32 ≤ p) :
+    5*((6:ℝ)*p)^2 * (piece p 5 0 2 (0+p+2) * piece p 7 0 3 0) ≤
+    9*(piece p 6 1 2 (0+p) * piece p 6 1 2 (0+p)) := by
+  simpa using full_piece (s:=5) (i:=2) (k:=6) (t:=0) hp (by omega) (by decide)

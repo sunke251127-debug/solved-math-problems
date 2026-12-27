@@ -370,6 +370,24 @@ $$
 
 在 $v+2\le h(t+1)$ 时，[部件比较](Patterns/AxisFlowUnmoved.lean)的代价至多为 $4h(h+1)$。[二项式因子](Patterns/AxisFlowPlacements.lean)在第一组至多为八，第二组至多为一。这里比较单个乘积，整行比较还要覆盖双格数需要改变的项。
 
+<a name="to-left"></a>
+
+## 从右邻移走一个双格
+
+沿用[固定双格数的计数](#pieces) $B$。设 $p\ge55$, $i\le j$, $v\le t$, $q\le s+3$, $d(p-2)\le t$。若 $w=0,\ q\le2d$ 或 $2(w+1)\le q+1,\ q\le3d$，则 [`Patterns.Weighted.AxisFlow.transfer`](Patterns/AxisFlowTransfer.lean) 给出
+$$
+ B(s,q+1,i,t+p) B(s+2,w,j+1,v)
+ \le 25 B(s+1,q,i+1,t) B(s+1,w+1,j,v+p).
+$$
+双格总数不变。[交换部件](Patterns/AxisFlowTransferBoxes.lean)至多引入因子 $2(1+q/(t+1))^p$。其中[幂次部分](Patterns/AxisFlowStepCost.lean)在第一种情形至多为 $10$，在第二种至多为 $25$。第二种情形中[二项式因子](Patterns/AxisFlowTransferCounts.lean)至多为一半。
+
+两边都没有普通格时，将右邻一个双格移除。若 $p\ge32$, $15(t+p)\le4p(s+2)$ 且 $k\le2(i+1)$，则 [`Patterns.Weighted.AxisFlow.full_piece`](Patterns/AxisFlowFullCost.lean) 给出
+$$
+ 5(kp)^2 B(s,0,i,t+p+2) B(s+2,0,i+1,t)
+ \le 9 B(s+1,1,i,t+p)^2 .
+$$
+补回权重后，这一项多出一个因子 $z$。上述两个结论均为逐项比较。
+
 <a name="three"></a>
 
 ## 首个截断的全部三位模式

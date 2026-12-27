@@ -370,6 +370,24 @@ Either of the following sets of hypotheses suffices.
 
 The [component comparison](Patterns/AxisFlowUnmoved.lean) costs at most $4h(h+1)$ when $v+2\le h(t+1)$. The remaining [binomial factor](Patterns/AxisFlowPlacements.lean) is at most eight in the first case and one in the second. This estimate concerns individual products. A bound on the entire comparison must also include pairs for which the dimer counts change.
 
+<a name="to-left"></a>
+
+## Moving one dimer from the upper neighbor
+
+Use the [fixed-dimer count](#pieces) $B$. Take $p\ge55$, $i\le j$, $v\le t$, $q\le s+3$, $d(p-2)\le t$. If either $w=0,\ q\le2d$ or $2(w+1)\le q+1,\ q\le3d$, then [`Patterns.Weighted.AxisFlow.transfer`](Patterns/AxisFlowTransfer.lean) gives
+$$
+ B(s,q+1,i,t+p) B(s+2,w,j+1,v)
+ \le 25 B(s+1,q,i+1,t) B(s+1,w+1,j,v+p).
+$$
+The total dimer count stays fixed. [Exchanging coordinates](Patterns/AxisFlowTransferBoxes.lean) costs at most $2(1+q/(t+1))^p$. The [power](Patterns/AxisFlowStepCost.lean) is at most $10$ in the first case and $25$ in the second. In the second case [the binomial factors](Patterns/AxisFlowTransferCounts.lean) save at least a factor of two.
+
+When neither neighbor has an ordinary tile, remove one dimer from the upper neighbor. For $p\ge32$, $15(t+p)\le4p(s+2)$ and $k\le2(i+1)$, [`Patterns.Weighted.AxisFlow.full_piece`](Patterns/AxisFlowFullCost.lean) proves
+$$
+ 5(kp)^2 B(s,0,i,t+p+2) B(s+2,0,i+1,t)
+ \le 9 B(s+1,1,i,t+p)^2 .
+$$
+This comparison leaves one factor of $z$ when the weights are restored. Both statements concern individual products.
+
 <a name="three"></a>
 
 ## The first cutoff and all three-bit patterns
