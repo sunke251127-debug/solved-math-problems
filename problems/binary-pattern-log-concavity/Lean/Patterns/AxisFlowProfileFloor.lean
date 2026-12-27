@@ -55,7 +55,9 @@ theorem profile_floor (hy : y ∈ Icc (0:ℝ) 1) (hj : 50 ≤ j) (hw : 10*(p+2) 
       mul_le_mul hh.le (by linarith : (j:ℝ)*lower j y + 1/5 ≤ 13/10)
         (by linarith) (by norm_num)]
   have h₀ := upper_floor hy ha
-  rw [← paired hy j] at h₀
+  conv at h₀ =>
+    lhs
+    rw [← paired hy j]
   have h₁ : 49/50 ≤ (j:ℝ)*upper j y*(1-j*lower j y/4) := by
     apply le_of_mul_le_mul_left _ (by positivity : 0 < (j:ℝ)+1)
     linarith only [mul_le_mul_of_nonneg_left h₀ (Nat.cast_nonneg (α:=ℝ) j),hj']

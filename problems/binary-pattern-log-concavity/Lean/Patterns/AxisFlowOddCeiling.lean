@@ -38,7 +38,7 @@ theorem mean_move (m : Model Z) (hp : m.p = (p:ℝ)) (hb : m.boundary = 0)
   rw [mean_coord m hp hb hr,mean_coord m hp hb hj]
   linarith only [mul_le_mul_of_nonneg_left hl (by positivity : 0 ≤ ((j:ℝ)+1)*(r+1))]
 
-theorem fixed_upper (hy : y ∈ Icc (0:ℝ) 1) (hv : 0 ≤ v) (he : y=v^2) (i : ℕ) :
+theorem fixed_upper (hy : y ∈ Set.Icc (0:ℝ) 1) (hv : 0 ≤ v) (he : y=v^2) (i : ℕ) :
     ((i:ℝ)+1)*(upper i y-v) ≤ 1 := by
   induction i with
   | zero => simp only [upper,Nat.cast_zero,zero_add,one_mul]; linarith
