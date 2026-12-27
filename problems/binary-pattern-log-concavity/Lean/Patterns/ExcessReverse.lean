@@ -54,8 +54,10 @@ theorem high_front (hk : Tendsto k atTop atTop) (hr : Near k r) (hs : Near k s)
     Tendsto (fun i => front (k i:ℝ)⁻¹ (x i) (r i) (s i) m / x i^(m+1)) atTop (𝓝 0) := by
   cases m with
   | zero =>
-    simp only [front,if_pos rfl,zero_div]
-    exact tendsto_const_nhds
+    have h : Tendsto (fun _ : ℕ => (0:ℝ)) atTop (𝓝 0) := tendsto_const_nhds
+    apply h.congr'
+    filter_upwards with i
+    simp [front]
   | succ m =>
     have hl := high_normal hk hr hs hx m
     have hz : Tendsto (fun i => (x i)⁻¹) atTop (𝓝 0) := by

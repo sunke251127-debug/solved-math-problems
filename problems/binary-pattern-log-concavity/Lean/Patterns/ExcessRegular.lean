@@ -18,7 +18,7 @@ theorem zero_nonneg (e : Bool) (m : ℕ) : 0 ≤ value e 0 m := by
   rw [← HermiteRate.middle_eval,HermiteRate.origin]
   exact HermiteRate.middle_coeff _ _ _
 
-theorem regular_zero (hh : 0 < (det e m).coeff 0) : value e 0 m ≠ 0 := by
+theorem regular_zero (hh : 0 < (Hermite.det e m).coeff 0) : value e 0 m ≠ 0 := by
   rw [← HermiteRate.origin,det_value] at hh
   intro he
   rw [he,zero_pow (by decide),zero_sub] at hh
@@ -29,7 +29,6 @@ theorem loss_as (h : value e a m ≠ 0) :
       4*a^2 * (value e a (m+3)*value e a (m-3)/value e a m^2 - 1) := by
   rw [HermiteRate.loss]
   field_simp
-  ring
 
 theorem regular (hk : Tendsto k atTop atTop) (hr : Near k r) (hs : Near k s)
     (hx : Tendsto x atTop (𝓝 a)) (h : value e a m ≠ 0) :
