@@ -497,6 +497,22 @@ $$
 $$
 的行，$j$ 是不小于 $K$ 的首个奇数。若 $P\ge55$ 且 $K\ge278$，这适用于全部行。[`Patterns.Weighted.AxisFlow.universal_reduced`](Patterns/AxisFlowOnlyShortRows.lean) 给出等价归约。短串、较小宽度与较低得分仍需处理。
 
+<a name="short-floor"></a>
+
+## 剩余行的串长下界
+
+用 $L$ 表示含偏移量的原始串长。设 $z\ge0$、$k\ge2$，且某行满足 $G\le D$。对**每个**整数 $2\le t\le p$，[`Patterns.Weighted.AxisFlow.floor_of_le`](Patterns/AxisFlowShortFloor.lean) 给出
+$$
+    (p-t)(2k-2)<L\log\!\left(16(k+2)^2(1+z/\binom t2)\right).
+$$
+当 $p\ge55$、$k\ge278$ 时，取 $t=\lfloor p/4\rfloor$ 并结合上节的短串权重界。[`Patterns.Weighted.AxisFlow.above_floor`](Patterns/AxisFlowShortLog.lean) 因而得到与权重无关的必要条件
+$$
+    p(2k-2)<8L\log(k+2).
+$$
+这两条都已纳入[等价判据](Patterns/AxisFlowOnlyShortRows.lean)。
+
+令 $x=(2k-2)/L$。两侧计数均为正时有 $0\le x\le1$。若 $px<2$，对数中的常数已够用。否则先放开单步长度上限，用[望远镜求和](Patterns/AxisFlowShortWalk.lean)控制单步过长引起的误差。每增加一个双步，就[从前 $t$ 个位置中选两个](Patterns/AxisFlowShortPair.lean)，其余位移用于几何衰减。将[有限和](Patterns/AxisFlowShortSeries.lean)与相应的普通二项式比较。若 $16(k+2)^2(1+z/\binom t2)(1-x)^{p-t}\le1$，则[二项式的两步乘积差](Patterns/AxisFlowShortMargin.lean)留下的余量足以使 [`Patterns.Weighted.AxisFlow.unit_gap`](Patterns/AxisFlowShortUnit.lean) 得到 $G>1$。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

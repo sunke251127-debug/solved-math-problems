@@ -29,7 +29,8 @@ def costSum (m : Model Z) (p : ℕ) : ℕ → ℕ → OffsetSum
 
 theorem cost_one (m : Model Z) (p a : ℕ) (f : ℕ → ℝ) :
     costSum m p 1 a f = (∑ j ∈ range p, f (a+j+1)) + m.boundary*f a := by
-  simp only [costSum,LinearMap.add_apply,LinearMap.sum_apply,LinearMap.smul_apply,smul_eq_mul] <;> rfl
+  simp only [costSum,LinearMap.add_apply,LinearMap.sum_apply,LinearMap.smul_apply,smul_eq_mul]
+  rfl
 
 theorem cost_pair (m : Model Z) (p i a : ℕ) (f : ℕ → ℝ) :
     costSum m p (i+2) a f =

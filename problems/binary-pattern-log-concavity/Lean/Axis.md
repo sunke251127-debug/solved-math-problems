@@ -497,6 +497,22 @@ $$
 $$
 in this range, with $j$ the first odd integer at least $K$. For $P\ge55$ and $K\ge278$ this applies to all rows. [`Patterns.Weighted.AxisFlow.universal_reduced`](Patterns/AxisFlowOnlyShortRows.lean) is an equivalence. The short rows and the smaller widths and scores still require an argument.
 
+<a name="short-floor"></a>
+
+## A lower bound on the length of a remaining row
+
+Write $L$ for the original word length, including the offset. Suppose $z\ge0$, $k\ge2$ and $G\le D$ at a row. For **every** integer $2\le t\le p$, [`Patterns.Weighted.AxisFlow.floor_of_le`](Patterns/AxisFlowShortFloor.lean) gives
+$$
+    (p-t)(2k-2)<L\log\!\left(16(k+2)^2(1+z/\binom t2)\right).
+$$
+At $p\ge55$, $k\ge278$ we can combine $t=\lfloor p/4\rfloor$ with the preceding short-word restriction. [`Patterns.Weighted.AxisFlow.above_floor`](Patterns/AxisFlowShortLog.lean) thus gives a weight-independent test
+$$
+    p(2k-2)<8L\log(k+2).
+$$
+Both are part of the [equivalent criterion](Patterns/AxisFlowOnlyShortRows.lean).
+
+To see the estimate, let $x=(2k-2)/L$. With positive neighbors, $0\le x\le1$. The case $px<2$ follows from the constant in the logarithm. Otherwise remove the upper bound on single steps. [Telescoping](Patterns/AxisFlowShortWalk.lean) controls the error from a step that was too long. For a dimer, [reserve two of the first $t$ sites](Patterns/AxisFlowShortPair.lean) and use the remaining shift for geometric decay. The [finite sums](Patterns/AxisFlowShortSeries.lean) compare each of the three counts with the corresponding ordinary binomial. If $16(k+2)^2(1+z/\binom t2)(1-x)^{p-t}\le1$, the [two-step binomial minor](Patterns/AxisFlowShortMargin.lean) leaves enough margin for [`Patterns.Weighted.AxisFlow.unit_gap`](Patterns/AxisFlowShortUnit.lean) to give $G>1$.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

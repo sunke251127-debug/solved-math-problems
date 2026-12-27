@@ -32,7 +32,7 @@ theorem Tilt.tail_bound (h : Tilt s q M) (hj : 29/50*M^2 ≤ (s:ℝ)*squareDist 
   apply le_of_mul_le_mul_left _ (show 0 < M*(M+|((j:ℝ)+1/2-M)|) by positivity)
   linarith only [hh]
 
-theorem tilted_transfer (hu : 0 < u) (ha : 0 ≤ A) (hb : 0 ≤ B) (hh : B ≤ A)
+theorem tilted_transfer (hu : 0 < u) (ha : 0 ≤ A) (_hb : 0 ≤ B) (hh : B ≤ A)
     (hl : (u-5/8*x)*A ≤ u*B) (ht : 29/50*u ≤ x → B ≤ 4/5*A) :
     (x-u/2)*B ≤ 4/5*(x-12/25*u)*A := by
   rcases le_total (29/50*u) x with h|h

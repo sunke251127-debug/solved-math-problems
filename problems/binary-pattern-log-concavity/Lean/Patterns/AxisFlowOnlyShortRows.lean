@@ -1,11 +1,12 @@
 import Patterns.AxisFlowOnlyShort
+import Patterns.AxisFlowShortLog
 
 /-!
 # An equivalent short-length test of the universal conjecture
 
-The small widths and low scores retain their original
-conditions. Everywhere else, both the length and the
-weight inequalities are strict and explicit.
+The new length floor applies already at score two.
+Above the high thresholds, the lower and upper bounds
+on length are independent of the weight.
 -/
 
 noncomputable section
@@ -17,7 +18,8 @@ variable {Z : ℝ} {P K p n k i j r s : ℕ} {c : Center} {x z e : ℝ}
 def TestRow (P K : ℕ) (z : ℝ) (c : Center) : Prop :=
   (49 ≤ c.p → LongWord c → c.p=P ∧ slotsAt c%2=1 ∧
     P < 32*(firstOddAtLeast K+1) ∧ (orderAt c-1)*(c.p-1)*(c.p-3) < 12*usable c) ∧
-  (55 ≤ c.p → 278 ≤ c.k → Below c ∧
+  (2 ≤ c.k → ∀ t : ℕ, 2 ≤ t → t ≤ c.p → lengthFloor c t z) ∧
+  (55 ≤ c.p → 278 ≤ c.k → Below c ∧ AboveFloor c ∧
     z/(P:ℝ)^2 < 85*((c.k:ℝ)+1)*((firstOddAtLeast K:ℝ)+2))
 
 def reducedSet (P K : ℕ) : Set ℝ :=
@@ -27,9 +29,9 @@ def reducedSet (P K : ℕ) : Set ℝ :=
 theorem test_row_of_le (hp : 1 ≤ P) (hk : 1 ≤ K) (hc : c.fits P K)
     (hs : Screen P K z) (hg : c.gap z ≤ reference P K z) : TestRow P K z c := by
   have hh := needed_of_le hp hk hc hs hg
-  refine ⟨hh.1,fun hw ht => ?_⟩
+  refine ⟨hh.1,fun ht _ hl hu => floor_of_le hl hu ht hs.1.1 hg,fun hw ht => ?_⟩
   have hu : Below c := lt_of_not_ge fun hl => hg.not_gt (above_screen hp hk hc hw ht hl hs)
-  exact ⟨hu,(hh.2 hw ht).2 hu.short⟩
+  exact ⟨hu,above_floor hp hc hw ht hu.short hs.1.1 hg,(hh.2 hw ht).2 hu.short⟩
 
 theorem valid_reduced (hp : 1 ≤ P) (hk : 1 ≤ K) : valid P K = reducedSet P K := by
   ext z

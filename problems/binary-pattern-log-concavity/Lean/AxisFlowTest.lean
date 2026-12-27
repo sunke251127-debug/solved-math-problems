@@ -280,3 +280,22 @@ example (hc : c.fits 1 1) (hp : 55 ≤ c.p) (hk : 278 ≤ c.k)
     (hl : 3*(slotsAt c*c.p) ≤ 4*usable c) (hu : usable c ≤ (3*slotsAt c+4)*c.p)
     (hz : 0 ≤ z) : reference 1 1 z < c.gap z :=
   central_strict (by decide) (by decide) hc hp hk hl hu hz
+
+example (hp : c.p=10) (hk : c.k=50) (hn : c.n ≤ 108) : 1 < c.gap 100 := by
+  have hn' : (c.n:ℝ) ≤ 108 := by exact_mod_cast hn
+  apply unit_gap (t:=2) (x:=9/10) (by decide) (by omega) (by omega)
+    (by norm_num) (by norm_num) (by norm_num)
+  · norm_num [hp]
+  · rw [hk]
+    norm_num
+    linarith only [hn']
+  norm_num [rowError,allowanceAt,discount,hp,hk]
+
+example (hp : 3 ≤ c.p) (hk : 2 ≤ c.k) (hz : 0 ≤ z) (hg : c.gap z ≤ reference 1 1 z) :
+    lengthFloor c 2 z :=
+  floor_of_le (by decide) (by omega) hk hz hg
+
+example (hp : 55 ≤ c.p) (hk : 278 ≤ c.k) (hn : ShortWord c)
+    (hz : 0 ≤ z) (hg : c.gap z ≤ reference 1 1 z) :
+    (c.p:ℝ)*(2*(c.k:ℝ)-2) < 8*(c.n:ℝ)*Real.log ((c.k:ℝ)+2) :=
+  above_floor (by decide) ⟨c.hp,c.hk⟩ hp hk hn hz hg
