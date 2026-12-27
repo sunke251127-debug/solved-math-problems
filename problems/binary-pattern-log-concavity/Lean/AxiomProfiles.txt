@@ -6186,3 +6186,9 @@ standard Patterns.Weighted.AxisPressure.scale_cheap
 standard Patterns.Weighted.AxisPressure.large_reference
 standard Patterns.Weighted.AxisPressure.large_failure
 standard Patterns.Weighted.AxisPressure.large_drop
+standard Patterns.Weighted.AxisPressure.quadratic_power
+standard Patterns.Weighted.AxisPressure.radius_mem
+standard Patterns.Weighted.AxisPressure.radius_diff
+standard Patterns.Weighted.AxisPressure.radius_gain
+standard Patterns.Weighted.AxisPressure.radius_step
+standard Patterns.Weighted.AxisPressure.radius_lower

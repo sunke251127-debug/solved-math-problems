@@ -24,7 +24,7 @@ theorem velocity_step (ht : 0 < t) (j : ℕ) :
   simp only [pol]
   push_cast
   field_simp
-  <;> ring
+  ring
 
 theorem pol_deriv (ht : 0 < t) (j : ℕ) :
     HasDerivAt (fun y => pol y j) (velocity j t) t := by
@@ -32,8 +32,11 @@ theorem pol_deriv (ht : 0 < t) (j : ℕ) :
   | zero => simpa [velocity,pol] using hasDerivAt_const t (1:ℝ)
   | one =>
     have he : velocity 1 t = 0 := by
-      norm_num [velocity,pol]
-      <;> ring
+      unfold velocity
+      apply (div_eq_zero_iff).mpr
+      left
+      norm_num [pol]
+      ring
     rw [he]
     exact hasDerivAt_const t (1:ℝ)
   | more j ih ih' =>

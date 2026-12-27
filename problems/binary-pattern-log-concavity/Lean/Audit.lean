@@ -6195,3 +6195,9 @@ import Patterns
 #print axioms Patterns.Weighted.AxisPressure.large_reference
 #print axioms Patterns.Weighted.AxisPressure.large_failure
 #print axioms Patterns.Weighted.AxisPressure.large_drop
+#print axioms Patterns.Weighted.AxisPressure.quadratic_power
+#print axioms Patterns.Weighted.AxisPressure.radius_mem
+#print axioms Patterns.Weighted.AxisPressure.radius_diff
+#print axioms Patterns.Weighted.AxisPressure.radius_gain
+#print axioms Patterns.Weighted.AxisPressure.radius_step
+#print axioms Patterns.Weighted.AxisPressure.radius_lower

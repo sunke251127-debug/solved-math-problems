@@ -45,7 +45,7 @@ theorem trial_step (hp : 55 ≤ p) : trial p ^ p ≤ trial (p+1) ^ (p+1) := by
     unfold trial
     rw [Nat.cast_succ]
     field_simp
-    <;> ring,mul_one] at ht
+    ring,mul_one] at ht
 
 theorem trial_lower (hp : 55 ≤ p) : (1:ℝ)/4600000 ≤ trial p ^ p := by
   induction p,hp using Nat.le_induction with

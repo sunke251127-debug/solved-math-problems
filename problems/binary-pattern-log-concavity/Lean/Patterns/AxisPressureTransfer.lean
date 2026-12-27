@@ -25,7 +25,7 @@ theorem term_eq (hp : 0 < p) (hx : 0 < x) (h : x < 1) (hz : 0 < m.z)
   rw [term,Real.log_mul (by positivity) (by positivity),Real.log_mul hc.ne' (by positivity),
     Real.log_pow,Real.log_pow,price,Real.log_inv,objective,pressure]
   field_simp
-  <;> ring
+  ring
 
 theorem transfer (hp : 0 < p) (hx : 0 < x) (h : x < 1) (hz : 0 < m.z)
     (hy : 0 < y) (hy' : y < 1) (hn : 1 ≤ n) :

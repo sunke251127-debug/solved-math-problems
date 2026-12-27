@@ -32,7 +32,7 @@ theorem trial_test (hp : 55 ≤ p) (hz : 2000*(p:ℝ)^2 ≤ z) :
     have h₀ : 0 < (p:ℝ) := Nat.cast_pos.mpr (by omega)
     unfold trial
     field_simp
-    <;> ring
+    ring
   have hl := mul_le_mul (mul_le_mul_of_nonneg_right hz (sq_nonneg (1-trial p))) ht
     (by norm_num) (mul_nonneg ((by positivity : 0 ≤ 2000*(p:ℝ)^2).trans hz) (sq_nonneg _))
   rw [mul_assoc (2000:ℝ),hh] at hl

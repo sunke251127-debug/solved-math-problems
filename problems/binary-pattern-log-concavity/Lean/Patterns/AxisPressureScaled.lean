@@ -23,14 +23,14 @@ theorem scale_mean (hp : 0 < p) (x : ℝ) :
   have ht : 0 < (p:ℝ) := by positivity
   unfold Density.slope cost mean scaledMean width
   field_simp
-  <;> ring
+  ring
 
 theorem scale_spread (hp : 0 < p) (x : ℝ) :
     spread p x (7/8) = (p:ℝ)^2 * scaledVar (width p x) (1/p) (geom (x^p)) := by
   have ht : 0 < (p:ℝ) := by positivity
   unfold spread variance cost mean scaledVar width
   field_simp
-  <;> ring
+  ring
 
 theorem scaled_comparison {a d q : ℝ} (ha : 0 ≤ a) (hu : a ≤ 3/40)
     (hd : d ≤ 1/55) (hq : 0 ≤ q) (hl : q ≤ 1/10000) :

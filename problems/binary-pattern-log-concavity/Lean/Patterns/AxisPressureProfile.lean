@@ -34,7 +34,7 @@ theorem Rows.variance (h : Rows m p K D) (hp : 2 ≤ p) (hz : 0 < m.z) (hd : 0 <
   have hB : 0 < B x := base_pos hp' hx hx' hz
   change D * spread p x (share p x m.z) ≤ u x ^ 2
   field_simp at ht
-  <;> linarith only [ht]
+  linarith only [ht]
 
 theorem Rows.profile (h : Rows m p K D) (hp : 2 ≤ p) (hz : 0 < m.z)
     (hx : 0 < x) (hx' : x < 1) : D ≤ Density.profile p x m.z := by
