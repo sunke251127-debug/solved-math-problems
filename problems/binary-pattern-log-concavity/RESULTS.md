@@ -245,6 +245,8 @@ Lean 稿用 [`Patterns.Weighted.FixedRate.limit`](Lean/Patterns/FixedRateScore.l
 
 **[两根的衰减](Lean/Axis.zh-CN.md#root-decay)。** $p|\theta|\le2\pi$ 时的根模估计同时使用单格、双格选择和自由长度的方差。在 $k\ge278$、$p|\theta|\le2$、$|\sigma\theta|\ge10$ 时，两根各自的 $r-1$ 次幂的模至多为 $5\cdot10^{-14}(10/|\sigma\theta|)^{46}$。这一步尚未估计振幅。
 
+**[九个读数的一段积分误差](Lean/Axis.zh-CN.md#outer-track)。** 高截断鞍点候选满足 $e\ge1/4$、$p/\sqrt V\le10$ 时，省略保留弧中 $|\sigma\theta|\ge10$ 且 $p|\theta|\le2$ 的一段，连同原截断，九个归一化读数各自误差至多为 $1.1\cdot10^{-6}$。Lean 稿包括振幅与二阶余项，尚须完成其余两段及较小比例的估计。
+
 **[固定双格数的逐项比较](Lean/Axis.zh-CN.md#pieces)。** 对任意 $p\ge1$，$s+1$ 个自由部件和 $q$ 个有界部件的相邻余量计数比介于 $1+s/(t+1)$ 和 $1+(s+q)/(t+1)$。当 $q\le s+2$ 且满足链接中的两组条件之一，按双格数分组后的相邻项乘积至多是对应中心项乘积的 $64$ 倍。尚须合并需要移动双格的项。
 
 **[从右邻移走一个双格](Lean/Axis.zh-CN.md#to-left)。** 对 $p\ge55$ 和导读所列两组余量及普通格条件，移到左边的逐项代价至多为 $25$。两边都没有普通格时，若 $p\ge32$、$15(t+p)\le4p(s+2)$、$k\le2(i+1)$，移除一个双格后补回非负权重，逐项代价至多为 $9z/(5(kp)^2)$（$k\ge1$）。

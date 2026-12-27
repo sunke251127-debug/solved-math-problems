@@ -6,6 +6,8 @@
 
 **仍需外部证明。** [双区间定理](../two-run/critical-function/25-axis.md)的全参数结论还要用短串估计、长模式子族分类和严格区间计算。Lean 已从这些局部假设推出第 2 节的交集公式和区间数上界。下文把假设与无条件定理分列。
 
+**怎样核验新稿。** [两根的衰减](#root-decay)和[九个读数的积分误差](#outer-track)是本分支的新推导。请在 [PR #10](https://github.com/sunke251127-debug/solved-math-problems/pull/10/checks) 核对同一提交的编译、示例与公理审计结果。
+
 **只想核对区间数？** [恢复点判据](LocalAxis.zh-CN.md)给出另一条条件归约。给定正确的串长检验表后，每个候选权重只需查该点和左侧的一个有理数。[连续密度与有限列](Bulk.zh-CN.md)解释哪些尾部估计保证存在这样的表。
 
 <a name="model"></a>
@@ -671,6 +673,33 @@ $$
  |L|^{r-1}(u/10)^{46}\le5\cdot10^{-14}.
 $$
 [最后一式](Patterns/AxisFlowEllipseOutside.lean)只估计根的幂。其余振幅和角度范围仍须另外控制。
+
+<a name="outer-track"></a>
+
+## 九个读数的一段积分误差
+
+在高截断候选的鞍点范围内，记 $u=\sigma\theta$、$a=p/\sqrt V$、$b=\sigma\,\mathrm{waveSpan}(x)$。保留圆弧上的每个归一化读数都精确等于
+$$
+ \frac1\pi\int_0^b f(u)\,du,\qquad b\ge18 .
+$$
+这里 $f$ 是角度 $u/\sigma$ 对应读数的实部。[共轭对称性](Patterns/AxisFlowTrackMirror.lean)来自实系数级数，因此[积分换元](Patterns/AxisFlowTrackIntegral.lean)不依赖根的连续选取。
+
+当 $p|\theta|\le2$ 时，把原方程的两根 $U,W$ 按模长从大到小排序。令 $R$、$D_0$ 分别是零角度的正根和两根之差。[旋转后两根](Patterns/AxisFlowBranchOrder.lean)的实部异号，得到[间距](Patterns/AxisFlowBranchBounds.lean)和[变化量](Patterns/AxisFlowBranchTurn.lean)的界
+$$
+ |U-W|\ge D_0/2,\qquad
+ \max(|U-R|,|U-W-D_0|)\le p|\theta|R .
+$$
+在斜率项中，普通步和自由步的一次项与串长平移项抵消。[剩余标记](Patterns/AxisFlowMarkCancel.lean)的模不超过 $18u^2$。较大根的[九个振幅](Patterns/AxisFlowMarkCeiling.lean)均不超过
+$$
+ 2(1+2a|u|)^2(18u^2+74+15a|u|).
+$$
+
+设 $e\ge1/4$，令 $v=\max(10,\min(b,2\sigma/p))$。在这段区间有正长度时，[另一根](Patterns/AxisFlowBranchRetain.lean)的逐点贡献至多为 $10^{-13}/(k+3)$。[积分估计](Patterns/AxisFlowTrackShoulder.lean)为
+$$
+ \left|\int_{10}^v f(u)\,du\right|
+ \le 5\cdot10^{-14}\left(1+\frac{20}{41}(1+20a)^2(1874+150a)\right).
+$$
+当 $a\le10$ 时，[只保留](Patterns/AxisFlowTrackCut.lean) $[0,10]$ 和 $[v,b]$，计入原截断后每个归一化读数的误差至多为 $1.1\cdot10^{-6}$。这两段积分以及较小单格比例的情形仍待估计。
 
 <a name="pieces"></a>
 

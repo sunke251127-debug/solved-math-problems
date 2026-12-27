@@ -389,3 +389,16 @@ example {x t : ℝ} (h : SaddlePoint c z x) (hk : 278 ≤ c.k)
       ‖B‖^(slotsAt c-1)*(waveSD c z x*t/10)^46 ≤ 5/10^14 := by
   obtain ⟨A,B,hh⟩ := phase_roots c.p x (Patterns.Density.share c.p x z) t
   exact ⟨A,B,hh,h.root_tail hk hl ht hh⟩
+
+example {x : ℝ} (h : SaddlePoint c z x) (hr : h.range)
+    (d : ArcSide) (m : WaveMode) (w : WavePart) :
+    h.slice d m w = (∫ u in (0:ℝ)..trackEnd c z x, h.track d w m u)/Real.pi ∧
+      18 ≤ trackEnd c z x := by
+  have hk := hr.2.1
+  exact ⟨h.slice_track (by omega) d m w,h.track_lower (h.core_scope hr)⟩
+
+example {x : ℝ} (h : SaddlePoint c z x) (hr : h.range)
+    (he : 1/4 ≤ Patterns.Density.share c.p x z) (hl : trackRatio c z x ≤ 10)
+    (d : ArcSide) (m : WaveMode) (w : WavePart) :
+    |w.read (h.full d m)-(h.centralTrack d m w+h.outerTrack d m w)| ≤ 11/10^7 :=
+  h.track_ten hr he hl d m w

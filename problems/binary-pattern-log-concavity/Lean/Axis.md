@@ -6,6 +6,8 @@
 
 **Separate inputs.** The [all-parameter theorem](../two-run/critical-function/25-axis.md) also uses short-word estimates, a classification for the long extras and interval computations. Given the local hypotheses below, Lean proves the intersection formula and interval count in Section 2 of that argument.
 
+**Checking the draft.** [Root decay](#root-decay) and the [integral error for nine readings](#outer-track) are new derivations on this branch. Check the build, examples and axiom audit for the same commit in [PR #10](https://github.com/sunke251127-debug/solved-math-problems/pull/10/checks).
+
 **Checking just the number of intervals?** The [return criterion](LocalAxis.md) gives a second conditional reduction. With a proven word-length table each candidate needs only a test at the weight itself and one rational probe to its left. [Density and finite columns](Bulk.md) explains which tail estimates ensure such a table exists.
 
 <a name="model"></a>
@@ -671,6 +673,33 @@ $$
  |L|^{r-1}(u/10)^{46}\le5\cdot10^{-14}.
 $$
 This [last estimate](Patterns/AxisFlowEllipseOutside.lean) applies to the powers alone. Bounding the amplitude and covering the remaining angles are separate steps.
+
+<a name="outer-track"></a>
+
+## A first integral error for the nine readings
+
+In the high-cutoff saddle range write $u=\sigma\theta$, $a=p/\sqrt V$ and $b=\sigma\,\mathrm{waveSpan}(x)$. Each normalized reading on the retained arc is exactly
+$$
+ \frac1\pi\int_0^b f(u)\,du,\qquad b\ge18 .
+$$
+Here $f$ is the real part of the reading at angle $u/\sigma$. [Reflection](Patterns/AxisFlowTrackMirror.lean) follows from the real coefficient series, so the [integral identity](Patterns/AxisFlowTrackIntegral.lean) uses no continuity of a chosen root.
+
+When $p|\theta|\le2$, order the physical roots $U,W$ by decreasing modulus. Write $R$ and $D_0$ for the positive root and root difference at zero angle. The [rotated roots](Patterns/AxisFlowBranchOrder.lean) have real parts of opposite signs. They give [separation](Patterns/AxisFlowBranchBounds.lean) and [variation bounds](Patterns/AxisFlowBranchTurn.lean)
+$$
+ |U-W|\ge D_0/2,\qquad
+ \max(|U-R|,|U-W-D_0|)\le p|\theta|R .
+$$
+In the rate mode the linear terms of the ordinary and free steps cancel the displacement term. The [remaining mark](Patterns/AxisFlowMarkCancel.lean) has modulus at most $18u^2$. All nine [amplitudes of the larger root](Patterns/AxisFlowMarkCeiling.lean) are bounded by
+$$
+ 2(1+2a|u|)^2(18u^2+74+15a|u|).
+$$
+
+Suppose $e\ge1/4$ and put $v=\max(10,\min(b,2\sigma/p))$. The [other root](Patterns/AxisFlowBranchRetain.lean) contributes at most $10^{-13}/(k+3)$ pointwise on this interval when it has positive length. The [integrated estimate](Patterns/AxisFlowTrackShoulder.lean) is
+$$
+ \left|\int_{10}^v f(u)\,du\right|
+ \le 5\cdot10^{-14}\left(1+\frac{20}{41}(1+20a)^2(1874+150a)\right).
+$$
+When $a\le10$, [keeping only](Patterns/AxisFlowTrackCut.lean) $[0,10]$ and $[v,b]$ costs at most $1.1\cdot10^{-6}$ per normalized reading, including the original truncation. These two intervals and the smaller shares still require bounds.
 
 <a name="pieces"></a>
 
