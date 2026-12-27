@@ -21,7 +21,7 @@ theorem slope_one (d : ℕ) :
   unfold ThreeBit.slope
   push_cast
   field_simp
-  <;> ring
+  ring
 
 theorem cap_pos (K : ℕ) : 0 < cap K := by
   rw [cap]

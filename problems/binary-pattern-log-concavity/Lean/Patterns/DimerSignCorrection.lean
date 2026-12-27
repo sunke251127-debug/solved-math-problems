@@ -40,6 +40,7 @@ theorem profile_den (hk : 1 ≤ k) (hs : k ≤ s) (hb : k ≤ 2*b+1)
     rw [ha]
     linarith only [hb,hv]
   have hk' : 0 < k := by linarith
+  have hs' := hk'.trans_le hs
   have hl : 0 ≤ b := by linarith
   rw [le_div_iff₀ (by positivity : 0 < k+1),div_mul_eq_mul_div,
     div_le_div_iff₀ (by positivity) (by positivity)]

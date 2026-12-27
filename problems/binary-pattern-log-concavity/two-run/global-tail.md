@@ -29,9 +29,9 @@ $$
 
 让 $j$ 再增大并对角选取 $z$ 就能逼近 $2/3$。因此固定任何得分截断后，存在一个有限位置，严格胜过这一整类逃向无穷的参数。$p\ge2$ 的情形可用首个保留奇数列的负斜率，见[全权重定理](global-activity.md)。
 
-[Lean 的对角序列](../Lean/Patterns/ThreeBitSharp.lean)对每个截断都构造 $z,k\to\infty$ 和 $-G/z>2/3$、$-G/z\to2/3$。这一构造说明无法降低常数。无界得分下统一的上界仍用第 5、6 节。[大权重最优位置的传递](../Lean/ThreeBit.zh-CN.md#all)在 Lean 中显式假设该上界。
+[Lean 的对角序列](../Lean/Patterns/ThreeBitSharp.lean)对每个截断都构造 $z,k\to\infty$ 和 $-G/z>2/3$、$-G/z\to2/3$。这一构造说明无法降低常数。对三位模式，[统一的有限界](dimer-sign.zh-CN.md#score)和[不限制得分的上确界](../Lean/ThreeBit.zh-CN.md#cap)已写入 Lean。
 
-**与形式化证明的接口。** 本页 (1) 在 $k\to\infty$ 时给出 [`Recovery.Estimate`](../Lean/Patterns/RecoveryTransfer.lean) 所需的上界。保留的起点 $P=1$ 时，按实际 $p=1$ 和 $p\ge2$ 分成两个子序列，统一取上界 $2/3$。在 [Lean 的传递步骤](../Lean/Recovery.zh-CN.md#tail)中，这个估计仍是输入。[有界得分的充分必要条件](../Lean/Recovery.zh-CN.md#rule)独立于本页。
+**与形式化证明的接口。** 本页 (1) 在 $k\to\infty$ 时给出 [`Recovery.Estimate`](../Lean/Patterns/RecoveryTransfer.lean) 所需的上界。保留的起点 $P=1$ 时，按实际 $p=1$ 和 $p\ge2$ 分成两个子序列，统一取上界 $2/3$。由 [Lean 的传递步骤](../Lean/Patterns/ExcessUnbounded.lean)，实际只需保留 $p\ge2$ 的估计为输入。[有界得分的充分必要条件](../Lean/Recovery.zh-CN.md#rule)独立于本页。
 
 下面的组合估计是第一行的关键。隐常数不依赖 $p,k,n,z$。对 $p\ge2$、$k$ 充分大、$z>0$，
 

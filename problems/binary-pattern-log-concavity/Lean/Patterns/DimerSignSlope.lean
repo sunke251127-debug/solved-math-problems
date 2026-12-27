@@ -40,7 +40,7 @@ theorem rate_slope (b d : ℕ) :
   unfold upperRate ThreeBit.slope
   push_cast
   field_simp
-  <;> ring
+  ring
 
 theorem Frame.below_slope (hr : p.r=2*b+1) (hd : p.slack=(d:ℤ)+1) :
     p.topRate b ≤ ThreeBit.slope (2*b+1) d := by

@@ -37,7 +37,7 @@ theorem Frame.fraction (hr : p.r=2*b+1) (hz : 0 < z) :
       ((p.k:ℝ)+1) * (-p.reversed z⁻¹) / (p.central b z⁻¹)^2 := by
   have hm := Frame.central_pos hr (inv_pos.mpr hz).le
   rw [Frame.normalized,p.reverse_eq hz,Frame.middle_reverse hr hz,hr,
-    mul_comm (z^(2*b+1)),← neg_div,← mul_neg,← neg_mul]
+    mul_comm (z^(2*b+1)),mul_comm (z^b) (p.central b z⁻¹),← neg_div,← mul_neg,← neg_mul]
   exact principal hm hz b
 
 end Patterns.Weighted.DimerSign
