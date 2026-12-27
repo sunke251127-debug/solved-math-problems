@@ -14,22 +14,6 @@ open Finset
 
 variable {u v : ℝ} {r s m n : ℕ}
 
-def front (q x : ℝ) (r s m : ℕ) :=
-  if m=0 then 0 else normal q x r s (m-1)
-
-def profile (e : Bool) (q x : ℝ) (r s m : ℕ) :=
-  if e then front q x r s m + 2*x*normal q x (r-1) s m else normal q x r s m
-
-def scale (e : Bool) (u v : ℝ) (r m : ℕ) :=
-  u^r * v^m / (if e then v else 1)
-
-def quotientAt (e : Bool) (r s m : ℕ) (q x : ℝ) :=
-  profile e q x (r-1) (s-1) (m+3) * profile e q x (r+1) (s+1) (m-3) /
-    profile e q x r s m ^ 2
-
-def rate (e : Bool) (r s m : ℕ) (q x : ℝ) :=
-  4*x^2*(1+q) * (quotientAt e r s m q x - 1)
-
 theorem front_eq (hu : 0 < u) (hv : 0 < v) (hr : m < r)
     (he : 2*n = 2*s+r+1+m) :
     plain (u^2) s n r 1 =

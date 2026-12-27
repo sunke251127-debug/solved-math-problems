@@ -1,4 +1,3 @@
-import Patterns.ExcessBoundary
 import Patterns.ExcessAtom
 
 /-!

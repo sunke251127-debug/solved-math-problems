@@ -1,4 +1,4 @@
-import Patterns.ExcessScale
+import Patterns.ExcessData
 import Patterns.HermiteRateSequences
 
 /-!

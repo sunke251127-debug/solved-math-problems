@@ -1,4 +1,4 @@
-import Patterns.ExcessReindex
+import Patterns.ExcessData
 
 /-!
 # A polynomial of bounded degree at fixed excess
@@ -14,14 +14,6 @@ namespace Patterns.Weighted.Excess
 open Finset
 
 variable {u v : ℝ} {r s m n a j : ℕ}
-
-def scaled (q : ℝ) (b j : ℕ) := (b.choose j : ℝ) * q^j
-
-def atom (q : ℝ) (r s m j : ℕ) :=
-  scaled (2*q) ((r+j)/2) j * scaled q (s+(m-j)/2) ((m-j)/2)
-
-def normal (q x : ℝ) (r s m : ℕ) :=
-  ∑ j ∈ singles m, atom q r s m j * x^j
 
 theorem powers (hu : 0 < u) (hv : 0 < v) (i j d : ℕ) :
     u^(2*i+j) * v^(2*d+j) * (2*(v^2)⁻¹)^j * ((v^2)⁻¹)^d * (v/(2*u))^j =

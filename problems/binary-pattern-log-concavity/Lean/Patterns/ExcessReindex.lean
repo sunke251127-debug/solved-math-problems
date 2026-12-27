@@ -62,8 +62,10 @@ theorem reindex (z : ℝ) (hm : m ≤ r) (he : 2*n = 2*a+r+2*s+m) :
   rw [dimer_sum z he,← from_dimers hm he,sum_image]
   · exact sum_congr rfl fun i hi => weight_eq z he hi
   intro i hi k hk h
-  have h₁ := (mem_filter.mp hi).2.1
-  have h₂ := (mem_filter.mp hk).2.1
+  change i ∈ dimers r m at hi
+  change k ∈ dimers r m at hk
+  obtain ⟨_,h₁,_⟩ := mem_filter.mp hi
+  obtain ⟨_,h₂,_⟩ := mem_filter.mp hk
   dsimp only at h
   omega
 
