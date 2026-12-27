@@ -20,8 +20,12 @@ theorem entrance_pol (hj : 279 ≤ j) (ho : j%2=1) :
   have hs := root_small (by norm_num : (0:ℝ)<22) (by norm_num) hj
   obtain ⟨hb,hc⟩ := root_pair (by norm_num : (0:ℝ)<22) ho
   rw [show (22:ℝ)*(22+1)=506 by norm_num] at hb hc
-  have hl : 0 ≤ (22+1:ℝ)^(j+1) := by positivity
-  linarith only [hb,hc,hl,mul_le_mul_of_nonneg_left hs hl]
+  rw [hc]
+  apply le_of_mul_le_mul_left _ (by norm_num : (0:ℝ) < 2*22+1)
+  rw [mul_left_comm (2*22+1:ℝ) 46,hb,mul_left_comm (2*22+1:ℝ),
+    mul_left_comm (46:ℝ)]
+  apply mul_le_mul_of_nonneg_left _ (by positivity)
+  linarith only [hs]
 
 theorem entrance_response (hj : 279 ≤ j) (ho : j%2=1) :
     2025 * response (j/2) 506 ≤ 46 * ((j:ℝ)+1) * loss j 506 := by
