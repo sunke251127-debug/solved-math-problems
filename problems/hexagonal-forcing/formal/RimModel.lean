@@ -15,14 +15,14 @@ def Assembly (L : List Seat) : Prop :=
   ∃ pick : Q.near → Seat, Function.Injective pick ∧
     (∀ i, Q.Placed F i.val (pick i)) ∧ L.toFinset=univ.image pick
 
-theorem arranged (h : Q.Compact) (d : Q.data.D=0)
+theorem placed_list (h : Q.Compact) (full : Q.core.Nonempty)
     {B : List Pt} (e : Q.core=B.toFinset.image F.f) {L : List Seat}
-    {x y : Seat} {q : ℕ} (n : Q.qnum=q) (r : check q B L x y=true) :
-    L.length=3*q ∧ (Q.Assembly F (Lanes.lane 0 0 L) ∨ Q.Assembly F (Lanes.lane 0 1 L) ∨
-      Q.Assembly F (Lanes.lane 1 0 L)) := by
-  simp only [check,Bool.and_eq_true,decide_eq_true_eq] at r
-  obtain ⟨⟨w,a⟩,b⟩ := r
-  choose pick hits use using fun i : Q.near => Q.place_one F h d e w i.property
+    {q : ℕ} (n : Q.qnum=q) (w : covers B L=true) :
+    ∃ pick : Q.near → Seat, Function.Injective pick ∧
+      (∀ i, Q.Placed F i.val (pick i)) ∧ (univ.image pick).card=q ∧
+      (∀ s ∈ univ.image pick, ∀ t ∈ univ.image pick, clash s t=true → False) ∧
+      ∀ s ∈ univ.image pick, s ∈ L := by
+  choose pick hits use using fun i : Q.near => Q.place_open F h full e w i.property
   have left (i) : F.f (lo (pick i)) ∈ Q.T.set i.val := by
     apply (mem_filter.mp (show _ ∈ Q.sight i.val from ?_)).1
     rw [(use i).2.2.1]
@@ -52,6 +52,17 @@ theorem arranged (h : Q.Compact) (d : Q.data.D=0)
     intro s m
     obtain ⟨i,_,rfl⟩ := mem_image.mp m
     exact hits i
+  exact ⟨pick,inj,use,size,fail,cover⟩
+
+theorem arranged (h : Q.Compact) (d : Q.data.D=0)
+    {B : List Pt} (e : Q.core=B.toFinset.image F.f) {L : List Seat}
+    {x y : Seat} {q : ℕ} (n : Q.qnum=q) (r : check q B L x y=true) :
+    L.length=3*q ∧ (Q.Assembly F (Lanes.lane 0 0 L) ∨ Q.Assembly F (Lanes.lane 0 1 L) ∨
+      Q.Assembly F (Lanes.lane 1 0 L)) := by
+  simp only [check,Bool.and_eq_true,decide_eq_true_eq] at r
+  obtain ⟨⟨w,a⟩,b⟩ := r
+  obtain ⟨pick,inj,use,size,fail,cover⟩ := Q.placed_list F h (Q.neutral h d).2.1 e n w
+  let U := univ.image pick
   obtain ⟨eq,choice⟩ := Lanes.packed clash U fail x y L a cover (by rw [size];exact b)
   rw [size] at eq
   refine ⟨eq,?_⟩
