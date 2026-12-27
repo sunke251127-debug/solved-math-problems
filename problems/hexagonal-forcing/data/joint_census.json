@@ -1,0 +1,320 @@
+[
+  {
+    "k": 3,
+    "cells": 22,
+    "minimum": 44,
+    "joint": 1,
+    "distributions": [
+      {
+        "coefficients": [
+          24,
+          20
+        ],
+        "classes": 1,
+        "first_row": [
+          "k3_6.txt.gz",
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "k": 4,
+    "cells": 31,
+    "minimum": 128,
+    "joint": 3,
+    "distributions": [
+      {
+        "coefficients": [
+          30,
+          62,
+          34,
+          2
+        ],
+        "classes": 2,
+        "first_row": [
+          "k4_8.txt.gz",
+          1
+        ]
+      },
+      {
+        "coefficients": [
+          64,
+          64
+        ],
+        "classes": 1,
+        "first_row": [
+          "k4_8.txt.gz",
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "k": 5,
+    "cells": 40,
+    "minimum": 256,
+    "joint": 4,
+    "distributions": [
+      {
+        "coefficients": [
+          62,
+          126,
+          66,
+          2
+        ],
+        "classes": 4,
+        "first_row": [
+          "k5_10.txt.gz",
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "k": 6,
+    "cells": 49,
+    "minimum": 512,
+    "joint": 11,
+    "distributions": [
+      {
+        "coefficients": [
+          126,
+          254,
+          130,
+          2
+        ],
+        "classes": 11,
+        "first_row": [
+          "k6_12.txt.gz",
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "k": 7,
+    "cells": 57,
+    "minimum": 26880,
+    "joint": 17,
+    "distributions": [
+      {
+        "coefficients": [
+          504,
+          2560,
+          5872,
+          7744,
+          6208,
+          3008,
+          848,
+          128,
+          8
+        ],
+        "classes": 17,
+        "first_row": [
+          "k7_F-6-6.txt.gz",
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "k": 8,
+    "cells": 66,
+    "minimum": 53760,
+    "joint": 80,
+    "distributions": [
+      {
+        "coefficients": [
+          1072,
+          5408,
+          12232,
+          15760,
+          12168,
+          5536,
+          1400,
+          176,
+          8
+        ],
+        "classes": 80,
+        "first_row": [
+          "k8_F-6-8.txt.gz",
+          8
+        ]
+      }
+    ]
+  },
+  {
+    "k": 9,
+    "cells": 75,
+    "minimum": 107520,
+    "joint": 364,
+    "distributions": [
+      {
+        "coefficients": [
+          2208,
+          11104,
+          24952,
+          31792,
+          24088,
+          10592,
+          2504,
+          272,
+          8
+        ],
+        "classes": 234,
+        "first_row": [
+          "k9_F-6-10.bin.gz",
+          2
+        ]
+      },
+      {
+        "coefficients": [
+          2280,
+          11424,
+          25472,
+          32032,
+          23760,
+          10080,
+          2240,
+          224,
+          8
+        ],
+        "classes": 130,
+        "first_row": [
+          "k9_F-8-8.bin.gz",
+          27
+        ]
+      }
+    ]
+  },
+  {
+    "k": 10,
+    "cells": 84,
+    "minimum": 215040,
+    "joint": 1428,
+    "distributions": [
+      {
+        "coefficients": [
+          4480,
+          22496,
+          50392,
+          63856,
+          47928,
+          20704,
+          4712,
+          464,
+          8
+        ],
+        "classes": 732,
+        "first_row": [
+          "k10_F-6-12.bin.gz",
+          2
+        ]
+      },
+      {
+        "coefficients": [
+          4696,
+          23456,
+          51952,
+          64576,
+          46944,
+          19168,
+          3920,
+          320,
+          8
+        ],
+        "classes": 696,
+        "first_row": [
+          "k10_F-8-10.bin.gz",
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "k": 11,
+    "cells": 92,
+    "minimum": 11165696,
+    "joint": 651,
+    "distributions": [
+      {
+        "coefficients": [
+          17920,
+          145664,
+          558528,
+          1327040,
+          2161760,
+          2528160,
+          2165248,
+          1364480,
+          629440,
+          209728,
+          49216,
+          7744,
+          736,
+          32
+        ],
+        "classes": 651,
+        "first_row": [
+          "k11_F-F-6-6-6.bin.gz",
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "k": 12,
+    "cells": 101,
+    "minimum": 22331392,
+    "joint": 5592,
+    "distributions": [
+      {
+        "coefficients": [
+          37888,
+          307712,
+          1175424,
+          2772096,
+          4461792,
+          5125024,
+          4276864,
+          2597504,
+          1137600,
+          352832,
+          75264,
+          10496,
+          864,
+          32
+        ],
+        "classes": 1898,
+        "first_row": [
+          "k12_F-F-6-6-8.bin.gz",
+          22
+        ]
+      },
+      {
+        "coefficients": [
+          38112,
+          308512,
+          1174816,
+          2764064,
+          4443616,
+          5106656,
+          4273344,
+          2610880,
+          1155488,
+          364256,
+          79392,
+          11296,
+          928,
+          32
+        ],
+        "classes": 3694,
+        "first_row": [
+          "k12_F-F-6-6-8.bin.gz",
+          13
+        ]
+      }
+    ]
+  }
+]
