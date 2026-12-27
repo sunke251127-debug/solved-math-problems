@@ -406,6 +406,20 @@ $$
 3. [低参照值检验](Patterns/AxisFlowMeanTest.lean)与[指标界](#actual-cap)给出无标记模型的 $\mu_r\le8p/5$。缩放权重超过 $10^{28}$ 时使用密度比较，低于此值时用[幂估计](Patterns/AxisFlowRootPower.lean)。
 4. 在 $u=p(1-\delta)$ 处，无标记模型的[比较质量](Patterns/AxisFlowTangent.lean)至少为 $(1-\delta\mu_r)A_r$。[位移代价中的二次项](Patterns/AxisFlowQuadraticDebit.lean)给出因子 $N-3ps/2$。最后[恢复相邻两阶](Patterns/AxisFlowMeanRows.lean)，得到所述[必要不等式](Patterns/AxisFlowMeanContact.lean)。
 
+<a name="long-exclusion"></a>
+
+## 排除全部大宽度、高得分的长串
+
+对**任意** $P,K\ge1$，若实际参数满足 $p\ge55$, $k\ge278$, $N\ge(3r+4)p$，则在每个有效权重处都有 $G>D$。事实上 [`Patterns.Weighted.AxisFlow.long_screen`](Patterns/AxisFlowScreen.lean) 只要求一次项非负、$z\ge0$，以及当 $P\ge55$ 且 $K\ge278$ 时，$x=z/P^2$ 满足下列检验
+$$
+ x<506 \quad\text{or}\quad (x>756,\ D<944/1000,\ x\ge10^{28}\Rightarrow D<1/5).
+$$
+若 $K<278$，仅凭[指标界](#actual-cap)就能排除这样的行。其余情形中，假设有接触就会推出 $p=P$ 与 $x>506$，所以只有第二支需要[均值比较](#mean-test)。
+
+下面说明严格反向不等式为何成立。令 $t=ps/N\le1/4$, $d_i=C_{i+1}-C_i$, $e_i=H_i^s-H_{i+1}^s-d_i$。[单格条件比例](Patterns/AxisFlowFractionDistance.lean)控制了[均值递推](Patterns/AxisFlowChanges.lean)中的误差。每一步中，前一项误差的符号都会翻转。取 $(1+xv)v=1$, $v>0$, $L=3pt+pt^2/v$，[归纳](Patterns/AxisFlowAlternating.lean)得到偶数 $i$ 有 $e_i\ge-L$，奇数 $i$ 有 $e_i\le L$。最后一步中，较小的单格比例抵消分母 $v$。[最后两槽](Patterns/AxisFlowOddAdvance.lean)的代价至多 $4pt/5$，[变阶](Patterns/AxisFlowTightVariance.lean)的代价至多 $3pt/8$，由 $47/40<3/2$ 得到[严格余量](Patterns/AxisFlowEnough.lean)。
+
+[`Patterns.Weighted.AxisFlow.valid_restricted`](Patterns/AxisFlowScreenRows.lean) 给出上述检验与[短串检验](#short-words)合用前后有效权重集的等式。[`Patterns.Weighted.AxisFlow.universal_restricted`](Patterns/AxisFlowScreenRows.lean) 将猜想等价地归结到缩小后的行族。实际得分仍然无上界。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

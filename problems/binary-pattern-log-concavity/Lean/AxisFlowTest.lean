@@ -230,3 +230,9 @@ example (h : Tight 55 278 z c) (ha : 0 < firstCoeff 55 279 z) (hl : LongWord c) 
     ∃ hz : 0 ≤ z,
       ¬EnoughMean (c.atWeight z hz).model c.p (usable c) (slotsAt c) (orderAt c) :=
   h.misses_mean (by decide) (by decide) ha.le hl
+
+example (hc : c.fits 55 278) (hl : LongWord c) (hv : z ∈ valid 55 278) :
+    reference 55 278 z < c.gap z :=
+  long_valid (by decide) (by decide) hc hc.1 hc.2 hl hv
+
+example : valid 1 1 = restrictedSet 1 1 := valid_restricted (by decide) (by decide)

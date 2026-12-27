@@ -406,6 +406,20 @@ Thus a **strict reverse inequality** would exclude this case. The reduction to t
 3. The [low reference test](Patterns/AxisFlowMeanTest.lean) and the [index bound](#actual-cap) imply $\mu_r\le8p/5$ for the unmarked model. Above $10^{28}$ this uses the density comparison. Below that threshold, a [power estimate](Patterns/AxisFlowRootPower.lean) suffices.
 4. At $u=p(1-\delta)$ the [comparison mass](Patterns/AxisFlowTangent.lean) is at least $(1-\delta\mu_r)A_r$ in the unmarked model. The [quadratic term](Patterns/AxisFlowQuadraticDebit.lean) in the cost of this shift yields the factor $N-3ps/2$. [Restoring the two orders](Patterns/AxisFlowMeanRows.lean) then gives the claimed [necessary inequality](Patterns/AxisFlowMeanContact.lean).
 
+<a name="long-exclusion"></a>
+
+## Long rows can be removed
+
+For **every** $P,K\ge1$, a center with $p\ge55$, $k\ge278$ and $N\ge(3r+4)p$ satisfies $G>D$ at every valid weight. In fact [`Patterns.Weighted.AxisFlow.long_screen`](Patterns/AxisFlowScreen.lean) only needs the first correction to be nonnegative, $z\ge0$ and, when $P\ge55$ and $K\ge278$, the following tests with $x=z/P^2$.
+$$
+ x<506 \quad\text{or}\quad (x>756,\ D<944/1000,\ x\ge10^{28}\Rightarrow D<1/5).
+$$
+If $K<278$, the [index bound](#actual-cap) alone excludes such a row. Otherwise a putative contact forces $p=P$ and $x>506$, so only the second branch needs the [mean comparison](#mean-test).
+
+Here is why the strict reverse inequality holds. Write $t=ps/N\le1/4$, $d_i=C_{i+1}-C_i$ and $e_i=H_i^s-H_{i+1}^s-d_i$. The [conditional proportion](Patterns/AxisFlowFractionDistance.lean) of singles controls the error in a [recursion for these means](Patterns/AxisFlowChanges.lean). The recursion reverses the sign of the preceding error. With $(1+xv)v=1$, $v>0$ and $L=3pt+pt^2/v$, [induction](Patterns/AxisFlowAlternating.lean) gives $e_i\ge-L$ for even $i$ and $e_i\le L$ for odd $i$. At the last step the small proportion of singles cancels the denominator $v$. The [last two slots](Patterns/AxisFlowOddAdvance.lean) cost at most $4pt/5$, the [change of order](Patterns/AxisFlowTightVariance.lean) costs at most $3pt/8$, and $47/40<3/2$ gives the [strict margin](Patterns/AxisFlowEnough.lean).
+
+[`Patterns.Weighted.AxisFlow.valid_restricted`](Patterns/AxisFlowScreenRows.lean) gives equality of the two sets of weights after these tests and the [short-row test](#short-words). [`Patterns.Weighted.AxisFlow.universal_restricted`](Patterns/AxisFlowScreenRows.lean) transfers the conjecture to this smaller family. It still includes unbounded scores.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

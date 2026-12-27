@@ -122,6 +122,7 @@ Run `lake build` in this directory. A Lean file with `import Patterns` can use a
 | [Partial recovery of the single-step weight](Axis.md#effective) | [`Patterns.Weighted.AxisFlow.effective_odd`](Patterns/AxisFlowEffective.lean) |
 | [Passing the first correction to the actual index](Axis.md#actual-cap) | [`Patterns.Weighted.AxisFlow.actual_cap`](Patterns/AxisFlowActualCap.lean) |
 | [The conditional mean comparison left at a long contact](Axis.md#mean-test) | [`Patterns.Weighted.AxisFlow.Tight.misses_mean`](Patterns/AxisFlowTightMean.lean) |
+| [Long rows excluded for all positive starting parameters](Axis.md#long-exclusion) | [`Patterns.Weighted.AxisFlow.long_valid`](Patterns/AxisFlowScreen.lean) · [`Patterns.Weighted.AxisFlow.universal_restricted`](Patterns/AxisFlowScreenRows.lean) |
 | [Compositions at fixed dimer counts](Axis.md#pieces) | [`Patterns.Weighted.AxisFlow.boxes_top`](Patterns/AxisFlowBoxes.lean) · [`Patterns.Weighted.AxisFlow.boxes_bottom`](Patterns/AxisFlowBoxes.lean) · [`Patterns.Weighted.AxisFlow.unchanged`](Patterns/AxisFlowTwoPieces.lean) |
 | [Moving one dimer from the upper neighbor](Axis.md#to-left) | [`Patterns.Weighted.AxisFlow.transfer`](Patterns/AxisFlowTransfer.lean) · [`Patterns.Weighted.AxisFlow.full_piece`](Patterns/AxisFlowFullCost.lean) |
 | [Moving one dimer from the lower neighbor](Axis.md#to-right) | [`Patterns.Weighted.AxisFlow.return_dimer`](Patterns/AxisFlowReturnDimer.lean) · [`Patterns.Weighted.AxisFlow.drop_dimer`](Patterns/AxisFlowDropDimer.lean) |
