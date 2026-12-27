@@ -11,6 +11,8 @@ length, so their tilted sums need no infinite series.
 noncomputable section
 namespace Patterns.Weighted.AxisPressure
 
+open Finset
+
 variable {Z : ℝ} (m : Model Z) {p n k : ℕ} {x t : ℝ}
 
 def mainRow (p n k : ℕ) := plain m p k n k

@@ -11,6 +11,8 @@ This keeps every coefficient of the recurrence nonnegative.
 noncomputable section
 namespace Patterns.Weighted.AxisPressure
 
+open Finset
+
 variable {Z : ℝ} (m : Model Z) {p n k : ℕ} {x t : ℝ}
 
 def earlier (p n : ℕ) : ℕ → ℝ

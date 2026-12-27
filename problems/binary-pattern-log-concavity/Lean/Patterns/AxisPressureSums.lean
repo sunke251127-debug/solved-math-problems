@@ -11,6 +11,8 @@ are needed for the sum identities.
 noncomputable section
 namespace Patterns.Weighted.AxisPressure
 
+open Finset
+
 variable {Z : ℝ} (m : Model Z) {p n k : ℕ} {x t : ℝ}
 
 def total (p : ℕ) (t : ℝ) (n : ℕ) :=

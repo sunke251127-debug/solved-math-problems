@@ -61,7 +61,6 @@ theorem loss_deriv (ht : 0 < t) (m : ℕ) :
     unfold response
     norm_num
     field_simp
-    <;> ring
   rw [he]
   apply ((hasDerivAt_id' t).fun_div (hd.fun_pow 2)
     (sq_pos_of_pos ho).ne').congr_of_eventuallyEq

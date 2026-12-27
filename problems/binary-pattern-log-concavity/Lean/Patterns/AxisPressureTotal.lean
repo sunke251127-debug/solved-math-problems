@@ -10,6 +10,8 @@ of p previous lengths and one auxiliary value.
 noncomputable section
 namespace Patterns.Weighted.AxisPressure
 
+open Finset
+
 variable {Z : ℝ} (m : Model Z) {p n k : ℕ} {x t : ℝ}
 
 theorem terms (p : ℕ) (t : ℝ) {N : ℕ} (h : n ≤ N) :

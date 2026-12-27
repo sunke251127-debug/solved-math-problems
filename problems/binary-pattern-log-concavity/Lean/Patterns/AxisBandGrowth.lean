@@ -29,7 +29,7 @@ theorem elastic_change (ht : 0 < t) (m : ℕ) :
       1 - elasticity m t - 2 * deriv (logSum m) t⁻¹ / t^2 by
     unfold elasticity
     field_simp
-    <;> ring]
+    ring]
   have he : 2 * deriv (logSum m) t⁻¹ / t^2 ≤ 0 :=
     div_nonpos_of_nonpos_of_nonneg (mul_nonpos_of_nonneg_of_nonpos (by norm_num) hn)
       (sq_nonneg t)

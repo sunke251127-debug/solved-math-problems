@@ -11,6 +11,8 @@ weight is positive.
 noncomputable section
 namespace Patterns.Weighted.AxisPressure
 
+open Finset
+
 variable {Z : ℝ} (m : Model Z) {p n k : ℕ} {x t : ℝ}
 
 def term (p : ℕ) (t : ℝ) (n k : ℕ) := mainRow m p n k * t^k
