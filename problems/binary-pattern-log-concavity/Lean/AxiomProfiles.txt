@@ -6158,7 +6158,6 @@ standard Patterns.Weighted.AxisPressure.trial_range
 standard Patterns.Weighted.AxisPressure.power_tangent
 standard Patterns.Weighted.AxisPressure.trial_step
 standard Patterns.Weighted.AxisPressure.trial_lower
-standard Patterns.Weighted.AxisPressure.so
 standard Patterns.Weighted.AxisPressure.trial_test
 standard Patterns.Weighted.AxisPressure.test_root
 standard Patterns.Weighted.AxisPressure.exact_share

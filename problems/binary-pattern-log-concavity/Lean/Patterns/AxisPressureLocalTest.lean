@@ -37,8 +37,7 @@ theorem front_test (hp : 1 ≤ P) (hk : 278 ≤ K) (hj : firstOddAtLeast K ≤ J
   · rw [div_lt_iff₀ (by positivity)]
     exact (hz.trans_lt hu).trans_le (mul_le_mul_of_nonneg_left
       (pow_le_pow_left₀ (Nat.cast_nonneg _) (by exact_mod_cast ht) 2) (by norm_num))
-  rw [hh.value]
-  exact high_value hp hk hz' hs'
+  exact (high_value hp hk hz' hs').trans_le h.2.2.1.2.2.ge
 
 theorem back_test (hp : 1 ≤ P) (hk : 278 ≤ K)
     (h : Point P K .right z c) (hv : b ∈ valid P K) (hb : 0 < b) (hz : b ≤ z)

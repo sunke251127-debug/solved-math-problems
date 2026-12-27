@@ -6,8 +6,8 @@ import Patterns.DensityRoot
 
 The score-weight condition z ≥ 2000 p² ensures that the
 monomer fraction reaches 7/8 before the trial radius. Clear
-the common factor x² before applying the intermediate value
-theorem so that zero is not a spurious root.
+the common factor x² to remove the spurious root at zero
+before applying the intermediate value theorem.
 -/
 
 noncomputable section

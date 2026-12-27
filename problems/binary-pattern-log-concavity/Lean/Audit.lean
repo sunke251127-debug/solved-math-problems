@@ -6167,7 +6167,6 @@ import Patterns
 #print axioms Patterns.Weighted.AxisPressure.power_tangent
 #print axioms Patterns.Weighted.AxisPressure.trial_step
 #print axioms Patterns.Weighted.AxisPressure.trial_lower
-#print axioms Patterns.Weighted.AxisPressure.so
 #print axioms Patterns.Weighted.AxisPressure.trial_test
 #print axioms Patterns.Weighted.AxisPressure.test_root
 #print axioms Patterns.Weighted.AxisPressure.exact_share
