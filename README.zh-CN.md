@@ -22,6 +22,8 @@ $n>0$ 时，Lean 已给出 [$J(4n+3)$ 的精确值](problems/hexagonal-forcing/f
 
 八阶[全部 2,101 类最小格数图](problems/hexagonal-forcing/notes/29-八阶全部最优形状的分类.md)的 [Lean 分类](problems/hexagonal-forcing/formal/Complete8.lean)给出 1,188 类枢纽型与 913 类三六端型。细分的六个组不随完美匹配的选择而改变。
 
+[六阶分类](problems/hexagonal-forcing/notes/30-六阶最优图的区域归约与分组.md)的 [Lean 归约](problems/hexagonal-forcing/formal/SixReduction.lean)验证 4,309 个最优代表两两不全等，且其中的 4,181 项覆盖一切多区域分解。
+
 [结论与反例](problems/hexagonal-forcing/RESULTS.md) · [论文 PDF](problems/hexagonal-forcing/output/pdf/六角系统中最大独立集强迫数的精确极值.pdf) · [Lean 主定理](problems/hexagonal-forcing/formal/Direct.lean) · [GitHub 验证](https://github.com/sunke251127-debug/solved-math-problems/actions/workflows/hexagonal-forcing.yml)
 
 ---

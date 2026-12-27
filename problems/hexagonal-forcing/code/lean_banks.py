@@ -1,4 +1,4 @@
-"""Check the k = 5 and 7 coordinate banks and the joint k = 8 bank in Lean.
+"""Check the k = 5, 7 banks, the single-region list at 6 and the joint list at 8.
 
 The compressed archives supply candidate cell sets, in the order given
 below. The Lean witness reconstructs each spectrum from the grid, verifies
@@ -15,9 +15,9 @@ from lean_spectra import HEADER, END, instance
 from lean57 import shelling
 
 STORE = FOLDER.parent/'data'/'optimal'
-GROUPS = {5: [('10',29),('5-6',59),('F-2-6',144)], 7: [('F-6-6',167)],
+GROUPS = {5: [('10',29),('5-6',59),('F-2-6',144)], 6: [('12',128)], 7: [('F-6-6',167)],
           8: [('F-6-8',1188),('6-6-6',913)]}
-CHUNK = {5: 10, 7: 8, 8: 5}
+CHUNK = {5: 10, 6: 8, 7: 8, 8: 5}
 
 @lru_cache(None)
 def joint_candidates(k):
@@ -165,7 +165,10 @@ theorem verified{k}_{i} : Entry.Valid item{k}_{i} {k} :=
 def check(k,records):
     with gzip.open(STORE/f'spectra{k}.csv.gz','rt',encoding='utf-8') as f:
         ref={(r['file'],int(r['row'])):r for r in csv.DictReader(f)}
-    if k==8:
+    if k==6:
+        assert len(records)==128 and len(ref)==4309
+        assert {name for name,_,_ in records}=={'k6_12.txt.gz'}
+    elif k==8:
         assert {(name,j) for name,j,poly in records}==joint_candidates(k)
         assert len(records)==80
     else:
@@ -178,7 +181,7 @@ def check(k,records):
 def run():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--write',action='store_true')
-    parser.add_argument('--k',type=int,choices=[5,7,8],nargs='+',default=[5,7,8])
+    parser.add_argument('--k',type=int,choices=[5,6,7,8],nargs='+',default=[5,6,7,8])
     args=parser.parse_args()
     for k in args.k:
         sources,n=generate(k)

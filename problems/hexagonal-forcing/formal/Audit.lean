@@ -16,6 +16,7 @@ import MeanOrder
 import Pair17
 import ShapeNumber
 import SharpFibre
+import SixReduction
 import SplitSmall
 import TightWidth
 import TinyT
@@ -1090,3 +1091,66 @@ import TinyT
 #print axioms Hex.Honey.World.oct_hub_iff
 #print axioms Hex.Honey.Grow.nodup_sides
 #print axioms Hex.Honey.Grow.sparse_keys
+#print axioms Hex.Honey.BaseCost.join
+#print axioms Hex.Honey.QuotientData.CenterTable.base_cost
+#print axioms Hex.Honey.Grow.next_of_check
+#print axioms Hex.Honey.Grow.moves_all
+#print axioms Hex.Honey.Grow.loose1
+#print axioms Hex.Honey.Grow.loose_next
+#print axioms Hex.Honey.Grow.LooseLevel.list
+#print axioms Hex.Honey.Grow.loose6
+#print axioms Hex.Honey.Grow.nearAll4
+#print axioms Hex.Honey.Grow.nearAll7
+#print axioms Hex.Honey.Grow.bank6_ok
+#print axioms Hex.Honey.Grow.Witnesses.sound
+#print axioms Hex.Honey.Grow.SoloStock.valid
+#print axioms Hex.Honey.Grow.half_cover
+#print axioms Hex.Honey.Grow.JoinsAt.by_half
+#print axioms Hex.Honey.Grow.pair_sound
+#print axioms Hex.Honey.Grow.add4_checked
+#print axioms Hex.Honey.Grow.sixMiddle_valid
+#print axioms Hex.Honey.Grow.sixShort_valid
+#print axioms Hex.Honey.Grow.sixHub_valid
+#print axioms Hex.Honey.Grow.sixThree_valid
+#print axioms Hex.Honey.Grow.sixTwo_valid
+#print axioms Hex.Honey.Grow.sixMulti_valid
+#print axioms Hex.Honey.Grow.sixAll_valid
+#print axioms Hex.Honey.Grow.six_labels
+#print axioms Hex.Honey.Grow.six_counts
+#print axioms Hex.Honey.Grow.six_sizes
+#print axioms Hex.Honey.Grow.six_length
+#print axioms Hex.Honey.Grow.six_different
+#print axioms Hex.Honey.Grow.IdentifiesList.lower
+#print axioms Hex.Honey.Grow.six_lower
+#print axioms Hex.Honey.Grow.six_label_unique
+#print axioms Hex.Honey.Grow.SixLabel.in_multi
+#print axioms Hex.Honey.Grow.SixLabel.in_all
+#print axioms Hex.Honey.Grow.six_reduction
+#print axioms Hex.Honey.World.pair_from_tags
+#print axioms Hex.Honey.World.hub_from_tags
+#print axioms Hex.Honey.World.six_profiles
+#print axioms Hex.Honey.World.more_sizes
+#print axioms Hex.Honey.World.distinct_hub
+#print axioms Hex.Honey.World.short_leaf
+#print axioms Hex.Honey.World.zero_opposite
+#print axioms Hex.Honey.World.short_middle
+#print axioms Hex.Honey.World.loose_leaf
+#print axioms Hex.Honey.World.four_branch
+#print axioms Hex.Honey.World.small_gap
+#print axioms Hex.Honey.World.join_whole
+#print axioms Hex.Honey.World.short_fork
+#print axioms Hex.Honey.World.ordered_middle
+#print axioms Hex.Honey.World.twin_marks
+#print axioms Hex.Honey.World.twin_fork
+#print axioms Hex.Honey.World.choose_head
+#print axioms Hex.Honey.World.pair_whole
+#print axioms Hex.Honey.World.seven_branch
+#print axioms Hex.Honey.World.pair_58
+#print axioms Hex.Honey.World.pair_76
+#print axioms Hex.Honey.World.fork_28
+#print axioms Hex.Honey.World.fork_46
+#print axioms Hex.Honey.World.directed_six
+#print axioms Hex.Honey.World.short_kind
+#print axioms Hex.Honey.World.six_kind
+#print axioms Hex.Honey.World.six_multi_kind
+#print axioms Hex.Honey.World.six_multi

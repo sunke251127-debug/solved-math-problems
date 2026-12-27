@@ -163,6 +163,11 @@ def board(name,j,c,s,X,k):
     W='add6' if k==6 else 'addP8'
     L=sets()[k]
     used=sorted(set(i for b in ('BC' if k==6 else 'A') for i in usable_ids(Hub,Posts[b],L)))
+    emit_board(name,H,c,s,X,k,W,L,'HubShapes' if j<0 else 'Mid3'+stem(j),
+               lambda i: f'Arms{k}G{used.index(i)//(6 if k==6 else 4)}')
+
+
+def emit_board(name,H,c,s,X,k,W,L,body,maker):
     rem=[p for p in c if p not in port(*s)]
     marks=[]
     ids={}
@@ -175,8 +180,8 @@ def board(name,j,c,s,X,k):
             tag=f'.save {r}'
         marks.append(tag)
     assert len(ids)==len(X)
-    imports=sorted(set(f'Arms{k}G{used.index(i)//(6 if k==6 else 4)}' for i in ids.values()))
-    out=header('PanelFit','HubShapes' if j<0 else 'Mid3'+stem(j),*imports)
+    imports=sorted(set(maker(i) for i in ids.values()))
+    out=header('PanelFit',body,*imports)
     out += [f'namespace {name}',f'def site : Seat := {seat(s)}',f'def panes : List Panel := [']
     out += ['  '+',\n  '.join('⟨'+points(x)+f',{i},{mask(x)},{mask(closed(x))}⟩' for i,x in enumerate(X))+']','']
     out += [f'def trace : List Mark := {arr(marks)}','',
@@ -294,6 +299,10 @@ def moments(f,index,table):
         assert rep==canon(z)
         table.append(f'{num},{u},{v},{file},{r},{key}')
         keys.append(key)
+    emit_keys(name,mod,str(num),keys,8)
+
+
+def emit_keys(name,mod,num,keys,k):
     parts=(len(keys)+89)//90 if len(keys)>170 else 1
     names=[f'Bits{num}G{z}' for z in range(parts)] if parts>1 else []
     out=header(mod,'KeyChunks',*names)
@@ -311,7 +320,7 @@ def moments(f,index,table):
         if names:
             end_file(names[z],slab+['end '+name,''])
     out+=[f'def keys := '+' ++ '.join(chunks),'',
-          'theorem test : IdentifiesList family keys 8 := by',
+          f'theorem test : IdentifiesList family keys {k} := by',
           '  apply valid.identify','  unfold keys',
           '  exact '+ 'KeyChunks.done ('+'KeyChunks.next ('*(len(chunks)-1)+
           'KeyChunks.first segment0_eq'+''.join(') '+s+'_eq' for s in chunks[1:])+') (by decide +kernel)',

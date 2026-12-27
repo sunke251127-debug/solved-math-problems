@@ -22,6 +22,8 @@ For $n>0$, the [secondary minimum at $k=4n+3$](problems/hexagonal-forcing/formal
 
 Lean also proves that [all 2,101 shapes minimizing area at $k=8$](problems/hexagonal-forcing/notes/29-八阶全部最优形状的分类.md) split into [six matching-independent classes](problems/hexagonal-forcing/formal/Complete8.lean). Of these shapes, 1,188 have a hub and 913 have three six-terminal regions.
 
+At $k=6$, [Lean verifies at least 4,309 distinct optimal shapes](problems/hexagonal-forcing/formal/SixReduction.lean). A [list of 4,181](problems/hexagonal-forcing/notes/30-六阶最优图的区域归约与分组.md) covers all decompositions with more than one region.
+
 [Proof guide and example](problems/hexagonal-forcing/README.md) · [Paper, Chinese PDF](problems/hexagonal-forcing/output/pdf/六角系统中最大独立集强迫数的精确极值.pdf) · [Lean theorem](problems/hexagonal-forcing/formal/Direct.lean) · [GitHub checks](https://github.com/sunke251127-debug/solved-math-problems/actions/workflows/hexagonal-forcing.yml)
 
 ---

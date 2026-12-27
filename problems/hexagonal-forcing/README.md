@@ -60,6 +60,8 @@ At $k=8$ the [80 joint optima](formal/CompleteJoint8.lean) admit [two complete p
 
 [All 2,101 optimal shapes at order eight](notes/29-八阶全部最优形状的分类.md) now have a [Lean classification](formal/Complete8.lean). Exactly 1,188 use a hub and 913 have three six-terminal regions. The six geometric types are independent of the choice of perfect matching. The [assembly index](data/assembly8.csv) links every attachment to the coordinates.
 
+At $k=6$ there are [at least 4,309 classes](formal/SixReduction.lean). The [order-six profiles and attachments](notes/30-六阶最优图的区域归约与分组.md) cover every decomposition with multiple regions in a list of 4,181. The remaining 128 candidates have individual optimality certificates. The only remaining obligation in this reduction is to cover the single-region case.
+
 ## Outer area and treewidth
 
 At least $H(k)$ hexagons touch the exterior. If exactly $H(k)$ do, then [the possible numbers of interior hexagons](formal/OuterExact.lean) are all integers from zero through
@@ -74,7 +76,7 @@ Even without a perfect matching, [the treewidth is at most $3+c$](formal/Cluster
 
 ## Verification
 
-- [`Hex.Honey.answer`](formal/Direct.lean) starts from finite cell sets and maximum independent sets. [`main_result`](formal/Exact.lean) and [`limit`](formal/Asymptotic.lean) give the period and limit. [Run the 1145-module Lean check and fresh kernel replay](formal/README.md).
+- [`Hex.Honey.answer`](formal/Direct.lean) starts from finite cell sets and maximum independent sets. [`main_result`](formal/Exact.lean) and [`limit`](formal/Asymptotic.lean) give the period and limit. [Run the 1584-module Lean check and fresh kernel replay](formal/README.md).
 - With Python 3.10+ and the standard library, `python3 code/chain.py 7 --spectrum` reconstructs the example and its histogram. [The direct vertex-level checker](code/independent.py) also verifies it without contracting matching edges.
 - [A memoized algorithm](code/frontier.py) computes the full forcing histogram from coordinates. Try `python3 code/frontier.py --chain 100` or `python3 code/frontier.py --offset 10 8`. [Lean verifies the recurrence](formal/FrontRecur.lean) and [checks finite certificates from coordinates](formal/SpectrumCheck.lean). The [Python and C++ comparisons](notes/16-强迫谱的状态压缩算法.md) provide additional tests.
 - The complete catalogue through $k=12$ contains 3,127,437 optimal shapes up to translation, rotation and reflection. For $5\le k\le12$ its completeness uses structural reductions and finite computations. [Scope and method](notes/12-最优形状的树上分类.md) · [Offline viewer, download the raw HTML](图册.html) · [Reproduction commands](RESULTS.md)

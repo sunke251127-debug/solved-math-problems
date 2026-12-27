@@ -49,6 +49,11 @@ jobs:
           python3 -S code/lean_assembly.py
           python3 -S code/lean_catalogue8.py
           python3 -S code/lean_coverage8.py
+          python3 -S code/lean_six_tips.py
+          python3 -S code/lean_six_cores.py
+          python3 -S code/lean_six_frames.py
+          python3 -S code/lean_six_groups.py
+          python3 -S code/lean_six_pairs.py
           python3 code/lean_strings.py --search
           python3 code/check_strings.py
           python3 code/lean_transfer.py
