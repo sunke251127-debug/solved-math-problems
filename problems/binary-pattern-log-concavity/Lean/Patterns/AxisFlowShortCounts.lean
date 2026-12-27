@@ -33,8 +33,8 @@ theorem bounds_at (ht : 2 ≤ t) (hp : t ≤ c.p) (hk : 2 ≤ c.k)
     rw [sub_le_iff_le_add]
     exact_mod_cast (show 2*c.k ≤ (i+degreeShift c)+(i+rowShift c)+2 by omega)
   rw [← literal c hz i ((i+rowShift c)/2) le_rfl]
-  exact ⟨series_lower (boundary_le c) (by omega) hm hx hu hz hu' c.p,
-    series_upper (boundary_le c) (by omega) hm (by omega) ht hp hx hu hz hl hu' ha⟩
+  exact ⟨series_lower (Space.boundary_le c) (by omega) hm hx hu hz hu' c.p,
+    series_upper (Space.boundary_le c) (by omega) hm (by omega) ht hp hx hu hz hl hu' ha⟩
 
 theorem neighbors_degree (c : Center) :
     2*c.k-2 ≤ degreeAt c (c.k-1) ∧ degreeAt c (c.k-1)+1 ≤ 2*c.k ∧

@@ -584,6 +584,26 @@ $$
 $$
 This is a [lower bound](Patterns/AxisFlowArcBounds.lean) for $w\ge0$ and an upper bound for $w\le0$. Only the product comparison $Q_{k-1}Q_{k+1}\le Q_k^2$ is needed. [`Patterns.Weighted.AxisFlow.arc_witness`](Patterns/AxisFlowArcWitness.lean) applies the bounds at $P\ge55$, $K\ge278$. Numerical enclosures strong enough to exclude both kinds of contact are still needed.
 
+<a name="saddle"></a>
+
+## Which circle needs to be checked?
+
+Write $N=n-\epsilon$ for the usable length and $r$ for the number of slots. If all three scores occur, $p\ge3$ and $z>0$, [the radius](Patterns/AxisFlowSaddleWord.lean) is the unique $0<x<1$ such that
+$$
+ r\,x\partial_x\log B(x,z)=N+1,\qquad
+ B(x,z)=\frac{x}{1-x}\frac{S+\sqrt{S^2+4zx^p}}2,\qquad
+ S=\sum_{i=1}^p x^i.
+$$
+The speed increases strictly by positivity of the variance. Put $e=S/\sqrt{S^2+4zx^p}$ and $d=p/2-xS'/S$. If $p\ge55$, $k\ge2$ and $4N<3rp$, then [the displacement difference](Patterns/AxisFlowSaddleLoss.lean) satisfies $d\ge3p/25$.
+
+Use the operator $z\partial_z-(2d)^{-1}x\partial_x$ with its coefficient frozen at the chosen radius. It [preserves the monomer fraction to first order](Patterns/AxisFlowSaddleShare.lean). Call its value on $\log B$ at radius $y$ the rate $L(y)$, and write $\beta=-xL'(x)>0$. After subtracting $rL(x)$ from $rL(y)$, add either $r\beta(y/x-1)$ or $-r\beta(x/y-1)$. [Both expressions](Patterns/AxisFlowSaddleAdjust.lean) vanish at $y=x$ together with their first derivatives. The two corrections come from the previous and next integer lengths.
+
+For $P\ge55$, $K\ge278$, a third component would force [one of two numerical inequalities](Patterns/AxisFlowSaddleWitness.lean) at this radius. The test uses the actual parameters only. The candidate also satisfies
+$$
+ (k+2)^{10}x^p>1,\qquad -p\log x<10\log(k+2).
+$$
+[The proof](Patterns/AxisFlowSaddleLimit.lean) compares the ordinary steps with the dimer mass. A smaller radius would give $n(1-x)\le2k+3$. The binomial comparison with density $(1-x)(1-x/5)$ would then give $G>1$. The two numerical inequalities still need to be excluded.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

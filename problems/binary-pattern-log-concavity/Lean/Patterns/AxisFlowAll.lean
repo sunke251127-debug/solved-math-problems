@@ -1,6 +1,7 @@
-import Patterns.AxisFlowArcWitness
 import Patterns.AxisFlowOnlyShortRows
 import Patterns.AxisFlowRegularFloor
+import Patterns.AxisFlowSaddleLimit
+import Patterns.AxisFlowSaddleWitness
 import Patterns.AxisFlowShort
 import Patterns.AxisFlowStairShort
 

@@ -584,6 +584,26 @@ $$
 $$
 在 $w\ge0$ 时它是[下界](Patterns/AxisFlowArcBounds.lean)，在 $w\le0$ 时是上界。只需用到乘积比较 $Q_{k-1}Q_{k+1}\le Q_k^2$。[`Patterns.Weighted.AxisFlow.arc_witness`](Patterns/AxisFlowArcWitness.lean) 用于 $P\ge55$、$K\ge278$。排除两类接触仍需给出足够强的积分数值界。
 
+<a name="saddle"></a>
+
+## 要检查哪一个圆周？
+
+记可用长度 $N=n-\epsilon$，槽数为 $r$。若三个相邻得分均出现，$p\ge3$ 且 $z>0$，则[半径](Patterns/AxisFlowSaddleWord.lean)是下式在 $0<x<1$ 的唯一解，
+$$
+ r\,x\partial_x\log B(x,z)=N+1,\qquad
+ B(x,z)=\frac{x}{1-x}\frac{S+\sqrt{S^2+4zx^p}}2,\qquad
+ S=\sum_{i=1}^p x^i.
+$$
+方差为正保证速度严格递增。令 $e=S/\sqrt{S^2+4zx^p}$，$d=p/2-xS'/S$。若 $p\ge55$、$k\ge2$ 且 $4N<3rp$，则[位移差](Patterns/AxisFlowSaddleLoss.lean)满足 $d\ge3p/25$。
+
+将算子 $z\partial_z-(2d)^{-1}x\partial_x$ 的系数固定在所选半径，它使[单格比例的一阶变化为零](Patterns/AxisFlowSaddleShare.lean)。记该算子作用于 $\log B$ 在半径 $y$ 处的值为 $L(y)$，并记 $\beta=-xL'(x)>0$。从 $rL(y)$ 减去 $rL(x)$ 后，分别加上 $r\beta(y/x-1)$ 或 $-r\beta(x/y-1)$。[两个表达式](Patterns/AxisFlowSaddleAdjust.lean)在 $y=x$ 处的值和一阶导数均为零。两种修正分别来自前后相邻的整数串长。
+
+若 $P\ge55$、$K\ge278$，出现第三段必然在此半径上满足[两种数值不等式之一](Patterns/AxisFlowSaddleWitness.lean)。检验只涉及实际参数。候选还满足
+$$
+ (k+2)^{10}x^p>1,\qquad -p\log x<10\log(k+2).
+$$
+[证明](Patterns/AxisFlowSaddleLimit.lean)比较普通步与双格项的权重。若半径过小，则 $n(1-x)\le2k+3$。取密度 $(1-x)(1-x/5)$ 作二项式比较就会得到 $G>1$。仍需排除上述两种数值不等式。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

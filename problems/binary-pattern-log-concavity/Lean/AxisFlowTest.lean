@@ -344,3 +344,12 @@ example {P K : ℕ} {d : LocalAxis.Side} (h : AxisBand.Point P K d z c)
     arcScore c.k x (A.basic c z x) = c.gap z ∧ A.bound c z x ≤ B.bound c z x :=
   ⟨A.gap hz.le h.rows.2.1 hx,
     (A.bound_lower h hk hz hx ha).trans (B.bound_upper h hk hz hx hb)⟩
+
+example {x : ℝ} (h : SaddlePoint c z x) (d : ArcSide) :
+    h.leadingRate d x = 0 ∧ HasDerivAt (h.leadingRate d) 0 x := h.cancel d
+
+example {P K : ℕ} (hp : 55 ≤ P) (hk : 278 ≤ K) (hn : ¬AtMostTwo (valid P K)) :
+    ∃ a : Center, a.fits P K ∧ ∃ u y, ∃ H : SaddlePoint a u y,
+      H.exception ∧ -(a.p:ℝ)*Real.log y < 10*Real.log ((a.k:ℝ)+2) := by
+  obtain ⟨a,ha,u,y,H,hr,he⟩ := saddle_wide hp hk hn
+  exact ⟨a,ha,u,y,H,he,H.tilt hr⟩
