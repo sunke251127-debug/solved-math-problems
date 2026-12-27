@@ -20,6 +20,8 @@ $$
 
 $n>0$ 时，Lean 已给出 [$J(4n+3)$ 的精确值](problems/hexagonal-forcing/formal/JointRegular.lean)和[联合取等的路径判据](problems/hexagonal-forcing/formal/MinimumPath.lean)。51 阶有至少 **4,353,556,544** 类同谱图同时达到两项最小值。这一余类的[全部联合最优图同谱](problems/hexagonal-forcing/formal/AllJoint.lean)已由 Lean 验证。[两阶矩分类](problems/hexagonal-forcing/notes/25-联合最优谱的两阶矩分类.md)使用独立的计算机辅助证明覆盖所有余类。 [四的倍数阶](problems/hexagonal-forcing/notes/26-一个余量的形状分类与次级极值.md)也已有 [Lean 充要判据](problems/hexagonal-forcing/formal/ExtraPath.lean)，$n>0$ 时 $J(4n+4)=2J(4n+3)$。 [一个系数恢复八端区的位置](problems/hexagonal-forcing/notes/27-位置分类与共同交点.md)，联合最优谱恰有 $1+\lfloor n/2\rfloor$ 种，异谱对还有同一个无理交点。 八阶[80 类联合最优形状的几何参数](problems/hexagonal-forcing/notes/28-八阶联合最优形状的完整分类.md)已由 [Lean 证明完备且唯一](problems/hexagonal-forcing/formal/CompleteJoint8.lean)。
 
+八阶[全部 2,101 类最小格数图](problems/hexagonal-forcing/notes/29-八阶全部最优形状的分类.md)的 [Lean 分类](problems/hexagonal-forcing/formal/Complete8.lean)给出 1,188 类枢纽型与 913 类三六端型。细分的六个组不随完美匹配的选择而改变。
+
 [结论与反例](problems/hexagonal-forcing/RESULTS.md) · [论文 PDF](problems/hexagonal-forcing/output/pdf/六角系统中最大独立集强迫数的精确极值.pdf) · [Lean 主定理](problems/hexagonal-forcing/formal/Direct.lean) · [GitHub 验证](https://github.com/sunke251127-debug/solved-math-problems/actions/workflows/hexagonal-forcing.yml)
 
 ---
