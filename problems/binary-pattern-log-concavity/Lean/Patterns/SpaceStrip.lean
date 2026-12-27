@@ -72,7 +72,7 @@ theorem restrict (hp : 3 ≤ c.p) (hn : c.n < Ratio.needed c)
   obtain ⟨h₂,h₃⟩ := hl.room hp'
   have h₄ := (hu.room hp').2
   obtain ⟨S,he⟩ := Nat.exists_eq_add_of_le h₁
-  have hs : S ≤ c.p-2 := by omega
+  have hs : S ≤ c.p-2 := by split at ht <;> omega
   have hq : 2*m+3 ≤ c.k+rowShift c → S < c.p-2 := by
     intro hi
     rw [if_neg (by omega)] at ht

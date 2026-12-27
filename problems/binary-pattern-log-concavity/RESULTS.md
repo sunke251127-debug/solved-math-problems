@@ -33,15 +33,23 @@ $$
 
 ### 双区间与临界根
 
+[恢复点与有限表](#return-test) · [低得分](#low-scores) · [模式长度界](#pattern-bounds) · [大权重与六组例外](#permanent) · [最优串长与取等](#all-contacts) · [高得分与临界根](#high-scores)
+
 **[全参数双区间定理](two-run/critical-function/25-axis.md)**　对任意正整数 $P,K$，四方向全部合法整数参数和串长下，$\Gamma_{P,K}(z)=D_K(z/P^2)$ 的成立集至多由两个闭区间组成，计入孤立点和射线。两段可达。证明把较小起点的约束写成一个闭初段与实际 $p\ge55$ 子族成立集的交。最后的 $p=4$ 短串分别用[双格数递推](two-run/critical-function/25-edge.md)和[半圆积分](two-run/critical-function/25-four.md)处理。无穷次最优值切换恰在有限长串根 $W$ 属于成立集且没有有限中心在该处严格下穿时发生。全参数结论仍依赖解析证明和区间证书。见[Lean 已验证的范围](Lean/Axis.zh-CN.md)。
 
 **从原始计数到双区间归约。** [`Patterns.Weighted.Axis.valid_iff`](Lean/Patterns/AxisWords.lean)与[`Patterns.Weighted.Axis.valid_closed`](Lean/Patterns/AxisClosed.lean)证明逐一比较有限中心的等价性和成立集的闭性。[`Patterns.Weighted.Axis.endpoint`](Lean/Patterns/AxisFailure.lean)证明当首个保留奇数列 $j>P$ 时，所有超过长串根的权重均失效。对剩余 $2\le P\le24$，[`Patterns.Weighted.Axis.Contacts.factor`](Lean/Patterns/AxisRecovery.lean)和[`Patterns.Weighted.Axis.Contacts.two_intervals`](Lean/Patterns/AxisRecovery.lean)在[三组明确的外部输入](Lean/Axis.zh-CN.md#reduction)下给出交集公式和区间数上界。
 
 <a name="return-test"></a>
 
+#### 恢复点与有限检验
+
 **[只数恢复点](Lean/LocalAxis.zh-CN.md)。** [`Patterns.Weighted.LocalAxis.returns_iff`](Lean/Patterns/LocalShape.lean)把双区间判据化为至多一个恢复点，孤立点计入。[`Patterns.Weighted.LocalAxis.compact_iff`](Lean/Patterns/LocalCompact.lean)证明每个紧集都有统一的串长检验表，当且仅当每个有效点两侧在一阶许可范围内的失效若任意靠近，就能由有界的模式参数与得分反复见证。此处没有假定二阶项非零。若 $j>P$，可取同一张表覆盖全轴。
 
 **[两张表，无须预先知道截断](Lean/FiniteAxis.zh-CN.md)。** 把串长不超过 $M$ 的严格失效与串长不超过 $N$ 的全部通过交替排列。全参数双区间命题等价于对每个 $M$ 都有同一个 $N\ge M$，使所有参数在 $[0,M]$ 上都没有这样的四点。[`Patterns.Weighted.FiniteAxis.universal_counts`](Lean/Patterns/FiniteAxisUniversal.lean) 给出有限参数范围与计数检验。[`Patterns.Weighted.FiniteAxis.positions`](Lean/Patterns/FiniteAxisPositions.lean) 证明固定短串上界后，标记与有短串见证的真实恢复点最终按序一一对应，位置从左侧逼近。[独立程序](two-run/critical-function/universal_tables.py)已核对 $M=N=150$。无界量词仍须单独证明。
+
+<a name="low-scores"></a>
+
+#### 低得分与最短失效串
 
 **[最低得分与下确界](Lean/LowScores.zh-CN.md)。** 任意 $P,K\ge1$ 和 $z\ge0$，四个方向的所有有限正中心若得分为 [1](Lean/Patterns/SingleScoreStrict.lean) 或 [2](Lean/Patterns/ScoreTwoStrict.lean)，都有 $G>D(P,z,K)$。因此保留原参照，搜索只需从 $L=\max\{3,K\}$ 开始。[`Patterns.Weighted.ScoreTwo.lower_iff`](Lean/Patterns/ScoreTwoBounds.lean) 无须假设下界。若下确界为实数，[`Patterns.Weighted.ScoreTwo.infimum`](Lean/Patterns/ScoreTwoBounds.lean) 给出 $\Gamma_{P,K}=\min(D(P,z,K),\Gamma_{P,L})$，特别地 $\Gamma_{P,2}=\min(3/4,\Gamma_{P,3})$。当 $P=1$ 时，[`Patterns.Weighted.ScoreTwo.shortest_equal`](Lean/Patterns/ScoreTwoCutoffs.lean) 与 [`Patterns.Weighted.ScoreTwo.shortest_optimizer`](Lean/Patterns/ScoreTwoOptimal.lean) 证明截断 2 和 3 的有效集与有限最优中心完全相同，连[最短失效见证](Lean/Patterns/ScoreTwoOptimal.lean)也相同。以上已在 Lean 内完成。
 
@@ -53,6 +61,10 @@ $$
 
 **[给定表的有限检验](Lean/LocalAxis.zh-CN.md#probe)。** 设串长界为 $N$。四个方向各自只取一种拆分，至多有 $8N^3$ 项比较。[`Patterns.Weighted.LocalAxis.cuts_count`](Lean/Patterns/LocalCount.lean)把候选接触权重限制在 $24N^3(2N+1)$ 个以内。[`Patterns.Weighted.LocalAxis.Table.full_test`](Lean/Patterns/LocalFinite.lean)仅检查每个候选权重和它左侧的一个有理数。[短模式的另一种归约](Lean/LocalAxis.zh-CN.md#transfer)在 $1\le P\le55$ 时只用有效点处的接触符号、局部高得分估计和长模式子族的形状。
 
+<a name="pattern-bounds"></a>
+
+#### 全轴上的模式长度界与有限表
+
 **[模式有多长就够了](Lean/LongPattern.zh-CN.md)。** $p\ge5,\ 32(k+3)^2z\le p$ 时，四方向所有正支撑串长都满足 $G\ge D+1/(3n)$。证明比较加权行与零权重行，包含邻项为零的情形。[`Patterns.Weighted.LongPattern.third`](Lean/Patterns/LongPatternReference.lean) 与 [`Patterns.Weighted.LongPattern.below`](Lean/Patterns/LongPatternBound.lean) 给出 $k\le J,\ 0\le z\le U$ 时所有失效和取等位置都满足 $p<\max\{5,\lceil32(J+3)^2U\rceil\}$。
 
 **[非负权重全轴共用的模式界](Lean/Uniform.zh-CN.md)。** 固定 $K\le k\le J$，写 $M=J+3$、$L=\lfloor K/2\rfloor$。当 $p\ge\max\{104M^3P,32M^2L(L+1)P^2\}$ 时，[`Patterns.Weighted.Uniform.third`](Lean/Patterns/UniformCutoff.lean) 给出对全部 $z\ge0$ 的有限串余量 $G\ge D+1/(3n)$。关键是[两端计数乘积的线性误差](Lean/Uniform.zh-CN.md#product)。若 $J$ 包含首个保留的奇数得分，[`Patterns.Weighted.Uniform.search`](Lean/Patterns/UniformSearch.lean) 给出同一批列上的有限选点，[并列数上界](Lean/Patterns/UniformCount.lean)也与权重无关。串长可随权重改变。[得分无界的配对证明](two-run/critical-function/07-search-transport.md)另用外部估计和证书。
@@ -61,15 +73,27 @@ $$
 
 **[当权重趋于无穷](Lean/Ray.zh-CN.md)。** 在同一得分范围内，[`Patterns.Weighted.Ray.eventual_law`](Lean/Patterns/RayChoice.lean) 证明 $\Gamma_J$ 最终由同一个有理系数分式给出，分子和分母次数均至多 $J+1$。[`Patterns.Weighted.Ray.eventual_winners`](Lean/Patterns/RayWinners.lean) 还给出固定的有限最优中心集合，允许为空。证明同时处理 $1/z$ 和 $1/n$，包括[一次项为零时的二次项](Lean/Ray.zh-CN.md#corner)。全轴上用有限多个实系数有理函数表示最优值，等价于[一张固定表给出最优值](Lean/Patterns/RayGlobal.lean)。
 
+<a name="permanent"></a>
+
+#### 大权重下的恢复与六组例外
+
 **[全得分有效集无界的必要条件](Lean/Slope.zh-CN.md)。** [`Patterns.Weighted.Slope.necessary`](Lean/Patterns/SlopeExceptions.lean) 给出 $j\le P$，且 $(P,K)$ 须排除 $(5,4),(5,5),(6,4),(6,5),(7,4),(7,6)$。否则[一个固定中心](Lean/Patterns/SlopeExceptions.lean)在所有充分大权重处都失效，得分至多为 $j$。六组例外有[宽度 $10^{-12}$ 的代数交点区间](Lean/Slope.zh-CN.md#six)，给出全局上界。[充分性和完整最终公式](two-run/critical-function/03-last.md)仍用解析归约和整数证书。
 
 **[每个有界得分范围最终恢复的充要条件](Lean/Recovery.zh-CN.md)。** 保留 $K\le k\le J$ 且 $j\le J$ 时，上述必要条件同时充分，判据与 $J$ 无关。[`Patterns.Weighted.Recovery.recovery_iff`](Lean/Patterns/RecoveryClassification.lean) 和 [`Patterns.Weighted.Recovery.strict`](Lean/Patterns/RecoveryClassification.lean) 覆盖全部模式拆分和串长。条件满足时，所有有限正支撑中心最终同时严格高于参照。否则同一个固定中心足以永久压低参照。[`Patterns.Weighted.Recovery.closed_form`](Lean/Patterns/RecoveryDecision.lean) 将有限搜索化为两个参数的判断。
 
 **[哪些固定中心能一直失效？](Lean/Permanent.zh-CN.md#list)** 若 $j\le P$，由 [`Patterns.Weighted.Permanent.frequent_iff`](Lean/Patterns/PermanentClassification.lean) 及 [`Patterns.Weighted.Permanent.crossing_iff`](Lean/Patterns/PermanentClassification.lean)，在任意大的权重处失效等价于入选表格，也等价于从唯一的代数交点之后一直失效。所有入选者都有 $p=P,\ n=2k+\rho+d+P-3$。每个方向与得分只剩一个串长，拆分不限。得分至多 $14$、串长至多 $30$，方向 III 的[同一个例子](Lean/Patterns/PermanentSharp.lean)同时达到两界。对每个固定的 $J\ge14$，全部失效中心最终恰好是同一张表。由 [`Patterns.Weighted.Permanent.fourteen`](Lean/Patterns/PermanentTransfer.lean)，若某一得分上界以上最终一致严格通过，则上界可取 $14$。
 
+**[六组例外的最早交点与最终最优得分](Lean/Champion.zh-CN.md)。** 只看长期失效的固定中心，方向 III 最先过线。$P=5$ 时取第 5 分，$P=6,7$ 时取第 $K$ 分。[`Patterns.Weighted.Champion.Root.reduce`](Lean/Patterns/ChampionFirst.lean) 将这整批中心换成一个闭区间约束，仍要检查其他中心。对 $z\ge200$，名单内的[全部最优者](Lean/Patterns/ChampionMinimum.lean)都在方向 III。$P=5$ 时得分依次从 5 换到 6 再到 7，切换权重为 $239239/431$ 和 $355628/53$，在切换点并列。$P=6,7$ 时一直取 $K$。
+
+对每个固定的 $J\ge j$，在 $K\le k\le J$ 的**全部**正支撑中心上，[`Patterns.Weighted.Champion.formula`](Lean/Patterns/ChampionBand.lean) 和 [`Patterns.Weighted.Champion.winners`](Lean/Patterns/ChampionBand.lean) 给出最终的直线和所有最优中心。均为方向 III、$p=P,\ n=2k+P-3$。$P=5$ 时 $k=\min(J,7)$，其余取 $k=K$。去掉得分上界所需的[附加假设](Lean/Patterns/ChampionGlobal.lean)只要求某个统一权重后 $k>14$ 时 $G\ge D$。
+
 **[怎样推广到无界得分？](Lean/Recovery.zh-CN.md#tail)** 起效权重仍可依赖 $J$。由 [`Patterns.Weighted.Recovery.strict_tail_iff`](Lean/Patterns/RecoveryEscape.lean)，若上述判据成立，只需且必须排除 $z,k$ 同时趋于无穷且 $G\le D$ 的序列。[`Patterns.Weighted.Recovery.valid_of_estimate`](Lean/Patterns/RecoveryTransfer.lean) 以[独立高分估计](two-run/global-tail.md)为假设得到全得分的最终恢复判据。
 
 **[精确斜率与渐近线](Lean/Slope.zh-CN.md#rate)。** 令 $R=4/((j+2)P^2)$。对任意 $0\le x\le y$，[`Patterns.Weighted.Slope.optimal`](Lean/Patterns/SlopeOptimal.lean) 给出最优上界 $D(x)-D(y)\le R(y-x)$，且 $D(z)+Rz$ [非减趋于](Lean/Patterns/SlopeAsymptote.lean) $Q_j+(j-1)(j+3)/(3(j+2))$。[`Patterns.Weighted.Slope.classify`](Lean/Patterns/SlopeParallel.lean) 因而能判定所有始终有支撑、间隙为 $a-bz$ 且 $b\ge R$ 的中心是否唯一一次穿过参照。
+
+<a name="all-contacts"></a>
+
+#### 最优串长、全部取等与整数判定
 
 **[任意权重下的全部最优串长](Lean/IntegerSearch.zh-CN.md)。** 对 $z\ge0$、$K\le k\le J$ 且 $j\le J$，Lean 证明[有限选点](Lean/Patterns/IntegerSearchMinimum.lean)同时给出下确界并保留所有有限取等中心，包括一阶根右侧。设 $\Gamma_J$ 为受限下确界。若 $\Gamma_J<D$ 则必在有限串达到。任一最终恒等于 $D$ 的列都在 $(k+1)p-1$ 处[严格失效](Lean/Patterns/LastShiftWitness.lean)。每列只需比较初始有限段和[次数至多 $4(k+d)-2$ 的多项式](Lean/Patterns/IntegerSearchDegree.lean)每个实根给出的两个整数。$\Gamma_J$ 在每个给定权重处是[次数至多 $J+1$ 的有理系数多项式之比](Lean/Patterns/IntegerSearchField.lean)。推广至全体得分的[充要条件和充分估计](Lean/Patterns/IntegerSearchAll.lean)另列。[独立程序](two-run/score_band.py)还找出最早违例。$P=1,K=4,J=8,z=120$ 时，首个违例在方向 III、串长 9，最小值在方向 IV、串长 12。
 
@@ -79,9 +103,13 @@ $$
 
 **[大权重段的显式串长截断](Lean/Ratio.zh-CN.md#length)。** 若 $j\le P$，对固定得分上界 $J$，一旦权重充分大，所有曾在该权重满足 $G\le D$ 的正支撑中心都满足 $3\le p<B$ 和 $n<\epsilon+\lfloor r/2\rfloor p+s+\mathbf1_{\{r\ \mathrm{odd},\ \epsilon=0\}}$。这里 $B$ 为[全轴模式截断](Lean/Uniform.zh-CN.md)，$r,s,\epsilon$ 为铺法下标、二项式下标和边界偏移。[`Patterns.Weighted.Ratio.table`](Lean/Patterns/RatioTable.lean) 不要求该中心全局最优。起效权重只证明存在。证明用[矩形配对](Lean/Ratio.zh-CN.md#product)直接处理取整和斜率，仍需单独处理更高得分。
 
-**[哪些得分范围最终恢复？](Lean/Space.zh-CN.md)** 取 $K\le k\le J$ 且 $j\le J$。[`Patterns.Weighted.Space.decides`](Lean/Patterns/SpaceDecision.lean) 和 [`Patterns.Weighted.Space.window_bounded`](Lean/Patterns/SpaceDecision.lean) 给出只用整数的充要判定。返回真等价于存在一个固定中心长期失效，也等价于这段得分的有效集有上界。返回假则所有充分大的权重都通过这段得分。要推广到全部得分，仍需一致控制高得分。
+**[怎样用整数计算逐列判定？](Lean/Space.zh-CN.md)** 取 $K\le k\le J$ 且 $j\le J$。[`Patterns.Weighted.Space.decides`](Lean/Patterns/SpaceDecision.lean) 和 [`Patterns.Weighted.Space.window_bounded`](Lean/Patterns/SpaceDecision.lean) 给出只用整数的充要判定。返回真等价于存在一个固定中心长期失效，也等价于这段得分的有效集有上界。返回假则所有充分大的权重都通过这段得分。要推广到全部得分，仍需一致控制高得分。
 
 若 $j\le P$，连同全部拆分在内的[失效中心集合最终固定](Lean/Patterns/SpaceStable.lean)。写 $m$ 为中项次数，则只剩 $p\ge5,\ r\ge2m+3$ 及 $n=r+s+(p-2)m+p-4+v$，其中 $v=0,1$ 且 $p-4+v\ge2$。按[编号](Lean/Patterns/SpaceProbe.lean) $2m+v<k$，每列至多检验 $k$ 个位置。[三个二项式计数](Lean/Space.zh-CN.md#ties)就能处理斜率不等的情形。平手时再比较消去分母后的整数多项式，从最高非零项决定符号。当 $m\ge1$ 时，[`Patterns.Weighted.Recovery.positive_strip`](Lean/Patterns/RecoveryBracket.lean) 用四个单变量正系数多项式和两个递推不等式排除全部长期失效。在 $m=0$ 时，[进一步的比较](Lean/Permanent.zh-CN.md#proof)排除 $v=0$ 并逐项判定 $v=1$。
+
+<a name="high-scores"></a>
+
+#### 高得分、密度界与临界根
 
 **[连续密度与全局最优](Lean/Bulk.zh-CN.md)。** 对 $p\ge1$、$z>0$、$0<x<1$，[`Patterns.Weighted.LocalAxis.weight_bound`](Lean/Patterns/LocalProfile.lean)和[短模式界](Lean/Patterns/DensityLength.lean)证明 $H_p(x,z)\le1$ 只可能发生于 $16\le p+2<4\sqrt z$。截在 1 的下确界[在紧集上取到](Lean/Patterns/LocalFloor.lean)，且[连续](Lean/Patterns/LocalTube.lean)。[`Patterns.Weighted.LocalAxis.Rectangles.uniform_minimum`](Lean/Patterns/LocalMinimum.lean)在[有限列条件](Lean/Bulk.zh-CN.md#columns)下给出有界权重区间上的矩形归约，并保留全部最优中心。[长模式条件已消去](Lean/Patterns/LongPatternApplications.lean)。[高得分尾界与低密度处的严格改进](two-run/envelope-effective.md)可由解析证明提供。在一阶许可范围的紧子集上，[全局值也可归约到有限个串长和参照](Lean/Patterns/LongPatternFull.lean)。
 

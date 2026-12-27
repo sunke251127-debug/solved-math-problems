@@ -64,16 +64,17 @@ jobs:
           (( ${#modules[@]} > 0 ))
           lake exe cache get "${modules[@]}"
 
-      - name: Check the integer bounds and the list of permanent failures
+      - name: Check the integer bounds, permanent failures and exact switches
         run: |
           lake build Patterns.RecoveryExclusion Patterns.RecoveryCeiling \
-            Patterns.PermanentCut Patterns.PermanentSigns
+            Patterns.PermanentCut Patterns.PermanentSigns \
+            Patterns.ChampionIntercept Patterns.ChampionActive
 
       - name: Check the independent reductions for all weights and the final ray
         run: |
           lake build Patterns.UniformCount Patterns.RayGlobal Patterns.SlopeExceptions \
             Patterns.RatioDichotomy Patterns.SpaceDecision Patterns.RecoveryTransfer \
-            Patterns.PermanentSharp
+            Patterns.PermanentSharp Patterns.ChampionGlobal
 
       - name: Check the density bounds and the minimizing lengths
         run: lake build Patterns.PeakWindow

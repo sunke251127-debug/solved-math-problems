@@ -30,7 +30,7 @@
 | 得分与串长的最优上界 | [`Patterns.Weighted.Permanent.Listed.scores`](Patterns/PermanentList.lean) · [`Patterns.Weighted.Permanent.Listed.short`](Patterns/PermanentSharp.lean) · [`Patterns.Weighted.Permanent.sharp`](Patterns/PermanentSharp.lean) |
 | 非负权重全轴上只有一个代数交点 | [`Patterns.Weighted.Permanent.Listed.line`](Patterns/PermanentLine.lean) · [`Patterns.Weighted.Permanent.crossing_iff`](Patterns/PermanentClassification.lean) |
 
-每个入选中心都对应唯一的代数数 $t>1$。非负权重小于 $t$ 时它严格高于参照，在 $t$ 取等，超过 $t$ 时严格失效。这个交点只描述该中心。别的中心可能更早失效。
+每个入选中心都对应唯一的代数数 $t>1$。非负权重小于 $t$ 时它严格高于参照，在 $t$ 取等，超过 $t$ 时严格失效。这个交点只描述该中心。别的中心可能更早失效。另见[名单中最早的交点](Champion.zh-CN.md#first)和[最终最小值](Champion.zh-CN.md#last)。
 
 <a name="proof"></a>
 ## 2　为什么只需查到十四分

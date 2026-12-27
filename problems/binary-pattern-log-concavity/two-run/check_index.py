@@ -210,6 +210,7 @@ def check_axis_guides(base):
         base / "Lean" / "Space",
         base / "Lean" / "Recovery",
         base / "Lean" / "Permanent",
+        base / "Lean" / "Champion",
         base / "Lean" / "ScoreBands",
         base / "Lean" / "FiniteAxis",
         base / "Lean" / "LowScores",
@@ -351,6 +352,41 @@ def literal_rows(base, extra, limit):
     return rows
 
 
+def check_listed_lines(p, cutoff, lines, table):
+    """Use the literal counts to verify the comparison at 200 and both switches."""
+    for key, (a, b) in lines.items():
+        k = key[-1]
+        m = min(7, max(k, 5)) if p == 5 else cutoff
+        target = "01", "0", m
+        if key == target:
+            continue
+        u, v = lines[target]
+        if not (u-200*v < a-200*b and v > b):
+            raise ValueError(f"Check dominance at {(p, cutoff, key)}")
+    if p == 5:
+        for k, switch in ((5, Fraction(239239, 431)), (6, Fraction(355628, 53))):
+            a, b = lines["01", "0", k]
+            u, v = lines["01", "0", k+1]
+            if not (b < v and a-b*switch == u-v*switch):
+                raise ValueError(f"Check switch at {(p, cutoff, k)}")
+    for k in ((5, 6, 7) if p == 5 else (cutoff,)):
+        if (p, k) not in table:
+            raise ValueError(f"Missing orientation-III line at {(p, k)}")
+
+
+def check_line_guides(lean, table):
+    expected = [f"| $({p},{k})$ | ${n}$ | $({a}-{b}z)/{d}$ |"
+                for (p, k), (n, a, b, d) in sorted(table.items())]
+    if len(expected) != 7:
+        raise ValueError("Expected seven lines in the permanent minimum table")
+    for guide in (lean / "Champion.md", lean / "Champion.zh-CN.md"):
+        body = guide.read_text(encoding="utf-8")
+        rows = [s for s in body.splitlines() if re.match(r"\| \$\(\d+,", s)]
+        if rows != expected or not all(s in body for s in (r"\frac{239239}{431}", r"\frac{355628}{53}")):
+            raise ValueError(f"Check gaps and switches in {guide.name}")
+    print("Seven affine gaps and two rational switches checked against the original words.")
+
+
 def check_permanent_table(base):
     """Recover the six rows from the original words at the remaining lengths."""
     def interval(scores):
@@ -365,9 +401,11 @@ def check_permanent_table(base):
     cases = ((5, 4), (5, 5), (6, 4), (6, 5), (7, 4), (7, 6))
     orientations = (("10", "01"), ("01", "10"), ("01", "01"), ("10", "10"))
     expected = []
+    table = {}
     total = 0
     for p, cutoff in cases:
         j = cutoff + (cutoff % 2 == 0)
+        lines = {}
         entries = []
         for short, (x, y) in orientations:
             splits = [literal_rows(short, x*(a+1) + y*(p-a+1), 35) for a in range(p+1)]
@@ -384,7 +422,14 @@ def check_permanent_table(base):
                     raise ValueError(f"Tied slope at {(p, k, n, short, x)}")
                 if diff > 0:
                     scores.append(k)
+                    den = mid[0]**2
+                    a = (k+1)*(den-left[0]*right[0])
+                    b = (k+1)*left[1]*right[0]
+                    lines[short, x, k] = Fraction(a, den), Fraction(b, den)
+                    if (short, x) == ("01", "0") and (k in (5, 6, 7) if p == 5 else k == cutoff):
+                        table[p, k] = n, a, b, den
             entries.append(scores)
+        check_listed_lines(p, cutoff, lines, table)
         count = sum(map(len, entries)) * (p+1)
         total += count
         cells = [f"$({p},{cutoff})$", *map(interval, entries), f"${count}$"]
@@ -394,6 +439,7 @@ def check_permanent_table(base):
         if rows != expected:
             raise ValueError(f"Check permanent failures in {guide.name} against {expected}")
     print(f"{total} permanent failures across six parameter pairs matched to both guides.")
+    check_line_guides(lean, table)
 
 
 def main():

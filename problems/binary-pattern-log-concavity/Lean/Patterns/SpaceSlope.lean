@@ -23,8 +23,8 @@ theorem cancel (h : l+u+e = 2*m+1) {z b : ℝ} (hz : 0 < z) (hb : b ≠ 0) (k a 
   have hp : z^l*z^u*z^e = (z^m)^2*z := by
     rw [← pow_add,← pow_add,h,pow_succ,show 2*m = m*2 by omega,pow_mul]
   calc
-    _ = k*a*d*(z^m)^2/(b^2*(z^l*z^u*z^e)) - k/z := by field_simp <;> ring
-    _ = _ := by rw [hp]; field_simp <;> ring
+    _ = k*a*d*(z^m)^2/(b^2*(z^l*z^u*z^e)) - k/z := by field_simp
+    _ = _ := by rw [hp]; field_simp; ring
 
 theorem scaled (hl : atMost c (c.k-1) l) (hm : Top c c.k m) (hu : atMost c (c.k+1) u)
     (h : l+u+e = 2*m+1) :

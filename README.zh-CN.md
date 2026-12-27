@@ -34,7 +34,7 @@ $$
 **按问题查 Lean 证明**　[成立集](problems/binary-pattern-log-concavity/Lean/Axis.zh-CN.md) · [两张表](problems/binary-pattern-log-concavity/Lean/FiniteAxis.zh-CN.md) · [恢复点检验](problems/binary-pattern-log-concavity/Lean/LocalAxis.zh-CN.md) · [密度与截断](problems/binary-pattern-log-concavity/Lean/Barrier.zh-CN.md) · [取等与代数次数](problems/binary-pattern-log-concavity/Lean/Contacts.zh-CN.md) · [二阶项](problems/binary-pattern-log-concavity/Lean/Second.zh-CN.md) · [最短反例](problems/binary-pattern-log-concavity/Lean/Joint.zh-CN.md) · [第 5 列](problems/binary-pattern-log-concavity/Lean/Fifth.zh-CN.md) · [串长切换](problems/binary-pattern-log-concavity/Lean/Turning.zh-CN.md)
 
 <details>
-<summary>有限检验、密度界、临界根与串长切换</summary>
+<summary>有限检验、低得分与模式长度上界</summary>
 
 | 研究范围 | 核心结论 | 证明 |
 |---|---|---|
@@ -45,12 +45,29 @@ $$
 | [怎样用有限表检验双区间？](problems/binary-pattern-log-concavity/Lean/LocalAxis.zh-CN.md#probe) | 对任意 $P,K\ge1$，给定正确的串长上界 $N$，只需逐个检验接触点及各自左侧的一个有理数。候选点至多 $24N^3(2N+1)$ 个 | [Lean 判据](problems/binary-pattern-log-concavity/Lean/Patterns/LocalFinite.lean) · [计数](problems/binary-pattern-log-concavity/Lean/Patterns/LocalCount.lean) · [表存在的条件](problems/binary-pattern-log-concavity/Lean/LocalAxis.zh-CN.md#table) |
 | [模式多长时可以排除？](problems/binary-pattern-log-concavity/Lean/LongPattern.zh-CN.md) | 若 $p\ge5$ 且 $32(k+3)^2z\le p$，四个方向在所有正支撑串长处都有 $G\ge D+1/(3n)$。 | [Lean 证明](problems/binary-pattern-log-concavity/Lean/Patterns/LongPatternReference.lean) · [显式截断](problems/binary-pattern-log-concavity/Lean/Patterns/LongPatternBound.lean) |
 | [能否用与权重无关的模式界？](problems/binary-pattern-log-concavity/Lean/Uniform.zh-CN.md) | 对 $K\le k\le J$，令 $M=J+3$、$L=\lfloor K/2\rfloor$。若 $p\ge\max\{104M^3P,32M^2L(L+1)P^2\}$，则所有 $z\ge0$ 都有 $G\ge D+1/(3n)$。整条权重轴可共用一批候选列。 | [Lean 截断](problems/binary-pattern-log-concavity/Lean/Patterns/UniformCutoff.lean) · [范围内的全部最优中心](problems/binary-pattern-log-concavity/Lean/Uniform.zh-CN.md#finite) |
+
+</details>
+
+<details>
+<summary>整个权重轴上的得分范围、恢复与六组例外</summary>
+
+| 研究范围 | 核心结论 | 证明 |
+|---|---|---|
 | [固定得分范围能否共用一张表？](problems/binary-pattern-log-concavity/Lean/ScoreBands.zh-CN.md) | 若 $K\le k\le J$ 包含首个奇数 $j\ge K$，一阶修正非负的整个区间共用一张表，加上 $D$ 得到下确界和全部并列最优中心。若 $j\le P$，可覆盖整个非负轴。判定这一得分范围内的有效性总有有限表。 | [共用表](problems/binary-pattern-log-concavity/Lean/Patterns/RayCap.lean) · [有界得分的全部接触](problems/binary-pattern-log-concavity/Lean/Patterns/RayContacts.lean) · [去掉得分上界的条件](problems/binary-pattern-log-concavity/Lean/Ray.zh-CN.md#scores) |
 | [最优者会在大权重下不断切换吗？](problems/binary-pattern-log-concavity/Lean/Ray.zh-CN.md) | 若 $j\le J$，最终一个次数至多 $J+1$ 的有理公式就能给出 $\Gamma_J$，全部最优中心的集合也固定下来。全轴上可用一张有限表表示最优值，当且仅当有限多个实系数有理公式就够用。 | [两个极限同时处理](problems/binary-pattern-log-concavity/Lean/Ray.zh-CN.md#corner) · [最优中心](problems/binary-pattern-log-concavity/Lean/Patterns/RayWinners.lean) · [最优值判据](problems/binary-pattern-log-concavity/Lean/Patterns/RayGlobal.lean) |
 | [一条短串何时排除全部更大的权重？](problems/binary-pattern-log-concavity/Lean/Slope.zh-CN.md) | 若 $j>P$ 或 $(P,K)\in\{(5,4),(5,5),(6,4),(6,5),(7,4),(7,6)\}$，则有一个 $k\le j$ 的固定中心在每个充分大的权重处都失效。六组例外的串长至多为 $16$，给出的代数上界已夹在宽度 $10^{-12}$ 的区间内。 | [最优下降界](problems/binary-pattern-log-concavity/Lean/Slope.zh-CN.md#rate) · [六组交点](problems/binary-pattern-log-concavity/Lean/Slope.zh-CN.md#six) · [有效集无界的必要条件](problems/binary-pattern-log-concavity/Lean/Patterns/SlopeExceptions.lean) |
 | [曾经失效的中心有多少？](problems/binary-pattern-log-concavity/Lean/Ratio.zh-CN.md) | 取 $K\le k\le J$ 且 $j\le J$。在某个非负权重下出现 $G<D$ 的中心集合有限，当且仅当 $j\le P$。全部满足 $G_c(z)=D(z)$ 的二元组 $(z,c)$ 有限也等价于此，包括无效权重处的取等。 | [双向证明](problems/binary-pattern-log-concavity/Lean/Patterns/RatioDichotomy.lean) · [大权重处的显式串长上界](problems/binary-pattern-log-concavity/Lean/Ratio.zh-CN.md#length) |
 | [固定得分范围最终恢复的充要条件](problems/binary-pattern-log-concavity/Lean/Recovery.zh-CN.md) | 任取 $J\ge j$，所有充分大的权重在 $K\le k\le J$ 均通过，当且仅当 $j\le P$ 且 $(P,K)\notin\{(5,4),(5,5),(6,4),(6,5),(7,4),(7,6)\}$。此时全部有限比较最终同时严格成立。 | [证明](problems/binary-pattern-log-concavity/Lean/Patterns/RecoveryClassification.lean) · [全得分所需的额外输入](problems/binary-pattern-log-concavity/Lean/Recovery.zh-CN.md#tail) |
 | [所有长期失效的固定中心](problems/binary-pattern-log-concavity/Lean/Permanent.zh-CN.md) | 若 $j\le P$，一个固定中心在任意大的权重处失效，当且仅当它在[名单](problems/binary-pattern-log-concavity/Lean/Permanent.zh-CN.md#list)内。必有 $p=P$，每列只有一个可能的串长，且 $k\le14$、$n\le30$。两个上界均达到。每个入选中心恰在超过某个代数权重时失效。 | [分类](problems/binary-pattern-log-concavity/Lean/Patterns/PermanentClassification.lean) · [达到上界的例子](problems/binary-pattern-log-concavity/Lean/Patterns/PermanentSharp.lean) · [得分的一致性](problems/binary-pattern-log-concavity/Lean/Permanent.zh-CN.md#tail) |
+| [六组例外的最早交点和最终最小值](problems/binary-pattern-log-concavity/Lean/Champion.zh-CN.md) | 在长期失效者中，方向 III 最先过线。得分在 $P=5$ 时为 $5$，在 $P=6,7$ 时为 $K$。再看固定得分范围 $K\le k\le J$、$J\ge j$ 内的全部正支撑中心，最终最优者都有 $p=P$，得分分别为 $\min(J,7)$ 和 $K$。 | [名单内两个精确切换点](problems/binary-pattern-log-concavity/Lean/Champion.zh-CN.md#switches) · [最终全部取等者](problems/binary-pattern-log-concavity/Lean/Patterns/ChampionBand.lean) |
+
+</details>
+
+<details>
+<summary>最优串长、密度界、临界根与切换点</summary>
+
+| 研究范围 | 核心结论 | 证明 |
+|---|---|---|
 | [给定权重时哪些串长最优？](problems/binary-pattern-log-concavity/Lean/IntegerSearch.zh-CN.md) | 对 $K\le k\le J$ 且 $j\le J$，在任意 $z\ge0$ 可用有限集合覆盖全部最优中心。权重有理时下确界有理，权重为代数数时下确界也是代数数。 | [Lean 选点公式](problems/binary-pattern-log-concavity/Lean/Patterns/IntegerSearchMinimum.lean) · [下确界的表达式](problems/binary-pattern-log-concavity/Lean/Patterns/IntegerSearchField.lean) · [独立有理数程序](problems/binary-pattern-log-concavity/two-run/score_band.py) |
 | [哪个长度最先达到密度 1？](problems/binary-pattern-log-concavity/Lean/Peak.zh-CN.md) | 额外模式长度 $57$ 唯一最早，$58$ 唯一第二。最早的临界权重位于 $(1187190.2024,1187190.20276)$。当 $P\le55,K\le209$ 时，所有正权重下参照都比截在 1 的下确界低至少万分之一 | [有理数证书](problems/binary-pattern-log-concavity/Lean/Peak.zh-CN.md#row) · [得分范围](problems/binary-pattern-log-concavity/Lean/Barrier.zh-CN.md#region) · [整数串的剩余前提](problems/binary-pattern-log-concavity/Lean/Barrier.zh-CN.md#tail) |
 | [首个变号的奇数列](problems/binary-pattern-log-concavity/two-run/critical-function/04-discrete.zh-CN.md) | 对每个 $P\ge1$，方向 IV 在 $p=P$ 的一阶修正中，只比较相邻两个奇数列就能验证候选根的全局最小性。25 组有理区间同时验证了最优列唯一 | [Lean 三点比较](problems/binary-pattern-log-concavity/Lean/Patterns/AxisSecant.lean) · [整数证书](problems/binary-pattern-log-concavity/Lean/Patterns/AxisTable.lean) |

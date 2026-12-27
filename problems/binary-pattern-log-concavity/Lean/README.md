@@ -19,6 +19,7 @@
 | When are all violating centers a finite set? | [Whole-axis criterion](Ratio.md) | [全轴违例与取等](Ratio.zh-CN.md) |
 | Which score bands recover? | [Six exceptions and the exact rule](Recovery.md) | [六组例外与充要条件](Recovery.zh-CN.md) |
 | Which fixed centers fail at arbitrarily large weights? | [Exact list and sharp bounds](Permanent.md) | [完整名单与最优上界](Permanent.zh-CN.md) |
+| Which permanent center crosses first and which center wins eventually? | [Six cases and two switches](Champion.md) | [六组例外与两次切换](Champion.zh-CN.md) |
 | How does the integer search work? | [The two remainders and sign tests](Space.md) | [两种余长与符号判定](Space.zh-CN.md) |
 | Which lengths attain the infimum at a given weight? | [All minimizers in a score band](IntegerSearch.md) | [任意权重下的最优串长](IntegerSearch.zh-CN.md) |
 | Can a short word prevent infinite switching? | [Finite contacts and moving lengths](CriticalOrder.md) | [有限取等与无穷切换](CriticalOrder.zh-CN.md) |
@@ -43,6 +44,8 @@ Run `lake build` in this directory. A Lean file with `import Patterns` can use a
 
 [Critical weights](#critical) · [Contacts](Contacts.md) · [Switches](#switches) · [Weighted columns](#columns) · [Cutoff and convolution](#original) · [Tests](#tests) · [Reproduce](#reproduce-the-checks)
 
+[Density](#density-bounds) · [Low scores](#score-three) · [Finite search](#finite-search) · [Uniform bounds](#uniform-bounds) · [Recovery and exceptions](#permanent)
+
 <a name="critical"></a>
 
 ### Critical weights and the validity set
@@ -57,12 +60,26 @@ Run `lake build` in this directory. A Lean file with `import Patterns` can use a
 | Two-interval reduction for $2\le P\le24$ under [explicit analytic hypotheses](Axis.md#reduction) | [`Patterns.Weighted.Axis.Contacts.factor`](Patterns/AxisRecovery.lean) · [`Patterns.Weighted.Axis.Contacts.two_intervals`](Patterns/AxisRecovery.lean) |
 | [Returns and rational probes](LocalAxis.md) for any positive $P,K$. A supplied length table gives a finite two-interval test | [`Patterns.Weighted.LocalAxis.returns_iff`](Patterns/LocalShape.lean) · [`Patterns.Weighted.LocalAxis.Table.probe_iff`](Patterns/LocalFinite.lean) · [`Patterns.Weighted.LocalAxis.Table.full_test`](Patterns/LocalFinite.lean) |
 | [Finite detection](LocalAxis.md#table) on compact sets and a quartic contact bound for a given table | [`Patterns.Weighted.LocalAxis.compact_iff`](Patterns/LocalCompact.lean) · [`Patterns.Weighted.LocalAxis.cuts_count`](Patterns/LocalCount.lean) |
+
+<a name="density-bounds"></a>
+
+#### Density bounds and critical lengths
+
+| Statement | Declarations |
+| --- | --- |
 | [Capped density](Bulk.md#proof) for all positive weights. Every dip has $16\le p+2<4\sqrt z$ | [`Patterns.Weighted.LocalAxis.weight_bound`](Patterns/LocalProfile.lean) · [`Patterns.Weighted.LocalAxis.compact_least`](Patterns/LocalFloor.lean) · [`Patterns.Weighted.LocalAxis.bulk_continuous`](Patterns/LocalTube.lean) |
 | [Critical weights](Barrier.md#contact), depth of a dip and rational upper certificates | [`Patterns.Density.Barrier.fixed`](Patterns/BulkCritical.lean) · [`Patterns.Density.Barrier.firstWeight_min`](Patterns/BulkGlobal.lean) · [`Patterns.Density.Barrier.depth_bound`](Patterns/BulkBarrier.lean) · [`Patterns.Density.Barrier.fifty_five`](Patterns/BulkWitness.lean) · [`Patterns.Density.Barrier.bracket`](Patterns/BulkCritical.lean) |
 | [First two pattern lengths](Peak.md) and the [certificate for each row](Peak.md#row) | [`Patterns.Density.Peak.bounds`](Patterns/PeakOrder.lean) · [`Patterns.Density.Peak.earliest`](Patterns/PeakOrder.lean) · [`Patterns.Density.Peak.runner_up`](Patterns/PeakOrder.lean) · [`Patterns.Density.Peak.certify`](Patterns/PeakCertificate.lean) · [`Patterns.Density.Peak.depth`](Patterns/PeakWindow.lean) |
 | [Relative margin](Barrier.md#region) for all $K\le89$ and beyond. [Finite search](Barrier.md#tail) assumes one high-score estimate | [`Patterns.Density.Barrier.Region.test`](Patterns/BulkRegion.lean) · [`Patterns.Density.Barrier.margin`](Patterns/BulkMargin.lean) · [`Patterns.Density.Barrier.finite_test`](Patterns/BulkCases.lean) · [`Patterns.Density.Barrier.solve`](Patterns/BulkTail.lean) · [`Patterns.Density.Barrier.two`](Patterns/BulkAxis.lean) |
 | [One comparison length for all parameters](FiniteAxis.md#box) at each fixed horizon | [`Patterns.Weighted.FiniteAxis.universal_counts`](Patterns/FiniteAxisUniversal.lean) · [`Patterns.Weighted.FiniteAxis.cofinal`](Patterns/FiniteAxisUniversal.lean) |
 | [Counting and locating the returns](FiniteAxis.md#limit) that have short witnesses | [`Patterns.Weighted.FiniteAxis.count_all`](Patterns/FiniteAxisCount.lean) · [`Patterns.Weighted.FiniteAxis.positions`](Patterns/FiniteAxisPositions.lean) |
+
+<a name="score-three"></a>
+
+#### Scores one through three
+
+| Statement | Declarations |
+| --- | --- |
 | [Strict comparison at all lengths and weights](LowScores.md#proof) | [`Patterns.Weighted.SingleScore.strict`](Patterns/SingleScoreStrict.lean) · [`Patterns.Weighted.ScoreTwo.strict`](Patterns/ScoreTwoStrict.lean) · [`Patterns.Weighted.ScoreTwo.score_ge_three`](Patterns/ScoreTwoStrict.lean) |
 | [Removing low scores](LowScores.md#infimum) while preserving the reference | [`Patterns.Weighted.ScoreTwo.lower_iff`](Patterns/ScoreTwoBounds.lean) · [`Patterns.Weighted.ScoreTwo.infimum`](Patterns/ScoreTwoBounds.lean) · [`Patterns.Weighted.ScoreTwo.optimizer_iff`](Patterns/ScoreTwoOptimal.lean) |
 | [Coincident tests and optimizers](LowScores.md#same) for cutoffs two and three at $P=1$ | [`Patterns.Weighted.ScoreTwo.shortest_equal`](Patterns/ScoreTwoCutoffs.lean) · [`Patterns.Weighted.ScoreTwo.shortest_first`](Patterns/ScoreTwoOptimal.lean) · [`Patterns.Weighted.ScoreTwo.shortest_optimizer`](Patterns/ScoreTwoOptimal.lean) |
@@ -74,10 +91,24 @@ Run `lake build` in this directory. A Lean file with `import Patterns` can use a
 | [Ordering of failure and switching weights](ThirdOptimal.md#bounds) | [`Patterns.Weighted.ScoreThree.Track.interlace`](Patterns/ThirdOffset.lean) · [`Patterns.Weighted.ScoreThree.Track.switch_limit`](Patterns/ThirdLimit.lean) |
 | [The three possible lengths](ThirdOptimal.md#examples) and the inverse calculation | [`Patterns.Weighted.ScoreThree.Track.twice_first`](Patterns/ThirdOffset.lean) · [`Patterns.Weighted.ScoreThree.Track.attainable`](Patterns/ThirdSharp.lean) |
 | [Why a whole tail cannot minimize](IntegerSearch.md#constant) and the number of ties | [`Patterns.Weighted.LastShift.flat_failure`](Patterns/LastShiftWitness.lean) · [`Patterns.Weighted.LastShift.band_count`](Patterns/LastShiftTotal.lean) |
+
+<a name="finite-search"></a>
+
+#### Finite search and the first failure
+
+| Statement | Declarations |
+| --- | --- |
 | [All minimizers at a given weight](IntegerSearch.md#search) and the value of the infimum | [`Patterns.Weighted.IntegerSearch.all_weights`](Patterns/IntegerSearchMinimum.lean) · [`Patterns.Weighted.IntegerSearch.band_field`](Patterns/IntegerSearchField.lean) |
 | [Comparison count and higher scores](IntegerSearch.md#search) | [`Patterns.Weighted.IntegerSearch.search_count`](Patterns/IntegerSearchTable.lean) · [`Patterns.Weighted.IntegerSearch.full_iff`](Patterns/IntegerSearchAll.lean) |
 | [The first possible failure](ShortWords.md#onset) and its quintic | [`Patterns.Weighted.FiniteAxis.shortest_eight`](Patterns/FiniteAxisFirst.lean) · [`Patterns.Weighted.FiniteAxis.quintic_enclosure`](Patterns/FiniteAxisQuintic.lean) |
 | [Persistent failure through length fifteen](ShortWords.md#kernel), verified by kernel reduction | [`Patterns.Weighted.FiniteAxis.irreversible`](Patterns/FiniteAxisFifteen.lean) · [`Patterns.Weighted.FiniteAxis.before_valid`](Patterns/FiniteAxisFifteen.lean) |
+
+<a name="uniform-bounds"></a>
+
+#### Pattern length and word length on the whole axis
+
+| Statement | Declarations |
+| --- | --- |
 | [Explicit exclusion](LongPattern.md) for every supported length, weight and orientation | [`Patterns.Weighted.LongPattern.third`](Patterns/LongPatternReference.lean) · [`Patterns.Weighted.LongPattern.optimizer_lt`](Patterns/LongPatternBound.lean) |
 | [Linear loss at arbitrary weights](Uniform.md#product) and the all-activity pattern cutoff | [`Patterns.Weighted.Uniform.fall`](Patterns/UniformGap.lean) · [`Patterns.Weighted.Uniform.third`](Patterns/UniformCutoff.lean) |
 | [One set of columns for the whole axis](Uniform.md#finite), candidate counts and ties | [`Patterns.Weighted.Uniform.search`](Patterns/UniformSearch.lean) · [`Patterns.Weighted.Uniform.search_count`](Patterns/UniformCount.lean) · [`Patterns.Weighted.Uniform.band_count`](Patterns/UniformCount.lean) |
@@ -85,6 +116,13 @@ Run `lake build` in this directory. A Lean file with `import Patterns` can use a
 | [Joint limit at infinite weight and length](Ray.md#corner), including the zero linear coefficient | [`Patterns.Weighted.Ray.separate`](Patterns/RaySeparate.lean) · [`Patterns.Weighted.Ray.second_positive`](Patterns/RayDerivatives.lean) · [`Patterns.Weighted.Ray.eventually_complete`](Patterns/RayBound.lean) |
 | [Final formula and complete set of tied minimizers](Ray.md#formula), and the global switching criterion in a band | [`Patterns.Weighted.Ray.eventual_law`](Patterns/RayChoice.lean) · [`Patterns.Weighted.Ray.eventual_winners`](Patterns/RayWinners.lean) · [`Patterns.Weighted.Ray.finite_iff`](Patterns/RayGlobal.lean) · [`Patterns.Weighted.Ray.obstruction`](Patterns/RayGlobal.lean) |
 | [Finite valid contacts](ScoreBands.md#ties) at bounded scores, and the [criterion for all scores](Ray.md#scores) | [`Patterns.Weighted.Ray.finite_pairs`](Patterns/RayContacts.lean) · [`Patterns.Weighted.Ray.escape`](Patterns/RayContacts.lean) · [`Patterns.Weighted.Ray.stabilizes_iff`](Patterns/RayDetect.lean) · [`Patterns.Weighted.Ray.global_test`](Patterns/RayDetect.lean) |
+
+<a name="permanent"></a>
+
+#### Recovery and the six exceptional parameter pairs
+
+| Statement | Declarations |
+| --- | --- |
 | [Best possible rate and intercept](Slope.md#rate) of a line above the reference | [`Patterns.Weighted.Slope.optimal`](Patterns/SlopeOptimal.lean) · [`Patterns.Weighted.Slope.corrected_limit`](Patterns/SlopeAsymptote.lean) · [`Patterns.Weighted.Slope.least_intercept`](Patterns/SlopeAsymptote.lean) |
 | [Permanent failure and six explicit witnesses](Slope.md#six), including a criterion for parallel lines | [`Patterns.Weighted.Slope.classify`](Patterns/SlopeParallel.lean) · [`Patterns.Weighted.Slope.exceptional_crossing`](Patterns/SlopeExceptions.lean) · [`Patterns.Weighted.Slope.fixed_failure`](Patterns/SlopeExceptions.lean) · [`Patterns.Weighted.Slope.necessary`](Patterns/SlopeExceptions.lean) |
 | [Binomial quotient and all four leading terms](Ratio.md#product) when the middle row has full degree | [`Patterns.Weighted.Ratio.bound`](Patterns/RatioChoose.lean) · [`Patterns.Weighted.Ratio.leading`](Patterns/RatioLeading.lean) · [`Patterns.Weighted.Ratio.needed_iff`](Patterns/RatioSupport.lean) |
@@ -93,7 +131,15 @@ Run `lake build` in this directory. A Lean file with `import Patterns` can use a
 | [Final validity in a score band](Space.md#test) for any positive parameters, including [slope ties](Space.md#ties) | [`Patterns.Weighted.Space.late_iff`](Patterns/SpaceCheck.lean) · [`Patterns.Weighted.Space.scan_iff`](Patterns/SpaceScan.lean) · [`Patterns.Weighted.Space.decides`](Patterns/SpaceDecision.lean) · [`Patterns.Weighted.Space.window_bounded`](Patterns/SpaceDecision.lean) |
 | [Exact recovery rule](Recovery.md#rule) for every bounded score band | [`Patterns.Weighted.Recovery.positive_strip`](Patterns/RecoveryBracket.lean) · [`Patterns.Weighted.Recovery.zero_strip`](Patterns/RecoveryZero.lean) · [`Patterns.Weighted.Recovery.recovery_iff`](Patterns/RecoveryClassification.lean) · [`Patterns.Weighted.Recovery.closed_form`](Patterns/RecoveryDecision.lean) |
 | [Every permanent failure](Permanent.md#list) when $j\le P$, including all splits | [`Patterns.Weighted.Permanent.frequent_iff`](Patterns/PermanentClassification.lean) · [`Patterns.Weighted.Permanent.crossing_iff`](Patterns/PermanentClassification.lean) · [`Patterns.Weighted.Permanent.sharp`](Patterns/PermanentSharp.lean) |
+| [First contact on the list](Champion.md#first) and the [ultimate minimum for all scores in a fixed band](Champion.md#last) | [`Patterns.Weighted.Champion.Root.reduce`](Patterns/ChampionFirst.lean) · [`Patterns.Weighted.Champion.minimum_iff`](Patterns/ChampionMinimum.lean) · [`Patterns.Weighted.Champion.winners`](Patterns/ChampionBand.lean) · [`Patterns.Weighted.Champion.formula`](Patterns/ChampionBand.lean) |
 | [The remaining obstruction at unrestricted scores](Recovery.md#tail) and the conditional transfer | [`Patterns.Weighted.Recovery.strict_tail_iff`](Patterns/RecoveryEscape.lean) · [`Patterns.Weighted.Recovery.valid_of_estimate`](Patterns/RecoveryTransfer.lean) |
+
+<a name="unbounded-scores"></a>
+
+#### Transfers to unrestricted scores and to short contacts
+
+| Statement | Declarations |
+| --- | --- |
 | [All scores](Bulk.md#columns) under the high-score estimate and strict improvement at low density | [`Patterns.Weighted.LongPattern.uniform_minimum`](Patterns/LongPatternApplications.lean) · [`Patterns.Weighted.LongPattern.full_cap`](Patterns/LongPatternFull.lean) |
 | [Return criterion](LocalAxis.md#transfer) for $1\le P\le55$ under long-family, contact and high-score hypotheses | [`Patterns.Weighted.LocalAxis.two_intervals`](Patterns/LocalTwo.lean) · [`Patterns.Weighted.LocalAxis.two_of_estimates`](Patterns/LocalScoreSide.lean) |
 | [Location of short contacts](Contacts.md#location) and a switch test in the remaining small-parameter case | [`Patterns.Weighted.Joint.contact.location`](Patterns/ContactLocation.lean) · [`Patterns.Weighted.Joint.short_switch`](Patterns/ContactSwitch.lean) |
@@ -209,6 +255,7 @@ These are conditional deductions. The [binary pattern analysis](../two-run/criti
 | One odd score controls all column limits. There is an exact finite-word test for the indicated third column. The abstract slope and Cassini hypotheses imply the large-score bound. | [The all-cutoff criterion](../two-run/envelope-low.md) also needs the factor estimates, [integer certificates](../two-run/verify_envelope_low.py) and comparison across the remaining patterns and scores. |
 | For $J\ge j$ the score band recovers exactly when $j\le P$ and [six pairs are excluded](Recovery.md). These conditions are necessary at unrestricted scores too. | The [transfer to all scores](Recovery.md#tail) assumes the [high-score estimate](../two-run/global-tail.md). The [final minimizing formula](../two-run/critical-function/03-last.md) uses additional integer comparisons. |
 | For $j\le P$ all [fixed permanent failures](Permanent.md) have $k\le14$ and $n\le30$. Both bounds are sharp. | The onset for a fixed score band may depend on its upper limit. [Uniformity for unbounded scores](Permanent.md#tail) uses a separate estimate. |
+| In the six exceptional cases [the first permanent contact and the eventual winners in any fixed band](Champion.md) are explicit. | Identifying the global endpoint requires comparisons with all centers outside the list. Removing the score limit in the final minimum uses [an additional assumption](Champion.md#last). |
 | [The two candidates](../two-run/envelope-exact.md) give the finite-word infimum for $z\le1$ and the infimum of the column limits for every $z\ge0$. | [Uniformity in the target, the two switches and first ties at large cutoffs](../two-run/envelope.md) use analysis and rational certificates. |
 | [`Patterns.Density.wordProfile_iff`](Patterns/DensitySharp.lean) proves the length-16 boundary for the limiting profile. | [Which finite length minimizes the gap and why length 57 has the lowest critical weight](../two-run/density.md) |
 | [`Patterns.Hermite.all_iff`](Patterns/HermiteSharp.lean) and [`Patterns.Hermite.equality_iff`](Patterns/HermiteSharp.lean) give the two sharp step-three inequalities. | [How the Hermite thresholds determine the first tie for finite words](../two-run/hermite.md) |
@@ -260,6 +307,7 @@ For the [eventual theorem](../two-run/envelope-eventual.md), the starting length
 | The residual length, three integer coefficients, six positive comparisons and a negative one | [SpaceTest](SpaceTest.lean) |
 | Six exceptions, neighboring parameters, a large score band and conditional transfer | [RecoveryTest](RecoveryTest.lean) |
 | A score-fourteen witness, changes of orientation and simultaneous failure sets | [PermanentTest](PermanentTest.lean) |
+| Two rational ties, truncation of the list and the final minimizing length | [ChampionTest](ChampionTest.lean) |
 | Even starting score, unbounded cap and two signs at a critical root | [ScoreBandsTest](ScoreBandsTest.lean) |
 | The density cutoff, an interior minimum and finite-column reduction | [BulkTest](BulkTest.lean) |
 | Integer switches, rounding errors, global hypotheses and the score-689 example | [TurningTest](TurningTest.lean) |

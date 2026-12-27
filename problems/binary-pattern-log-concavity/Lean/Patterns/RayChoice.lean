@@ -47,7 +47,7 @@ theorem final_piece {p : ℝ → Prop} (h : Pieces p) :
   obtain ⟨U,hU⟩ := hs.bddAbove
   filter_upwards [eventually_gt_atTop U,eventually_gt_atTop (0:ℝ)] with z hz hh w hw
   exact he (Ici z) isPreconnected_Ici (fun _ hi => hh.trans_le hi)
-    (fun _ hi ha => hz.not_ge (le_trans hi (hU ha))) z le_rfl w hw
+    (fun _ hi ha => hz.not_ge (le_trans hi (hU ha))) z (mem_Ici.mpr (le_refl z)) w (mem_Ici.mpr hw)
 
 theorem stable (h : S.Finite) :
     ∀ᶠ z : ℝ in atTop, ∀ f ∈ S, ∀ w ≥ z, Wins S f z ↔ Wins S f w :=

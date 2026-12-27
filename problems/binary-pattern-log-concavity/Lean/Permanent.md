@@ -30,7 +30,7 @@ The two bits `(base,start)` in the [definition](Patterns/PermanentData.lean) are
 | The two sharp bounds | [`Patterns.Weighted.Permanent.Listed.scores`](Patterns/PermanentList.lean) · [`Patterns.Weighted.Permanent.Listed.short`](Patterns/PermanentSharp.lean) · [`Patterns.Weighted.Permanent.sharp`](Patterns/PermanentSharp.lean) |
 | A single algebraic crossing on the entire nonnegative axis | [`Patterns.Weighted.Permanent.Listed.line`](Patterns/PermanentLine.lean) · [`Patterns.Weighted.Permanent.crossing_iff`](Patterns/PermanentClassification.lean) |
 
-For every listed center there is a unique algebraic $t>1$. At nonnegative weights it lies strictly above the reference before $t$, equals it at $t$, and fails strictly after $t$. This identifies a contact for that center. A different center may already have failed earlier.
+For every listed center there is a unique algebraic $t>1$. At nonnegative weights it lies strictly above the reference before $t$, equals it at $t$, and fails strictly after $t$. This identifies a contact for that center. A different center may already have failed earlier. See the [comparison of all contacts on this list](Champion.md#first) and the [eventual minimum](Champion.md#last).
 
 <a name="proof"></a>
 ## 2. Why the list stops at fourteen

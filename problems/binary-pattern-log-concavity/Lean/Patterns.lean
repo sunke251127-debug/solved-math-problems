@@ -52,6 +52,7 @@ import Patterns.RatioDichotomy
 import Patterns.SpaceDecision
 import Patterns.RecoveryTransfer
 import Patterns.PermanentSharp
+import Patterns.ChampionGlobal
 import Patterns.CriticalOrderCounts
 import Patterns.CriticalOrderLocal
 import Patterns.FiniteAxisFifteen
