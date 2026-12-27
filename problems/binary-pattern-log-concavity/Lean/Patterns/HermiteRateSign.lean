@@ -17,7 +17,7 @@ variable {m : ℕ} {a b : ℝ}
 
 theorem initial_plain (r : ℕ) : (plain (2*r+3)).coeff 0 = -deficit r := by
   rw [plain,show 2*r+3-3=2*r by omega,show 2*r+3+3=2*(r+3) by omega]
-  simp [coeff_sub,coeff_mul,(singular_plain r).1,Hermite.coeff_zero,half_even,
+  simp [coeff_sub,coeff_mul,Hermite.coeff_zero,half_even,
     show 2*r+3=2*(r+1)+1 by omega,half_odd,deficit,unitMass]
 
 theorem initial (e : Bool) (r : ℕ) : (det e (index e r)).coeff 0 = -deficit r := by

@@ -263,6 +263,8 @@ $$
 
 在方向 III、IV，上确界为 $2/3$，只对应 $m=3,5$，其余指标至多 $3/5$。在方向 I、II，上确界是 $40/147$，只对应 $m=10$，其余指标至多 $15/56$。上述结论只涉及 (11) 的极限函数。[Lean 推导](../Lean/HermiteRate.zh-CN.md#proof)还给出指标可变时[趋于上确界的充要条件](../Lean/Patterns/HermiteRateSequences.lean)。
 
+**回到原始串计数。** 更强地，固定边界标志和任意余量上界 $M$，记上面对应的锐常数为 $C$。每个 $b>C$ 都有一个[统一的得分下界](../Lean/Patterns/ExcessCut.lean)，对所有 $z>0$ 和 $m\le M$ 保证 $-G/z<b$。这里得分下界可以依赖 $M,b$。当 $k\to\infty$，损失趋于 $C$ [当且仅当](../Lean/Patterns/ExcessBounded.lean) $k/z\to0$ 且余量最终只取对应的最优值。其充分性由 (11) 在零点的连续延拓得到。对必要性，取违背任一条件的子列，固定余量后再令 $\alpha$ 收敛于非负实数或趋于无穷。以上严格比较排除所有不符合条件的极限。同样的子列论证给出统一上界。[有限串的精确归一化](../Lean/Excess.zh-CN.md#proof)将 $r-\epsilon$ 写作 $r$，负余量截到零，此时右邻列仍为零。取 $z=k^2$ 的[正支撑构造](../Lean/Patterns/ExcessSharp.lean)说明各界均锐。
+
 ## 6. 三位模式的增长余量
 
 当 $m\to\infty,\ z/k$ 有界时，[三位临界证明第 4 节](hermite.md)已给出 $G>0$。现在设 $z/k\to\infty$。我们证明

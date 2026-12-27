@@ -14,11 +14,6 @@ open Axis Eventual Filter Topology
 
 variable (c : Center)
 
-def degreeShift : ℕ := if c.base && c.start then 1 else 0
-def rowShift : ℕ := if c.base && !c.start then 1 else 0
-def offset : ℕ := if c.base = c.start then 0 else 1
-def boundary : ℕ := if c.base = c.start then 0 else 1
-
 def countForm (k : ℕ) : Form :=
   table c.p (boundary c) (k+degreeShift c) (k+rowShift c) (offset c)
 

@@ -25,7 +25,7 @@ C_0=C_1=1,\quad C_{i+2}=C_{i+1}+x C_i,\qquad
 D=\min\left\{Q_K,Q_j\left(1-\frac{(j+1)x^j}{C_j^2}\right)\right\}.
 $$
 
-[AxisWords](Patterns/AxisWords.lean) 中 `Center.a`、`Center.b` 各比文中的指数小 1。`base = start = true` 表示方向 IV，即 $10$ 与 $1^a0^b$。`reference P K z` 表示 $D$，`valid P K` 表示有效集 $E$。定义用 `IsGLB` 写明 $D$ 是所有合法有限中心的最大下界。用实数 `sInf` 改写时须保留有下界这一条件。
+[AxisCenter](Patterns/AxisCenter.lean) 中 `Center.a`、`Center.b` 各比文中的指数小 1。`base = start = true` 表示方向 IV，即 $10$ 与 $1^a0^b$。`reference P K z` 表示 $D$，`valid P K` 表示有效集 $E$。定义用 `IsGLB` 写明 $D$ 是所有合法有限中心的最大下界。用实数 `sInf` 改写时须保留有下界这一条件。
 
 | 问题 | 已证结论 | 入口 |
 |---|---|---|

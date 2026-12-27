@@ -20,7 +20,7 @@ theorem odd (h : Slope.Exceptional P K) :
   rcases h with (⟨rfl,rfl|rfl⟩|⟨rfl,rfl|rfl⟩|⟨rfl,rfl|rfl⟩) <;> decide
 
 theorem admissible (hs : Slope.Exceptional P K) (hj : firstOddAtLeast K ≤ J)
-    (h : Candidate P K J k) : K ≤ k ∧ k ≤ J ∧ marked P K k false false = true := by
+    (h : Candidate P K J k) : K ≤ k ∧ k ≤ J ∧ Permanent.marked P K k false false = true := by
   have hK := (le_firstOddAtLeast K).trans hj
   by_cases hp : P=5
   · have he : K=4 ∨ K=5 := by unfold Slope.Exceptional at hs; omega

@@ -210,6 +210,40 @@ def check_hermite_rates():
     print("404 Hermite parity and rate checks from the two-term recurrence.")
 
 
+def check_excess():
+    """Compare all three normalized rows against the original atom formula."""
+    def ordinary(r, s, m, q, x):
+        return sum(comb((r+j)//2, j)*(2*q)**j*comb(s+w, w)*q**w*x**j
+                   for w in range(m//2+1) for j in [m-2*w])
+
+    tests = 0
+    for tag, (e, shift, degree) in TAGS.items():
+        for k in (16, 17, 21):
+            for u, v in ((1, 4), (5, 3), (31, 2)):
+                q, x = F(1, v*v), F(v, 2*u)
+                raw = [atoms(tag, 1, k+h, u*u) for h in (-1, 0, 1)]
+                for m in range(3, 12):
+                    twice = 3*k+2*degree+shift+e+m
+                    if twice % 2:
+                        continue
+                    counts, profiles = [], []
+                    for h, row in zip((-1, 0, 1), raw):
+                        r, s, t = k+shift+h, k+degree+h, m-3*h
+                        assert 0 <= t < r
+                        f = ordinary(r, s, t, q, x)
+                        if e:
+                            f = ordinary(r, s, t-1, q, x) + 2*x*ordinary(r-1, s, t, q, x)
+                        actual = count(row, twice//2)
+                        assert f * u**r * F(v)**(t-e) == actual
+                        counts.append(actual)
+                        profiles.append(f)
+                    a, b, c = counts
+                    l, mid, right = profiles
+                    assert b > 0 and F(a*c, b*b) == l*right/mid**2
+                    tests += 1
+    print(f"{tests} exact three-row excess comparisons in all four orientations.")
+
+
 def check_candidates():
     tests = 0
     for j in range(3, 30, 2):
@@ -238,4 +272,5 @@ if __name__ == "__main__":
     check_transfers()
     check_slopes()
     check_hermite_rates()
+    check_excess()
     check_candidates()

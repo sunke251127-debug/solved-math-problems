@@ -20,7 +20,7 @@ theorem Listed.short (h : Listed P K c) : c.n ≤ 30 := by
   rw [h.length]
   unfold marked at hs
   unfold size
-  split_ifs at hs ⊢ <;> simp only [decide_eq_true_eq,Bool.false_eq_true] at hs <;> omega
+  split_ifs at hs ⊢ <;> simp only [decide_eq_true_eq] at hs <;> omega
 
 def longest : Center := ⟨false,false,5,0,30,14,by decide,by decide,by decide⟩
 

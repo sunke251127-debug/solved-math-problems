@@ -55,4 +55,4 @@ The Lean files use $r=h-1$. For the boundary row check $h=1,2,3,4$ directly. Sub
 <a name="scope"></a>
 ## 3　Which limit is this?
 
-In the [three-bit word problem](../two-run/global-tail.md), $a=\sqrt{k/(4z)}$ and $m$ is the excess length in doubled units. The table concerns the limiting ratio for fixed excess. It does not assert an upper bound for each finite word. A separate argument is needed for the passage from finite counts and for growing excess. The indices $7,20$ in the [sign test](Patterns/HermiteSharp.lean) answer a different question, namely where strict log-concavity first fails.
+In the [three-bit word problem](../two-run/global-tail.md), $a=\sqrt{k/(4z)}$ and $m$ is the excess length in doubled units. The table concerns the limiting ratio for fixed excess. It does not assert an upper bound for each finite word. The [bounded-excess proof](Excess.md) starts with the exact counts and treats every positive weight. [Growing excess](../two-run/global-tail.md) requires a separate estimate. The indices $7,20$ in the [sign test](Patterns/HermiteSharp.lean) answer a different question, namely where strict log-concavity first fails.

@@ -25,7 +25,7 @@ C_0=C_1=1,\quad C_{i+2}=C_{i+1}+x C_i,\qquad
 D=\min\left\{Q_K,Q_j\left(1-\frac{(j+1)x^j}{C_j^2}\right)\right\}.
 $$
 
-In [AxisWords](Patterns/AxisWords.lean), `Center.a` and `Center.b` are one less than the exponents above. Direction IV means `base = start = true`, giving $10$ with $1^a0^b$. The terms `reference P K z` and `valid P K` denote $D$ and the validity set $E$. The definition uses `IsGLB` to say that $D$ is the greatest lower bound of all admissible finite gaps. A reformulation using real `sInf` must retain the bounded-below condition.
+In [AxisCenter](Patterns/AxisCenter.lean), `Center.a` and `Center.b` are one less than the exponents above. Direction IV means `base = start = true`, giving $10$ with $1^a0^b$. The terms `reference P K z` and `valid P K` denote $D$ and the validity set $E$. The definition uses `IsGLB` to say that $D$ is the greatest lower bound of all admissible finite gaps. A reformulation using real `sInf` must retain the bounded-below condition.
 
 | Question | Checked statement | Entry points |
 |---|---|---|

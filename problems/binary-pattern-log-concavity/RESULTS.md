@@ -93,6 +93,8 @@ $$
 
 **[Hermite 极限中的锐常数](Lean/HermiteRate.zh-CN.md)。** 对 $a>0,m\ge3$，[`Patterns.Weighted.HermiteRate.sharp`](Lean/Patterns/HermiteRateSharp.lean) 给出三步归一化损失的上确界。无边界修正时为 $2/3$，有边界修正时降为 $40/147$。[`Patterns.Weighted.HermiteRate.optimal_iff`](Lean/Patterns/HermiteRateSequences.lean) 允许余量逐项改变。趋于上确界当且仅当 $a\to0^+$ 且余量最终落在 $\{3,5\}$ 或 $\{10\}$。这给出[高分估计第 5 节](two-run/global-tail.md#hermite-rate)极限公式的锐界，有限串计数到极限的过渡另行处理。
 
+**[余量有界的三位模式](Lean/Excess.zh-CN.md)。** 对 $p=1$ 的实际串计数，任意固定余量上界下，[`Patterns.Weighted.Excess.cutoff`](Lean/Patterns/ExcessCut.lean) 给出对所有 $z>0$ 一致的渐近上界。方向 III、IV 对应 $2/3$，方向 I、II 对应 $40/147$。当 $k\to\infty$ 时，由 [`Patterns.Weighted.Excess.band_iff`](Lean/Patterns/ExcessBounded.lean)，$-G/z$ 趋于相应上界当且仅当 $k/z\to0$ 且余量最终只取上述指定值。[`Patterns.Weighted.Excess.sharp`](Lean/Patterns/ExcessSharp.lean) 用 $z=k^2$ 实现全部三个最优余量。给定 $p\ge2$ 的高分估计，[`Patterns.Weighted.Excess.estimate_iff`](Lean/Patterns/ExcessTransfer.lean) 将余下的高分估计归约到 $p=1$ 且余量趋于无穷。
+
 **[怎样推广到无界得分？](Lean/Recovery.zh-CN.md#tail)** 起效权重仍可依赖 $J$。由 [`Patterns.Weighted.Recovery.strict_tail_iff`](Lean/Patterns/RecoveryEscape.lean)，若上述判据成立，只需且必须排除 $z,k$ 同时趋于无穷且 $G\le D$ 的序列。[`Patterns.Weighted.Recovery.valid_of_estimate`](Lean/Patterns/RecoveryTransfer.lean) 以[独立高分估计](two-run/global-tail.md)为假设得到全得分的最终恢复判据。
 
 **[精确斜率与渐近线](Lean/Slope.zh-CN.md#rate)。** 令 $R=4/((j+2)P^2)$。对任意 $0\le x\le y$，[`Patterns.Weighted.Slope.optimal`](Lean/Patterns/SlopeOptimal.lean) 给出最优上界 $D(x)-D(y)\le R(y-x)$，且 $D(z)+Rz$ [非减趋于](Lean/Patterns/SlopeAsymptote.lean) $Q_j+(j-1)(j+3)/(3(j+2))$。[`Patterns.Weighted.Slope.classify`](Lean/Patterns/SlopeParallel.lean) 因而能判定所有始终有支撑、间隙为 $a-bz$ 且 $b\ge R$ 的中心是否唯一一次穿过参照。
