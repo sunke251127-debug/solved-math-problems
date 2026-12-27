@@ -65,9 +65,36 @@ Lean 用带支撑条件的二项式递推计算系数表。另有[独立核对](
 <a name="all"></a>
 ## 4　取消得分上界还差什么？
 
-固定表中最优位置的任一拆分。它的两个拆分最终恰是全部最优者，**当且仅当**不存在 $z,k\to\infty$ 的序列，使得每一步都持平或胜过该位置。[解析尾界](../two-run/global-tail.md)足以排除这种序列。Lean 的传递定理仍把这条估计作为假设。
+固定表中最优位置的任一拆分。它的两个拆分最终恰是全部最优者，**当且仅当**不存在 $z,k\to\infty$ 的序列，使得每一步都持平或胜过该位置。[解析尾界](../two-run/global-tail.md)足以排除这种序列。Lean 的传递定理只需保留 $p\ge2$ 的尾界假设。
 
 估计中的常数 $2/3$ 无法降低。取奇数得分 $r$ 和 $d=1$，极限速率为 $2(r+4)/(3(r+2))$。依次增大得分和权重，可使实际速率从上方趋近 $2/3$。这个方向无需尾界。
 
 * [`Patterns.Weighted.ThreeBit.all_iff`](Patterns/ThreeBitAll.lean) · [`Patterns.Weighted.ThreeBit.all_of_estimate`](Patterns/ThreeBitAll.lean)
 * [`Patterns.Weighted.ThreeBit.all_limit`](Patterns/ThreeBitAll.lean) · [`Patterns.Weighted.ThreeBit.sharp`](Patterns/ThreeBitSharp.lean)
+
+<a name="cap"></a>
+## 5　仅限三位模式时的精确上界
+
+去掉得分 $k$ 的上界，同时固定 $p=1$。对每个 $K\ge1$，精确上确界为
+
+$$
+U_K=\sup_{\substack{p=1,\ k\ge K,\ n\ge1\\ z>0,\ b_k>0}}\frac{-G}{z}
+=\begin{cases}
+4/3&K=1,\\
+24/25&j=3,\\
+2(j+4)/(3(j+2))&j\ge5.
+\end{cases}
+$$
+
+**有限正权重一律取不到这个值。** 由[严格有限不等式](../two-run/dimer-sign.zh-CN.md#result)，每个正损失都严格小于该文 (1) 的首项比值。去掉边界修正并把 $k,s$ 提大到 $r,r+1$，可将比值放大至 $A(r,d)$，其中 $d=w-1$。固定 $d$ 后速率随 $r$ 下降。从 $j=3$ 起表中实例就给出锐界。在 $j=1$ 时有
+
+$$
+A(1,d)=4/3-8/(3(d+2)(d+3))
+$$
+
+在方向 IV 先令 $z\to\infty$，再令 $d\to\infty$，即得锐性。
+
+**有限判据。** 当 $K\ge2$ 时，$U_{j+1}<U_K$。在给定权重，只要有一个中心满足 $-G/z\ge U_{j+1}$，就能排除全部 $k>j$ 的三位中心，因为它们的间隙严格较大。表中最优者最终满足这个判据。结合 $J=j$ 的有界得分定理可知，**固定 $p=1$、得分不限上界时，最终仍恰是同两个拆分最优**。第 4 节的 $P=1$ 还包含更长模式。
+
+* [`Patterns.Weighted.DimerSign.cap_bound`](Patterns/DimerSignCeiling.lean) · [`Patterns.Weighted.ThreeBit.cap_lub`](Patterns/ThreeBitCap.lean) · [`Patterns.Weighted.ThreeBit.cap_omitted`](Patterns/ThreeBitCap.lean)
+* [`Patterns.Weighted.ThreeBit.above_cap`](Patterns/ThreeBitTail.lean) · [`Patterns.Weighted.ThreeBit.restricted`](Patterns/ThreeBitRestricted.lean) · [`Patterns.Weighted.ThreeBit.from_longer`](Patterns/ThreeBitRestricted.lean)

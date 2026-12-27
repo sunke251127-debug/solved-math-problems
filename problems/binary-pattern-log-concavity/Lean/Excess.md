@@ -20,11 +20,12 @@ The excess measures how far the length is above the short end of this row. Use $
 | III | $(0,0,0)$ | $2/3$ | $3,5$ |
 | IV | $(0,0,1)$ | $2/3$ | $3,5$ |
 
-Fix $M$ and a boundary flag $\epsilon$. For every $b>C$ there is an $N$ such that $L<b$ whenever $m\le M$, $k\ge N$ and $z>0$. Either split of the extra pattern is allowed. The bound is asymptotic. A [finite center](ThreeBit.md) can exceed it.
+Fix a boundary flag $\epsilon$ and allow arbitrary excess. For every $b>C$ we have $L<b$ whenever $(k+1)(b-C)\ge4$ and $z>0$. This [explicit threshold](../two-run/dimer-sign.md#score) works for either split. The constant is asymptotic. A [finite center](ThreeBit.md#cap) can exceed it.
 
-Along any such sequence with $k\to\infty$, we have $L\to C$ **if and only if** $k/z\to0$ and eventually only the listed excesses occur. The two orientations with the same flag may alternate. If $m<3$ the right row vanishes. If $m\ge3$ the central count is positive. Lean uses total division in the empty case.
+Along any sequence of positive weights with the same flag and $k\to\infty$, we have $L\to C$ **if and only if** $k/z\to0$ and eventually only the listed excesses occur. The two orientations with the same flag may alternate. If $m<3$ the right row vanishes. If $m\ge3$ the central count is positive. Lean uses total division in the empty case.
 
 * [`Patterns.Weighted.Excess.cutoff`](Patterns/ExcessCut.lean) · [`Patterns.Weighted.Excess.band_iff`](Patterns/ExcessBounded.lean)
+* [`Patterns.Weighted.DimerSign.uniform`](Patterns/DimerSignHigh.lean) · [`Patterns.Weighted.DimerSign.optimal_iff`](Patterns/DimerSignOptimal.lean)
 * [`Patterns.Weighted.Excess.small`](Patterns/ExcessParameter.lean) · [`Patterns.Weighted.Excess.support`](Patterns/ExcessSupport.lean)
 
 **Examples.** For each listed excess choose orientation III or II according to the flag, with base $01$ and added pattern $001$ or $110$, respectively. Set $k=2(i+K)+1$, $n=(3k+\epsilon+m)/2$ and $z=k^2$. These [witnesses](Patterns/ExcessSharp.lean) have positive support from the first term for every score cutoff $K$.
@@ -53,6 +54,7 @@ With $m$ fixed, the coefficient of $x^j$ tends to $1/(j!w!)$. A positive finite 
 <a name="scope"></a>
 ## 3　What remains for unrestricted scores?
 
-If a three-bit sequence with $k,z\to\infty$ stays above a fixed $b>2/3$, its excess must tend to infinity. Given the [high-score estimate](Recovery.md#tail) for $p\ge2$, the estimate for $p\ge1$ is therefore equivalent to its restriction to $p=1$ and $m\to\infty$. The [finite coefficient proof](../two-run/dimer-sign.md#limit) settles growing excess. [Longer patterns](../two-run/global-tail.md) require a separate argument. Both remain inputs to this Lean reduction.
+The [finite coefficient proof](../two-run/dimer-sign.md#limit) supplies the last step. If $k,m\to\infty$, the upper limit of the loss is at most zero uniformly over $z>0$. More directly, the [runner-up bound](Patterns/DimerSignPeak.lean) forces every maximizing sequence eventually into the table. Thus the bounded-excess criterion holds at arbitrary excess. Combining with the previous reduction, the [high-score estimate](Recovery.md#tail) for $p\ge2$ implies the estimate for $p\ge1$. The [estimate for longer patterns](../two-run/global-tail.md) remains an input.
 
 * [`Patterns.Weighted.Excess.diverges`](Patterns/ExcessCut.lean) · [`Patterns.Weighted.Excess.estimate_iff`](Patterns/ExcessTransfer.lean)
+* [`Patterns.Weighted.DimerSign.growing`](Patterns/DimerSignHigh.lean) · [`Patterns.Weighted.Excess.growing`](Patterns/ExcessUnbounded.lean) · [`Patterns.Weighted.Excess.transfer`](Patterns/ExcessUnbounded.lean)

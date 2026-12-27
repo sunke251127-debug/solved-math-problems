@@ -33,7 +33,7 @@ theorem Frame.profile_bound (hr : p.r=2*b+1) :
   have h₁ := p.row.1
   have h₂ := p.slack_pos
   apply correction_le
-  · positivity
+  · exact_mod_cast p.hk
   · exact_mod_cast p.degree.1
   · exact_mod_cast p.degree.2
   · exact_mod_cast (show p.k ≤ 2*b+1 by omega)

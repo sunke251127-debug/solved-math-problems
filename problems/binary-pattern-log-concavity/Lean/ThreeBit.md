@@ -65,9 +65,36 @@ Lean computes the lists by the guarded binomial recurrence. A separate [check](.
 <a name="all"></a>
 ## 4. What is left at unbounded scores?
 
-Fix either split of the winning center. Its two splits are eventually the only global minimizers **if and only if** no sequence with $z,k\to\infty$ can tie or beat its gap at each step. The [analytic tail estimate](../two-run/global-tail.md) suffices. In the Lean transfer that estimate remains a hypothesis.
+Fix either split of the winning center. Its two splits are eventually the only global minimizers **if and only if** no sequence with $z,k\to\infty$ can tie or beat its gap at each step. The [analytic tail estimate](../two-run/global-tail.md) suffices. In Lean, only the case $p\ge2$ remains a hypothesis.
 
 The constant $2/3$ in the estimate cannot be lowered. At odd score $r$ and $d=1$ the limiting rate is $2(r+4)/(3(r+2))$. Choosing successively larger scores and weights gives a sequence approaching $2/3$ from above. This direction uses no tail estimate.
 
 * [`Patterns.Weighted.ThreeBit.all_iff`](Patterns/ThreeBitAll.lean) · [`Patterns.Weighted.ThreeBit.all_of_estimate`](Patterns/ThreeBitAll.lean)
 * [`Patterns.Weighted.ThreeBit.all_limit`](Patterns/ThreeBitAll.lean) · [`Patterns.Weighted.ThreeBit.sharp`](Patterns/ThreeBitSharp.lean)
+
+<a name="cap"></a>
+## 5. Sharp bound for the extra length three alone
+
+Remove the upper bound on $k$ and keep $p=1$. For each $K\ge1$, the exact least upper bound is
+
+$$
+U_K=\sup_{\substack{p=1,\ k\ge K,\ n\ge1\\ z>0,\ b_k>0}}\frac{-G}{z}
+=\begin{cases}
+4/3&K=1,\\
+24/25&j=3,\\
+2(j+4)/(3(j+2))&j\ge5.
+\end{cases}
+$$
+
+**No finite positive weight attains this value.** The [strict finite inequality](../two-run/dimer-sign.md#result) bounds each positive loss by the leading rate in (1) there. Dropping the boundary correction and increasing $k,s$ to $r,r+1$ raises that bound to $A(r,d)$, with $d=w-1$. At fixed $d$ the rate decreases with $r$. The table gives the sharp value from $j=3$ on. For $j=1$, the identity
+
+$$
+A(1,d)=4/3-8/(3(d+2)(d+3))
+$$
+
+gives sharpness by first letting $z\to\infty$ in direction IV, then $d\to\infty$.
+
+**A finite test.** For $K\ge2$ we have $U_{j+1}<U_K$. As soon as a witness satisfies $-G/z\ge U_{j+1}$, every three-bit center with $k>j$ has strictly larger gap at that weight. The winner in the table eventually passes this test. Combining with the band result at $J=j$ shows that **with $p=1$ and no score ceiling, exactly the same two splits eventually minimize the gap**. The larger family $P=1$ also includes longer patterns, as discussed in Section 4.
+
+* [`Patterns.Weighted.DimerSign.cap_bound`](Patterns/DimerSignCeiling.lean) · [`Patterns.Weighted.ThreeBit.cap_lub`](Patterns/ThreeBitCap.lean) · [`Patterns.Weighted.ThreeBit.cap_omitted`](Patterns/ThreeBitCap.lean)
+* [`Patterns.Weighted.ThreeBit.above_cap`](Patterns/ThreeBitTail.lean) · [`Patterns.Weighted.ThreeBit.restricted`](Patterns/ThreeBitRestricted.lean) · [`Patterns.Weighted.ThreeBit.from_longer`](Patterns/ThreeBitRestricted.lean)

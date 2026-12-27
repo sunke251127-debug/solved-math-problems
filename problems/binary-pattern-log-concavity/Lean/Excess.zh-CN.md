@@ -20,11 +20,12 @@ $$
 | III | $(0,0,0)$ | $2/3$ | $3,5$ |
 | IV | $(0,0,1)$ | $2/3$ | $3,5$ |
 
-固定 $M$ 和边界标志 $\epsilon$。对任意 $b>C$，存在 $N$，只要 $m\le M$、$k\ge N$、$z>0$，就有 $L<b$。附加模式可以任选两种拆分之一。这是渐近界，[有限中心](ThreeBit.zh-CN.md)的损失可以超过它。
+固定边界标志 $\epsilon$，余量任意。对任意 $b>C$，只要 $(k+1)(b-C)\ge4$ 且 $z>0$，就有 $L<b$。这个[显式门槛](../two-run/dimer-sign.zh-CN.md#score)允许两种拆分。这里的常数是渐近界，[有限中心](ThreeBit.zh-CN.md#cap)的损失可以超过它。
 
-对任意满足上述范围且 $k\to\infty$ 的序列，$L\to C$ **当且仅当** $k/z\to0$ 且从某项起余量只取表中所列的值。同一边界标志对应的两个方向可交替出现。若 $m<3$，右邻列为零。若 $m\ge3$，中心计数严格为正。中心为空时 Lean 按除以零得零的约定计算。
+对边界标志固定、权重为正且 $k\to\infty$ 的序列，$L\to C$ **当且仅当** $k/z\to0$ 且从某项起余量只取表中所列的值。同一边界标志对应的两个方向可交替出现。若 $m<3$，右邻列为零。若 $m\ge3$，中心计数严格为正。中心为空时 Lean 按除以零得零的约定计算。
 
 * [`Patterns.Weighted.Excess.cutoff`](Patterns/ExcessCut.lean) · [`Patterns.Weighted.Excess.band_iff`](Patterns/ExcessBounded.lean)
+* [`Patterns.Weighted.DimerSign.uniform`](Patterns/DimerSignHigh.lean) · [`Patterns.Weighted.DimerSign.optimal_iff`](Patterns/DimerSignOptimal.lean)
 * [`Patterns.Weighted.Excess.small`](Patterns/ExcessParameter.lean) · [`Patterns.Weighted.Excess.support`](Patterns/ExcessSupport.lean)
 
 **实例。** 对每个列出的余量，按边界标志选方向 III 或 II。基模式取 $01$，附加模式分别取 $001$ 或 $110$。令 $k=2(i+K)+1$、$n=(3k+\epsilon+m)/2$、$z=k^2$。任取起始得分 $K$，这些[构造](Patterns/ExcessSharp.lean)从第一项起就有正的中心计数。
@@ -53,6 +54,7 @@ $$
 <a name="scope"></a>
 ## 3　不限得分还需什么？
 
-若三位模式序列满足 $k,z\to\infty$ 且损失始终不低于某个 $b>2/3$，余量必趋于无穷。因此给定 $p\ge2$ 的[高分估计](Recovery.zh-CN.md#tail)，$p\ge1$ 的估计等价于只检验 $p=1$ 且 $m\to\infty$ 的情形。[有限系数法](../two-run/dimer-sign.zh-CN.md#limit)处理增长余量。[更长模式](../two-run/global-tail.md)另行论证。这两个估计在此处的 Lean 归约中仍为输入。
+[有限系数法](../two-run/dimer-sign.zh-CN.md#limit)给出了最后一步。只要 $k,m\to\infty$，在所有 $z>0$ 上损失的上极限至多为零。更直接地，[次优余量的统一界](Patterns/DimerSignPeak.lean)要求任何逼近锐常数的序列最终留在表内。因此有界余量的充要条件也适用于任意余量。结合原来的归约，给定 $p\ge2$ 的[高分估计](Recovery.zh-CN.md#tail)，即可推出 $p\ge1$ 的估计。[更长模式的估计](../two-run/global-tail.md)仍是输入。
 
 * [`Patterns.Weighted.Excess.diverges`](Patterns/ExcessCut.lean) · [`Patterns.Weighted.Excess.estimate_iff`](Patterns/ExcessTransfer.lean)
+* [`Patterns.Weighted.DimerSign.growing`](Patterns/DimerSignHigh.lean) · [`Patterns.Weighted.Excess.growing`](Patterns/ExcessUnbounded.lean) · [`Patterns.Weighted.Excess.transfer`](Patterns/ExcessUnbounded.lean)

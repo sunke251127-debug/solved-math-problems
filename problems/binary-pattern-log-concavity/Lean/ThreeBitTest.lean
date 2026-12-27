@@ -1,4 +1,4 @@
-import Patterns.ThreeBitAll
+import Patterns.ThreeBitRestricted
 
 /-!
 At large weights the first odd score remains the only winner
@@ -41,7 +41,18 @@ example : Tendsto (fun z : ℝ => -sInf (LongPattern.scores 1 6 8 z) / z) atTop 
     norm_num [firstOddAtLeast,ThreeBit.top,ThreeBit.best,ThreeBit.slope]]
   exact ThreeBit.limit (by decide) (by decide)
 
-example (h : Recovery.Estimate 1 4) :
+example : IsLUB (ThreeBit.losses 1) (4/3) := by
+  simpa [DimerSign.cap] using ThreeBit.cap_lub 1
+
+example : IsLUB (ThreeBit.losses 3) (24/25) := by
+  simpa [DimerSign.cap,firstOddAtLeast,ThreeBit.exact_value] using ThreeBit.cap_lub 3
+
+example :
+    ∀ᶠ z : ℝ in atTop, ∀ c : Center, ThreeBit.wins 4 c z ↔
+      c.p=1 ∧ c.base=true ∧ c.start=true ∧ c.k=5 ∧ c.n=12 :=
+  ThreeBit.restricted (K:=4) (by decide)
+
+example (h : Recovery.Estimate 2 4) :
     ∀ᶠ z : ℝ in atTop, ∀ c : Center, Joint.optimizer 1 4 c z ↔
       c.p=1 ∧ c.base=true ∧ c.start=true ∧ c.k=5 ∧ c.n=12 :=
-  ThreeBit.all_of_estimate (K:=4) (by decide) h
+  ThreeBit.from_longer (K:=4) (by decide) h

@@ -273,7 +273,7 @@ $$
  -G/z < 4/(k+1)+8/(m+4).
 $$
 
-因此 $k,m$ 同时趋于无穷时，上极限至多为零。这里 [第 5 节 的有界余量定理](../Lean/Excess.zh-CN.md#result)与有限不等式合用，已经给出 (1) 第二行以及两类方向逼近各自锐界的充要条件。下文保留另一种证明，其中 (12) 直接控制比值 $R$。
+因此 $k,m$ 同时趋于无穷时，上极限至多为零。[Lean 的统一上界](../Lean/Patterns/DimerSignHigh.lean)给出 (1) 第二行。[次优余量的界](dimer-sign.zh-CN.md#score)配合第 5 节的计算，得到[两类方向逼近各自锐界的充要条件](../Lean/Patterns/DimerSignOptimal.lean)。下文保留另一种证明，其中 (12) 直接控制比值 $R$。
 
 当 $m\to\infty,\ z/k$ 有界时，[三位临界证明第 4 节](hermite.md)已给出 $G>0$。现在设 $z/k\to\infty$。我们证明
 

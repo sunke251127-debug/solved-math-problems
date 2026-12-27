@@ -54,6 +54,7 @@ import Patterns.RecoveryTransfer
 import Patterns.PermanentSharp
 import Patterns.ChampionGlobal
 import Patterns.ThreeBitAll
+import Patterns.ThreeBitRestricted
 import Patterns.CoverAll
 import Patterns.CriticalOrderCounts
 import Patterns.CriticalOrderLocal
@@ -95,6 +96,7 @@ import Patterns.DensitySharp
 import Patterns.HermiteSharp
 import Patterns.HermiteRateSequences
 import Patterns.ExcessTransfer
+import Patterns.ExcessUnbounded
 import Patterns.DimerSignAll
 
 

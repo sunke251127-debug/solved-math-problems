@@ -306,6 +306,11 @@ def check_dimer_signs(limit=54):
                 assert profile*w <= 4 and (profile == peak) == (m in best)
                 assert profile <= (peak if m in best else runner)
                 assert rate <= profile+F(4, k+1)
+                slope = F(4*w*(w+r+2), (w+1)*(w+2)*(r+2))
+                cap = F(4, 3) if r == 1 else (F(24, 25) if r == 3
+                                              else F(2*(r+4), 3*(r+2)))
+                assert rate <= slope <= cap
+                assert (rate == slope) == bool(s == k+1)
                 changes += 1
                 if l:
                     assert (24*s*(s+w+1)*det[r-2]
