@@ -31,7 +31,7 @@ theorem dimer_power (ht : 2 ≤ t) (hp : t ≤ p) (hx : 0 ≤ x) (hu : x ≤ 1)
   | zero => simp
   | succ i ih =>
     have ht := dimer_step ht hp hx hu (short_invariant hl hn i) (by omega)
-    rw [Nat.succ_mul,show d-2*(i+1)=d-2*i-2 by omega,pow_succ',mul_assoc (1/(t.choose 2:ℝ) * discount p t x)]
+    rw [Nat.succ_mul i p,show d-2*(i+1)=d-2*i-2 by omega,pow_succ',mul_assoc (1/(t.choose 2:ℝ) * discount p t x)]
     exact ht.trans (mul_le_mul_of_nonneg_left (ih (by omega))
       (mul_nonneg (by positivity) (pow_nonneg (sub_nonneg.mpr hu) _)))
 
