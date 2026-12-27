@@ -43,7 +43,7 @@ theorem mixed_sign (hn : p < n) :
   · rw [cap_stop hs,mul_zero]
     positivity
   have hl : domino p n ≤ (p:ℝ)-1 := by
-    rw [domino_at,← Nat.cast_one,← Nat.cast_sub (by omega : 1 ≤ p)]
+    rw [domino_at,← Nat.cast_one (R:=ℝ),← Nat.cast_sub (by omega : 1 ≤ p)]
     exact_mod_cast (show n-p-1 ≤ p-1 by omega)
   calc
     _ ≤ ((p:ℝ)-1)*p := mul_le_mul hl (cap_height p n)

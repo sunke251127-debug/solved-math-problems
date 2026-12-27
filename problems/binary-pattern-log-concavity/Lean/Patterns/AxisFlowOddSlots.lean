@@ -23,7 +23,8 @@ theorem one_slot (h : RegularPairs p m.z) (hp : 2 ≤ p) (c n : ℕ) :
   have hb := double_bound hp hu n
   have he : tiles m p c 2 n = (step p ⊛ tiles m p c 1) n +
       m.z * (domino p ⊛ tiles m p c 0) n := by
-    rw [tiles,Pi.add_apply,Pi.smul_apply,smul_eq_mul]
+    change tiles m p c (0+2) n = _
+    rw [recurrence m p c 0 n,ordinary,double_shift]
   rw [det,he,ordinary]
   linarith only [hh,ha,mul_le_mul_of_nonneg_left hb m.hz]
 

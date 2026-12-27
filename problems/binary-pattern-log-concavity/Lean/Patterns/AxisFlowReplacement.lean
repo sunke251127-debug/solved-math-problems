@@ -41,7 +41,8 @@ theorem replace_one (hp : 3 ≤ p) (h : RegularPairs p m.z) (c n : ℕ) :
   have hb := replace_square hp hu n
   have he : tiles m p c 2 n = (step p ⊛ tiles m p c 1) n +
       m.z * (domino p ⊛ tiles m p c 0) n := by
-    rw [tiles,Pi.add_apply,Pi.smul_apply,smul_eq_mul]
+    change tiles m p c (0+2) n = _
+    rw [recurrence m p c 0 n,ordinary,double_shift]
   have ht := (factor_pos hp).le
   rw [det,he,ordinary]
   linarith only [mul_le_mul_of_nonneg_left hh ht,mul_le_mul_of_nonneg_left ha ht,
