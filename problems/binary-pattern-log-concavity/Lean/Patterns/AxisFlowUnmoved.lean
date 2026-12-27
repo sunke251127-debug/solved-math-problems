@@ -44,7 +44,6 @@ theorem small_left (hp : 1 ≤ p) (hq : q ≤ s+2) (t : ℕ) :
   apply le_trans (mul_le_mul_of_nonneg_right hl (show 0 ≤ 1+t/((p:ℝ)*(s+2)) by positivity))
   apply le_of_eq
   field_simp
-  <;> ring
 
 theorem fixed_box_product (hp : 1 ≤ p) (hq : q ≤ s+2) {h : ℝ}
     (hy : (v:ℝ)+2 ≤ h*(t+1)) (w : ℕ) :

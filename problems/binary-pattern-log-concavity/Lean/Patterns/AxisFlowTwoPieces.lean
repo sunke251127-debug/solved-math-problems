@@ -25,7 +25,7 @@ theorem piece_core {n a : ℕ} (h : n=a+i*p+s+q+t) :
     Space.core p s n (q+2*i) i a = piece p s q i t := by
   rw [core_boxes (a:=q+2*i) (b:=a) (s:=s) (p:=p) (n:=n) (i:=i) (t:=t) (by rw [show q+2*i-2*i=q by omega]; exact h),
     show q+2*i-i=q+i by omega,show q+2*i-2*i=q by omega]
-  <;> rfl
+  rfl
 
 theorem unchanged_mul {b h : ℝ} (hp : 1 ≤ p) (hq : q ≤ s+2)
     (hy : (v:ℝ)+2 ≤ h*(t+1)) (hb : 0 ≤ b)

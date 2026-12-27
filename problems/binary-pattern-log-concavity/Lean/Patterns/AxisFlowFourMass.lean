@@ -19,7 +19,7 @@ local infixr:67 " ⊛ " => convolve
 theorem four_keep {a b c d : ℝ} (ht : t < p)
     (ha : a*(p:ℝ) ≤ t+1) (hb : b*(p:ℝ) ≤ t+2)
     (hc : c*(p:ℝ) ≤ t+3) (hd : d*(p:ℝ) ≤ t+4)
-    (ha' : 0 ≤ a) (hb' : 0 ≤ b) (hc' : 0 ≤ c) (hd' : 0 ≤ d) :
+    (_ha' : 0 ≤ a) (hb' : 0 ≤ b) (hc' : 0 ≤ c) (hd' : 0 ≤ d) :
     a*b*c*d/24*(p:ℝ)^4 ≤ ∑ i ∈ range (t+1), boxes p 0 3 i := by
   have h₁ := mul_le_mul ha hb (by positivity) (by positivity)
   have h₂ := mul_le_mul hc hd (by positivity) (by positivity)

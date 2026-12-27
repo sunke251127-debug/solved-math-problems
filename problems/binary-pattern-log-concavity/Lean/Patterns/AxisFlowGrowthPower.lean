@@ -34,7 +34,7 @@ theorem growth_power (hx : 0 ≤ x) (hi : 1 ≤ i) (hn : i ≤ n) :
       (show 0 ≤ 1+x/((n:ℝ)+1) by positivity) n
     have he : ((n:ℝ)+1)*(1+x/(n+1))-n*(1+x/n)=1 := by
       field_simp
-      <;> ring
+      ring
     rw [he,mul_one] at ht
     exact ih.trans ht
 

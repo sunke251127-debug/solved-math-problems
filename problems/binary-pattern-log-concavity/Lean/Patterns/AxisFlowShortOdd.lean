@@ -26,7 +26,7 @@ theorem odd_upper (ho : j%2=1) (hj : j ≤ k+1) (hx : 0 ≤ x) :
     unfold oddGap scale
     push_cast
     field_simp
-    <;> ring
+    ring
   rw [hf]
   push_cast at hk ⊢
   have ht := mul_le_mul_of_nonneg_right hk (show 0 ≤ 2*(m:ℝ)+1+2 by positivity)

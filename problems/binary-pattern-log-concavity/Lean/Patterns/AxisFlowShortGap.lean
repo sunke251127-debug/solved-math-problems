@@ -30,7 +30,7 @@ theorem short_quotient (hp : 1 ≤ P) (hw : P ≤ p) (hk : 1 ≤ k) (hz : 0 ≤ 
     apply le_of_mul_le_mul_left _ hh
     apply h.trans
     unfold pairCeiling dimerScale
-    exact le_of_eq (by field_simp; ring)
+    exact le_of_eq (by field_simp)
   apply hu.trans
   exact add_le_add le_rfl (mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right
     (div_le_div_of_nonneg_left hz (by positivity)
