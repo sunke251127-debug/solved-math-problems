@@ -129,6 +129,8 @@ $$
 
 四次例子的 Lean 稿从 [`Patterns.Weighted.ManyRoots.compute`](Lean/Patterns/ManyRootsCount.lean) 的有限计数公式出发。由 [`Patterns.Weighted.ManyRoots.Match64.determinant`](Lean/Patterns/ManyRootsQuartic.lean) 得整系数四次式，再由 [`Patterns.Weighted.ManyRoots.four_roots`](Lean/Patterns/ManyRootsQuartic.lean) 得四个互不相交的开区间和全部非负权重上的线性因子分解。
 
+**[统一的两根族](two-run/many-roots.zh-CN.md#eight)。** 令 $p\ge6,\ k\ge11,\ n=2k+\rho+d+p-2$。保留左常数项的贡献，得到不分小参数的严格比较 $99\cdot77/(100\cdot230)+760/207>4$。由 [`Patterns.Weighted.ManyRoots.FamilyAt.margin`](Lean/Patterns/ManyRootsComparison.lean) 和 [`Patterns.Weighted.ManyRoots.all_pairs`](Lean/Patterns/ManyRootsTwo.lean)，每种拆分、每个方向均有两个正单根。得分为十时，[`Patterns.Weighted.ManyRoots.ten_strict`](Lean/Patterns/ManyRootsTen.lean) 给出一个恒正例子。
+
 <a name="fixed-rate"></a>
 
 #### 固定中心的极限斜率

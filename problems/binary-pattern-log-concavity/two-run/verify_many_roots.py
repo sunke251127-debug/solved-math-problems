@@ -77,14 +77,16 @@ def quadratics(pages):
                     minima[k] = min(margin, minima.get(k, margin))
                 if index == 2 and k == 10:
                     assert det[1]**2-4*det[0]*det[2] == -3069478800
+                    assert [324*det[i] for i in range(3)] == [
+                        146556**2+3069478800, -2*162*146556, 162**2]
                 if index == 2 and k == 11:
                     assert det == {0: 148681000, 1: -256750, 2: 100}
                     signs(det, [0, 1024, 2048])
     values = ",".join(str(minima[k]) for k in range(11, 16))
     assert all(values in page for page in pages)
-    for k, ell in [(16, 4), (11, 5)]:
-        assert ((k-3)*(2*k-2)*(2*k-3)*ell*(ell-1)
-                > 8*(k-1)*(2*k+1)*(2*k+2))
+    assert 462*12*230 == 77*552*30 and 8*380*6*207 == 760*9*552
+    assert 99*77*207+760*230*100 > 4*100*230*207
+    assert comb(26, 6) >= 2200 and comb(26, 5) >= 100
     print("Quadratic: 28 pattern pairs, k = 10..16. Minimum margins:", values)
 
 

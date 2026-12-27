@@ -21,3 +21,12 @@ example :
     ∃ u ∈ Ioo (1000000:ℝ) 1000000000, ∃ v ∈ Ioo (1000000000:ℝ) 10000000000000,
     ∀ z : ℝ, 0 ≤ z → DimerSign.wordDet sample z = 14400*(z-s)*(z-t)*(z-u)*(z-v) :=
   location.four
+
+private def example11 : Axis.Center :=
+  ⟨false,false,3,3,26,11,by decide,by decide,by decide⟩
+
+example : Two example11 :=
+  FamilyAt.two (c:=example11) ⟨by decide,by decide,by decide⟩
+
+example (z : ℝ) (hz : 0 ≤ z) : 0 < DimerSign.wordDet ten z :=
+  ten_strict hz

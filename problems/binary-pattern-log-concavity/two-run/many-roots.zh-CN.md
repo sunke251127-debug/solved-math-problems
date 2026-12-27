@@ -160,17 +160,31 @@ $$
 \end{aligned}
 $$
 
-左常数项的余量恰为 $p$，须扣除一个有界部件达到 $p$ 的 $b$ 种选择。其余余量均小于 $p$。常数项由[零权重严格比较](../Lean/Patterns/AxisWords.lean)为正，二次项为 $b^2>0$。在 $z=B/b$ 只需 $(Lb+cB)U>4B^2b$。有
+左常数项的余量恰为 $p$，须扣除一个有界部件达到 $p$ 的 $b$ 种选择。其余余量均小于 $p$。常数项由[零权重严格比较](../Lean/Patterns/AxisWords.lean)为正，二次项为 $b^2>0$。在 $z=B/b$ 只需 $(Lb+cB)U>4B^2b$。令 $L_0=L+b$。因 $T\ge22,\ \ell\ge4,\ b\ge9$，直接比较相邻二项式得
 
 $$
- \frac{cU}{Bb}\ge
- \frac{k-3}{k-1}\frac{(2k-2)(2k-3)}{(2k+1)(2k+2)}
- \frac{\ell(\ell-1)}2 .
+\begin{aligned}
+ \frac{L_0U}{B^2}
+ &=\frac{T(T-1)}{(T+1)(T+2)}
+       \frac{\ell(\ell-1)}{(\ell+1)(\ell+2)}\ge\frac{77}{230},\\
+ \frac{cU}{Bb}
+ &\ge\frac{b-1}{b}\frac{(T-2)(T-3)}{(T+1)(T+2)}
+       \frac{\ell(\ell-1)}{2}\ge\frac{760}{207}.
+\end{aligned}
 $$
 
-右端各因子递增，在 $(k,\ell)=(16,4),(11,5)$ 均大于 4。余下 $\ell=4,11\le k\le15$ 只需代入上式。四个方向中 $(Lb+cB)U-4B^2b$ 的最小值依次为
+又有 $L_0\ge\binom{T+4}6\ge100T\ge100b$。中间一步从 $T=22$ 归纳，每增加一步至少增加 $\binom{26}5\ge100$。因此
+$$
+ \frac{(Lb+cB)U}{B^2b}
+ \ge \frac{99}{100}\frac{77}{230}+\frac{760}{207}>4 .
+$$
+这证明了统一结论。作为单独的复核，取 $\ell=4,11\le k\le15$。四个方向中 $(Lb+cB)U-4B^2b$ 的最小值依次为
 $104922675,908069400,2972293665,7533922560,16685433479$。
-得分下限对这族统一结论不能再降。方向 III、$p=6,k=10$ 时判别式为 $-3069478800$。在 $k=11$ 已有
+得分下限不能再降。方向 III、$p=6,k=10$ 时判别式为 $-3069478800$。更具体地，
+$$
+ 324\Delta(z)=(162z-146556)^2+3069478800>0 .
+$$
+在 $k=11$ 已有
 
 $$
               \Delta(z)=148681000-256750z+100z^2 ,
@@ -184,3 +198,5 @@ $$
 上面的全参数构造是数学证明。[整数脚本](verify_many_roots.py)核对短证据，并在 $1\le d_*\le12$、$k=400$、$\ell=4d_*$ 时复核四个方向的变号。一般构造尚未完成形式化。本页是 AI 辅助研究稿，尚未经独立同行评审。
 
 **四次例子的 Lean 稿。** [行走公式](../Lean/Patterns/ManyRootsWalk.lean)利用余量小于两倍宽度，只需一次容斥。[九个系数](../Lean/Patterns/ManyRootsTable.lean)用整数归约计算。[四根定理](../Lean/Patterns/ManyRootsQuartic.lean)对全部拆分给出四个开区间，并在整个非负轴上证明行列式为首项系数乘四个一次因子。见[示例](../Lean/ManyRootsTest.lean)。
+
+**二次族的 Lean 稿。** [统一下界](../Lean/Patterns/ManyRootsMargin.lean)保留常数项的贡献。[全部方向和拆分](../Lean/Patterns/ManyRootsTwo.lean)的定理给出两个正根和精确分解。[得分为十](../Lean/Patterns/ManyRootsTen.lean)的例子说明下限已最优。

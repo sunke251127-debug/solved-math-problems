@@ -202,6 +202,7 @@ For three bits the argument runs from the tiling counts to the sign change. The 
 | [Negative leading coefficients](../two-run/small-pattern-sign.md#negative) at arbitrary odd degrees, starting at seven bits | [`Patterns.Weighted.SmallSign.polynomial`](Patterns/SmallSignLiteral.lean) · [`Patterns.Weighted.SmallSign.negative`](Patterns/SmallSignFailure.lean) · [`Patterns.Weighted.SmallSign.every_split`](Patterns/SmallSignFailure.lean) |
 | Constant and final coefficients, existence of a positive root without intermediate sign assumptions | [`Patterns.Weighted.SmallSign.initial_pos`](Patterns/SmallSignConstant.lean) · [`Patterns.Weighted.SmallSign.high_iff`](Patterns/SmallSignHighest.lean) · [`Patterns.Weighted.SmallSign.sign_root`](Patterns/SmallSignRoot.lean) · [`Patterns.Weighted.SmallSign.lower_odd_root`](Patterns/SmallSignRoot.lean) |
 | [Four distinct positive roots](../two-run/many-roots.md#four) at a single center, all splits | [`Patterns.Weighted.ManyRoots.one_correction`](Patterns/ManyRootsWalk.lean) · [`Patterns.Weighted.ManyRoots.compute`](Patterns/ManyRootsCount.lean) · [`Patterns.Weighted.ManyRoots.Match64.determinant`](Patterns/ManyRootsQuartic.lean) · [`Patterns.Weighted.ManyRoots.four_roots`](Patterns/ManyRootsQuartic.lean) |
+| [Two-root family](../two-run/many-roots.md#eight) in every orientation, exact score cutoff | [`Patterns.Weighted.ManyRoots.determinant_test`](Patterns/ManyRootsQuadratic.lean) · [`Patterns.Weighted.ManyRoots.FamilyAt.margin`](Patterns/ManyRootsComparison.lean) · [`Patterns.Weighted.ManyRoots.all_pairs`](Patterns/ManyRootsTwo.lean) · [`Patterns.Weighted.ManyRoots.ten_strict`](Patterns/ManyRootsTen.lean) |
 
 <a name="fixed-rate"></a>
 
@@ -381,7 +382,7 @@ For the [eventual theorem](../two-run/envelope-eventual.md), the starting length
 | Uniform score cutoffs, a sharp sequence and reduction to growing excess | [ExcessTest](ExcessTest.lean) |
 | A zero slack, both boundary corrections and the finite rate | [DimerSignTest](DimerSignTest.lean) |
 | Negative coefficients at degrees one and three, and the smallest boundary case | [SmallSignTest](SmallSignTest.lean) |
-| The 64-bit quartic for two runs of length nine | [ManyRootsTest](ManyRootsTest.lean) |
+| The 64-bit quartic and the sharp two-root threshold | [ManyRootsTest](ManyRootsTest.lean) |
 | Full-degree limit, small cutoffs, eight-bit switch and all equality cases | [FixedRateTest](FixedRateTest.lean) |
 | Nested patterns, shifts in length and score | [NestedTest](NestedTest.lean) · [DimerTest](DimerTest.lean) |
 | [Full-support backward ratios](../two-run/johnson.md) via the local inequality and a finite proof of conditional monotonicity, including the sharp Poisson example | [JohnsonTest](JohnsonTest.lean) |

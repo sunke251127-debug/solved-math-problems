@@ -160,17 +160,31 @@ $$
 \end{aligned}
 $$
 
-The left constant has slack exactly $p$, so we subtract the $b$ choices of a capped part reaching $p$. All other slacks are below $p$. The constant term is positive by [strict comparison at zero](../Lean/Patterns/AxisWords.lean), and the quadratic coefficient is $b^2>0$. At $z=B/b$ it suffices to show $(Lb+cB)U>4B^2b$. We have
+The left constant has slack exactly $p$, so we subtract the $b$ choices of a capped part reaching $p$. All other slacks are below $p$. The constant term is positive by [strict comparison at zero](../Lean/Patterns/AxisWords.lean), and the quadratic coefficient is $b^2>0$. At $z=B/b$ it suffices to show $(Lb+cB)U>4B^2b$. Write $L_0=L+b$. Since $T\ge22,\ \ell\ge4,\ b\ge9$, the adjacent binomial ratios give
 
 $$
- \frac{cU}{Bb}\ge
- \frac{k-3}{k-1}\frac{(2k-2)(2k-3)}{(2k+1)(2k+2)}
- \frac{\ell(\ell-1)}2 .
+\begin{aligned}
+ \frac{L_0U}{B^2}
+ &=\frac{T(T-1)}{(T+1)(T+2)}
+       \frac{\ell(\ell-1)}{(\ell+1)(\ell+2)}\ge\frac{77}{230},\\
+ \frac{cU}{Bb}
+ &\ge\frac{b-1}{b}\frac{(T-2)(T-3)}{(T+1)(T+2)}
+       \frac{\ell(\ell-1)}{2}\ge\frac{760}{207}.
+\end{aligned}
 $$
 
-Each factor on the right increases in its parameter, and the product exceeds 4 at both $(k,\ell)=(16,4),(11,5)$. For the remaining $\ell=4,11\le k\le15$ substitute the row formulas directly. The minima over all four orientations of $(Lb+cB)U-4B^2b$ are respectively
+Also $L_0\ge\binom{T+4}6\ge100T\ge100b$. The middle step follows by induction from $T=22$, with each increment at least $\binom{26}5\ge100$. Therefore
+$$
+ \frac{(Lb+cB)U}{B^2b}
+ \ge \frac{99}{100}\frac{77}{230}+\frac{760}{207}>4 .
+$$
+This proves the uniform result. As a separate check, take $\ell=4,11\le k\le15$. The minima of $(Lb+cB)U-4B^2b$ over the four orientations are respectively
 $104922675,908069400,2972293665,7533922560,16685433479$.
-The score cutoff is sharp for this uniform statement. In orientation III at $p=6,k=10$ the discriminant is $-3069478800$. Already at $k=11$ we have
+The score cutoff is sharp. In orientation III at $p=6,k=10$ the discriminant is $-3069478800$. More explicitly,
+$$
+ 324\Delta(z)=(162z-146556)^2+3069478800>0 .
+$$
+Already at $k=11$ we have
 
 $$
               \Delta(z)=148681000-256750z+100z^2 ,
@@ -184,3 +198,5 @@ with signs positive, negative, positive at $0,1024,2048$.
 The full construction above is a mathematical proof. The [integer script](verify_many_roots.py) checks the short certificates and verifies the sign changes for $1\le d_*\le12$, $k=400$, $\ell=4d_*$ in all four orientations. The general construction has yet to be fully formalized. This AI-assisted research draft has not undergone independent peer review.
 
 **Lean draft for the quartic.** The [walk formula](../Lean/Patterns/ManyRootsWalk.lean) uses a single inclusion-exclusion correction since the slack is less than two widths. Integer reduction computes [all nine entries](../Lean/Patterns/ManyRootsTable.lean). For every split the [four-root theorem](../Lean/Patterns/ManyRootsQuartic.lean) gives the four open intervals and a factorization into the leading coefficient and four linear factors over the entire nonnegative axis. See the [example](../Lean/ManyRootsTest.lean).
+
+**Lean draft for the quadratic family.** The [uniform estimate](../Lean/Patterns/ManyRootsMargin.lean) retains the contribution of the constant term. The [theorem for every orientation and split](../Lean/Patterns/ManyRootsTwo.lean) locates both positive roots and gives an exact factorization. The [score-ten example](../Lean/Patterns/ManyRootsTen.lean) establishes sharpness.

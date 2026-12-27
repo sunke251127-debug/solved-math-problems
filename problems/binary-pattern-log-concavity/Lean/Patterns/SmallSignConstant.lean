@@ -28,7 +28,7 @@ theorem supported (hp : 2 ≤ c.p) (hc : 0 < c.row 0 c.k) (hz : 0 ≤ z) :
 theorem gap_eq (hc : 0 < c.row z c.k) :
     c.gap z = ((c.k:ℝ)+1)*wordDet c z/(c.row z c.k)^2 := by
   unfold Center.gap wordDet
-  field_simp <;> ring
+  field_simp
 
 theorem word_zero (hc : 0 < c.row 0 c.k) : 0 < wordDet c 0 := by
   have hz : 0 < reference 1 1 0 := by
