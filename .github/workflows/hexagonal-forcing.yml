@@ -57,6 +57,10 @@ jobs:
           python3 -S code/lean_caps.py
           python3 -S code/lean_slim.py
           python3 -S code/lean_thirteen.py
+          python3 -S code/lean_cold.py
+          python3 -S code/lean_peak.py
+          python3 -S code/lean_chart_cover.py
+          python3 -S code/tile_atlas.py
           python3 -S formal/twelve/verify.py plan
           python3 code/lean_strings.py --search
           python3 code/check_strings.py
@@ -103,11 +107,11 @@ jobs:
           compression-level: 6
 
   pages:
-    name: Twelve contacts · part ${{ matrix.part }}
+    name: Geometric certificates · part ${{ matrix.part }}
     strategy:
       fail-fast: false
       matrix:
-        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     defaults:
@@ -141,7 +145,7 @@ jobs:
           compression-level: 6
 
   complete:
-    name: Order six · final classification and axiom checks
+    name: Full classification and axiom checks
     needs: [lean, pages]
     runs-on: ubuntu-24.04
     timeout-minutes: 150
@@ -166,7 +170,7 @@ jobs:
           path: ${{ runner.temp }}/hex
           merge-multiple: false
 
-      - name: Verify membership and digests, compile and replay the last six modules
+      - name: Verify membership and digests, compile and replay the last eight modules
         run: |
           bin="$(lean --print-prefix)/bin"
           python3 -u twelve/verify.py join --bundles "$RUNNER_TEMP/hex" \

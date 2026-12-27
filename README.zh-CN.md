@@ -24,6 +24,8 @@ $n>0$ 时，Lean 已给出 [$J(4n+3)$ 的精确值](problems/hexagonal-forcing/f
 
 [六阶最优图](problems/hexagonal-forcing/notes/31-六阶的完整分类与多区域下界.md)的 [Lean 完整分类](problems/hexagonal-forcing/formal/twelve/Complete6.lean)给出 4,309 类，恰有 11 类达到最大独立集总数的最小值 512。限定多个区域后最小值为 2,080，恰有 125 类取等。至此一至八阶的最优图数、次级极值、联合最优图数与联合最优谱数均有形式化证明。
 
+对 $k=4n+3+r\ge4$、$0\le r<4$，[Lean 证明](problems/hexagonal-forcing/formal/twelve/GeneralJoint.lean)最大独立集总数的最小值为 $J(k)=2^r a_n$，其中 $a_0=64$，$a_1=26880$，$a_{n+2}=416a_{n+1}-256a_n$。当 $k\ge7$ 时，[十九种截短图](problems/hexagonal-forcing/notes/tiles19.svg)、共享端类型与 13 格区数给出[联合取等判据](problems/hexagonal-forcing/notes/32-所有余类的次级极值与十九种截短格形.md)。
+
 [结论与反例](problems/hexagonal-forcing/RESULTS.md) · [论文 PDF](problems/hexagonal-forcing/output/pdf/六角系统中最大独立集强迫数的精确极值.pdf) · [Lean 主定理](problems/hexagonal-forcing/formal/Direct.lean) · [GitHub 验证](https://github.com/sunke251127-debug/solved-math-problems/actions/workflows/hexagonal-forcing.yml)
 
 ---

@@ -1,8 +1,8 @@
-"""Kernel replay for the twelve-contact tables, with optional distribution.
+"""Kernel replay for the contact and extremal tables, with optional distribution.
 
 Use 'plan' to check the dependency partition. A core build runs check.py
-with --replay --export DIR. Build each part (0 through 10) with 'piece'.
-The final 'join' requires all 12 same-source bundles. 'local' builds
+with --replay --export DIR. Build each part (0 through 13) with 'piece'.
+The final 'join' requires all 15 same-source bundles. 'local' builds
 everything in one empty directory and uses a single --fresh replay.
 All compilation modes need Lean and mathlib 4.28.0, never a network.
 """
@@ -22,10 +22,11 @@ PAGE = Path(__file__).resolve().parent
 BASE = PAGE.parent
 PROJECT = runpy.run_path(str(BASE/"check.py"))
 ROOT = set(PROJECT["NAMES"])
-PARTS = 11
+PAGES = 11
+PARTS = PAGES+3
 SIZE = {10: 60, 11: 157, 12: 411, 13: 1097}
 TABLES = [f"Table{n}" for n in SIZE]
-GLUE = TABLES + ["Complete6", "LastAudit"]
+GLUE = TABLES + ["Complete6", "ChartJoin", "GeneralJoint", "LastAudit"]
 PART_NAMES = [f"part{i}" for i in range(PARTS)]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 CLAIMS = set("""Hex.Honey.Grow.table10
@@ -57,7 +58,41 @@ Hex.Honey.six_first_gap
 Hex.Honey.N_to_eight
 Hex.Honey.J_to_eight
 Hex.Honey.jointN_to_eight
-Hex.Honey.T_to_eight""".split())
+Hex.Honey.T_to_eight
+Hex.Honey.Grow.gridRun4
+Hex.Honey.Grow.gridRun5
+Hex.Honey.Grow.gridRun7
+Hex.Honey.Grow.gridRun8
+Hex.Honey.Grow.gridRun10
+Hex.Honey.Grow.cold4n0
+Hex.Honey.Grow.cold5n0
+Hex.Honey.Grow.cold7n0
+Hex.Honey.Grow.cold8n2
+Hex.Honey.Grow.cold8n3
+Hex.Honey.Grow.cold10n4
+Hex.Honey.Grow.high10
+Hex.Honey.Grow.high12
+Hex.Honey.defect_tables
+Hex.Honey.Grow.level13
+Hex.Honey.heavy_tables
+Hex.Honey.J_all
+Hex.Honey.J_formula
+Hex.Honey.J_progression
+Hex.Honey.J_shift
+Hex.Honey.J_9_to_16
+Hex.Honey.same_joint_all
+Hex.Honey.jointN_growth
+Hex.Honey.World.joint_sites
+Hex.Honey.World.joint_order
+Hex.Honey.World.joint_tiles
+Hex.Honey.World.joint_geometry
+Hex.Honey.World.no_tiling
+Hex.Honey.World.tiling_independent
+Hex.Honey.joint_some_matching
+Hex.Honey.joint_all_matchings
+Hex.Honey.World.defect_gap
+Hex.Honey.World.defect_vector
+Hex.Honey.World.near_optimum""".split())
 
 
 def require(test, msg):
@@ -76,11 +111,35 @@ def distribution():
     groups = {name: [] for name in PART_NAMES}
     for n, size in SIZE.items():
         for j in range((size+19)//20):
-            tag = PART_NAMES[(j + (3 if n == 11 else 0)) % PARTS]
+            tag = PART_NAMES[(j + (3 if n == 11 else 0)) % PAGES]
             batch = f"Batch{n}x{j}"
             groups[tag].append(batch)
             owners[tag].add(batch)
             owners[tag].update(flat(n)+str(i) for i in range(20*j,min(20*j+20,size)))
+    # Three further disjoint closures cover the geometry and mass certificates.
+    # Give each row an owner explicitly so a missing page cannot go unnoticed.
+    def chart(tag, prefix, count):
+        owners[tag].update(f"{prefix}x{i}" for i in range(count))
+
+    for q, length, batches, joins, poses in [
+        (4,6,1,1,3), (5,3,1,3,3), (7,48,4,82,34), (8,20,2,4,0),
+        (10,182,16,60,0)
+    ]:
+        tag = PART_NAMES[PAGES + int(q==10)]
+        headers = [f"ColdProof{q}", f"GridRun{q}"]
+        groups[tag].extend(headers)
+        owners[tag].update(headers+[f"Grid{q}"])
+        chart(tag, f"ColdChart{q}", length)
+        chart(tag, f"ColdProof{q}", batches)
+        chart(tag, f"Poses{q}", poses)
+        chart(tag, ("LooseRim" if poses else "RimCase")+str(q), joins)
+    for q, length in [(10,29),(12,128)]:
+        tag = PART_NAMES[PAGES+2]
+        root = f"HighProof{q}"
+        groups[tag].append(root)
+        owners[tag].add(root)
+        chart(tag, root, (length+9)//10)
+        chart(tag, f"PeakChartBig{q}", length)
     return owners, groups
 
 
@@ -129,7 +188,7 @@ def inventory():
         record(file)
     require(closure(["Audit"], edges) == ROOT, "Incomplete core audit")
     final_scope = closure(["LastAudit"], edges)
-    require(EXTRA <= final_scope, "A twelve-contact module is not imported by LastAudit")
+    require(EXTRA <= final_scope, "A certificate module is not imported by LastAudit")
     for tag, batch in GROUPS.items():
         reached = closure(batch, edges) - ROOT
         require(reached == OWN[tag], f"Wrong imports in {tag}: {reached ^ OWN[tag]}")
@@ -202,7 +261,7 @@ def run():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("mode",choices=["plan", "piece", "join", "local"])
     p.add_argument("--part",type=int,choices=range(PARTS))
-    p.add_argument("--bundles",type=Path,help="Parent of core, part0, ..., part10")
+    p.add_argument("--bundles",type=Path,help="Parent of core, part0, ..., part13")
     p.add_argument("--mathlib",type=Path,default=PROJECT["LOCAL"]/"mathlib4-v4.28.0")
     tool = PROJECT["DEFAULT_LEAN"]
     p.add_argument("--lean",default=str(tool) if tool.is_file() else shutil.which("lean"))
@@ -245,6 +304,8 @@ def run():
                 return 5600
             if n.startswith("Extend"):
                 return 4000
+            if n.startswith(("RimCase","LooseRim","ColdChart","PeakChart","GridRun")):
+                return 3950
             if n in GLUE:
                 return 6400
             return PROJECT["memory"](n)
@@ -309,7 +370,7 @@ def run():
                 # The earlier jobs already replayed every import from scratch.
                 # Replay just the new declarations, sequentially to cap memory.
                 replay(n, False)
-            print("Complete order-six catalogue PASS.", flush=True)
+            print("Complete catalogue and uniform joint extremum PASS.", flush=True)
 
 
 if __name__=="__main__":

@@ -1,4 +1,4 @@
-import Complete6
+import GeneralJoint
 
 /-! Dependency audit for the table aggregation and its consequences. -/
 #print axioms Hex.Honey.Grow.table10
@@ -31,3 +31,37 @@ import Complete6
 #print axioms Hex.Honey.J_to_eight
 #print axioms Hex.Honey.jointN_to_eight
 #print axioms Hex.Honey.T_to_eight
+#print axioms Hex.Honey.Grow.gridRun4
+#print axioms Hex.Honey.Grow.gridRun5
+#print axioms Hex.Honey.Grow.gridRun7
+#print axioms Hex.Honey.Grow.gridRun8
+#print axioms Hex.Honey.Grow.gridRun10
+#print axioms Hex.Honey.Grow.cold4n0
+#print axioms Hex.Honey.Grow.cold5n0
+#print axioms Hex.Honey.Grow.cold7n0
+#print axioms Hex.Honey.Grow.cold8n2
+#print axioms Hex.Honey.Grow.cold8n3
+#print axioms Hex.Honey.Grow.cold10n4
+#print axioms Hex.Honey.Grow.high10
+#print axioms Hex.Honey.Grow.high12
+#print axioms Hex.Honey.defect_tables
+#print axioms Hex.Honey.Grow.level13
+#print axioms Hex.Honey.heavy_tables
+#print axioms Hex.Honey.J_all
+#print axioms Hex.Honey.J_formula
+#print axioms Hex.Honey.J_progression
+#print axioms Hex.Honey.J_shift
+#print axioms Hex.Honey.J_9_to_16
+#print axioms Hex.Honey.same_joint_all
+#print axioms Hex.Honey.jointN_growth
+#print axioms Hex.Honey.World.joint_sites
+#print axioms Hex.Honey.World.joint_order
+#print axioms Hex.Honey.World.joint_tiles
+#print axioms Hex.Honey.World.joint_geometry
+#print axioms Hex.Honey.World.no_tiling
+#print axioms Hex.Honey.World.tiling_independent
+#print axioms Hex.Honey.joint_some_matching
+#print axioms Hex.Honey.joint_all_matchings
+#print axioms Hex.Honey.World.defect_gap
+#print axioms Hex.Honey.World.defect_vector
+#print axioms Hex.Honey.World.near_optimum

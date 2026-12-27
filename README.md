@@ -24,6 +24,8 @@ Lean also proves that [all 2,101 shapes minimizing area at $k=8$](problems/hexag
 
 The [complete order-six classification](problems/hexagonal-forcing/formal/twelve/Complete6.lean) gives [4,309 optimal shapes](problems/hexagonal-forcing/notes/31-六阶的完整分类与多区域下界.md), including 11 with the minimum of 512 maximum independent sets. Requiring multiple regions raises that minimum to 2,080, attained by 125 shapes. This completes all four counts of shapes, secondary minima, joint minimizers and joint spectra through $k=8$.
 
+For $k=4n+3+r\ge4$ and $0\le r<4$, [Lean proves the secondary minimum](problems/hexagonal-forcing/formal/twelve/GeneralJoint.lean) $J(k)=2^r a_n$, with $a_0=64$, $a_1=26880$, $a_{n+2}=416a_{n+1}-256a_n$. From $k=7$ the [nineteen local shapes](problems/hexagonal-forcing/notes/tiles19.svg), the shared ends and the number of 13-cell regions [characterize joint minimizers](problems/hexagonal-forcing/notes/32-所有余类的次级极值与十九种截短格形.md).
+
 [Proof guide and example](problems/hexagonal-forcing/README.md) · [Paper, Chinese PDF](problems/hexagonal-forcing/output/pdf/六角系统中最大独立集强迫数的精确极值.pdf) · [Lean theorem](problems/hexagonal-forcing/formal/Direct.lean) · [GitHub checks](https://github.com/sunke251127-debug/solved-math-problems/actions/workflows/hexagonal-forcing.yml)
 
 ---
