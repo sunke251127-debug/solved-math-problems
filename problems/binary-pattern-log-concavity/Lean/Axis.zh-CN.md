@@ -513,6 +513,21 @@ $$
 
 令 $x=(2k-2)/L$。两侧计数均为正时有 $0\le x\le1$。若 $px<2$，对数中的常数已够用。否则先放开单步长度上限，用[望远镜求和](Patterns/AxisFlowShortWalk.lean)控制单步过长引起的误差。每增加一个双步，就[从前 $t$ 个位置中选两个](Patterns/AxisFlowShortPair.lean)，其余位移用于几何衰减。将[有限和](Patterns/AxisFlowShortSeries.lean)与相应的普通二项式比较。若 $16(k+2)^2(1+z/\binom t2)(1-x)^{p-t}\le1$，则[二项式的两步乘积差](Patterns/AxisFlowShortMargin.lean)留下的余量足以使 [`Patterns.Weighted.AxisFlow.unit_gap`](Patterns/AxisFlowShortUnit.lean) 得到 $G>1$。
 
+<a name="dilation"></a>
+
+## 串长极小点怎样限制权重导数？
+
+在正权重接触点，用 $b_i$ 表示原串长的计数，$N$ 表示扣除首边偏移后的串长，$d_i$ 表示槽数和自由阶数之和，记 $\mu_i=zb_i'/b_i$。考察 $i=k-1,k,k+1$。令
+$$
+    R_i=N-p\mu_i,\qquad S_i=N+1-d_i-(p-2)\mu_i.
+$$
+[两者都非负](Patterns/AxisFlowDilationMean.lean)。用 $q_i,v_i$ 分别表示前一串长、后一串长的计数与 $b_i$ 的比值。在首边项上加上 $p$ 倍的计数导数，导数中多一槽且初始偏移多一位，记所得量为 $J_i$。令 $E_i=pzq_i'+J_i/b_i$、$F_i=(p-2)zv_i'-J_i^+/b_i$，上标指后一串长。[`Patterns.Weighted.AxisFlow.dilate_counts`](Patterns/AxisFlowDilationWord.lean) 给出[两个精确等式](Patterns/AxisFlowDilationLaws.lean)
+$$
+    R_iq_i=S_i-1+E_i,\qquad S_iv_i=R_i+1+F_i.
+$$
+
+串长极小点满足 $q_{k-1}q_{k+1}\le q_k^2$，$v$ 也一样。乘上相应非负量，可得 [`Patterns.Weighted.AxisFlow.back_bound`](Patterns/AxisFlowDilationBack.lean) 和 [`Patterns.Weighted.AxisFlow.ahead_bound`](Patterns/AxisFlowDilationAhead.lean)。它们对 $B=\mu_{k-1}+\mu_{k+1}-2\mu_k$ 都是一次式，且 $-zG'=(k+1-G)B$。其中仍有 $E_i,F_i$ 的一阶与二阶得分差，得到具体斜率界还要估计这些项。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

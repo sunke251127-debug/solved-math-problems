@@ -1,3 +1,5 @@
+import Patterns.AxisFlowDilationAhead
+import Patterns.AxisFlowDilationBack
 import Patterns.AxisFlowOnlyShortRows
 import Patterns.AxisFlowPositive
 import Patterns.AxisFlowRegularFloor

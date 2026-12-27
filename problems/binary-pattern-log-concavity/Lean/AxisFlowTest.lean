@@ -299,3 +299,15 @@ example (hp : 55 ≤ c.p) (hk : 278 ≤ c.k) (hn : ShortWord c)
     (hz : 0 ≤ z) (hg : c.gap z ≤ reference 1 1 z) :
     (c.p:ℝ)*(2*(c.k:ℝ)-2) < 8*(c.n:ℝ)*Real.log ((c.k:ℝ)+2) :=
   above_floor (by decide) ⟨c.hp,c.hk⟩ hp hk hn hz hg
+
+example (hz : 0 < z) (hi : 0 < c.row z i) (hn : 2 ≤ c.n) :
+    balanceAt c z i * backShift c z i = spaceAt c z i-1+backTerm c z i ∧
+    spaceAt c z i * aheadShift c z i = balanceAt c z i+1+aheadTerm c z i :=
+  ⟨back_law hn hz hi,ahead_law hz hi⟩
+
+example {P K : ℕ} {s : LocalAxis.Side} (h : AxisBand.Point P K s z c) (hz : 0 < z) :
+    backSquare c z ≤
+      backFactor c z * (backSpeed c z * AxisBand.bend c z-bendAt c.k (backTerm c z)) ∧
+    aheadFactor c z * (aheadSpeed c z * AxisBand.bend c z+bendAt c.k (aheadTerm c z)) ≤
+      aheadSquare c z :=
+  ⟨back_bound h hz,ahead_bound h hz⟩

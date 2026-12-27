@@ -513,6 +513,21 @@ Both are part of the [equivalent criterion](Patterns/AxisFlowOnlyShortRows.lean)
 
 To see the estimate, let $x=(2k-2)/L$. With positive neighbors, $0\le x\le1$. The case $px<2$ follows from the constant in the logarithm. Otherwise remove the upper bound on single steps. [Telescoping](Patterns/AxisFlowShortWalk.lean) controls the error from a step that was too long. For a dimer, [reserve two of the first $t$ sites](Patterns/AxisFlowShortPair.lean) and use the remaining shift for geometric decay. The [finite sums](Patterns/AxisFlowShortSeries.lean) compare each of the three counts with the corresponding ordinary binomial. If $16(k+2)^2(1+z/\binom t2)(1-x)^{p-t}\le1$, the [two-step binomial minor](Patterns/AxisFlowShortMargin.lean) leaves enough margin for [`Patterns.Weighted.AxisFlow.unit_gap`](Patterns/AxisFlowShortUnit.lean) to give $G>1$.
 
+<a name="dilation"></a>
+
+## What a length minimum says about the derivative
+
+At a positive contact let $b_i$ be the count at the original length, $N$ the length less the initial offset, $d_i$ the sum of slots and free degree, and $\mu_i=zb_i'/b_i$. Use the three scores $i=k-1,k,k+1$. Put
+$$
+    R_i=N-p\mu_i,\qquad S_i=N+1-d_i-(p-2)\mu_i.
+$$
+[Both are nonnegative](Patterns/AxisFlowDilationMean.lean). Let $q_i,v_i$ be the ratios of the preceding and following counts to $b_i$, respectively. Write $J_i$ for the leading boundary count plus $p$ times the derivative with one additional slot and one more letter in the offset. Put $E_i=pzq_i'+J_i/b_i$ and $F_i=(p-2)zv_i'-J_i^+/b_i$, with the superscript denoting the next length. [`Patterns.Weighted.AxisFlow.dilate_counts`](Patterns/AxisFlowDilationWord.lean) gives [two exact identities](Patterns/AxisFlowDilationLaws.lean)
+$$
+    R_iq_i=S_i-1+E_i,\qquad S_iv_i=R_i+1+F_i.
+$$
+
+At a length minimum $q_{k-1}q_{k+1}\le q_k^2$ and likewise for $v$. Multiplying by the corresponding reserves gives [`Patterns.Weighted.AxisFlow.back_bound`](Patterns/AxisFlowDilationBack.lean) and [`Patterns.Weighted.AxisFlow.ahead_bound`](Patterns/AxisFlowDilationAhead.lean). They are linear in $B=\mu_{k-1}+\mu_{k+1}-2\mu_k$, where $-zG'=(k+1-G)B$. They still contain the first and second score differences of $E_i,F_i$. A numerical slope bound requires further estimates.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts
