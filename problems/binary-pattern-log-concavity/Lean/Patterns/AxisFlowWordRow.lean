@@ -31,8 +31,8 @@ theorem slot_range (c : Center) :
 theorem boundary_range (c : Center) (hz : 0 ≤ z) :
     (c.atWeight z hz).model.boundary ≤ 1 ∧
     (orderAt c = c.k ∨ (c.atWeight z hz).model.boundary = 0) := by
-  simp only [Center.atWeight,Family.model,orderAt,degreeShift]
-  cases c.base <;> cases c.start <;> simp
+  cases hb : c.base <;> cases hs : c.start <;>
+    simp [Center.atWeight,Family.model,orderAt,degreeShift,hb,hs]
 
 theorem word_row (c : Center) (hz : 0 ≤ z) (k : ℕ) :
     c.row z k = row (c.atWeight z hz).model c.p (k+degreeShift c) (usable c)

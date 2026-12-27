@@ -120,3 +120,12 @@ example {P K : ℕ} (hP : 1 ≤ P) (hK : 1 ≤ K) (hc : c.fits P K)
     (hg : c.gap z = reference P K z) (hu : z/(c.p:ℝ)^2 < 506) :
     usable c < (3*slotsAt c+4)*c.p :=
   lt_of_not_ge fun hl => hg.le.not_gt (long_strict hP hK hc hp hk hl hz hu.le)
+
+example (h : c.fits 1 2) (hl : LongWord c) (hz : 0 ≤ z)
+    (hg : c.gap z ≤ reference 1 2 z) : c.p < 128 :=
+  long_width le_rfl (by decide) h hl hz hg
+
+example (x : ℝ) (hx : 0 ≤ x) : Low.oddGap 3 x ≤ Low.oddGap 5 (7*x/5) := by
+  apply odd_index (by decide) (by decide) (by decide) hx (by linarith)
+  norm_num
+  <;> linarith

@@ -205,6 +205,8 @@ Lean 稿用 [`Patterns.Weighted.FixedRate.limit`](Lean/Patterns/FixedRateScore.l
 
 **[长串的严格比较](Lean/Axis.zh-CN.md#long-words)。** 回到四方向原计数，扣除偏移后 $N\ge(3r+4)p$。若 $p\ge49$，则 $r$ 偶数或 $p>P$ 时，任意非负权重下均严格高于参照值。若 $p\ge55$、$k\ge278$，则只要 $z/p^2\le506$ 也有严格比较。因此高截断的前侧接触只能发生在较短串上。长串后侧接触还须 $p=P$、$r$ 奇数、$z>506p^2$。
 
+**[所有权重下的长串宽度界](Lean/Axis.zh-CN.md#long-cap)。** 对任意正整数 $P,K$，令 $j$ 为首个不低于 $K$ 的奇数。若 $N\ge(3r+4)p$ 且比较值不高于参照，则 $p<32(j+1)$。当 $p\ge49$ 时还须 $p=P$、$r$ 奇数、$3P(r-j)<4(r+2)$。若再有 $r>j$，则 $N<2s(r+2)$。这些界不依赖权重，仍有首个奇槽数以及较短串需要处理。
+
 **[连续密度与全局最优](Lean/Bulk.zh-CN.md)。** 对 $p\ge1$、$z>0$、$0<x<1$，[`Patterns.Weighted.LocalAxis.weight_bound`](Lean/Patterns/LocalProfile.lean)和[短模式界](Lean/Patterns/DensityLength.lean)证明 $H_p(x,z)\le1$ 只可能发生于 $16\le p+2<4\sqrt z$。截在 1 的下确界[在紧集上取到](Lean/Patterns/LocalFloor.lean)，且[连续](Lean/Patterns/LocalTube.lean)。[`Patterns.Weighted.LocalAxis.Rectangles.uniform_minimum`](Lean/Patterns/LocalMinimum.lean)在[有限列条件](Lean/Bulk.zh-CN.md#columns)下给出有界权重区间上的矩形归约，并保留全部最优中心。[长模式条件已消去](Lean/Patterns/LongPatternApplications.lean)。[高得分尾界与低密度处的严格改进](two-run/envelope-effective.md)可由解析证明提供。在一阶许可范围的紧子集上，[全局值也可归约到有限个串长和参照](Lean/Patterns/LongPatternFull.lean)。
 
 **[首次接触的权重](Lean/Barrier.zh-CN.md)。** 每个 $p\ge14$ 有唯一的 $Z_p$。在该点，$1$ 是真正取到的最小值。权重更大时密度有严格低于 $1$ 的点。[指数下界](Lean/Patterns/BulkBarrier.lean)给出 $Z_p>72p^2\exp(70/p+800/p^2)>10^6$。在 $p=55$ 时，[有理数检验](Lean/Patterns/BulkWitness.lean)给出 $Z_{55}<1187190.20276$。当 $p\ge300000$ 时有 $Z_p<73p^2$。

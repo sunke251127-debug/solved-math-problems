@@ -324,6 +324,25 @@ $$
 $$
 [`Patterns.Weighted.AxisFlow.remaining`](Patterns/AxisFlowRemaining.lean) applies this directly to the [high-cutoff obstruction](#high). It excludes all long front contacts. Shorter words and the indicated long back contacts still require analysis, as do the smaller parameters.
 
+<a name="long-cap"></a>
+
+## Width and score bounds independent of the activity
+
+Let $j$ be the first odd score at least $K$. With the same notation and $N\ge(3r+4)p$, suppose $G_{n,k}\le D_K(z/P^2)$ for any positive $P,K$ and any $z\ge0$. Then [`Patterns.Weighted.AxisFlow.long_width`](Patterns/AxisFlowLongCap.lean) gives $p<32(j+1)$. For $p\ge49$, [`Patterns.Weighted.AxisFlow.long_remainder`](Patterns/AxisFlowLongCap.lean) also gives
+$$
+ p=P,\qquad r\text{ odd},\qquad 3P(r-j)<4(r+2),\qquad
+ (r-j)N<4s(r+2).
+$$
+In particular, if $r>j$ then $N<2s(r+2)$. Only $r=j$ can retain an unbounded length in this range.
+
+The key comparison is useful separately. For odd $j\le r$ and $0\le x\le y$, [`Patterns.Weighted.AxisFlow.odd_index`](Patterns/AxisFlowOddIndex.lean) gives
+$$
+ (j+2)y\le(r+2)x \quad\Longrightarrow\quad O_j(x)\le O_r(y).
+$$
+Use the [reversed odd polynomial](Patterns/AxisFlowInverseSum.lean). Its coefficient of order $i$ at index $2l+1$ is $\binom{l+i+1}{2i+1}$. The ratio of two [successive terms](Patterns/AxisFlowInverseStep.lean) contains $(l+1)^2-(i+1)^2$, which gives the comparison after normalizing by $l+1$. Applying it with $y=x/(1-2s/N)^2$ yields the length bound. For the remaining first odd index the [relative loss estimate](Patterns/AxisFlowRelativeLoss.lean) works at $p\ge32s$ and gives the stated ceiling.
+
+This section bounds long words only. It does not truncate the set of actual scores for shorter words.
+
 <a name="three"></a>
 
 ## The first cutoff and all three-bit patterns

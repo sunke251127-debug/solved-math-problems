@@ -324,6 +324,25 @@ $$
 $$
 [`Patterns.Weighted.AxisFlow.remaining`](Patterns/AxisFlowRemaining.lean) 把这一结论用于[高截断的必要条件](#high)，排除全部长串前侧接触。较短的串、满足上述限制的长串后侧接触及小参数仍待处理。
 
+<a name="long-cap"></a>
+
+## 与权重无关的宽度和得分界
+
+记 $j$ 为首个不低于 $K$ 的奇数得分。沿用上节记号，取 $N\ge(3r+4)p$，假设 $G_{n,k}\le D_K(z/P^2)$，允许任意正整数 $P,K$ 和任意 $z\ge0$。[`Patterns.Weighted.AxisFlow.long_width`](Patterns/AxisFlowLongCap.lean) 给出 $p<32(j+1)$。在 $p\ge49$ 时，[`Patterns.Weighted.AxisFlow.long_remainder`](Patterns/AxisFlowLongCap.lean) 还给出
+$$
+ p=P,\qquad r\text{ odd},\qquad 3P(r-j)<4(r+2),\qquad
+ (r-j)N<4s(r+2).
+$$
+特别地，若 $r>j$，则 $N<2s(r+2)$。此范围内只有 $r=j$ 仍可能保留无界串长。
+
+关键比较也可以单独使用。若 $j\le r$ 都为奇数且 $0\le x\le y$，[`Patterns.Weighted.AxisFlow.odd_index`](Patterns/AxisFlowOddIndex.lean) 给出
+$$
+ (j+2)y\le(r+2)x \quad\Longrightarrow\quad O_j(x)\le O_r(y).
+$$
+取[倒序奇数多项式](Patterns/AxisFlowInverseSum.lean)，在指标 $2l+1$ 时它的 $i$ 次系数为 $\binom{l+i+1}{2i+1}$。[相邻项的比值](Patterns/AxisFlowInverseStep.lean)含有 $(l+1)^2-(i+1)^2$，除以 $l+1$ 归一化后即可逐项比较。取 $y=x/(1-2s/N)^2$ 得串长上界。余下的首个奇数指标可在 $p\ge32s$ 时应用[相对损失界](Patterns/AxisFlowRelativeLoss.lean)，得到上述宽度限制。
+
+本节只约束长串。较短的串仍需处理无界的实际得分。
+
 <a name="three"></a>
 
 ## 首个截断的全部三位模式
