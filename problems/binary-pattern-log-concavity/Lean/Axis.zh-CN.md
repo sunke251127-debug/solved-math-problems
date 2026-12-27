@@ -350,7 +350,7 @@ $$
 对较短的串，按双格数把铺法分组。取 $p\ge1$，记
 $$
  B(s,q,i,t)=\binom{q+i}{i}D_{s,q}(t),\quad
- D_{s,q}(t)=[x^t](1-x)^{-s-1}(1+x+\cdots+x^{p-1})^q .
+ D_{s,q}(t)=[x^t]\,(1-x)^{-s-1}(1+x+\cdots+x^{p-1})^q .
 $$
 这里 $s+1$ 个部件无上界，$q$ 个部件至多为 $p-1$，$t$ 为余量。[原始计数公式](Patterns/AxisFlowTwoPieces.lean)将 $i$ 个双格的放置数与权重分开。[相邻余量的增长界](Patterns/AxisFlowBoxes.lean)为
 $$

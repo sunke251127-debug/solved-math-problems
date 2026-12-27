@@ -350,7 +350,7 @@ This section bounds long words only. It does not truncate the set of actual scor
 For shorter words we group tilings by their number of dimers. With $p\ge1$, write
 $$
  B(s,q,i,t)=\binom{q+i}{i}D_{s,q}(t),\quad
- D_{s,q}(t)=[x^t](1-x)^{-s-1}(1+x+\cdots+x^{p-1})^q .
+ D_{s,q}(t)=[x^t]\,(1-x)^{-s-1}(1+x+\cdots+x^{p-1})^q .
 $$
 Here $s+1$ coordinates are unrestricted, $q$ coordinates are bounded by $p-1$, and $t$ is the slack. The [literal count formula](Patterns/AxisFlowTwoPieces.lean) keeps the factor for placing $i$ dimers separate from their weight. The [growth bounds](Patterns/AxisFlowBoxes.lean) are
 $$

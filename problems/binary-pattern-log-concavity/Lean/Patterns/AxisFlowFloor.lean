@@ -31,7 +31,7 @@ theorem Floor.delay (hf : Floor L f) (h : 0 ≤ L)
   intro n
   have hm := hf.mono h hf'
   simp only [convolve]
-  rw [sum_range_succ,mul_add]
+  rw [sum_range_succ _ (n+1),mul_add]
   have ht := mul_nonneg (show 0 ≤ (n:ℝ)+1 by positivity)
     (mul_nonneg (hg (n+1)) (hf' (n+1-(n+1))))
   apply le_trans _ (le_add_of_nonneg_right ht)
