@@ -48,6 +48,7 @@ import Patterns.UniformCount
 import Patterns.RayGlobal
 import Patterns.RayDetect
 import Patterns.SlopeExceptions
+import Patterns.RatioDichotomy
 import Patterns.CriticalOrderCounts
 import Patterns.CriticalOrderLocal
 import Patterns.FiniteAxisFifteen

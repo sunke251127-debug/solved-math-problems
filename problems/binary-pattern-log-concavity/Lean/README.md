@@ -16,6 +16,7 @@
 | When does a single finite list give the infimum? | [Bounded scores](ScoreBands.md) | [得分范围与有限表](ScoreBands.zh-CN.md) |
 | Can the optimum switch forever at large weights? | [One formula and all winners](Ray.md) | [无穷远处的公式与最优中心](Ray.zh-CN.md) |
 | Which parameters force bounded validity? | [Sharp fall and six explicit crossings](Slope.md) | [最优下降界与六组交点](Slope.zh-CN.md) |
+| When are all violating centers a finite set? | [Whole-axis criterion](Ratio.md) | [全轴违例与取等](Ratio.zh-CN.md) |
 | Which lengths attain the infimum at a given weight? | [All minimizers in a score band](IntegerSearch.md) | [任意权重下的最优串长](IntegerSearch.zh-CN.md) |
 | Can a short word prevent infinite switching? | [Finite contacts and moving lengths](CriticalOrder.md) | [有限取等与无穷切换](CriticalOrder.zh-CN.md) |
 | Which columns are needed? | [Density bounds and the minimum](Bulk.md) | [密度界与全局最小值](Bulk.zh-CN.md) |
@@ -83,6 +84,8 @@ Run `lake build` in this directory. A Lean file with `import Patterns` can use a
 | [Finite valid contacts](ScoreBands.md#ties) at bounded scores, and the [criterion for all scores](Ray.md#scores) | [`Patterns.Weighted.Ray.finite_pairs`](Patterns/RayContacts.lean) · [`Patterns.Weighted.Ray.escape`](Patterns/RayContacts.lean) · [`Patterns.Weighted.Ray.stabilizes_iff`](Patterns/RayDetect.lean) · [`Patterns.Weighted.Ray.global_test`](Patterns/RayDetect.lean) |
 | [Best possible rate and intercept](Slope.md#rate) of a line above the reference | [`Patterns.Weighted.Slope.optimal`](Patterns/SlopeOptimal.lean) · [`Patterns.Weighted.Slope.corrected_limit`](Patterns/SlopeAsymptote.lean) · [`Patterns.Weighted.Slope.least_intercept`](Patterns/SlopeAsymptote.lean) |
 | [Permanent failure and six explicit witnesses](Slope.md#six), including a criterion for parallel lines | [`Patterns.Weighted.Slope.classify`](Patterns/SlopeParallel.lean) · [`Patterns.Weighted.Slope.exceptional_crossing`](Patterns/SlopeExceptions.lean) · [`Patterns.Weighted.Slope.fixed_failure`](Patterns/SlopeExceptions.lean) · [`Patterns.Weighted.Slope.necessary`](Patterns/SlopeExceptions.lean) |
+| [Binomial quotient and all four leading terms](Ratio.md#product) when the middle row has full degree | [`Patterns.Weighted.Ratio.bound`](Patterns/RatioChoose.lean) · [`Patterns.Weighted.Ratio.leading`](Patterns/RatioLeading.lean) · [`Patterns.Weighted.Ratio.needed_iff`](Patterns/RatioSupport.lean) |
+| [All violations and all contacts](Ratio.md#axis) in a score band, including invalid weights | [`Patterns.Weighted.Ratio.table`](Patterns/RatioTable.lean) · [`Patterns.Weighted.Ratio.finite_iff`](Patterns/RatioDichotomy.lean) · [`Patterns.Weighted.Ratio.pairs_iff`](Patterns/RatioDichotomy.lean) |
 | [All scores](Bulk.md#columns) under the high-score estimate and strict improvement at low density | [`Patterns.Weighted.LongPattern.uniform_minimum`](Patterns/LongPatternApplications.lean) · [`Patterns.Weighted.LongPattern.full_cap`](Patterns/LongPatternFull.lean) |
 | [Return criterion](LocalAxis.md#transfer) for $1\le P\le55$ under long-family, contact and high-score hypotheses | [`Patterns.Weighted.LocalAxis.two_intervals`](Patterns/LocalTwo.lean) · [`Patterns.Weighted.LocalAxis.two_of_estimates`](Patterns/LocalScoreSide.lean) |
 | [Location of short contacts](Contacts.md#location) and a switch test in the remaining small-parameter case | [`Patterns.Weighted.Joint.contact.location`](Patterns/ContactLocation.lean) · [`Patterns.Weighted.Joint.short_switch`](Patterns/ContactSwitch.lean) |
@@ -244,6 +247,7 @@ For the [eventual theorem](../two-run/envelope-eventual.md), the starting length
 | Both branches of the all-weight cutoff, the reference margin, the minimum and ties | [UniformTest](UniformTest.lean) |
 | The vanishing first coefficient, the whole cap, eventual minimizers and two global criteria | [RayTest](RayTest.lean) |
 | Exact slope, parallel asymptote, six bounded cases and the first-order obstruction | [SlopeTest](SlopeTest.lean) |
+| Binomial estimate at equality, full degree, the finite set of all failures and the opposite case | [RatioTest](RatioTest.lean) |
 | Even starting score, unbounded cap and two signs at a critical root | [ScoreBandsTest](ScoreBandsTest.lean) |
 | The density cutoff, an interior minimum and finite-column reduction | [BulkTest](BulkTest.lean) |
 | Integer switches, rounding errors, global hypotheses and the score-689 example | [TurningTest](TurningTest.lean) |

@@ -17,6 +17,7 @@ These are AI-assisted research notes. The arguments combine analysis, integer co
 | When is eight the shortest failing length? | [Quintic threshold and persistence through length fifteen](../../Lean/ShortWords.md) |
 | What if only the score is bounded? | [Weight-dependent cutoff](../../Lean/LongPattern.md) · [Same columns at every weight](../../Lean/Uniform.md) · [Common length list and eventual winners](../../Lean/Ray.md) |
 | What forces bounded validity even without a first-order cutoff? | [Six short words and exact crossing brackets](../../Lean/Slope.md#six) · [Sharp rate of decrease](../../Lean/Slope.md#rate) · [Full classification in the draft](03-last.md) |
+| Which centers ever violate the reference? | [Exact finiteness criterion at bounded scores](../../Lean/Ratio.md#axis) · [Pairing the binomial factors](../../Lean/Ratio.md#product) |
 | How do I find every minimizer at a fixed weight? | [Selection and proof for bounded scores](../../Lean/IntegerSearch.md) · [Rational solver](../score_band.py) |
 | Can a short word prevent infinite switching? | [A finite list at the root](../../Lean/CriticalOrder.md#list) · [Exact criterion, including tangencies](../../Lean/CriticalOrder.md#switch) |
 | Where can equality occur? | [Discrete proof of the neighboring-score test](04-discrete.md) · [Second-order signs and strict bounds](../../Lean/Second.md) · [Finite ties and degree bounds](../../Lean/Contacts.md) |

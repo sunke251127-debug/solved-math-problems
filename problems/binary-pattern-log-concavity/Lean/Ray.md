@@ -65,4 +65,6 @@ There are two different results here.
 
 [One fixed center](Slope.md#six) supplies the second alternative for $j>P$ and for the six exceptions with $j\le P$. In these cases [`Patterns.Weighted.Slope.detection`](Patterns/SlopeExceptions.lean) leaves only the compact-set condition.
 
+What if contacts at invalid weights count too? For $j\le J$ the set of all such weight and center pairs is finite [exactly when $j\le P$](Ratio.md#axis). In the same range there is also an [explicit length bound](Ratio.md#length) for every large-weight violation.
+
 For the full two-interval statement see the [analysis and interval certificates](../two-run/critical-function/25-axis.md). A finite subdivision by itself gives no bound of two on the number of intervals.

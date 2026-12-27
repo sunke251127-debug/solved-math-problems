@@ -65,4 +65,6 @@ $$
 
 对 $j>P$ 以及 $j\le P$ 中的六组例外，[同一个固定中心](Slope.zh-CN.md#six)给出第二种情况。因此，对这些参数，[`Patterns.Weighted.Slope.detection`](Patterns/SlopeExceptions.lean) 只留下紧集上的条件。
 
+如果无效权重处的接触也计入呢？在 $j\le J$ 时，全部取等权重与中心的二元组有限[恰好等价于 $j\le P$](Ratio.zh-CN.md#axis)。这个范围内，充分大权重处的所有违例还有[显式串长界](Ratio.zh-CN.md#length)。
+
 全得分双区间结论见[解析证明与区间证书](../two-run/critical-function/25-axis.md)。仅凭分段有限，无法把区间数限制为二。
