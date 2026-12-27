@@ -33,6 +33,8 @@ $$
 
 **与形式化证明的接口。** 本页 (1) 在 $k\to\infty$ 时给出 [`Recovery.Estimate`](../Lean/Patterns/RecoveryTransfer.lean) 所需的上界。保留的起点 $P=1$ 时，按实际 $p=1$ 和 $p\ge2$ 分成两个子序列，统一取上界 $2/3$。由 [Lean 的传递步骤](../Lean/Patterns/ExcessUnbounded.lean)，实际只需保留 $p\ge2$ 的估计为输入。[有界得分的充分必要条件](../Lean/Recovery.zh-CN.md#rule)独立于本页。
 
+[固定中心的大权重斜率](fixed-rate.zh-CN.md)对先固定中心再取极限的问题给出最优常数。对 $p\ge2$，这一极限严格小于 $4/(k+2)$。这里的 (1) 还要求控制权重与得分同时变化的序列。
+
 **四至六位的短证明。** [行列式的二元生成函数](small-pattern-sign.zh-CN.md#kernel)给出 $2\le p\le4$ 上的有限界 $-G/z<4/(k+1)$，对每个 $z>0$ 成立。因此第一行的高分部分若用这条路线，只需在 $p\ge5$ 另证统一估计。下面保留对所有 $p\ge2$ 适用的论证。
 
 下面的组合估计是第一行的关键。隐常数不依赖 $p,k,n,z$。对 $p\ge2$、$k$ 充分大、$z>0$，

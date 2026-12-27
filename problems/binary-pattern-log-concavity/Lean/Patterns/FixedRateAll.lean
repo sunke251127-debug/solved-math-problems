@@ -1,0 +1,3 @@
+import Patterns.FixedRateSharp
+
+/-! Large-weight slopes at one fixed center, for all widths from two onward. -/

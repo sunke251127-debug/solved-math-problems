@@ -1,6 +1,6 @@
 # 哪些有限中心曾经低于参照？
 
-[English](Ratio.md) · [计数](Axis.zh-CN.md#model) · [最优中心](Ray.zh-CN.md) · [六组例外](Slope.zh-CN.md#six) · [Lean 示例](RatioTest.lean)
+[English](Ratio.md) · [计数](Axis.zh-CN.md#model) · [最优中心](Ray.zh-CN.md) · [六组例外](Slope.zh-CN.md#six) · [Lean 示例](RatioTest.lean) · [最优极限斜率](../two-run/fixed-rate.zh-CN.md)
 
 取 $P,K\ge1$，记 $j$ 为不小于 $K$ 的首个奇数。保留中心得分 $K\le k\le J$，其中 $j\le J$。沿用原参照 $D$，只考虑中项为正的情形。一个中心指定方向、拆分、串长 $n$ 和得分，权重可以变动。
 

@@ -293,6 +293,8 @@ The strict sign comes from the constant term of the determinant. The first fract
 
 **Consequence for high scores.** For $p=2,3,4$ the bound (1) is uniform over all positive weights, giving the first [tail bound](global-tail.md) as $k\to\infty$. Together with [three bits](dimer-sign.md#score), this leaves $p\ge5$ for the uniform problem. The counterexample for $p\ge5$ leaves open the use of other methods.
 
+For each width the [sharp version](fixed-rate.md#full) replaces $4/(k+1)$ by $C_p/(k+2)$ and gives sequences approaching the constant.
+
 ### Lean coverage
 
 [Word counts and the determinant](../Lean/Patterns/SmallSignLiteral.lean) · [All odd counterexamples](../Lean/Patterns/SmallSignFailure.lean) · [Ring identities behind (4) and (5)](../Lean/Patterns/SmallSignSeries.lean) · [Parity estimate in (8)](../Lean/Patterns/SmallSignParity.lean) · [Binomial form of (10) for $\epsilon=1$](../Lean/Patterns/SmallSignEven.lean)

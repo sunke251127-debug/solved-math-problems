@@ -1,6 +1,6 @@
 # Which centers ever violate the reference?
 
-[中文](Ratio.zh-CN.md) · [Counts](Axis.md#model) · [Minimizers](Ray.md) · [Six exceptions](Slope.md#six) · [Lean examples](RatioTest.lean)
+[中文](Ratio.zh-CN.md) · [Counts](Axis.md#model) · [Minimizers](Ray.md) · [Six exceptions](Slope.md#six) · [Lean examples](RatioTest.lean) · [Optimal limiting slopes](../two-run/fixed-rate.md)
 
 Let $P,K\ge1$ and let $j$ be the first odd score at least $K$. Keep center scores $K\le k\le J$ with $j\le J$. Use the original reference $D$ and all positive middle counts. A center specifies a direction, a split, a length $n$ and a score. It does not specify a weight.
 

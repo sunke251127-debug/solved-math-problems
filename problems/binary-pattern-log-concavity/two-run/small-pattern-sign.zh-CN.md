@@ -293,6 +293,8 @@ $$
 
 **对高分估计的作用。** 对 $p=2,3,4$，(1) 在所有正权重上一致，直接得到[高分估计](global-tail.md)中 $k\to\infty$ 时的第一行。与[三位模式的估计](dimer-sign.zh-CN.md#score)合用，剩余的是 $p\ge5$ 的统一问题。本文不声称对 $p\ge5$ 排除了其他方法。
 
+每个长度的[锐界](fixed-rate.zh-CN.md#full)还可把 $4/(k+1)$ 换成 $C_p/(k+2)$，并给出逼近最优常数的序列。
+
 ### Lean 形式化范围
 
 [实际串计数与行列式](../Lean/Patterns/SmallSignLiteral.lean) · [各奇数次的反例](../Lean/Patterns/SmallSignFailure.lean) · [(4)、(5) 的环恒等式](../Lean/Patterns/SmallSignSeries.lean) · [(8) 的奇偶估计](../Lean/Patterns/SmallSignParity.lean) · [$\epsilon=1$ 时 (10) 的二项式形式](../Lean/Patterns/SmallSignEven.lean)

@@ -105,6 +105,12 @@ $$
 
 **[七位起每个正奇数次都有反例](two-run/small-pattern-sign.zh-CN.md#negative)。** 设 $p\ge5$、$m\ge0$、$r\ge2m+3$。取 $n=k+d+r+(p-2)m+(p-3)$，则行列式的次数恰为 $2m+1<r$ 且最高系数为负，方向和拆分不限。Lean 稿从 [`Patterns.Weighted.SmallSign.polynomial`](Lean/Patterns/SmallSignLiteral.lean) 的实际串计数出发，给出 [`Patterns.Weighted.SmallSign.negative`](Lean/Patterns/SmallSignFailure.lean) 和 [`Patterns.Weighted.SmallSign.every_split`](Lean/Patterns/SmallSignFailure.lean)。这排除了低次系数全非负的推广。双区间定理另有参照函数的比较。
 
+#### 固定中心的极限斜率
+
+**[先让权重趋于无穷，再优化中心](two-run/fixed-rate.zh-CN.md)。** 对 $p\ge2$，令 $H(c)=(k+2)\lim_{z\to\infty}(-G_c(z)/z)$。若 $P=2,3$，上确界为文中的 $C_P$。若 $P=4,5$，上确界为 $1/2$。若 $P=6$ 且 $K\le11$，恰在方向 III、$p=6$、$k=\max(6,K)$、$n=2k+3$ 取到最大值，所有拆分均可。其余 $P\ge6$ 的上确界是 $C_P$。八位的这段范围是唯一可取到的情形。对 $p=2,3,4$，所有 $z>0$ 都有 [`-(k+2)G/z < C_p`](two-run/fixed-rate.zh-CN.md#full)。固定中心的极限与[同时变化的估计](two-run/global-tail.md)分开使用。
+
+Lean 稿以 [`Patterns.Weighted.FixedRate.limit`](Lean/Patterns/FixedRateScore.lean) 连接原始计数，给出[任意得分的界](Lean/Patterns/FixedRateScore.lean)与 [`Patterns.Weighted.FixedRate.half_lub`](Lean/Patterns/FixedRateSharp.lean)。八位切换的证明与[有理式核验](two-run/verify_fixed_rate.py)单列。
+
 **[怎样推广到无界得分？](Lean/Recovery.zh-CN.md#tail)** 起效权重仍可依赖 $J$。由 [`Patterns.Weighted.Recovery.strict_tail_iff`](Lean/Patterns/RecoveryEscape.lean)，若上述判据成立，只需且必须排除 $z,k$ 同时趋于无穷且 $G\le D$ 的序列。[`Patterns.Weighted.Recovery.valid_of_estimate`](Lean/Patterns/RecoveryTransfer.lean) 以[独立高分估计](two-run/global-tail.md)为假设得到全得分的最终恢复判据。
 
 **[精确斜率与渐近线](Lean/Slope.zh-CN.md#rate)。** 令 $R=4/((j+2)P^2)$。对任意 $0\le x\le y$，[`Patterns.Weighted.Slope.optimal`](Lean/Patterns/SlopeOptimal.lean) 给出最优上界 $D(x)-D(y)\le R(y-x)$，且 $D(z)+Rz$ [非减趋于](Lean/Patterns/SlopeAsymptote.lean) $Q_j+(j-1)(j+3)/(3(j+2))$。[`Patterns.Weighted.Slope.classify`](Lean/Patterns/SlopeParallel.lean) 因而能判定所有始终有支撑、间隙为 $a-bz$ 且 $b\ge R$ 的中心是否唯一一次穿过参照。
