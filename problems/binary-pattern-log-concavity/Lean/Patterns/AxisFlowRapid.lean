@@ -1,4 +1,5 @@
 import Patterns.AxisFlowBoxPower
+import Patterns.AxisFlowFourMass
 
 /-!
 # Growth when at most three left dimers are unmatched
