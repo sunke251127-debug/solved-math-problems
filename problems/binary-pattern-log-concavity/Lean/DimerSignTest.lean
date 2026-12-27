@@ -1,6 +1,4 @@
-import Patterns.DimerSignEndpoint
-import Patterns.DimerSignBoundary
-import Patterns.DimerSignRate
+import Patterns.DimerSignAll
 
 noncomputable section
 open Patterns.Weighted.DimerSign
@@ -22,3 +20,13 @@ example {k s l w e m : ℝ} (hk : 1 ≤ k) (hs : 0 ≤ s) (hs' : s ≤ k+1)
     (hm : 0 ≤ m) (hm' : m ≤ 2*(w+1)) :
     upperRate k s l w e ≤ 4/(k+1)+8/(m+4) :=
   upper_rate hk hs hs' hl he hw hm hm'
+
+open Patterns.Weighted
+
+example {c : Axis.Center} (hp : c.p=1) {z : ℝ} (hz : 0 < z) :
+    -c.gap z / z < 4/((c.k:ℝ)+1)+8/((Excess.excess c:ℝ)+4) :=
+  DimerSign.bound hp hz
+
+example {c : Axis.Center} (hp : c.p=1) {z : ℝ} (hz : 0 < z)
+    {b : ℕ} (he : Excess.R c c.k=2*b) : 0 < c.gap z :=
+  DimerSign.even_gap hp hz he

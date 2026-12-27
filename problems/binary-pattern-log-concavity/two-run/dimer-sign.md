@@ -221,6 +221,8 @@ $$
 
 Dividing by $k^2$, the right side grows at least as fast as a positive constant times $\min(k,w)$ for large $k,w$. This proves $Z/k\to\infty$. The bound suffices for the ordinary sign question in [the three-bit argument](hermite.md). Estimates for a prescribed positive gap require additional work.
 
-This is a finite combinatorial proof. The [independent checks](verify_global_activity.py) test instances with exact arithmetic. The [Lean results on bounded excess](../Lean/Excess.md) cover a separate limiting argument. The full coefficient comparison on this page has not yet been verified in Lean.
+This is a finite combinatorial proof. The [independent checks](verify_global_activity.py) test instances with exact arithmetic. The [Lean results on bounded excess](../Lean/Excess.md) cover a separate limiting argument.
 
 The Lean files isolate the [telescoping identity](../Lean/Patterns/DimerSignKernel.lean), the [endpoint comparison](../Lean/Patterns/DimerSignEndpoint.lean), the [two boundary matrices](../Lean/Patterns/DimerSignBoundary.lean) and the [reduction from (1) to (2)](../Lean/Patterns/DimerSignRate.lean).
+
+For the literal bound, start with the [row expansion](../Lean/Patterns/DimerSignRows.lean) and the [determinant identity](../Lean/Patterns/DimerSignLiteral.lean). The [strict finite inequality](../Lean/Patterns/DimerSignFinite.lean) yields [the bound on the original counts](../Lean/Patterns/DimerSignBound.lean). The root and limit arguments above are separate.

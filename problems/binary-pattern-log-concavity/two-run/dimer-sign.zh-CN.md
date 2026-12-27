@@ -221,6 +221,8 @@ $$
 
 除以 $k^2$ 后，当 $k,w$ 足够大时右边至少是 $\min(k,w)$ 的一个正常数倍。所以 $Z/k\to\infty$。这已足够处理[三位模式临界证明](hermite.md)中的普通符号问题。若指定正的定量下界，仍须另行估计。
 
-本页是有限组合证明。[独立检验](verify_global_activity.py)用精确算术复核实例。[有界余量的 Lean 结果](../Lean/Excess.zh-CN.md)处理另一条极限论证。本页逐系数比较尚未全部通过 Lean 验证。
+本页是有限组合证明。[独立检验](verify_global_activity.py)用精确算术复核实例。[有界余量的 Lean 结果](../Lean/Excess.zh-CN.md)处理另一条极限论证。
 
 Lean 文件分步处理[望远镜求和恒等式](../Lean/Patterns/DimerSignKernel.lean)、[区间端点比较](../Lean/Patterns/DimerSignEndpoint.lean)、[两张边界系数矩阵](../Lean/Patterns/DimerSignBoundary.lean)以及[从 (1) 到 (2)](../Lean/Patterns/DimerSignRate.lean) 的推导。
+
+要看原始计数界，先读[行展开](../Lean/Patterns/DimerSignRows.lean)和[行列式恒等式](../Lean/Patterns/DimerSignLiteral.lean)。由[严格有限不等式](../Lean/Patterns/DimerSignFinite.lean)得到[原始计数的统一界](../Lean/Patterns/DimerSignBound.lean)。上文的正根与极限论证另计。
