@@ -64,9 +64,7 @@ theorem slots (hq : 3 ≤ q) (hm : 1 ≤ m) (hn : N = q+m) (hk : k ≤ N+m) :
   let C := (N+1).choose m
   have hr := slots_ratios hq (show q+1 ≤ N by omega)
   have he := Nat.mul_le_mul (score hm hk) hr
-  apply cancel_le (d:=(m+1)*(N-1)*(q+1)*q) (by
-    have : 0 < N-1 := by omega
-    positivity)
+  apply cancel_le (d:=(m+1)*(q+1)*q) (by positivity)
   calc
     _ = 2*(k+1)*(N-1)*(A*(m+1)*(N-1))*(C*(q+1)*q) := by
       unfold cost A C

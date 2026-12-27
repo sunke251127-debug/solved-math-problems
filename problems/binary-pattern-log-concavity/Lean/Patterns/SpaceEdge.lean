@@ -44,6 +44,6 @@ theorem edge (hp : 2 ≤ p) (hb : b ≤ 1) (hs : 1 ≤ s) (hr : 1 ≤ r)
   · rw [core_near hp ht (by omega) hl,hu,
       show s+(r+1-2*i)-1 = s+(r-2*i) by omega,mul_assoc]
   rw [over ht,Nat.choose_eq_zero_of_lt (by omega : r-i < i),
-    Nat.cast_zero,mul_zero,mul_zero]
+    Nat.cast_zero,mul_zero,zero_mul]
 
 end Patterns.Weighted.Space
