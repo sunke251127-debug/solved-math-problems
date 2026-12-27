@@ -56,7 +56,7 @@ theorem shape_bound (hy : 0 < y) (ht : 0 < t) (hp : 1 ≤ p) :
         (mul_lt_mul_of_pos_left (show x < x+1 by linarith) hx) hl).trans_le
           (mul_le_mul_of_nonneg_left hb (by positivity))
     _ = shape p (step x t)/t := by
-      rw [shape,show step x t-1=t/x by rw [step]; field_simp <;> ring]
+      rw [shape,show step x t-1=t/x by rw [step]; field_simp; ring]
       field_simp
 
 theorem shifted (d : ℕ) (hp : 1 ≤ p) (hs : 1 ≤ s) :

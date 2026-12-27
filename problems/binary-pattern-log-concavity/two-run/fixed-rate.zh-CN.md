@@ -266,4 +266,4 @@ $$
 <a name="lean"></a>
 ## 7　验证范围
 
-Lean 稿从实际串计数证明[极限存在](../Lean/Patterns/FixedRateClassification.lean)，给出[满次数的参数界](../Lean/Patterns/FixedRateFull.lean)、[两种余量的严格界](../Lean/Patterns/FixedRateSpeed.lean)、[按得分的统一界](../Lean/Patterns/FixedRateScore.lean)以及[$P=4,5$ 的锐上确界](../Lean/Patterns/FixedRateSharp.lean)。其余锐常数、八位切换和 (6) 的证明见正文。[复核脚本](verify_fixed_rate.py)检查有理式和实际计数，不能代替完整的形式化证明。
+Lean 稿从实际串计数证明[极限存在](../Lean/Patterns/FixedRateClassification.lean)，给出[满次数的参数界](../Lean/Patterns/FixedRateFull.lean)、[两种余量的严格界](../Lean/Patterns/FixedRateSpeed.lean)、[按得分的统一界](../Lean/Patterns/FixedRateScore.lean)以及[$P=4,5$ 的锐上确界](../Lean/Patterns/FixedRateSharp.lean)。八位情形已写入[有理式峰值](../Lean/Patterns/FixedRateEight.lean)、[切换两侧的严格比较](../Lean/Patterns/FixedRateSix.lean)和[取到有理值的中心](../Lean/Patterns/FixedRateCandidate.lean)。其余余量的排除、其他锐常数和 (6) 的证明见正文。[复核脚本](verify_fixed_rate.py)检查有理式和实际计数，不能代替完整的形式化证明。

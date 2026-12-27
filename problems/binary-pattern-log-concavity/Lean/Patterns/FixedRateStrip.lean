@@ -31,7 +31,7 @@ theorem height_min (h : Space.Strip c m v) : 5 ≤ height c m := by
 
 theorem literal_short (h : Space.Strip c m v) (hb : b=c.p-4+v)
     (hv : ways (height c m-4) v*J ≤ height c m-3) :
-    8*(c.k+1)*(c.k+2)*Space.left c m v*Space.right c m v*J*mass (height c m) b ≤
+    8*(c.k+1)*(c.k+2)*Space.left c m v*Space.right c m v*J*Recovery.mass (height c m) b ≤
       FixedRate.cost (height c m)*b*(b-1)*(Space.center c m v)^2 := by
   subst b
   let q := c.k+rowShift c-2*m

@@ -21,7 +21,7 @@ theorem scale_pos (s : ℕ) (ht : 0 ≤ t) : 0 < scale s t := by
   unfold scale
   positivity
 
-theorem both (s : ℕ) (hp : 1 ≤ p) (ht : p < t)
+theorem both (s : ℕ) (_hp : 1 ≤ p) (ht : p < t)
     (hi : 1 ≤ i) (hi' : i ≤ p) (hj : 0 ≤ j) :
     scale s t * (Y s t i*Z s t p j) ≤
       order s*(t:ℝ)*(X s t p*X s t (i+j)) := by

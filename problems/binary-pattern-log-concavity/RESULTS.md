@@ -109,7 +109,7 @@ $$
 
 **[先让权重趋于无穷，再优化中心](two-run/fixed-rate.zh-CN.md)。** 对 $p\ge2$，令 $H(c)=(k+2)\lim_{z\to\infty}(-G_c(z)/z)$。若 $P=2,3$，上确界为文中的 $C_P$。若 $P=4,5$，上确界为 $1/2$。若 $P=6$ 且 $K\le11$，恰在方向 III、$p=6$、$k=\max(6,K)$、$n=2k+3$ 取到最大值，所有拆分均可。其余 $P\ge6$ 的上确界是 $C_P$。八位的这段范围是唯一可取到的情形。对 $p=2,3,4$，所有 $z>0$ 都有 [`-(k+2)G/z < C_p`](two-run/fixed-rate.zh-CN.md#full)。固定中心的极限与[同时变化的估计](two-run/global-tail.md)分开使用。
 
-Lean 稿以 [`Patterns.Weighted.FixedRate.limit`](Lean/Patterns/FixedRateScore.lean) 连接原始计数，给出[任意得分的界](Lean/Patterns/FixedRateScore.lean)与 [`Patterns.Weighted.FixedRate.half_lub`](Lean/Patterns/FixedRateSharp.lean)。八位切换的证明与[有理式核验](two-run/verify_fixed_rate.py)单列。
+Lean 稿以 [`Patterns.Weighted.FixedRate.limit`](Lean/Patterns/FixedRateScore.lean) 连接原始计数，给出[任意得分的界](Lean/Patterns/FixedRateScore.lean)与 [`Patterns.Weighted.FixedRate.half_lub`](Lean/Patterns/FixedRateSharp.lean)。八位切换中，[`Patterns.Weighted.FixedRate.eight_best`](Lean/Patterns/FixedRateEight.lean) 找出有理式的最优分数，[`Patterns.Weighted.FixedRate.beats_shapes`](Lean/Patterns/FixedRateSix.lean) 与 [`Patterns.Weighted.FixedRate.beaten`](Lean/Patterns/FixedRateSix.lean) 证明两侧严格比较，[真实计数例子](Lean/Patterns/FixedRateCandidate.lean)取到所列有理值。排除其余余量的证明与[有理式核验](two-run/verify_fixed_rate.py)单列。
 
 **[怎样推广到无界得分？](Lean/Recovery.zh-CN.md#tail)** 起效权重仍可依赖 $J$。由 [`Patterns.Weighted.Recovery.strict_tail_iff`](Lean/Patterns/RecoveryEscape.lean)，若上述判据成立，只需且必须排除 $z,k$ 同时趋于无穷且 $G\le D$ 的序列。[`Patterns.Weighted.Recovery.valid_of_estimate`](Lean/Patterns/RecoveryTransfer.lean) 以[独立高分估计](two-run/global-tail.md)为假设得到全得分的最终恢复判据。
 

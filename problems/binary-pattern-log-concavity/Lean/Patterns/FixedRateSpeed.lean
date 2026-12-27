@@ -16,7 +16,7 @@ variable {c : Center} {T b m v J a w : ℕ}
 
 theorem compare_speed (h : Space.Strip c m v) (hb : b=c.p-4+v)
     (hv : ways (height c m-4) v*J ≤ height c m-3)
-    (ha : a*(FixedRate.cost (height c m)*b*(b-1)) < w*mass (height c m) b) :
+    (ha : a*(FixedRate.cost (height c m)*b*(b-1)) < w*Recovery.mass (height c m) b) :
     8*((c.k:ℝ)+2)*Space.speed c (m+1) m m*J*a < w := by
   let T := height c m
   let M := Space.center c m v
@@ -25,13 +25,13 @@ theorem compare_speed (h : Space.Strip c m v) (hb : b=c.p-4+v)
   have hm : 0 < (M:ℝ) := h.center.2 ▸ h.center.1.pos
   have hm' : 0 < M := by exact_mod_cast hm
   have he : 8*(c.k+1)*(c.k+2)*L*U*J*a < w*M^2 := by
-    apply cancel_right (d:=mass T b)
+    apply cancel_right (d:=Recovery.mass T b)
     calc
-      _ = (8*(c.k+1)*(c.k+2)*L*U*J*mass T b)*a := by ring
+      _ = (8*(c.k+1)*(c.k+2)*L*U*J*Recovery.mass T b)*a := by ring
       _ ≤ FixedRate.cost T*b*(b-1)*M^2*a :=
         Nat.mul_le_mul_right _ (literal_short h hb hv)
       _ = a*(FixedRate.cost T*b*(b-1))*M^2 := by ring
-      _ < w*mass T b*M^2 := Nat.mul_lt_mul_of_pos_right ha (by positivity)
+      _ < w*Recovery.mass T b*M^2 := Nat.mul_lt_mul_of_pos_right ha (by positivity)
       _ = _ := by ring
   have he' : 8*((c.k:ℝ)+1)*(c.k+2)*L*U*J*a < (w:ℝ)*M^2 := by exact_mod_cast he
   rw [Space.speed,h.left.2,h.center.2,h.right.2]

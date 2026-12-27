@@ -12,7 +12,7 @@ example (z : ℝ) (hz : 0 ≤ z) : reference 1 1 z = 2/3 - 4/3*z := by
   have ha := Slope.lower (P:=1) (K:=1) le_rfl le_rfl hz
   have hb := Slope.upper (P:=1) le_rfl 1 hz
   norm_num [firstOddAtLeast,Ray.rate,Slope.width,scale] at ha hb
-  exact le_antisymm hb ha
+  exact le_antisymm hb (sub_le_iff_le_add.mpr ha)
 
 example : IsLeast {d : ℝ | ∀ x y : ℝ, 0 ≤ x → x ≤ y →
     reference 5 4 x - reference 5 4 y ≤ d*(y-x)} (4/175) := by

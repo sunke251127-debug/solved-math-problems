@@ -44,14 +44,14 @@ theorem short_integer (hq : 3 ≤ q) (hn : N = q+m) (hk : k ≤ N+m)
     (hl : L ≤ (N-2).choose (m+1)*ways (T-4) v)
     (hm : (N-1).choose m*ways T b ≤ M)
     (hr : R ≤ (N+1).choose m*ways (T+2) (b-2)) :
-    8*(k+1)*(k+2)*L*R*J*mass T b ≤ FixedRate.cost T*b*(b-1)*M^2 := by
+    8*(k+1)*(k+2)*L*R*J*Recovery.mass T b ≤ FixedRate.cost T*b*(b-1)*M^2 := by
   let C := (N+1).choose m
   let D := (N-1).choose m
   calc
-    _ ≤ 8*(k+1)*(k+2)*L*(C*ways (T+2) (b-2))*J*mass T b :=
+    _ ≤ 8*(k+1)*(k+2)*L*(C*ways (T+2) (b-2))*J*Recovery.mass T b :=
       Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ hr))
     _ = 8*(k+1)*(k+2)*L*C*J*((T+1)*(T+2)*ways (T+2) (b-2))*ways T b := by
-      unfold mass
+      unfold Recovery.mass
       ring
     _ ≤ FixedRate.cost T*D^2*(b*(b-1)*ways T b)*ways T b :=
       Nat.mul_le_mul_right _ (Nat.mul_le_mul (left_bound hq hn hk ht hv hl) (right_shift T hb).le)

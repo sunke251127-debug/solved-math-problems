@@ -158,6 +158,7 @@ Run `lake build` in this directory. A Lean file with `import Patterns` can use a
 | [Negative leading coefficients](../two-run/small-pattern-sign.md#negative) at arbitrary odd degrees, starting at seven bits | [`Patterns.Weighted.SmallSign.polynomial`](Patterns/SmallSignLiteral.lean) · [`Patterns.Weighted.SmallSign.negative`](Patterns/SmallSignFailure.lean) · [`Patterns.Weighted.SmallSign.every_split`](Patterns/SmallSignFailure.lean) |
 | [Weight limit at a fixed center](../two-run/fixed-rate.md#result), all widths from two onward | [`Patterns.Weighted.FixedRate.limit`](Patterns/FixedRateScore.lean) · [`Patterns.Weighted.FixedRate.full_shape`](Patterns/FixedRateScore.lean) · [`Patterns.Weighted.FixedRate.four`](Patterns/FixedRateScore.lean) |
 | [Sharp bound at cutoffs four and five](../two-run/fixed-rate.md#short) after normalizing the slope | [`Patterns.Weighted.FixedRate.half_all`](Patterns/FixedRateScore.lean) · [`Patterns.Weighted.FixedRate.half_lub`](Patterns/FixedRateSharp.lean) · [`Patterns.Weighted.FixedRate.half_omitted`](Patterns/FixedRateSharp.lean) |
+| [Eight-bit switch](../two-run/fixed-rate.md#eight), best score on the rational curve and both strict comparisons | [`Patterns.Weighted.FixedRate.eight_best`](Patterns/FixedRateEight.lean) · [`Patterns.Weighted.FixedRate.beats_shapes`](Patterns/FixedRateSix.lean) · [`Patterns.Weighted.FixedRate.beaten`](Patterns/FixedRateSix.lean) · [`Patterns.Weighted.FixedRate.eight_mem`](Patterns/FixedRateCandidate.lean) |
 | [One list and one column](Cover.md#column) over all weights, with [right-hand convergence](Cover.md#root) of any sequence of long winners | [`Patterns.Weighted.Cover.band_continuous`](Patterns/CoverContinuous.lean) · [`Patterns.Weighted.Cover.band_entries`](Patterns/CoverColumn.lean) · [`Patterns.Weighted.Cover.long_winners`](Patterns/CoverSequences.lean) |
 | [The remaining obstruction at unrestricted scores](Recovery.md#tail) and the conditional transfer | [`Patterns.Weighted.Recovery.strict_tail_iff`](Patterns/RecoveryEscape.lean) · [`Patterns.Weighted.Recovery.valid_of_estimate`](Patterns/RecoveryTransfer.lean) |
 
@@ -318,7 +319,7 @@ For the [eventual theorem](../two-run/envelope-eventual.md), the starting length
 | Uniform score cutoffs, a sharp sequence and reduction to growing excess | [ExcessTest](ExcessTest.lean) |
 | A zero slack, both boundary corrections and the finite rate | [DimerSignTest](DimerSignTest.lean) |
 | Negative coefficients at degrees one and three, and the smallest boundary case | [SmallSignTest](SmallSignTest.lean) |
-| The seven-bit family and its limiting bound | [FixedRateTest](FixedRateTest.lean) |
+| Seven-bit limit, eight-bit competitors and the cutoff switch | [FixedRateTest](FixedRateTest.lean) |
 | Nested patterns, shifts in length and score | [NestedTest](NestedTest.lean) · [DimerTest](DimerTest.lean) |
 | [Full-support backward ratios](../two-run/johnson.md) via the local inequality and a finite proof of conditional monotonicity, including the sharp Poisson example | [JohnsonTest](JohnsonTest.lean) |
 | Literal support, a derivative at a corner, a singleton, a ray and integer certificates through $P=500$ | [AxisTest](AxisTest.lean) |

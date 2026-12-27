@@ -71,7 +71,7 @@ jobs:
             Patterns.ChampionIntercept Patterns.ChampionActive \
             Patterns.ThreeBitMargin Patterns.ExcessSharp \
             Patterns.DimerSignAll Patterns.SmallSignEven Patterns.SmallSignSeries Patterns.SmallSignParity \
-            Patterns.FixedRateLong Patterns.FixedRateShort
+            Patterns.FixedRateLong Patterns.FixedRateShort Patterns.FixedRateSix
 
       - name: Check the independent reductions for all weights and the final ray
         run: |
@@ -85,6 +85,7 @@ jobs:
         run: lake build Patterns.PeakWindow
 
       - name: Build all Lean proofs
+        id: build_all
         run: |
           # Lake reuses the earlier targets. Limit peak memory during the kernel checks.
           # Build the large score-three certificates one direction at a time.
@@ -97,13 +98,25 @@ jobs:
       - name: Run every Lean test in the guide
         run: |
           shopt -s failglob
+          failed=()
           for test in *Test.lean
           do
             echo "Checking $test"
-            lake env lean "$test"
+            if ! lake env lean "$test"
+            then
+              failed+=("$test")
+            fi
           done
+          if (( ${#failed[@]} ))
+          then
+            printf 'Failed Lean example file: %s\n' "${failed[@]}"
+            exit 1
+          fi
 
       - name: Check the shared axiom collector against the reviewed profiles
+        # A failing example must still fail the job. Report any dependency
+        # mismatches from the completed build in the same run.
+        if: ${{ !cancelled() && steps.build_all.outcome == 'success' }}
         run: python3 check_axioms.py --batch
 
       - name: Check the exact axiom dependencies
