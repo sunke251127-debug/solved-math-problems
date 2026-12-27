@@ -128,7 +128,7 @@ example (h : c.fits 1 2) (hl : LongWord c) (hz : 0 ≤ z)
 example (x : ℝ) (hx : 0 ≤ x) : Low.oddGap 3 x ≤ Low.oddGap 5 (7*x/5) := by
   apply odd_index (by decide) (by decide) (by decide) hx (by linarith)
   norm_num
-  <;> linarith
+  linarith
 
 example (p : ℕ) (hp : 1 ≤ p) :
     piece p 4 2 3 3*piece p 6 3 3 0 ≤
@@ -152,7 +152,7 @@ example (p : ℕ) (hp : 32 ≤ p) :
   simpa using full_piece (s:=5) (i:=2) (k:=6) (t:=0) hp (by omega) (by decide)
 
 example : 24*(∑ i ∈ range 52, boxes 55 0 3 i) = 52*53*54*55 := by
-  rw [show (52:ℕ)=51+1 by decide,four_prefix (by decide : 51 < 55)]
+  apply (four_prefix (by decide : 51 < 55)).trans
   norm_num
 
 example (p : ℕ) (hp : 55 ≤ p) :

@@ -45,11 +45,11 @@ theorem twin_sum (m : Model Z) (hp : 4 ≤ p) (hr : 1 ≤ R)
   have hf : (∑ t ∈ range p, twin m p n (a+t+1) s h) =
       ((∑ t ∈ range p, tier m p n 0 (a+h/2+t+1) s) +
        (∑ t ∈ range p, tier m p n 0 (a+(h+1)/2+t+1) s))/2 := by
-    rw [← sum_add_distrib,← sum_div]
+    rw [← sum_add_distrib,div_eq_mul_inv,sum_mul]
     apply sum_congr rfl
     intro t _
     rw [twin,show a+t+1+h/2=a+h/2+t+1 by omega,
-      show a+t+1+(h+1)/2=a+(h+1)/2+t+1 by omega]
+      show a+t+1+(h+1)/2=a+(h+1)/2+t+1 by omega,div_eq_mul_inv]
   rw [hf]
   linarith only [hl,hu,he]
 
