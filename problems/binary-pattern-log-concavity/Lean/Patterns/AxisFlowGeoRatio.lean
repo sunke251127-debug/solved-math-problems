@@ -1,3 +1,4 @@
+import Mathlib.Tactic.LinearCombination
 import Patterns.DensityGeo
 
 /-!

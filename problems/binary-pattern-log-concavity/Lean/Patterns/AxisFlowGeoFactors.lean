@@ -28,10 +28,10 @@ theorem cluster_eval (hp : 0 < p) (hq : 0 < q) (hu : q < 1) (z : ℝ) (r : List 
   induction r with
   | nil => simp [series,cluster]
   | cons b r ih =>
-    rw [cluster,← ih,series,factor,eval_mul,eval_add,eval_mul,eval_C,eval_X,eval_one,
+    have hf : PathSpectrum.factor b = C b*X+1 := rfl
+    rw [cluster,← ih,series,hf,eval_mul,eval_add,eval_mul,eval_C,eval_X,eval_one,
       List.length_cons,Nat.mul_succ,pow_add,blockMass]
-    field_simp
-    ring
+    field_simp <;> ring
 
 theorem index_recur (hp : 0 < p) (hq : 0 < q) (hu : q < 1) (z : ℝ) (i : ℕ) :
     indexMass p z (i+2) q = words p q*indexMass p z (i+1) q+
@@ -39,7 +39,6 @@ theorem index_recur (hp : 0 < p) (hq : 0 < q) (hu : q < 1) (z : ℝ) (i : ℕ) :
   have hs := words_pos hp hq hu
   rw [indexMass,indexMass,indexMass,path,eval_add,eval_mul,eval_X,pow_add,pow_succ (words p q) i]
   field_simp
-  ring
 
 def InBand (p i : ℕ) (F : ℝ → ℝ) : Prop :=
   ∃ E V : ℝ → ℝ, GeoLaw F E V ∧ ∀ q, 0 < q → q < 1 → VarianceLine p i q (E q) (V q)

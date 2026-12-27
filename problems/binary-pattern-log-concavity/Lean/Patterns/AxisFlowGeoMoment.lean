@@ -20,18 +20,23 @@ def momentTerm (k a : ℕ) (q : ℝ) := (a:ℝ)^k*q^a
 def momentAt (C : OffsetSum) (k : ℕ) (q : ℝ) := C (fun a => momentTerm k a q)
 
 theorem moment_zero (C : OffsetSum) (q : ℝ) : momentAt C 0 q = C (geometric q) := by
-  simp [momentAt,momentTerm,geometric]
+  simp [momentAt,momentTerm]
+  rfl
 
 theorem point_derivative (hq : 0 < q) (k a : ℕ) :
     HasDerivAt (momentTerm k a) (momentTerm (k+1) a q/q) q := by
   cases a with
   | zero =>
-    simp only [momentTerm,Nat.cast_zero,pow_zero,zero_pow (Nat.succ_ne_zero k),zero_mul,zero_div]
-    exact hasDerivAt_const _ _
+    unfold momentTerm
+    simp only [Nat.cast_zero,pow_zero,zero_pow (Nat.succ_ne_zero k),mul_one,zero_div]
+    exact hasDerivAt_const q ((0:ℝ)^k)
   | succ a =>
-    convert (pow_deriv (Nat.succ_pos a) hq).const_mul (((a+1:ℕ):ℝ)^k) using 1
-    rw [momentTerm,pow_succ _ k]
-    ring
+    have h : momentTerm (k+1) a.succ q/q =
+        ((a.succ:ℕ):ℝ)^k*(((a.succ:ℕ):ℝ)*q^a.succ/q) := by
+      rw [momentTerm,pow_succ _ k]
+      ring
+    rw [h]
+    exact (pow_deriv (Nat.succ_pos a) hq).const_mul (((a.succ:ℕ):ℝ)^k)
 
 def Differentiates (C : OffsetSum) (q : ℝ) :=
   ∀ k, HasDerivAt (momentAt C k) (momentAt C (k+1) q/q) q
@@ -57,8 +62,10 @@ theorem Differentiates.sum {C : ℕ → OffsetSum} (h : ∀ j, Differentiates (C
       ∑ j ∈ range p, momentAt (C j) r x := by
     funext x
     simp only [momentAt,LinearMap.sum_apply]
-  rw [he,he,sum_div]
-  exact HasDerivAt.fun_sum (A:=fun j => momentAt (C j) k) fun j _ => h j k
+  rw [he,he]
+  have ht := HasDerivAt.fun_sum (u:=range p) (A:=fun j => momentAt (C j) k)
+    (A':=fun j => momentAt (C j) (k+1) q/q) (fun j _ => h j k)
+  simpa only [div_eq_mul_inv,← sum_mul] using ht
 
 theorem cost_derivative (hq : 0 < q) (m : Model Z) (p i a : ℕ) :
     Differentiates (costSum m p i a) q := by
