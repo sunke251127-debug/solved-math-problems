@@ -212,6 +212,7 @@ def check_axis_guides(base):
         base / "Lean" / "Permanent",
         base / "Lean" / "Champion",
         base / "Lean" / "ThreeBit",
+        base / "Lean" / "Cover",
         base / "Lean" / "ScoreBands",
         base / "Lean" / "FiniteAxis",
         base / "Lean" / "LowScores",

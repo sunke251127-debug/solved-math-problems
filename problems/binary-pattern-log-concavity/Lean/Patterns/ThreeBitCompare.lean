@@ -25,7 +25,9 @@ theorem at_slack (hp : c.p=1) (hr : c.k+rowShift c = 2*m+1)
   left
   have hs : degreeShift c = 0 := by
     cases hb : c.base <;> cases ht : c.start <;> simp [hb,ht,degreeShift] at h ⊢
-  obtain ⟨hl,hm,hu⟩ := Ratio.three c hr (by omega : c.k+degreeShift c=c.k) hd
+  have hdeg : c.k+degreeShift c=c.k := by omega
+  rw [hdeg] at hd
+  obtain ⟨hl,hm,hu⟩ := Ratio.three c hr hdeg hd
   have hi := without_shift (by omega : c.k ≤ 2*m+1) d
   rw [← coefficient d c.k m (le_refl 1) c.hk] at hi
   rw [odd_scaled c hr,neg_neg,hl,hm,hu,hp]

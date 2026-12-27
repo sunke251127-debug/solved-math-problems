@@ -38,9 +38,9 @@ theorem select (hp : 1 ≤ P) (hk : 1 ≤ K) (hj : firstOddAtLeast K ≤ J)
   obtain ⟨y,hy,hl,hs⟩ := h
   have hi : y ≤ c.gap z := hy.1 ⟨c,hf'.1,hc,hf'.2.1,rfl⟩
   have hv : y=c.gap z := by
-    rcases hl.1 with rfl|⟨e,⟨hl,hb⟩,rfl⟩
+    rcases hl.1 with rfl|⟨e,⟨hlist,hb⟩,rfl⟩
     · exact (hf'.2.2.not_ge hi).elim
-    exact ((he _ (ht _ hl hb hi)).2.2 z hz).2.symm
+    exact ((he _ (ht e hlist hb hi)).2.2 z hz).2.symm
   subst y
   have ha : IsLeast (scores P K J z) (c.gap z) := ⟨⟨c,hf'.1,hc,hf'.2.1,rfl⟩,hy.1⟩
   refine ⟨ha,fun e => ⟨?_,?_⟩⟩

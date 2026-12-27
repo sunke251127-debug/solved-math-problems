@@ -22,6 +22,7 @@ These are AI-assisted research notes. The arguments combine analysis, integer co
 | Which fixed centers fail forever after one crossing? | [All six cases and both sharp bounds](../../Lean/Permanent.md#list) · [The remaining uniformity question](../../Lean/Permanent.md#tail) |
 | Which center crosses first on that list? | [Exact constraint](../../Lean/Champion.md#first) · [Switches](../../Lean/Champion.md#switches) · [Eventual minimizing positions](../../Lean/Champion.md#last) |
 | For $P=1$, how does the final length depend on the cutoff? | [Length formula](../../Lean/ThreeBit.md#formula) · [Two exact tie comparisons](../../Lean/ThreeBit.md#ties) · [High-score condition](../../Lean/ThreeBit.md#all) |
+| Which winning lengths can diverge? | [The only column](../../Lean/Cover.md#column) · [Approach from the right](../../Lean/Cover.md#root) · [Continuity](../../Lean/Cover.md#continuity) |
 | How do I find every minimizer at a fixed weight? | [Selection and proof for bounded scores](../../Lean/IntegerSearch.md) · [Rational solver](../score_band.py) |
 | Can a short word prevent infinite switching? | [A finite list at the root](../../Lean/CriticalOrder.md#list) · [Exact criterion, including tangencies](../../Lean/CriticalOrder.md#switch) |
 | Where can equality occur? | [Discrete proof of the neighboring-score test](04-discrete.md) · [Second-order signs and strict bounds](../../Lean/Second.md) · [Finite ties and degree bounds](../../Lean/Contacts.md) |

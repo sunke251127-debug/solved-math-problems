@@ -25,7 +25,7 @@ theorem seek_iff (f : ℕ → Bool) (a n : ℕ) :
   induction n generalizing a with
   | zero =>
     simp only [seek,Nat.add_zero]
-    exact ⟨by intro h; cases h,fun ⟨_,hi,hj,_⟩ => (hj.not_ge hi).elim⟩
+    exact iff_of_false (by decide) fun ⟨_,hi,hj,_⟩ => hj.not_ge hi
   | succ n ih =>
     rw [seek]
     split

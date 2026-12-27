@@ -73,6 +73,8 @@ $$
 
 **[当权重趋于无穷](Lean/Ray.zh-CN.md)。** 在同一得分范围内，[`Patterns.Weighted.Ray.eventual_law`](Lean/Patterns/RayChoice.lean) 证明 $\Gamma_J$ 最终由同一个有理系数分式给出，分子和分母次数均至多 $J+1$。[`Patterns.Weighted.Ray.eventual_winners`](Lean/Patterns/RayWinners.lean) 还给出固定的有限最优中心集合，允许为空。证明同时处理 $1/z$ 和 $1/n$，包括[一次项为零时的二次项](Lean/Ray.zh-CN.md#corner)。全轴上用有限多个实系数有理函数表示最优值，等价于[一张固定表给出最优值](Lean/Patterns/RayGlobal.lean)。
 
+**[所有权重和所有并列](Lean/Cover.zh-CN.md)。** 对每个固定的 $J\ge j$，[`Patterns.Weighted.Cover.band_continuous`](Lean/Patterns/CoverContinuous.lean) 给出下确界在整个非负轴上的连续性。[`Patterns.Weighted.Cover.band_entries`](Lean/Patterns/CoverColumn.lean) 用参照、一份有限表和方向 IV、$p=P,k=j$ 这一列同时覆盖最优值和所有并列。[`Patterns.Weighted.Cover.long_winners`](Lean/Patterns/CoverSequences.lean) 证明，若最优串长趋于无穷，则 $P<j$，一阶根在这个得分范围内有效，权重从右侧趋于该根。[`Patterns.Weighted.Cover.envelope`](Lean/Patterns/CoverAll.lean) 将结论中的有限表和单列表示推广到不限得分的情形，明确保留[两个解析假设](Lean/Cover.zh-CN.md#all)。
+
 <a name="permanent"></a>
 
 #### 大权重下的恢复与六组例外

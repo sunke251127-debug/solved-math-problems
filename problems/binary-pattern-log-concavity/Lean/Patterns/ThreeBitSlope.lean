@@ -47,7 +47,8 @@ theorem one (s d : ℕ) : Ratio.A 1 (s+1) (d+1+1) =
     Nat.choose_one_right,Nat.choose_one_right]
   push_cast
   rw [show (d:ℝ)+s+2-(d+1) = s+1 by ring]
-  field_simp <;> ring
+  field_simp
+  ring
 
 theorem with_shift {k m : ℕ} (h : k = 2*m+1) (d : ℕ) :
     ((k:ℝ)+1)*((k+1:ℕ):ℝ)/(4*((m:ℝ)+1)^2)*Ratio.A 1 (k+1+1) (d+1+1) =
@@ -55,12 +56,13 @@ theorem with_shift {k m : ℕ} (h : k = 2*m+1) (d : ℕ) :
   subst k
   rw [one,slope]
   push_cast
-  field_simp <;> ring
+  field_simp
+  ring
 
 theorem without_shift {k m : ℕ} (h : k ≤ 2*m+1) (d : ℕ) :
     ((k:ℝ)+1)*k/(4*((m:ℝ)+1)^2)*Ratio.A 1 (k+1) (d+1+1) < slope (2*m+1) d := by
   apply lt_of_eq_of_lt _ (plain_lt h d)
   rw [one,plain]
-  field_simp <;> ring
+  field_simp
 
 end Patterns.Weighted.ThreeBit

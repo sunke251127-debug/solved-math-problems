@@ -78,6 +78,7 @@ theorem detection (hp : 1 ≤ P) (hk : 1 ≤ K)
     (h : P < firstOddAtLeast K ∨ Exceptional P K) :
     DetectsBoth P K ↔ ∃ N, Table P K N univ := by
   obtain ⟨c,_,hc⟩ := fixed_failure hp hk h
-  exact (global_test hp hk).symm.trans (and_iff_left (show FinalTest P K from .inr ⟨c,hc⟩))
+  rw [global_test hp hk]
+  exact (and_iff_left (show FinalTest P K from .inr ⟨c,hc⟩)).symm
 
 end Patterns.Weighted.Slope

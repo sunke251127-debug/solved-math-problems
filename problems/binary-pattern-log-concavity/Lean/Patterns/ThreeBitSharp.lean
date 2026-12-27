@@ -48,6 +48,7 @@ theorem sharp (K : ℕ) :
     tendsto_atTop_mono (f:=fun i : ℕ => (i:ℝ)) (fun i => (h i).1.le) tendsto_natCast_atTop_atTop
   have hi : Tendsto (fun i => (c i).k) atTop atTop :=
     tendsto_atTop_mono (f:=fun i : ℕ => i) (fun i => by
+      change i ≤ (c i).k
       have := (h i).2.1.2.2.2.1
       omega) tendsto_id
   refine ⟨z,c,hz,hi,fun i => ⟨(h i).2.1,(h i).2.2.1,(h i).2.2.2.1,(h i).2.2.2.2.1⟩,?_⟩
