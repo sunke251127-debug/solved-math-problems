@@ -44,7 +44,7 @@ theorem unit_center (hh : h=0 ∨ h=1) (hy : 0 ≤ y) (ha : 2*y ≤ a) :
   have hq : 0 ≤ (h:ℝ) := by exact_mod_cast (show 0 ≤ h by omega)
   rw [offset_eq hh hy,← unit_mul ha,g]
   generalize unit a y = u
-  field_simp <;> ring
+  field_simp
 
 theorem unit_after (hh : h=0 ∨ h=1) (hy : 0 ≤ y) (ha : 2*y ≤ a) :
     bin (a-y) (y+h+1) = unit a y * g a h y * ((a:ℝ)-2*y-h) := by

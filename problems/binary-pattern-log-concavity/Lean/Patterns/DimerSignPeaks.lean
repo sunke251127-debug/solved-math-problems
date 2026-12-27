@@ -35,7 +35,6 @@ theorem peaks {U : ℤ → ℕ}
     have ht : (fun j : ℤ => U (-j)) (-r) ≤ (fun j : ℤ => U (-j)) (-m) := by
       apply along (f:=fun j => U (-j)) (l:=-r) (r:=-m) (by omega)
       intro j _ hj
-      dsimp only
       rw [show -j=-(j+1)+1 by omega]
       apply le_of_mul_le_mul_left _ (lt_of_le_of_lt (Nat.zero_le _) hu)
       exact (hc i (-(j+1)) (by omega)).trans (Nat.mul_le_mul_right _ hu.le)

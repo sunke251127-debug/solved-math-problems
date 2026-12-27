@@ -34,9 +34,11 @@ theorem mass_swap (a b t : ℤ) : massAt a b t = massAt b a t := by
   unfold massAt
   refine sum_bij' (fun i _ => t-i) (fun i _ => t-i) ?_ ?_ ?_ ?_ ?_
   · intro i hi
+    change t-i ∈ Icc 0 t
     rw [mem_Icc] at hi ⊢
     omega
   · intro i hi
+    change t-i ∈ Icc 0 t
     rw [mem_Icc] at hi ⊢
     omega
   · intro i _

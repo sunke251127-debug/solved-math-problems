@@ -83,7 +83,7 @@ $$
 <a name="cassini"></a>
 ## 3　固定二项式次数，移动铺砌长度
 
-[质量交错恒等式](../Lean/Patterns/DimerSignCassini.lean) · [配对差](../Lean/Patterns/DimerSignExchange.lean) · [加权符号判据](../Lean/Patterns/DimerSignOrder.lean)
+[式 (6) 的 Lean 陈述](../Lean/Patterns/DimerSignLength.lean) · [一次变号](../Lean/Patterns/DimerSignCrossing.lean) · [质量交错恒等式](../Lean/Patterns/DimerSignCassini.lean) · [配对差](../Lean/Patterns/DimerSignExchange.lean) · [加权符号判据](../Lean/Patterns/DimerSignOrder.lean)
 
 对 $a\ge1$、$h=0,1$，第二步比较为
 
