@@ -316,7 +316,7 @@ def check_slope_table(base):
             f"| $({p},{cutoff})$ | $({k},{n})$ | $({left}+{extra}z,{mid},{right})$ | "
             f"$({u}-{v}z)/{mid**2}$ | ${q}$ | [`Patterns.Weighted.Slope.{name}`]({filename}) |")
     for guide in (lean / "Slope.md", lean / "Slope.zh-CN.md"):
-        rows = [s for s in guide.read_text(encoding="utf-8").splitlines() if s.startswith("| $(")]
+        rows = [s for s in guide.read_text(encoding="utf-8").splitlines() if re.match(r"\| \$\(\d+,", s)]
         if rows != expected:
             raise ValueError(f"Check the affine witnesses in {guide.name}")
     print(f"{len(cases)} crossing intervals matched to Lean and both guides.")

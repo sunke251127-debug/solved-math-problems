@@ -31,8 +31,14 @@ theorem trial_at (ht : 0 < t) {n : ℕ} (hn : lengthBound c ≤ n)
 
 theorem entry_joint (i : ℕ) :
     Tendsto (fun x : ℝ × ℕ => entryAt c x.1 (1/x.2) i) (around 0)
-      (𝓝 (entryAt c 0 0 i)) :=
-  ((continuous_pair (entryForm c i)).tendsto (0,0)).comp (tendsto_pair 0)
+      (𝓝 (entryAt c 0 0 i)) := by
+  have joint (p : Form) (z : ℝ) :
+      Tendsto (fun x : ℝ × ℕ => atPair x.1 (1/x.2) p) (around z)
+        (𝓝 (atPair z 0 p)) := by
+    have ht := ((continuous_pair p).tendsto (z,0)).comp (tendsto_pair z)
+    simp only [Function.comp_def] at ht
+    exact ht
+  exact joint (entryForm c i) 0
 
 theorem supported :
     ∀ᶠ x in around 0, 0 < x.1 →

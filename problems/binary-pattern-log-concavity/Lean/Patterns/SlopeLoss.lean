@@ -33,7 +33,8 @@ theorem errorAt_anti (hx : 0 ≤ x) (h : x ≤ y) (l : ℕ) :
 
 theorem errorAt_zero (l : ℕ) : errorAt l 0 = (l:ℝ)*(l+2)/3 := by
   rw [errorAt,at_zero,(rest_zero l).2,div_self (by positivity)]
-  field_simp <;> ring
+  field_simp
+  ring
 
 theorem loss_value (ht : 0 < t) (l : ℕ) :
     loss (2*l+1) t = t / (odd (1/t) l)^2 := by
@@ -63,7 +64,7 @@ theorem error_mono (hx : 0 ≤ x) (h : x ≤ y) (l : ℕ) : error l x ≤ error 
   · rw [← he,error_zero]
     exact error_nonneg (hx.trans h) _
   rw [error_eq he,error_eq (he.trans_le h)]
-  exact errorAt_anti (by positivity) (one_div_le_one_div_of_le he h) _
+  exact errorAt_anti (div_nonneg zero_le_one (hx.trans h)) (one_div_le_one_div_of_le he h) _
 
 theorem error_le (ht : 0 ≤ t) (l : ℕ) : error l t ≤ (l:ℝ)*(l+2)/3 := by
   rcases ht.eq_or_lt with h|h
