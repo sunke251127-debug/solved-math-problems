@@ -28,6 +28,8 @@ $n>0$ 时，Lean 已给出 [$J(4n+3)$ 的精确值](problems/hexagonal-forcing/f
 
 [两阶矩重构定理](problems/hexagonal-forcing/formal/twelve/MomentLaw.lean)适用于所有正整数阶的联合最优图。一个均值对应的不同谱数只能为 1、2、4。首次出现两种是在 $k=17$，首次出现四种是在 $k=26$。另有[各重数的精确计数和二阶矩最小间隔](problems/hexagonal-forcing/notes/33-联合最优谱的重构与二阶矩最小间隔.md)。
 
+[联合最优形状的 Lean 分类](problems/hexagonal-forcing/formal/twelve/JointWings.lean)推进到十阶。九阶 364 类按两种频数表分为 234、130 类，十阶 1,428 类分为 732、696 类。见[几何证书和计数表](problems/hexagonal-forcing/notes/34-九阶与十阶的联合最优格形.md)。
+
 [结论与反例](problems/hexagonal-forcing/RESULTS.md) · [论文 PDF](problems/hexagonal-forcing/output/pdf/六角系统中最大独立集强迫数的精确极值.pdf) · [Lean 主定理](problems/hexagonal-forcing/formal/Direct.lean) · [GitHub 验证](https://github.com/sunke251127-debug/solved-math-problems/actions/workflows/hexagonal-forcing.yml)
 
 ---

@@ -54,6 +54,8 @@ For $n\ge1$, the [first path theorem](formal/MinimumPath.lean) specializes this 
 
 [Every joint minimizer at $k=4n+3$ for $n>0$ shares the entire distribution](formal/AllJoint.lean). For all positive orders, [two moments determine the entire distribution](formal/twelve/MomentLaw.lean) among joint minimizers. For $k\ge7$ two readings give the same distribution exactly when they agree up to reversal. The [sharp count and separation formulas](notes/33-联合最优谱的重构与二阶矩最小间隔.md) give the number of distributions with each mean and the smallest possible difference between second factorial moments at a common mean. The [order-17 pair](formal/Pair17.lean) attains this gap of 262,144.
 
+[Classifying the joint minima at orders 9 and 10](formal/twelve/JointWings.lean) gives 364 and 1,428 congruence classes. The two spectra at each order account for 234 and 130 classes at nine, then 732 and 696 at ten. The [proof and tables](notes/34-九阶与十阶的联合最优格形.md) include a [coordinate crosswalk](data/wing_join.csv). The full area-only classification in Lean runs through order 8.
+
 [One extra unit](notes/26-一个余量的形状分类与次级极值.md) gives three region profiles for every optimum at $k=4n+4$, $n>0$. Lean proves [$J(4n+4)=2a_n$](formal/JointExtra.lean) for $n\ge0$ and the [complete path criterion](formal/ExtraPath.lean) for $n>0$.
 
 [Recover the exceptional region from one coefficient](notes/27-位置分类与共同交点.md). For $n>0$ there are [exactly $1+\lfloor n/2\rfloor$ joint spectra](formal/ExtraT.lean) at $k=4n+4$. Any two distinct ones meet on the positive axis at [exactly 1 and a common irrational number near 0.30053222](formal/PositiveOrder.lean).
@@ -78,7 +80,7 @@ Even without a perfect matching, [the treewidth is at most $3+c$](formal/Cluster
 
 ## Verification
 
-- [`Hex.Honey.answer`](formal/Direct.lean) starts from finite cell sets and maximum independent sets. [`main_result`](formal/Exact.lean) and [`limit`](formal/Asymptotic.lean) give the period and limit. [Run the 4,391-module Lean check and fresh kernel replay](formal/README.md).
+- [`Hex.Honey.answer`](formal/Direct.lean) starts from finite cell sets and maximum independent sets. [`main_result`](formal/Exact.lean) and [`limit`](formal/Asymptotic.lean) give the period and limit. [Run the 4,639-module Lean check and fresh kernel replay](formal/README.md).
 - With Python 3.10+ and the standard library, `python3 code/chain.py 7 --spectrum` reconstructs the example and its histogram. [The direct vertex-level checker](code/independent.py) also verifies it without contracting matching edges.
 - [A memoized algorithm](code/frontier.py) computes the full forcing histogram from coordinates. Try `python3 code/frontier.py --chain 100` or `python3 code/frontier.py --offset 10 8`. [Lean verifies the recurrence](formal/FrontRecur.lean) and [checks finite certificates from coordinates](formal/SpectrumCheck.lean). The [Python and C++ comparisons](notes/16-强迫谱的状态压缩算法.md) provide additional tests.
 - The complete catalogue through $k=12$ contains 3,127,437 optimal shapes up to translation, rotation and reflection. For $9\le k\le12$ its completeness uses separate structural reductions and finite computations. [Scope and method](notes/12-最优形状的树上分类.md) · [Offline viewer, download the raw HTML](图册.html) · [Reproduction commands](RESULTS.md)

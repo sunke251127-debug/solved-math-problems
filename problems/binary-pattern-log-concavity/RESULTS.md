@@ -8,6 +8,8 @@
 
 [频数表重构与二阶矩最小间隔](../hexagonal-forcing/notes/33-联合最优谱的重构与二阶矩最小间隔.md)给出联合最优图两阶矩判据、各阶不同谱数和均值重数。$k=26$ 时的 28 张谱分成 19 个均值组，大小为 1、2、4 的分别有 12、6、1 组。[一般公式和实例](../hexagonal-forcing/formal/twelve/MomentLaw.lean)均有 Lean 证明。
 
+[联合最优形状的 Lean 分类](../hexagonal-forcing/formal/twelve/JointWings.lean)推进到十阶。九阶 364 类按两种频数表分为 234、130 类，十阶 1,428 类分为 732、696 类。见[几何证书和计数表](../hexagonal-forcing/notes/34-九阶与十阶的联合最优格形.md)。
+
 **第一次阅读**　[用路径图和子集复算一个串](matchings.zh-CN.md) · [English walkthrough](matchings.md) · [双向编码测试](verify_matchings.py) · [从游程求和到有限锐界](main-theorem.md#all-cutoffs)
 
 在末位为 1 的二进制串中，按连续模式的总命中数计分，允许重叠。对计数行 $b$ 的正列 $k\ge1$，写

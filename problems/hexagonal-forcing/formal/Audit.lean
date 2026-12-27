@@ -7,6 +7,7 @@ import WeightedRare
 import RootGain
 import Offset
 import AcrossOrders
+import ArmRows
 import AtTheRoot
 import BareWidth
 import Complete8
@@ -15,8 +16,15 @@ import CoreCycles
 import ExtraT
 import GapGraph
 import LocalBooks
+import LongLeaf5
+import LongLeaf6
 import MeanHistogram
 import MeanOrder
+import PairTables
+import Post13
+import PriceTest
+import ReviewJ10
+import ReviewJ12
 import ShapeNumber
 import SharpFibre
 import SharpMargin
@@ -25,6 +33,7 @@ import SplitSmall
 import TightWidth
 import TreeMass
 import TwelveRules
+import WingDivision
 
 #print axioms Hex.Bipartite.forcing_iff
 #print axioms Hex.scc_forcing
@@ -2024,3 +2033,107 @@ import TwelveRules
 #print axioms Hex.Honey.Radial.spread_positive
 #print axioms Hex.Honey.Radial.spread_attained
 #print axioms Hex.Honey.Radial.sharp_spread
+#print axioms Hex.Honey.UniformOn.solid
+#print axioms Hex.Honey.StateBound.join
+#print axioms Hex.Honey.StateBound.either
+#print axioms Hex.Honey.StateBound.complete
+#print axioms Hex.Honey.StateBound.of_patch
+#print axioms Hex.Honey.Ceiling.transport
+#print axioms Hex.Honey.ArmCap.move
+#print axioms Hex.Honey.ArmCap.turn
+#print axioms Hex.Honey.PostCap.bound
+#print axioms Hex.Honey.side_eq
+#print axioms Hex.Honey.QuotientData.cap_bound
+#print axioms Hex.Honey.QuotientData.arm_checked
+#print axioms Hex.Honey.QuotientData.socket_value
+#print axioms Hex.Honey.QuotientData.CenterTable.pair_count
+#print axioms Hex.Honey.QuotientData.CenterTable.post_count
+#print axioms Hex.Honey.Grow.BoardCaps.add
+#print axioms Hex.Honey.Grow.BoardCaps.nil
+#print axioms Hex.Honey.Grow.Less.add
+#print axioms Hex.Honey.Grow.Less.weaken
+#print axioms Hex.Honey.Grow.volume_layout
+#print axioms Hex.Honey.Grow.IdentifiesList.joint
+#print axioms Hex.Honey.Grow.Board.append
+#print axioms Hex.Honey.Grow.BoardCaps.append
+#print axioms Hex.Honey.Grow.JoinsAt.pair
+#print axioms Hex.Honey.World.flip_pair
+#print axioms Hex.Honey.World.one_hub_pair
+#print axioms Hex.Honey.World.leaf_rates
+#print axioms Hex.Honey.World.span_pair
+#print axioms Hex.Honey.World.short_side
+#print axioms Hex.Honey.World.next_side
+#print axioms Hex.Honey.World.ten_cut
+#print axioms Hex.Honey.World.dozen_cut
+#print axioms Hex.Honey.World.frame_price
+#print axioms Hex.Honey.World.price_reading
+#print axioms Hex.Honey.Grow.multiplicity_bound
+#print axioms Hex.Honey.Grow.multiplicity_exact
+#print axioms Hex.Honey.Grow.multiplicity_any
+#print axioms Hex.Honey.Grow.IdentifiesList.count_band
+#print axioms Hex.Honey.Grow.two_bands
+#print axioms Hex.Honey.Grow.TwoBands.spectra
+#print axioms Hex.Honey.Charge.evaluate_coeff
+#print axioms Hex.Honey.Charge.table_of_series
+#print axioms Hex.Honey.Charge.read20
+#print axioms Hex.Honey.Charge.read11
+#print axioms Hex.Honey.Charge.read30
+#print axioms Hex.Honey.Charge.read21
+#print axioms Hex.Honey.Charge.two_nine
+#print axioms Hex.Honey.Charge.two_ten
+#print axioms Hex.Honey.Grow.plate_group
+#print axioms Hex.Honey.Grow.divide_wings
+#print axioms Hex.Honey.Grow.ten_leaves
+#print axioms Hex.Honey.Grow.dozen_leaves
+#print axioms Hex.Honey.Grow.Placed5x0.identified
+#print axioms Hex.Honey.Grow.Placed5x0.placed
+#print axioms Hex.Honey.Grow.facesPlaced5x0
+#print axioms Hex.Honey.Grow.Placed5x22.identified
+#print axioms Hex.Honey.Grow.Placed5x22.placed
+#print axioms Hex.Honey.Grow.facesPlaced5x22
+#print axioms Hex.Honey.Grow.Placed5x23.identified
+#print axioms Hex.Honey.Grow.Placed5x23.placed
+#print axioms Hex.Honey.Grow.facesPlaced5x23
+#print axioms Hex.Honey.Grow.Placed5x5.identified
+#print axioms Hex.Honey.Grow.Placed5x5.placed
+#print axioms Hex.Honey.Grow.facesPlaced5x5
+#print axioms Hex.Honey.Grow.Placed6x0.identified
+#print axioms Hex.Honey.Grow.Placed6x0.placed
+#print axioms Hex.Honey.Grow.facesPlaced6x0
+#print axioms Hex.Honey.Grow.Placed6x10.identified
+#print axioms Hex.Honey.Grow.Placed6x10.placed
+#print axioms Hex.Honey.Grow.facesPlaced6x10
+#print axioms Hex.Honey.Grow.Placed6x105.identified
+#print axioms Hex.Honey.Grow.Placed6x105.placed
+#print axioms Hex.Honey.Grow.facesPlaced6x105
+#print axioms Hex.Honey.Grow.Placed6x108.identified
+#print axioms Hex.Honey.Grow.Placed6x108.placed
+#print axioms Hex.Honey.Grow.facesPlaced6x108
+#print axioms Hex.Honey.Grow.Placed6x109.identified
+#print axioms Hex.Honey.Grow.Placed6x109.placed
+#print axioms Hex.Honey.Grow.facesPlaced6x109
+#print axioms Hex.Honey.Grow.Placed6x112.identified
+#print axioms Hex.Honey.Grow.Placed6x112.placed
+#print axioms Hex.Honey.Grow.facesPlaced6x112
+#print axioms Hex.Honey.Grow.Placed6x2.identified
+#print axioms Hex.Honey.Grow.Placed6x2.placed
+#print axioms Hex.Honey.Grow.facesPlaced6x2
+#print axioms Hex.Honey.Grow.Placed6x23.identified
+#print axioms Hex.Honey.Grow.Placed6x23.placed
+#print axioms Hex.Honey.Grow.facesPlaced6x23
+#print axioms Hex.Honey.Grow.Placed6x6.identified
+#print axioms Hex.Honey.Grow.Placed6x6.placed
+#print axioms Hex.Honey.Grow.facesPlaced6x6
+#print axioms Hex.Honey.Grow.Placed6x8.identified
+#print axioms Hex.Honey.Grow.Placed6x8.placed
+#print axioms Hex.Honey.Grow.facesPlaced6x8
+#print axioms Hex.Honey.Grow.Placed6x9.identified
+#print axioms Hex.Honey.Grow.Placed6x9.placed
+#print axioms Hex.Honey.Grow.facesPlaced6x9
+#print axioms Hex.Honey.Grow.VaultH.exactRows
+#print axioms Hex.Honey.Grow.VaultH.mass1
+#print axioms Hex.Honey.Grow.VaultH.mass0
+#print axioms Hex.Honey.Grow.addJ10_checked
+#print axioms Hex.Honey.Grow.addJ12_checked
+#print axioms Hex.Honey.World.pair_read_iff
+#print axioms Hex.Honey.World.pair_test

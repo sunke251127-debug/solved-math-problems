@@ -1,4 +1,4 @@
-import MomentLaw
+import JointWings
 
 /-! Dependency audit for the table aggregation and its consequences. -/
 #print axioms Hex.Honey.Grow.table10
@@ -92,3 +92,26 @@ import MomentLaw
 #print axioms Hex.Honey.second_moment_separation
 #print axioms Hex.Honey.minimum_gap_17
 #print axioms Hex.Honey.twenty_six_histogram
+#print axioms Hex.Honey.Grow.group53_ok
+#print axioms Hex.Honey.Grow.group53_sizes
+#print axioms Hex.Honey.Grow.group44_ok
+#print axioms Hex.Honey.Grow.group44_sizes
+#print axioms Hex.Honey.Grow.unique9
+#print axioms Hex.Honey.Grow.group63_ok
+#print axioms Hex.Honey.Grow.group63_sizes
+#print axioms Hex.Honey.Grow.group54_ok
+#print axioms Hex.Honey.Grow.group54_sizes
+#print axioms Hex.Honey.Grow.unique10
+#print axioms Hex.Honey.Grow.nine_bands
+#print axioms Hex.Honey.Grow.ten_bands
+#print axioms Hex.Honey.Grow.complete_joint9
+#print axioms Hex.Honey.Grow.complete_joint10
+#print axioms Hex.Honey.Grow.multiplicities9
+#print axioms Hex.Honey.Grow.multiplicities10
+#print axioms Hex.Honey.Grow.spectra9
+#print axioms Hex.Honey.Grow.spectra10
+#print axioms Hex.Honey.World.price_pair_iff
+#print axioms Hex.Honey.World.assembly9
+#print axioms Hex.Honey.World.assembly10
+#print axioms Hex.Honey.jointN_nine_ten
+#print axioms Hex.Honey.jointN_to_ten

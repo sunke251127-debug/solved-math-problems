@@ -1,8 +1,8 @@
 """Kernel replay for the contact and extremal tables, with optional distribution.
 
 Use 'plan' to check the dependency partition. A core build runs check.py
-with --replay --export DIR. Build each part (0 through 13) with 'piece'.
-The final 'join' requires all 15 same-source bundles. 'local' builds
+with --replay --export DIR. Build each part (0 through 14) with 'piece'.
+The final 'join' requires all 16 same-source bundles. 'local' builds
 everything in one empty directory and uses a single --fresh replay.
 All compilation modes need Lean and mathlib 4.28.0, never a network.
 """
@@ -23,10 +23,10 @@ BASE = PAGE.parent
 PROJECT = runpy.run_path(str(BASE/"check.py"))
 ROOT = set(PROJECT["NAMES"])
 PAGES = 11
-PARTS = PAGES+3
+PARTS = PAGES+4
 SIZE = {10: 60, 11: 157, 12: 411, 13: 1097}
 TABLES = [f"Table{n}" for n in SIZE]
-GLUE = TABLES + ["Complete6", "ChartJoin", "GeneralJoint", "MomentLaw", "LastAudit"]
+GLUE = TABLES + ["Complete6", "ChartJoin", "GeneralJoint", "MomentLaw", "JointWings", "LastAudit"]
 PART_NAMES = [f"part{i}" for i in range(PARTS)]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 CLAIMS = set("""Hex.Honey.Grow.table10
@@ -119,7 +119,30 @@ Hex.Honey.joint_mean_histogram
 Hex.Honey.joint_gaps
 Hex.Honey.second_moment_separation
 Hex.Honey.minimum_gap_17
-Hex.Honey.twenty_six_histogram""".split())
+Hex.Honey.twenty_six_histogram
+Hex.Honey.Grow.group53_ok
+Hex.Honey.Grow.group53_sizes
+Hex.Honey.Grow.group44_ok
+Hex.Honey.Grow.group44_sizes
+Hex.Honey.Grow.unique9
+Hex.Honey.Grow.group63_ok
+Hex.Honey.Grow.group63_sizes
+Hex.Honey.Grow.group54_ok
+Hex.Honey.Grow.group54_sizes
+Hex.Honey.Grow.unique10
+Hex.Honey.Grow.nine_bands
+Hex.Honey.Grow.ten_bands
+Hex.Honey.Grow.complete_joint9
+Hex.Honey.Grow.complete_joint10
+Hex.Honey.Grow.multiplicities9
+Hex.Honey.Grow.multiplicities10
+Hex.Honey.Grow.spectra9
+Hex.Honey.Grow.spectra10
+Hex.Honey.World.price_pair_iff
+Hex.Honey.World.assembly9
+Hex.Honey.World.assembly10
+Hex.Honey.jointN_nine_ten
+Hex.Honey.jointN_to_ten""".split())
 
 
 def require(test, msg):
@@ -167,6 +190,35 @@ def distribution():
         owners[tag].add(root)
         chart(tag, root, (length+9)//10)
         chart(tag, f"PeakChartBig{q}", length)
+    # The two-wing tables have no cross-import from another part.
+    tag = PART_NAMES[PAGES+3]
+    groups[tag].extend(["WingGroups9", "WingGroups10"])
+    owners[tag].update("""
+Caps3g2 Caps4g12 Caps4g15 Caps4g21 Caps4g30 Caps4g33 Caps4g6 Caps5g36 Caps5g38 Caps5g40
+Caps5g42 Caps5g44 Caps5g46 Caps5g48 Caps5g50 Caps5g52 Caps5g61 Caps5g65 Caps5g67 Caps5g69
+Caps5g71 Caps5g91 Caps5g93 Caps5g95 Caps5g99 Caps6g116 Caps6g117 Caps6g118 Caps6g119 Caps6g120
+Caps6g121 Caps6g122 Caps6g123 Caps6g124 Caps6g125 Caps6g126 Caps6g127 Caps6g128 Caps6g129
+Caps6g130 Caps6g131 Caps6g132 Caps6g133 Caps6g134 Caps6g135 Caps6g136 Caps6g137 Caps6g138
+Caps6g139 Caps6g140 Caps6g141 Caps6g142 Caps6g143 Caps6g144 Caps6g145 Caps6g146 Caps6g147
+Caps6g148 Caps6g149 Caps6g150 Caps6g151 Caps6g152 Caps6g153 Caps6g154 Caps6g155 Caps6g156
+Caps6g157 Caps6g158 Caps6g159 Caps6g160 Caps6g161 Caps6g162 Caps6g163 Caps6g164 Caps6g165
+Caps6g166 Caps6g167 Caps6g168 Caps6g169 Caps6g170 Caps6g171 Caps6g172 Caps6g192 Caps6g193
+Caps6g194 Caps6g195 Caps6g199 Caps6g202 Caps6g203 Caps6g206 Caps6g207 Caps6g208 Caps6g212
+Caps6g213 Caps6g214 Caps6g215 Caps6g217 Caps6g218 Caps6g219 Caps6g220 Caps6g221 Caps6g222
+Caps6g223 Caps6g224 Caps6g225 Caps6g226 Caps6g227 Caps6g228 Caps6g229 Caps6g230 Caps6g290
+Caps6g291 Caps6g292 Caps6g293 Caps6g294 Caps6g295 Caps6g296 Caps6g297 Caps6g298 Caps6g299
+Caps6g300 Caps6g301 Caps6g302 Caps6g303 Caps6g304 Caps6g305 Caps6g306 Caps6g307 Caps6g312
+Caps6g313 Caps6g314 Caps6g316 Caps6g317 Caps6g320 Caps6g325 Caps6g326 Caps6g327 Caps6g332
+BitsWing54BG0 BitsWing54BG1 BitsWing54BG2 BitsWing54BG3 BitsWing54BG4 BitsWing54CG0
+BitsWing54CG1 BitsWing54CG2 BitsWing54CG3 BitsWing63BG0 BitsWing63BG1 BitsWing63BG2
+BitsWing63BG3 BitsWing63BG4 BitsWing63CG0 BitsWing63CG1 BitsWing63CG2 BitsWing63CG3 Case44B
+Case44C Case53B Case53C Case54B Case54C Case63B Case63C Marks44B Marks44C Marks53B Marks53C
+Marks54B Marks54C Marks63B Marks63C Plate3B Plate3Bx0 Plate3C Plate3Cx0 Plate4A Plate4Ax0
+Plate4Ax10 Plate4B Plate4Bx0 Plate4Bx10 Plate4C Plate4Cx0 Plate4Cx10 Plate5A Plate5Ax0
+Plate5Ax16 Plate5Ax24 Plate5Ax32 Plate5Ax8 Plate6A Plate6Ax0 Plate6Ax104 Plate6Ax112 Plate6Ax16
+Plate6Ax24 Plate6Ax32 Plate6Ax40 Plate6Ax48 Plate6Ax56 Plate6Ax64 Plate6Ax72 Plate6Ax8
+Plate6Ax80 Plate6Ax88 Plate6Ax96 WingGroups9 WingGroups10
+""".split())
     return owners, groups
 
 
@@ -288,7 +340,7 @@ def run():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("mode",choices=["plan", "piece", "join", "local"])
     p.add_argument("--part",type=int,choices=range(PARTS))
-    p.add_argument("--bundles",type=Path,help="Parent of core, part0, ..., part13")
+    p.add_argument("--bundles",type=Path,help="Parent of core, part0, ..., part14")
     p.add_argument("--mathlib",type=Path,default=PROJECT["LOCAL"]/"mathlib4-v4.28.0")
     tool = PROJECT["DEFAULT_LEAN"]
     p.add_argument("--lean",default=str(tool) if tool.is_file() else shutil.which("lean"))
