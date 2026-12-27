@@ -40,6 +40,8 @@ jobs:
           python3 code/lean_shapes.py
           python3 code/lean_spectra.py
           python3 code/lean_wheels.py
+          python3 code/lean_banks.py
+          python3 code/lean_distribution.py
           python3 code/chain.py 7 --spectrum --file "$RUNNER_TEMP/case57.json"
           python3 - "$RUNNER_TEMP/case57.json" <<'PY'
           import json, sys

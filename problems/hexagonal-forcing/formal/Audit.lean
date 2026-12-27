@@ -6,10 +6,13 @@ import OuterEstimate
 import WeightedRare
 import RootGain
 import Offset
+import BankResults
 import BareWidth
-import Collision
 import CoreCycles
+import FourSamples
 import LineStats
+import PinForest
+import SingleSeat
 import TightWidth
 
 #print axioms Hex.Bipartite.forcing_iff
@@ -421,3 +424,44 @@ import TightWidth
 #print axioms Hex.Honey.separated_wheels
 #print axioms Hex.Honey.tight_width
 #print axioms Hex.Honey.tight_profile
+#print axioms Hex.Honey.Pose.bary
+#print axioms Hex.Honey.Pose.moment
+#print axioms Hex.Honey.Congruent.moment
+#print axioms Hex.Honey.World.lonely_ports
+#print axioms Hex.Honey.World.lonely_degree
+#print axioms Hex.Honey.World.lonely_cover
+#print axioms Hex.Honey.Mesh.fixed
+#print axioms Hex.Honey.Mesh.seed_bound
+#print axioms Hex.Honey.Mesh.exclude
+#print axioms Hex.Honey.Grow.entry_of
+#print axioms Hex.Honey.Grow.Witnesses.sep
+#print axioms Hex.Honey.Grow.Witnesses.count
+#print axioms Hex.Honey.Grow.Witnesses.complete
+#print axioms Hex.Honey.Grow.Witnesses.sub
+#print axioms Hex.Honey.Grow.Witnesses.identifies
+#print axioms Hex.Honey.Grow.Witnesses.matching
+#print axioms Hex.Honey.Grow.Witnesses.at_mass
+#print axioms Hex.Honey.Grow.Summary.size
+#print axioms Hex.Honey.Grow.Summary.rigid
+#print axioms Hex.Honey.Grow.Summary.row
+#print axioms Hex.Honey.Grow.Summary.present
+#print axioms Hex.Honey.Grow.Summary.global
+#print axioms Hex.Honey.Grow.bank5_ok
+#print axioms Hex.Honey.Grow.bank7_ok
+#print axioms Hex.Honey.Grow.at_least_5
+#print axioms Hex.Honey.Grow.at_least_7
+#print axioms Hex.Honey.Grow.summary5
+#print axioms Hex.Honey.Grow.summary7
+#print axioms Hex.Honey.Grow.limits5
+#print axioms Hex.Honey.Grow.limits7
+#print axioms Hex.Honey.Grow.kinds_count
+#print axioms Hex.Honey.Grow.minimum_groups
+#print axioms Hex.Honey.Grow.largest_groups
+#print axioms Hex.Honey.Grow.complete5_of
+#print axioms Hex.Honey.Grow.complete7_of
+#print axioms Hex.Honey.Grow.sixRow10_checked
+#print axioms Hex.Honey.Grow.sixRow37_checked
+#print axioms Hex.Honey.Grow.sixRow68_checked
+#print axioms Hex.Honey.Grow.sixRow99_checked
+#print axioms Hex.Honey.Grow.no_short_reconstruction
+#print axioms Hex.Honey.Grow.mass_and_first_fail
