@@ -22,6 +22,12 @@ The left side uses [`Maximum` and `Witness`](Sized.lean) on the original vertice
 | [WeightedLocal](WeightedLocal.lean), [WeightedRare](WeightedRare.lean) | One-region criterion with signed weights and bounds on exceptional regions |
 | [OuterLayer](OuterLayer.lean), [OuterWheel](OuterWheel.lean), [OuterEstimate](OuterEstimate.lean) | Outer-cell lower bound and necessary conditions for equality |
 | [Excess](Excess.lean), [Coupling](Coupling.lean), [Offset](Offset.lean) | Sharper source/sink bound and optimal reflected extensions for $0\le d\le k-2$ |
+| [SixCells](SixCells.lean), [EdgeWeight](EdgeWeight.lean), [Catalogue](Catalogue.lean) | Six-cell bound, signed weights, 22 necessary arithmetic alternatives |
+| [Sextet](Sextet.lean), [OuterCeiling](OuterCeiling.lean) | The three-source split at zero defect with six terminals and the upper bound on interior cells at minimum outer size |
+| [Growth](Growth.lean), [RimModel](RimModel.lean), [SmallCover](SmallCover.lean) | Completeness of core growth and the three cyclic placement phases |
+| [Coding](Coding.lean), [FrontRecur](FrontRecur.lean), [SpectrumCheck](SpectrumCheck.lean) | Bijection, forcing costs, histogram recurrence and certificate checker |
+| [SmallResult](SmallResult.lean), [JointTables](JointTables.lean), [Collision](Collision.lean) | All optimal shapes through $k=4$, simultaneous minimizers and the unique first pair with the same histogram |
+| [LineStats](LineStats.lean), [SpecLine7](SpecLine7.lean) | Straight examples through $k=12$, including the original 57-cell witness |
 
 ## Run the same check locally
 
@@ -38,6 +44,6 @@ python3 -B -u check.py --lean "$bin/lean" --leanchecker "$bin/leanchecker" \
   --mathlib .lake/packages/mathlib --replay
 ~~~
 
-With a prebuilt standalone checkout, pass its root to `--mathlib`. The checker also accepts the path to the Lean executable on Windows. [check.py](check.py) starts with empty project output. It checks the source inventory, imports, build order, exit statuses, warnings and the axiom sets of 219 declarations. All 156 project modules must occur in the transitive import closure of `Audit`. The only allowed axioms are `propext`, `Classical.choice` and `Quot.sound`. The final step runs `leanchecker --fresh -v Audit` using the same Lean kernel. It provides a replay of the proof terms.
+With a prebuilt standalone checkout, pass its root to `--mathlib`. The checker also accepts the path to the Lean executable on Windows. [check.py](check.py) starts with empty project output. It checks the source inventory, imports, build order, exit statuses, warnings and the axiom sets of 324 declarations. All 274 project modules must occur in the transitive import closure of `Audit`. The only allowed axioms are `propext`, `Classical.choice` and `Quot.sound`. The final step runs `leanchecker --fresh -v Audit` using the same Lean kernel. It provides a replay of the proof terms.
 
-The generation of the small integer tables can be checked with `python3 ../code/lean57.py` and `python3 ../code/tiles.py`. The tables are part of the source, and Lean verifies their needed properties. The proof of the threshold does not call Python, C++ or the large catalogue. The catalogue counts, auxiliary enumerations and the complete range of possible interior counts at a minimum outer layer have separate arguments in the research notes.
+The generation of the small integer tables can be checked with `python3 ../code/lean57.py` and `python3 ../code/tiles.py`. For the classification and histograms also run `python3 ../code/lean_shapes.py` and `python3 ../code/lean_spectra.py`. The tables are part of the source, and Lean verifies their needed properties. The proof of the threshold does not call Python, C++ or the large catalogue. The catalogue counts beyond $k=4$, auxiliary enumerations and the complete range of possible interior counts at a minimum outer layer have separate arguments in the research notes.
