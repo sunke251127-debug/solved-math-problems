@@ -27,8 +27,8 @@ def saddleScale (c : Center) := Real.sqrt (slotsAt c)
 def saddleOffset (c : Center) (z x : ℝ) :=
   (rowShift c:ℝ)*saddleRate c.p z (saddleTilt c.p x) x +
     saddleTilt c.p x*((offset c:ℝ)-1-c.n+
-      ((degreeShift c:ℝ)+1-rowShift c)*(1+geom x)-
-      boundary c/(root c.p z x+boundary c)*(1+Density.mean c.p x))
+      ((degreeShift c:ℝ)+1-rowShift c)*(1+Density.geom x)-
+      boundary c/(Density.root c.p z x+boundary c)*(1+Density.mean c.p x))
 
 theorem saddle_scale_pos (c : Center) : 0 < saddleScale c := Real.sqrt_pos.mpr (slots_pos c)
 
@@ -46,7 +46,7 @@ def SaddlePoint.panel (h : SaddlePoint c z x) (d : ArcSide) : ArcPanel where
   adjust := d.orient*saddleScale c*slopeMove c.p x (Density.share c.p x z)/c.p
   radius_pos := h.center.1.1
   radius_lt := h.center.1.2
-  scale_pos := base_pos c.hp h.center.1.1 h.center.1.2 h.weight
+  scale_pos := Density.base_pos c.hp h.center.1.1 h.center.1.2 h.weight
   amplify_pos := mul_pos (Nat.cast_pos.mpr c.hp) (saddle_scale_pos c)
 
 theorem SaddlePoint.move (h : SaddlePoint c z x) :

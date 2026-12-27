@@ -604,6 +604,26 @@ $$
 $$
 [证明](Patterns/AxisFlowSaddleLimit.lean)比较普通步与双格项的权重。若半径过小，则 $n(1-x)\le2k+3$。取密度 $(1-x)(1-x/5)$ 作二项式比较就会得到 $G>1$。仍需排除上述两种数值不等式。
 
+<a name="wave-tail"></a>
+
+## 可以舍去多少圆弧？
+
+对[高截断候选](Patterns/AxisFlowSaddleRange.lean)，记中心二项式阶数为 $s$，方向偏移与首边权重为 $a,b$。以 $R$ 表示实半径 $x$ 处的正特征根，置
+$$
+ M=\frac{x^{a+s}}{(1-x)^{s+1}}R^r(1+b/R),\qquad
+ \sigma=\sqrt{r\,\mathrm{spread}},\qquad
+ U(\theta)=\frac{1-x}{|1-xe^{i\theta}|}.
+$$
+这里的方差是速度对半径对数的导数。九个[系数积分](Patterns/AxisFlowWaveIntegral.lean)来自计数、平移差、带标记的响应，每种取中心值及两个差分坐标。下述误差是**除以中心计数之前**的误差。
+
+[多项式递推](Patterns/AxisFlowWaveBody.lean)适用于所有角度。两特征根不同时，可用[双根分解](Patterns/AxisFlowWaveResult.lean)把差分中的公因子提出来。[绝对值上界](Patterns/AxisFlowWaveEnvelope.lean)在两根重合时仍有效，九个被积函数的模均不超过 $76(k+3)^3M U(\theta)^{k-1}$。其中两次幂的积分由[常数项](Patterns/AxisFlowWaveWidth.lean)得 $2\pi(1-x)/(1+x)$。
+
+保留半宽为下式的对称圆弧，
+$$
+ u=\min\{\pi,3\pi(1-x)/(8\sqrt{x})\}.
+$$
+被舍去的圆弧上有 $U(\theta)\le4/5$。对 $k\ge278$，[有理数比较](Patterns/AxisFlowWaveFifth.lean)给出 $10^{12}\cdot76(k+3)^5(4/5)^{k-3}\le1$。于是 [`Patterns.Weighted.AxisFlow.SaddlePoint.truncate`](Patterns/AxisFlowWaveSpan.lean) 给出的每个圆周平均值的改变量不超过 $3\cdot10^{-12}M/\sigma$。仍须估计中央圆弧，并给出归一化所用中心计数的下界。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

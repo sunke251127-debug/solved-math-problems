@@ -604,6 +604,26 @@ $$
 $$
 [The proof](Patterns/AxisFlowSaddleLimit.lean) compares the ordinary steps with the dimer mass. A smaller radius would give $n(1-x)\le2k+3$. The binomial comparison with density $(1-x)(1-x/5)$ would then give $G>1$. The two numerical inequalities still need to be excluded.
 
+<a name="wave-tail"></a>
+
+## How much of the circle can be omitted?
+
+For a [candidate at high cutoffs](Patterns/AxisFlowSaddleRange.lean) let $s$ be the central binomial order and $a,b$ the orientation offset and boundary weight. Use the positive root $R$ at the real radius $x$ and put
+$$
+ M=\frac{x^{a+s}}{(1-x)^{s+1}}R^r(1+b/R),\qquad
+ \sigma=\sqrt{r\,\mathrm{spread}},\qquad
+ U(\theta)=\frac{1-x}{|1-xe^{i\theta}|}.
+$$
+Here the spread is the logarithmic derivative of the speed. The nine [coefficient integrals](Patterns/AxisFlowWaveIntegral.lean) cover the count, the shifted difference and the marked response, each at the central value and in both difference coordinates. The error below is measured **before division by the central count**.
+
+The [polynomial recurrence](Patterns/AxisFlowWaveBody.lean) works at every angle. [Splitting it into two roots](Patterns/AxisFlowWaveResult.lean) factors each difference when the roots are distinct. The [absolute bound](Patterns/AxisFlowWaveEnvelope.lean) is valid even at a double root. For each of the nine integrands its modulus is at most $76(k+3)^3M U(\theta)^{k-1}$. Two powers integrate to $2\pi(1-x)/(1+x)$ by the [constant coefficient](Patterns/AxisFlowWaveWidth.lean).
+
+Keep the symmetric arc of half-width
+$$
+ u=\min\{\pi,3\pi(1-x)/(8\sqrt{x})\}.
+$$
+On the omitted arcs $U(\theta)\le4/5$. For $k\ge278$, [the rational comparison](Patterns/AxisFlowWaveFifth.lean) gives $10^{12}\cdot76(k+3)^5(4/5)^{k-3}\le1$. Thus [`Patterns.Weighted.AxisFlow.SaddlePoint.truncate`](Patterns/AxisFlowWaveSpan.lean) bounds the change in each circle average by $3\cdot10^{-12}M/\sigma$. The central arc and a lower bound on the normalizing count still require estimates.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

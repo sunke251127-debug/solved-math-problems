@@ -21,8 +21,8 @@ def saddleRate (p : ℕ) (z t y : ℝ) :=
 
 theorem saddle_rate (hp : 0 < p) (hx : 0 < x) (hu : x < 1) (hz : 0 < z) (t : ℝ) :
     saddleRate p z t x =
-      euler (fun w => pressure p w x) z+t*euler (pressure p z) x := by
-  rw [pressure_weight hp hx hu hz,slope_eq hp hx hu hz]
+      Density.euler (fun w => Density.pressure p w x) z+t*Density.euler (Density.pressure p z) x := by
+  rw [pressure_weight hp hx hu hz,Density.slope_eq hp hx hu hz]
   rfl
 
 theorem saddle_tilt (hd : 0 < saddleLoss p x) :
@@ -31,7 +31,7 @@ theorem saddle_tilt (hd : 0 < saddleLoss p x) :
 
 theorem saddle_level (hd : 0 < saddleLoss p x) (z : ℝ) :
     saddleRate p z (saddleTilt p x) x =
-      saddleTilt p x*(2+geom x+Density.mean p x) := by
+      saddleTilt p x*(2+Density.geom x+Density.mean p x) := by
   unfold saddleRate AxisPressure.speed Density.slope
   have he := saddle_tilt hd
   unfold saddleLoss at he
@@ -41,16 +41,16 @@ theorem saddle_rate_deriv (hp : 0 < p) (hx : 0 < x) (hu : x < 1) (hz : 0 < z)
     (hd : 0 < saddleLoss p x) :
     HasDerivAt (saddleRate p z (saddleTilt p x))
       (-slopeMove p x (Density.share p x z)/x) x := by
-  have h := (((hasDerivAt_const x (1:ℝ)).sub (share_deriv hp hx hu hz)).div_const 2).add
-    ((slope_deriv hp hx hu hz).const_mul (saddleTilt p x))
+  have h := (((hasDerivAt_const x (1:ℝ)).sub (Density.share_deriv hp hx hu hz)).div_const 2).add
+    ((Density.slope_deriv hp hx hu hz).const_mul (saddleTilt p x))
   convert h using 1
-  rw [saddle_spread,show Density.mean p x-cost p = -saddleLoss p x by unfold saddleLoss; ring]
+  rw [saddle_spread,show Density.mean p x-Density.cost p = -saddleLoss p x by unfold saddleLoss; ring]
   unfold slopeMove saddleTilt
   field_simp
   ring
 
 theorem slope_move_pos (hp : 0 < p) (hx : 0 < x) (hu : x < 1) (hz : 0 < z)
     (hd : 0 < saddleLoss p x) : 0 < slopeMove p x (Density.share p x z) :=
-  div_pos (fixed_spread_pos hp hx hu (share_bounds hp hx hu hz).1) (by positivity)
+  div_pos (fixed_spread_pos hp hx hu (Density.share_bounds hp hx hu hz).1) (by positivity)
 
 end Patterns.Weighted.AxisFlow

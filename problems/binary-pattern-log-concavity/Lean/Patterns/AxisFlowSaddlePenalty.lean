@@ -18,7 +18,7 @@ theorem missing_share (hp : 55 ≤ p) (hj : j = p/6) (hx : 0 < x)
     (hu : x < 1) (hz : 0 < z) :
     (1-Density.share p x z)*p*(1-x)*((p:ℝ)^2*x^(3*j)) ≤ 1372*z*x^p := by
   have hh := monomer_penalty (by omega : 0 < p) hx hu hz
-  have he := (sub_pos.mpr (share_bounds (by omega : 0 < p) hx hu hz).2).le
+  have he := (sub_pos.mpr (Density.share_bounds (by omega : 0 < p) hx hu hz).2).le
   obtain ⟨ha,hb⟩ := sixth_step hp hj hx hu hz
   have hc : (1-Density.share p x z)*(p*x^j)^2 ≤ 196*z*x^p := by
     linarith only [hh,mul_le_mul_of_nonneg_left

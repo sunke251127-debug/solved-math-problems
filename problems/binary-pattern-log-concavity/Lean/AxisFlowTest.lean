@@ -353,3 +353,11 @@ example {P K : ℕ} (hp : 55 ≤ P) (hk : 278 ≤ K) (hn : ¬AtMostTwo (valid P 
       H.exception ∧ -(a.p:ℝ)*Real.log y < 10*Real.log ((a.k:ℝ)+2) := by
   obtain ⟨a,ha,u,y,H,hr,he⟩ := saddle_wide hp hk hn
   exact ⟨a,ha,u,y,H,he,H.tilt hr⟩
+
+example {x : ℝ} (h : SaddlePoint c z x) (hb : Joint.boundary c = 0) (d : ArcSide) :
+    (h.panel d).rateWave c z i x = 0 := h.no_boundary hb d i
+
+example {x : ℝ} (h : SaddlePoint c z x) (hr : h.range)
+    (d : ArcSide) (m : WaveMode) (w : WavePart) :
+    10^12*waveSD c z x*‖waveOmission w m (h.panel d) c z (waveSpan x)‖ ≤
+      3*waveMass c z x c.k := h.truncate hr d w m

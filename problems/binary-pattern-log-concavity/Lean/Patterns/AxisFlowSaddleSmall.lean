@@ -39,14 +39,14 @@ theorem small_speed (hp : 55 ≤ p) (hx : 0 < x) (hu : x < 1) (hz : 0 < z)
     (hw : 280 ≤ w) (hl : z/(p:ℝ)^2 ≤ 85*w^2) (h : w^10*x^p ≤ 1) :
     (AxisPressure.speed p z x*(1-x)-2)*w ≤ 1 := by
   have hn : 0 < p := by omega
-  have he := (share_bounds hn hx hu hz).2
-  have hm := mul_le_mul_of_nonneg_right he.le (mean_nonneg hn hx hu)
-  have hg : (2+2*geom x)*(1-x) = 2 := by
-    rw [geom,add_mul,mul_assoc,div_mul_cancel₀ _ (sub_pos.mpr hu).ne']
+  have he := (Density.share_bounds hn hx hu hz).2
+  have hm := mul_le_mul_of_nonneg_right he.le (Density.mean_nonneg hn hx hu)
+  have hg : (2+2*Density.geom x)*(1-x) = 2 := by
+    rw [Density.geom,add_mul,mul_assoc,div_mul_cancel₀ _ (sub_pos.mpr hu).ne']
     ring
-  have ht : AxisPressure.speed p z x ≤ 2+2*geom x+(1-Density.share p x z)*p/2 := by
-    unfold AxisPressure.speed Density.slope cost
-    linarith only [he,hm,mean_le_geom hn hx hu]
+  have ht : AxisPressure.speed p z x ≤ 2+2*Density.geom x+(1-Density.share p x z)*p/2 := by
+    unfold AxisPressure.speed Density.slope Density.cost
+    linarith only [he,hm,Density.mean_le_geom hn hx hu]
   have hw' : 0 < w := by linarith only [hw]
   linarith only [small_share hp hx hu hz hw hl h,
     mul_le_mul_of_nonneg_right ht (mul_nonneg (sub_pos.mpr hu).le hw'.le),
