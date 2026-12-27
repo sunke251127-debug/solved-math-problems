@@ -343,6 +343,23 @@ $$
 
 本节只约束长串。较短的串仍需处理无界的实际得分。
 
+<a name="long-band"></a>
+
+## 长串接触的长度下界
+
+沿用[长串记号](#long-cap)。设 $p\ge49$, $N\ge(3r+4)p$, $z\ge0$。对任意允许的起点和截断，若间隙不高于参照值，必有
+$$
+ (s-1)(p-1)(p-3)<12N,\qquad
+ (r-j)(p-1)(p-3)<48(r+4).
+$$
+第一式见 [`Patterns.Weighted.AxisFlow.long_lower`](Patterns/AxisFlowCompensated.lean)。结合 $r>j$ 时的长度上界，得到[第二式](Patterns/AxisFlowQuadraticCap.lean)。特别地，若 $24(j+6)\le(p-1)(p-3)$，则 $r=j$。这个等式只确定槽数，仍可能有不同方向。
+
+**单格比较为何能加强。** 对空行 $F_s(a)=\binom{N-a}{s}$，取 $u=\lfloor p/2\rfloor$, $v=p-u$。将内部偏移 $t,p-t$ 配对。由[两次帕斯卡差分](Patterns/AxisFlowBendCost.lean)，两项和比中间位置 $u,v$ 的两项和至少多
+$$
+ (u-t)(v-t) F_{s-2}(a+u+2).
+$$
+把[二次因子](Patterns/AxisFlowDisplacements.lean)对 $1\le t<p$ 求和，至少得到 $p(p-1)(p-3)/12$。当 $12N\le(s-1)(p-1)(p-3)$ 时，这足以抵消未配对的端点 $p$ 的损失。保留[中点两侧的整数位置](Patterns/AxisFlowTwinRows.lean)可保住每个单格的全部权重，[奇数行比较](Patterns/AxisFlowTwinBoost.lean)便可直接使用 $z/p^2$。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

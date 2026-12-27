@@ -1,5 +1,5 @@
-import Patterns.AxisFlowLongCap
 import Patterns.AxisFlowPositive
+import Patterns.AxisFlowQuadraticCap
 import Patterns.AxisFlowRegularFloor
 import Patterns.AxisFlowShort
 import Patterns.AxisFlowShortGap

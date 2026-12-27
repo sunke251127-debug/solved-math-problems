@@ -343,6 +343,23 @@ Use the [reversed odd polynomial](Patterns/AxisFlowInverseSum.lean). Its coeffic
 
 This section bounds long words only. It does not truncate the set of actual scores for shorter words.
 
+<a name="long-band"></a>
+
+## A lower bound for the length of a long contact
+
+Use the [long-word notation](#long-cap). Suppose $p\ge49$, $N\ge(3r+4)p$ and $z\ge0$. For every allowed pair of cutoffs, a gap at most the reference requires
+$$
+ (s-1)(p-1)(p-3)<12N,\qquad
+ (r-j)(p-1)(p-3)<48(r+4).
+$$
+The first inequality is [`Patterns.Weighted.AxisFlow.long_lower`](Patterns/AxisFlowCompensated.lean). Combining it with the upper bound for $r>j$ gives the [second inequality](Patterns/AxisFlowQuadraticCap.lean). In particular, $24(j+6)\le(p-1)(p-3)$ forces $r=j$. Several orientations can still have this slot count.
+
+**Why the single-tile comparison improves.** For the empty row $F_s(a)=\binom{N-a}{s}$, take $u=\lfloor p/2\rfloor$, $v=p-u$. Pair the interior offsets $t,p-t$. By [two Pascal differences](Patterns/AxisFlowBendCost.lean), their sum exceeds or equals the sum at $u,v$ plus
+$$
+ (u-t)(v-t) F_{s-2}(a+u+2).
+$$
+The [quadratic factors](Patterns/AxisFlowDisplacements.lean) for $1\le t<p$ sum to at least $p(p-1)(p-3)/12$. When $12N\le(s-1)(p-1)(p-3)$, this pays for the unpaired endpoint $p$. The [two nearest integer offsets](Patterns/AxisFlowTwinRows.lean) then preserve the full weight of each ordinary tile, so the [odd comparison](Patterns/AxisFlowTwinBoost.lean) uses $z/p^2$ without an increase.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

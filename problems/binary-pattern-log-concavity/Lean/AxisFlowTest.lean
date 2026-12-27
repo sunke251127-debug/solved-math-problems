@@ -178,3 +178,19 @@ example {P K : ℕ} (hP : 1 ≤ P) (hc : c.fits P K)
     (hz' : 85*((c.k:ℝ)+1)*((firstOddAtLeast K:ℝ)+2) ≤ z/(P:ℝ)^2) :
     reference P K z < c.gap z :=
   short_strict hP hc hp hk hn hz hz'
+
+example (hc : c.fits 100 278) (hl : LongWord c) (hz : 0 ≤ z)
+    (hg : c.gap z ≤ reference 100 278 z) : slotsAt c = 279 := by
+  have hp := hc.1
+  have hj : firstOddAtLeast 278 = 279 := by decide
+  rw [← hj]
+  apply first_from_width (by decide) (by decide) hc (by omega) hl hz hg
+  rw [hj]
+  exact le_trans (by decide : 24*(279+6) ≤ 99*97)
+    (Nat.mul_le_mul (by omega) (by omega))
+
+example {P K : ℕ} (hP : 1 ≤ P) (hK : 1 ≤ K) (hc : c.fits P K)
+    (hp : 49 ≤ c.p) (hl : LongWord c) (hz : 0 ≤ z)
+    (hn : 12*usable c ≤ (orderAt c-1)*(c.p-1)*(c.p-3)) :
+    reference P K z < c.gap z :=
+  compensated_strict hP hK hc hp hl hn hz
