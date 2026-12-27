@@ -9,6 +9,9 @@ private def ii : Axis.Center := ⟨false,true,3,2,15,5,by decide,by decide,by de
 example : det iv 1 < 0 :=
   (negative (c:=iv) (m:=0) (by decide) (by decide) (by decide)).2.2.1
 
+example : ∃ z : ℝ, 0 < z ∧ DimerSign.wordDet iv z=0 :=
+  lower_odd_root (c:=iv) (m:=0) (by decide) (by decide) (by decide)
+
 example : det ii 3 < 0 :=
   (negative (c:=ii) (m:=1) (by decide) (by decide) (by decide)).2.2.1
 

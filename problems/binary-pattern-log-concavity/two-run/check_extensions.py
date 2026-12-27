@@ -30,6 +30,7 @@ if __name__ == "__main__":
                    "verify_envelope_low.py", "verify_envelope_endpoint.py",
                    "verify_envelope_endpoint_words.py", "verify_eventual.py",
                    "verify_global_activity.py", "verify_small_sign.py", "verify_fixed_rate.py",
+                   "verify_many_roots.py",
                    "verify_run_equivalence.py", "verify_fixed_column.py", "verify_edge.py",
                    "verify_bulk.py", "verify_convolution.py", "verify_local_convolution.py",
                    "verify_prior_art.py", "verify_review.py",

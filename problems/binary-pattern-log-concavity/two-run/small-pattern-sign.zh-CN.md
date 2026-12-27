@@ -1,6 +1,6 @@
 # 四到六位额外模式的有限系数判据
 
-[English](small-pattern-sign.md) · [三位情形](dimer-sign.zh-CN.md) · [大权重尾界](global-tail.md) · [独立核对](verify_small_sign.py)
+[English](small-pattern-sign.md) · [三位情形](dimer-sign.zh-CN.md) · [大权重尾界](global-tail.md) · [独立核对](verify_small_sign.py) · [任意多个正根](many-roots.zh-CN.md)
 
 <a name="result"></a>
 ## 1　结论和适用范围
@@ -297,6 +297,6 @@ $$
 
 ### Lean 形式化范围
 
-[实际串计数与行列式](../Lean/Patterns/SmallSignLiteral.lean) · [各奇数次的反例](../Lean/Patterns/SmallSignFailure.lean) · [(4)、(5) 的环恒等式](../Lean/Patterns/SmallSignSeries.lean) · [(8) 的奇偶估计](../Lean/Patterns/SmallSignParity.lean) · [$\epsilon=1$ 时 (10) 的二项式形式](../Lean/Patterns/SmallSignEven.lean)
+[实际串计数与行列式](../Lean/Patterns/SmallSignLiteral.lean) · [各奇数次的反例](../Lean/Patterns/SmallSignFailure.lean) · [(4)、(5) 的环恒等式](../Lean/Patterns/SmallSignSeries.lean) · [(8) 的奇偶估计](../Lean/Patterns/SmallSignParity.lean) · [$\epsilon=1$ 时 (10) 的二项式形式](../Lean/Patterns/SmallSignEven.lean) · [首末系数的符号](../Lean/Patterns/SmallSignHighest.lean) · [存在正根](../Lean/Patterns/SmallSignRoot.lean)
 
 Lean 文件覆盖以上步骤。生成函数、对称单峰的封闭性与最终的串计数符号结论仍需形式化衔接。[整数脚本](verify_small_sign.py)复核代数公式和独立计数。有限测试不替代全参数证明。

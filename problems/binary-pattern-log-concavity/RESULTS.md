@@ -35,7 +35,7 @@ $$
 
 [恢复点与有限表](#return-test) · [低得分](#low-scores) · [模式长度界](#pattern-bounds) · [大权重与六组例外](#permanent) · [最优串长与取等](#all-contacts) · [高得分与临界根](#high-scores)
 
-[三位模式](#three-bit) · [系数符号](#signs) · [固定中心的极限](#fixed-rate) · [无界得分](#unbounded-scores)
+[三位模式](#three-bit) · [系数符号](#signs) · [任意多根](#many-roots) · [固定中心的极限](#fixed-rate) · [无界得分](#unbounded-scores)
 
 **[全参数双区间定理](two-run/critical-function/25-axis.md)**　对任意正整数 $P,K$，四方向全部合法整数参数和串长下，$\Gamma_{P,K}(z)=D_K(z/P^2)$ 的成立集至多由两个闭区间组成，计入孤立点和射线。两段可达。证明把较小起点的约束写成一个闭初段与实际 $p\ge55$ 子族成立集的交。最后的 $p=4$ 短串分别用[双格数递推](two-run/critical-function/25-edge.md)和[半圆积分](two-run/critical-function/25-four.md)处理。无穷次最优值切换恰在有限长串根 $W$ 属于成立集且没有有限中心在该处严格下穿时发生。全参数结论仍依赖解析证明和区间证书。见[Lean 已验证的范围](Lean/Axis.zh-CN.md)。
 
@@ -116,6 +116,16 @@ $$
 **[四至六位模式的完整变号判据](two-run/small-pattern-sign.zh-CN.md)。** 设 $2\le p\le4$，中心有正支撑。记 $r=k+\rho$、$\sigma=\epsilon+d-\rho$。行列式只可能在 $r$ 次出现负系数，恰在 $r=2l+1$ 且 $n\ge\sigma+(p+2)(l+1)$ 时有唯一的正根，根为单根。所有 $z>0$ 均满足 $-G/z<4/(k+1)$，故这些模式的高分上界可直接由有限不等式推出。证明用[二元生成函数](two-run/small-pattern-sign.zh-CN.md#kernel)和[奇偶修正](two-run/small-pattern-sign.zh-CN.md#six)。Lean 稿覆盖[消元](Lean/Patterns/SmallSignSeries.lean)、[奇偶估计](Lean/Patterns/SmallSignParity.lean)与[偶数行边界比较](Lean/Patterns/SmallSignEven.lean)，尚未贯通完整的符号证明。
 
 **[七位起每个正奇数次都有反例](two-run/small-pattern-sign.zh-CN.md#negative)。** 设 $p\ge5$、$m\ge0$、$r\ge2m+3$。取 $n=k+d+r+(p-2)m+(p-3)$，则行列式的次数恰为 $2m+1<r$ 且最高系数为负，方向和拆分不限。Lean 稿从 [`Patterns.Weighted.SmallSign.polynomial`](Lean/Patterns/SmallSignLiteral.lean) 的实际串计数出发，给出 [`Patterns.Weighted.SmallSign.negative`](Lean/Patterns/SmallSignFailure.lean) 和 [`Patterns.Weighted.SmallSign.every_split`](Lean/Patterns/SmallSignFailure.lean)。这排除了低次系数全非负的推广。双区间定理另有参照函数的比较。
+
+[最高次系数的充要条件](Lean/Patterns/SmallSignHighest.lean)和[正根的存在性](Lean/Patterns/SmallSignRoot.lean)不需要低次系数的符号假设。对应的 Lean 定理为 [`Patterns.Weighted.SmallSign.high_iff`](Lean/Patterns/SmallSignHighest.lean) 与 [`Patterns.Weighted.SmallSign.lower_odd_root`](Lean/Patterns/SmallSignRoot.lean)。
+
+<a name="many-roots"></a>
+
+### 一个中心的普通对数凹性可以反复改变
+
+**[任意次，全部是正单根](two-run/many-roots.zh-CN.md)。** 任给 $d_*\ge1$，同一组 $p,k,n$ 对所有方向和拆分都给出 $d_*$ 次行列式，恰有 $d_*$ 个正单根，普通对数凹成立集有 $\lfloor d_*/2\rfloor+1$ 个分支。还可让归一化间隙与给定有界区间内的每个常数都恰好相交 $d_*$ 次。这里固定一个中心，双区间定理还要和变化的参照函数比较并对中心取交。
+
+[四根例子](two-run/many-roots.zh-CN.md#four)只需 $p=16,k=18,n=64$。另有[从八位起的二次族](two-run/many-roots.zh-CN.md#eight)，得分下限 $11$ 不能再降。一般构造是数学证明，[整数复核](two-run/verify_many_roots.py)只检验有限例子。
 
 <a name="fixed-rate"></a>
 

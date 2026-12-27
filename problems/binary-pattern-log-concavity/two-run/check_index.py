@@ -228,6 +228,7 @@ def check_axis_guides(base):
         base / "two-run" / "dimer-sign",
         base / "two-run" / "small-pattern-sign",
         base / "two-run" / "fixed-rate",
+        base / "two-run" / "many-roots",
         base / "two-run" / "critical-function" / "04-discrete",
     ):
         def extract(suffix):

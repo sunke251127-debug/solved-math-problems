@@ -1,6 +1,6 @@
 # A finite sign test for extra patterns of four to six bits
 
-[中文](small-pattern-sign.zh-CN.md) · [Three bits](dimer-sign.md) · [High scores](global-tail.md) · [Exact checks](verify_small_sign.py)
+[中文](small-pattern-sign.zh-CN.md) · [Three bits](dimer-sign.md) · [High scores](global-tail.md) · [Exact checks](verify_small_sign.py) · [Arbitrarily many roots](many-roots.md)
 
 <a name="result"></a>
 ## 1　Statement and scope
@@ -297,6 +297,6 @@ For each width the [sharp version](fixed-rate.md#full) replaces $4/(k+1)$ by $C_
 
 ### Lean coverage
 
-[Word counts and the determinant](../Lean/Patterns/SmallSignLiteral.lean) · [All odd counterexamples](../Lean/Patterns/SmallSignFailure.lean) · [Ring identities behind (4) and (5)](../Lean/Patterns/SmallSignSeries.lean) · [Parity estimate in (8)](../Lean/Patterns/SmallSignParity.lean) · [Binomial form of (10) for $\epsilon=1$](../Lean/Patterns/SmallSignEven.lean)
+[Word counts and the determinant](../Lean/Patterns/SmallSignLiteral.lean) · [All odd counterexamples](../Lean/Patterns/SmallSignFailure.lean) · [Ring identities behind (4) and (5)](../Lean/Patterns/SmallSignSeries.lean) · [Parity estimate in (8)](../Lean/Patterns/SmallSignParity.lean) · [Binomial form of (10) for $\epsilon=1$](../Lean/Patterns/SmallSignEven.lean) · [First and last signs](../Lean/Patterns/SmallSignHighest.lean) · [Positive roots](../Lean/Patterns/SmallSignRoot.lean)
 
 The Lean files cover these steps. The generating series, the closure argument on symmetric slices and the full word-level sign theorem still require a formal connection. The [integer script](verify_small_sign.py) checks the algebra and independent word counts. Finite tests do not establish the general statement.

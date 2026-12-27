@@ -44,6 +44,7 @@ A center fixes the orientation, the two run lengths, the word length $n$ and the
 | Which sequences of words approach either bound? | [All excesses](Excess.md) | [任意余量](Excess.zh-CN.md) |
 | Which coefficients control a change of sign? | [Finite comparison](../two-run/dimer-sign.md) | [有限系数法](../two-run/dimer-sign.zh-CN.md) |
 | Which lower coefficients can be negative at longer patterns? | [Four to six bits and counterexamples](../two-run/small-pattern-sign.md) | [四至六位与反例](../two-run/small-pattern-sign.zh-CN.md) |
+| Can a fixed center have arbitrarily many positive roots? | [General construction and a quartic](../two-run/many-roots.md) | [一般构造与四次例子](../two-run/many-roots.zh-CN.md) |
 | What is the sharp score factor at a fixed center? | [Limit, supremum and equality](../two-run/fixed-rate.md#lean) | [极限、上确界和等号](../two-run/fixed-rate.zh-CN.md#lean) |
 | How does the integer search work? | [The two remainders and sign tests](Space.md) | [两种余长与符号判定](Space.zh-CN.md) |
 | Which lengths attain the infimum at a given weight? | [All minimizers in a score band](IntegerSearch.md) | [任意权重下的最优串长](IntegerSearch.zh-CN.md) |
@@ -199,6 +200,7 @@ For three bits the argument runs from the tiling counts to the sign change. The 
 | [Four to six bits](../two-run/small-pattern-sign.md#kernel), algebraic elimination and the parity estimate | [`Patterns.Weighted.SmallSign.determinant`](Patterns/SmallSignSeries.lean) · [`Patterns.Weighted.SmallSign.parity`](Patterns/SmallSignParity.lean) |
 | [Even penultimate coefficient](../two-run/small-pattern-sign.md#last) after reducing to binomials, with the boundary step | [`Patterns.Weighted.SmallSign.slot`](Patterns/SmallSignShift.lean) · [`Patterns.Weighted.SmallSign.even_boundary`](Patterns/SmallSignEven.lean) |
 | [Negative leading coefficients](../two-run/small-pattern-sign.md#negative) at arbitrary odd degrees, starting at seven bits | [`Patterns.Weighted.SmallSign.polynomial`](Patterns/SmallSignLiteral.lean) · [`Patterns.Weighted.SmallSign.negative`](Patterns/SmallSignFailure.lean) · [`Patterns.Weighted.SmallSign.every_split`](Patterns/SmallSignFailure.lean) |
+| Constant and final coefficients, existence of a positive root without intermediate sign assumptions | [`Patterns.Weighted.SmallSign.initial_pos`](Patterns/SmallSignConstant.lean) · [`Patterns.Weighted.SmallSign.high_iff`](Patterns/SmallSignHighest.lean) · [`Patterns.Weighted.SmallSign.sign_root`](Patterns/SmallSignRoot.lean) · [`Patterns.Weighted.SmallSign.lower_odd_root`](Patterns/SmallSignRoot.lean) |
 
 <a name="fixed-rate"></a>
 
