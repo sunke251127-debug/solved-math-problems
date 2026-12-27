@@ -136,6 +136,8 @@ $$
 <a name="combine"></a>
 ## 4　四个乘积与边界系数
 
+[四个乘积](../Lean/Patterns/DimerSignDet.lean) · [低次系数](../Lean/Patterns/DimerSignPositive.lean)
+
 展开 (3)。对 $b_{k-1}b_{k+1}$ 的每个乘积，下表前两列为铺砌长度，对应次数 $s-1,s+1$。先用 (4)，必要时再用 (6)。后两列为所得 $b_k^2$ 中的两个铺砌长度，次数都是 $s$。
 
 | 左邻 | 右邻 | 第一中心 | 第二中心 | (6) 中的 $(a,h)$ |
@@ -170,6 +172,8 @@ $$
 
 <a name="limit"></a>
 ## 5　唯一负项
+
+[次高系数的严格性](../Lean/Patterns/DimerSignStrict.lean) · [最高次项](../Lean/Patterns/DimerSignLast.lean)
 
 设 $r=2l+1$ 且 $m\ge3$。在表中第一行取 $t=r-1$，(4) 的权重仅可能在 $i=l-1,l$ 非零，高度分别为 $\binom{l+1}{2},\binom{l+2}{2}$，在 $l=0$ 时前者为零。特别地，单点水平集 $i=l$ 在 (5) 中给出严格比较，因为 $A_l=w+1$、$B_l=w-1$。因此 $[z^{r-1}]\Delta>0$。最高项为
 

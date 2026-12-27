@@ -136,6 +136,8 @@ If $y>a/2$ or $x<-h$, both subtracted terms vanish. The remaining boundary case 
 <a name="combine"></a>
 ## 4　The four products and the boundary coefficient
 
+[Four products](../Lean/Patterns/DimerSignDet.lean) · [Lower coefficients](../Lean/Patterns/DimerSignPositive.lean)
+
 Expand (3). For each product in $b_{k-1}b_{k+1}$ the first two entries below are its tiling lengths, with degrees $s-1,s+1$. Apply (4) and then (6) where needed. The last two entries are the resulting lengths in $b_k^2$, both with degree $s$.
 
 | Left | Right | First middle | Second middle | $(a,h)$ in (6) |
@@ -170,6 +172,8 @@ Both constant terms are positive. This completes the lower coefficients. For eve
 
 <a name="limit"></a>
 ## 5　The only negative term
+
+[Strict penultimate coefficient](../Lean/Patterns/DimerSignStrict.lean) · [Top degree](../Lean/Patterns/DimerSignLast.lean)
 
 Suppose $r=2l+1$ and $m\ge3$. In the first row of the table, at $t=r-1$ the weights from (4) are supported at $i=l-1,l$ with heights $\binom{l+1}{2},\binom{l+2}{2}$, treating the first as zero for $l=0$. In particular the singleton $i=l$ contributes strictly in (5), since $A_l=w+1$, $B_l=w-1$. This proves $[z^{r-1}]\Delta>0$. The top terms are
 

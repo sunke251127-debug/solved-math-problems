@@ -41,11 +41,10 @@ theorem mass_swap (a b t : ℤ) : massAt a b t = massAt b a t := by
     change t-i ∈ Icc 0 t
     rw [mem_Icc] at hi ⊢
     omega
-  · intro i _
-    omega
-  · intro i _
-    omega
+  · exact fun i _ => sub_sub_cancel _ _
+  · exact fun i _ => sub_sub_cancel _ _
   intro i _
+  change W a i * W b (t-i) = W b (t-i) * W a (t-(t-i))
   rw [sub_sub_cancel,mul_comm]
 
 theorem mass_step (a : ℤ) (hb : 0 ≤ b) (t : ℤ) :
