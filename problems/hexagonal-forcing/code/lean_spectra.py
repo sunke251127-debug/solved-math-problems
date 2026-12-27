@@ -22,10 +22,11 @@ attribute [local instance 2500] Hex.Table.bounded
 """
 END = 'end Hex.Honey.Grow\n'
 
-def nodes(P, order, up, down):
+def nodes(P, order, up, down, start=None, choose_order=None):
     m = P.n
     full = (1 << m)-1
-    sequence = sorted(range(m), key=lambda i:min(P.blocks[order[i]]))
+    sequence = (choose_order(P,order,up,down) if choose_order else
+                sorted(range(m), key=lambda i:min(P.blocks[order[i]])))
     records = []
 
     @lru_cache(None)
@@ -54,15 +55,16 @@ def nodes(P, order, up, down):
         records.append((A, K, r, x, n-i-1, n-j-1))
         return n, r
 
-    _, p = visit(full, full)
-    if sum(p) < 100000:
+    _, p = visit(*(start if start is not None else (full, full)))
+    if start is None and sum(p) < 100000:
         assert {i:j for i,j in enumerate(p) if j} == P.dist()
     records.reverse()
     return p, records
 
-def tables(T):
+def tables(T, matching=None):
     P = Poset(T)
-    pm, names = P.mate, P.block
+    pm, names = matching or P.mate, P.block
+    assert all(names[x]==names[y] for x,y in pm.items())
     order = sorted(range(P.n),key=lambda x:(-len(P.up[x]),x))
     num = {x:i for i,x in enumerate(order)}
     arrows = sorted((num[x],num[y]) for x,y in P.arc)
@@ -135,22 +137,26 @@ def tables(T):
     add('hop', [first(i,j) for i in range(m) for j in range(m)])
     for label,rows in [('up',up), ('down',down)]:
         out[label] = hex(sum(x << (i*m) for i,x in enumerate(rows)))
-    poly, recs = nodes(P,order,up,down)
-    return (h,n,m,d,width), out, poly, recs
+    return (h,n,m,d,width), out, (P,order,up,down)
 
 def row(data):
     a,b,p,x,i,j = data
     return f'⟨{a},{b},{p},{x},{i},{j}⟩'
 
-def instance(label,T):
-    (h,n,m,d,width), F, p, rs = tables(T)
+def mesh_body(name, sizes, F, shift=None):
+    h,n,m,d,width = sizes
     def by(b):return f"(if rev then {F[b+'1']} else {F[b+'0']})"
-    name = 'C'+label
-    rows = ',\n  '.join(map(row,rs))
-    body = f"""
+    if shift is None:
+        key = f"p.1.toNat*{width}+p.2.toNat"
+        coords = "((digit a i : ℤ),(digit b i : ℤ))"
+    else:
+        x,y = shift
+        key = f"(p.1+({x})).toNat*{width}+(p.2+({y})).toNat"
+        coords = f"((digit a i : ℤ)-({x}),(digit b i : ℤ)-({y}))"
+    return f"""
 namespace {name}
-def encode (p : Pt) : ℕ := p.1.toNat*{width}+p.2.toNat
-def pt (a b i : ℕ) : Pt := ((digit a i : ℤ),(digit b i : ℤ))
+def encode (p : Pt) : ℕ := {key}
+def pt (a b i : ℕ) : Pt := {coords}
 def mesh : QuotientData {h} {n} {m} {d} where
   cell := fun i => pt {F['cellX']} {F['cellY']} i.val
   tag := fun p => digit {F['ft']} (encode p)
@@ -181,7 +187,15 @@ def order : Matrix {m} :=
    fun i => bitsAt {F['down']} i.val⟩
 def nextStep (i j : Fin {m}) : Fin {d} :=
   pick {d-1} {F['hop']} ({m}*i.val+j.val)
-def rows : List (Row {m}) := [
+"""
+
+def instance(label,T,choose_order=None):
+    sizes,F,view = tables(T)
+    h,n,m,d,width = sizes
+    p,rs = nodes(*view,choose_order=choose_order)
+    name = 'C'+label
+    rows = ',\n  '.join(map(row,rs))
+    body = mesh_body(name,sizes,F) + f"""def rows : List (Row {m}) := [
   {rows}]
 end {name}
 

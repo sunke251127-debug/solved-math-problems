@@ -6,9 +6,11 @@ import OuterEstimate
 import WeightedRare
 import RootGain
 import Offset
+import BareWidth
 import Collision
+import CoreCycles
 import LineStats
-import OuterCeiling
+import TightWidth
 
 #print axioms Hex.Bipartite.forcing_iff
 #print axioms Hex.scc_forcing
@@ -336,3 +338,86 @@ import OuterCeiling
 #print axioms Hex.Honey.Grow.original57
 #print axioms Hex.Honey.Grow.example7
 #print axioms Hex.Honey.Grow.J_witnesses
+#print axioms Hex.Frontier.floor_lower
+#print axioms Hex.Frontier.payable
+#print axioms Hex.Frontier.alternative
+#print axioms Hex.Frontier.weaken_at
+#print axioms Hex.Frontier.relax
+#print axioms Hex.Honey.Merge.mobile
+#print axioms Hex.Honey.Overlap.perfect
+#print axioms Hex.Honey.Overlap.merge
+#print axioms Hex.Honey.Overlap.size
+#print axioms Hex.Honey.QuotientData.bending
+#print axioms Hex.Honey.QuotientData.port
+#print axioms Hex.Honey.Ribbon.attach
+#print axioms Hex.Honey.Ribbon.more
+#print axioms Hex.Honey.Ribbon.end_at
+#print axioms Hex.Honey.QuotientData.accommodate
+#print axioms Hex.Honey.WheelLine.prefix_exists
+#print axioms Hex.Honey.WheelLine.trail
+#print axioms Hex.Honey.WheelLine.regular
+#print axioms Hex.Honey.WheelLine.Extra10.distribution
+#print axioms Hex.Honey.WheelLine.Extra12.distribution
+#print axioms Hex.Honey.EndPatch.precise
+#print axioms Hex.Honey.strict_H
+#print axioms Hex.Honey.band_witness
+#print axioms Hex.Honey.band_clear
+#print axioms Hex.Honey.EndPatch.pad
+#print axioms Hex.Honey.EndPatch.thick
+#print axioms Hex.Honey.no_center
+#print axioms Hex.Honey.extra_ten
+#print axioms Hex.Honey.extra_twelve
+#print axioms Hex.Honey.inner_interval
+#print axioms Hex.Honey.outer_exact
+#print axioms Hex.Honey.outer_sizes
+#print axioms Hex.Honey.near_minimum
+#print axioms Hex.Net.exists_width
+#print axioms Hex.Net.split_good
+#print axioms Hex.Net.route_width
+#print axioms Hex.Net.Good.spanning
+#print axioms Hex.Net.Good.tree_trivial
+#print axioms Hex.Net.Good.even_cut
+#print axioms Hex.Net.Good.chord_routes
+#print axioms Hex.Honey.pick_sides
+#print axioms Hex.Honey.BoundaryPick.connected
+#print axioms Hex.Honey.Flat.parts
+#print axioms Hex.Honey.RimParts.disjoint
+#print axioms Hex.Honey.RimParts.congestion
+#print axioms Hex.Honey.RimParts.local_bound
+#print axioms Hex.Honey.has_treewidth
+#print axioms Hex.Honey.width_mono
+#print axioms Hex.Honey.Flat.width_upper
+#print axioms Hex.Honey.Congruent.treewidth_eq
+#print axioms Hex.Net.Subtree.share
+#print axioms Hex.Net.deepest
+#print axioms Hex.Net.minor_bound
+#print axioms Hex.Net.model_bound
+#print axioms Hex.Honey.LocalMinors.width_ring
+#print axioms Hex.Honey.LocalMinors.width_triple
+#print axioms Hex.Honey.LocalMinors.width_wheel
+#print axioms Hex.Honey.width_two
+#print axioms Hex.Honey.width_three
+#print axioms Hex.Honey.width_four
+#print axioms Hex.Honey.Flat.width_iff
+#print axioms Hex.Honey.Flat.exact_four
+#print axioms Hex.Net.HasWidth.glue
+#print axioms Hex.Honey.Flat.bare
+#print axioms Hex.Honey.Flat.width_two_iff
+#print axioms Hex.Honey.Flat.width_three_iff
+#print axioms Hex.Honey.Flat.core_unique
+#print axioms Hex.Honey.Flat.core_rank
+#print axioms Hex.Honey.projected_rank
+#print axioms Hex.Honey.RimParts.local_projection
+#print axioms Hex.Honey.Flat.cluster_width
+#print axioms Hex.Honey.Flat.isolated_width
+#print axioms Hex.Honey.World.buried_exists
+#print axioms Hex.Honey.forced_width
+#print axioms Hex.Honey.width_excess
+#print axioms Hex.Honey.optimal_width
+#print axioms Hex.Honey.width_three_all
+#print axioms Hex.Honey.width_four_all
+#print axioms Hex.Honey.first_four_width
+#print axioms Hex.Honey.one_more_width
+#print axioms Hex.Honey.separated_wheels
+#print axioms Hex.Honey.tight_width
+#print axioms Hex.Honey.tight_profile
