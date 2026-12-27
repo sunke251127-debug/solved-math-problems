@@ -35,11 +35,11 @@ theorem trial_large (h : 124 ≤ k) (hj : j ≤ k+1) (ho : j%2=1) :
   have hh : (124:ℝ) ≤ k := by exact_mod_cast h
   have ha : 0 < a := by unfold a; linarith
   have he : ratioRoot a = 1-6/((k+3:ℕ):ℝ) := by
-    rw [ratioRoot]
+    rw [ratioRoot,div_eq_iff (by positivity)]
     push_cast
+    rw [sub_mul,one_mul,show a+1=((k:ℝ)+3)/6 by unfold a; ring,
+      ← mul_div_assoc,div_mul_cancel₀ _ (by positivity)]
     unfold a
-    have hm : 0 < ((k:ℝ)-3)/6+1 := by linarith
-    field_simp
     ring
   have hq := ratio_range ha
   have hi : 1/480 < ratioRoot a^(k+3) := by

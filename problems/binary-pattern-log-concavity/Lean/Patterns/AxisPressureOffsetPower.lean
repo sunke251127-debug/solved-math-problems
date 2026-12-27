@@ -29,7 +29,7 @@ theorem offset_ratio (hp : 1 ≤ P) (hu : P ≤ 55) :
   apply le_trans _ (linear_base P)
   have he : ratioRoot (1513/P) = 1513/(1513+(P:ℝ)) := by
     rw [ratioRoot]
-    field_simp <;> ring
+    field_simp
   rw [he,div_le_iff₀ (by positivity)]
   nlinarith
 

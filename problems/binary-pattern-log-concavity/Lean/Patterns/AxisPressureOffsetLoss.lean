@@ -1,6 +1,7 @@
 import Patterns.AxisPressureOffsetPower
 import Patterns.AxisPressureFloors
 import Patterns.AxisBandOdd
+import Patterns.AxisWords
 
 /-!
 # The loss before the end of the offset interval
