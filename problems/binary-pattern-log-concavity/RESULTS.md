@@ -35,6 +35,8 @@ $$
 
 [恢复点与有限表](#return-test) · [低得分](#low-scores) · [模式长度界](#pattern-bounds) · [大权重与六组例外](#permanent) · [最优串长与取等](#all-contacts) · [高得分与临界根](#high-scores)
 
+[三位模式](#three-bit) · [系数符号](#signs) · [固定中心的极限](#fixed-rate) · [无界得分](#unbounded-scores)
+
 **[全参数双区间定理](two-run/critical-function/25-axis.md)**　对任意正整数 $P,K$，四方向全部合法整数参数和串长下，$\Gamma_{P,K}(z)=D_K(z/P^2)$ 的成立集至多由两个闭区间组成，计入孤立点和射线。两段可达。证明把较小起点的约束写成一个闭初段与实际 $p\ge55$ 子族成立集的交。最后的 $p=4$ 短串分别用[双格数递推](two-run/critical-function/25-edge.md)和[半圆积分](two-run/critical-function/25-four.md)处理。无穷次最优值切换恰在有限长串根 $W$ 属于成立集且没有有限中心在该处严格下穿时发生。全参数结论仍依赖解析证明和区间证书。见[Lean 已验证的范围](Lean/Axis.zh-CN.md)。
 
 **从原始计数到双区间归约。** [`Patterns.Weighted.Axis.valid_iff`](Lean/Patterns/AxisWords.lean)与[`Patterns.Weighted.Axis.valid_closed`](Lean/Patterns/AxisClosed.lean)证明逐一比较有限中心的等价性和成立集的闭性。[`Patterns.Weighted.Axis.endpoint`](Lean/Patterns/AxisFailure.lean)证明当首个保留奇数列 $j>P$ 时，所有超过长串根的权重均失效。对剩余 $2\le P\le24$，[`Patterns.Weighted.Axis.Contacts.factor`](Lean/Patterns/AxisRecovery.lean)和[`Patterns.Weighted.Axis.Contacts.two_intervals`](Lean/Patterns/AxisRecovery.lean)在[三组明确的外部输入](Lean/Axis.zh-CN.md#reduction)下给出交集公式和区间数上界。
@@ -91,11 +93,21 @@ $$
 
 **[最短额外模式为三位](Lean/ThreeBit.zh-CN.md)。** 取 $P=1,K\ge2$ 及任意固定 $J\ge j$。[`Patterns.Weighted.ThreeBit.winners`](Lean/Patterns/ThreeBitBand.lean) 证明，在 $K\le k\le J$ 内，最终恰由方向 IV、$p=1,k=j$ 的两个拆分取得最小值。随 $j=3,5$ 或 $j\ge7$，串长依次为 $10,12$ 或 $(3j+7)/2$。[`Patterns.Weighted.ThreeBit.resolve`](Lean/Patterns/ThreeBitTies.lean) 在每个正权重下都能区分两组斜率并列的串长。[`Patterns.Weighted.ThreeBit.sharp`](Lean/Patterns/ThreeBitSharp.lean) 构造了得分和权重同时趋于无穷、$-G/z$ 从上方趋于 $2/3$ 的序列。三位模式的上界由[有限系数法](two-run/dimer-sign.zh-CN.md#score)给出。若还允许更长模式，见[取消得分上界所需的条件](Lean/ThreeBit.zh-CN.md#all)。
 
+<a name="three-bit"></a>
+
+#### 三位模式与边界项
+
+实际模式长度为三位是 $p=1$。最短模式长度为三位是 $P=1$，还包括所有更长模式。按[两者的关系](Lean/Excess.zh-CN.md#scope)核对适用范围。
+
 **[仅限三位模式的全得分结论](Lean/ThreeBit.zh-CN.md#cap)。** 保持 $p=1$，允许任意正权重和全部 $k\ge K$。损失 $-G/z$ 的上确界 $U_K$ 在 $K=1$ 时为 $4/3$，在 $j=3$ 时为 $24/25$，在 $j\ge5$ 时为 $2(j+4)/(3(j+2))$。由[`Patterns.Weighted.ThreeBit.cap_lub`](Lean/Patterns/ThreeBitCap.lean)和同文件的严格性，所有中心都达不到它。若 $K\ge2$，一个中心的损失达到或超过 $U_{j+1}$ 就能[排除全部更高得分](Lean/Patterns/ThreeBitTail.lean)。因此即使得分不限上界，[`Patterns.Weighted.ThreeBit.restricted`](Lean/Patterns/ThreeBitRestricted.lean)也给出同一对最终最优者。
 
 **[Hermite 极限中的锐常数](Lean/HermiteRate.zh-CN.md)。** 对 $a>0,m\ge3$，[`Patterns.Weighted.HermiteRate.sharp`](Lean/Patterns/HermiteRateSharp.lean) 给出三步归一化损失的上确界。无边界修正时为 $2/3$，有边界修正时降为 $40/147$。[`Patterns.Weighted.HermiteRate.optimal_iff`](Lean/Patterns/HermiteRateSequences.lean) 允许余量逐项改变。趋于上确界当且仅当 $a\to0^+$ 且余量最终落在 $\{3,5\}$ 或 $\{10\}$。这给出[高分估计第 5 节](two-run/global-tail.md#hermite-rate)极限公式的锐界，有限串计数到极限的过渡另行处理。
 
 **[三位模式的全部余量](Lean/Excess.zh-CN.md)。** 对 $p=1$ 的实际串计数，[`Patterns.Weighted.DimerSign.uniform`](Lean/Patterns/DimerSignHigh.lean) 给出对所有 $z>0$ 一致的渐近上界。方向 III、IV 对应 $2/3$，方向 I、II 对应 $40/147$。当 $k\to\infty$ 时，由 [`Patterns.Weighted.DimerSign.optimal_iff`](Lean/Patterns/DimerSignOptimal.lean)，$-G/z$ 趋于相应上界当且仅当 $k/z\to0$ 且余量最终只取上述指定值。[`Patterns.Weighted.Excess.sharp`](Lean/Patterns/ExcessSharp.lean) 用 $z=k^2$ 实现全部三个最优余量。给定 $p\ge2$ 的高分估计，[`Patterns.Weighted.Excess.transfer`](Lean/Patterns/ExcessUnbounded.lean) 可推出 $p\ge1$ 的高分估计。
+
+<a name="signs"></a>
+
+#### 有限权重下的系数符号
 
 **[三位模式的有限变号定理](two-run/dimer-sign.zh-CN.md)。** 取 $p=1$，固定正支撑中心。令 $r=k+\rho$、$s=k+d$、$m=2n-2s-r-\epsilon$。行列式 $b_k^2-b_{k-1}b_{k+1}$ 在 $r$ 次以下的系数全非负。仅当 $r$ 为奇数且 $m\ge3$ 时存在正根，根唯一且为单根，此后 $-G/z$ 严格递增至[显式锐界](two-run/dimer-sign.zh-CN.md#limit)。若 $m\ge3$，所有 $z>0$ 下都有 $-G/z<4/(k+1)+8/(m+4)$。这直接排除了得分和余量同时趋于无穷时的正极限损失。这里比较的是 $G$ 与零，参照 $D$ 的比较另需论证。证明用有限求和与二项式系数，[自动机](two-run/verify_global_activity.py)独立核对小规模实例。Lean 稿由[系数符号](Lean/Patterns/DimerSignSigns.lean)接回[原始行列式](Lean/Patterns/DimerSignLiteral.lean)，得到[`Patterns.Weighted.DimerSign.bound`](Lean/Patterns/DimerSignBound.lean)。[变号判据与单根](Lean/Patterns/DimerSignCross.lean)和[极限](Lean/Patterns/DimerSignLimit.lean)另有 Lean 稿。正根下界见组合证明。
 
@@ -105,6 +117,8 @@ $$
 
 **[七位起每个正奇数次都有反例](two-run/small-pattern-sign.zh-CN.md#negative)。** 设 $p\ge5$、$m\ge0$、$r\ge2m+3$。取 $n=k+d+r+(p-2)m+(p-3)$，则行列式的次数恰为 $2m+1<r$ 且最高系数为负，方向和拆分不限。Lean 稿从 [`Patterns.Weighted.SmallSign.polynomial`](Lean/Patterns/SmallSignLiteral.lean) 的实际串计数出发，给出 [`Patterns.Weighted.SmallSign.negative`](Lean/Patterns/SmallSignFailure.lean) 和 [`Patterns.Weighted.SmallSign.every_split`](Lean/Patterns/SmallSignFailure.lean)。这排除了低次系数全非负的推广。双区间定理另有参照函数的比较。
 
+<a name="fixed-rate"></a>
+
 #### 固定中心的极限斜率
 
 **[先让权重趋于无穷，再优化中心](two-run/fixed-rate.zh-CN.md)。** 对 $p\ge2$，令 $H(c)=(k+2)\lim_{z\to\infty}(-G_c(z)/z)$。若 $P=2,3$，上确界为文中的 $C_P$。若 $P=4,5$，上确界为 $1/2$。若 $P=6$ 且 $K\le11$，恰在方向 III、$p=6$、$k=\max(6,K)$、$n=2k+3$ 取到最大值，所有拆分均可。其余 $P\ge6$ 的上确界是 $C_P$。八位的这段范围是唯一可取到的情形。对 $p=2,3,4$，所有 $z>0$ 都有 [`-(k+2)G/z < C_p`](two-run/fixed-rate.zh-CN.md#full)。固定中心的极限与[同时变化的估计](two-run/global-tail.md)分开使用。
@@ -112,6 +126,10 @@ $$
 Lean 稿用 [`Patterns.Weighted.FixedRate.limit`](Lean/Patterns/FixedRateScore.lean) 从实际串计数定义极限。[`Patterns.Weighted.FixedRate.best_lub`](Lean/Patterns/FixedRateMaximum.lean) 统一给出最优常数，[`Patterns.Weighted.FixedRate.attained_iff`](Lean/Patterns/FixedRateMaximum.lean) 判定能否取到，[`Patterns.Weighted.FixedRate.best_iff`](Lean/Patterns/FixedRateMaximum.lean) 刻画所有等号位置。[`Patterns.Weighted.FixedRate.closed_max`](Lean/Patterns/FixedRateEquation.lean) 将 $C_P$ 写成闭区间上的唯一最大值。对 $P\ge3$，[`Patterns.Weighted.FixedRate.equation`](Lean/Patterns/FixedRateEquation.lean) 证明临界点方程在开区间上恰好有一个根。各情形和证明范围见[索引](two-run/fixed-rate.zh-CN.md#lean)。
 
 [取整构造](Lean/Patterns/FixedRateApproximation.lean)逼近每个参数值。对于 $p\ge6$ 的短行，[`Patterns.Weighted.FixedRate.wide`](Lean/Patterns/FixedRateWide.lean) 把 $H\ge4/p^2$ 限制到 $p=6,m=0,v=1,k\ge4$。八位切换中，[`Patterns.Weighted.FixedRate.eight_best`](Lean/Patterns/FixedRateEight.lean) 找出有理式的最优分数，[`Patterns.Weighted.FixedRate.beats_shapes`](Lean/Patterns/FixedRateSix.lean) 与 [`Patterns.Weighted.FixedRate.beaten`](Lean/Patterns/FixedRateSix.lean) 证明两侧严格比较，[真实计数例子](Lean/Patterns/FixedRateCandidate.lean)取到所列有理值。另有[有理式和实际串计数核对](two-run/verify_fixed_rate.py)。
+
+<a name="unbounded-scores"></a>
+
+#### 从有界得分到全得分
 
 **[怎样推广到无界得分？](Lean/Recovery.zh-CN.md#tail)** 起效权重仍可依赖 $J$。由 [`Patterns.Weighted.Recovery.strict_tail_iff`](Lean/Patterns/RecoveryEscape.lean)，若上述判据成立，只需且必须排除 $z,k$ 同时趋于无穷且 $G\le D$ 的序列。[`Patterns.Weighted.Recovery.valid_of_estimate`](Lean/Patterns/RecoveryTransfer.lean) 以[独立高分估计](two-run/global-tail.md)为假设得到全得分的最终恢复判据。
 

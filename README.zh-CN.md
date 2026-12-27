@@ -31,7 +31,7 @@ $$
 
 **验证范围**　临界权重系列为 AI 辅助研究稿，尚未经独立同行评审，未纳入此前的优先权复核。Lean 已从原始计数证明有限取等和长串上界。全参数双区间定理的[条件归约](problems/binary-pattern-log-concavity/Lean/Axis.zh-CN.md#reduction)还需要[解析估计与区间证书](problems/binary-pattern-log-concavity/two-run/critical-function/README.zh-CN.md#复核方式)。
 
-**按问题查 Lean 证明**　[成立集](problems/binary-pattern-log-concavity/Lean/Axis.zh-CN.md) · [两张表](problems/binary-pattern-log-concavity/Lean/FiniteAxis.zh-CN.md) · [恢复点检验](problems/binary-pattern-log-concavity/Lean/LocalAxis.zh-CN.md) · [密度与截断](problems/binary-pattern-log-concavity/Lean/Barrier.zh-CN.md) · [取等与代数次数](problems/binary-pattern-log-concavity/Lean/Contacts.zh-CN.md) · [二阶项](problems/binary-pattern-log-concavity/Lean/Second.zh-CN.md) · [最短反例](problems/binary-pattern-log-concavity/Lean/Joint.zh-CN.md) · [第 5 列](problems/binary-pattern-log-concavity/Lean/Fifth.zh-CN.md) · [串长切换](problems/binary-pattern-log-concavity/Lean/Turning.zh-CN.md)
+**按问题查 Lean 证明**　[验证范围](problems/binary-pattern-log-concavity/Lean/README.md#proof-map) · [成立集](problems/binary-pattern-log-concavity/Lean/Axis.zh-CN.md) · [两张表](problems/binary-pattern-log-concavity/Lean/FiniteAxis.zh-CN.md) · [恢复点检验](problems/binary-pattern-log-concavity/Lean/LocalAxis.zh-CN.md) · [密度与截断](problems/binary-pattern-log-concavity/Lean/Barrier.zh-CN.md) · [取等与代数次数](problems/binary-pattern-log-concavity/Lean/Contacts.zh-CN.md) · [二阶项](problems/binary-pattern-log-concavity/Lean/Second.zh-CN.md) · [最短反例](problems/binary-pattern-log-concavity/Lean/Joint.zh-CN.md) · [第 5 列](problems/binary-pattern-log-concavity/Lean/Fifth.zh-CN.md) · [串长切换](problems/binary-pattern-log-concavity/Lean/Turning.zh-CN.md)
 
 <details>
 <summary>有限检验、低得分与模式长度上界</summary>
@@ -62,6 +62,16 @@ $$
 | [所有长期失效的固定中心](problems/binary-pattern-log-concavity/Lean/Permanent.zh-CN.md) | 若 $j\le P$，一个固定中心在任意大的权重处失效，当且仅当它在[名单](problems/binary-pattern-log-concavity/Lean/Permanent.zh-CN.md#list)内。必有 $p=P$，每列只有一个可能的串长，且 $k\le14$、$n\le30$。两个上界均达到。每个入选中心恰在超过某个代数权重时失效。 | [分类](problems/binary-pattern-log-concavity/Lean/Patterns/PermanentClassification.lean) · [达到上界的例子](problems/binary-pattern-log-concavity/Lean/Patterns/PermanentSharp.lean) · [得分的一致性](problems/binary-pattern-log-concavity/Lean/Permanent.zh-CN.md#tail) |
 | [六组例外的最早交点和最终最小值](problems/binary-pattern-log-concavity/Lean/Champion.zh-CN.md) | 在长期失效者中，方向 III 最先过线。得分在 $P=5$ 时为 $5$，在 $P=6,7$ 时为 $K$。再看固定得分范围 $K\le k\le J$、$J\ge j$ 内的全部正支撑中心，最终最优者都有 $p=P$，得分分别为 $\min(J,7)$ 和 $K$。 | [名单内两个精确切换点](problems/binary-pattern-log-concavity/Lean/Champion.zh-CN.md#switches) · [最终全部取等者](problems/binary-pattern-log-concavity/Lean/Patterns/ChampionBand.lean) |
 | [$P=1$ 时哪个串长最终最优？](problems/binary-pattern-log-concavity/Lean/ThreeBit.zh-CN.md) | 取 $K\ge2$、$J\ge j$。在 $K\le k\le J$ 内，最终只有方向 IV、$p=1,k=j$ 取到最小值。$j=3$ 时串长为 $10$，$j=5$ 时为 $12$，$j\ge7$ 时为 $(3j+7)/2$。两处斜率并列均由较长串在每个 $z>0$ 下胜出。 | [最优位置](problems/binary-pattern-log-concavity/Lean/ThreeBit.zh-CN.md#formula) · [两处并列](problems/binary-pattern-log-concavity/Lean/ThreeBit.zh-CN.md#ties) · [不限得分的前提](problems/binary-pattern-log-concavity/Lean/ThreeBit.zh-CN.md#all) |
+
+</details>
+
+<details>
+<summary>有限权重的系数符号、固定中心的极限与锐常数</summary>
+
+这里 $p+2$ 指实际模式长度。先固定中心取极限，和令得分与权重同时增大，所需的估计不同。可按[系数判据](problems/binary-pattern-log-concavity/Lean/README.md#signs)、[极限斜率](problems/binary-pattern-log-concavity/Lean/README.md#fixed-rate)或[无界得分](problems/binary-pattern-log-concavity/Lean/README.md#unbounded-scores)查 Lean 稿。
+
+| 研究范围 | 核心结论 | 证明 |
+|---|---|---|
 | [仅限三位模式的精确损失界](problems/binary-pattern-log-concavity/Lean/ThreeBit.zh-CN.md#cap) | 当 $p=1$ 时，遍历 $k\ge K$ 和 $z>0$，$-G/z$ 的上确界在 $K=1$ 时为 $4/3$，在 $j=3$ 时为 $24/25$，在 $j\ge5$ 时为 $2(j+4)/(3(j+2))$，均取不到。若 $K\ge2$，取消得分上界后，仍由上行所列位置的两个拆分最终取到最小值。 | [上确界](problems/binary-pattern-log-concavity/Lean/Patterns/ThreeBitCap.lean) · [全部最优者](problems/binary-pattern-log-concavity/Lean/Patterns/ThreeBitRestricted.lean) |
 | [边界修正使损失降低多少？](problems/binary-pattern-log-concavity/Lean/HermiteRate.zh-CN.md) | 三步 Hermite 极限的归一化损失，无边界修正时上确界为 $2/3$，有边界修正时为 $40/147$，分别只有余量 $m=3,5$ 或 $m=10$ 能逼近。 | [锐界](problems/binary-pattern-log-concavity/Lean/HermiteRate.zh-CN.md#peaks) · [逼近上界的充要条件](problems/binary-pattern-log-concavity/Lean/Patterns/HermiteRateSequences.lean) · [极限范围](problems/binary-pattern-log-concavity/Lean/HermiteRate.zh-CN.md#scope) |
 | [实际串计数能达到这两个极限吗？](problems/binary-pattern-log-concavity/Lean/Excess.zh-CN.md) | 当 $p=1$、余量任意且 $k\to\infty$ 时，两个渐近界对 $z>0$ 一致成立。损失 $-G/z$ 趋于相应锐界，当且仅当 $k/z\to0$ 且余量最终只取上行所列的值。 | [达到极限的例子](problems/binary-pattern-log-concavity/Lean/Excess.zh-CN.md#result) · [精确归一化](problems/binary-pattern-log-concavity/Lean/Excess.zh-CN.md#proof) · [不限余量](problems/binary-pattern-log-concavity/Lean/Excess.zh-CN.md#scope) |

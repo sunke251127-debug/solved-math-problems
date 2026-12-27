@@ -2,6 +2,24 @@
 
 [Main theorems](../../../README.md) · [中文证明索引](../RESULTS.md) · [Full import](Patterns.lean) · [Axiom audit](Audit.lean) · [Expected dependencies](AxiomProfiles.txt)
 
+<a name="proof-map"></a>
+
+## How to check the two-interval claim
+
+A center fixes the orientation, the two run lengths, the word length $n$ and the score $k$. The extra pattern has length $p+2$. The cutoffs require $p\ge P$ and $k\ge K$. Write $G$ for the gap at that center, $D$ for the reference and $z$ for the weight.
+
+| What you want to check | Where to start | Scope |
+|---|---|---|
+| Does a given weight belong to the validity set? | [Word counts](Axis.md#model) → [`Patterns.Weighted.Axis.valid_iff`](Patterns/AxisWords.lean) | Test $G\ge D$ at every supported center. No assumption of a finite minimizer. |
+| Why at most two intervals? | [Local hypotheses](Axis.md#reduction) → [`Patterns.Weighted.Axis.Contacts.two_intervals`](Patterns/AxisRecovery.lean) | Conditional reduction in the remaining range $2\le P\le24$. See the [case split and external certificates](../two-run/critical-function/25-axis.md) for the analytic argument. |
+| When do all sufficiently large weights work? | [Recovery for bounded scores](#permanent) → [Unrestricted scores](#unbounded-scores) | Each finite upper cutoff $J$ may have its own starting weight. The unrestricted transfer needs a uniform estimate. |
+| What happens at one fixed center? | [Optimal slopes](#fixed-rate) → [Examples](FixedRateTest.lean) | For $P\ge2$ take $z\to\infty$ first, then optimize over centers. The score may vary only in the second step. |
+
+[Full statement in Chinese](../two-run/critical-function/25-axis.md) · [中文证明范围](Axis.zh-CN.md#reduction) · [Run the checks](#reproduce-the-checks) · [What the audit checks](#what-the-audit-checks)
+
+<details>
+<summary>Browse the English and Chinese guides by question</summary>
+
 | Question | English guide | 中文导读 |
 |---|---|---|
 | Where is the formula valid? | [The model and the first root](Axis.md) | [原始模型与一阶根](Axis.zh-CN.md) |
@@ -25,6 +43,8 @@
 | How does a boundary term affect the normalized Hermite loss? | [Two sharp constants](HermiteRate.md) | [两个锐常数](HermiteRate.zh-CN.md) |
 | Which sequences of words approach either bound? | [All excesses](Excess.md) | [任意余量](Excess.zh-CN.md) |
 | Which coefficients control a change of sign? | [Finite comparison](../two-run/dimer-sign.md) | [有限系数法](../two-run/dimer-sign.zh-CN.md) |
+| Which lower coefficients can be negative at longer patterns? | [Four to six bits and counterexamples](../two-run/small-pattern-sign.md) | [四至六位与反例](../two-run/small-pattern-sign.zh-CN.md) |
+| What is the sharp score factor at a fixed center? | [Limit, supremum and equality](../two-run/fixed-rate.md#lean) | [极限、上确界和等号](../two-run/fixed-rate.zh-CN.md#lean) |
 | How does the integer search work? | [The two remainders and sign tests](Space.md) | [两种余长与符号判定](Space.zh-CN.md) |
 | Which lengths attain the infimum at a given weight? | [All minimizers in a score band](IntegerSearch.md) | [任意权重下的最优串长](IntegerSearch.zh-CN.md) |
 | Can a short word prevent infinite switching? | [Finite contacts and moving lengths](CriticalOrder.md) | [有限取等与无穷切换](CriticalOrder.zh-CN.md) |
@@ -36,6 +56,8 @@
 | Can the shortest failure diverge? | [Failures and rational formulas](Joint.md) | [最短反例与有理函数切换](Joint.zh-CN.md) |
 | How do the optimal lengths change? | [Length switches and rounding](Turning.md) | [串长切换与取整误差](Turning.zh-CN.md) |
 | Is there a worked example? | [Score five](Fifth.md) | [第 5 列](Fifth.zh-CN.md) |
+
+</details>
 
 [Attribution by theorem](../../../CONTRIBUTIONS.md) · [中文贡献表](../../../CONTRIBUTIONS.zh-CN.md)
 
@@ -50,6 +72,8 @@ Run `lake build` in this directory. A Lean file with `import Patterns` can use a
 [Critical weights](#critical) · [Contacts](Contacts.md) · [Switches](#switches) · [Weighted columns](#columns) · [Cutoff and convolution](#original) · [Tests](#tests) · [Reproduce](#reproduce-the-checks)
 
 [Density](#density-bounds) · [Low scores](#score-three) · [Finite search](#finite-search) · [Uniform bounds](#uniform-bounds) · [Recovery and exceptions](#permanent)
+
+[Three-bit patterns](#three-bit) · [Signs of coefficients](#signs) · [Fixed-center optima](#fixed-rate) · [Unrestricted scores](#unbounded-scores)
 
 <a name="critical"></a>
 
@@ -138,10 +162,29 @@ Run `lake build` in this directory. A Lean file with `import Patterns` can use a
 | [Every permanent failure](Permanent.md#list) when $j\le P$, including all splits | [`Patterns.Weighted.Permanent.frequent_iff`](Patterns/PermanentClassification.lean) · [`Patterns.Weighted.Permanent.crossing_iff`](Patterns/PermanentClassification.lean) · [`Patterns.Weighted.Permanent.sharp`](Patterns/PermanentSharp.lean) |
 | [First contact on the list](Champion.md#first) and the [ultimate minimum for all scores in a fixed band](Champion.md#last) | [`Patterns.Weighted.Champion.Root.reduce`](Patterns/ChampionFirst.lean) · [`Patterns.Weighted.Champion.minimum_iff`](Patterns/ChampionMinimum.lean) · [`Patterns.Weighted.Champion.winners`](Patterns/ChampionBand.lean) · [`Patterns.Weighted.Champion.formula`](Patterns/ChampionBand.lean) |
 | [Eventual minimizers at $P=1$](ThreeBit.md#formula), [two slope ties](ThreeBit.md#ties) and sharpness of the high-score constant | [`Patterns.Weighted.ThreeBit.winners`](Patterns/ThreeBitBand.lean) · [`Patterns.Weighted.ThreeBit.resolve`](Patterns/ThreeBitTies.lean) · [`Patterns.Weighted.ThreeBit.sharp`](Patterns/ThreeBitSharp.lean) |
+| [One list and one column](Cover.md#column) over all weights, with [right-hand convergence](Cover.md#root) of any sequence of long winners | [`Patterns.Weighted.Cover.band_continuous`](Patterns/CoverContinuous.lean) · [`Patterns.Weighted.Cover.band_entries`](Patterns/CoverColumn.lean) · [`Patterns.Weighted.Cover.long_winners`](Patterns/CoverSequences.lean) |
+
+<a name="three-bit"></a>
+
+#### Three-bit patterns and the effect of the boundary
+
+The next four rows start with actual width $p=1$. To extend a claim to a minimum width $P=1$, the transfer also needs an estimate for actual widths $p\ge2$.
+
+| Statement | Declarations |
+| --- | --- |
 | [All scores at exactly length three](ThreeBit.md#cap), strict upper bound and eventual minimizing centers | [`Patterns.Weighted.DimerSign.cap_bound`](Patterns/DimerSignCeiling.lean) · [`Patterns.Weighted.ThreeBit.cap_lub`](Patterns/ThreeBitCap.lean) · [`Patterns.Weighted.ThreeBit.restricted`](Patterns/ThreeBitRestricted.lean) |
 | [Sharp three-step losses](HermiteRate.md#peaks) of $2/3$ and $40/147$ in the Hermite limit | [`Patterns.Weighted.HermiteRate.sharp`](Patterns/HermiteRateSharp.lean) · [`Patterns.Weighted.HermiteRate.optimal_iff`](Patterns/HermiteRateSequences.lean) |
 | For $p=1$ with bounded excess, [one score cutoff for all positive weights](Excess.md#result) and all maximizing sequences | [`Patterns.Weighted.Excess.cutoff`](Patterns/ExcessCut.lean) · [`Patterns.Weighted.Excess.band_iff`](Patterns/ExcessBounded.lean) · [`Patterns.Weighted.Excess.sharp`](Patterns/ExcessSharp.lean) |
 | [All excesses](Excess.md#scope) and the transfer from longer patterns | [`Patterns.Weighted.DimerSign.uniform`](Patterns/DimerSignHigh.lean) · [`Patterns.Weighted.DimerSign.optimal_iff`](Patterns/DimerSignOptimal.lean) · [`Patterns.Weighted.Excess.transfer`](Patterns/ExcessUnbounded.lean) |
+
+<a name="signs"></a>
+
+#### Coefficient signs at finite weights
+
+For three bits the argument runs from the tiling counts to the sign change. The last three rows record the proved steps for longer patterns, including counterexamples at every positive odd degree.
+
+| Statement | Declarations |
+| --- | --- |
 | Steps in the [finite coefficient comparison](../two-run/dimer-sign.md#layers) | [`Patterns.Weighted.DimerSign.telescope`](Patterns/DimerSignKernel.lean) · [`Patterns.Weighted.DimerSign.move`](Patterns/DimerSignMove.lean) · [`Patterns.Weighted.DimerSign.boundary_sign`](Patterns/DimerSignBoundary.lean) · [`Patterns.Weighted.DimerSign.upper_rate`](Patterns/DimerSignRate.lean) |
 | [Exchange of the two tiling lengths](../two-run/dimer-sign.md#cassini) | [`Patterns.Weighted.DimerSign.cassini`](Patterns/DimerSignCassini.lean) · [`Patterns.Weighted.DimerSign.paired_eq`](Patterns/DimerSignExchange.lean) · [`Patterns.Weighted.DimerSign.paired_sum`](Patterns/DimerSignOrder.lean) |
 | [Comparison (6)](../two-run/dimer-sign.md#cassini) at every lower degree and at the top when even | [`Patterns.Weighted.DimerSign.crossing`](Patterns/DimerSignCrossing.lean) · [`Patterns.Weighted.DimerSign.lower`](Patterns/DimerSignLength.lean) · [`Patterns.Weighted.DimerSign.even_top`](Patterns/DimerSignLength.lean) |
@@ -156,6 +199,15 @@ Run `lake build` in this directory. A Lean file with `import Patterns` can use a
 | [Four to six bits](../two-run/small-pattern-sign.md#kernel), algebraic elimination and the parity estimate | [`Patterns.Weighted.SmallSign.determinant`](Patterns/SmallSignSeries.lean) · [`Patterns.Weighted.SmallSign.parity`](Patterns/SmallSignParity.lean) |
 | [Even penultimate coefficient](../two-run/small-pattern-sign.md#last) after reducing to binomials, with the boundary step | [`Patterns.Weighted.SmallSign.slot`](Patterns/SmallSignShift.lean) · [`Patterns.Weighted.SmallSign.even_boundary`](Patterns/SmallSignEven.lean) |
 | [Negative leading coefficients](../two-run/small-pattern-sign.md#negative) at arbitrary odd degrees, starting at seven bits | [`Patterns.Weighted.SmallSign.polynomial`](Patterns/SmallSignLiteral.lean) · [`Patterns.Weighted.SmallSign.negative`](Patterns/SmallSignFailure.lean) · [`Patterns.Weighted.SmallSign.every_split`](Patterns/SmallSignFailure.lean) |
+
+<a name="fixed-rate"></a>
+
+#### Optimal slopes with the center fixed
+
+[Notation and proof guide](../two-run/fixed-rate.md#lean) · [中文](../two-run/fixed-rate.zh-CN.md#lean) · [Tests](FixedRateTest.lean)
+
+| Statement | Declarations |
+| --- | --- |
 | [Sharp supremum after taking the weight limit](../two-run/fixed-rate.md#lean), all cutoffs and all equality cases | [`Patterns.Weighted.FixedRate.best_lub`](Patterns/FixedRateMaximum.lean) · [`Patterns.Weighted.FixedRate.attained_iff`](Patterns/FixedRateMaximum.lean) · [`Patterns.Weighted.FixedRate.best_iff`](Patterns/FixedRateMaximum.lean) |
 | [Weight limit at a fixed center](../two-run/fixed-rate.md#result), all widths from two onward | [`Patterns.Weighted.FixedRate.limit`](Patterns/FixedRateScore.lean) · [`Patterns.Weighted.FixedRate.full_shape`](Patterns/FixedRateScore.lean) · [`Patterns.Weighted.FixedRate.four`](Patterns/FixedRateScore.lean) |
 | [Evaluating the curve maximum](../two-run/fixed-rate.md#moment) by its unique critical point for widths at least three | [`Patterns.Weighted.FixedRate.equation`](Patterns/FixedRateEquation.lean) · [`Patterns.Weighted.FixedRate.evaluate_root`](Patterns/FixedRateEquation.lean) · [`Patterns.Weighted.FixedRate.closed_max`](Patterns/FixedRateEquation.lean) |
@@ -165,8 +217,8 @@ Run `lake build` in this directory. A Lean file with `import Patterns` can use a
 | [Sharp bound at cutoffs four and five](../two-run/fixed-rate.md#short) after normalizing the slope | [`Patterns.Weighted.FixedRate.half_all`](Patterns/FixedRateScore.lean) · [`Patterns.Weighted.FixedRate.half_lub`](Patterns/FixedRateSharp.lean) · [`Patterns.Weighted.FixedRate.half_omitted`](Patterns/FixedRateSharp.lean) |
 | [Excluding short rows at widths six and up](../two-run/fixed-rate.md#wide), except the rational family | [`Patterns.Weighted.FixedRate.wide`](Patterns/FixedRateWide.lean) · [`Patterns.Weighted.FixedRate.compare_orientations`](Patterns/FixedRateSwitch.lean) · [`Patterns.Weighted.FixedRate.dichotomy`](Patterns/FixedRateSwitch.lean) |
 | [Eight-bit switch](../two-run/fixed-rate.md#eight), best score on the rational curve and both strict comparisons | [`Patterns.Weighted.FixedRate.eight_best`](Patterns/FixedRateEight.lean) · [`Patterns.Weighted.FixedRate.beats_shapes`](Patterns/FixedRateSix.lean) · [`Patterns.Weighted.FixedRate.beaten`](Patterns/FixedRateSix.lean) · [`Patterns.Weighted.FixedRate.eight_mem`](Patterns/FixedRateCandidate.lean) |
-| [One list and one column](Cover.md#column) over all weights, with [right-hand convergence](Cover.md#root) of any sequence of long winners | [`Patterns.Weighted.Cover.band_continuous`](Patterns/CoverContinuous.lean) · [`Patterns.Weighted.Cover.band_entries`](Patterns/CoverColumn.lean) · [`Patterns.Weighted.Cover.long_winners`](Patterns/CoverSequences.lean) |
-| [The remaining obstruction at unrestricted scores](Recovery.md#tail) and the conditional transfer | [`Patterns.Weighted.Recovery.strict_tail_iff`](Patterns/RecoveryEscape.lean) · [`Patterns.Weighted.Recovery.valid_of_estimate`](Patterns/RecoveryTransfer.lean) |
+
+[Back to the proof map](#proof-map) · [Verification by example](#tests)
 
 <a name="unbounded-scores"></a>
 
@@ -174,6 +226,7 @@ Run `lake build` in this directory. A Lean file with `import Patterns` can use a
 
 | Statement | Declarations |
 | --- | --- |
+| [The remaining obstruction at unrestricted scores](Recovery.md#tail) and the conditional transfer | [`Patterns.Weighted.Recovery.strict_tail_iff`](Patterns/RecoveryEscape.lean) · [`Patterns.Weighted.Recovery.valid_of_estimate`](Patterns/RecoveryTransfer.lean) |
 | [All scores](Bulk.md#columns) under the high-score estimate and strict improvement at low density | [`Patterns.Weighted.LongPattern.uniform_minimum`](Patterns/LongPatternApplications.lean) · [`Patterns.Weighted.LongPattern.full_cap`](Patterns/LongPatternFull.lean) |
 | [Return criterion](LocalAxis.md#transfer) for $1\le P\le55$ under long-family, contact and high-score hypotheses | [`Patterns.Weighted.LocalAxis.two_intervals`](Patterns/LocalTwo.lean) · [`Patterns.Weighted.LocalAxis.two_of_estimates`](Patterns/LocalScoreSide.lean) |
 | [Location of short contacts](Contacts.md#location) and a switch test in the remaining small-parameter case | [`Patterns.Weighted.Joint.contact.location`](Patterns/ContactLocation.lean) · [`Patterns.Weighted.Joint.short_switch`](Patterns/ContactSwitch.lean) |

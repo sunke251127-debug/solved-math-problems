@@ -62,7 +62,8 @@ theorem remainders (hp : 6 ≤ p) (hn : 4 ≤ N) (ht : 2*N-1 ≤ T)
     (hs : v ≤ 1) (hb : b=p-4+v) :
     gain N*(N+3)*(ways (T-4) v*p^2)*b*(b-1) < 4*Recovery.cost N*Recovery.mass T b := by
   rcases (by omega : v=0 ∨ v=1) with rfl|rfl
-  · rw [ways,Nat.add_zero,Nat.choose_self,one_mul,show p=b+4 by omega]
+  · have h₀ : ways (T-4) 0 = 1 := by simp [ways]
+    rw [h₀,one_mul,show p=b+4 by omega]
     have hw := spare_factor hn (by omega : 2 ≤ b) ht
     calc
       _ = gain N*((N+3)*(b+4)^2)*b*(b-1) := by ring
