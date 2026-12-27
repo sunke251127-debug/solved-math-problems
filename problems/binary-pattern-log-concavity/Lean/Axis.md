@@ -451,6 +451,22 @@ $$
 $$
 for every real $x$, where $\ell$ is the expected number of singles. The total mean is $ip/2-\ell d$. At $(1+q)/(2p(1-q))\le17/40$, the [rational bounds](Patterns/AxisFlowGeoMiddle.lean) give $w+2d^2\le732pd/1000$. Choose $x=p/10$. Above this range use $x=d$ and $w,2d^2\le p^2/12$. The [common bound](Patterns/AxisFlowGeoMargin.lean) is $12M^2/(25h)$.
 
+<a name="middle-minor"></a>
+
+## Changing the slot count at fixed order
+
+Write $B_i(a)$ for the row with $i$ slots, offset $a$ and fixed order $s$. Allow any nonnegative initial boundary weight. For $p\ge55$, $s\ge258$, $i+1\le s+2$, $a\le b$ and $200b+100(i+2)p+47sp\le200n$, [`Patterns.Weighted.AxisFlow.Inside.minor`](Patterns/AxisFlowInsideMinor.lean) gives
+$$
+ B_i(a)B_{i+1}(b)\le B_{i+1}(a)B_i(b).
+$$
+For zero boundary, the [mean with one extra slot](Patterns/AxisFlowInsideOrder.lean) lies between the previous means at offsets $a$ and $a+p$ whenever both comparisons have enough room. The two comparisons imply each other at successive slot counts. Two steps consume just $p$. A [marked row](Patterns/AxisFlowInsideMark.lean) is a positive combination of neighboring unmarked rows.
+
+Now take $s\ge278$, $|r-s|\le1$, $3rp\le4n$, $n\le(3r+4)p$. For odd $r$ and $x=z/p^2$, [`Patterns.Weighted.AxisFlow.Central.odd`](Patterns/AxisFlowCentral.lean) gives
+$$
+ B_{r-1}(0) B_{r+1}(0)\le(1+x^r/C_r(x)^2) B_r(0)^2.
+$$
+[Pair removal](Patterns/AxisFlowInsideDescent.lean) reduces the possible deficit to a product of two binomial coefficients. The [midpoint bound](Patterns/AxisFlowKernelRows.lean) applies even beyond the binomial support. This comparison still needs the change of order to give a score inequality.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

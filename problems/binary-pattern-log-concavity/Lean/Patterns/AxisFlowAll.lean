@@ -1,4 +1,4 @@
-import Patterns.AxisFlowGeoRange
+import Patterns.AxisFlowCentral
 import Patterns.AxisFlowPositive
 import Patterns.AxisFlowRegularFloor
 import Patterns.AxisFlowScreenRows

@@ -250,3 +250,10 @@ example {Z : ℝ} (m : Model Z) (hb : m.boundary=0) {n : ℕ}
     tier m 55 n 278 0 278*tier m 55 (n+2) 278 0 278 <
       tier m 55 (n+1) 278 0 278^2 :=
   middle_length m hb (by decide) (by decide) (by decide) (by omega)
+
+example {Z : ℝ} (m : Model Z) :
+    tier m 55 11509 278 0 278*tier m 55 11509 280 0 278 ≤
+    (1+Switch.loss 279 (m.z/(55:ℝ)^2))*tier m 55 11509 279 0 278^2 := by
+  have h : Central 55 11509 279 278 :=
+    ⟨by decide,by decide,by decide,by decide,by decide,by decide⟩
+  simpa only [Nat.cast_ofNat] using h.odd m (by decide)

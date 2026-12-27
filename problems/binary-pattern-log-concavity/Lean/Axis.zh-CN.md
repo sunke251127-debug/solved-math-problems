@@ -451,6 +451,22 @@ $$
 $$
 其中 $x$ 可取任意实数，$\ell$ 是平均单格数。总平均耗时为 $ip/2-\ell d$。在 $(1+q)/(2p(1-q))\le17/40$ 时，[有理界](Patterns/AxisFlowGeoMiddle.lean)给出 $w+2d^2\le732pd/1000$，取 $x=p/10$。超过此范围时取 $x=d$，用 $w,2d^2\le p^2/12$。[合并后的上界](Patterns/AxisFlowGeoMargin.lean)为 $12M^2/(25h)$。
 
+<a name="middle-minor"></a>
+
+## 固定阶数时改变槽数
+
+记 $B_i(a)$ 为槽数 $i$、偏移 $a$、固定阶数 $s$ 的行。允许首边有任意非负权重。取 $p\ge55$、$s\ge258$、$i+1\le s+2$、$a\le b$ 和 $200b+100(i+2)p+47sp\le200n$，[`Patterns.Weighted.AxisFlow.Inside.minor`](Patterns/AxisFlowInsideMinor.lean) 给出
+$$
+ B_i(a)B_{i+1}(b)\le B_{i+1}(a)B_i(b).
+$$
+首边为零时，只要两侧都有足够余量，[多一槽的均值](Patterns/AxisFlowInsideOrder.lean)就在原来偏移 $a$ 与 $a+p$ 的两个均值之间。相邻槽数的两侧比较交替推出下一步，两步只消耗 $p$。[带首边的行](Patterns/AxisFlowInsideMark.lean)是相邻两个无首边行的非负组合。
+
+再取 $s\ge278$、$|r-s|\le1$、$3rp\le4n$、$n\le(3r+4)p$。当 $r$ 为奇数且 $x=z/p^2$ 时，[`Patterns.Weighted.AxisFlow.Central.odd`](Patterns/AxisFlowCentral.lean) 给出
+$$
+ B_{r-1}(0) B_{r+1}(0)\le(1+x^r/C_r(x)^2) B_r(0)^2.
+$$
+[逐对消去](Patterns/AxisFlowInsideDescent.lean)把可能的亏损归到两个二项式系数的乘积。[中点下界](Patterns/AxisFlowKernelRows.lean)在二项式支撑外仍然成立。要得到得分不等式还须处理阶数的变化。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较
