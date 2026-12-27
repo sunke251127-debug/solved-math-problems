@@ -136,7 +136,7 @@ If $y>a/2$ or $x<-h$, both subtracted terms vanish. The remaining boundary case 
 <a name="combine"></a>
 ## 4　The four products and the boundary coefficient
 
-[Four products](../Lean/Patterns/DimerSignDet.lean) · [Lower coefficients](../Lean/Patterns/DimerSignPositive.lean)
+[Four products](../Lean/Patterns/DimerSignDet.lean) · [Lower coefficients](../Lean/Patterns/DimerSignPositive.lean) · [Boundary identity](../Lean/Patterns/DimerSignEdge.lean) · [All signs](../Lean/Patterns/DimerSignSigns.lean)
 
 Expand (3). For each product in $b_{k-1}b_{k+1}$ the first two entries below are its tiling lengths, with degrees $s-1,s+1$. Apply (4) and then (6) where needed. The last two entries are the resulting lengths in $b_k^2$, both with degree $s$.
 

@@ -53,7 +53,7 @@ theorem left_two (s : ℕ) (hw : 0 ≤ w) :
     Int.cast_add,Int.cast_one]
   have hp : 0 ≤ (w:ℝ) := by exact_mod_cast hw
   field_simp
-  <;> ring
+  ring
 
 theorem right_two (s : ℕ) (hw : 0 ≤ w) :
     D (s+2) (w-2) = D (s+1) w *

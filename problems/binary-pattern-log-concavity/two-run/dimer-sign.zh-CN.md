@@ -136,7 +136,7 @@ $$
 <a name="combine"></a>
 ## 4　四个乘积与边界系数
 
-[四个乘积](../Lean/Patterns/DimerSignDet.lean) · [低次系数](../Lean/Patterns/DimerSignPositive.lean)
+[四个乘积](../Lean/Patterns/DimerSignDet.lean) · [低次系数](../Lean/Patterns/DimerSignPositive.lean) · [边界恒等式](../Lean/Patterns/DimerSignEdge.lean) · [系数符号](../Lean/Patterns/DimerSignSigns.lean)
 
 展开 (3)。对 $b_{k-1}b_{k+1}$ 的每个乘积，下表前两列为铺砌长度，对应次数 $s-1,s+1$。先用 (4)，必要时再用 (6)。后两列为所得 $b_k^2$ 中的两个铺砌长度，次数都是 $s$。
 

@@ -48,7 +48,8 @@ theorem mass_equal (ha : 0 ≤ a) (hh : 0 ≤ h) (ht : t < a) :
     simp only [mem_Icc,notMem_empty,iff_false]
     omega
   have he := cassini b hh t
-  rw [difference,massAt 0,hv,sum_empty,mul_zero] at he
+  have hm : massAt 0 h (t-b)=0 := by rw [massAt,hv,sum_empty]
+  rw [difference,hm,mul_zero] at he
   exact (sub_eq_zero.mp he).symm
 
 theorem mass_even (hh : 0 ≤ h) (b : ℕ) :
