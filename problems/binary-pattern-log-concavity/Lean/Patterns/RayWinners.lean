@@ -43,7 +43,6 @@ theorem eventual_winners (hp : 1 ≤ P) (hk : 1 ≤ K) (hj : firstOddAtLeast K �
   refine ⟨{c | bandBest P K J c z},(list_finite P K J N).subset
     (fun _ h => ((winner_iff hz ht).mp h).1),?_⟩
   filter_upwards [hN,eventually_ge_atTop z] with w hw hi c
-  change bandBest P K J c w ↔ bandBest P K J c z
   rw [winner_iff hw (ht.trans_le hi),winner_iff hz ht]
   refine and_congr_right fun hc => and_congr_right fun hb => ?_
   exact (hs (centerLaw c) (.inr (.inr ⟨c,⟨hc,hb⟩,rfl⟩)) w hi).symm

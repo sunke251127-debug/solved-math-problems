@@ -32,7 +32,9 @@ theorem final_band (hp : 1 ≤ P) (hk : 1 ≤ K) (hj : firstOddAtLeast K ≤ J) 
   by_cases h : ∀ᶠ z : ℝ in atTop, z ∈ LongPattern.window P K J
   · exact .inl h
   right
-  have he : ∃ᶠ z : ℝ in atTop, z ∉ LongPattern.window P K J := by simpa [Frequently] using h
+  have he : ∃ᶠ z : ℝ in atTop, z ∉ LongPattern.window P K J := by
+    rw [Filter.Frequently]
+    exact fun hv => h (hv.mono fun _ hh => not_not.mp hh)
   obtain ⟨z,hz,hr,ht,hu⟩ :=
     (he.and_eventually (hN.and (hs.and (eventually_ge_atTop (0:ℝ))))).exists
   rw [window_iff hp hk hj hu] at hz
@@ -54,7 +56,7 @@ theorem final_iff (hp : 1 ≤ P) (hk : 1 ≤ K) :
     have hj : firstOddAtLeast K ≤ J := le_max_left _ _
     refine ⟨J,hj,?_⟩
     filter_upwards [hc] with z h
-    exact ⟨valid_subset hp hk hj,fun hv =>
+    exact ⟨fun hv => valid_subset hp hk hj hv,fun hv =>
       (h.2.2.not_ge (hv.2.1 ⟨c,h.1,le_max_right _ _,h.2.1,rfl⟩)).elim⟩
   rintro ⟨J,hj,h⟩
   rcases final_band hp hk hj with hv|⟨c,_,hc⟩
@@ -73,7 +75,7 @@ theorem global_test (hp : 1 ≤ P) (hk : 1 ≤ K) :
   obtain ⟨M,hm,he⟩ := hc (Icc 0 U) isCompact_Icc
   refine ⟨max M J,hj.trans (le_max_right _ _),?_⟩
   intro z _
-  refine ⟨valid_subset hp hk (hj.trans (le_max_right _ _)),?_⟩
+  refine ⟨fun hv => valid_subset hp hk (hj.trans (le_max_right M J)) hv,?_⟩
   intro hv
   rcases le_total z U with hz|hz
   · exact (he z ⟨hv.1,hz⟩).mpr (window_anti hp hk hm (le_max_left _ _) hv)

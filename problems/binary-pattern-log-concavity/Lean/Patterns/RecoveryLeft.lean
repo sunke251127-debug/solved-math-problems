@@ -35,7 +35,8 @@ theorem total_cases (c : Center) : total c = 2*c.k ∨ total c = 2*c.k+1 := by
 theorem row_one (h : rowShift c = 1) :
     degreeShift c = 0 ∧ boundary c = 1 ∧ total c = 2*c.k+1 := by
   cases hb : c.base <;> cases hs : c.start <;>
-    simp [rowShift,degreeShift,boundary,total,hb,hs] at h ⊢ <;> omega
+    simp [rowShift,degreeShift,boundary,total,hb,hs] at h ⊢
+  omega
 
 theorem left_one (hk : 2 ≤ c.k) (hv : v ≤ 1) (h : rowShift c = 1) :
     Space.left c 0 v = if v=0 then c.k-2 else line c.k+(c.k-1) := by

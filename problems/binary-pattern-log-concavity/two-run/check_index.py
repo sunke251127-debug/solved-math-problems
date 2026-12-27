@@ -211,6 +211,7 @@ def check_axis_guides(base):
         base / "Lean" / "Recovery",
         base / "Lean" / "Permanent",
         base / "Lean" / "Champion",
+        base / "Lean" / "ThreeBit",
         base / "Lean" / "ScoreBands",
         base / "Lean" / "FiniteAxis",
         base / "Lean" / "LowScores",
@@ -442,6 +443,40 @@ def check_permanent_table(base):
     check_line_guides(lean, table)
 
 
+def check_three_bit_ties(lean):
+    """Recover the exact cleared differences directly from the two patterns."""
+    def product(*factors):
+        result = {0: 1}
+        for factor in factors:
+            out = {}
+            for i, a in result.items():
+                for j, b in factor.items():
+                    out[i+j] = out.get(i+j, 0) + a*b
+            result = out
+        return result
+
+    expected = []
+    for k, n in ((3, 9), (5, 11)):
+        first = literal_rows("10", "100", n+1)
+        if first != literal_rows("10", "110", n+1):
+            raise ValueError(f"Different three-bit splits at length {n+1}")
+        left, mid, right = (first[n, i] for i in (k-1, k, k+1))
+        a, b, c = (first[n+1, i] for i in (k-1, k, k+1))
+        pos = product(a, c, mid, mid)
+        neg = product(left, right, b, b)
+        if max(pos) != max(neg) or pos[max(pos)] != neg[max(neg)]:
+            raise ValueError(f"Missing slope tie at {(k, n)}")
+        coeff = [pos.get(i, 0)-neg.get(i, 0) for i in range(max(pos))]
+        if min(coeff) < 0 or not any(coeff):
+            raise ValueError(f"Failed three-bit comparison at {(k, n)}")
+        expected.append(f"| ${k}$ | ${n},{n+1}$ | \x60{', '.join(map(str, coeff))}\x60 |")
+    for guide in (lean / "ThreeBit.md", lean / "ThreeBit.zh-CN.md"):
+        rows = [s for s in guide.read_text(encoding="utf-8").splitlines() if re.match(r"\| \$\d+\$ \|", s)]
+        if rows != expected:
+            raise ValueError(f"Check the two three-bit comparisons in {guide.name}")
+    print("Two three-bit slope ties and their cleared coefficients checked for both splits.")
+
+
 def main():
     base = Path(__file__).resolve().parents[1]
     repo = base.parents[1]
@@ -457,6 +492,7 @@ def main():
     check_fifth_table(base)
     check_slope_table(base)
     check_permanent_table(base)
+    check_three_bit_ties(lean)
     check_axis_guides(base)
     lean_guides = set(lean.glob("*.md"))
     pages = {index, *lean_guides, *registers, repo / "README.md", repo / "README.zh-CN.md",

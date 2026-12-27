@@ -42,8 +42,8 @@ theorem Strip.compare_iff (h : Strip c m v) (hp : 1 ≤ P) (hk : 1 ≤ K) (hc : 
     exact iff_of_true rfl ((permanent hp).mp (h.wins hp hk hc ht).frequently).2
   · rw [if_neg (not_lt.mpr ht.ge),if_pos ht]
   rw [if_neg (not_lt.mpr ht.le),if_neg ht.ne']
-  exact ⟨fun he => by cases he,fun he =>
-    (ht.not_ge (h.needed hp ((permanent hp).mpr ⟨hc,he⟩))).elim⟩
+  exact iff_of_false (by decide) fun he =>
+    ht.not_ge (h.needed hp ((permanent hp).mpr ⟨hc,he⟩))
 
 def probe (P K : ℕ) (c : Center) (i : ℕ) : Bool :=
   if 2*(i/2)+3 ≤ c.k+rowShift c ∧ 2 ≤ c.p-4+i%2 then compareAt P K c (i/2) (i%2)

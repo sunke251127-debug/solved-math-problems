@@ -20,6 +20,7 @@
 | Which score bands recover? | [Six exceptions and the exact rule](Recovery.md) | [六组例外与充要条件](Recovery.zh-CN.md) |
 | Which fixed centers fail at arbitrarily large weights? | [Exact list and sharp bounds](Permanent.md) | [完整名单与最优上界](Permanent.zh-CN.md) |
 | Which permanent center crosses first and which center wins eventually? | [Six cases and two switches](Champion.md) | [六组例外与两次切换](Champion.zh-CN.md) |
+| Which length wins eventually when $P=1$? | [Three-bit patterns](ThreeBit.md) | [三位模式的最优串长](ThreeBit.zh-CN.md) |
 | How does the integer search work? | [The two remainders and sign tests](Space.md) | [两种余长与符号判定](Space.zh-CN.md) |
 | Which lengths attain the infimum at a given weight? | [All minimizers in a score band](IntegerSearch.md) | [任意权重下的最优串长](IntegerSearch.zh-CN.md) |
 | Can a short word prevent infinite switching? | [Finite contacts and moving lengths](CriticalOrder.md) | [有限取等与无穷切换](CriticalOrder.zh-CN.md) |
@@ -132,6 +133,7 @@ Run `lake build` in this directory. A Lean file with `import Patterns` can use a
 | [Exact recovery rule](Recovery.md#rule) for every bounded score band | [`Patterns.Weighted.Recovery.positive_strip`](Patterns/RecoveryBracket.lean) · [`Patterns.Weighted.Recovery.zero_strip`](Patterns/RecoveryZero.lean) · [`Patterns.Weighted.Recovery.recovery_iff`](Patterns/RecoveryClassification.lean) · [`Patterns.Weighted.Recovery.closed_form`](Patterns/RecoveryDecision.lean) |
 | [Every permanent failure](Permanent.md#list) when $j\le P$, including all splits | [`Patterns.Weighted.Permanent.frequent_iff`](Patterns/PermanentClassification.lean) · [`Patterns.Weighted.Permanent.crossing_iff`](Patterns/PermanentClassification.lean) · [`Patterns.Weighted.Permanent.sharp`](Patterns/PermanentSharp.lean) |
 | [First contact on the list](Champion.md#first) and the [ultimate minimum for all scores in a fixed band](Champion.md#last) | [`Patterns.Weighted.Champion.Root.reduce`](Patterns/ChampionFirst.lean) · [`Patterns.Weighted.Champion.minimum_iff`](Patterns/ChampionMinimum.lean) · [`Patterns.Weighted.Champion.winners`](Patterns/ChampionBand.lean) · [`Patterns.Weighted.Champion.formula`](Patterns/ChampionBand.lean) |
+| [Eventual minimizers at $P=1$](ThreeBit.md#formula), [two slope ties](ThreeBit.md#ties) and sharpness of the high-score constant | [`Patterns.Weighted.ThreeBit.winners`](Patterns/ThreeBitBand.lean) · [`Patterns.Weighted.ThreeBit.resolve`](Patterns/ThreeBitTies.lean) · [`Patterns.Weighted.ThreeBit.sharp`](Patterns/ThreeBitSharp.lean) |
 | [The remaining obstruction at unrestricted scores](Recovery.md#tail) and the conditional transfer | [`Patterns.Weighted.Recovery.strict_tail_iff`](Patterns/RecoveryEscape.lean) · [`Patterns.Weighted.Recovery.valid_of_estimate`](Patterns/RecoveryTransfer.lean) |
 
 <a name="unbounded-scores"></a>
@@ -256,6 +258,7 @@ These are conditional deductions. The [binary pattern analysis](../two-run/criti
 | For $J\ge j$ the score band recovers exactly when $j\le P$ and [six pairs are excluded](Recovery.md). These conditions are necessary at unrestricted scores too. | The [transfer to all scores](Recovery.md#tail) assumes the [high-score estimate](../two-run/global-tail.md). The [final minimizing formula](../two-run/critical-function/03-last.md) uses additional integer comparisons. |
 | For $j\le P$ all [fixed permanent failures](Permanent.md) have $k\le14$ and $n\le30$. Both bounds are sharp. | The onset for a fixed score band may depend on its upper limit. [Uniformity for unbounded scores](Permanent.md#tail) uses a separate estimate. |
 | In the six exceptional cases [the first permanent contact and the eventual winners in any fixed band](Champion.md) are explicit. | Identifying the global endpoint requires comparisons with all centers outside the list. Removing the score limit in the final minimum uses [an additional assumption](Champion.md#last). |
+| When $P=1$ and $K\ge2$, [the same score and length](ThreeBit.md) eventually win for each fixed $J\ge j$. | [`Patterns.Weighted.ThreeBit.all_iff`](Patterns/ThreeBitAll.lean) gives the exact condition at unbounded scores. The upper bound $2/3$ is a separate [analytic result](../two-run/global-tail.md). |
 | [The two candidates](../two-run/envelope-exact.md) give the finite-word infimum for $z\le1$ and the infimum of the column limits for every $z\ge0$. | [Uniformity in the target, the two switches and first ties at large cutoffs](../two-run/envelope.md) use analysis and rational certificates. |
 | [`Patterns.Density.wordProfile_iff`](Patterns/DensitySharp.lean) proves the length-16 boundary for the limiting profile. | [Which finite length minimizes the gap and why length 57 has the lowest critical weight](../two-run/density.md) |
 | [`Patterns.Hermite.all_iff`](Patterns/HermiteSharp.lean) and [`Patterns.Hermite.equality_iff`](Patterns/HermiteSharp.lean) give the two sharp step-three inequalities. | [How the Hermite thresholds determine the first tie for finite words](../two-run/hermite.md) |
@@ -308,6 +311,7 @@ For the [eventual theorem](../two-run/envelope-eventual.md), the starting length
 | Six exceptions, neighboring parameters, a large score band and conditional transfer | [RecoveryTest](RecoveryTest.lean) |
 | A score-fourteen witness, changes of orientation and simultaneous failure sets | [PermanentTest](PermanentTest.lean) |
 | Two rational ties, truncation of the list and the final minimizing length | [ChampionTest](ChampionTest.lean) |
+| Odd scores 3, 5, 7 and 101, both slope ties and the conditional transfer | [ThreeBitTest](ThreeBitTest.lean) |
 | Even starting score, unbounded cap and two signs at a critical root | [ScoreBandsTest](ScoreBandsTest.lean) |
 | The density cutoff, an interior minimum and finite-column reduction | [BulkTest](BulkTest.lean) |
 | Integer switches, rounding errors, global hypotheses and the score-689 example | [TurningTest](TurningTest.lean) |
@@ -351,7 +355,7 @@ lake build
 
 * `python3 check_axioms.py --list-only` checks the two name lists without compiling Lean.
 * `python3 check_axioms.py` runs the full audit after the build.
-* `python3 check_axioms.py --batch` shares work across declarations for quick local feedback. It still compares each output line with the same expected list.
+* `python3 check_axioms.py --batch` shares the dependency traversal across declarations. CI checks this faster collector against the complete profile list before running Lean’s original commands for every declaration.
 * `python3 check_axioms.py --jobs 3` runs the same requests in three Lean processes, as in CI. It checks the full source order before splitting and compares every output line in each group. Use the single process on machines with less memory.
 * `python3 check_axioms.py path/to/axioms.txt` verifies saved output from `lake env lean Audit.lean`.
 

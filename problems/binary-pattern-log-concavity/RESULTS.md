@@ -87,6 +87,8 @@ $$
 
 对每个固定的 $J\ge j$，在 $K\le k\le J$ 的**全部**正支撑中心上，[`Patterns.Weighted.Champion.formula`](Lean/Patterns/ChampionBand.lean) 和 [`Patterns.Weighted.Champion.winners`](Lean/Patterns/ChampionBand.lean) 给出最终的直线和所有最优中心。均为方向 III、$p=P,\ n=2k+P-3$。$P=5$ 时 $k=\min(J,7)$，其余取 $k=K$。去掉得分上界所需的[附加假设](Lean/Patterns/ChampionGlobal.lean)只要求某个统一权重后 $k>14$ 时 $G\ge D$。
 
+**[最短额外模式为三位](Lean/ThreeBit.zh-CN.md)。** 取 $P=1,K\ge2$ 及任意固定 $J\ge j$。[`Patterns.Weighted.ThreeBit.winners`](Lean/Patterns/ThreeBitBand.lean) 证明，在 $K\le k\le J$ 内，最终恰由方向 IV、$p=1,k=j$ 的两个拆分取得最小值。随 $j=3,5$ 或 $j\ge7$，串长依次为 $10,12$ 或 $(3j+7)/2$。[`Patterns.Weighted.ThreeBit.resolve`](Lean/Patterns/ThreeBitTies.lean) 在每个正权重下都能区分两组斜率并列的串长。[`Patterns.Weighted.ThreeBit.sharp`](Lean/Patterns/ThreeBitSharp.lean) 构造了得分和权重同时趋于无穷、$-G/z$ 从上方趋于 $2/3$ 的序列。上界方向仍用[外部解析估计](two-run/global-tail.md)，与[取消得分上界所需的条件](Lean/ThreeBit.zh-CN.md#all)分开列出。
+
 **[怎样推广到无界得分？](Lean/Recovery.zh-CN.md#tail)** 起效权重仍可依赖 $J$。由 [`Patterns.Weighted.Recovery.strict_tail_iff`](Lean/Patterns/RecoveryEscape.lean)，若上述判据成立，只需且必须排除 $z,k$ 同时趋于无穷且 $G\le D$ 的序列。[`Patterns.Weighted.Recovery.valid_of_estimate`](Lean/Patterns/RecoveryTransfer.lean) 以[独立高分估计](two-run/global-tail.md)为假设得到全得分的最终恢复判据。
 
 **[精确斜率与渐近线](Lean/Slope.zh-CN.md#rate)。** 令 $R=4/((j+2)P^2)$。对任意 $0\le x\le y$，[`Patterns.Weighted.Slope.optimal`](Lean/Patterns/SlopeOptimal.lean) 给出最优上界 $D(x)-D(y)\le R(y-x)$，且 $D(z)+Rz$ [非减趋于](Lean/Patterns/SlopeAsymptote.lean) $Q_j+(j-1)(j+3)/(3(j+2))$。[`Patterns.Weighted.Slope.classify`](Lean/Patterns/SlopeParallel.lean) 因而能判定所有始终有支撑、间隙为 $a-bz$ 且 $b\ge R$ 的中心是否唯一一次穿过参照。

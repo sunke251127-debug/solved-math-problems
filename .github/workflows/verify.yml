@@ -68,13 +68,14 @@ jobs:
         run: |
           lake build Patterns.RecoveryExclusion Patterns.RecoveryCeiling \
             Patterns.PermanentCut Patterns.PermanentSigns \
-            Patterns.ChampionIntercept Patterns.ChampionActive
+            Patterns.ChampionIntercept Patterns.ChampionActive \
+            Patterns.ThreeBitMargin
 
       - name: Check the independent reductions for all weights and the final ray
         run: |
           lake build Patterns.UniformCount Patterns.RayGlobal Patterns.SlopeExceptions \
             Patterns.RatioDichotomy Patterns.SpaceDecision Patterns.RecoveryTransfer \
-            Patterns.PermanentSharp Patterns.ChampionGlobal
+            Patterns.PermanentSharp Patterns.ChampionGlobal Patterns.ThreeBitAll
 
       - name: Check the density bounds and the minimizing lengths
         run: lake build Patterns.PeakWindow
@@ -97,6 +98,9 @@ jobs:
             echo "Checking $test"
             lake env lean "$test"
           done
+
+      - name: Check the shared axiom collector against the reviewed profiles
+        run: python3 check_axioms.py --batch
 
       - name: Check the exact axiom dependencies
         run: |

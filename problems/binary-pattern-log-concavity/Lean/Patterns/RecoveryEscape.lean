@@ -50,7 +50,9 @@ theorem strict_tail_iff (hp : 1 ≤ P) (hk : 1 ≤ K) :
   rintro ⟨hg,hn⟩
   by_contra hh
   have hf : ∃ᶠ z : ℝ in atTop, ¬(∀ c : Center, c.fits P K → 0 < c.row z c.k →
-      reference P K z < c.gap z) := by simpa [Frequently,StrictTail] using hh
+      reference P K z < c.gap z) := by
+    rw [Filter.Frequently]
+    exact fun hv => hh (hv.mono fun _ hu => not_not.mp hu)
   have he (i : ℕ) : ∃ (z : ℝ) (c : Center), (i:ℝ) ≤ z ∧ c.fits P K ∧ 0 < c.row z c.k ∧
       c.gap z ≤ reference P K z := by
     obtain ⟨z,hz,hi⟩ := (hf.and_eventually (eventually_ge_atTop (i:ℝ))).exists

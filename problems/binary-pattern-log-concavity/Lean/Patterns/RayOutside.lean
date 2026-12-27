@@ -50,7 +50,7 @@ theorem on_failure (hp : 1 ≤ P) (hk : 1 ≤ K) (hj : firstOddAtLeast K ≤ J)
     fun m n => ⟨max m n,interior_mono (hm (le_max_left _ _)),
       interior_mono (hm (le_max_right _ _))⟩
   obtain ⟨n,hn⟩ := hs.elim_directed_cover _ (fun _ => isOpen_interior) he hd
-  exact ⟨n,fun _ hz => interior_subset (hn hz)⟩
+  exact ⟨n,fun z hz => show z ∈ A n from interior_subset (hn hz)⟩
 
 theorem beyond (hp : 1 ≤ P) (hk : 1 ≤ K) (hj : firstOddAtLeast K ≤ J)
     (ht : 0 < t) (hr : firstCoeff P (firstOddAtLeast K) t = 0)

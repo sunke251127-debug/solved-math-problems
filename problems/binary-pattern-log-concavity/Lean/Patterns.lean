@@ -53,6 +53,7 @@ import Patterns.SpaceDecision
 import Patterns.RecoveryTransfer
 import Patterns.PermanentSharp
 import Patterns.ChampionGlobal
+import Patterns.ThreeBitAll
 import Patterns.CriticalOrderCounts
 import Patterns.CriticalOrderLocal
 import Patterns.FiniteAxisFifteen
