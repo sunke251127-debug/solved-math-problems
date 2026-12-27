@@ -215,6 +215,7 @@ $$
 
 这证明 $R\ll_k 1+z/p^2$。对 $k\to\infty$ 可取子列。若 $z\log^2 k/k^2\to\infty$，直接代入 (3)，得到 $(k+1)R/z\to0$。若这个比有界而 $p\to\infty$，由[全支撑鞍点估计](envelope-saddle.md) (1) 得 $G>0$。若 $p\ge2$ 固定，[单长度临界定理](activity.md)在目标 0、截断 $k$ 时给出某个 $c_p>0$，$z\le c_p k^2/\log^2 k$ 时 $G>0$。其余 $z$ 由 (3) 得 $(k+1)R/z\ll_p \log^2 k/\sqrt k+1/k\to0$。合并即为 (1) 的第一行。
 
+<a name="hermite-rate"></a>
 ## 5. 三位模式的有界余量
 
 设 $p=1$，沿用[三位临界证明](hermite.md)的变量
@@ -243,6 +244,24 @@ $$
 这里用了 $(h-1)(h-2)\ge0$。当 $\epsilon=0,\ h=1,2$，令 $a\downarrow0$ 可在极限中取等。对于 (2)，直接取 $j=2i+1,\ s=j+1$。三列中最高次项的系数按顺序为
 $\binom{n-i}{s-1},(i+1)\binom{n-i-1}{s},\binom{n-i-1}{s+1}$。令 $w=n-i-1-s$，则归一化的负斜率为
 $4w(1+w/(s+1))/((w+1)(w+2))$。取 $w=2$ 即得 (2)。
+
+**式 (11) 在两类方向上的锐界。** 保留边界修正的一次项可以得到更小的常数。设 $m=2h+1+\epsilon$，$h\ge1$。上面用于分母的估计可加强为
+
+$$
+ B_m\ge\frac{a}{h!}\left(1+\frac{2\epsilon}{h+1}\right).
+$$
+
+归一化损失严格小于下列右极限。严格性来自 $B_m/a$ 的正二次项。
+
+$$
+\lim_{a\downarrow0}4a^2\frac{B_{m-3}B_{m+3}-B_m^2}{B_m^2}
+=\begin{cases}
+4h/((h+1)(h+2)),&\epsilon=0,\\
+4h(h+1)/((h+2)(h+3)^2),&\epsilon=1.
+\end{cases}
+$$
+
+在方向 III、IV，上确界为 $2/3$，只对应 $m=3,5$，其余指标至多 $3/5$。在方向 I、II，上确界是 $40/147$，只对应 $m=10$，其余指标至多 $15/56$。上述结论只涉及 (11) 的极限函数。[Lean 推导](../Lean/HermiteRate.zh-CN.md#proof)还给出指标可变时[趋于上确界的充要条件](../Lean/Patterns/HermiteRateSequences.lean)。
 
 ## 6. 三位模式的增长余量
 

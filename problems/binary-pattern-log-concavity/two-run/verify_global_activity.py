@@ -178,6 +178,38 @@ def check_slopes():
     print("101 finite witnesses above 2/3 and 101 exact corrections at infinity.")
 
 
+def check_hermite_rates():
+    """Extract the removable values from the recurrence, before simplifying."""
+    # Only degrees zero and one are needed in each E_m.
+    rows = [(F(1), F(0))]
+    for m in range(1, 208):
+        c, d = rows[m-2] if m >= 2 else (F(0), F(0))
+        rows.append((2*c/m, (rows[m-1][0]+2*d)/m))
+    for e, best, indices, runner, second in (
+        (0, F(2, 3), [3, 5], F(3, 5), [7]),
+        (1, F(40, 147), [10], F(15, 56), [12]),
+    ):
+        plain = [(F(0), F(0))] + rows
+        values = ([(c, d+2*rows[i][0]) for i, (c, d) in enumerate(plain[:-1])]
+                  if e else rows)
+        peaks = {}
+        for m in range(3, 205):
+            c, d = values[m]
+            det = c*c-values[m-3][0]*values[m+3][0]
+            if c:
+                assert det > 0
+                continue
+            assert d > 0 > det and (m-e) % 2 == 1
+            h = (m-e-1)//2
+            predicted = (F(4*h*(h+1), (h+2)*(h+3)**2) if e
+                         else F(4*h, (h+1)*(h+2)))
+            assert -4*det/d**2 == predicted
+            peaks.setdefault(predicted, []).append(m)
+        assert sorted(peaks, reverse=True)[:2] == [best, runner]
+        assert peaks[best] == indices and peaks[runner] == second
+    print("404 Hermite parity and rate checks from the two-term recurrence.")
+
+
 def check_candidates():
     tests = 0
     for j in range(3, 30, 2):
@@ -205,4 +237,5 @@ if __name__ == "__main__":
     check_parts()
     check_transfers()
     check_slopes()
+    check_hermite_rates()
     check_candidates()

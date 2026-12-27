@@ -76,7 +76,7 @@ jobs:
           lake build Patterns.UniformCount Patterns.RayGlobal Patterns.SlopeExceptions \
             Patterns.RatioDichotomy Patterns.SpaceDecision Patterns.RecoveryTransfer \
             Patterns.PermanentSharp Patterns.ChampionGlobal Patterns.ThreeBitAll \
-            Patterns.CoverAll
+            Patterns.CoverAll Patterns.HermiteRateSequences
 
       - name: Check the density bounds and the minimizing lengths
         run: lake build Patterns.PeakWindow

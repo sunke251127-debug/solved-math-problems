@@ -34,7 +34,7 @@ theorem le_reference (hp : 1 ≤ P) (hk : 1 ≤ K) (hj : firstOddAtLeast K ≤ J
 theorem Reduces.value (h : Reduces P K J z) (hp : 1 ≤ P) (hk : 1 ≤ K)
     (hj : firstOddAtLeast K ≤ J) (hz : 0 ≤ z) :
     sInf (values P K z) = minimum P K J z :=
-  (h.glb.mp (glb hp hk hj hz)).csInf_eq (values_nonempty hp hk hz)
+  (h.glb.mp (Cover.glb hp hk hj hz)).csInf_eq (values_nonempty hp hk hz)
 
 theorem column (hp : 1 ≤ P) (hk : 1 ≤ K) (hj : firstOddAtLeast K ≤ J)
     (ht : 0 < t) (ha : a < minimum P K J t) (hc : c.fits P K) (hi : c.k ≤ J) :

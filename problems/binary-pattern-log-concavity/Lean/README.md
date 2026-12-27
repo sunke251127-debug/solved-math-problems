@@ -22,6 +22,7 @@
 | Which fixed centers fail at arbitrarily large weights? | [Exact list and sharp bounds](Permanent.md) | [完整名单与最优上界](Permanent.zh-CN.md) |
 | Which permanent center crosses first and which center wins eventually? | [Six cases and two switches](Champion.md) | [六组例外与两次切换](Champion.zh-CN.md) |
 | Which length wins eventually when $P=1$? | [Three-bit patterns](ThreeBit.md) | [三位模式的最优串长](ThreeBit.zh-CN.md) |
+| How does a boundary term affect the normalized Hermite loss? | [Two sharp constants](HermiteRate.md) | [两个锐常数](HermiteRate.zh-CN.md) |
 | How does the integer search work? | [The two remainders and sign tests](Space.md) | [两种余长与符号判定](Space.zh-CN.md) |
 | Which lengths attain the infimum at a given weight? | [All minimizers in a score band](IntegerSearch.md) | [任意权重下的最优串长](IntegerSearch.zh-CN.md) |
 | Can a short word prevent infinite switching? | [Finite contacts and moving lengths](CriticalOrder.md) | [有限取等与无穷切换](CriticalOrder.zh-CN.md) |
@@ -135,6 +136,7 @@ Run `lake build` in this directory. A Lean file with `import Patterns` can use a
 | [Every permanent failure](Permanent.md#list) when $j\le P$, including all splits | [`Patterns.Weighted.Permanent.frequent_iff`](Patterns/PermanentClassification.lean) · [`Patterns.Weighted.Permanent.crossing_iff`](Patterns/PermanentClassification.lean) · [`Patterns.Weighted.Permanent.sharp`](Patterns/PermanentSharp.lean) |
 | [First contact on the list](Champion.md#first) and the [ultimate minimum for all scores in a fixed band](Champion.md#last) | [`Patterns.Weighted.Champion.Root.reduce`](Patterns/ChampionFirst.lean) · [`Patterns.Weighted.Champion.minimum_iff`](Patterns/ChampionMinimum.lean) · [`Patterns.Weighted.Champion.winners`](Patterns/ChampionBand.lean) · [`Patterns.Weighted.Champion.formula`](Patterns/ChampionBand.lean) |
 | [Eventual minimizers at $P=1$](ThreeBit.md#formula), [two slope ties](ThreeBit.md#ties) and sharpness of the high-score constant | [`Patterns.Weighted.ThreeBit.winners`](Patterns/ThreeBitBand.lean) · [`Patterns.Weighted.ThreeBit.resolve`](Patterns/ThreeBitTies.lean) · [`Patterns.Weighted.ThreeBit.sharp`](Patterns/ThreeBitSharp.lean) |
+| [Sharp three-step losses](HermiteRate.md#peaks) of $2/3$ and $40/147$ in the Hermite limit | [`Patterns.Weighted.HermiteRate.sharp`](Patterns/HermiteRateSharp.lean) · [`Patterns.Weighted.HermiteRate.optimal_iff`](Patterns/HermiteRateSequences.lean) |
 | [One list and one column](Cover.md#column) over all weights, with [right-hand convergence](Cover.md#root) of any sequence of long winners | [`Patterns.Weighted.Cover.band_continuous`](Patterns/CoverContinuous.lean) · [`Patterns.Weighted.Cover.band_entries`](Patterns/CoverColumn.lean) · [`Patterns.Weighted.Cover.long_winners`](Patterns/CoverSequences.lean) |
 | [The remaining obstruction at unrestricted scores](Recovery.md#tail) and the conditional transfer | [`Patterns.Weighted.Recovery.strict_tail_iff`](Patterns/RecoveryEscape.lean) · [`Patterns.Weighted.Recovery.valid_of_estimate`](Patterns/RecoveryTransfer.lean) |
 
@@ -265,6 +267,7 @@ These are conditional deductions. The [binary pattern analysis](../two-run/criti
 | [The two candidates](../two-run/envelope-exact.md) give the finite-word infimum for $z\le1$ and the infimum of the column limits for every $z\ge0$. | [Uniformity in the target, the two switches and first ties at large cutoffs](../two-run/envelope.md) use analysis and rational certificates. |
 | [`Patterns.Density.wordProfile_iff`](Patterns/DensitySharp.lean) proves the length-16 boundary for the limiting profile. | [Which finite length minimizes the gap and why length 57 has the lowest critical weight](../two-run/density.md) |
 | [`Patterns.Hermite.all_iff`](Patterns/HermiteSharp.lean) and [`Patterns.Hermite.equality_iff`](Patterns/HermiteSharp.lean) give the two sharp step-three inequalities. | [How the Hermite thresholds determine the first tie for finite words](../two-run/hermite.md) |
+| [Normalized Hermite losses](HermiteRate.md) at all positive parameters, even along a sequence of varying indices | The finite-word passage and the growing-excess regime are treated separately in [the high-score proof](../two-run/global-tail.md#hermite-rate). |
 | [`Patterns.Nested.Chain.triple_value`](Patterns/NestedEval.lean) checks the finite values for the nested triples. | [The global comparison over all lengths and scores](../two-run/triple-sharp.md) |
 
 The [results index](../RESULTS.md) distinguishes the finite inequalities, exact examples and limiting statements for the other families.
@@ -289,6 +292,7 @@ For the [eventual theorem](../two-run/envelope-eventual.md), the starting length
 | First column and ranges of parameters | [FirstTest](FirstTest.lean) · [WindowTest](WindowTest.lean) · [OpenTest](OpenTest.lean) |
 | Zero, balanced and arbitrary positive weights | [AvoidTest](AvoidTest.lean) · [ResTest](ResTest.lean) · [WideTest](WideTest.lean) |
 | Length profiles and Hermite inequalities | [DensityTest](DensityTest.lean) · [HermiteTest](HermiteTest.lean) |
+| Sharp Hermite loss, two runner-up values and both sequence criteria | [HermiteRateTest](HermiteRateTest.lean) |
 | Nested patterns, shifts in length and score | [NestedTest](NestedTest.lean) · [DimerTest](DimerTest.lean) |
 | [Full-support backward ratios](../two-run/johnson.md) via the local inequality and a finite proof of conditional monotonicity, including the sharp Poisson example | [JohnsonTest](JohnsonTest.lean) |
 | Literal support, a derivative at a corner, a singleton, a ray and integer certificates through $P=500$ | [AxisTest](AxisTest.lean) |

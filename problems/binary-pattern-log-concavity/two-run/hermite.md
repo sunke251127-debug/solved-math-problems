@@ -65,6 +65,8 @@ $L_0=62/125,\ L_1=61/160$，且 $3/8<L_\epsilon<a_\epsilon$。
 
 [Lean 主定理](../Lean/Patterns/HermiteSharp.lean)中的 `all_iff`、`equality_iff` 和 `strict_other` 分别给出充要条件、唯一取等指标和去掉该指标后的较低界。[阈值模块](../Lean/Patterns/HermiteThreshold.lean)证明正根唯一且导数为正。下述解析推导中的有限串极限与鞍点估计另行证明。
 
+若关心的是失效后归一化损失能有多大，则[另一个锐界](../Lean/HermiteRate.zh-CN.md#peaks)由不同的余量决定。无边界修正时为 $m=3,5$，有边界修正时为 $m=10$。
+
 **对两个下标作平衡。** 约定 $E_{-1}=0$。利用 $E_i'=E_{i-1}$，对 $1\le i\le j$ 有
 $$
  (E_i E_j-E_{i-1} E_{j+1})'= E_i E_{j-1}-E_{i-2} E_{j+1}.

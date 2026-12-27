@@ -93,6 +93,7 @@ import Patterns.ResAvoid
 import Patterns.WideSigns
 import Patterns.DensitySharp
 import Patterns.HermiteSharp
+import Patterns.HermiteRateSequences
 import Patterns.EnvelopeSwitch
 import Patterns.EnvelopeUnit
 import Patterns.LowThird

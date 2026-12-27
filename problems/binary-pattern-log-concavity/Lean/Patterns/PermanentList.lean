@@ -39,13 +39,13 @@ theorem Listed.scores (h : Listed P K c) : 4 ≤ c.k ∧ c.k < 15 := by
   refine ⟨hl.trans h.retained,?_⟩
   have he := h.score
   unfold marked at he
-  split_ifs at he <;> simp only [decide_eq_true_eq,Bool.false_eq_true] at he <;> omega
+  split_ifs at he <;> simp only [decide_eq_true_eq] at he <;> omega
 
 theorem Listed.strip (h : Listed P K c) : Space.Strip c 0 1 := by
   have hp := (bounds h.parameters).1.trans h.width.ge
   have hk := h.scores.1
   refine ⟨hp,by omega,le_rfl,by omega,?_⟩
-  rw [h.length,← size_eq,total,h.width,mul_zero,add_zero]
+  rw [h.length,← size_eq,total,← h.width,mul_zero,add_zero]
   omega
 
 theorem Listed.fast (h : Listed P K c) :
