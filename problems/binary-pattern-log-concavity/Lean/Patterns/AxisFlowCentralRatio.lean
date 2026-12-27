@@ -36,7 +36,8 @@ theorem shared_radius (hp : 55 ≤ p) (hs : 277 ≤ S)
   · have he : timeScale p q+1/(p:ℝ)/2=L/p := by
       rw [timeScale_eq hp' ht]
       have := sub_pos.mpr ht
-      field_simp <;> linarith only [hw]
+      field_simp
+      linarith only [hw]
     have he' := congrArg (fun x : ℝ => p*x) he
     dsimp only at he'
     rw [mul_add,← mul_div_assoc,mul_div_cancel₀ _ hp₀.ne',mul_div_cancel₀ _ hp₀.ne'] at he'

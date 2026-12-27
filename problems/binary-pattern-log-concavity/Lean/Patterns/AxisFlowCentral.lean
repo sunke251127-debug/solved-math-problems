@@ -44,7 +44,8 @@ theorem Central.paid (h : Central p n r s) : Compensated p n s := by
     _ = 12*(3*r+4)*p := (Nat.mul_assoc _ _ _).symm
     _ ≤ (s-1)*37*p := Nat.mul_le_mul_right _ (by omega)
     _ = (s-1)*(37*p) := Nat.mul_assoc _ _ _
-    _ ≤ _ := Nat.mul_le_mul_left _ ht
+    _ ≤ (s-1)*((p-1)*(p-3)) := Nat.mul_le_mul_left _ ht
+    _ = (s-1)*(p-1)*(p-3) := (Nat.mul_assoc _ _ _).symm
 
 theorem Central.odd (h : Central p n r s) (m : Model Z) (ho : r%2=1) :
     tier m p n (r-1) 0 s*tier m p n (r+1) 0 s ≤
