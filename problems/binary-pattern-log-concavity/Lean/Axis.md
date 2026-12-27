@@ -408,6 +408,25 @@ $$
 $$
 Here the [shorter prefix](Patterns/AxisFlowRapid.lean) through $\lfloor p/5\rfloor$ leaves at least $24$ steps of growth. Restoring weights leaves a factor of $z$.
 
+<a name="short-words"></a>
+
+## Short words at large weights
+
+Write $N=n-\epsilon$ for the available length after the orientation offset. Take $p\ge55$, $k\ge278$, $4N\le3(k+1)p$, $z\ge0$. For the original counts $b_i$ in **every orientation**, [`Patterns.Weighted.AxisFlow.short_product`](Patterns/AxisFlowShortProduct.lean) gives
+$$
+ 10(kp)^2 b_{k-1} b_{k+1}
+ \le \left(1740(kp)^2+19z\right)b_k^2 .
+$$
+This is a pointwise inequality in the weight, including zero. No positivity of $b_k$ is required.
+
+**How the constants arise.** After choosing the two boundary terms, [`Patterns.Weighted.AxisFlow.Strip.related`](Patterns/AxisFlowLowerCases.lean) covers every ordered pair of dimer counts. The [unchanged](#pieces), [leftward](#to-left) and [rightward](#to-right) moves contribute $64+25+85=174$. The two removals contribute $9/5+1/10=19/10$ times $z/(kp)^2$. Each move shifts the two indices by fixed amounts. [Summing the shifted rows](Patterns/AxisFlowPriceSum.lean) counts each image at most once per move. Finally [both boundary choices](Patterns/AxisFlowSlabRow.lean) give a square at the center.
+
+For $P\le p$, $K\le k$ with $P,K\ge1$, let $j$ be the first odd integer at least $K$. If the gap is at most the reference, [`Patterns.Weighted.AxisFlow.short_contact`](Patterns/AxisFlowShortGap.lean) implies
+$$
+ \frac{z}{P^2}<85(k+1)(j+2).
+$$
+The bound uses the **starting width** $P$. It follows by comparing with the [affine odd estimate](Patterns/AxisFlowShortOdd.lean). Shorter lengths at smaller weights and the intervening length range still need separate arguments.
+
 <a name="three"></a>
 
 ## The first cutoff and all three-bit patterns

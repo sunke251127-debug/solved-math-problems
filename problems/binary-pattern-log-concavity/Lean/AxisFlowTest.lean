@@ -167,3 +167,14 @@ example :
   exact return_dimer (p:=55) (s:=277) (q:=0) (w:=7) (t:=0) (v:=160) (k:=278) (j:=135) (i:=138)
     le_rfl le_rfl (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
     (by decide)
+
+example (hp : 55 ≤ c.p) (hk : 278 ≤ c.k) (hn : 4*usable c ≤ 3*(c.k+1)*c.p) :
+    dimerScale c.p c.k*(c.row 0 (c.k-1)*c.row 0 (c.k+1)) ≤
+    174*dimerScale c.p c.k*c.row 0 c.k^2 := by
+  simpa [pairCeiling] using short_product hp hk hn (le_rfl : (0:ℝ) ≤ 0)
+
+example {P K : ℕ} (hP : 1 ≤ P) (hc : c.fits P K)
+    (hp : 55 ≤ c.p) (hk : 278 ≤ c.k) (hn : ShortWord c) (hz : 0 ≤ z)
+    (hz' : 85*((c.k:ℝ)+1)*((firstOddAtLeast K:ℝ)+2) ≤ z/(P:ℝ)^2) :
+    reference P K z < c.gap z :=
+  short_strict hP hc hp hk hn hz hz'

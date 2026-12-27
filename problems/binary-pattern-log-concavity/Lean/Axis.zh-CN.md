@@ -408,6 +408,25 @@ $$
 $$
 这里[短前缀](Patterns/AxisFlowRapid.lean)取到 $\lfloor p/5\rfloor$，仍留下至少 $24$ 步增长。补回权重后多出一个因子 $z$。
 
+<a name="short-words"></a>
+
+## 高权重下的短串
+
+记 $N=n-\epsilon$ 为扣除方向偏移后的可用长度。取 $p\ge55$, $k\ge278$, $4N\le3(k+1)p$, $z\ge0$。对**四个方向**的原始计数 $b_i$，[`Patterns.Weighted.AxisFlow.short_product`](Patterns/AxisFlowShortProduct.lean) 给出
+$$
+ 10(kp)^2 b_{k-1} b_{k+1}
+ \le \left(1740(kp)^2+19z\right)b_k^2 .
+$$
+这是对每个权重的比较，包含零权重，无需假定 $b_k$ 为正。
+
+**常数的来源。** 固定左右两边的首边选择后，[`Patterns.Weighted.AxisFlow.Strip.related`](Patterns/AxisFlowLowerCases.lean) 覆盖每个有序双格数对。[不移动](#pieces)、[向左移动](#to-left)、[向右移动](#to-right)三种情况合计为 $64+25+85=174$。两种移除的代价合计为 $9/5+1/10=19/10$ 乘以 $z/(kp)^2$。每种移动固定改变两个指标。[对移位后的行求和](Patterns/AxisFlowPriceSum.lean)时，每种移动至多计入每个像一次。最后合并[首边的两种选择](Patterns/AxisFlowSlabRow.lean)，得到中心行的平方。
+
+当 $P\le p$, $K\le k$ 且 $P,K\ge1$ 时，记 $j$ 为首个不小于 $K$ 的奇数。若间隙不高于参照值，[`Patterns.Weighted.AxisFlow.short_contact`](Patterns/AxisFlowShortGap.lean) 给出
+$$
+ \frac{z}{P^2}<85(k+1)(j+2).
+$$
+这里用的是**起始宽度** $P$，结论来自与[奇数列的仿射估计](Patterns/AxisFlowShortOdd.lean)比较。较小权重下的短串和中间长度范围还需要单独的论证。
+
 <a name="three"></a>
 
 ## 首个截断的全部三位模式
