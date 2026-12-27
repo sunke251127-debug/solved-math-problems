@@ -20,7 +20,7 @@ Every integer size at least $H(k)$ occurs. For $k\ge3$ the four successive incre
 
 ![Two 22-hexagon patches joined by a 13-hexagon patch. The two shared sides are highlighted.](figures/chain57.svg)
 
-**The first saving occurs at $k=7$.** The two 22-cell pieces need at least three pins each. Even with the states at both seams fixed, the middle piece needs one more. Pinning seven source components suffices. The resulting 57-cell system has 208 vertices, 264 edges and 26,880 maximum independent sets. Exactly 504 of the sets have forcing number seven. The last two counts are independent finite checks. [Coordinates, maximum sets and forcing certificates](data/certificate7.json.gz) · [Lean witness](formal/Bridge57.lean)
+**The first saving occurs at $k=7$.** The two 22-cell pieces need at least three pins each. Even with the states at both seams fixed, the middle piece needs one more. Pinning seven source components suffices. The resulting 57-cell system has 208 vertices, 264 edges and 26,880 maximum independent sets. Exactly 504 of the sets have forcing number seven. [Lean checks every coefficient and the original coordinates](formal/SpecLine7.lean). [Coordinates, maximum sets and forcing certificates](data/certificate7.json.gz) · [Lean witness](formal/Bridge57.lean)
 
 ## Why the bound is sharp
 
@@ -36,13 +36,19 @@ $$
 
 The same minimum holds with the condition $|s-t|\ge d$ in place of the condition on the sum. A single construction has $s=f(G)=k$, $t=k+d$ and every cell on the outside. [Proof notes](notes/15-源汇约束与稳定性.md) · [Lean theorem](formal/Offset.lean) · [Coordinates](code/offset.py)
 
+## Which shapes attain the minimum?
+
+Up to translation, rotation and reflection, the numbers of optimal shapes for $k=1,2,3,4$ are **1, 1, 4, 8**. [Lean proves coverage and uniqueness](formal/SmallResult.lean). Among the optimal shapes, the least numbers of maximum independent sets are **2, 12, 44, 128**, attained by [1, 1, 1, 3 classes](formal/JointTables.lean).
+
+At $k=4$ two distinct optimal shapes first share a forcing polynomial, $30X^4+62X^5+34X^6+2X^7$. [This pair is unique at that size](formal/Collision.lean). The coefficient of $X^j$ counts maximum independent sets whose smallest forcing subset has size $j$. [Full table and proof guide, in Chinese](notes/17-最优形状与强迫谱的形式化.md)
+
 ## Verification
 
-- [`Hex.Honey.answer`](formal/Direct.lean) starts from finite cell sets and maximum independent sets. [`main_result`](formal/Exact.lean) and [`limit`](formal/Asymptotic.lean) give the period and limit. [Run the 156-module Lean check and fresh kernel replay](formal/README.md).
+- [`Hex.Honey.answer`](formal/Direct.lean) starts from finite cell sets and maximum independent sets. [`main_result`](formal/Exact.lean) and [`limit`](formal/Asymptotic.lean) give the period and limit. [Run the 274-module Lean check and fresh kernel replay](formal/README.md).
 - With Python 3.10+ and the standard library, `python3 code/chain.py 7 --spectrum` reconstructs the example and its histogram. [The direct vertex-level checker](code/independent.py) also verifies it without contracting matching edges.
-- [A memoized algorithm](code/frontier.py) computes the full forcing histogram from coordinates. Try `python3 code/frontier.py --chain 100` or `python3 code/frontier.py --offset 10 8`. Its [recurrence and tests](notes/16-强迫谱的状态压缩算法.md) are separate from the Lean proof.
-- The complete catalogue through $k=12$ contains 3,127,437 optimal shapes up to translation, rotation and reflection. Its completeness uses structural reductions and finite computations. [Scope and method](notes/12-最优形状的树上分类.md) · [Offline viewer, download the raw HTML](图册.html) · [Reproduction commands](RESULTS.md)
-- The subsidiary minimum number of maximum independent sets uses a separate [computer-assisted proof](notes/11-最优规模下的最大独立集最少数.md). The complete classification of sizes attaining the minimum outer layer has a [separate proof](notes/14-外层取等的全部规模.md). Neither is needed to establish $H(k)$.
+- [A memoized algorithm](code/frontier.py) computes the full forcing histogram from coordinates. Try `python3 code/frontier.py --chain 100` or `python3 code/frontier.py --offset 10 8`. [Lean verifies the recurrence](formal/FrontRecur.lean) and [checks finite certificates from coordinates](formal/SpectrumCheck.lean). The [Python and C++ comparisons](notes/16-强迫谱的状态压缩算法.md) provide additional tests.
+- The complete catalogue through $k=12$ contains 3,127,437 optimal shapes up to translation, rotation and reflection. For $5\le k\le12$ its completeness uses structural reductions and finite computations. [Scope and method](notes/12-最优形状的树上分类.md) · [Offline viewer, download the raw HTML](图册.html) · [Reproduction commands](RESULTS.md)
+- The general minimum number of maximum independent sets uses a separate [computer-assisted proof](notes/11-最优规模下的最大独立集最少数.md). The complete classification of sizes attaining the minimum outer layer has a [separate proof](notes/14-外层取等的全部规模.md). Neither is needed to establish $H(k)$.
 
 ## Background
 

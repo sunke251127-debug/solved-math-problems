@@ -2,7 +2,7 @@
 
 [中文首页](../../README.zh-CN.md) · [English](../../README.md) · [中文导读](two-run/overview.zh-CN.md) · [English guide](two-run/README.md) · [Lean 定理与测试](Lean/README.md) · [文献对照](two-run/PRIOR_ART.md)
 
-**另一项研究**　[六角系统中最大独立集的强迫数](../hexagonal-forcing/RESULTS.md)。当 $k\ge3$ 时，最小面数为 $\lceil(35k-17)/4\rceil$。[Lean 证明](../hexagonal-forcing/formal/Direct.lean)与二进制模式问题分开验证。另见[强迫谱的计算](../hexagonal-forcing/notes/16-强迫谱的状态压缩算法.md)。
+**另一项研究**　[六角系统中最大独立集的强迫数](../hexagonal-forcing/RESULTS.md)。当 $k\ge3$ 时，最小面数为 $\lceil(35k-17)/4\rceil$。[Lean 证明](../hexagonal-forcing/formal/Direct.lean)与二进制模式问题分开验证。[形状分类与强迫谱](../hexagonal-forcing/notes/17-最优形状与强迫谱的形式化.md)给出 $k=1,2,3,4$ 时的 1、1、4、8 个最优全等类及首次同谱现象，均有 Lean 证明。
 
 **第一次阅读**　[用路径图和子集复算一个串](matchings.zh-CN.md) · [English walkthrough](matchings.md) · [双向编码测试](verify_matchings.py) · [从游程求和到有限锐界](main-theorem.md#all-cutoffs)
 
