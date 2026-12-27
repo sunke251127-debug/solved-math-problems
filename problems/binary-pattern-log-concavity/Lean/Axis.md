@@ -528,6 +528,20 @@ $$
 
 At a length minimum $q_{k-1}q_{k+1}\le q_k^2$ and likewise for $v$. Multiplying by the corresponding reserves gives [`Patterns.Weighted.AxisFlow.back_bound`](Patterns/AxisFlowDilationBack.lean) and [`Patterns.Weighted.AxisFlow.ahead_bound`](Patterns/AxisFlowDilationAhead.lean). They are linear in $B=\mu_{k-1}+\mu_{k+1}-2\mu_k$, where $-zG'=(k+1-G)B$. They still contain the first and second score differences of $E_i,F_i$. A numerical slope bound requires further estimates.
 
+<a name="speed"></a>
+
+## Dividing by the two coefficients
+
+Let $L$ denote the original length and $\epsilon$ the offset. For any nonnegative weight and actual score $k\ge132$, [`Patterns.Weighted.AxisFlow.speed_counts`](Patterns/AxisFlowSpeedCount.lean) proves
+$$
+    4(L-\epsilon)\le3rp
+    \quad\Longrightarrow\quad
+    p\big(b_k(L+1)-b_k(L)\big)\ge(21/10)b_k(L+1).
+$$
+Here $L\ge1$ and $r$ is the slot count. For a single step the [two finite sums](Patterns/AxisFlowSpeedPrefix.lean) use nonnegative second differences of the count. For the free part the estimate follows by [completing a square](Patterns/AxisFlowSpeedBase.lean).
+
+Thus at $4N<3rp$ the two coefficients $p(1-q_k)-2$ and $(p-2)v_k-p$ are each [at least $1/10$](Patterns/AxisFlowSpeedSign.lean). At a positive contact with $p\ge2$, [`Patterns.Weighted.AxisFlow.slope_range`](Patterns/AxisFlowSpeedSlope.lean) bounds $-zG'$ between `lowerFall` and `upperFall`. For $P\ge55$, $K\ge278$ a third component would require a front contact with the former below $3/100$ or a back contact with the latter above $1/4$. [`Patterns.Weighted.AxisFlow.length_witness`](Patterns/AxisFlowSpeedWitness.lean) keeps the original cutoffs and both length restrictions. Neither possibility has yet been excluded by these bounds.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

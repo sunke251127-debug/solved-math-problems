@@ -311,3 +311,14 @@ example {P K : ℕ} {s : LocalAxis.Side} (h : AxisBand.Point P K s z c) (hz : 0 
     aheadFactor c z * (aheadSpeed c z * AxisBand.bend c z+bendAt c.k (aheadTerm c z)) ≤
       aheadSquare c z :=
   ⟨back_bound h hz,ahead_bound h hz⟩
+
+example (hz : 0 ≤ z) (hk : 132 ≤ c.k) (hn : 2 ≤ c.n) (h : Below c)
+    (hi : 0 < c.row z c.k) :
+    1/10 ≤ backSpeed c z ∧ 1/10 ≤ aheadSpeed c z :=
+  ⟨back_speed h hk hn hz hi,ahead_speed h hk hz hi⟩
+
+example {P K : ℕ} {s : LocalAxis.Side} (h : AxisBand.Point P K s z c)
+    (hz : 0 < z) (hp : 2 ≤ c.p) (hk : 132 ≤ c.k) (hn : Below c) :
+    lowerFall c z ≤ upperFall c z := by
+  obtain ⟨hl,hu⟩ := slope_range h hz hp hk hn
+  exact hl.trans hu

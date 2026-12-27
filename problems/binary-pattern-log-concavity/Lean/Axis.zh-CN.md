@@ -528,6 +528,20 @@ $$
 
 串长极小点满足 $q_{k-1}q_{k+1}\le q_k^2$，$v$ 也一样。乘上相应非负量，可得 [`Patterns.Weighted.AxisFlow.back_bound`](Patterns/AxisFlowDilationBack.lean) 和 [`Patterns.Weighted.AxisFlow.ahead_bound`](Patterns/AxisFlowDilationAhead.lean)。它们对 $B=\mu_{k-1}+\mu_{k+1}-2\mu_k$ 都是一次式，且 $-zG'=(k+1-G)B$。其中仍有 $E_i,F_i$ 的一阶与二阶得分差，得到具体斜率界还要估计这些项。
 
+<a name="speed"></a>
+
+## 两个斜率系数为何能除？
+
+用 $L$ 表示原始串长，$\epsilon$ 表示首边偏移。对任意非负权重和实际得分 $k\ge132$，[`Patterns.Weighted.AxisFlow.speed_counts`](Patterns/AxisFlowSpeedCount.lean) 给出
+$$
+    4(L-\epsilon)\le3rp
+    \quad\Longrightarrow\quad
+    p\big(b_k(L+1)-b_k(L)\big)\ge(21/10)b_k(L+1).
+$$
+这里 $L\ge1$，$r$ 为槽数。普通步的[两次有限求和](Patterns/AxisFlowSpeedPrefix.lean)用到计数的二阶差分非负。自由部分直接[配方](Patterns/AxisFlowSpeedBase.lean)。
+
+因此在 $4N<3rp$ 时，两个系数 $p(1-q_k)-2$、$(p-2)v_k-p$ 都[至少为 $1/10$](Patterns/AxisFlowSpeedSign.lean)。当 $p\ge2$ 时，[`Patterns.Weighted.AxisFlow.slope_range`](Patterns/AxisFlowSpeedSlope.lean) 把正权重接触点的 $-zG'$ 夹在 `lowerFall` 和 `upperFall` 之间。若 $P\ge55$、$K\ge278$ 且出现第三段，则前侧接触处的下界小于 $3/100$，或后侧接触处的上界大于 $1/4$。[`Patterns.Weighted.AxisFlow.length_witness`](Patterns/AxisFlowSpeedWitness.lean) 保留原始截断及两侧串长限制。还需分别排除这两种可能。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较
