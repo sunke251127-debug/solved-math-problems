@@ -1,4 +1,5 @@
 import Patterns.AxisBandPrevious
+import Patterns.DimerSignFinite
 
 /-!
 # Retain two terms of the three-bit middle row

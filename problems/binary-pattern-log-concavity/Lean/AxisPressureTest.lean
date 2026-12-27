@@ -1,0 +1,32 @@
+import Patterns.AxisPressureAll
+
+/-! The density tests use all scores. There is no numerical cutoff. -/
+
+open Patterns Patterns.Weighted Patterns.Weighted.Axis
+  Patterns.Weighted.AxisPressure Patterns.Weighted.LocalAxis Filter Set Topology
+
+variable {P K p : ℕ} {z D x : ℝ}
+
+example (hp : 1 ≤ P) (hz : 0 < z) (h : z ∈ valid P K) :
+    reference P K z ≤ bulk P z :=
+  valid_bound hp hz h
+
+example (hp : 1 ≤ P) (hz : 0 < z) (h : z ∈ valid P K)
+    (hl : P ≤ p) (hx : x ∈ Ioo (0:ℝ) 1) :
+    reference P K z ≤ Density.profile p x z :=
+  valid_profile hp hz h hl hx
+
+example (hp : 1 ≤ P) (hz : 0 < z) (h : bulk P z < reference P K z) (J : ℕ) :
+    ∃ c : Center, c.fits P K ∧ J < c.k ∧ 0 < c.row z c.k ∧ c.gap z < reference P K z := by
+  obtain ⟨c,_,_,_,hc,hk,_,hi,hg⟩ := high_failure hp hz h J
+  exact ⟨c,hc,hk,hi,hg⟩
+
+example (hp : 2 ≤ p) (hx : x ∈ Ioo (0:ℝ) 1) (hz : 0 < z)
+    (h : Density.profile p x z < D) (N : ℕ) :
+    ∃ c : Center, c.p = p ∧ N < c.k ∧ N < c.n ∧ 0 < c.row z c.k ∧ c.gap z < D := by
+  obtain ⟨c,_,_,ha,hb,hk,hn,hi,hg⟩ := AxisPressure.witness hp hx hz h N
+  exact ⟨c,by simp [Center.p,ha,hb],hk,by omega,hi,hg⟩
+
+example {Z : ℝ} (m : Model Z) (hp : 2 ≤ p) (hx : x ∈ Ioo (0:ℝ) 1) (hz : 0 < m.z) :
+    Tendsto (AxisPressure.score m p x) atTop (𝓝 (1 / AxisPressure.speed p m.z x)) :=
+  score_limit m hp hx.1 hx.2 hz

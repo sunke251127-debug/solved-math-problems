@@ -1,4 +1,4 @@
-import Patterns.DimerSignCeiling
+import Patterns.DimerSignLeading
 
 /-!
 # Two highest coefficients for a three-bit pattern
@@ -37,7 +37,7 @@ private theorem previous_factor {a b M N : ℝ} (hb : 0 ≤ b) (ha : 0 ≤ a)
 
 theorem previous_block {l w N : ℤ} {s : ℕ} {e : ℝ} (hl : 0 ≤ l) (he : 0 ≤ e)
     (hs : (s:ℤ) ≤ 2*l+2) (hw : 1 ≤ w) (h : w=N-s-l-1) :
-    (l:ℝ)*block N s (2*l+1) e l ≤ 12*block N s (2*l+1) e (l-1) := by
+    (l:ℝ)*DimerSign.block N s (2*l+1) e l ≤ 12*DimerSign.block N s (2*l+1) e (l-1) := by
   have hb : 0 ≤ (l:ℝ) := by exact_mod_cast hl
   have ht : (s:ℝ) ≤ 2*l+2 := by exact_mod_cast hs
   have hd (t : ℤ) (hh : 1 ≤ t) : D s t ≤ (2*(l:ℝ)+3)*D s (t-1) :=
@@ -50,7 +50,7 @@ theorem previous_block {l w N : ℤ} {s : ℕ} {e : ℝ} (hl : 0 ≤ l) (he : 0 
   have h₃ : (l:ℝ)*D s (w+1) ≤ 12*((l:ℝ)*(l+1)/2 * D s w) := by
     linarith only [h₂,mul_nonneg (mul_nonneg hb hb) (D_nonneg s w),
       mul_nonneg hb (D_nonneg s w)]
-  rw [middle_odd hl h,block,add_sub_cancel_right,coef,coef,penultimate hl,
+  rw [middle_odd hl h,DimerSign.block,add_sub_cancel_right,DimerSign.coef,DimerSign.coef,penultimate hl,
     previous_even hl,show N-s-(2*l+1)+(l-1)=w-1 by omega,
     show N-s-2*l+(l-1)=w by omega]
   linarith only [h₁,mul_le_mul_of_nonneg_left h₃ he]

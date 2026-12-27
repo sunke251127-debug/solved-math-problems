@@ -12,7 +12,7 @@ $$
 
 Up to weight $U$, only lengths $16\le p+2<4\sqrt U$ can give a density dip. Lean proves the [first three steps](#proof) for the continuous function in full. [Returning to integer counts](#columns) needs a high-score estimate and a strict improvement in a specified case. [The pattern cutoff](LongPattern.md) is now explicit. Here $x$ is the generating function radius and $z$ is the original weight.
 
-[Length bound](#proof) · [Strict separation](#separation) · [Global optimum](#columns) · [Two intervals](#side) · [Reproduction](#check)
+[Length bound](#proof) · [Finite scores](#pressure) · [Strict separation](#separation) · [Global optimum](#columns) · [Two intervals](#side) · [Reproduction](#check)
 
 <a name="proof"></a>
 
@@ -43,6 +43,34 @@ h_P(z)=\inf\big(\{1\}\cup\{H_p(x,z):p\ge P,\ 0<x<1\}\big).
 $$
 
 [`Patterns.Weighted.LocalAxis.compact_least`](Patterns/LocalFloor.lean) gives a minimum over finitely many closed radius intervals together with the constant $1$. By [`Patterns.Weighted.LocalAxis.bulk_continuous`](Patterns/LocalTube.lean), $h_P$ is continuous at every positive weight. If $16z\le\max(16,P+2)^2$, [`Patterns.Weighted.LocalAxis.bulk_one`](Patterns/LocalBelow.lean) gives $h_P(z)=1$, including equality.
+
+<a name="pressure"></a>
+
+## From finite comparisons to the density
+
+Fix $P,K\ge1$ and $z>0$. Write $D$ for the [original reference](Axis.md). By [`Patterns.Weighted.AxisPressure.valid_bound`](Patterns/AxisPressureWitness.lean),
+$$
+ z\in E(P,K)\quad\Longrightarrow\quad D\le h_P(z).
+$$
+If $h_P(z)<D$, [`Patterns.Weighted.AxisPressure.high_failure`](Patterns/AxisPressureWitness.lean) gives a finite failure above every score ceiling in direction III. This argument leaves equality undecided.
+
+**Length recurrence.** Fix $p\ge2$ and a radius $0<x<1$. Use [the literal pattern](Patterns/AxisPressureLiteral.lean) with run lengths $p+1,1$. Let $B(x)$ be the [positive base](Patterns/DensityRoot.lean), $t=1/B(x)$ and $F_n=\sum_k b_{n,k}t^k$. The [extra row](Patterns/AxisPressureRows.lean) has one more free slot. Its sum $A_n$ and the [main sum](Patterns/AxisPressureTotal.lean) satisfy, for $n\ge p$,
+$$
+ A_{n+1}=A_n+F_n,\qquad
+ F_{n+1}=F_n+t\sum_{i=1}^{p}F_{n-i}+zt^2 A_{n-p}.
+$$
+The pair $F_n=x^{-n}$, $A_n=x^{1-n}/(1-x)$ solves the recurrence. Compare at lengths $1,\ldots,p+1$ and use [positive coefficients](Patterns/AxisPressureCompare.lean) to get [fixed bounds](Patterns/AxisPressureBounds.lean) $0<c\le x^nF_n\le C$.
+
+**Maximizing score.** Take any maximizing score $r_n(x)$ in the finite sum. Its term is at least $F_n/(n+1)$. On any subsequence with $r_n(x)/n\to a$, evaluating the same term at a second radius shows that $\log y-a\log B(y)$ is [maximal at](Patterns/AxisPressureStationary.lean) $y=x$. Hence [`Patterns.Weighted.AxisPressure.score_limit`](Patterns/AxisPressureConvergence.lean) gives
+$$
+ r_n(x)/n\to 1/\mu(x),\qquad \mu(x)=xB'(x)/B(x).
+$$
+
+**Two radii.** Suppose that all supported scores from $K$ onwards satisfy $G\ge D>0$. Put $R_k=b_{n,k+1}/b_{n,k}$. Then $(k+1)(R_{k-1}-R_k)\ge D R_{k-1}$ at these positive ratios. At $x<y$ put $r=r_n(x)$ and $s=r_n(y)$. Eventually $s\ge K$. For $r>s$ use $R_s\le B(y)$ and $R_{r-1}\ge B(x)$, then [sum the drops](Patterns/AxisPressureSensitivity.lean). The resulting bound also holds for $r\le s$.
+$$
+ D B(x)(r-s-1)\le r(B(y)-B(x)).
+$$
+Divide by length and [pass to the limit](Patterns/AxisPressureSecant.lean). Differentiate from the right at $y=x$ to obtain $D x\mu'(x)\le\mu(x)^2$. This is [the density test](Patterns/AxisPressureProfile.lean). Nonpositive targets follow from positivity. The profile at $p=1$ exceeds one.
 
 <a name="separation"></a>
 
@@ -100,6 +128,7 @@ The [focused tests](BulkTest.lean) cover the boundary $p=14,\ z=16$, the improve
 
 ~~~sh
 lake build
+lake env lean AxisPressureTest.lean
 lake env lean BulkTest.lean
 lake env lean LocalAxisTest.lean
 lake env lean InventoryTest.lean

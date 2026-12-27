@@ -102,6 +102,7 @@ import Patterns.SmallSignAll
 import Patterns.FixedRateAll
 import Patterns.ManyRootsAll
 import Patterns.AxisBandAll
+import Patterns.AxisPressureAll
 
 
 import Patterns.EnvelopeSwitch

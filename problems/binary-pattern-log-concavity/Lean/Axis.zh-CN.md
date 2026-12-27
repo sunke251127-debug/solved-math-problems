@@ -146,9 +146,9 @@ $$
 ## 首个截断的全部三位模式
 
 取 $p=1$，记铺砖长度 $r=k+\rho$ 及 $b=\lfloor r/2\rfloor$。对所有得分 $k\ge K$、任意串长和每个 $z>0$，[`Patterns.Weighted.AxisBand.three_gain`](Patterns/AxisBandGain.lean) 把[三位模式的损失界](ThreeBit.zh-CN.md#cap)加强为
-$
+$$
  \frac{-G}{z}\left(1+\frac{b}{12z}\right)^2 < \operatorname{cap}(K).
-$
+$$
 偶数行或右邻为空时左边为负。若 $r=2b+1$，行列式只有最高次系数可能为负。记中间行的系数为 $m_i$。由[次高项估计](Patterns/AxisBandPrevious.lean)，$b\ge1$ 时有 $12m_{b-1}\ge b m_b$，包括边界修正。分母中[保留这两项](Patterns/AxisBandTwoTerms.lean)就得到平方因子。
 
 现在取 $P=K=1$。在 $z\ge1$ 和 $k\ge4$ 时使用 $b\ge2$ 和 $\operatorname{cap}(4)=6/7$。由 $(4z-2)(1+1/(3z))/(3z)\ge8/9$ 得 $G>(2-4z)/3$。更小的得分和单位区间也有严格比较。由 [`Patterns.Weighted.AxisBand.first_iff`](Patterns/AxisBandThree.lean)，只须对 $p\ge2$、$k\ge4$、$2k+p\le n+4$ 的三个得分行都为正的中心继续检验，仍使用**原参照**。

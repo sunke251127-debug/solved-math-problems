@@ -12,7 +12,7 @@ $$
 
 因此权重不超过 $U$ 时，只需在长度 $16\le p+2<4\sqrt U$ 中寻找密度低谷。下文[前三步](#proof)对连续函数的结论已全部形式化。[从密度回到整数计数](#columns)还需高得分估计和特定情形下的严格改进。[长模式界](LongPattern.zh-CN.md)已有显式公式。全文中的 $x$ 是生成函数的半径，权重始终为原始的 $z$。
 
-[长度界](#proof) · [严格分离](#separation) · [全局最优](#columns) · [双区间](#side) · [复算](#check)
+[长度界](#proof) · [有限得分](#pressure) · [严格分离](#separation) · [全局最优](#columns) · [双区间](#side) · [复算](#check)
 
 <a name="proof"></a>
 
@@ -43,6 +43,34 @@ h_P(z)=\inf\big(\{1\}\cup\{H_p(x,z):p\ge P,\ 0<x<1\}\big).
 $$
 
 [`Patterns.Weighted.LocalAxis.compact_least`](Patterns/LocalFloor.lean)把这个下确界化成有限多个闭半径区间上的最小值，另保留常数 $1$。由[`Patterns.Weighted.LocalAxis.bulk_continuous`](Patterns/LocalTube.lean)，$h_P$ 在正权重上连续。若 $16z\le\max(16,P+2)^2$，则[`Patterns.Weighted.LocalAxis.bulk_one`](Patterns/LocalBelow.lean)给出 $h_P(z)=1$，包括边界。
+
+<a name="pressure"></a>
+
+## 从有限比较推出密度界
+
+固定 $P,K\ge1$ 和 $z>0$，记[原始参照](Axis.zh-CN.md)为 $D$。由 [`Patterns.Weighted.AxisPressure.valid_bound`](Patterns/AxisPressureWitness.lean)，
+$$
+ z\in E(P,K)\quad\Longrightarrow\quad D\le h_P(z).
+$$
+若 $h_P(z)<D$，则 [`Patterns.Weighted.AxisPressure.high_failure`](Patterns/AxisPressureWitness.lean) 在方向 III 给出超过任意得分上限的有限违例。等号情形留待另证。
+
+**按串长递推。** 固定 $p\ge2$ 与半径 $0<x<1$。取两段长度为 $p+1,1$ 的[字面模式](Patterns/AxisPressureLiteral.lean)。记[正根给出的底数](Patterns/DensityRoot.lean)为 $B(x)$，$t=1/B(x)$，$F_n=\sum_k b_{n,k}t^k$。[辅助行](Patterns/AxisPressureRows.lean)增加一个自由位置。它的和 $A_n$ 与[主行之和](Patterns/AxisPressureTotal.lean)在 $n\ge p$ 时满足
+$$
+ A_{n+1}=A_n+F_n,\qquad
+ F_{n+1}=F_n+t\sum_{i=1}^{p}F_{n-i}+zt^2 A_{n-p}.
+$$
+一组解是 $F_n=x^{-n}$、$A_n=x^{1-n}/(1-x)$。在长度 $1,\ldots,p+1$ 处比较，再按[非负系数递推](Patterns/AxisPressureCompare.lean)，得到[固定上下界](Patterns/AxisPressureBounds.lean) $0<c\le x^nF_n\le C$。
+
+**最优得分。** 在有限和中任选一个使该项最大的得分 $r_n(x)$，该项至少为 $F_n/(n+1)$。沿任意 $r_n(x)/n\to a$ 的子列，将同一项换到另一半径比较，可知 $\log y-a\log B(y)$ 在 $y=x$ [取最大值](Patterns/AxisPressureStationary.lean)。于是 [`Patterns.Weighted.AxisPressure.score_limit`](Patterns/AxisPressureConvergence.lean) 给出
+$$
+ r_n(x)/n\to 1/\mu(x),\qquad \mu(x)=xB'(x)/B(x).
+$$
+
+**两个半径。** 假设从 $K$ 起所有有支撑的中心都满足 $G\ge D>0$。令 $R_k=b_{n,k+1}/b_{n,k}$。在所用正比值处，$(k+1)(R_{k-1}-R_k)\ge D R_{k-1}$。对 $x<y$，写 $r=r_n(x)$、$s=r_n(y)$。最终有 $s\ge K$。若 $r>s$，则用 $R_s\le B(y)$ 和 $R_{r-1}\ge B(x)$，[累加比值下降量](Patterns/AxisPressureSensitivity.lean)。所得界在 $r\le s$ 时也成立。
+$$
+ D B(x)(r-s-1)\le r(B(y)-B(x)).
+$$
+除以串长[取极限](Patterns/AxisPressureSecant.lean)，再在 $y=x$ 处从右求导，得 $D x\mu'(x)\le\mu(x)^2$。这就是[密度检验](Patterns/AxisPressureProfile.lean)。非正目标由密度为正即得。$p=1$ 的密度严格大于一。
 
 <a name="separation"></a>
 
@@ -100,6 +128,7 @@ $$
 
 ~~~sh
 lake build
+lake env lean AxisPressureTest.lean
 lake env lean BulkTest.lean
 lake env lean LocalAxisTest.lean
 lake env lean InventoryTest.lean

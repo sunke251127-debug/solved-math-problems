@@ -64,8 +64,10 @@ jobs:
           (( ${#modules[@]} > 0 ))
           lake exe cache get "${modules[@]}"
 
-      - name: Check the derivative and switch of the odd reference branch
-        run: lake build Patterns.AxisBandSwitch Patterns.AxisBandGrowth
+      - name: Check the reference slopes and the pressure of the score distribution
+        run: |
+          lake build Patterns.AxisBandSwitch Patterns.AxisBandGrowth \
+            Patterns.AxisBandPrevious Patterns.AxisPressureProfile
 
       - name: Check the integer bounds, permanent failures and exact switches
         run: |
@@ -75,7 +77,7 @@ jobs:
             Patterns.ThreeBitMargin Patterns.ExcessSharp \
             Patterns.DimerSignAll Patterns.SmallSignEven Patterns.SmallSignSeries Patterns.SmallSignParity \
             Patterns.FixedRateLong Patterns.FixedRateShort Patterns.FixedRateSix \
-            Patterns.FixedRatePositive Patterns.FixedRateTangent Patterns.AxisBandGain
+            Patterns.FixedRatePositive Patterns.FixedRateTangent
 
       - name: Check the independent reductions for all weights and the final ray
         run: |
@@ -84,7 +86,8 @@ jobs:
             Patterns.PermanentSharp Patterns.ChampionGlobal Patterns.ThreeBitRestricted \
             Patterns.CoverAll Patterns.HermiteRateSequences Patterns.ExcessUnbounded \
             Patterns.SmallSignAll Patterns.FixedRateAll Patterns.ManyRootsAll \
-            Patterns.AxisBandOrdinary Patterns.AxisBandObstruction
+            Patterns.AxisBandOrdinary Patterns.AxisBandObstruction \
+            Patterns.AxisBandGain Patterns.AxisPressureAll
 
       - name: Check the density bounds and the minimizing lengths
         run: lake build Patterns.PeakWindow

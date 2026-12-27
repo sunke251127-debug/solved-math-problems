@@ -1,5 +1,6 @@
 import Patterns.AxisBandTwoTerms
 import Patterns.AxisFailure
+import Patterns.DimerSignCeiling
 
 /-!
 # A score-dependent bound for all three-bit centers

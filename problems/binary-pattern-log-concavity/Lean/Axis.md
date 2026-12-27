@@ -146,9 +146,9 @@ The last row concerns all scores. It can occur for some cutoffs. The [analytic e
 ## The first cutoff and all three-bit patterns
 
 Let $p=1$, $r=k+\rho$ be the tiling length and $b=\lfloor r/2\rfloor$. For all scores $k\ge K$, all lengths and every $z>0$, [`Patterns.Weighted.AxisBand.three_gain`](Patterns/AxisBandGain.lean) strengthens the [three-bit rate bound](ThreeBit.md#cap) to
-$
+$$
  \frac{-G}{z}\left(1+\frac{b}{12z}\right)^2 < \operatorname{cap}(K).
-$
+$$
 An even row or an empty upper neighbor gives a negative left side. For $r=2b+1$ only the highest determinant coefficient can be negative. With $m_i$ the middle row coefficients, [the previous-term estimate](Patterns/AxisBandPrevious.lean) gives $12m_{b-1}\ge b m_b$ for $b\ge1$, including the boundary correction. Retaining [both terms](Patterns/AxisBandTwoTerms.lean) in the denominator gives the squared factor.
 
 Take $P=K=1$. For $z\ge1$ and $k\ge4$, use $b\ge2$ and $\operatorname{cap}(4)=6/7$. Since $(4z-2)(1+1/(3z))/(3z)\ge8/9$, this implies $G>(2-4z)/3$. Smaller scores and the unit interval are strict as well. [`Patterns.Weighted.AxisBand.first_iff`](Patterns/AxisBandThree.lean) leaves only supported triples with $p\ge2$, $k\ge4$ and $2k+p\le n+4$ to test against the **original** reference.
