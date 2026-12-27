@@ -434,6 +434,23 @@ $$
 $$
 To see the effect of the tilt, put $H(j)=q^j\binom js$, $J=\lfloor M\rfloor$, $L=s(j+1/2-M)^2/M^2$. The [successive differences](Patterns/AxisFlowTiltBoth.lean) give $H(j)\ge(1-5L/8)H(J)$ and $H(j)\le4H(J)/5$ when $L\ge29/50$. Hence [$(L-1/2)H(j)\le(4/5)(L-12/25)H(J)$](Patterns/AxisFlowTiltTail.lean). Summing gives [conditional variance](Patterns/AxisFlowTiltConditional.lean) at most $M^2/(2s)$. The [change in the free mean](Patterns/AxisFlowTiltRise.lean) at order $s+1$ is between $3/8$ and $1$. Pascal's identity gives the displayed strict inequality. Checking the hypothesis for a family of rows is a separate step.
 
+<a name="middle-length"></a>
+
+## A half-width allowance for each slot
+
+For a row with zero boundary, width $p\ge55$, slot count $i\le s+2$ and binomial order $s\ge258$, [`Patterns.Weighted.AxisFlow.middle_length`](Patterns/AxisFlowGeoRange.lean) gives, at any nonnegative activity,
+$$
+   100ip+47(s-2)p\le200n
+   \quad\Longrightarrow\quad B_s(n)B_s(n+2)<B_s(n+1)^2 .
+$$
+Here the slot count stays fixed. Passing from this inequality to the score comparison requires an additional argument.
+
+Apply the [geometric test](#tilt-length) at order $h=s-2$. Choose $M$ by [continuity](Patterns/AxisFlowGeoSolution.lean) so the tilted mean cost plus $M$ equals $n+1/2$ at $q=1-h/M$. Then $M\ge47ph/200$. Let $d$ be half the width minus the mean cost of a tilted single, and $w$ its variance. The [path factorization](Patterns/AxisFlowGeoPath.lean) bounds the total variance by
+$$
+   2ix^2+\ell(w+2d^2-4xd)
+$$
+for every real $x$, where $\ell$ is the expected number of singles. The total mean is $ip/2-\ell d$. At $(1+q)/(2p(1-q))\le17/40$, the [rational bounds](Patterns/AxisFlowGeoMiddle.lean) give $w+2d^2\le732pd/1000$. Choose $x=p/10$. Above this range use $x=d$ and $w,2d^2\le p^2/12$. The [common bound](Patterns/AxisFlowGeoMargin.lean) is $12M^2/(25h)$.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

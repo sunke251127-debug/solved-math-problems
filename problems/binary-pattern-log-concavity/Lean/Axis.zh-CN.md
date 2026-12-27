@@ -434,6 +434,23 @@ $$
 $$
 为看清倾斜的作用，令 $H(j)=q^j\binom js$, $J=\lfloor M\rfloor$, $L=s(j+1/2-M)^2/M^2$。[相邻差分](Patterns/AxisFlowTiltBoth.lean)给出 $H(j)\ge(1-5L/8)H(J)$，且 $L\ge29/50$ 时 $H(j)\le4H(J)/5$。因此 [$(L-1/2)H(j)\le(4/5)(L-12/25)H(J)$](Patterns/AxisFlowTiltTail.lean)。求和后得到[条件方差](Patterns/AxisFlowTiltConditional.lean)至多 $M^2/(2s)$。阶数 $s+1$ 的[自由均值增量](Patterns/AxisFlowTiltRise.lean)介于 $3/8$ 与 $1$ 之间。再用帕斯卡恒等式即得严格比较。对具体行族还须验证前提。
 
+<a name="middle-length"></a>
+
+## 每槽只预留一半宽度
+
+首边为零，宽度 $p\ge55$，槽数 $i\le s+2$，二项式阶数 $s\ge258$ 时，[`Patterns.Weighted.AxisFlow.middle_length`](Patterns/AxisFlowGeoRange.lean) 对任意非负权重给出
+$$
+   100ip+47(s-2)p\le200n
+   \quad\Longrightarrow\quad B_s(n)B_s(n+2)<B_s(n+1)^2 .
+$$
+这里槽数固定。要从长度比较推出得分比较还需要另一步论证。
+
+在阶数 $h=s-2$ 上使用[几何检验](#tilt-length)。由[连续性](Patterns/AxisFlowGeoSolution.lean)取 $M$，使 $q=1-h/M$ 处的倾斜平均耗时加 $M$ 等于 $n+1/2$。此时 $M\ge47ph/200$。记半个宽度减去倾斜单格平均耗时为 $d$，单格耗时方差为 $w$。[路径分解](Patterns/AxisFlowGeoPath.lean)给出总方差上界
+$$
+   2ix^2+\ell(w+2d^2-4xd)
+$$
+其中 $x$ 可取任意实数，$\ell$ 是平均单格数。总平均耗时为 $ip/2-\ell d$。在 $(1+q)/(2p(1-q))\le17/40$ 时，[有理界](Patterns/AxisFlowGeoMiddle.lean)给出 $w+2d^2\le732pd/1000$，取 $x=p/10$。超过此范围时取 $x=d$，用 $w,2d^2\le p^2/12$。[合并后的上界](Patterns/AxisFlowGeoMargin.lean)为 $12M^2/(25h)$。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

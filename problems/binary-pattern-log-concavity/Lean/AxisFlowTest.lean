@@ -244,3 +244,9 @@ example {Z : ℝ} (m : Model Z) {p n a : ℕ} (h : Tests m p n i a 276) :
 example {q M v : ℝ} {F : OffsetSum} {n : ℕ} (h : Concentrated F n 276 q M v) :
     3/8 ≤ freeMean (weightedRow F (n+1)) 277-freeMean (weightedRow F n) 277 :=
   h.rise.1
+
+example {Z : ℝ} (m : Model Z) (hb : m.boundary=0) {n : ℕ}
+    (hn : 11213 ≤ n) :
+    tier m 55 n 278 0 278*tier m 55 (n+2) 278 0 278 <
+      tier m 55 (n+1) 278 0 278^2 :=
+  middle_length m hb (by decide) (by decide) (by decide) (by omega)

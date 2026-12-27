@@ -26,7 +26,8 @@ theorem large_mean (m : Model Z) (hp : m.p = (p:ℝ)) (hw : 55 ≤ m.p)
   rw [premium,← mul_div_assoc,div_le_iff₀ (by positivity)] at ht
   have hu : 0 < ((j:ℝ)+1)*scaleLoss m j := by linarith
   apply le_of_mul_le_mul_right _ hu
-  linarith only [ht,hv,mul_le_mul_of_nonneg_right hw hu.le]
+  have hb' : 4/3*(m.p+2) ≤ 7/5*m.p := by linarith only [hw]
+  linarith only [ht,hv,mul_le_mul_of_nonneg_right hb' hu.le]
 
 theorem mean_at_slot (m : Model Z) (hp : m.p = (p:ℝ)) (hw : 55 ≤ m.p)
     (hb : m.boundary = 0) (hj : j%2=1) (hr : r%2=1) (hi : j ≤ r)
