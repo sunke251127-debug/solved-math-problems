@@ -43,7 +43,7 @@ theorem odd_boost (m : Model Z) (hp : 4 ≤ p) (hr : 1 ≤ R)
     unfold loss
     positivity
   have hf := mul_le_mul_of_nonneg_left hw hx
-  rw [← sq,← sq,mul_pow,← mul_assoc,reduced_loss hu m.hz] at hf
+  rw [← sq,← sq,mul_pow (reduced _ _ _) _ 2,← mul_assoc,reduced_loss hu m.hz] at hf
   rw [deltaRow] at hl
   linarith only [hl,he,hf]
 

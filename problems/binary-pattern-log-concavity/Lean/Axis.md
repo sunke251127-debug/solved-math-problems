@@ -304,6 +304,26 @@ $$
 $$
 [Log concavity at integer midpoints](Patterns/AxisFlowMidpoints.lean) bounds the product in the odd residual by the square of the same binomial coefficient. Thus the same-order error is at most $E_r(x/\alpha^2)$. Since $\alpha\ge163/165$, the shifted argument is at most $22.3\cdot23.3$. The [square-tail estimate](Patterns/AxisFlowExpense.lean) yields $(r+1)^2 E_r(x/\alpha^2)\le3/2$. [Monotonicity of the denominator](Patterns/AxisFlowContraction.lean) then bounds the change by $6/n$, less than $p/(8n)$. This comparison uses the actual odd slot count, before any change of reference index.
 
+<a name="long-words"></a>
+
+## Which long words can still give equality?
+
+Fix any positive reference bounds $P,K$, actual width $p\ge P$, score $k\ge K$, and $z\ge0$. Use the [orientation shifts](Patterns/AxisCenter.lean). Throughout this subsection assume
+$$
+ N=n-\epsilon,\qquad r=k+\rho,\qquad N\ge(3r+4)p.
+$$
+The following are strict comparisons $G_{n,k}>D_K(z/P^2)$ for the original word counts, in all four orientations.
+
+* [`Patterns.Weighted.AxisFlow.long_even`](Patterns/AxisFlowLongWords.lean) covers even $r$ at $p\ge49$. The possible [boundary error](Patterns/AxisFlowEvenFactor.lean) is at most $1/(r(r+2))$ and is absorbed by the score normalization. When the order exceeds the score, the boundary vanishes.
+* [`Patterns.Weighted.AxisFlow.wider_strict`](Patterns/AxisFlowRemaining.lean) covers $p\ge49$ with $p>P$ at all weights. For odd $r$ alone, [`Patterns.Weighted.AxisFlow.wider_odd`](Patterns/AxisFlowWider.lean) works already at $p\ge4$. Indeed the reduced width $p(1-2s/N)$ is still at least $P$.
+* [`Patterns.Weighted.AxisFlow.long_strict`](Patterns/AxisFlowLongWords.lean) covers $p\ge55$, $k\ge278$ and $z\le506p^2$, including $p=P$.
+
+Consequently any long word at or below the reference with $p\ge55$ and $k\ge278$ must have
+$$
+ p=P,\qquad r\text{ odd},\qquad z>506p^2.
+$$
+[`Patterns.Weighted.AxisFlow.remaining`](Patterns/AxisFlowRemaining.lean) applies this directly to the [high-cutoff obstruction](#high). It excludes all long front contacts. Shorter words and the indicated long back contacts still require analysis, as do the smaller parameters.
+
 <a name="three"></a>
 
 ## The first cutoff and all three-bit patterns

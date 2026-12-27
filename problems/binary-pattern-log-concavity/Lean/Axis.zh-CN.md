@@ -304,6 +304,26 @@ $$
 $$
 由[整数中点对数凹性](Patterns/AxisFlowMidpoints.lean)，奇行误差中的乘积不超过同一个二项式系数的平方。同阶误差因此至多为 $E_r(x/\alpha^2)$。由于 $\alpha\ge163/165$，改变后的参数至多为 $22.3\cdot23.3$。[带平方因子的尾界](Patterns/AxisFlowExpense.lean)给出 $(r+1)^2 E_r(x/\alpha^2)\le3/2$。再用[分母单调性](Patterns/AxisFlowContraction.lean)，误差的变化量至多为 $6/n$，小于 $p/(8n)$。这里使用实际奇槽数，尚未切换到参照指标。
 
+<a name="long-words"></a>
+
+## 哪些长串还可能取等？
+
+固定正整数起点 $P,K$，实际模式宽度 $p\ge P$、得分 $k\ge K$、权重 $z\ge0$。按[四方向偏移](Patterns/AxisCenter.lean)记
+$$
+ N=n-\epsilon,\qquad r=k+\rho,\qquad N\ge(3r+4)p.
+$$
+在上述长度条件下，以下各项都对四方向原始词计数给出严格比较 $G_{n,k}>D_K(z/P^2)$。
+
+* [`Patterns.Weighted.AxisFlow.long_even`](Patterns/AxisFlowLongWords.lean) 覆盖 $r$ 为偶数且 $p\ge49$ 的情形。可能的[边界误差](Patterns/AxisFlowEvenFactor.lean)至多为 $1/(r(r+2))$，由得分归一化吸收。若阶数大于得分，则边界项为零。
+* [`Patterns.Weighted.AxisFlow.wider_strict`](Patterns/AxisFlowRemaining.lean) 覆盖 $p\ge49$ 且 $p>P$ 的全部权重。只看奇数 $r$ 时，[`Patterns.Weighted.AxisFlow.wider_odd`](Patterns/AxisFlowWider.lean) 在 $p\ge4$ 就成立，因为缩小后的宽度 $p(1-2s/N)$ 仍至少为 $P$。
+* [`Patterns.Weighted.AxisFlow.long_strict`](Patterns/AxisFlowLongWords.lean) 覆盖 $p\ge55$、$k\ge278$ 且 $z\le506p^2$，允许 $p=P$。
+
+因此若 $p\ge55$、$k\ge278$ 且长串不高于参照值，则必有
+$$
+ p=P,\qquad r\text{ odd},\qquad z>506p^2.
+$$
+[`Patterns.Weighted.AxisFlow.remaining`](Patterns/AxisFlowRemaining.lean) 把这一结论用于[高截断的必要条件](#high)，排除全部长串前侧接触。较短的串、满足上述限制的长串后侧接触及小参数仍待处理。
+
 <a name="three"></a>
 
 ## 首个截断的全部三位模式

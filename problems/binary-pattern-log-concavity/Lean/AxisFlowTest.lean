@@ -105,3 +105,18 @@ example {Z : ℝ} (m : Model Z) {r n p : ℕ} (hp : 55 ≤ p) (hr : 279 ≤ r+1)
   pay_odd m hp hr ho hl le_rfl hx
 
 example : keep 165 1 = 163/165 := by norm_num [keep]
+
+example (hp : 55 ≤ c.p) (hk : 278 ≤ c.k) (hl : LongWord c)
+    (hz : 0 ≤ z) (hu : z/(c.p:ℝ)^2 ≤ 506) :
+    reference c.p c.k z < c.gap z :=
+  long_strict c.hp c.hk ⟨le_rfl,le_rfl⟩ hp hk hl hz hu
+
+example (hp : 49 ≤ c.p) (hl : LongWord c) (hz : 0 ≤ z) :
+    reference 1 1 z < c.gap z :=
+  wider_strict le_rfl le_rfl ⟨c.hp,c.hk⟩ (by omega) hp hl hz
+
+example {P K : ℕ} (hP : 1 ≤ P) (hK : 1 ≤ K) (hc : c.fits P K)
+    (hp : 55 ≤ c.p) (hk : 278 ≤ c.k) (hz : 0 ≤ z)
+    (hg : c.gap z = reference P K z) (hu : z/(c.p:ℝ)^2 < 506) :
+    usable c < (3*slotsAt c+4)*c.p :=
+  lt_of_not_ge fun hl => hg.le.not_gt (long_strict hP hK hc hp hk hl hz hu.le)
