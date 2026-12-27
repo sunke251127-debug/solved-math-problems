@@ -31,7 +31,6 @@ theorem reduced_step {u : ℝ} (hu : 0 < u) (z : ℝ) (i : ℕ) :
   unfold reduced
   rw [pol,pow_add u i 2,pow_succ u i]
   field_simp
-  ring
 
 theorem reduced_loss {u : ℝ} (hu : 0 < u) {z : ℝ} (hz : 0 ≤ z) (i : ℕ) :
     loss i (z/u^2) * reduced u z i ^ 2 = z^i := by

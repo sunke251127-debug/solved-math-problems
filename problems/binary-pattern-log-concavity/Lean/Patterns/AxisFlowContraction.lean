@@ -20,7 +20,7 @@ theorem pol_le (i : ℕ) (hx : 0 ≤ x) (h : x ≤ y) : pol x i ≤ pol y i := b
     match i with
     | 0 | 1 => simp [pol]
     | j+2 =>
-      rw [pol,pol y]
+      simp only [pol]
       exact add_le_add (ih _ (by omega)) (mul_le_mul h (ih _ (by omega))
         (pol_pos hx _).le (hx.trans h))
 
