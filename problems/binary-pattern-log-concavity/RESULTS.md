@@ -12,6 +12,8 @@
 
 固定阶数后，联合最优图的[最低项系数即可恢复整张频数表](../hexagonal-forcing/formal/twelve/BottomLaw.lean)。[解码方法与极值取等条件](../hexagonal-forcing/notes/35-最低项重构与两个极值.md)覆盖任意正整数阶。
 
+[最低项最小间隔与取等对](../hexagonal-forcing/notes/36-最低项最小间隔与取等对.md)给出[带误差重构的准确阈值](../hexagonal-forcing/formal/twelve/StepLaw.lean)。例如十七阶的最小正差为 128，误差 63 内保证唯一，误差 64 时已有歧义。
+
 **第一次阅读**　[用路径图和子集复算一个串](matchings.zh-CN.md) · [English walkthrough](matchings.md) · [双向编码测试](verify_matchings.py) · [从游程求和到有限锐界](main-theorem.md#all-cutoffs)
 
 在末位为 1 的二进制串中，按连续模式的总命中数计分，允许重叠。对计数行 $b$ 的正列 $k\ge1$，写

@@ -66,6 +66,7 @@ jobs:
           python3 -S code/word_moments.py
           python3 -S code/bottom_counts.py
           python3 -S code/bottom_field.py
+          python3 -S code/bottom_steps.py
           python3 -S code/lean_wing_caps.py
           python3 -S code/lean_joint_frames.py
           python3 -S formal/twelve/verify.py plan
@@ -177,7 +178,7 @@ jobs:
           path: ${{ runner.temp }}/hex
           merge-multiple: false
 
-      - name: Verify membership and digests, compile and replay the last eleven modules
+      - name: Verify membership and digests, compile and replay the last twelve modules
         run: |
           bin="$(lean --print-prefix)/bin"
           python3 -u twelve/verify.py join --bundles "$RUNNER_TEMP/hex" \

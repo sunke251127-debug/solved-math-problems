@@ -32,6 +32,8 @@ $n>0$ 时，Lean 已给出 [$J(4n+3)$ 的精确值](problems/hexagonal-forcing/f
 
 固定阶数后，联合最优图的[最低项系数即可恢复整张频数表](problems/hexagonal-forcing/formal/twelve/BottomLaw.lean)。[解码方法与极值取等条件](problems/hexagonal-forcing/notes/35-最低项重构与两个极值.md)覆盖任意正整数阶。
 
+[最低项最小间隔与取等对](problems/hexagonal-forcing/notes/36-最低项最小间隔与取等对.md)给出[带误差重构的准确阈值](problems/hexagonal-forcing/formal/twelve/StepLaw.lean)。例如十七阶的最小正差为 128，误差 63 内保证唯一，误差 64 时已有歧义。
+
 [结论与反例](problems/hexagonal-forcing/RESULTS.md) · [论文 PDF](problems/hexagonal-forcing/output/pdf/六角系统中最大独立集强迫数的精确极值.pdf) · [Lean 主定理](problems/hexagonal-forcing/formal/Direct.lean) · [GitHub 验证](https://github.com/sunke251127-debug/solved-math-problems/actions/workflows/hexagonal-forcing.yml)
 
 ---

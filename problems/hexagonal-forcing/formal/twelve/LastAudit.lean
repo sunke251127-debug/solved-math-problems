@@ -1,4 +1,4 @@
-import BottomLaw
+import StepLaw
 
 /-! Dependency audit for the table aggregation and its consequences. -/
 #print axioms Hex.Honey.Grow.table10
@@ -124,3 +124,12 @@ import BottomLaw
 #print axioms Hex.Honey.joint_bottom_ends
 #print axioms Hex.Honey.joint_bottom_central
 #print axioms Hex.Honey.joint_bottom_peak
+#print axioms Hex.Honey.joint_gap_empty
+#print axioms Hex.Honey.joint_gap
+#print axioms Hex.Honey.joint_gap_number
+#print axioms Hex.Honey.joint_gap_classification
+#print axioms Hex.Honey.joint_closest
+#print axioms Hex.Honey.joint_robust
+#print axioms Hex.Honey.joint_approximate
+#print axioms Hex.Honey.gap17_sharp
+#print axioms Hex.Honey.closest18

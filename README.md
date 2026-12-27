@@ -32,6 +32,8 @@ For $k=4n+3+r\ge4$ and $0\le r<4$, [Lean proves the secondary minimum](problems/
 
 For joint optimizers at fixed $k$, [one count suffices](problems/hexagonal-forcing/formal/twelve/BottomLaw.lean) to recover the entire forcing distribution. The [decoder](problems/hexagonal-forcing/code/bottom_counts.py) takes the number of maximum independent sets with forcing number $k$.
 
+[Exact spacing and equality cases](problems/hexagonal-forcing/notes/36-最低项最小间隔与取等对.md) give the [sharp recovery threshold](problems/hexagonal-forcing/formal/twelve/StepLaw.lean) for a noisy count. At order 17 an error of 63 is safe and an error of 64 can be ambiguous.
+
 [Proof guide and example](problems/hexagonal-forcing/README.md) · [Paper, Chinese PDF](problems/hexagonal-forcing/output/pdf/六角系统中最大独立集强迫数的精确极值.pdf) · [Lean theorem](problems/hexagonal-forcing/formal/Direct.lean) · [GitHub checks](https://github.com/sunke251127-debug/solved-math-problems/actions/workflows/hexagonal-forcing.yml)
 
 ---
