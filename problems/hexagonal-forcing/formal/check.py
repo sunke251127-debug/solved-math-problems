@@ -18,7 +18,9 @@ EXPECTED = {"Hex."+name for name in "Bipartite.forcing_iff scc_forcing Rim.separ
 
 
 def memory(name):
-    return 5000 if name.startswith(("Bank", "TenPart", "WideRows", "Pane20L", "OctKeys", "Pairing20", "Pairing21", "Prints", "Head7", "SixKeys", "Store6x3", "Mat6x3", "Stamp6x3", "Bar7", "BarKeys7", "SixRegister", "CapSites", "Sealed", "Audit")) else 3400
+    if name == "SixKeys":
+        return 6400
+    return 5000 if name.startswith(("Bank", "TenPart", "WideRows", "Pane20L", "OctKeys", "Pairing20", "Pairing21", "Prints", "Head7", "Store6x3", "Mat6x3", "Stamp6x3", "Bar7", "BarKeys7", "SixRegister", "CapSites", "Sealed", "Audit")) else 3400
 
 
 def run():
