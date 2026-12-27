@@ -10,6 +10,7 @@ import BareWidth
 import CoreCycles
 import FirstFailure
 import LineStats
+import ShapeNumber
 import SharpFibre
 import TightWidth
 
@@ -573,3 +574,54 @@ import TightWidth
 #print axioms Hex.Honey.Grow.classes_at_mass
 #print axioms Hex.Honey.Grow.sharp_size
 #print axioms Hex.Honey.Grow.sharp_mass
+#print axioms Hex.Honey.FirstTile.origin
+#print axioms Hex.Honey.FirstTile.add_block
+#print axioms Hex.Honey.FirstTile.attains
+#print axioms Hex.Honey.QuotientData.begin_at
+#print axioms Hex.Honey.QuotientData.extend_at
+#print axioms Hex.Honey.World.touch_vertex
+#print axioms Hex.Honey.World.touch_bound
+#print axioms Hex.Honey.World.buried_lower
+#print axioms Hex.Honey.fringe_bound
+#print axioms Hex.Honey.Series.Guard.base
+#print axioms Hex.Honey.Series.Guard.more
+#print axioms Hex.Honey.Series.Segment.add
+#print axioms Hex.Honey.Series.Backward.pair
+#print axioms Hex.Honey.Series.Long.axis
+#print axioms Hex.Honey.Series.Long.sign
+#print axioms Hex.Honey.Series.Parallel.forms
+#print axioms Hex.Honey.Series.Guard.portion
+#print axioms Hex.Honey.Series.Guard.separate
+#print axioms Hex.Honey.Series.Guard.oblique
+#print axioms Hex.Honey.Series.words_card
+#print axioms Hex.Honey.Series.words_spec
+#print axioms Hex.Honey.Series.Certified.placement
+#print axioms Hex.Honey.Series.Certified.patch
+#print axioms Hex.Honey.Series.Certified.extremal
+#print axioms Hex.Honey.Series.Certified.wide
+#print axioms Hex.Honey.Series.Certified.read
+#print axioms Hex.Honey.Series.Certified.no_mirror
+#print axioms Hex.Honey.Series.Certified.injective
+#print axioms Hex.Honey.Series.Certified.two
+#print axioms Hex.Honey.Series.Certified.many
+#print axioms Hex.Honey.Series.verified
+#print axioms Hex.Honey.Grow.AtLeast.mono
+#print axioms Hex.Honey.Grow.half_family
+#print axioms Hex.Honey.Grow.interview
+#print axioms Hex.Honey.Grow.same_root
+#print axioms Hex.Honey.Grow.limits
+#print axioms Hex.Honey.Grow.AtLeast.upper
+#print axioms Hex.Honey.Grow.stops
+#print axioms Hex.Honey.Grow.N_attained
+#print axioms Hex.Honey.Grow.N_iff
+#print axioms Hex.Honey.Grow.N_bound
+#print axioms Hex.Honey.Grow.N_positive
+#print axioms Hex.Honey.Grow.Catalogue.number
+#print axioms Hex.Honey.Grow.N_complete
+#print axioms Hex.Honey.Grow.multiplicity
+#print axioms Hex.Honey.Grow.billion
+#print axioms Hex.Honey.Grow.exponential
+#print axioms Hex.Honey.Grow.N_initial
+#print axioms Hex.Honey.Grow.N_lower
+#print axioms Hex.Honey.Grow.N_upper
+#print axioms Hex.Honey.Grow.N_growth
