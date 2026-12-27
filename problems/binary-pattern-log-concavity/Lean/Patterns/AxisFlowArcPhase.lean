@@ -55,8 +55,9 @@ theorem arc_wave (x u : ℝ) (n j : ℕ) :
   split
   · rename_i h
     subst j
-    simp [intervalIntegral.integral_const,Complex.real_smul]
-    <;> ring
+    simp only [sub_self,zero_mul,Complex.exp_zero,intervalIntegral.integral_const,
+      Complex.real_smul,Complex.ofReal_sub,Complex.ofReal_neg]
+    ring
   rename_i h
   rw [wave_cancel h,mul_zero]
 

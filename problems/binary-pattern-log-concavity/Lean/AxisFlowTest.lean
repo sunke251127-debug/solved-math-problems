@@ -424,3 +424,23 @@ example {x : ℝ} (h : SaddlePoint c z x) (hr : h.range)
     (∫ u in (0:ℝ)..10, h.focus d (948/1000) u) ≤
       69/10^12*(1+Patterns.Density.profile c.p x z)*Real.pi :=
   h.focus_signed_late hr he hk d hg
+
+example {x : ℝ} (h : SaddlePoint c z x) (hr : h.range)
+    (hk : 1000000000000000000 ≤ c.k)
+    (he : 1/4 ≤ Patterns.Density.share c.p x z) :
+    41/100 < Patterns.Density.share c.p x z ∧
+      Patterns.Density.profile c.p x z < 10073/10000 :=
+  ⟨h.bell_exclude hr hk he,h.bell_flat hr hk he⟩
+
+example {x : ℝ} (h : SaddlePoint c z x) (hr : h.range)
+    (hk : 1000000000000000000 ≤ c.k)
+    (he : 1/4 ≤ Patterns.Density.share c.p x z)
+    (hv : 73/10000 ≤ Patterns.Density.profile c.p x z) :
+    (Patterns.Density.profile c.p x z-73/10000)*scale 1 c.k < c.gap z :=
+  h.bell_gap hr hk he hv
+
+example {x : ℝ} (h : SaddlePoint c z x) (hr : h.range)
+    (hk : 1000000000000000000 ≤ c.k)
+    (he : 1/4 ≤ Patterns.Density.share c.p x z) (hg : h.score < 944/1000) :
+    Patterns.Density.profile c.p x z < 9514/10000 :=
+  h.bell_after hr hk he hg

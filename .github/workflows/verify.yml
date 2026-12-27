@@ -113,12 +113,20 @@ jobs:
           key: ${{ steps.inputs.outputs.key }}
 
       - name: Check the reference slopes and the pressure of the score distribution
+        id: flow
         run: |
           lake build Patterns.AxisBandSwitch Patterns.AxisBandGrowth \
             Patterns.AxisBandPrevious Patterns.AxisPressureProfile \
             Patterns.AxisPressureStrip Patterns.AxisFlowShares \
             Patterns.AxisFlowPositive Patterns.AxisBandObstruction Patterns.AxisPressureAll \
             Patterns.AxisBandOrdinary Patterns.AxisBandGain Patterns.AxisFlowAll
+
+      # If an early failure blocks dependent modules, also report their
+      # diagnostics. A failed build still fails this job and the PR check.
+      - name: Trace downstream errors in the unbuilt AxisFlow files
+        if: failure() && steps.flow.outcome == 'failure' && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        timeout-minutes: 20
+        run: python3 diagnose_flow.py
 
       - name: Check the density bounds and the minimizing lengths
         run: lake build Patterns.PeakWindow

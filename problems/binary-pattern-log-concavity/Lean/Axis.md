@@ -716,7 +716,29 @@ $$
  \int_0^{10}\big(2f_2(u)-qf_0(u)\big)\,du
  \le69\cdot10^{-12}(1+H)\pi .
 $$
-Use $q=1$ at every candidate or $q=0.948$ if $G<0.944$. A lower bound on this integral is still needed to exclude a contact.
+Use $q=1$ at every candidate or $q=0.948$ if $G<0.944$. The next section supplies a lower bound in one range.
+
+<a name="profile-test"></a>
+
+## Which large-score contacts can be excluded?
+
+For a [candidate saddle](Patterns/AxisFlowSaddleRange.lean) with $k\ge10^{18}$ and $e\ge1/4$, the [profile bound](Patterns/AxisFlowBellGap.lean) gives
+$$
+ H<1.0073,\qquad G<0.944\ \Longrightarrow\ H<0.9514 .
+$$
+Here $H=\mu^2/V$ is evaluated at the actual saddle. When $H\ge0.0073$ we also have $G>(H-0.0073)Q_k$. But for $e\le0.41$, a [direct estimate](Patterns/AxisFlowBellLower.lean) gives $H\ge1.01$. Thus [the entire interval](Patterns/AxisFlowBellExclude.lean) $1/4\le e\le0.41$ is excluded. The bounds use the integer score itself, without passing to a limit.
+
+**How the error is paid for.** Put $h=p\theta$, $u=\sigma\theta$ and $v=u^2/r$. The [tilt estimate](Patterns/AxisFlowBellThreshold.lean) yields $400000p\le\sigma$. On $0\le u\le10$, the [leading root](Patterns/AxisFlowBellRoot.lean) satisfies $\lvert A-1+v/2\rvert\le8hv$. Telescoping the difference of [two powers](Patterns/AxisFlowBellPower.lean) preserves Gaussian decay. For $0\le q\le1$ the [signed integrand](Patterns/AxisFlowBellPoint.lean) differs from
+$$
+ \frac{1+e}{2}(Hu^2-q)\exp(-u^2/2)
+$$
+by at most
+$$
+ \frac{1+H}{400000}(18u^4+50u^2+20)u\exp(-u^2/3)+3\cdot10^{-16}.
+$$
+The [polynomial times the Gaussian](Patterns/AxisFlowBellPrimitive.lean) integrates to at most $741$. For $H\ge q$, the [model integral](Patterns/AxisFlowBellIntegral.lean) is at least $25(H-q)/48-H/10^5$. Combining with the count test for $G\le qQ_k$ gives $H<q+0.0073$.
+
+These Lean sources await the full build and axiom audit. Smaller scores and the remaining shares still need estimates.
 
 <a name="pieces"></a>
 

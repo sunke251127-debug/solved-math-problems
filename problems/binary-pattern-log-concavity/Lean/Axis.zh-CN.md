@@ -716,7 +716,29 @@ $$
  \int_0^{10}\big(2f_2(u)-qf_0(u)\big)\,du
  \le69\cdot10^{-12}(1+H)\pi .
 $$
-全部候选都可以取 $q=1$，若 $G<0.944$ 还可以取 $q=0.948$。要排除接触，还需要这个积分的下界。
+全部候选都可以取 $q=1$，若 $G<0.944$ 还可以取 $q=0.948$。下一节给出一段范围内的积分下界。
+
+<a name="profile-test"></a>
+
+## 大得分下能排除哪些接触？
+
+对满足 $k\ge10^{18}$、$e\ge1/4$ 的[候选鞍点](Patterns/AxisFlowSaddleRange.lean)，[密度界](Patterns/AxisFlowBellGap.lean)给出
+$$
+ H<1.0073,\qquad G<0.944\ \Longrightarrow\ H<0.9514 .
+$$
+这里 $H=\mu^2/V$ 取实际鞍点的值。当 $H\ge0.0073$ 时还有 $G>(H-0.0073)Q_k$。但在 $e\le0.41$ 时，[直接估计](Patterns/AxisFlowBellLower.lean)给出 $H\ge1.01$。因此可以[排除整段](Patterns/AxisFlowBellExclude.lean) $1/4\le e\le0.41$。这些界直接适用于整数得分，无需求极限。
+
+**误差推导。** 记 $h=p\theta$，$u=\sigma\theta$，$v=u^2/r$。[倾斜估计](Patterns/AxisFlowBellThreshold.lean)给出 $400000p\le\sigma$。在 $0\le u\le10$ 上，[主根](Patterns/AxisFlowBellRoot.lean)满足 $\lvert A-1+v/2\rvert\le8hv$。对[两个幂之差](Patterns/AxisFlowBellPower.lean)逐项相消，可保留高斯衰减。当 $0\le q\le1$ 时，[带符号的被积函数](Patterns/AxisFlowBellPoint.lean)与
+$$
+ \frac{1+e}{2}(Hu^2-q)\exp(-u^2/2)
+$$
+的绝对误差至多为
+$$
+ \frac{1+H}{400000}(18u^4+50u^2+20)u\exp(-u^2/3)+3\cdot10^{-16}.
+$$
+其中[多项式与高斯函数之积](Patterns/AxisFlowBellPrimitive.lean)的积分至多为 $741$。当 $H\ge q$ 时，[近似式的积分](Patterns/AxisFlowBellIntegral.lean)至少为 $25(H-q)/48-H/10^5$。结合 $G\le qQ_k$ 的计数判据，得到 $H<q+0.0073$。
+
+这批 Lean 稿仍待完整编译与公理审计。较低得分和其余单格比例还需估计。
 
 <a name="pieces"></a>
 
