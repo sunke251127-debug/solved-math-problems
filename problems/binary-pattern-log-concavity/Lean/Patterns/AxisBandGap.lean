@@ -51,7 +51,6 @@ private theorem quotient {a b d : ℝ} (ha : 0 < a) (hb : 0 < b) (hd : 0 < d)
       k * (-(((A/z*d+a*(D/z))*b^2-a*d*(↑(2:ℕ)*b^(2-1:ℕ)*(B/z)))/(b^2)^2)) := by
   norm_num
   field_simp
-  <;> ring
 
 theorem gap_deriv (hz : 0 < z) (h : Supported c z) :
     HasDerivAt c.gap (-(multiple c z * bend c z) / z) z := by

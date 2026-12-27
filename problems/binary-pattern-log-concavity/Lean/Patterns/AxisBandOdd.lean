@@ -54,8 +54,7 @@ theorem branch_deriv (hp : 1 ≤ P) (hz : 0 < z) (ho : j%2 = 1) :
       scale 1 j * (-(((j:ℝ)+1) * (response (j/2) (z/(P:ℝ)^2) /
         (z/(P:ℝ)^2) * (1/(P:ℝ)^2)))) by
     unfold drop
-    field_simp
-    <;> ring]
+    field_simp]
   exact h
 
 end Patterns.Weighted.AxisBand

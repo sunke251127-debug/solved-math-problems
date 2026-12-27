@@ -42,7 +42,6 @@ theorem elasticity_eq (ht : 0 < t) (m : ℕ) :
   rw [response,elasticity,loss_value ht,one_div]
   have ho := odd_pos (inv_pos.mpr ht).le m
   field_simp
-  <;> ring
 
 theorem speed_smooth (hx : 0 ≤ x) (m : ℕ) : DifferentiableAt ℝ (speed m) x := by
   induction m with

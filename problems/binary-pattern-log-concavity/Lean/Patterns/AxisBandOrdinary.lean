@@ -20,7 +20,6 @@ theorem ordinary_eq (hp : 1 ≤ P) (hz : 0 < z) (j : ℕ) :
       marginal (j/2) (z/(P:ℝ)^2) := by
   unfold drop marginal
   field_simp
-  <;> ring
 
 theorem ordinary_strict (hp : 1 ≤ P) (hu : 0 < u) (huv : u < v) (hj : 2 ≤ j) :
     drop P j u / u < drop P j v / v := by

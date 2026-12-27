@@ -78,7 +78,7 @@ Fix $P,K\ge1$ and let $j$ be the first odd score at least $K$. Write $E_J$ for t
 $$
                   1<u\le b\le v<w\le d.
 $$
-All three marked weights $u,v,w$ belong to $E_J$. Immediately to the left of $u,w$ the band fails. Immediately to the right of $v$ it fails as well. At each mark a finite center attains the band minimum both there and throughout a neighborhood on the failing side. The center can depend on the mark and on $J$. The marks are algebraic and each selected score is at least three. The case $u=v$ includes a singleton.
+All three marked weights $u,v,w$ belong to $E_J$. Immediately to the left of $u,w$ the band fails. Immediately to the right of $v$ it fails as well. At each mark a finite center attains the band minimum both there and throughout a neighborhood on the failing side. The center can depend on the mark and on $J$. The marks are algebraic and each selected score is [at least four](Patterns/AxisBandScores.lean). The case $u=v$ includes a singleton.
 
 **Why the same two weights?** Take points $a<b<x<d$ that fail, pass, fail and pass for the full problem. The two finite violations persist as the ceiling grows. In the [closed band](Patterns/AxisBandClosed.lean), take the first pass after $a$, the last pass before $x$ and the first pass after $x$. The later success keeps the failing sides inside the first-order cap. Its [finite table](Ray.md) and one-sided constancy of rational comparisons give [`Patterns.Weighted.AxisBand.minimizing`](Patterns/AxisBandEdge.lean). This proves [`Patterns.Weighted.AxisBand.persist`](Patterns/AxisBandTriple.lean).
 
@@ -115,6 +115,43 @@ $$
 See [`Patterns.Weighted.AxisBand.gap_deriv`](Patterns/AxisBandGap.lean) and [`Patterns.Weighted.AxisBand.tilt_deriv`](Patterns/AxisBandCurvature.lean). At a tie all three rows are positive and $G=D$. A departure requires $\delta^2 a\ge0$. A return on the constant branch requires $\delta^2 a\le0$. [The combined test](Patterns/AxisBandSlopes.lean) allows different scores at the two marks.
 
 **The ordinary derivatives are ordered too.** Set $E=x^j/C_j(x)^2$ and $\mu=xE'/E$. Along with $1\le\mu\le j$, [the reciprocal calculation](Patterns/AxisBandGrowth.lean) gives $x\mu'\ge1-\mu$ and $x(xE')'\ge E(\mu^2-\mu+1)$. In particular $E'$ increases strictly for $j\ge3$. Applying the branch comparisons after dividing by the respective weights gives $G_m'(v)\le G_i'(u)$. If $K\ge2$, $u<v$ and $G_i'(u)<0$, the order is strict by [`Patterns.Weighted.AxisBand.Edge.ordinary_strict`](Patterns/AxisBandOrdinary.lean).
+
+<a name="hole"></a>
+
+## One column per interval of failure
+
+Fix the orientation, split and score. A [column contact](Patterns/AxisBandColumn.lean) is a tie at a weight in the cap where all supported lengths in that column pass, and a single length fails just to one side. Every contact has [score $k\ge4$](Patterns/AxisBandScores.lean) and minimizes the gap over all supported lengths. [Both neighboring lengths](Patterns/AxisBandNeighbors.lean) have positive middle rows, even for $p=1$.
+
+[`Patterns.Weighted.AxisBand.pairs`](Patterns/AxisBandHole.lean) gives an equivalent test for a third component. There are two fixed weights $b,d\in E(P,K)$ such that for every sufficiently large $J$ there are
+$$
+  1<a<u\le b\le v<w\le d .
+$$
+One column fails throughout $(a,u)$, another throughout $(v,w)$. At each interior weight some length fails in the specified column. The length can vary. Both ends are column contacts. The returns at $u,w$ also pass the entire score band and minimize it just to the left. The columns need not be distinct.
+
+To obtain $v$, keep the column that returns at $w$. Take its [last pass](Patterns/AxisBandResize.lean) between $b$ and the last interval of failure before $w$. Uniform shortening supplies a finite length witnessing the departure at $v$. Conversely two interior failures and the successes $b,d$ violate the four-point test. This includes $u=b=v$.
+
+**What remains to exclude.** The [slope comparison at $b$](Patterns/AxisBandPivot.lean) now uses the same pattern at $v,w$. Write $j$ for the first odd score and use $S,T$ above. By [`Patterns.Weighted.AxisBand.obstruction`](Patterns/AxisBandObstruction.lean) a counterexample requires the last row or, for all sufficiently large $J$, at least one of the first three.
+
+| Case | Necessary condition |
+|---|---|
+| Short pattern | A return with $p<55$ at or before $d$. |
+| Small drop | At a return $u\le b$, $p\ge55$, $u\le2000P^2$, $S(u)<3/100$ and $T_i(u)<3/100$. |
+| Large drop | At the departure $v\ge b$ in the column returning at $w$, $p\ge55$, $S(v)>1/4$ and $T_m(v)>1/4$. |
+| Intermediate success | $S(b)\le1/4$ and either $S(b)\ge3/100$ or $b>2000P^2$. |
+
+The last row concerns all scores. It can occur for some cutoffs. The [analytic estimates](../two-run/critical-function/10-axis.md) use these thresholds in a specific parameter range. The Lean result here is the necessary condition alone.
+
+<a name="three"></a>
+
+## The first cutoff and all three-bit patterns
+
+Let $p=1$, $r=k+\rho$ be the tiling length and $b=\lfloor r/2\rfloor$. For all scores $k\ge K$, all lengths and every $z>0$, [`Patterns.Weighted.AxisBand.three_gain`](Patterns/AxisBandGain.lean) strengthens the [three-bit rate bound](ThreeBit.md#cap) to
+$
+ \frac{-G}{z}\left(1+\frac{b}{12z}\right)^2 < \operatorname{cap}(K).
+$
+An even row or an empty upper neighbor gives a negative left side. For $r=2b+1$ only the highest determinant coefficient can be negative. With $m_i$ the middle row coefficients, [the previous-term estimate](Patterns/AxisBandPrevious.lean) gives $12m_{b-1}\ge b m_b$ for $b\ge1$, including the boundary correction. Retaining [both terms](Patterns/AxisBandTwoTerms.lean) in the denominator gives the squared factor.
+
+Take $P=K=1$. For $z\ge1$ and $k\ge4$, use $b\ge2$ and $\operatorname{cap}(4)=6/7$. Since $(4z-2)(1+1/(3z))/(3z)\ge8/9$, this implies $G>(2-4z)/3$. Smaller scores and the unit interval are strict as well. [`Patterns.Weighted.AxisBand.first_iff`](Patterns/AxisBandThree.lean) leaves only supported triples with $p\ge2$, $k\ge4$ and $2k+p\le n+4$ to test against the **original** reference.
 
 <a name="reduction"></a>
 

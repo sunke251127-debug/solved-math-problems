@@ -43,3 +43,28 @@ example {u v : ℝ} (hp : 1 ≤ P) (hk : 2 ≤ K) (huv : u < v)
     (hi : Edge P K J .left u i) (hm : Edge P K J .right v m) (hu : 0 < fall i.gap u) :
     deriv m.gap v < deriv i.gap u :=
   hi.ordinary_strict hm hp hk huv hu
+
+example (hp : 1 ≤ P) (hk : 1 ≤ K) (h : Point P K s t i) :
+    4 ≤ i.k ∧ i.gap t ≤ Joint.trial i t (i.n-1) ∧ i.gap t ≤ Joint.trial i t (i.n+1) :=
+  ⟨h.four hp hk,h.neighbors⟩
+
+example (hp : 1 ≤ P) (hk : 1 ≤ K) (h : ¬AtMostTwo (valid P K)) :
+    ∃ b ∈ valid P K, ∃ y ∈ valid P K, ∀ᶠ r in atTop, AxisBand.Pair P K r b y :=
+  (AxisBand.pairs hp hk).mp h
+
+example (hp : 1 ≤ P) (hk : 1 ≤ K) (h : Hole P K t w l) :
+    ∃ n, ∃ hn : 1 ≤ n, Point P K .right t (Joint.resize l n hn) ∧ 4 ≤ l.k := by
+  obtain ⟨n,hn,hs⟩ := h.2.2.2
+  exact ⟨n,hn,hs,h.four hp hk⟩
+
+example (hp : i.p = 1) (ht : 0 ≤ t) (hi : 0 < i.row t i.k) :
+    reference 1 1 t < i.gap t :=
+  first_three hp ht hi
+
+example (hp : i.p = 1) (hk : 4 ≤ i.k) (ht : 0 < t) :
+    -i.gap t / t * (1 + ((Excess.R i i.k/2:ℕ):ℝ)/(12*t))^2 < 6/7 := by
+  have he : DimerSign.cap 4 = 6/7 := by
+    rw [DimerSign.cap_value (by decide),show Patterns.firstOddAtLeast 4 = 5 by decide]
+    norm_num
+  rw [← he]
+  exact three_gain hp hk ht

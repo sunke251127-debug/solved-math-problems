@@ -70,7 +70,6 @@ theorem mean_deriv (hz : 0 < z) (hi : 0 < c.row z i) :
         c.row z i ^ 2 := by
     unfold variance mean
     field_simp
-    <;> ring
   rw [he]
   exact (raw_deriv c i 1 hz).fun_div (row_deriv c i hz) hi.ne'
 

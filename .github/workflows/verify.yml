@@ -75,7 +75,7 @@ jobs:
             Patterns.ThreeBitMargin Patterns.ExcessSharp \
             Patterns.DimerSignAll Patterns.SmallSignEven Patterns.SmallSignSeries Patterns.SmallSignParity \
             Patterns.FixedRateLong Patterns.FixedRateShort Patterns.FixedRateSix \
-            Patterns.FixedRatePositive Patterns.FixedRateTangent
+            Patterns.FixedRatePositive Patterns.FixedRateTangent Patterns.AxisBandGain
 
       - name: Check the independent reductions for all weights and the final ray
         run: |
@@ -83,7 +83,8 @@ jobs:
             Patterns.RatioDichotomy Patterns.SpaceDecision Patterns.RecoveryTransfer \
             Patterns.PermanentSharp Patterns.ChampionGlobal Patterns.ThreeBitRestricted \
             Patterns.CoverAll Patterns.HermiteRateSequences Patterns.ExcessUnbounded \
-            Patterns.SmallSignAll Patterns.FixedRateAll Patterns.ManyRootsAll Patterns.AxisBandAll
+            Patterns.SmallSignAll Patterns.FixedRateAll Patterns.ManyRootsAll \
+            Patterns.AxisBandOrdinary Patterns.AxisBandObstruction
 
       - name: Check the density bounds and the minimizing lengths
         run: lake build Patterns.PeakWindow

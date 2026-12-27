@@ -78,7 +78,7 @@ $$
 $$
                   1<u\le b\le v<w\le d.
 $$
-这三处标记 $u,v,w$ 都属于 $E_J$。在 $u,w$ 紧左侧以及 $v$ 紧右侧，得分范围内有比较失效。每处都能选出一个有限中心，在该点及紧邻的失效侧始终取到整段得分的最小值。中心允许随位置和 $J$ 改变。三处权重均为代数数，所选得分至少为三。允许 $u=v$，从而覆盖单点。
+这三处标记 $u,v,w$ 都属于 $E_J$。在 $u,w$ 紧左侧以及 $v$ 紧右侧，得分范围内有比较失效。每处都能选出一个有限中心，在该点及紧邻的失效侧始终取到整段得分的最小值。中心允许随位置和 $J$ 改变。三处权重均为代数数，所选得分[至少为四](Patterns/AxisBandScores.lean)。允许 $u=v$，从而覆盖单点。
 
 **为什么能固定两个权重？** 在原问题中取依次失效、通过、失效、通过的 $a<b<x<d$。两个有限违例在增大上限后仍在。[得分范围的成立集闭](Patterns/AxisBandClosed.lean)，于是可取 $a$ 后的首次通过、$x$ 前的末次通过以及 $x$ 后的首次通过。后面还有通过点，保证所需失效侧仍在一阶许可范围内。由其[有限表](Ray.zh-CN.md)及有理函数比较的单侧稳定性得到 [`Patterns.Weighted.AxisBand.minimizing`](Patterns/AxisBandEdge.lean)，进而得到 [`Patterns.Weighted.AxisBand.persist`](Patterns/AxisBandTriple.lean)。
 
@@ -115,6 +115,43 @@ $$
 见 [`Patterns.Weighted.AxisBand.gap_deriv`](Patterns/AxisBandGap.lean) 与 [`Patterns.Weighted.AxisBand.tilt_deriv`](Patterns/AxisBandCurvature.lean)。接触时必然三列均正且 $G=D$。离开点要求 $\delta^2 a\ge0$，常数支上的恢复点要求 $\delta^2 a\le0$。[合并检验](Patterns/AxisBandSlopes.lean)允许两处得分不同。
 
 **普通导数的次序。** 令 $E=x^j/C_j(x)^2$、$\mu=xE'/E$。由[倒数变量的计算](Patterns/AxisBandGrowth.lean)，除了 $1\le\mu\le j$，还有 $x\mu'\ge1-\mu$ 和 $x(xE')'\ge E(\mu^2-\mu+1)$。因此 $j\ge3$ 时 $E'$ 严格递增。将各支的接触比较分别除以对应权重得 $G_m'(v)\le G_i'(u)$。若 $K\ge2$、$u<v$ 且 $G_i'(u)<0$，则严格，见 [`Patterns.Weighted.AxisBand.Edge.ordinary_strict`](Patterns/AxisBandOrdinary.lean)。
+
+<a name="hole"></a>
+
+## 一段失效固定一列
+
+固定方向、拆分和得分。[列接触](Patterns/AxisBandColumn.lean)指在一阶许可范围内取等，这一列所有有支撑的串长都通过，但有一个固定串长在紧邻的某一侧失效。每个接触都满足[得分 $k\ge4$](Patterns/AxisBandScores.lean)，并在这一列的所有有支撑串长中取到最小间隙。[相邻两个串长](Patterns/AxisBandNeighbors.lean)的中间行都为正，含 $p=1$。
+
+[`Patterns.Weighted.AxisBand.pairs`](Patterns/AxisBandHole.lean) 给出第三段的等价判据。存在两个固定权重 $b,d\in E(P,K)$，对每个足够大的 $J$ 都有
+$$
+  1<a<u\le b\le v<w\le d .
+$$
+分别固定一列在 $(a,u)$ 和 $(v,w)$ 上失效。每个内点都有该列中的某个串长失效，串长可随权重变化。每段的两端都是列接触。恢复点 $u,w$ 还通过整个得分范围的比较，并在紧左侧取到该范围的最小值。两列允许相同。
+
+取 $v$ 时固定在 $w$ 恢复的那一列。从 $b$ 起直到 $w$ 前的最后一段失效，找该列[最后一次通过](Patterns/AxisBandResize.lean)的位置。用统一缩短结论得到在 $v$ 离开的一个有限串长。反过来，两个内部失效点和有效点 $b,d$ 就违反四点判据。这也包括 $u=b=v$。
+
+**还须排除什么？** 现在可在 $v,w$ 固定同一模式，做[经由 $b$ 的斜率比较](Patterns/AxisBandPivot.lean)。令 $j$ 为首个奇数得分，沿用上文的 $S,T$。由 [`Patterns.Weighted.AxisBand.obstruction`](Patterns/AxisBandObstruction.lean)，反例必须满足下表末行，或者对所有足够大的 $J$ 都满足前三行中的至少一行。
+
+| 情形 | 必要条件 |
+|---|---|
+| 短模式 | 在 $d$ 或之前有 $p<55$ 的恢复点。 |
+| 下降慢 | 在恢复点 $u\le b$ 有 $p\ge55$、$u\le2000P^2$、$S(u)<3/100$ 和 $T_i(u)<3/100$。 |
+| 下降快 | 取在 $w$ 恢复的列，在离开点 $v\ge b$ 有 $p\ge55$、$S(v)>1/4$ 和 $T_m(v)>1/4$。 |
+| 中间区域有效 | $S(b)\le1/4$，并且 $S(b)\ge3/100$ 或 $b>2000P^2$。 |
+
+末行是所有得分都通过的条件，在部分截断下确实可能成立。[解析估计](../two-run/critical-function/10-axis.md)在特定参数范围使用这些阈值。这里的 Lean 结论只给出必要条件。
+
+<a name="three"></a>
+
+## 首个截断的全部三位模式
+
+取 $p=1$，记铺砖长度 $r=k+\rho$ 及 $b=\lfloor r/2\rfloor$。对所有得分 $k\ge K$、任意串长和每个 $z>0$，[`Patterns.Weighted.AxisBand.three_gain`](Patterns/AxisBandGain.lean) 把[三位模式的损失界](ThreeBit.zh-CN.md#cap)加强为
+$
+ \frac{-G}{z}\left(1+\frac{b}{12z}\right)^2 < \operatorname{cap}(K).
+$
+偶数行或右邻为空时左边为负。若 $r=2b+1$，行列式只有最高次系数可能为负。记中间行的系数为 $m_i$。由[次高项估计](Patterns/AxisBandPrevious.lean)，$b\ge1$ 时有 $12m_{b-1}\ge b m_b$，包括边界修正。分母中[保留这两项](Patterns/AxisBandTwoTerms.lean)就得到平方因子。
+
+现在取 $P=K=1$。在 $z\ge1$ 和 $k\ge4$ 时使用 $b\ge2$ 和 $\operatorname{cap}(4)=6/7$。由 $(4z-2)(1+1/(3z))/(3z)\ge8/9$ 得 $G>(2-4z)/3$。更小的得分和单位区间也有严格比较。由 [`Patterns.Weighted.AxisBand.first_iff`](Patterns/AxisBandThree.lean)，只须对 $p\ge2$、$k\ge4$、$2k+p\le n+4$ 的三个得分行都为正的中心继续检验，仍使用**原参照**。
 
 <a name="reduction"></a>
 

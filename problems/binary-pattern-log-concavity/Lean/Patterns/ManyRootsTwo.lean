@@ -45,7 +45,7 @@ theorem Two.zeros (h : Two c) :
       ∀ z : ℝ, 0 ≤ z → (wordDet c z=0 ↔ z=s ∨ z=t) := by
   obtain ⟨_,hb,s,t,hs,h₁,h₂,hf⟩ := h
   refine ⟨s,t,hs,h₁.trans h₂,fun z hz => ?_⟩
-  rw [hf z]
+  rw [hf z hz]
   have he := (sq_pos_of_pos hb).ne'
   rw [mul_eq_zero,mul_eq_zero,sub_eq_zero,sub_eq_zero,or_iff_right he]
 
