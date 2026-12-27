@@ -12,7 +12,7 @@ $$
 H(1)=1,\qquad H(2)=13,\qquad H(k)=\left\lceil\frac{35k-17}{4}\right\rceil\quad(k\ge3).
 $$
 
-每个更大的整数规模都可实现。**首次小于 $9k-5$ 是 $k=7$ 时的 57 面图**。Lean 验证了精确阈值、极限 $35/4$ 以及附加源汇差条件的极值。[Lean 完整分类](problems/hexagonal-forcing/formal/SmallResult.lean)给出 $k=1,2,3,4$ 时分别有 **1、1、4、8 种最优形状**。[首对同谱形状](problems/hexagonal-forcing/notes/17-最优形状与强迫谱的形式化.md)出现在 $k=4$。更大参数至 $k=12$ 的目录另有[有限计算](problems/hexagonal-forcing/notes/12-最优形状的树上分类.md)。
+每个更大的整数规模都可实现。**首次小于 $9k-5$ 是 $k=7$ 时的 57 面图**。Lean 验证了精确阈值、极限 $35/4$ 以及附加源汇差条件的极值。[Lean 完整分类](problems/hexagonal-forcing/formal/SmallResult.lean)给出 $k=1,2,3,4$ 时分别有 **1、1、4、8 种最优形状**。[首对同谱形状](problems/hexagonal-forcing/notes/17-最优形状与强迫谱的形式化.md)出现在 $k=4$。$9\le k\le12$ 的完整目录另有[有限计算](problems/hexagonal-forcing/notes/12-最优形状的树上分类.md)。
 
 [Lean 还证明了树宽的精确分类](problems/hexagonal-forcing/formal/TightWidth.lean)。最优规模下，单格的树宽为 2，其余均为 3。多用一格且 $k\ge2$ 时，树宽 3 总能达到，树宽 4 当且仅当 $k\ge9$ 才能达到。[联合分类](problems/hexagonal-forcing/notes/18-外层取等与树宽的联合分类.md)覆盖所有外层格数最少的规模。
 
@@ -22,7 +22,7 @@ $n>0$ 时，Lean 已给出 [$J(4n+3)$ 的精确值](problems/hexagonal-forcing/f
 
 八阶[全部 2,101 类最小格数图](problems/hexagonal-forcing/notes/29-八阶全部最优形状的分类.md)的 [Lean 分类](problems/hexagonal-forcing/formal/Complete8.lean)给出 1,188 类枢纽型与 913 类三六端型。细分的六个组不随完美匹配的选择而改变。
 
-[六阶分类](problems/hexagonal-forcing/notes/30-六阶最优图的区域归约与分组.md)的 [Lean 归约](problems/hexagonal-forcing/formal/SixReduction.lean)验证 4,309 个最优代表两两不全等，且其中的 4,181 项覆盖一切多区域分解。
+[六阶最优图](problems/hexagonal-forcing/notes/31-六阶的完整分类与多区域下界.md)的 [Lean 完整分类](problems/hexagonal-forcing/formal/twelve/Complete6.lean)给出 4,309 类，恰有 11 类达到最大独立集总数的最小值 512。限定多个区域后最小值为 2,080，恰有 125 类取等。至此一至八阶的最优图数、次级极值、联合最优图数与联合最优谱数均有形式化证明。
 
 [结论与反例](problems/hexagonal-forcing/RESULTS.md) · [论文 PDF](problems/hexagonal-forcing/output/pdf/六角系统中最大独立集强迫数的精确极值.pdf) · [Lean 主定理](problems/hexagonal-forcing/formal/Direct.lean) · [GitHub 验证](https://github.com/sunke251127-debug/solved-math-problems/actions/workflows/hexagonal-forcing.yml)
 

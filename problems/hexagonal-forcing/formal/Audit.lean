@@ -12,14 +12,17 @@ import Complete8
 import CompleteJoint8
 import CoreCycles
 import ExtraT
+import LowJoint
 import MeanOrder
 import Pair17
 import ShapeNumber
 import SharpFibre
-import SixReduction
+import SlimProof
 import SplitSmall
 import TightWidth
 import TinyT
+import TreeMass
+import TwelveRules
 
 #print axioms Hex.Bipartite.forcing_iff
 #print axioms Hex.scc_forcing
@@ -1154,3 +1157,116 @@ import TinyT
 #print axioms Hex.Honey.World.six_kind
 #print axioms Hex.Honey.World.six_multi_kind
 #print axioms Hex.Honey.World.six_multi
+#print axioms Hex.Honey.World.reset_safe
+#print axioms Hex.Honey.World.margin_le
+#print axioms Hex.Honey.World.margins
+#print axioms Hex.Honey.World.contact_sum
+#print axioms Hex.Honey.World.contact_bound
+#print axioms Hex.Honey.World.sources_ok
+#print axioms Hex.Honey.World.sinks_ok
+#print axioms Hex.Honey.World.two_cubes
+#print axioms Hex.Honey.World.low_rows
+#print axioms Hex.Honey.World.leaves_product
+#print axioms Hex.Honey.World.three_product
+#print axioms Hex.Honey.World.six_leaf_regular
+#print axioms Hex.Honey.World.six_leaf_mass
+#print axioms Hex.Honey.World.eight_leaf_mass
+#print axioms Hex.Honey.World.six_double_mass
+#print axioms Hex.Honey.World.six_hub_mass
+#print axioms Hex.Honey.World.short_mass
+#print axioms Hex.Honey.World.multi_mass
+#print axioms Hex.Honey.World.terminal_touch
+#print axioms Hex.Honey.World.active_obstruction
+#print axioms Hex.Honey.World.strict_margin
+#print axioms Hex.Honey.World.bias_pos
+#print axioms Hex.Honey.World.contact_exact
+#print axioms Hex.Honey.World.contact_strict
+#print axioms Hex.Honey.World.clip_mass
+#print axioms Hex.Honey.World.branch_clip
+#print axioms Hex.Honey.World.excess_all
+#print axioms Hex.Honey.World.tie_degree
+#print axioms Hex.Honey.World.peel_exists
+#print axioms Hex.Honey.World.excess_drop
+#print axioms Hex.Honey.World.patch_product
+#print axioms Hex.Honey.World.tree_mass
+#print axioms Hex.Honey.World.geometric_product
+#print axioms Hex.Honey.World.signal_hot
+#print axioms Hex.Honey.World.signal_total
+#print axioms Hex.Honey.World.signal_margin
+#print axioms Hex.Honey.World.signal_order
+#print axioms Hex.Honey.World.signal_diff
+#print axioms Hex.Honey.World.leaves_exact
+#print axioms Hex.Honey.World.inject_reply
+#print axioms Hex.Honey.World.three_exact
+#print axioms Hex.Honey.World.short_signal
+#print axioms Hex.Honey.World.eight_signal
+#print axioms Hex.Honey.World.slim_hub_formula
+#print axioms Hex.Honey.World.leaf_bias
+#print axioms Hex.Honey.World.five_eight_strong
+#print axioms Hex.Honey.World.six_rows_lower
+#print axioms Hex.Honey.World.short_strong
+#print axioms Hex.Honey.World.wide_hub_strong
+#print axioms Hex.Honey.World.seven_six_strong
+#print axioms Hex.Honey.World.multi_floor
+#print axioms Hex.Honey.World.branch_lower
+#print axioms Hex.Honey.World.six_stock
+#print axioms Hex.Honey.World.six_kind_iff_of
+#print axioms Hex.Honey.World.six_same_of
+#print axioms Hex.Honey.World.joint_six_solo
+#print axioms Hex.Honey.World.six_solo_rule_of
+#print axioms Hex.Honey.World.slim_iff_of
+#print axioms Hex.Honey.World.slim_cover
+#print axioms Hex.Honey.World.multi_threshold
+#print axioms Hex.Honey.Grow.cap_bound
+#print axioms Hex.Honey.Grow.has_six_label_of
+#print axioms Hex.Honey.Grow.joint_six_of
+#print axioms Hex.Honey.Grow.Witnesses.joint_of_iff
+#print axioms Hex.Honey.Grow.solo_floor
+#print axioms Hex.Honey.Grow.first_six
+#print axioms Hex.Honey.Grow.second_six
+#print axioms Hex.Honey.Grow.solo_mass
+#print axioms Hex.Honey.Grow.J6_upper
+#print axioms Hex.Honey.Grow.slim_values
+#print axioms Hex.Honey.Grow.solo_misses
+#print axioms Hex.Honey.Grow.low_valid
+#print axioms Hex.Honey.Grow.early_valid
+#print axioms Hex.Honey.Grow.early_pairs
+#print axioms Hex.Honey.Grow.register_exact
+#print axioms Hex.Honey.Grow.next_frequencies
+#print axioms Hex.Honey.Grow.solo_pairs
+#print axioms Hex.Honey.Grow.Witnesses.pair_rule
+#print axioms Hex.Honey.Grow.low_list
+#print axioms Hex.Honey.Grow.solo_not_2080
+#print axioms Hex.Honey.Grow.slim_mass_bins
+#print axioms Hex.Honey.Grow.ledger_entry
+#print axioms Hex.Honey.Grow.early_present
+#print axioms Hex.Honey.Grow.early_or
+#print axioms Hex.Honey.Grow.below_iff_of
+#print axioms Hex.Honey.Grow.at_threshold_of
+#print axioms Hex.Honey.Grow.early_iff_of
+#print axioms Hex.Honey.Grow.early_register_of
+#print axioms Hex.Honey.Grow.early_pair_of
+#print axioms Hex.Honey.Grow.get_page
+#print axioms Hex.Honey.Grow.page_member
+#print axioms Hex.Honey.Grow.paged_move
+#print axioms Hex.Honey.Grow.checks_sound
+#print axioms Hex.Honey.Grow.tested
+#print axioms Hex.Honey.Grow.OnStock.start
+#print axioms Hex.Honey.Grow.OnStock.cons_page
+#print axioms Hex.Honey.Grow.OnStock.start_book
+#print axioms Hex.Honey.Grow.OnStock.cons_book
+#print axioms Hex.Honey.Grow.twelve_rules
+#print axioms Hex.Honey.Grow.early_checked
+#print axioms Hex.Honey.Grow.bankSlim_ok
+#print axioms Hex.Honey.Grow.SlimBpass
+#print axioms Hex.Honey.Grow.SlimCpass
+#print axioms Hex.Honey.Grow.tiny_cap
+#print axioms Hex.Honey.Grow.capped4
+#print axioms Hex.Honey.Grow.capped5
+#print axioms Hex.Honey.Grow.capped7
+#print axioms Hex.Honey.six_light
+#print axioms Hex.Honey.J_six_of
+#print axioms Hex.Honey.joint6_iff_of
+#print axioms Hex.Honey.joint_six_bins_of
+#print axioms Hex.Honey.T_six_of
+#print axioms Hex.Honey.slim_tests

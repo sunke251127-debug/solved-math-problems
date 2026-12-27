@@ -12,7 +12,7 @@ $$
 H(1)=1,\qquad H(2)=13,\qquad H(k)=\left\lceil\frac{35k-17}{4}\right\rceil\quad (k\ge3).
 $$
 
-All larger sizes occur. The first improvement on $9k-5$ is **57 hexagons at $k=7$**. Lean verifies the threshold, the limit $35/4$ and the sharper minimum with a prescribed source/sink gap. [Lean also classifies all optimal shapes](problems/hexagonal-forcing/formal/SmallResult.lean) for $k=1,2,3,4$ with **1, 1, 4, 8 classes**. The [first pair with the same forcing polynomial](problems/hexagonal-forcing/formal/Collision.lean) occurs at $k=4$. Larger catalogues through $k=12$ use separate [finite computations](problems/hexagonal-forcing/notes/12-最优形状的树上分类.md).
+All larger sizes occur. The first improvement on $9k-5$ is **57 hexagons at $k=7$**. Lean verifies the threshold, the limit $35/4$ and the sharper minimum with a prescribed source/sink gap. [Lean also classifies all optimal shapes](problems/hexagonal-forcing/formal/SmallResult.lean) for $k=1,2,3,4$ with **1, 1, 4, 8 classes**. The [first pair with the same forcing polynomial](problems/hexagonal-forcing/formal/Collision.lean) occurs at $k=4$. The catalogues for $9\le k\le12$ use separate [finite computations](problems/hexagonal-forcing/notes/12-最优形状的树上分类.md).
 
 [Lean also determines the treewidth](problems/hexagonal-forcing/formal/TightWidth.lean). It is 2 for the single hexagon and 3 at every other minimum size. With one extra hexagon and $k\ge2$, width 3 is always attainable and width 4 is attainable exactly when $k\ge9$. The [joint classification](problems/hexagonal-forcing/notes/18-外层取等与树宽的联合分类.md) covers every size with the minimum number of exterior hexagons.
 
@@ -22,7 +22,7 @@ For $n>0$, the [secondary minimum at $k=4n+3$](problems/hexagonal-forcing/formal
 
 Lean also proves that [all 2,101 shapes minimizing area at $k=8$](problems/hexagonal-forcing/notes/29-八阶全部最优形状的分类.md) split into [six matching-independent classes](problems/hexagonal-forcing/formal/Complete8.lean). Of these shapes, 1,188 have a hub and 913 have three six-terminal regions.
 
-At $k=6$, [Lean verifies at least 4,309 distinct optimal shapes](problems/hexagonal-forcing/formal/SixReduction.lean). A [list of 4,181](problems/hexagonal-forcing/notes/30-六阶最优图的区域归约与分组.md) covers all decompositions with more than one region.
+The [complete order-six classification](problems/hexagonal-forcing/formal/twelve/Complete6.lean) gives [4,309 optimal shapes](problems/hexagonal-forcing/notes/31-六阶的完整分类与多区域下界.md), including 11 with the minimum of 512 maximum independent sets. Requiring multiple regions raises that minimum to 2,080, attained by 125 shapes. This completes all four counts of shapes, secondary minima, joint minimizers and joint spectra through $k=8$.
 
 [Proof guide and example](problems/hexagonal-forcing/README.md) · [Paper, Chinese PDF](problems/hexagonal-forcing/output/pdf/六角系统中最大独立集强迫数的精确极值.pdf) · [Lean theorem](problems/hexagonal-forcing/formal/Direct.lean) · [GitHub checks](https://github.com/sunke251127-debug/solved-math-problems/actions/workflows/hexagonal-forcing.yml)
 
