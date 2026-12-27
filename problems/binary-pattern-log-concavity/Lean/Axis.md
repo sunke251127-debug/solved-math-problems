@@ -174,7 +174,23 @@ $$
 $$
 After removing $m$ pairs, [counting placements](Patterns/AxisFlowSurvive.lean) keeps the residual count and an additional $m$ copies of the term ending with an ordinary tile. [One remaining slot](Patterns/AxisFlowOddSlots.lean) then needs only a square estimate. With [two slots](Patterns/AxisFlowEvenSlots.lean), a marked first slot can cost an extra term. When $m=1,2$, [eight integer comparisons](Patterns/AxisFlowPrefix.lean) bound this term at the first length to check. The [length order](Patterns/AxisFlowPropagate.lean) carries the bound to every larger length. For $m\ge3$ a square estimate suffices again.
 
-At $P=K=1$ the reference $2/3-4z/3$ is strictly lower for $z>1$. The unit interval, the three low scores and $p=1$ have separate proofs. Hence [`Patterns.Weighted.AxisBand.six_iff`](Patterns/AxisBandSix.lean) reduces membership to $p\ge4,\ k\ge4$ with three supported rows and $2k+p\le n+4$. Those comparisons remain open in Lean.
+At $P=K=1$ the reference $2/3-4z/3$ is strictly lower for $z>1$. The unit interval, the three low scores and $p=1$ have separate proofs. Hence [`Patterns.Weighted.AxisBand.six_iff`](Patterns/AxisBandSix.lean) reduces membership to $p\ge4,\ k\ge4$ with three supported rows and $2k+p\le n+4$.
+
+<a name="first-window"></a>
+
+### A weight interval and a finite range of pattern lengths
+
+At $P=K=1$, [`Patterns.Weighted.AxisBand.first_window`](Patterns/AxisBandFirstWindow.lean) gives $[0,5/4]\subseteq E(1,1)$. Even at the right endpoint every supported finite center satisfies a strict inequality.
+
+For $p\ge4$ write $A$ for the ordinary tile, $B$ for the double tile and $H=A^2+tB$ for their generating series, with $t\ge0$. [All adjacent minors except one](Patterns/AxisFlowCrest.lean) are nonnegative for every $t$. The remaining one is
+$$
+ H_{p+1}^2-H_pH_{p+2}=\frac{(p-1)(p-2)}{12}\big(p(p-1)-2(p-3)t\big).
+$$
+The path factors use $0\le t\le4z$. Thus [`Patterns.Weighted.AxisFlow.regular_iff`](Patterns/AxisFlowThreshold.lean) gives the exact criterion for the whole family of pairs. Under $8(p-3)z\le p(p-1)$ the [replacement of a double tile](Patterns/AxisFlowReplacement.lean) yields [`Patterns.Weighted.AxisFlow.regular_gap`](Patterns/AxisFlowRegularFloor.lean),
+$$
+ k^2(6p-14)G\ge-4(k+1)z.
+$$
+At $k\ge4$ this implies $G\ge-z/8$. For integers $p\ge4$, $(p-5)(p-6)\ge0$ gives the stated interval. For larger weights [`Patterns.Weighted.AxisBand.first_window_iff`](Patterns/AxisBandFirstWindow.lean) keeps only $p(p-1)<8(p-3)z$, hence $p+2<8z$. The score and word length remain unbounded. Sharpness at $p=5,6$ concerns the pair criterion alone.
 
 <a name="hole"></a>
 

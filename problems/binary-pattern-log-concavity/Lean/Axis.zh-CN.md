@@ -174,7 +174,23 @@ $$
 $$
 移走 $m$ 对槽后，[计算双块的位置数](Patterns/AxisFlowSurvive.lean)，得到剩余计数加上 $m$ 份以普通块结尾的项。[剩一槽时](Patterns/AxisFlowOddSlots.lean)用平方界即可。[剩两槽时](Patterns/AxisFlowEvenSlots.lean)，首槽标记可能产生额外损失。当 $m=1,2$ 时，在首个需要检验的长度作[八次整数比较](Patterns/AxisFlowPrefix.lean)，再用[长度顺序](Patterns/AxisFlowPropagate.lean)把估计推广到任意更大长度。当 $m\ge3$ 时，平方界已经足够。
 
-在 $P=K=1$ 时，参照 $2/3-4z/3$ 在 $z>1$ 上严格更低。单位区间、前三个得分和 $p=1$ 分别已有证明。因此 [`Patterns.Weighted.AxisBand.six_iff`](Patterns/AxisBandSix.lean) 将有效性判据缩小到 $p\ge4,\ k\ge4$、三列正支撑、$2k+p\le n+4$。这些剩余比较尚未在 Lean 中完成。
+在 $P=K=1$ 时，参照 $2/3-4z/3$ 在 $z>1$ 上严格更低。单位区间、前三个得分和 $p=1$ 分别已有证明。因此 [`Patterns.Weighted.AxisBand.six_iff`](Patterns/AxisBandSix.lean) 将有效性判据缩小到 $p\ge4,\ k\ge4$、三列正支撑、$2k+p\le n+4$。
+
+<a name="first-window"></a>
+
+### 有效权重区间和有限的模式长度范围
+
+取 $P=K=1$。[`Patterns.Weighted.AxisBand.first_window`](Patterns/AxisBandFirstWindow.lean) 给出 $[0,5/4]\subseteq E(1,1)$。即使在右端点，每个正支撑的有限中心也都严格超过参照。
+
+对 $p\ge4$，记普通块、双块的生成函数分别为 $A$、$B$，令 $H=A^2+tB$，其中 $t\ge0$。任取 $t$，[除一处以外的相邻子式](Patterns/AxisFlowCrest.lean)都非负。剩余一个恰为
+$$
+ H_{p+1}^2-H_pH_{p+2}=\frac{(p-1)(p-2)}{12}\big(p(p-1)-2(p-3)t\big).
+$$
+路径分解所用的参数在 $0\le t\le4z$ 内。因此 [`Patterns.Weighted.AxisFlow.regular_iff`](Patterns/AxisFlowThreshold.lean) 给出整族双槽核的精确判据。在 $8(p-3)z\le p(p-1)$ 时，[双块替换](Patterns/AxisFlowReplacement.lean)给出 [`Patterns.Weighted.AxisFlow.regular_gap`](Patterns/AxisFlowRegularFloor.lean)，即
+$$
+ k^2(6p-14)G\ge-4(k+1)z.
+$$
+在 $k\ge4$ 时得到 $G\ge-z/8$。对整数 $p\ge4$，由 $(p-5)(p-6)\ge0$ 得到上述区间。更大权重下，[`Patterns.Weighted.AxisBand.first_window_iff`](Patterns/AxisBandFirstWindow.lean) 只保留 $p(p-1)<8(p-3)z$，从而 $p+2<8z$。得分和串长仍无上界。$p=5,6$ 时的锐性仅指双槽核的判据。
 
 <a name="hole"></a>
 

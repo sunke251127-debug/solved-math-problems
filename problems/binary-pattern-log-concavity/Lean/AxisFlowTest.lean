@@ -1,5 +1,5 @@
 import Patterns.AxisFlowAll
-import Patterns.AxisBandSix
+import Patterns.AxisBandFirstWindow
 
 /-! Shorter-length identities, length comparisons and the first cutoff. -/
 
@@ -55,3 +55,18 @@ example (hz : 0 ≤ z) (h : z ∉ valid 1 1) :
   push Not at h
   obtain ⟨a,hp,hk,_,_,hg⟩ := h
   exact ⟨a,hp,hk,hg⟩
+
+example : (5/4:ℝ) ∈ valid 1 1 :=
+  AxisBand.first_window (by constructor <;> norm_num)
+
+example : RegularPairs 5 (5/4) ∧ RegularPairs 6 (5/4) := by
+  constructor
+  · apply (regular_iff (p:=5) (z:=5/4) (by decide) (by norm_num)).mpr
+    norm_num
+  · apply (regular_iff (p:=6) (z:=5/4) (by decide) (by norm_num)).mpr
+    norm_num
+
+example {t : ℝ} (ht : 5/4 < t) : ¬RegularPairs 5 t := by
+  rw [regular_iff (p:=5) (z:=t) (by decide) (by linarith)]
+  norm_num
+  linarith

@@ -51,7 +51,8 @@ theorem descend_many (h : RegularPairs p m.z) (c b j n : ℕ) :
   | zero => simp
   | succ b ih =>
     rw [Nat.mul_succ 2 b,← Nat.add_assoc j,show c+(2*b+2)=c+2+2*b by omega,
-      Nat.succ_mul b p,show n-(b*p+p)=n-p-b*p by omega,pow_succ',mul_pow,mul_assoc]
+      Nat.succ_mul b p,show n-(b*p+p)=n-p-b*p by omega,
+      show m.z^(b+1)=m.z*m.z^b by rw [pow_succ'],mul_pow,mul_assoc]
     exact (mul_le_mul_of_nonneg_left (ih (c+2) (n-p)) (sq_nonneg _)).trans
       (descend h c (j+2*b) n)
 
