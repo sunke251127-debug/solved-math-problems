@@ -18,7 +18,7 @@ variable {P K J B : ℕ} {z y : ℝ}
 /-- The reference and all supported values selected at this weight. -/
 def valuesAt (P K J B : ℕ) (z : ℝ) :=
   insert (reference P K z) ((fun c : Center => c.gap z) ''
-    {c ∈ (↑(table P K J B z) : Set Center) | 0 < c.row z c.k})
+    {c ∈ (↑(IntegerSearch.table P K J B z) : Set Center) | 0 < c.row z c.k})
 
 def covers (P K J B : ℕ) (z : ℝ) : Prop :=
   ∀ c : Center, c.fits P K → c.k ≤ J → 0 < c.row z c.k →
@@ -26,11 +26,11 @@ def covers (P K J B : ℕ) (z : ℝ) : Prop :=
 
 def solves (P K J B : ℕ) (z : ℝ) : Prop :=
   ∃ y, IsLeast (valuesAt P K J B z) y ∧ IsGLB (LongPattern.scores P K J z) y ∧
-    attaining P K J z y ⊆ ↑(table P K J B z)
+    attaining P K J z y ⊆ ↑(IntegerSearch.table P K J B z)
 
 theorem retain (hP : 1 ≤ P) (hK : 1 ≤ K) (hz : 0 ≤ z) (h : covers P K J B z)
     (he : y ≤ reference P K z) (hy : y ∈ lowerBounds (LongPattern.scores P K J z)) :
-    attaining P K J z y ⊆ ↑(table P K J B z) := by
+    attaining P K J z y ⊆ ↑(IntegerSearch.table P K J B z) := by
   rintro c ⟨hc,hi,hb,hg⟩
   have ht := h c hc hi hb (hg.le.trans he)
   exact table_member (c:=resize c 1 le_rfl) ⟨hc,hi,ht,rfl⟩ c.hn
@@ -61,7 +61,7 @@ theorem smaller (hP : 1 ≤ P) (hK : 1 ≤ K) (hj : firstOddAtLeast K ≤ J)
 
 theorem threshold (hP : 1 ≤ P) (hK : 1 ≤ K) (hj : firstOddAtLeast K ≤ J)
     (hz : 0 ≤ z) :
-    z ∈ LongPattern.window P K J ↔ ∀ c ∈ table P K J (bound P K J) z, 0 < c.row z c.k →
+    z ∈ LongPattern.window P K J ↔ ∀ c ∈ IntegerSearch.table P K J (bound P K J) z, 0 < c.row z c.k →
       reference P K z ≤ c.gap z := by
   constructor
   · intro hv c hc hi

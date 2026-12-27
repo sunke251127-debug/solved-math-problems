@@ -15,7 +15,7 @@ open Axis Joint LocalAxis LastShift IntegerSearch Set
 variable {P K J : ℕ} {z y : ℝ}
 
 theorem search_count (P K J : ℕ) (z : ℝ) :
-    (table P K J (bound P K J) z).card ≤ comparisons J (bound P K J) :=
+    (IntegerSearch.table P K J (bound P K J) z).card ≤ comparisons J (bound P K J) :=
   table_count P K J _ z
 
 theorem total (hP : 1 ≤ P) (hK : 1 ≤ K) (hz : 0 ≤ z)

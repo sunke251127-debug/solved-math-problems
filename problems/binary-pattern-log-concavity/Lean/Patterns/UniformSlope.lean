@@ -49,7 +49,7 @@ theorem large (hP : 1 ≤ P) (hi : K ≤ k) (hk : k ≤ J) (hz : 0 ≤ z)
       gcongr
     exact_mod_cast he
   have hj : (firstOddAtLeast K:ℝ)+2 ≤ (k:ℝ)+3 := by
-    have := odd_le_succ K
+    have := Axis.odd_le_succ K
     exact_mod_cast (by omega : firstOddAtLeast K+2 ≤ k+3)
   exact slope hp (lt_of_lt_of_le (by positivity) ht) (by positivity) hz (by positivity) hj ht
 

@@ -27,7 +27,8 @@ theorem short (hb : m.boundary ≤ 1) (hp : 1 ≤ p) (s r : ℕ)
     have ht : n < a+p := by simpa using hn
     have hh := block_le (anti m p s n 1) p a
     unfold block at hh
-    rw [row,outside m ht,mul_zero,add_zero,Nat.cast_one]
+    conv_lhs => rw [show (1:ℕ)+1 = 0+2 by decide,row]
+    rw [outside m ht,mul_zero,add_zero,Nat.cast_one]
     linarith only [hh,mul_nonneg (Nat.cast_nonneg (α:=ℝ) p) (nonnegative m p s n 1 a)]
   | more r ih _ =>
     rw [show (r+2)/2 = r/2+1 by omega,Nat.succ_mul] at hn
@@ -41,7 +42,7 @@ theorem short (hb : m.boundary ≤ 1) (hp : 1 ≤ p) (s r : ℕ)
       (by positivity : 0 ≤ ((r:ℝ)+2)*p)
     have ht := block_le (anti m p s n (r+2)) p a
     unfold block at ht
-    rw [row]
+    conv_lhs => rw [show r+2+1 = r+1+2 by omega,row]
     push_cast
     linarith only [ht,hz,hu,
       mul_nonneg (Nat.cast_nonneg (α:=ℝ) p) (nonnegative m p s n (r+2) a)]

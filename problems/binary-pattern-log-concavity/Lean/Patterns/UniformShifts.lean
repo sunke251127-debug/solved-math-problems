@@ -23,7 +23,7 @@ theorem add_changes (h : ∀ a : ℕ, (u-a)*(f a - f (a+1)) ≤ d*f a)
       have ht := ha (by omega : a ≤ a+t)
       rw [Nat.cast_add] at hs
       rw [Nat.cast_succ,show a+t.succ = a+t+1 by omega]
-      linarith only [ih,hs,ht,mul_le_mul_of_nonneg_left ht hd]
+      linarith only [ih,hs,ha (by omega : a ≤ a+t+1),mul_le_mul_of_nonneg_left ht hd]
   linarith only [hw,mul_nonneg (Nat.cast_nonneg (α:=ℝ) t) (hf (a+t))]
 
 variable {Z : ℝ} (m : Model Z) {p q n r s a N M t : ℕ}
