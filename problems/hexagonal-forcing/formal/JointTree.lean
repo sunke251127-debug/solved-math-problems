@@ -27,7 +27,7 @@ theorem thin_card (p : D.DistinctHues i) (q : t ∈ D.joint i) :
   have z := mt (p v m t q) n
   exact p u c v m ((show ∀ a b c : Bool, a ≠ c → b ≠ c → a=b by decide) _ _ _ y z)
 
-theorem through_iff (a : D.Regular) (b : i ∉ D.hubs) (q : t ∈ D.joint i) :
+theorem through_local (a : D.SmallRows i ∨ D.LargeRows i) (q : t ∈ D.joint i) :
     D.StraightThrough i t ((D.joint i).erase t) ↔ D.MinimalNode i := by
   constructor
   · rintro ⟨s,k,h⟩
@@ -41,9 +41,13 @@ theorem through_iff (a : D.Regular) (b : i ∉ D.hubs) (q : t ∈ D.joint i) :
     exact card_le_one.mp k _ (mem_erase.mpr ⟨z,x⟩) _ (mem_erase.mpr ⟨g,y⟩)
   rintro ⟨s,p⟩
   refine ⟨?_,D.thin_card p q,?_⟩
-  · exact (a.big _ b).resolve_right (fun ⟨_,_,y,_⟩ => by omega)
+  · exact a.resolve_right (fun ⟨_,_,y,_⟩ => by omega)
   intro u m e
   exact (mem_erase.mp m).1 (p u (mem_erase.mp m).2 t q e.symm)
+
+theorem through_iff (a : D.Regular) (b : i ∉ D.hubs) (q : t ∈ D.joint i) :
+    D.StraightThrough i t ((D.joint i).erase t) ↔ D.MinimalNode i :=
+  D.through_local (a.big _ b) q
 
 theorem minimal_step (p : D.Peel S i j t u) :
     D.MinimalOn S ↔ D.MinimalNode i ∧ D.MinimalOn (D.restTree S i j) := by

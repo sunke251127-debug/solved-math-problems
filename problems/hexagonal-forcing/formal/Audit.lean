@@ -9,6 +9,7 @@ import Offset
 import AllJoint
 import BareWidth
 import CoreCycles
+import ExtraPath
 import FirstFailure
 import Pair17
 import ShapeNumber
@@ -840,3 +841,57 @@ import TightWidth
 #print axioms Hex.Honey.Grow.split17B_example
 #print axioms Hex.Honey.Grow.different_small
 #print axioms Hex.Honey.Grow.pair17
+#print axioms Hex.Honey.World.neighbours_of
+#print axioms Hex.Honey.World.standard_slot
+#print axioms Hex.Honey.World.standard_pair
+#print axioms Hex.Honey.World.cut_binary
+#print axioms Hex.Honey.World.local_cone
+#print axioms Hex.Honey.World.local_compare
+#print axioms Hex.Honey.World.through_local
+#print axioms Hex.Honey.World.trace_binary
+#print axioms Hex.Honey.World.turn_off
+#print axioms Hex.Honey.World.missed_off
+#print axioms Hex.Honey.World.margin_gap
+#print axioms Hex.Honey.World.strict_collect
+#print axioms Hex.Honey.World.balanced_start
+#print axioms Hex.Honey.World.pick_except
+#print axioms Hex.Honey.World.balanced_delete
+#print axioms Hex.Honey.World.unique_gap
+#print axioms Hex.Honey.World.one_root
+#print axioms Hex.Honey.World.root_counts
+#print axioms Hex.Honey.World.root_profile
+#print axioms Hex.Honey.World.peel_value
+#print axioms Hex.Honey.World.next_aligned
+#print axioms Hex.Honey.World.send_hub
+#print axioms Hex.Honey.World.send_six
+#print axioms Hex.Honey.World.remove_one
+#print axioms Hex.Honey.World.reduce_tree
+#print axioms Hex.Honey.Grow.match_six
+#print axioms Hex.Honey.Charge.Menu.light_count
+#print axioms Hex.Honey.Charge.Verified.mid
+#print axioms Hex.Honey.Charge.Verified.eight
+#print axioms Hex.Honey.World.middle_rows
+#print axioms Hex.Honey.World.eight_rows
+#print axioms Hex.Honey.World.eight_iff
+#print axioms Hex.Honey.World.ShortEight.test
+#print axioms Hex.Honey.World.four_strict
+#print axioms Hex.Honey.World.six_strict
+#print axioms Hex.Honey.World.eight_bound
+#print axioms Hex.Honey.World.root_choice
+#print axioms Hex.Honey.World.rootBill_step
+#print axioms Hex.Honey.World.root_cone
+#print axioms Hex.Honey.World.root_length
+#print axioms Hex.Honey.World.root_bound
+#print axioms Hex.Honey.World.one_mass
+#print axioms Hex.Honey.World.extra_alternation
+#print axioms Hex.Honey.World.extra_cells
+#print axioms Hex.Honey.World.extra_path_iff
+#print axioms Hex.Honey.J_extra
+#print axioms Hex.Honey.J_double
+#print axioms Hex.Honey.J_extra_next
+#print axioms Hex.Honey.J_extra_values
+#print axioms Hex.Honey.same_extra
+#print axioms Hex.Honey.extra_billion
+#print axioms Hex.Honey.World.joint_extra
+#print axioms Hex.Honey.World.joint_extra_iff
+#print axioms Hex.Honey.joint_extra_path

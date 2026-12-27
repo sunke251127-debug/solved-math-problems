@@ -49,6 +49,40 @@ theorem regular_optimum (a : Optimal D.A (4*n+3)) :
   have := p (by omega)
   omega
 
+def Binary := ∀ t : D.Gate, (D.adjacentAreas t).card ≤ 2
+
+theorem neighbours_of (a : D.Binary) (p : t ∈ D.joint i) (q : t ∈ D.joint j) (n : i ≠ j) :
+    D.adjacentAreas t={i,j} := by
+  symm
+  exact eq_of_subset_of_card_le (insert_subset (D.at_area.mpr (D.at_joint.mp p).1)
+    (singleton_subset_iff.mpr (D.at_area.mpr (D.at_joint.mp q).1))) (by
+      simpa [n] using a t)
+
+theorem standard_slot (a : D.Separated) (m : D.StandardHub i) (p : t ∈ D.joint i) :
+    D.valence i t=0 ∧ ∀ u ∈ D.joint i, D.hue t.val=D.hue u.val → t=u := by
+  obtain ⟨x,y,n,s,_,f,w,_⟩ := m.2 (D.hue t.val)
+  have find (v) (b : v ∈ D.joint i) (k : D.hue t.val=D.hue v.val) : v.val=x := by
+    have r := D.hue_port a (D.at_area.mpr (D.at_joint.mp b).1)
+    rw [← k,s,mem_insert,mem_singleton] at r
+    exact r.resolve_right (fun e => D.joint_shared b (e.symm ▸ w))
+  have e := find t p rfl
+  exact ⟨(congrArg (D.weight (D.hue t.val) i) e).trans f,
+    fun u k w => Subtype.ext (e.trans (find u k w).symm)⟩
+
+theorem standard_pair (a : D.Separated) (m : D.StandardHub i) (p : t ∈ D.joint i) :
+    ∃ u, D.hue t.val ≠ D.hue u.val ∧ D.joint i={t,u} := by
+  obtain ⟨b,_,_,s,f,_⟩ := m.2 (!D.hue t.val)
+  have d := D.atPort.mp (show b ∈ D.ports (!D.hue t.val) i by rw [s];simp)
+  let u : D.Gate := ⟨b,D.inTops.mpr (D.in_gate d.2)⟩
+  have q : u ∈ D.joint i := (D.near_shared d.1).mpr f
+  have w : D.hue u.val= !D.hue t.val := (D.side_eq a (D.gate u)).mp d.2
+  refine ⟨u,by rw [w];simp,Subset.antisymm ?_ (insert_subset p (singleton_subset_iff.mpr q))⟩
+  intro v n
+  rw [mem_insert,mem_singleton]
+  by_cases z : D.hue t.val=D.hue v.val
+  · exact .inl ((D.standard_slot a m p).2 v n z).symm
+  exact .inr ((D.standard_slot a m q).2 v n (w.trans ((show ∀ a b : Bool, a ≠ b → (!a)=b by decide) _ _ z))).symm
+
 namespace Alternates
 variable {D} (a : D.Alternates)
 include a
@@ -60,22 +94,12 @@ theorem six (m : i ∉ D.hubs) : D.StandardSix i :=
   (a.kind i).resolve_left (fun h => m h.1)
 
 theorem neighbours (p : t ∈ D.joint i) (q : t ∈ D.joint j) (n : i ≠ j) :
-    D.adjacentAreas t={i,j} := by
-  symm
-  exact eq_of_subset_of_card_le (insert_subset (D.at_area.mpr (D.at_joint.mp p).1)
-    (singleton_subset_iff.mpr (D.at_area.mpr (D.at_joint.mp q).1))) (by
-      simpa [n] using a.binary t)
+    D.adjacentAreas t={i,j} :=
+  D.neighbours_of a.binary p q n
 
 theorem hub_slot (m : i ∈ D.hubs) (p : t ∈ D.joint i) :
-    D.valence i t=0 ∧ ∀ u ∈ D.joint i, D.hue t.val=D.hue u.val → t=u := by
-  obtain ⟨x,y,n,s,_,f,w,_⟩ := (a.hub m).2 (D.hue t.val)
-  have find (v) (b : v ∈ D.joint i) (k : D.hue t.val=D.hue v.val) : v.val=x := by
-    have r := D.hue_port a.sep (D.at_area.mpr (D.at_joint.mp b).1)
-    rw [← k,s,mem_insert,mem_singleton] at r
-    exact r.resolve_right (fun e => D.joint_shared b (e.symm ▸ w))
-  have e := find t p rfl
-  exact ⟨(congrArg (D.weight (D.hue t.val) i) e).trans f,
-    fun u k w => Subtype.ext (e.trans (find u k w).symm)⟩
+    D.valence i t=0 ∧ ∀ u ∈ D.joint i, D.hue t.val=D.hue u.val → t=u :=
+  D.standard_slot a.sep (a.hub m) p
 
 theorem side (p : t ∈ D.joint i) :
     D.valence i t=if i ∈ D.hubs then 0 else 1 := by
@@ -92,18 +116,8 @@ theorem opposite (p : t ∈ D.joint i) (q : t ∈ D.joint j) (n : i ≠ j) :
   split_ifs at g <;> first | omega | tauto
 
 theorem pair (m : i ∈ D.hubs) (p : t ∈ D.joint i) :
-    ∃ u, D.hue t.val ≠ D.hue u.val ∧ D.joint i={t,u} := by
-  obtain ⟨b,_,_,s,f,_⟩ := (a.hub m).2 (!D.hue t.val)
-  have d := D.atPort.mp (show b ∈ D.ports (!D.hue t.val) i by rw [s];simp)
-  let u : D.Gate := ⟨b,D.inTops.mpr (D.in_gate d.2)⟩
-  have q : u ∈ D.joint i := (D.near_shared d.1).mpr f
-  have w : D.hue u.val= !D.hue t.val := (D.side_eq a.sep (D.gate u)).mp d.2
-  refine ⟨u,by rw [w];simp,Subset.antisymm ?_ (insert_subset p (singleton_subset_iff.mpr q))⟩
-  intro v n
-  rw [mem_insert,mem_singleton]
-  by_cases z : D.hue t.val=D.hue v.val
-  · exact .inl ((a.hub_slot m p).2 v n z).symm
-  exact .inr ((a.hub_slot m q).2 v n (w.trans ((show ∀ a b : Bool, a ≠ b → (!a)=b by decide) _ _ z))).symm
+    ∃ u, D.hue t.val ≠ D.hue u.val ∧ D.joint i={t,u} :=
+  D.standard_pair a.sep (a.hub m) p
 
 end Alternates
 end Hex.Honey.World

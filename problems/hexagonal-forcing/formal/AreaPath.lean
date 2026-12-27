@@ -16,7 +16,7 @@ def Route : Bool → List D.Area → Prop
   | b,i::j::L => D.forward b i j ∧ Route (!b) (j::L)
   | _,_ => True
 
-theorem trace_line (a : D.Alternates) (f : ∀ i, D.DistinctHues i)
+theorem trace_binary (a : D.Binary) (f : ∀ i, D.DistinctHues i)
     (w : D.LinkedOn S) (m : i ∈ S) (b : Bool)
     (l : ∀ t ∈ D.ties S i, D.hue t.val=b) :
     ∃ L : List D.Area, (i::L).Nodup ∧ (i::L).toFinset=S ∧
@@ -35,7 +35,7 @@ theorem trace_line (a : D.Alternates) (f : ∀ i, D.DistinctHues i)
         have t₀ : u ≠ t := by
           rintro rfl
           have o := D.at_area.mpr (D.at_joint.mp k).1
-          rw [a.neighbours p q n.symm,mem_insert,mem_singleton] at o
+          rw [D.neighbours_of a p q n.symm,mem_insert,mem_singleton] at o
           exact s (o.resolve_left (mem_erase.mp r).1)
         have x : D.hue u.val ≠ b := fun c => t₀ (f j _ d _ q (c.trans (l _ z).symm))
         exact (show ∀ a b : Bool, a ≠ b → a=(!b) by decide) _ _ x
@@ -49,5 +49,12 @@ theorem trace_line (a : D.Alternates) (f : ∀ i, D.DistinctHues i)
     have e : {i}=S := eq_of_subset_of_card_le (singleton_subset_iff.mpr m)
       (by rw [card_singleton];omega)
     exact ⟨[],by simp,by simpa using e,by simp [Route]⟩
+
+theorem trace_line (a : D.Alternates) (f : ∀ i, D.DistinctHues i)
+    (w : D.LinkedOn S) (m : i ∈ S) (b : Bool)
+    (l : ∀ t ∈ D.ties S i, D.hue t.val=b) :
+    ∃ L : List D.Area, (i::L).Nodup ∧ (i::L).toFinset=S ∧
+      D.Route b (i::L) :=
+  D.trace_binary a.binary f w m b l
 
 end Hex.Honey.World
