@@ -21,7 +21,7 @@ example : 1187224.0945 < Barrier.critical 56 ∧ Barrier.critical 56 < 1187224.0
 
 example (hp : 14 ≤ p) (ha : p ≠ 55) (hb : p ≠ 56) :
     1187300 < Barrier.critical p :=
-  (Peak.others hp ha hb).lt hp
+  Peak.DepthBound.lt (Peak.others hp ha hb) hp
 
 example (P : ℕ) : firstWeight P = Barrier.critical 55 ↔ P ≤ 55 :=
   Peak.first_iff P

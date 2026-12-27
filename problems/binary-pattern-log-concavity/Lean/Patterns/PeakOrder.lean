@@ -76,7 +76,8 @@ theorem bounds :
 
 theorem runner_up (hp : 14 ≤ p) (h₁ : p ≠ 55) (h₂ : p ≠ 56) :
     critical 56 < critical p :=
-  fifty_six.trans ((by norm_num : (1187224.09485:ℝ) < 1187300).trans ((others hp h₁ h₂).lt hp))
+  fifty_six.trans ((by norm_num : (1187224.09485:ℝ) < 1187300).trans
+    (DepthBound.lt (others hp h₁ h₂) hp))
 
 theorem earliest (hp : 14 ≤ p) (h₁ : p ≠ 55) : critical 55 < critical p := by
   have ht := fifty_five.trans

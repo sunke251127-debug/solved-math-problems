@@ -91,6 +91,6 @@ theorem only_first (hp : 0 < p) (hx : 0 < x) (h : x < 1)
 
 theorem first_weight (P : ℕ) : improved P < firstWeight P := by
   obtain ⟨p,hp,hp',he⟩ := (firstWeight_min P).1
-  exact max_lt (window_lt P) (((band_cost hp' hp).lt hp').trans_eq he)
+  exact max_lt (window_lt P) ((DepthBound.lt (band_cost hp' hp) hp').trans_eq he)
 
 end Patterns.Density.Peak
