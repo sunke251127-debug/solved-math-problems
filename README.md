@@ -16,6 +16,8 @@ All larger sizes occur. The first improvement on $9k-5$ is **57 hexagons at $k=7
 
 [Lean also determines the treewidth](problems/hexagonal-forcing/formal/TightWidth.lean). It is 2 for the single hexagon and 3 at every other minimum size. With one extra hexagon and $k\ge2$, width 3 is always attainable and width 4 is attainable exactly when $k\ge9$. The [joint classification](problems/hexagonal-forcing/notes/18-外层取等与树宽的联合分类.md) covers every size with the minimum number of exterior hexagons.
 
+[Verified representatives](problems/hexagonal-forcing/formal/BankResults.lean) give at least 232 optimal shapes at $k=5$ and 167 at $k=7$. [At $k=6$](problems/hexagonal-forcing/formal/FourSamples.lean), two optima agree on the first three forcing frequencies and differ on the fourth.
+
 [Proof guide and example](problems/hexagonal-forcing/README.md) · [Paper, Chinese PDF](problems/hexagonal-forcing/output/pdf/六角系统中最大独立集强迫数的精确极值.pdf) · [Lean theorem](problems/hexagonal-forcing/formal/Direct.lean) · [GitHub checks](https://github.com/sunke251127-debug/solved-math-problems/actions/workflows/hexagonal-forcing.yml)
 
 ---

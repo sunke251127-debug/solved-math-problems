@@ -42,6 +42,8 @@ Up to translation, rotation and reflection, the numbers of optimal shapes for $k
 
 At $k=4$ two distinct optimal shapes first share a forcing polynomial, $30X^4+62X^5+34X^6+2X^7$. [This pair is unique at that size](formal/Collision.lean). The coefficient of $X^j$ counts maximum independent sets whose smallest forcing subset has size $j$. [Full table and proof guide, in Chinese](notes/17-最优形状与强迫谱的形式化.md)
 
+[Lean verifies two further families](formal/BankResults.lean) with 232 pairwise noncongruent optima at $k=5$ and 167 at $k=7$. Within these families there are respectively 36 and 10 full distributions. Each distribution is determined either by the total number of maximum independent sets or by its first two coefficients. [Two counterexamples at $k=6$](formal/FourSamples.lean) show why neither rule extends in general. [Data, scope and proof guide](notes/19-代表清单与强迫谱的辨识.md)
+
 ## Outer area and treewidth
 
 At least $H(k)$ hexagons touch the exterior. If exactly $H(k)$ do, then [the possible numbers of interior hexagons](formal/OuterExact.lean) are all integers from zero through
@@ -56,7 +58,7 @@ Even without a perfect matching, [the treewidth is at most $3+c$](formal/Cluster
 
 ## Verification
 
-- [`Hex.Honey.answer`](formal/Direct.lean) starts from finite cell sets and maximum independent sets. [`main_result`](formal/Exact.lean) and [`limit`](formal/Asymptotic.lean) give the period and limit. [Run the 322-module Lean check and fresh kernel replay](formal/README.md).
+- [`Hex.Honey.answer`](formal/Direct.lean) starts from finite cell sets and maximum independent sets. [`main_result`](formal/Exact.lean) and [`limit`](formal/Asymptotic.lean) give the period and limit. [Run the 383-module Lean check and fresh kernel replay](formal/README.md).
 - With Python 3.10+ and the standard library, `python3 code/chain.py 7 --spectrum` reconstructs the example and its histogram. [The direct vertex-level checker](code/independent.py) also verifies it without contracting matching edges.
 - [A memoized algorithm](code/frontier.py) computes the full forcing histogram from coordinates. Try `python3 code/frontier.py --chain 100` or `python3 code/frontier.py --offset 10 8`. [Lean verifies the recurrence](formal/FrontRecur.lean) and [checks finite certificates from coordinates](formal/SpectrumCheck.lean). The [Python and C++ comparisons](notes/16-强迫谱的状态压缩算法.md) provide additional tests.
 - The complete catalogue through $k=12$ contains 3,127,437 optimal shapes up to translation, rotation and reflection. For $5\le k\le12$ its completeness uses structural reductions and finite computations. [Scope and method](notes/12-最优形状的树上分类.md) · [Offline viewer, download the raw HTML](图册.html) · [Reproduction commands](RESULTS.md)
