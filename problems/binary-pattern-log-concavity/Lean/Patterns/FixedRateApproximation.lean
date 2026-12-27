@@ -27,11 +27,11 @@ theorem trial_scaled (hx : 0 < x) (hp : 1 ≤ p) :
   have hc := ((rescaled hx (1+p)).mul (rescaled hx (1+p+1))).mul (spread_limit hx p)
   have hd : 0 < x*x*spread ((1+1/x)^p) := by positivity
   rw [shape,add_sub_cancel_left,show 4*(1/x)^2/spread ((1+1/x)^p) =
-    4/(x*x*spread ((1+1/x)^p)) by field_simp <;> ring]
+    4/(x*x*spread ((1+1/x)^p)) by field_simp]
   apply (tendsto_const_nhds.div hc hd.ne').congr'
   filter_upwards with t
   rw [trial_eq]
-  simp only [Pi.div_apply,Pi.mul_apply,add_assoc]
+  simp only [Pi.div_apply,add_assoc]
 
 theorem trial_limit (hr : 1 < r) (hp : 1 ≤ p) :
     Tendsto (fun m : ℕ => trial p (slack (1/(r-1)) (2*m+3)) (2*m+3))
@@ -39,6 +39,7 @@ theorem trial_limit (hr : 1 < r) (hp : 1 ≤ p) :
   have hm : Tendsto (fun m : ℕ => 2*m+3) atTop atTop := by
     apply tendsto_atTop_mono (f:=fun m : ℕ => m) _ tendsto_id
     intro m
+    change m ≤ 2*m+3
     omega
   have h := trial_scaled (one_div_pos.mpr (sub_pos.mpr hr)) hp
   rw [one_div_one_div,show 1+(r-1)=r by ring] at h

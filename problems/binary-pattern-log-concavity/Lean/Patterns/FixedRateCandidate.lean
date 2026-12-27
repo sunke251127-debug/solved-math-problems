@@ -25,12 +25,13 @@ theorem eight_eq (hk : 4 ≤ k) :
     norm_num [Permanent.num,Permanent.left,Nat.factorial]
   have hd : Permanent.den 6 k false =
       (2*k+1)*(2*k+2)*((2*k+1)*(2*k+2)*(2*k+3)) := by
-    norm_num [Permanent.den,Permanent.size,Recovery.rising] <;> ring
+    norm_num [Permanent.den,Permanent.size,Recovery.rising]
   rw [hn,hd]
   simp only [Nat.cast_mul,Nat.cast_sub (show 2 ≤ k by omega),
     Nat.cast_sub (show 3 ≤ 2*k by omega),Nat.cast_add,Nat.cast_one,Nat.cast_ofNat]
   unfold eight top bottom
-  field_simp <;> ring
+  field_simp
+  ring
 
 theorem At.strip (hc : At K c) : Space.Strip c 0 1 := by
   obtain ⟨hp,hb,hs,hk,hn⟩ := hc

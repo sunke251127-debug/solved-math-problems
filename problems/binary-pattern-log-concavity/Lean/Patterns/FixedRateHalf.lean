@@ -24,7 +24,7 @@ theorem test_eq (hk : 4 ≤ k) :
   have hn : Permanent.num 5 k false false = (k+1)*((k-2)*(2*k-3))*2*1*2 := by
     norm_num [Permanent.num,Permanent.left,Nat.factorial]
   have hd : Permanent.den 5 k false = (2*k+1)*(2*k+2)*((2*k+1)*(2*k+2)) := by
-    norm_num [Permanent.den,Permanent.size,Recovery.rising] <;> ring
+    norm_num [Permanent.den,Permanent.size,Recovery.rising]
   rw [hn,hd]
   simp only [Nat.cast_mul,Nat.cast_sub (show 2 ≤ k by omega),
     Nat.cast_sub (show 3 ≤ 2*k by omega),Nat.cast_add,Nat.cast_one,Nat.cast_ofNat]

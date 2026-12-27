@@ -31,7 +31,7 @@ theorem step_limit (hx : 0 < x) (i : ℕ) :
   have ht' : 0 < (t:ℝ) := by exact_mod_cast ht
   change 1 + 1 / (((slack x t:ℝ)+(1+i))/t) = step ((slack x t:ℝ)+1+i) t
   rw [step,← add_assoc]
-  field_simp <;> ring
+  field_simp
 
 theorem block_limit (hx : 0 < x) (p : ℕ) :
     Tendsto (fun t : ℕ => Ratio.block ((slack x t:ℝ)+1) t p) atTop (𝓝 ((1+1/x)^p)) := by
