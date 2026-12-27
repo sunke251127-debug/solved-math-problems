@@ -101,7 +101,9 @@ $$
 
 **[三位模式的显式得分门槛](two-run/dimer-sign.zh-CN.md#score)。** 对任意正权重和串长，$-G/z<C_\epsilon+4/(k+1)$，其中 $C_0=2/3$、$C_1=40/147$。若余量不在各自的最优集合 $\{3,5\}$、$\{10\}$ 中，常数可依次降至 $3/5$、$15/56$。所以 $(k+1)(u-C_\epsilon)\ge4$ 足以保证损失严格小于 $u$。见[有限修正](Lean/Patterns/DimerSignCorrection.lean)和[`Patterns.Weighted.DimerSign.threshold`](Lean/Patterns/DimerSignPeak.lean)。
 
-**[四至六位模式的完整变号判据](two-run/small-pattern-sign.zh-CN.md)。** 设 $2\le p\le4$，中心有正支撑。记 $r=k+\rho$、$\sigma=\epsilon+d-\rho$。行列式只可能在 $r$ 次出现负系数，恰在 $r=2l+1$ 且 $n\ge\sigma+(p+2)(l+1)$ 时有唯一的正根，根为单根。所有 $z>0$ 均满足 $-G/z<4/(k+1)$，故这些模式的高分上界可直接由有限不等式推出。每个 $p\ge5$ 在方向 IV、$k=4,n=p+6$ 都有负的一次项，恰好排除系数命题的推广。证明用[二元生成函数](two-run/small-pattern-sign.zh-CN.md#kernel)和[奇偶修正](two-run/small-pattern-sign.zh-CN.md#six)，另用[独立整数检验](two-run/verify_small_sign.py)复核。完整证明尚未形式化。
+**[四至六位模式的完整变号判据](two-run/small-pattern-sign.zh-CN.md)。** 设 $2\le p\le4$，中心有正支撑。记 $r=k+\rho$、$\sigma=\epsilon+d-\rho$。行列式只可能在 $r$ 次出现负系数，恰在 $r=2l+1$ 且 $n\ge\sigma+(p+2)(l+1)$ 时有唯一的正根，根为单根。所有 $z>0$ 均满足 $-G/z<4/(k+1)$，故这些模式的高分上界可直接由有限不等式推出。证明用[二元生成函数](two-run/small-pattern-sign.zh-CN.md#kernel)和[奇偶修正](two-run/small-pattern-sign.zh-CN.md#six)。Lean 稿覆盖[消元](Lean/Patterns/SmallSignSeries.lean)、[奇偶估计](Lean/Patterns/SmallSignParity.lean)与[偶数行边界比较](Lean/Patterns/SmallSignEven.lean)，尚未贯通完整的符号证明。
+
+**[七位起每个正奇数次都有反例](two-run/small-pattern-sign.zh-CN.md#negative)。** 设 $p\ge5$、$m\ge0$、$r\ge2m+3$。取 $n=k+d+r+(p-2)m+(p-3)$，则行列式的次数恰为 $2m+1<r$ 且最高系数为负，方向和拆分不限。Lean 稿从 [`Patterns.Weighted.SmallSign.polynomial`](Lean/Patterns/SmallSignLiteral.lean) 的实际串计数出发，给出 [`Patterns.Weighted.SmallSign.negative`](Lean/Patterns/SmallSignFailure.lean) 和 [`Patterns.Weighted.SmallSign.every_split`](Lean/Patterns/SmallSignFailure.lean)。这排除了低次系数全非负的推广。双区间定理另有参照函数的比较。
 
 **[怎样推广到无界得分？](Lean/Recovery.zh-CN.md#tail)** 起效权重仍可依赖 $J$。由 [`Patterns.Weighted.Recovery.strict_tail_iff`](Lean/Patterns/RecoveryEscape.lean)，若上述判据成立，只需且必须排除 $z,k$ 同时趋于无穷且 $G\le D$ 的序列。[`Patterns.Weighted.Recovery.valid_of_estimate`](Lean/Patterns/RecoveryTransfer.lean) 以[独立高分估计](two-run/global-tail.md)为假设得到全得分的最终恢复判据。
 

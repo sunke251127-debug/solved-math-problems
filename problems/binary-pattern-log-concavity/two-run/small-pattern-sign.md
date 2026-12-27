@@ -33,6 +33,22 @@ In that case the root is unique and simple. The determinant is positive before t
 
 **The cutoff at six bits is exact.** [Three bits](dimer-sign.md) also satisfy the coefficient assertion. For every $p\ge5$ take orientation IV, $k=4$ and $n=p+6$. The center and right neighbor can only use zero dimers. The left neighbor allows one and the constant term on the right is positive. Thus $[z]\Delta<0$ even though $r=4$ is even. This rules out the extension of the coefficient assertion. The interval problem compares $G$ with a moving reference $D$ and requires a separate argument.
 
+<a name="negative"></a>
+**All positive odd degrees occur.** For any split and orientation with $p\ge5$, choose $m\ge0$ and $r\ge2m+3$. Set
+
+$$
+ n=k+d+r+(p-2)m+(p-3).
+$$
+
+The minimum length for $i$ dimers is $k+d+r+(p-2)i$, with an extra $\epsilon$ if $2i=r$. At the center, $m$ dimers leave $p-3$ steps. On the right they leave $p-5$. On the left, $m+1$ dimers leave one step before the possible boundary charge. All three entries are supported at those degrees and vanish above them. Thus
+
+$$
+ \deg\Delta=2m+1<r,\qquad
+ [z^{2m+1}]\Delta=-[z^{m+1}]b_{k-1}\,[z^m]b_{k+1}<0.
+$$
+
+The maximum allowed degree $r$ may be even or odd. The example above uses $m=0$.
+
 <a name="kernel"></a>
 ## 2　Summing over row indices
 
@@ -148,7 +164,7 @@ $$
  =(m-2i)\binom mi .
 $$
 
-Here $i\le j-1\le j\le N-i$ and $m-2i\ge1$, proving (8). Since $2\min(2a-1,4)\ge\min(2a,4)$, the terms containing exactly one $V$ cover all the second terms in (8), with each component used only once. This puts $R^mD_0$ in $\mathcal S$.
+Here $i\le j-1\le j\le N-i$ and $m-2i\ge a+1$, proving (8). Since $2\min(2a-1,4)\ge\min(2a,4)$, the terms containing exactly one $V$ cover all the second terms in (8), with each component used only once. This puts $R^mD_0$ in $\mathcal S$.
 
 **The boundary.** Multiplying by $h_3$ makes both exceptional parts of $K_1$ symmetric unimodal. Hence $K_1D_1$ causes no difficulty. In the product of the boundary factor in (7) with $(D_0+vD_1)^2$ only the coefficient linear in $v$ remains. After removing the common $x^3y^3$ and multiplying by $R^m$, we get
 
@@ -219,22 +235,31 @@ $$
  \tag{11}
 $$
 
-First increase the final fraction to $1$. With the multiplicities in (10), each term with both indices positive $(i,j\ge1)$ leaves at least $l(l+1)V X_{i+j}/(u+1)$. Each pair of cross terms $(i,0),(0,i)$ also leaves a nonnegative remainder since $2l\ge u$. Keep only $(1,1)$ and the cross terms at $i=1$, retaining their precise fractions in (11). Using (11) once more to bound $Y_0Z_0$ reduces the claim to
+Multiply (10) by $(u+1)(t+1)$. With the indices in the order $(i,j)$, formula (11) gives bounds of the form $u w V X_{i+j}$ for the scaled products. We may use
 
 $$
- \frac{l(l+1)}u\frac{t(t-1)}{u+t-1}
-       +lp+(l+1)(p+2)\frac{t}{t+1}
- \ \ge\ \frac{(t-p)(u+t)}{t+1}.
+\begin{array}{c|cccc}
+ (i,j)& i,j\ge1 & i\ge1,\ j=0 & i=0,\ j\ge1 & (0,0)\\
+ \hline
+ w & t & t & t-2 & t-p .
+\end{array}
 $$
 
-Since $l(l+1)\ge u$, the right side minus the first term is at most
+For example $(t-p)(t+1)\le t(t+1-i)$ since $i\le p$. The pure term at $(i,j)$ leaves at least $u(t+1)V X_{i+j}$ because $l(l+1)\ge u$. The two mixed terms at each $i\ge1$ leave at least $2u^2 V X_i$, by
 
 $$
- \frac{(t-1)(u-1)(2t+u)}{(t+1)(u+t-1)}
- \le \frac{2ut}{t+1}.
+ 2l(u+1)(t+1)-lut-(l+1)u(t-2)-2u^2
+  =(2l-u)(t+1)+u(4l+3-2u)\ge0.
 $$
 
-The two remaining terms sum to at least $4lt/(t+1)$, as required. This argument for the penultimate coefficient works for every $p\ge1$.
+Only $(1,1)$ and the mixed terms at $i=1$ are needed to cover the missing corner. In fact $X_0\ge X_1\ge X_2$ and the two exact binomial steps give
+
+$$
+ (t-p)X_0\le (u+t)X_1-X_1
+ =(u+t-1)X_2+uX_1\le (t+1)X_2+2uX_1 .
+$$
+
+Multiplication by $uV$ proves (10). This argument for the penultimate coefficient works for all $p\ge1$.
 
 <a name="top"></a>
 ## 6　From coefficients back to weights
@@ -268,4 +293,8 @@ The strict sign comes from the constant term of the determinant. The first fract
 
 **Consequence for high scores.** For $p=2,3,4$ the bound (1) is uniform over all positive weights, giving the first [tail bound](global-tail.md) as $k\to\infty$. Together with [three bits](dimer-sign.md#score), this leaves $p\ge5$ for the uniform problem. The counterexample for $p\ge5$ leaves open the use of other methods.
 
-This is a finite algebraic proof. The [check script](verify_small_sign.py) tests intermediate generating identities and independent word counts for every split. Instance checks do not replace the general argument.
+### Lean coverage
+
+[Word counts and the determinant](../Lean/Patterns/SmallSignLiteral.lean) · [All odd counterexamples](../Lean/Patterns/SmallSignFailure.lean) · [Ring identities behind (4) and (5)](../Lean/Patterns/SmallSignSeries.lean) · [Parity estimate in (8)](../Lean/Patterns/SmallSignParity.lean) · [Binomial form of (10) for $\epsilon=1$](../Lean/Patterns/SmallSignEven.lean)
+
+The Lean files cover these steps. The generating series, the closure argument on symmetric slices and the full word-level sign theorem still require a formal connection. The [integer script](verify_small_sign.py) checks the algebra and independent word counts. Finite tests do not establish the general statement.

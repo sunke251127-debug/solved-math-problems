@@ -153,6 +153,9 @@ Run `lake build` in this directory. A Lean file with `import Patterns` can use a
 | Simple zero, sign on both sides and strict increase of the loss after crossing | [`Patterns.Weighted.DimerSign.word_crossing`](Patterns/DimerSignCross.lean) · [`Patterns.Weighted.DimerSign.Crossing.unique`](Patterns/DimerSignCross.lean) · [`Patterns.Weighted.DimerSign.crossing_iff`](Patterns/DimerSignCross.lean) |
 | The exact least upper bound over all positive weights at a fixed odd center | [`Patterns.Weighted.DimerSign.exact_limit`](Patterns/DimerSignGap.lean) · [`Patterns.Weighted.DimerSign.rate_lub`](Patterns/DimerSignCross.lean) |
 | [Explicit cutoff by score](../two-run/dimer-sign.md#score) with both boundary constants | [`Patterns.Weighted.DimerSign.peak_bound`](Patterns/DimerSignPeak.lean) · [`Patterns.Weighted.DimerSign.second_bound`](Patterns/DimerSignPeak.lean) · [`Patterns.Weighted.DimerSign.threshold`](Patterns/DimerSignPeak.lean) |
+| [Four to six bits](../two-run/small-pattern-sign.md#kernel), algebraic elimination and the parity estimate | [`Patterns.Weighted.SmallSign.determinant`](Patterns/SmallSignSeries.lean) · [`Patterns.Weighted.SmallSign.parity`](Patterns/SmallSignParity.lean) |
+| [Even penultimate coefficient](../two-run/small-pattern-sign.md#last) after reducing to binomials, with the boundary step | [`Patterns.Weighted.SmallSign.slot`](Patterns/SmallSignShift.lean) · [`Patterns.Weighted.SmallSign.even_boundary`](Patterns/SmallSignEven.lean) |
+| [Negative leading coefficients](../two-run/small-pattern-sign.md#negative) at arbitrary odd degrees, starting at seven bits | [`Patterns.Weighted.SmallSign.polynomial`](Patterns/SmallSignLiteral.lean) · [`Patterns.Weighted.SmallSign.negative`](Patterns/SmallSignFailure.lean) · [`Patterns.Weighted.SmallSign.every_split`](Patterns/SmallSignFailure.lean) |
 | [One list and one column](Cover.md#column) over all weights, with [right-hand convergence](Cover.md#root) of any sequence of long winners | [`Patterns.Weighted.Cover.band_continuous`](Patterns/CoverContinuous.lean) · [`Patterns.Weighted.Cover.band_entries`](Patterns/CoverColumn.lean) · [`Patterns.Weighted.Cover.long_winners`](Patterns/CoverSequences.lean) |
 | [The remaining obstruction at unrestricted scores](Recovery.md#tail) and the conditional transfer | [`Patterns.Weighted.Recovery.strict_tail_iff`](Patterns/RecoveryEscape.lean) · [`Patterns.Weighted.Recovery.valid_of_estimate`](Patterns/RecoveryTransfer.lean) |
 
@@ -312,6 +315,7 @@ For the [eventual theorem](../two-run/envelope-eventual.md), the starting length
 | Sharp Hermite loss, two runner-up values and both sequence criteria | [HermiteRateTest](HermiteRateTest.lean) |
 | Uniform score cutoffs, a sharp sequence and reduction to growing excess | [ExcessTest](ExcessTest.lean) |
 | A zero slack, both boundary corrections and the finite rate | [DimerSignTest](DimerSignTest.lean) |
+| Negative coefficients at degrees one and three, and the smallest boundary case | [SmallSignTest](SmallSignTest.lean) |
 | Nested patterns, shifts in length and score | [NestedTest](NestedTest.lean) · [DimerTest](DimerTest.lean) |
 | [Full-support backward ratios](../two-run/johnson.md) via the local inequality and a finite proof of conditional monotonicity, including the sharp Poisson example | [JohnsonTest](JohnsonTest.lean) |
 | Literal support, a derivative at a corner, a singleton, a ray and integer certificates through $P=500$ | [AxisTest](AxisTest.lean) |

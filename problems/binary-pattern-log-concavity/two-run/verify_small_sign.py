@@ -133,6 +133,7 @@ def check_kernels():
             v = product(power, [1]*(2*a+1))
             w = product(product(prev, [1, 2, 2, 1]), [1]*(2*a))
             assert balanced([i+m*j for i, j in zip(v, w)])
+            assert balanced([(a+1)*i+m*j for i, j in zip(v, w)])
     print("All exceptional slices, both boundary slices and 1024 parity comparisons.")
 
 
@@ -197,8 +198,28 @@ def check_words(limit=48):
         det = times(rows[n, 4], rows[n, 4])
         det.subtract(times(rows[n, 3], rows[n, 5]))
         assert det[1] < 0 and max(rows[n, 4]) == 0
+    failures = 0
+    for p in range(5, 10):
+        for base, first, e, rho, d in cases:
+            last = str(1-int(first))
+            for length in (1, p+1):
+                extra = first*length + last*(p+2-length)
+                rows = literal_rows(base, extra, limit)
+                for m in range(4):
+                    for k in (2*m+3-rho, 2*m+4-rho):
+                        n = k+d+k+rho+(p-2)*m+p-3
+                        if n > limit:
+                            continue
+                        lo, mid, hi = (rows[n, i] for i in (k-1, k, k+1))
+                        assert (max(lo), max(mid), max(hi)) == (m+1, m, m)
+                        assert 2*m+1 < k+rho
+                        det = times(mid, mid)
+                        det.subtract(times(lo, hi))
+                        assert det[2*m+1] == -lo[m+1]*hi[m] < 0
+                        failures += 1
+    print(f"{failures} negative top coefficients at degrees one through seven, odd only.")
     print(f"{centers} centers through length {limit}, all splits and directions. "
-          f"{flips} sign changes and 21 counterexamples to the stronger extension.")
+          f"{flips} sign changes and 21 linear counterexamples.")
 
 
 if __name__ == "__main__":

@@ -70,14 +70,15 @@ jobs:
             Patterns.PermanentCut Patterns.PermanentSigns \
             Patterns.ChampionIntercept Patterns.ChampionActive \
             Patterns.ThreeBitMargin Patterns.ExcessSharp \
-            Patterns.DimerSignAll
+            Patterns.DimerSignAll Patterns.SmallSignEven Patterns.SmallSignSeries Patterns.SmallSignParity
 
       - name: Check the independent reductions for all weights and the final ray
         run: |
           lake build Patterns.UniformCount Patterns.RayGlobal Patterns.SlopeExceptions \
             Patterns.RatioDichotomy Patterns.SpaceDecision Patterns.RecoveryTransfer \
             Patterns.PermanentSharp Patterns.ChampionGlobal Patterns.ThreeBitRestricted \
-            Patterns.CoverAll Patterns.HermiteRateSequences Patterns.ExcessUnbounded
+            Patterns.CoverAll Patterns.HermiteRateSequences Patterns.ExcessUnbounded \
+            Patterns.SmallSignAll
 
       - name: Check the density bounds and the minimizing lengths
         run: lake build Patterns.PeakWindow

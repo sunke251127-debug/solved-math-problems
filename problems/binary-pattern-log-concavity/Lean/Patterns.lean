@@ -98,6 +98,7 @@ import Patterns.HermiteRateSequences
 import Patterns.ExcessTransfer
 import Patterns.ExcessUnbounded
 import Patterns.DimerSignAll
+import Patterns.SmallSignAll
 
 
 import Patterns.EnvelopeSwitch
