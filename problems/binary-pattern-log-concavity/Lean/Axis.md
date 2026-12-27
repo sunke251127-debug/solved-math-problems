@@ -287,6 +287,23 @@ $$
 $$
 The index in `deltaRow` is $r-1$. The [odd and even endpoints](Patterns/AxisFlowDescentLong.lean) include the boundary weight in the even case. The remaining comparison is between these endpoint terms and the reference value.
 
+<a name="odd-margin"></a>
+
+## The margin covers the odd residual
+
+Let $p\ge55$, $r\ge279$ odd, $0\le s\le r+1$, $n\ge(3r+4)p$ and $x=z/p^2\le506$. Here $n$ is the length after the direction-dependent offset, and the starting offset in the row is zero. [`Patterns.Weighted.AxisFlow.pay_odd`](Patterns/AxisFlowCapacity.lean) proves
+$$
+ (1-p/(8n)) B_{r-1}^s B_{r+1}^s
+ \le (1+E_r(x))(B_r^s)^2,\qquad E_r(x)=x^r/C_r(x)^2.
+$$
+
+Set $\alpha=1-2s/n$. A reflected pair of ordinary steps has [mean cost](Patterns/AxisFlowHalfSum.lean) at most one unit above the rounded target. A two-slot jump lands exactly at that target. [Induction](Patterns/AxisFlowRounded.lean) gives
+$$
+ B_r^s\ge(p\alpha)^r C_r(x/\alpha^2)
+ \binom{n-\lfloor rp/2\rfloor}{s}.
+$$
+[Log concavity at integer midpoints](Patterns/AxisFlowMidpoints.lean) bounds the product in the odd residual by the square of the same binomial coefficient. Thus the same-order error is at most $E_r(x/\alpha^2)$. Since $\alpha\ge163/165$, the shifted argument is at most $22.3\cdot23.3$. The [square-tail estimate](Patterns/AxisFlowExpense.lean) yields $(r+1)^2 E_r(x/\alpha^2)\le3/2$. [Monotonicity of the denominator](Patterns/AxisFlowContraction.lean) then bounds the change by $6/n$, less than $p/(8n)$. This comparison uses the actual odd slot count, before any change of reference index.
+
 <a name="three"></a>
 
 ## The first cutoff and all three-bit patterns

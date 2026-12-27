@@ -201,6 +201,8 @@ Lean 稿用 [`Patterns.Weighted.FixedRate.limit`](Lean/Patterns/FixedRateScore.l
 
 **[长串的三行比较](Lean/Axis.zh-CN.md#diagonal)。** 若 $1\le r,s\le R$、$p\ge4$ 且 $n\ge a+(r+1+2R)p$，上下相邻行改用中心阶数 $s$ 时，乘积上界除阶乘因子外还严格省下 $p/(8n)$ 的比例。若串长下界再增加 $p$，则可在同阶行列式上逐次移走两槽，直到奇行或偶行初值。这是有限长度比较，仍需控制末端项与参照值之差。
 
+**[奇行误差](Lean/Axis.zh-CN.md#odd-margin)。** 若 $p\ge55$、奇槽数 $r\ge279$、阶数 $s\le r+1$、扣除方向偏移后 $n\ge(3r+4)p$ 且 $z/p^2\le506$，则同阶行列式的奇行余项相对于奇列损失的增量至多为 $6/n$，由三行比较的 $p/(8n)$ 吸收。
+
 **[连续密度与全局最优](Lean/Bulk.zh-CN.md)。** 对 $p\ge1$、$z>0$、$0<x<1$，[`Patterns.Weighted.LocalAxis.weight_bound`](Lean/Patterns/LocalProfile.lean)和[短模式界](Lean/Patterns/DensityLength.lean)证明 $H_p(x,z)\le1$ 只可能发生于 $16\le p+2<4\sqrt z$。截在 1 的下确界[在紧集上取到](Lean/Patterns/LocalFloor.lean)，且[连续](Lean/Patterns/LocalTube.lean)。[`Patterns.Weighted.LocalAxis.Rectangles.uniform_minimum`](Lean/Patterns/LocalMinimum.lean)在[有限列条件](Lean/Bulk.zh-CN.md#columns)下给出有界权重区间上的矩形归约，并保留全部最优中心。[长模式条件已消去](Lean/Patterns/LongPatternApplications.lean)。[高得分尾界与低密度处的严格改进](two-run/envelope-effective.md)可由解析证明提供。在一阶许可范围的紧子集上，[全局值也可归约到有限个串长和参照](Lean/Patterns/LongPatternFull.lean)。
 
 **[首次接触的权重](Lean/Barrier.zh-CN.md)。** 每个 $p\ge14$ 有唯一的 $Z_p$。在该点，$1$ 是真正取到的最小值。权重更大时密度有严格低于 $1$ 的点。[指数下界](Lean/Patterns/BulkBarrier.lean)给出 $Z_p>72p^2\exp(70/p+800/p^2)>10^6$。在 $p=55$ 时，[有理数检验](Lean/Patterns/BulkWitness.lean)给出 $Z_{55}<1187190.20276$。当 $p\ge300000$ 时有 $Z_p<73p^2$。

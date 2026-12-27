@@ -287,6 +287,23 @@ $$
 $$
 `deltaRow` 的指标为 $r-1$。[奇偶行的末端界](Patterns/AxisFlowDescentLong.lean)在偶行情形保留了边界权重。还需把这些末端项与参照值比较。
 
+<a name="odd-margin"></a>
+
+## 三行比较的余量足以抵消奇行误差
+
+设 $p\ge55$，$r\ge279$ 为奇数，$0\le s\le r+1$，$n\ge(3r+4)p$，$x=z/p^2\le506$。此处 $n$ 已扣除方向偏移，行的初始偏移为零。[`Patterns.Weighted.AxisFlow.pay_odd`](Patterns/AxisFlowCapacity.lean) 证明
+$$
+ (1-p/(8n)) B_{r-1}^s B_{r+1}^s
+ \le (1+E_r(x))(B_r^s)^2,\qquad E_r(x)=x^r/C_r(x)^2.
+$$
+
+取 $\alpha=1-2s/n$。普通步两两反射配对后的[平均代价](Patterns/AxisFlowHalfSum.lean)至多超过向下取整的目标一位。双槽跳跃恰好落在目标处。[逐槽归纳](Patterns/AxisFlowRounded.lean)给出
+$$
+ B_r^s\ge(p\alpha)^r C_r(x/\alpha^2)
+ \binom{n-\lfloor rp/2\rfloor}{s}.
+$$
+由[整数中点对数凹性](Patterns/AxisFlowMidpoints.lean)，奇行误差中的乘积不超过同一个二项式系数的平方。同阶误差因此至多为 $E_r(x/\alpha^2)$。由于 $\alpha\ge163/165$，改变后的参数至多为 $22.3\cdot23.3$。[带平方因子的尾界](Patterns/AxisFlowExpense.lean)给出 $(r+1)^2 E_r(x/\alpha^2)\le3/2$。再用[分母单调性](Patterns/AxisFlowContraction.lean)，误差的变化量至多为 $6/n$，小于 $p/(8n)$。这里使用实际奇槽数，尚未切换到参照指标。
+
 <a name="three"></a>
 
 ## 首个截断的全部三位模式

@@ -97,3 +97,11 @@ example {Z : ℝ} (m : Model Z) :
     m.z^2*deltaRow m 4 32 0 4 2 ≤ deltaRow m 4 32 2 0 2 :=
   cassini_step m (p:=4) (R:=2) (i:=0) le_rfl (by decide) le_rfl
     (by unfold Room; decide) le_rfl
+
+example {Z : ℝ} (m : Model Z) {r n p : ℕ} (hp : 55 ≤ p) (hr : 279 ≤ r+1)
+    (ho : (r+1)%2=1) (hl : (3*(r+1)+4)*p ≤ n) (hx : m.z/(p:ℝ)^2 ≤ 506) :
+    (1-(p:ℝ)/(8*n))*(row m p (r+2) n r 0*row m p (r+2) n (r+2) 0) ≤
+    (1+Switch.loss (r+1) (m.z/(p:ℝ)^2))*row m p (r+2) n (r+1) 0 ^ 2 :=
+  pay_odd m hp hr ho hl le_rfl hx
+
+example : keep 165 1 = 163/165 := by norm_num [keep]

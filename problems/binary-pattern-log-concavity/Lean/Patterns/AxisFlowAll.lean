@@ -1,5 +1,4 @@
-import Patterns.AxisFlowDescentLong
-import Patterns.AxisFlowDiagonal
+import Patterns.AxisFlowCapacity
 import Patterns.AxisFlowPositive
 import Patterns.AxisFlowRegularFloor
 import Patterns.AxisFlowShort
