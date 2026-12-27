@@ -21,13 +21,13 @@ theorem survive (m : Model Z) (p c b j n : ℕ) :
   induction b generalizing c n with
   | zero => simp
   | succ b ih =>
-    rw [Nat.mul_succ,← Nat.add_assoc (j+1),show c+(2*b+2)=c+2+2*b by omega,
-      Nat.succ_mul,show n-(b*p+p)=n-p-b*p by omega,Nat.cast_succ,recurrence,
+    rw [Nat.mul_succ 2 b,← Nat.add_assoc (j+1),show c+(2*b+2)=c+2+2*b by omega,
+      Nat.succ_mul b p,show n-(b*p+p)=n-p-b*p by omega,Nat.cast_succ,recurrence,
       show j+1+2*b+1=j+2*(b+1) by omega]
     have ht := retain_many m p c (b+1) j n
-    rw [Nat.mul_succ,show c+(2*b+2)=c+2+2*b by omega,Nat.succ_mul,
+    rw [Nat.mul_succ 2 b,show c+(2*b+2)=c+2+2*b by omega,Nat.succ_mul b p,
       show n-(b*p+p)=n-p-b*p by omega] at ht
-    rw [Nat.mul_succ]
+    rw [Nat.mul_succ 2 b]
     rw [pow_succ'] at ht ⊢
     linarith only [ht,mul_le_mul_of_nonneg_left (ih (c+2) (n-p)) m.hz]
 

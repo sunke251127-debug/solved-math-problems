@@ -44,8 +44,8 @@ theorem retain_many (m : Model Z) (p c b i n : ℕ) :
   induction b generalizing c n with
   | zero => simp
   | succ b ih =>
-    rw [Nat.mul_succ,← Nat.add_assoc i,show c+(2*b+2)=c+2+2*b by omega,
-      Nat.succ_mul,show n-(b*p+p)=n-p-b*p by omega,pow_succ',mul_assoc]
+    rw [Nat.mul_succ 2 b,← Nat.add_assoc i,show c+(2*b+2)=c+2+2*b by omega,
+      Nat.succ_mul b p,show n-(b*p+p)=n-p-b*p by omega,pow_succ',mul_assoc]
     exact (mul_le_mul_of_nonneg_left (ih (c+2) (n-p)) m.hz).trans
       (retain_double m p c (i+2*b) n)
 
