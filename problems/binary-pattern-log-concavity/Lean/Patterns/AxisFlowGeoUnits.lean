@@ -1,4 +1,5 @@
 import Patterns.AxisFlowGeoBracket
+import Patterns.DensityVariance
 
 /-!
 # A dimensionless bracket for both moments

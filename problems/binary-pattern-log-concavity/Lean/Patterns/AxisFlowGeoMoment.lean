@@ -50,7 +50,8 @@ theorem Differentiates.mix {C D : OffsetSum}
   intro k
   have he (r : ℕ) : momentAt (C+z • D) r = fun x => momentAt C r x+z*momentAt D r x := by
     funext x
-    rw [momentAt,LinearMap.add_apply,LinearMap.smul_apply,smul_eq_mul] <;> rfl
+    rw [momentAt,LinearMap.add_apply,LinearMap.smul_apply,smul_eq_mul]
+    rfl
   rw [he,he]
   convert (h k).add ((h' k).const_mul z) using 1
   ring

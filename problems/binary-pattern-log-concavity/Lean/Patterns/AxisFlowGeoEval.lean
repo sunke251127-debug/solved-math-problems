@@ -15,7 +15,7 @@ open Density Finset PathSpectrum Polynomial
 
 variable {Z : ℝ} {m : Model Z} {p i j s a n k : ℕ} {q t d u v x y z l w M : ℝ} {F G E H V W : ℝ → ℝ}
 
-theorem words_sum (hq : 0 < q) (hu : q < 1) (p a : ℕ) :
+theorem words_sum (_hq : 0 < q) (hu : q < 1) (p a : ℕ) :
     (∑ j ∈ range p, q^(a+j+1)) = q^a*words p q := by
   have h (i : ℕ) : (∑ j ∈ range i, q^(a+j+1))*(1-q) = q^a*(q*(1-q^i)) := by
     induction i with

@@ -31,7 +31,8 @@ theorem cluster_eval (hp : 0 < p) (hq : 0 < q) (hu : q < 1) (z : ℝ) (r : List 
     have hf : PathSpectrum.factor b = C b*X+1 := rfl
     rw [cluster,← ih,series,hf,eval_mul,eval_add,eval_mul,eval_C,eval_X,eval_one,
       List.length_cons,Nat.mul_succ,pow_add,blockMass]
-    field_simp <;> ring
+    field_simp
+    ring
 
 theorem index_recur (hp : 0 < p) (hq : 0 < q) (hu : q < 1) (z : ℝ) (i : ℕ) :
     indexMass p z (i+2) q = words p q*indexMass p z (i+1) q+

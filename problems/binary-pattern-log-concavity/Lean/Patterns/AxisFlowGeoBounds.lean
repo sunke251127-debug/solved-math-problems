@@ -37,7 +37,7 @@ theorem VarianceLine.pair (hp : 0 < p) (hz : 0 ≤ z) (hq : 0 < q) (hu : q < 1) 
   obtain ⟨hl,hr⟩ := blockPart_range hp hz hq hu
   refine ⟨2*blockPart p z q,by positivity,?_,?_,fun x => ?_⟩
   · norm_num
-    <;> linarith
+    linarith
   · rw [blockMean,Nat.cast_ofNat]
     ring
   rw [blockVar,Nat.cast_ofNat]

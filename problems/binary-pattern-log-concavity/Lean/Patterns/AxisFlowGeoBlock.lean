@@ -38,7 +38,7 @@ theorem blockMass_deriv (hp : 0 < p) (hz : 0 ≤ z) (hq : 0 < q) (hu : q < 1) :
     HasDerivAt (blockMass p z) (blockMean p z q*blockMass p z q/q) q := by
   have hb := blockMass_pos hp hz hq hu
   convert ((words_deriv hp hq hu).pow 2).add ((pow_deriv hp hq).const_mul z) using 1
-  simp only [blockMean,blockPart,displacement,Pi.add_apply,Pi.pow_apply]
+  simp only [blockMean,blockPart,displacement]
   push_cast
   field_simp
   unfold blockMass
@@ -60,7 +60,7 @@ theorem block_law (hp : 0 < p) (hz : 0 ≤ z) :
   intro q hq hu
   have hd := ((mean_deriv hp hq hu).const_add 1).const_sub ((p:ℝ)/2)
   convert (((blockPart_deriv hp hz hq hu).const_mul 2).mul hd).const_sub (p:ℝ) using 1
-  simp only [blockVar,displacement,Pi.mul_apply]
+  simp only [blockVar,displacement]
   ring
 
 end Patterns.Weighted.AxisFlow
