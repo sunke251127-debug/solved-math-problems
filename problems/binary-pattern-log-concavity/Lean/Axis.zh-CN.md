@@ -360,6 +360,21 @@ $$
 $$
 把[二次因子](Patterns/AxisFlowDisplacements.lean)对 $1\le t<p$ 求和，至少得到 $p(p-1)(p-3)/12$。当 $12N\le(s-1)(p-1)(p-3)$ 时，这足以抵消未配对的端点 $p$ 的损失。保留[中点两侧的整数位置](Patterns/AxisFlowTwinRows.lean)可保住每个单格的全部权重，[奇数行比较](Patterns/AxisFlowTwinBoost.lean)便可直接使用 $z/p^2$。
 
+<a name="effective"></a>
+
+## 内部偏移只抵消部分损失时
+
+设 $p\ge4$，$r$ 为奇数，$2\le s\le r+1$ 且 $N\ge(3r+4)p$，取
+$$
+ B=\frac{(s-1)(p-1)(p-3)}{12N},\qquad
+ u=p\left(1-\frac{(1-B)s}{2(N-rp-s)}\right).
+$$
+当 $B\le1$ 时有 $u>0$。记偏移为零、**同阶** $s$ 的三行计数为 $F_i$。[`Patterns.Weighted.AxisFlow.effective_odd`](Patterns/AxisFlowEffective.lean) 证明
+$$
+ F_{r-1}F_{r+1}\le\bigl(1+E_r(z/u^2)\bigr)F_r^2.
+$$
+只有比较多项式使用单格权重 $u$。实际三行仍取原权重。[均值下界](Patterns/AxisFlowFreeFloor.lean)用到最大总位移 $rp$。由[两次帕斯卡差分](Patterns/AxisFlowPascalPrice.lean)，每个[单格](Patterns/AxisFlowPartialCredit.lean)都能抵消端点估计的 $B$ 倍。回到原串计数还需要另做变阶比较。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

@@ -175,14 +175,14 @@ example (hp : 55 ≤ c.p) (hk : 278 ≤ c.k) (hn : 4*usable c ≤ 3*(c.k+1)*c.p)
 
 example {P K : ℕ} (hP : 1 ≤ P) (hc : c.fits P K)
     (hp : 55 ≤ c.p) (hk : 278 ≤ c.k) (hn : ShortWord c) (hz : 0 ≤ z)
-    (hz' : 85*((c.k:ℝ)+1)*((firstOddAtLeast K:ℝ)+2) ≤ z/(P:ℝ)^2) :
+    (hz' : 85*((c.k:ℝ)+1)*((Patterns.firstOddAtLeast K:ℝ)+2) ≤ z/(P:ℝ)^2) :
     reference P K z < c.gap z :=
   short_strict hP hc hp hk hn hz hz'
 
 example (hc : c.fits 100 278) (hl : LongWord c) (hz : 0 ≤ z)
     (hg : c.gap z ≤ reference 100 278 z) : slotsAt c = 279 := by
   have hp := hc.1
-  have hj : firstOddAtLeast 278 = 279 := by decide
+  have hj : Patterns.firstOddAtLeast 278 = 279 := by decide
   rw [← hj]
   apply first_from_width (by decide) (by decide) hc (by omega) hl hz hg
   rw [hj]
@@ -203,3 +203,7 @@ example (hn : ¬AtMostTwo (valid 55 278)) :
     ∃ z, ∃ c : Center, Tight 55 278 z c := by
   obtain ⟨z,_,c,h⟩ := tight_wide (by decide : 55 ≤ 55) (by decide : 278 ≤ 278) hn
   exact ⟨z,c,h⟩
+
+example : 0 < effective 55 100000 280 (279*55) :=
+  (allowance (p:=55) (n:=100000) (s:=280) (M:=279*55)
+    (by decide) (by decide) (by decide) (by decide)).pos

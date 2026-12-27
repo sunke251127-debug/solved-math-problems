@@ -43,13 +43,13 @@ theorem tight (hp : 1 ≤ P) (hh : High P K) (hn : ¬AtMostTwo (valid P K)) :
     rcases lt_or_ge i.p 55 with hw|hw
     · exact .inl ⟨hw,.inl h⟩
     have hf := front_test hp hk hj hw hi hu hu' hs
-    have hr := bounds hp hk hw h
+    have hr := point_bounds hp hk hw h
     exact .inr ⟨hr,.inl ⟨h,hf,fun ha => hf.1.not_ge (hr.2.2.2.2.2 ha).2.2.1.le⟩⟩
   have h := hl.point hp hk' hj
   refine ⟨v,hvd,hpos v h.1.1 hvd,l,?_⟩
   rcases lt_or_ge l.p 55 with hw|hw
   · exact .inl ⟨hw,.inr h⟩
-  exact .inr ⟨bounds hp hk hw h,.inr ⟨h,back_test hp hk h hb hb' hv hu' hs,
+  exact .inr ⟨point_bounds hp hk hw h,.inr ⟨h,back_test hp hk h hb hb' hv hu' hs,
     hu'.trans_le hv,fun hx => h.2.2.1.2.2.le.trans_lt (large_value hp hb hv ht.le hx)⟩⟩
 
 theorem tight_wide (hp : 55 ≤ P) (hk : 278 ≤ K) (hn : ¬AtMostTwo (valid P K)) :

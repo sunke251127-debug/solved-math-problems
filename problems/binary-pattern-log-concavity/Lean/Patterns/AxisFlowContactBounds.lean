@@ -24,7 +24,7 @@ def Bounds (P K : ℕ) (z : ℝ) (c : Center) : Prop :=
       (orderAt c-1)*(c.p-1)*(c.p-3) < 12*usable c ∧
       (slotsAt c-firstOddAtLeast K)*(c.p-1)*(c.p-3) < 48*(slotsAt c+4))
 
-theorem bounds {s : Side} (hp : 1 ≤ P) (hk : 278 ≤ K) (hl : 55 ≤ c.p)
+theorem point_bounds {s : Side} (hp : 1 ≤ P) (hk : 278 ≤ K) (hl : 55 ≤ c.p)
     (h : Point P K s z c) : Bounds P K z c := by
   have hk' : 1 ≤ K := by omega
   have hc := h.2.2.1.1

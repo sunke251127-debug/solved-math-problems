@@ -16,7 +16,7 @@ variable {P K J : ℕ} {c : Center} {a b d z : ℝ}
 
 set_option maxRecDepth 4000 in
 theorem large_trial : Certificate 270 (10^22) 54 (1/5) := by
-  norm_num [Certificate,radius,upperSquare,lowerVar]
+  norm_num [Certificate,AxisPressure.radius,upperSquare,lowerVar]
 
 theorem large_value (hp : 1 ≤ P) (hv : b ∈ valid P K) (hz : b ≤ z) (ht : z ≤ 2*b)
     (hu : 10^28 ≤ z/(P:ℝ)^2) : reference P K z < 1/5 := by

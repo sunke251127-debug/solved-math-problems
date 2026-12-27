@@ -360,6 +360,21 @@ $$
 $$
 The [quadratic factors](Patterns/AxisFlowDisplacements.lean) for $1\le t<p$ sum to at least $p(p-1)(p-3)/12$. When $12N\le(s-1)(p-1)(p-3)$, this pays for the unpaired endpoint $p$. The [two nearest integer offsets](Patterns/AxisFlowTwinRows.lean) then preserve the full weight of each ordinary tile, so the [odd comparison](Patterns/AxisFlowTwinBoost.lean) uses $z/p^2$ without an increase.
 
+<a name="effective"></a>
+
+## When the interior offsets cover part of the loss
+
+For $p\ge4$, odd $r$, $2\le s\le r+1$ and $N\ge(3r+4)p$, put
+$$
+ B=\frac{(s-1)(p-1)(p-3)}{12N},\qquad
+ u=p\left(1-\frac{(1-B)s}{2(N-rp-s)}\right).
+$$
+When $B\le1$, this gives $u>0$. For the three rows $F_i$ at the **same** order $s$ and offset zero, [`Patterns.Weighted.AxisFlow.effective_odd`](Patterns/AxisFlowEffective.lean) proves
+$$
+ F_{r-1}F_{r+1}\le\bigl(1+E_r(z/u^2)\bigr)F_r^2.
+$$
+The ordinary weight $u$ applies only to the comparison polynomial. All three actual rows keep the original weights. The [mean bound](Patterns/AxisFlowFreeFloor.lean) uses the largest total shift $rp$. The [two Pascal differences](Patterns/AxisFlowPascalPrice.lean) recover the fraction $B$ of the endpoint estimate at each [single step](Patterns/AxisFlowPartialCredit.lean). The word counts still require a separate change of order.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts
