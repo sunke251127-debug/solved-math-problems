@@ -1,0 +1,56 @@
+[
+  {
+    "k": 7,
+    "n": 1,
+    "r": 0,
+    "total": 189,
+    "bound": 95,
+    "congruence_classes": 125,
+    "pairs": 64
+  },
+  {
+    "k": 8,
+    "n": 1,
+    "r": 1,
+    "total": 378,
+    "bound": 189,
+    "congruence_classes": 234,
+    "pairs": 144
+  },
+  {
+    "k": 9,
+    "n": 1,
+    "r": 2,
+    "total": 567,
+    "bound": 284,
+    "congruence_classes": 487,
+    "pairs": 80
+  },
+  {
+    "k": 10,
+    "n": 1,
+    "r": 3,
+    "total": 756,
+    "bound": 378,
+    "congruence_classes": 738,
+    "pairs": 18
+  },
+  {
+    "k": 11,
+    "n": 2,
+    "r": 0,
+    "total": 3969,
+    "bound": 1985,
+    "congruence_classes": 3388,
+    "pairs": 581
+  },
+  {
+    "k": 12,
+    "n": 2,
+    "r": 1,
+    "total": 11907,
+    "bound": 5954,
+    "congruence_classes": 9985,
+    "pairs": 1922
+  }
+]
