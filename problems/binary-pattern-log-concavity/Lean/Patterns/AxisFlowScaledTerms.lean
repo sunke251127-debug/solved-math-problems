@@ -20,7 +20,7 @@ theorem term_scale (hm : m ≤ l) (hx : 0 ≤ x) (hy : x ≤ y)
     ((l:ℝ)+1)*(oddCoeff m i*y^i) ≤ ((m:ℝ)+1)*(oddCoeff l i*x^i) := by
   have hy' := hx.trans hy
   induction i with
-  | zero => rw [odd_coeff_zero,odd_coeff_zero,pow_zero,mul_one,mul_one,mul_comm]
+  | zero => rw [odd_coeff_zero,odd_coeff_zero,pow_zero,pow_zero,mul_one,mul_one,mul_comm]
   | succ i ih =>
     by_cases hi : i ≤ m
     · have hl := hi.trans hm
