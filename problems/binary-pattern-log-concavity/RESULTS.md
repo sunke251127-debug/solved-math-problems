@@ -45,6 +45,8 @@ $$
 
 **[恢复与离开的斜率次序](Lean/Axis.zh-CN.md#slope)。** 记奇数支对数权重的下降速率为 $S=-z\,dO_j(z/P^2)/dz$。对任意正整数 $P,K$ 和 $z>0$，[`Patterns.Weighted.AxisBand.drop_strict`](Lean/Patterns/AxisBandOdd.lean) 给出 $S$ 严格递增，[`Patterns.Weighted.AxisBand.active`](Lean/Patterns/AxisBandSwitch.lean) 给出 $S\ge1/4$ 时奇数支严格生效。上述三处接触的前两处必须有 $-uG_i'(u)\le-vG_m'(v)$，见 [`Patterns.Weighted.AxisBand.necessary`](Lean/Patterns/AxisBandOrder.lean)。允许换支及单点。这是必要条件。
 
+**[从原始串计数算导数](Lean/Axis.zh-CN.md#moments)。** 按额外模式命中次数求条件均值和方差，固定三个相邻得分。对每个权重 $z>0$ 和三列均正的中心，[`Patterns.Weighted.AxisBand.gap_deriv`](Lean/Patterns/AxisBandGap.lean) 与 [`Patterns.Weighted.AxisBand.tilt_deriv`](Lean/Patterns/AxisBandCurvature.lean) 给出间隙函数关于对数权重的前两阶导数。在上述两处接触还须有 $G_m'(v)\le G_i'(u)$。若 $K\ge2$、$u<v$、$G_i'(u)<0$，则严格，见 [`Patterns.Weighted.AxisBand.Edge.ordinary_strict`](Lean/Patterns/AxisBandOrdinary.lean)。
+
 <a name="return-test"></a>
 
 #### 恢复点与有限检验

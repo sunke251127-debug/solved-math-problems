@@ -1,4 +1,5 @@
 import Patterns.AxisBandOdd
+import Patterns.Cutoff
 
 /-!
 # A uniform bound at the switch of the minimum
@@ -10,7 +11,7 @@ therefore forces the odd branch to be strictly active.
 
 noncomputable section
 namespace Patterns.Weighted.AxisBand
-open Axis Low
+open Low
 
 variable {P K : ℕ} {z : ℝ}
 
@@ -18,9 +19,10 @@ theorem price (K : ℕ) :
     let i := firstOddAtLeast K
     (i:ℝ) * (scale 1 i - scale 1 K) < 1/4 := by
   dsimp only
-  have h₁ := le_firstOddAtLeast K
-  have h₂ := odd_le_succ K
-  rcases (show firstOddAtLeast K = K ∨ firstOddAtLeast K = K+1 by omega) with h|h
+  have h : firstOddAtLeast K = K ∨ firstOddAtLeast K = K+1 := by
+    unfold firstOddAtLeast
+    split <;> simp
+  rcases h with h|h
   · rw [h,sub_self,mul_zero]
     norm_num
   rw [h,scale,scale,Nat.cast_add,Nat.cast_one]

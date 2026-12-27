@@ -34,3 +34,12 @@ example (hp : 1 ≤ P) (ht : 0 < t)
     (he : scale 1 K = oddBranch P (Patterns.firstOddAtLeast K) t) :
     fall i.gap t ≤ 0 ∧ 0 < fall m.gap t :=
   ⟨hi.left_flat ht he.le,(drop_pos hp ht _).trans_le (hm.right_odd hp ht he.ge)⟩
+
+example (hp : 1 ≤ P) (hk : 1 ≤ K) (h : Edge P K J .right t i) :
+    mean i i.k t ≤ (mean i (i.k-1) t + mean i (i.k+1) t) / 2 := by
+  linarith only [h.departure hp hk]
+
+example {u v : ℝ} (hp : 1 ≤ P) (hk : 2 ≤ K) (huv : u < v)
+    (hi : Edge P K J .left u i) (hm : Edge P K J .right v m) (hu : 0 < fall i.gap u) :
+    deriv m.gap v < deriv i.gap u :=
+  hi.ordinary_strict hm hp hk huv hu

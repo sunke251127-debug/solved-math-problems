@@ -67,7 +67,7 @@ theorem factor_step (hx : 0 ≤ x) (m : ℕ) :
   | zero =>
     rw [odd_step,even_step]
     simp [odd,even,rest,factor]
-    <;> ring
+    ring
   | succ m ih =>
     have he : odd x (m+1) * (factor m x)⁻¹ = odd x m := by
       rw [ih,mul_assoc,mul_inv_cancel₀ (factor_pos hx m).ne',mul_one]

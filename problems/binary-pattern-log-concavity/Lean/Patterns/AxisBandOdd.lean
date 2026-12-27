@@ -1,5 +1,4 @@
 import Patterns.AxisBandResponse
-import Patterns.AxisWords
 
 /-!
 # A strictly increasing logarithmic drop for the odd branch
@@ -11,7 +10,7 @@ zero activity and hold independently of the other branch.
 
 noncomputable section
 namespace Patterns.Weighted.AxisBand
-open Axis Low Switch
+open Low Switch
 
 variable {P K j : ℕ} {z w : ℝ}
 

@@ -103,6 +103,19 @@ As $z$ grows, the numerator strictly increases and the denominator does not incr
 
 For $u\le v$ we obtain $T_i(u)\le T_m(v)$. If $u<v$ and $T_i(u)>0$, the odd branch must already be strictly active at the return. The inequality is then strict. [`Patterns.Weighted.AxisBand.necessary`](Patterns/AxisBandOrder.lean) retains these restrictions with the two fixed successes. It remains to rule out the ordered drops for the actual word counts.
 
+<a name="moments"></a>
+
+### Checking the slopes from words
+
+Fix a center and $z>0$ with three positive rows. In each score row, give a word with $h$ extra hits probability proportional to $z^h$. Let $a_i,V_i$ be the mean and variance of the hit count at score $i$. Write $\delta^2 a=a_{k-1}+a_{k+1}-2a_k$ and use the same notation for the variances. [Termwise differentiation](Patterns/AxisBandMoment.lean) gives $z b_i'=a_i b_i$ and [the derivative of the mean](Patterns/AxisBandMean.lean) gives $z a_i'=V_i$. Consequently
+$$
+ T=(k+1-G)\delta^2 a,\qquad
+ zT'=(k+1-G)\big((\delta^2 a)^2+\delta^2 V\big).
+$$
+See [`Patterns.Weighted.AxisBand.gap_deriv`](Patterns/AxisBandGap.lean) and [`Patterns.Weighted.AxisBand.tilt_deriv`](Patterns/AxisBandCurvature.lean). At a tie all three rows are positive and $G=D$. A departure requires $\delta^2 a\ge0$. A return on the constant branch requires $\delta^2 a\le0$. [The combined test](Patterns/AxisBandSlopes.lean) allows different scores at the two marks.
+
+**The ordinary derivatives are ordered too.** Set $E=x^j/C_j(x)^2$ and $\mu=xE'/E$. Along with $1\le\mu\le j$, [the reciprocal calculation](Patterns/AxisBandGrowth.lean) gives $x\mu'\ge1-\mu$ and $x(xE')'\ge E(\mu^2-\mu+1)$. In particular $E'$ increases strictly for $j\ge3$. Applying the branch comparisons after dividing by the respective weights gives $G_m'(v)\le G_i'(u)$. If $K\ge2$, $u<v$ and $G_i'(u)<0$, the order is strict by [`Patterns.Weighted.AxisBand.Edge.ordinary_strict`](Patterns/AxisBandOrdinary.lean).
+
 <a name="reduction"></a>
 
 ## The conditional interval reduction

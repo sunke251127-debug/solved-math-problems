@@ -103,6 +103,19 @@ $$
 
 若 $u\le v$，便有 $T_i(u)\le T_m(v)$。若 $u<v$ 且 $T_i(u)>0$，则恢复时奇数支已严格生效，此后两中心的斜率不等式严格成立。[`Patterns.Weighted.AxisBand.necessary`](Patterns/AxisBandOrder.lean) 同时保留两处固定的全局有效权重和这些限制。还须对实际串计数排除这种次序。
 
+<a name="moments"></a>
+
+### 用串计数复查斜率
+
+固定中心及三列均正的权重 $z>0$。在每个得分列中，让额外模式命中 $h$ 次的串按正比于 $z^h$ 的概率出现。得分 $i$ 时命中次数的均值和方差记为 $a_i,V_i$。写 $\delta^2 a=a_{k-1}+a_{k+1}-2a_k$，方差同理。[逐项微分](Patterns/AxisBandMoment.lean)给出 $z b_i'=a_i b_i$，[均值的导数](Patterns/AxisBandMean.lean)给出 $z a_i'=V_i$，所以
+$$
+ T=(k+1-G)\delta^2 a,\qquad
+ zT'=(k+1-G)\big((\delta^2 a)^2+\delta^2 V\big).
+$$
+见 [`Patterns.Weighted.AxisBand.gap_deriv`](Patterns/AxisBandGap.lean) 与 [`Patterns.Weighted.AxisBand.tilt_deriv`](Patterns/AxisBandCurvature.lean)。接触时必然三列均正且 $G=D$。离开点要求 $\delta^2 a\ge0$，常数支上的恢复点要求 $\delta^2 a\le0$。[合并检验](Patterns/AxisBandSlopes.lean)允许两处得分不同。
+
+**普通导数的次序。** 令 $E=x^j/C_j(x)^2$、$\mu=xE'/E$。由[倒数变量的计算](Patterns/AxisBandGrowth.lean)，除了 $1\le\mu\le j$，还有 $x\mu'\ge1-\mu$ 和 $x(xE')'\ge E(\mu^2-\mu+1)$。因此 $j\ge3$ 时 $E'$ 严格递增。将各支的接触比较分别除以对应权重得 $G_m'(v)\le G_i'(u)$。若 $K\ge2$、$u<v$ 且 $G_i'(u)<0$，则严格，见 [`Patterns.Weighted.AxisBand.Edge.ordinary_strict`](Patterns/AxisBandOrdinary.lean)。
+
 <a name="reduction"></a>
 
 ## 双区间的条件归约

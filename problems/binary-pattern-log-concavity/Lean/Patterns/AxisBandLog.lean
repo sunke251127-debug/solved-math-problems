@@ -43,7 +43,7 @@ theorem speed_bound (hx : 0 ≤ x) (m : ℕ) : x * speed m x ≤ factor m x - 1 
     have he : x * speed m x / (factor m x)^2 ≤ 1-(factor m x)⁻¹ := by
       rw [div_le_iff₀ (sq_pos_of_pos hf),
         show (1-(factor m x)⁻¹)*(factor m x)^2 =
-          (factor m x - 1)*factor m x by field_simp; ring]
+          (factor m x - 1)*factor m x by field_simp]
       nlinarith only [ih,sq_nonneg (factor m x-1)]
     rw [speed,factor,mul_add,mul_one,← mul_div_assoc]
     linarith only [he]
@@ -66,7 +66,8 @@ theorem factor_deriv (hx : 0 ≤ x) (m : ℕ) :
   | zero => exact h
   | succ m ih =>
     have hd := ih.inv (factor_pos hx m).ne'
-    rw [speed,show 1 + speed m x / (factor m x)^2 =
+    change HasDerivAt (factor (m+1)) (1 + speed m x / (factor m x)^2) x
+    rw [show 1 + speed m x / (factor m x)^2 =
       1 - (-speed m x) / factor m x ^ 2 by ring]
     exact h.sub hd
 
@@ -81,7 +82,6 @@ theorem odd_deriv (hx : 0 < x) (m : ℕ) :
         odd x m * logSum m x * factor m x + odd x m * speed m x := by
       rw [factor_step hx.le,logSum]
       field_simp
-      ring
     rw [he]
     apply (ih.mul (factor_deriv hx.le m)).congr_of_eventuallyEq
     filter_upwards [Ioi_mem_nhds hx] with u hu
