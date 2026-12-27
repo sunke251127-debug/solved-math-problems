@@ -58,6 +58,5 @@ theorem boundary_sign {l s w : ℝ} (hl : 1 ≤ l) (hw : 0 ≤ w)
   convert hp using 1
   unfold b cleared
   field_simp
-  <;> ring
 
 end Patterns.Weighted.DimerSign

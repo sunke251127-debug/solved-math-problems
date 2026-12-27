@@ -45,6 +45,8 @@ $$
 <a name="layers"></a>
 ## 2　固定铺砌长度，移动二项式次数
 
+[式 (4) 的 Lean 陈述](../Lean/Patterns/DimerSignMove.lean) · [整数水平集](../Lean/Patterns/DimerSignLevels.lean) · [反射和单峰性](../Lean/Patterns/DimerSignWeights.lean)
+
 令 $D_s(v)=\binom{s+v}{s}$，其中 $v<0$ 时置零。取 $W(a,i)=\binom{a-i}{i}$，在 $0\le2i\le a$ 外置零。由[铺砌展开](../Lean/Patterns/ExcessRows.lean)，
 
 $$

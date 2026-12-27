@@ -48,6 +48,7 @@ theorem horizontal (n j : ℤ) :
   push_cast
   have ht : i ≤ b := by omega
   have he := congrArg (fun b : ℕ => (b:ℝ)) (Nat.choose_succ_right_eq b i)
+  dsimp only at he
   rw [Nat.cast_mul,Nat.cast_mul,Nat.cast_sub ht] at he
   push_cast at he
   exact he

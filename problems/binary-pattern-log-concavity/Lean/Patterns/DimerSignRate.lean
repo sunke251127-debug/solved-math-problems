@@ -45,7 +45,7 @@ theorem upper_rate {k s l w e m : ℝ}
     _ ≤ 4/(k+1)*1*(1/(w+3))*(w+3+(k+1)) := by
       exact mul_le_mul (mul_le_mul (mul_le_mul h₁ h₂ (by positivity) (by positivity))
         h₃ (by positivity) (by positivity)) h₄ (by positivity) (by positivity)
-    _ = 4/(k+1)+4/(w+3) := by field_simp; ring
+    _ = 4/(k+1)+4/(w+3) := by field_simp
     _ ≤ _ := by
       apply add_le_add (le_refl _)
       rw [div_le_div_iff₀ (by positivity) (by positivity)]

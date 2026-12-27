@@ -56,7 +56,6 @@ theorem fixed_eq (hk : Tendsto (fun i => (c i).k) atTop atTop)
         (fun i => S (c i) (c i).k) (fun i => parameter (c i) (z i)) := by
   filter_upwards [hk.eventually (eventually_gt_atTop (m+4))] with i hi
   rw [scaling (hp i) (hz i) (ha i) hm hi,he]
-  rfl
 
 theorem fixed_iff (hk : Tendsto (fun i => (c i).k) atTop atTop)
     (hp : ∀ i, (c i).p=1) (hz : ∀ i, 0 < z i) (he : ∀ i, edge (c i)=e)

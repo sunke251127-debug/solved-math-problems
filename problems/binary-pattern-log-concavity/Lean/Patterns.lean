@@ -95,7 +95,7 @@ import Patterns.DensitySharp
 import Patterns.HermiteSharp
 import Patterns.HermiteRateSequences
 import Patterns.ExcessTransfer
-import Patterns.DimerSignEndpoint
+import Patterns.DimerSignMove
 import Patterns.DimerSignBoundary
 import Patterns.DimerSignRate
 import Patterns.EnvelopeSwitch

@@ -45,6 +45,8 @@ Thus if $k,m\to\infty$, the upper limit of the loss is at most zero. Also $Z/k\t
 <a name="layers"></a>
 ## 2　Move the degrees, keeping the tiling lengths fixed
 
+[Lean statement of (4)](../Lean/Patterns/DimerSignMove.lean) · [Integer levels](../Lean/Patterns/DimerSignLevels.lean) · [Reflection and unimodality](../Lean/Patterns/DimerSignWeights.lean)
+
 Set $D_s(v)=\binom{s+v}{s}$ with zero value for $v<0$. Write $W(a,i)=\binom{a-i}{i}$ on $0\le2i\le a$ and zero otherwise. The [tiling expansion](../Lean/Patterns/ExcessRows.lean) gives
 
 $$
