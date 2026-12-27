@@ -25,7 +25,7 @@ theorem speed_nn (h : Space.Strip c 0 v) : 0 ≤ Space.speed c 1 0 0 := by
   positivity
 
 theorem speed_bound (h : Space.Strip c 0 v)
-    (he : cost c.k (Space.left c 0 v) c.p (room c v)*q < d*mass (Recovery.total c) (room c v)) :
+    (he : cost c.k (Space.left c 0 v) c.p (room c v)*q < d*Recovery.mass (Recovery.total c) (room c v)) :
     Space.speed c 1 0 0*(((c.k:ℝ)+3)*(c.p:ℝ)^2)*q < d := by
   have ht := clear_cost h.room he
   have hu : 0 < (ways (Recovery.total c) (room c v):ℝ) :=

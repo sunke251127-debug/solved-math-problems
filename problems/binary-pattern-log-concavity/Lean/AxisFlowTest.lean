@@ -35,3 +35,11 @@ example (hp : 1 ≤ P) (hk : 1 ≤ K) (hz : 0 < z) (hc : c.fits P K)
     0 < atLength marked c c.n c.k z := by
   rw [derivative_eq c _ hz]
   exact AxisFlow.positive hp hk hz hc hl hg.le
+
+example {Z : ℝ} (w : Family Z) (hp : w.a+w.b=2) (n : ℕ) (hn : 1 ≤ n) :
+    w.words (n+1) i * w.words n (i+1) ≤ w.words n i * w.words (n+1) (i+1) :=
+  word_minor w (Or.inl hp) i hn (Nat.le_succ n)
+
+example {Z : ℝ} (m : Model Z) (b d n : ℕ) :
+    (m.z^b)^2 * AxisFlow.det m 3 (d+2*b) 0 (n-b*3) ≤ AxisFlow.det m 3 d (0+2*b) n :=
+  descend_many (regular_pairs (Or.inr rfl) m.hz) d b 0 n

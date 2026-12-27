@@ -9,7 +9,7 @@ namespace Patterns.Weighted.Avoid
 open Finset Conv Length
 local infixr:67 " ⊛ " => convolve
 
-variable (m : Model) (p : ℕ)
+variable {Z : ℝ} (m : Model Z) (p : ℕ)
 
 def free (r s : ℕ) : Coeffs
   | 0 => 0

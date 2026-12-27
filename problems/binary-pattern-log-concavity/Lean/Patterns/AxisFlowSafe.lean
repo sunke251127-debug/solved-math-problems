@@ -25,7 +25,7 @@ theorem safe_two (h : Space.Strip c 0 v) (hk : c.k=2) :
   have hv := h.side
   rcases (by omega : v=0 ∨ v=1) with rfl|rfl
   · rw [if_pos rfl,show 2-2=0 by decide]
-    have hu : 0 < mass 5 (c.p-4+0) :=
+    have hu : 0 < Recovery.mass 5 (c.p-4+0) :=
       Nat.mul_pos (by decide) (ways_pos _ _)
     simp only [Safe,cost,mul_zero,zero_mul]
     omega

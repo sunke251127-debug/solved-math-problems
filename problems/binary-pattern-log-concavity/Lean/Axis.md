@@ -148,6 +148,22 @@ $$
 $$
 The first bound controls the slope beyond the displacement in the [upper line for the odd branch](Patterns/SlopeReference.lean). The other two keep the gap above one up to that displacement. [`Patterns.Weighted.AxisFlow.no_flat`](Patterns/AxisFlowNoFlat.lean) combines them for every $P,K\ge1$.
 
+<a name="length-minor"></a>
+
+### Four- and five-letter patterns at every activity
+
+Fix $p=2,3$, a split and either orientation of each pattern. For $z\ge0$, [`Patterns.Weighted.AxisFlow.length_minor`](Patterns/AxisFlowLengthMinor.lean) gives
+$$
+ b_{u,k}b_{n,k+1}\le b_{n,k}b_{u,k+1}\qquad(1\le n\le u,\quad k\ge0).
+$$
+Thus $b_{n,k+1}/b_{n,k}$ is nondecreasing in length at positive denominators. The key step is [log-concavity in length for a pair of slots](Patterns/AxisFlowPairKernels.lean). The [path polynomial](Patterns/AxisFlowRegular.lean) then gives the order for an arbitrary number of slots, including the [first-slot correction](Patterns/AxisFlowTileOrder.lean).
+
+To use it at a fixed length, let $Y_i$ be the row at $i$ slots with $c$ free legs. Write $T_i(c,N)=Y_i(N)^2-Y_{i-1}(N)Y_{i+1}(N)$. Pairing the two orders of the shifts in the double sum gives [`Patterns.Weighted.AxisFlow.descend_many`](Patterns/AxisFlowDescent.lean),
+$$
+ T_i(c,N)\ge z^{2m} T_{i-2m}(c+2m,N-mp),\qquad 0\le2m<i.
+$$
+Here a negative remaining length contributes zero in the shifted rows. This reduces the determinant bound to one or two slots. A possibly negative term in the last step still has to be compared to the reference.
+
 <a name="hole"></a>
 
 ## One column per interval of failure

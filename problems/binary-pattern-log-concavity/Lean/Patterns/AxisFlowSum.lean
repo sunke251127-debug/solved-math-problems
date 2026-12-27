@@ -22,7 +22,7 @@ def steps (c : Center) := (c.n-1) / c.p
 def lengthAt (c : Center) (l : ℕ) := initial c + c.p*l
 
 theorem first (c : Center) : 1 ≤ initial c ∧ initial c ≤ c.p := by
-  have ht := Nat.mod_lt (c.n-1) c.hp
+  have ht := Nat.mod_lt (c.n-1) (show 0 < c.p from c.hp)
   unfold initial
   omega
 

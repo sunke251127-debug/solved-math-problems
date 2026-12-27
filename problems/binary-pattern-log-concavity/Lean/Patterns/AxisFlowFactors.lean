@@ -17,7 +17,7 @@ variable {k T L M p q b : ℕ}
 def cost (k L p b : ℕ) := (k+1)*L*(k+3)*p^2*b*(b-1)
 
 def Safe (k L p b T : ℕ) : Prop :=
-  cost k L p b < 4*mass T b ∧ cost k L p b*(b+3) < 48*mass T b
+  cost k L p b < 4*Recovery.mass T b ∧ cost k L p b*(b+3) < 48*Recovery.mass T b
 
 theorem Safe.transfer (h : Safe k M q b T) (he : L*p^2 ≤ M*q^2) :
     Safe k L p b T := by
@@ -39,7 +39,7 @@ theorem four (hk : 3 ≤ k) (ht : T=2*k ∨ T=2*k+1) (hl : L ≤ k-2) :
       _ ≤ (k-2)*((2*k-3)*ceiling k 4) := Nat.mul_le_mul hl h
       _ = line k*ceiling k 4 := by rw [line,Nat.mul_assoc]
       _ ≤ _ := Nat.mul_le_mul_right _ (by unfold allowance; split <;> omega)
-  have hh : cost k L 8 4 < 4*mass T 4 := by
+  have hh : cost k L 8 4 < 4*Recovery.mass T 4 := by
     simpa only [cost,Nat.mul_assoc] using combined hk (by decide : 2 ≤ 4) ht he
   exact ⟨hh,by omega⟩
 

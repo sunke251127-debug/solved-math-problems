@@ -1,4 +1,5 @@
 import Patterns.SlopeReference
+import Patterns.AxisFamilies
 
 /-!
 # Comparison of an affine gap to both reference branches

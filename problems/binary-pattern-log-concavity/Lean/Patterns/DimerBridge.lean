@@ -10,7 +10,7 @@ namespace Patterns.Weighted.Dimer
 open Finset Conv Length Avoid
 local infixr:67 " ⊛ " => convolve
 
-variable (m : Model) (p s : ℕ)
+variable {Z : ℝ} (m : Model Z) (p s : ℕ)
 
 theorem track_at (r a n : ℕ) :
     track m p r s (n+1-a)=row m p s n r a := by
@@ -57,14 +57,14 @@ theorem tiles_at (c r : ℕ) (hs : c+r=s+1) (n : ℕ) :
     tiles m p c r (n+1)=row m p s n r 0 := by
   rw [expansion,hs,tiled_track,track]
 
-def legs (w : Family) := 1+w.model.degreeShift-w.model.rowShift
+def legs (w : Family Z) := 1+w.model.degreeShift-w.model.rowShift
 
-theorem word_slots (w : Family) (k : ℕ) :
+theorem word_slots (w : Family Z) (k : ℕ) :
     legs w+(k+w.model.rowShift)=k+w.model.degreeShift+1 := by
   simp only [legs,Family.model]
   split_ifs <;> omega
 
-theorem words (w : Family) (n k : ℕ) (hn : 1 ≤ n) :
+theorem words (w : Family Z) (n k : ℕ) (hn : 1 ≤ n) :
     w.words n k=tiles w.model (w.a+w.b) (legs w) (k+w.model.rowShift) (n-w.offset+1) := by
   have ho : w.offset ≤ n := by unfold Family.offset; split <;> omega
   rw [tiles_at _ _ _ _ _ (word_slots w k),w.words_eq_entry n k hn,entry,

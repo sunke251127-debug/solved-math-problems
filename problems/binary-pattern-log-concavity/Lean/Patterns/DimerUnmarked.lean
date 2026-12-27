@@ -34,7 +34,7 @@ theorem unmarked_next (n : ℕ) :
   rw [unmarked,path,inflate_add,inflate_X,inflate_step _ _ _ (path_degree _),scale_product]
   rfl
 
-theorem tiled_bare (m : Model) (n : ℕ) : tiles (bare m) p 0 n=unmarked p m.z n := by
+theorem tiled_bare {Z : ℝ} (m : Model Z) (n : ℕ) : tiles (bare m) p 0 n=unmarked p m.z n := by
   induction n using Nat.strong_induction_on with
   | h n ih =>
     match n with
@@ -44,7 +44,7 @@ theorem tiled_bare (m : Model) (n : ℕ) : tiles (bare m) p 0 n=unmarked p m.z n
       rw [tiles,unmarked_next,ih (n+1) (by omega),ih n (by omega)]
       rfl
 
-theorem boundary_tiling (m : Model) (n : ℕ) :
+theorem boundary_tiling {Z : ℝ} (m : Model Z) (n : ℕ) :
     tiles m p 0 (n+1)=unmarked p m.z (n+1)+m.boundary • (unitPart ⊛ unmarked p m.z n) := by
   rw [← tiled_bare p m,← tiled_bare p m,extra]
   funext i

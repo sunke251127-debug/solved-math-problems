@@ -148,6 +148,22 @@ $$
 $$
 第一式控制[奇数支上界直线](Patterns/SlopeReference.lean)平移量之后的斜率。后两式保证平移量以内间隙大于一。[`Patterns.Weighted.AxisFlow.no_flat`](Patterns/AxisFlowNoFlat.lean) 将其合并，适用于所有 $P,K\ge1$。
 
+<a name="length-minor"></a>
+
+### 四位和五位模式的全权重长度比较
+
+固定 $p=2,3$、拆分和两种模式各自的方向。对 $z\ge0$，[`Patterns.Weighted.AxisFlow.length_minor`](Patterns/AxisFlowLengthMinor.lean) 给出
+$$
+ b_{u,k}b_{n,k+1}\le b_{n,k}b_{u,k+1}\qquad(1\le n\le u,\quad k\ge0).
+$$
+所以分母为正时，$b_{n,k+1}/b_{n,k}$ 随串长单调不减。第一步证明[一对槽的长度对数凹性](Patterns/AxisFlowPairKernels.lean)，再用[路径多项式的分解](Patterns/AxisFlowRegular.lean)处理任意多个槽，最后加入[首槽的边界修正](Patterns/AxisFlowTileOrder.lean)。
+
+为比较同一长度的三个得分，记 $Y_i$ 为有 $c$ 个自由部件的 $i$ 槽计数，令 $T_i(c,N)=Y_i(N)^2-Y_{i-1}(N)Y_{i+1}(N)$。把二重和中两个平移的次序配对，得到 [`Patterns.Weighted.AxisFlow.descend_many`](Patterns/AxisFlowDescent.lean)，
+$$
+ T_i(c,N)\ge z^{2m} T_{i-2m}(c+2m,N-mp),\qquad 0\le2m<i.
+$$
+移位后若长度为负，对应计数取零。这样可以将行列式下界归约到一槽或两槽的情形。最后一步可能留下负项，仍要和参照比较。
+
 <a name="hole"></a>
 
 ## 一段失效固定一列
