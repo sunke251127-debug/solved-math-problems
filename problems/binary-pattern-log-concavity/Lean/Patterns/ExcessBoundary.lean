@@ -25,6 +25,7 @@ theorem front_eq (hu : 0 < u) (hv : 0 < v) (hr : m < r)
     rw [normalize (m:=m) (r:=r) (s:=s) (n:=n) (a:=1) hu hv (by omega) (by omega),front,if_neg (by omega),
       Nat.add_sub_cancel,pow_succ v]
     field_simp
+    rw [pow_succ,mul_comm]
 
 theorem back_eq (hu : 0 < u) (hv : 0 < v) (hr : m < r)
     (he : 2*n = 2*s+r+1+m) :

@@ -50,7 +50,6 @@ theorem double_limit (hk : Tendsto k atTop atTop) (hr : Near k r) (j : ℕ) :
   refine scaled_limit (b:=fun i => (r i+j)/2) hq ?_ j
   apply ((hr.doubled j).limit hk).congr'
   filter_upwards with i
-  dsimp only
   rw [Nat.cast_mul,Nat.cast_ofNat]
   ring
 
