@@ -95,6 +95,7 @@ Run `lake build` in this directory. A Lean file with `import Patterns` can use a
 | [Slope from shorter lengths](Axis.md#shorter) for each orientation, $z>0$ and $k\ge2$ | [`Patterns.Weighted.AxisFlow.difference`](Patterns/AxisFlowDifference.lean) · [`Patterns.Weighted.AxisFlow.mean_sum`](Patterns/AxisFlowShares.lean) · [`Patterns.Weighted.AxisFlow.gap_derivative`](Patterns/AxisFlowShares.lean) |
 | [Positive first hit coefficient](Axis.md#first-hit) at every finite comparison $G\le D$ with $p\ge8$ | [`Patterns.Weighted.AxisFlow.no_flat`](Patterns/AxisFlowNoFlat.lean) · [`Patterns.Weighted.AxisFlow.first_hit`](Patterns/AxisFlowFirst.lean) · [`Patterns.Weighted.AxisFlow.shorter_witness`](Patterns/AxisFlowPositive.lean) |
 | [Length comparison for $p=2,3$ at all weights](Axis.md#length-minor) and the two-slot descent | [`Patterns.Weighted.AxisFlow.length_minor`](Patterns/AxisFlowLengthMinor.lean) · [`Patterns.Weighted.AxisFlow.descend_many`](Patterns/AxisFlowDescent.lean) |
+| [The first cutoff for all patterns through five bits](Axis.md#first-short) and the remaining tests | [`Patterns.Weighted.AxisFlow.short_bound`](Patterns/AxisFlowShort.lean) · [`Patterns.Weighted.AxisBand.six_iff`](Patterns/AxisBandSix.lean) |
 | [One column per failed interval](Axis.md#hole) with unrestricted word lengths at both endpoints | [`Patterns.Weighted.AxisBand.pairs`](Patterns/AxisBandHole.lean) · [`Patterns.Weighted.AxisBand.Point.neighbors`](Patterns/AxisBandNeighbors.lean) · [`Patterns.Weighted.AxisBand.obstruction`](Patterns/AxisBandObstruction.lean) |
 | [Three-bit patterns at the first cutoff](Axis.md#three) for all scores, word lengths and weights | [`Patterns.Weighted.AxisBand.three_gain`](Patterns/AxisBandGain.lean) · [`Patterns.Weighted.AxisBand.first_three`](Patterns/AxisBandThree.lean) · [`Patterns.Weighted.AxisBand.first_iff`](Patterns/AxisBandThree.lean) |
 | [Returns and rational probes](LocalAxis.md) for any positive $P,K$. A supplied length table gives a finite two-interval test | [`Patterns.Weighted.LocalAxis.returns_iff`](Patterns/LocalShape.lean) · [`Patterns.Weighted.LocalAxis.Table.probe_iff`](Patterns/LocalFinite.lean) · [`Patterns.Weighted.LocalAxis.Table.full_test`](Patterns/LocalFinite.lean) |
@@ -401,7 +402,7 @@ For the [eventual theorem](../two-run/envelope-eventual.md), the starting length
 | Literal support, a derivative at a corner, a singleton, a ray and integer certificates through $P=500$ | [AxisTest](AxisTest.lean) |
 | Fixed success weights, coincident edges and minimization over unrestricted lengths | [AxisBandTest](AxisBandTest.lean) |
 | Density compared to the reference, arbitrary high failure scores and an unrestricted cutoff | [AxisPressureTest](AxisPressureTest.lean) |
-| Shortening a word, positive central derivative, first hit and length comparisons | [AxisFlowTest](AxisFlowTest.lean) |
+| Shortening a word, positive central derivative, first hit, length comparisons and the first cutoff | [AxisFlowTest](AxisFlowTest.lean) |
 | Four orientations, valid and invalid sign certificates, and strict endpoint bounds | [SecondTest](SecondTest.lean) |
 | Fixed columns, first failures, algebraic boundaries and the hypotheses for rational switching | [JointTest](JointTest.lean) |
 | Algebraic degrees, tie counts, transcendental weights and the contact hypotheses | [ContactTest](ContactTest.lean) |

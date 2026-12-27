@@ -162,7 +162,19 @@ $$
 $$
  T_i(c,N)\ge z^{2m} T_{i-2m}(c+2m,N-mp),\qquad 0\le2m<i.
 $$
-移位后若长度为负，对应计数取零。这样可以将行列式下界归约到一槽或两槽的情形。最后一步可能留下负项，仍要和参照比较。
+移位后若长度为负，对应计数取零。这样可以将行列式下界归约到一槽或两槽的情形。
+
+<a name="first-short"></a>
+
+### 为什么首个截断只需考虑至少六位的额外模式
+
+固定 $p=2,3$、$k\ge4$ 和 $z\ge1$。对任意串长和方向，[`Patterns.Weighted.AxisFlow.short_bound`](Patterns/AxisFlowShort.lean) 给出
+$$
+ G\ge-\frac{2z}{3}.
+$$
+移走 $m$ 对槽后，[计算双块的位置数](Patterns/AxisFlowSurvive.lean)，得到剩余计数加上 $m$ 份以普通块结尾的项。[剩一槽时](Patterns/AxisFlowOddSlots.lean)用平方界即可。[剩两槽时](Patterns/AxisFlowEvenSlots.lean)，首槽标记可能产生额外损失。当 $m=1,2$ 时，在首个需要检验的长度作[八次整数比较](Patterns/AxisFlowPrefix.lean)，再用[长度顺序](Patterns/AxisFlowPropagate.lean)把估计推广到任意更大长度。当 $m\ge3$ 时，平方界已经足够。
+
+在 $P=K=1$ 时，参照 $2/3-4z/3$ 在 $z>1$ 上严格更低。单位区间、前三个得分和 $p=1$ 分别已有证明。因此 [`Patterns.Weighted.AxisBand.six_iff`](Patterns/AxisBandSix.lean) 将有效性判据缩小到 $p\ge4,\ k\ge4$、三列正支撑、$2k+p\le n+4$。这些剩余比较尚未在 Lean 中完成。
 
 <a name="hole"></a>
 
@@ -201,7 +213,7 @@ $$
 $$
 偶数行或右邻为空时左边为负。若 $r=2b+1$，行列式只有最高次系数可能为负。记中间行的系数为 $m_i$。由[次高项估计](Patterns/AxisBandPrevious.lean)，$b\ge1$ 时有 $12m_{b-1}\ge b m_b$，包括边界修正。分母中[保留这两项](Patterns/AxisBandTwoTerms.lean)就得到平方因子。
 
-现在取 $P=K=1$。在 $z\ge1$ 和 $k\ge4$ 时使用 $b\ge2$ 和 $\operatorname{cap}(4)=6/7$。由 $(4z-2)(1+1/(3z))/(3z)\ge8/9$ 得 $G>(2-4z)/3$。更小的得分和单位区间也有严格比较。由 [`Patterns.Weighted.AxisBand.first_iff`](Patterns/AxisBandThree.lean)，只须对 $p\ge2$、$k\ge4$、$2k+p\le n+4$ 的三个得分行都为正的中心继续检验，仍使用**原参照**。
+现在取 $P=K=1$。在 $z\ge1$ 和 $k\ge4$ 时使用 $b\ge2$ 和 $\operatorname{cap}(4)=6/7$。由 $(4z-2)(1+1/(3z))/(3z)\ge8/9$ 得 $G>(2-4z)/3$。更小的得分和单位区间也有严格比较。由 [`Patterns.Weighted.AxisBand.first_iff`](Patterns/AxisBandThree.lean)，只须对 $p\ge2$、$k\ge4$、$2k+p\le n+4$ 的三个得分行都为正的中心继续检验，仍使用**原参照**。 结合[上面的界](#first-short)，可以再把 $p\ge2$ 提高到 $p\ge4$。
 
 <a name="reduction"></a>
 

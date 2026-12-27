@@ -53,6 +53,8 @@ $$
 
 **[四位和五位模式的长度比较](Lean/Axis.zh-CN.md#length-minor)。** 对 $p=2,3$、任意 $z\ge0$、$k\ge0$ 和 $1\le n\le u$，[`Patterns.Weighted.AxisFlow.length_minor`](Lean/Patterns/AxisFlowLengthMinor.lean) 给出 $b_{u,k}b_{n,k+1}\le b_{n,k}b_{u,k+1}$。四种方向都允许，两边都不作除法。由此在相邻三列上递推，每一步移走一个双块，见 [`Patterns.Weighted.AxisFlow.descend_many`](Lean/Patterns/AxisFlowDescent.lean)。
 
+**[首个截断的短模式](Lean/Axis.zh-CN.md#first-short)。** 对 $p=2,3$、$k\ge4$、$z\ge1$，[`Patterns.Weighted.AxisFlow.short_bound`](Lean/Patterns/AxisFlowShort.lean) 给出 $G\ge-2z/3$。结合单位区间、低得分及三位模式的证明，[`Patterns.Weighted.AxisBand.six_iff`](Lean/Patterns/AxisBandSix.lean) 将 $P=K=1$ 的全轴判据归约到 $p\ge4,\ k\ge4$、三列正支撑且 $2k+p\le n+4$ 的有限中心。此处 $n$ 和 $k$ 仍无上界。
+
 **[一段失效固定一列](Lean/Axis.zh-CN.md#hole)。** 对所有正整数 $P,K$，[`Patterns.Weighted.AxisBand.pairs`](Lean/Patterns/AxisBandHole.lean) 将第三段等价地改写为两个固定的有效点和两个失效开区间。每个开区间都能固定同一个模式、方向和得分 $k\ge4$，两端的串长可以不同，但各自都取该列最小值。于是恢复时若 $p\ge55$，这段开始时也能选 $p\ge55$ 的离开点。[`Patterns.Weighted.AxisBand.obstruction`](Lean/Patterns/AxisBandObstruction.lean) 给出四种必要情形，仍须排除相应参数下的情形才能证明全部截断的区间数。
 
 **[首个截断的三位模式](Lean/Axis.zh-CN.md#three)。** 对所有 $z>0$ 和 $p=1$ 的中心，在 $-G/z$ 上乘 $(1+\lfloor r/2\rfloor/(12z))^2$ 后仍严格低于[原上确界](Lean/ThreeBit.zh-CN.md#cap)，见 [`Patterns.Weighted.AxisBand.three_gain`](Lean/Patterns/AxisBandGain.lean)。取 $P=K=1$，由此和前三个得分的严格比较得到[任意 $z\ge0$ 都无三位模式取等或失效](Lean/Patterns/AxisBandThree.lean)。剩余比较仍需遍历 $p\ge2$。

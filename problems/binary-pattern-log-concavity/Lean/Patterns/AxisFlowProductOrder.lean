@@ -44,7 +44,7 @@ theorem Smooth.extend (h : Smooth F) (ha : ∀ i, 0 ≤ A i) : Precedes F (A ⊛
   refine le_trans (b:=∑ a ∈ range (i+1), A a*F (j-a)*F i) ?_ ?_
   · apply sum_le_sum
     intro a _
-    rw [mul_left_comm,mul_assoc (A a)]
+    rw [mul_left_comm,mul_assoc (A a),mul_comm (F (j-a)) (F i)]
     exact mul_le_mul_of_nonneg_left (h.to_delay a i j hij) (ha a)
   exact sum_le_sum_of_subset_of_nonneg (range_mono (by omega : i+1 ≤ j+1))
     (fun a _ _ => mul_nonneg (mul_nonneg (ha _) (h.nn _)) (h.nn _))

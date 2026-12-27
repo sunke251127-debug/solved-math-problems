@@ -28,7 +28,7 @@ theorem safe_two (h : Space.Strip c 0 v) (hk : c.k=2) :
     have hu : 0 < Recovery.mass 5 (c.p-4+0) :=
       Nat.mul_pos (by decide) (ways_pos _ _)
     simp only [Safe,cost,mul_zero,zero_mul]
-    omega
+    exact ⟨Nat.mul_pos (by decide) hu,Nat.mul_pos (by decide) hu⟩
   rw [if_neg (by decide),show line 2+(2-1)=1 by decide]
   have hu : Safe 2 1 (c.p-4+1+3) (c.p-4+1) 5 := by
     refine ⟨?_,extra_two hb⟩

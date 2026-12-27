@@ -1,6 +1,7 @@
 import Patterns.AxisFlowAll
+import Patterns.AxisBandSix
 
-/-! Shorter-length identities, including a zero weight and a one-step sum. -/
+/-! Shorter-length identities, length comparisons and the first cutoff. -/
 
 noncomputable section
 open Patterns.Weighted Patterns.Weighted.Axis Patterns.Weighted.AxisFlow Finset
@@ -43,3 +44,14 @@ example {Z : ℝ} (w : Family Z) (hp : w.a+w.b=2) (n : ℕ) (hn : 1 ≤ n) :
 example {Z : ℝ} (m : Model Z) (b d n : ℕ) :
     (m.z^b)^2 * AxisFlow.det m 3 (d+2*b) 0 (n-b*3) ≤ AxisFlow.det m 3 d (0+2*b) n :=
   descend_many (regular_pairs (Or.inr rfl) m.hz) d b 0 n
+
+example (hp : c.p=3) (hk : 4 ≤ c.k) (hz : 2 ≤ z) :
+    reference 1 1 z < c.gap z :=
+  short_large (Or.inr hp) hk (by linarith)
+
+example (hz : 0 ≤ z) (h : z ∉ valid 1 1) :
+    ∃ a : Center, 4 ≤ a.p ∧ 4 ≤ a.k ∧ a.gap z < reference 1 1 z := by
+  rw [AxisBand.six_iff hz] at h
+  push Not at h
+  obtain ⟨a,hp,hk,_,_,hg⟩ := h
+  exact ⟨a,hp,hk,hg⟩

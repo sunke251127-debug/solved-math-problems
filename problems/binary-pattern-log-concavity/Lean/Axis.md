@@ -162,7 +162,19 @@ To use it at a fixed length, let $Y_i$ be the row at $i$ slots with $c$ free leg
 $$
  T_i(c,N)\ge z^{2m} T_{i-2m}(c+2m,N-mp),\qquad 0\le2m<i.
 $$
-Here a negative remaining length contributes zero in the shifted rows. This reduces the determinant bound to one or two slots. A possibly negative term in the last step still has to be compared to the reference.
+Here a negative remaining length contributes zero in the shifted rows. This reduces the determinant bound to one or two slots.
+
+<a name="first-short"></a>
+
+### Why only six or more bits remain at the first cutoff
+
+Fix $p=2,3$, $k\ge4$ and $z\ge1$. For all lengths and orientations, [`Patterns.Weighted.AxisFlow.short_bound`](Patterns/AxisFlowShort.lean) gives
+$$
+ G\ge-\frac{2z}{3}.
+$$
+After removing $m$ pairs, [counting placements](Patterns/AxisFlowSurvive.lean) keeps the residual count and an additional $m$ copies of the term ending with an ordinary tile. [One remaining slot](Patterns/AxisFlowOddSlots.lean) then needs only a square estimate. With [two slots](Patterns/AxisFlowEvenSlots.lean), a marked first slot can cost an extra term. When $m=1,2$, [eight integer comparisons](Patterns/AxisFlowPrefix.lean) bound this term at the first length to check. The [length order](Patterns/AxisFlowPropagate.lean) carries the bound to every larger length. For $m\ge3$ a square estimate suffices again.
+
+At $P=K=1$ the reference $2/3-4z/3$ is strictly lower for $z>1$. The unit interval, the three low scores and $p=1$ have separate proofs. Hence [`Patterns.Weighted.AxisBand.six_iff`](Patterns/AxisBandSix.lean) reduces membership to $p\ge4,\ k\ge4$ with three supported rows and $2k+p\le n+4$. Those comparisons remain open in Lean.
 
 <a name="hole"></a>
 
@@ -201,7 +213,7 @@ $$
 $$
 An even row or an empty upper neighbor gives a negative left side. For $r=2b+1$ only the highest determinant coefficient can be negative. With $m_i$ the middle row coefficients, [the previous-term estimate](Patterns/AxisBandPrevious.lean) gives $12m_{b-1}\ge b m_b$ for $b\ge1$, including the boundary correction. Retaining [both terms](Patterns/AxisBandTwoTerms.lean) in the denominator gives the squared factor.
 
-Take $P=K=1$. For $z\ge1$ and $k\ge4$, use $b\ge2$ and $\operatorname{cap}(4)=6/7$. Since $(4z-2)(1+1/(3z))/(3z)\ge8/9$, this implies $G>(2-4z)/3$. Smaller scores and the unit interval are strict as well. [`Patterns.Weighted.AxisBand.first_iff`](Patterns/AxisBandThree.lean) leaves only supported triples with $p\ge2$, $k\ge4$ and $2k+p\le n+4$ to test against the **original** reference.
+Take $P=K=1$. For $z\ge1$ and $k\ge4$, use $b\ge2$ and $\operatorname{cap}(4)=6/7$. Since $(4z-2)(1+1/(3z))/(3z)\ge8/9$, this implies $G>(2-4z)/3$. Smaller scores and the unit interval are strict as well. [`Patterns.Weighted.AxisBand.first_iff`](Patterns/AxisBandThree.lean) leaves only supported triples with $p\ge2$, $k\ge4$ and $2k+p\le n+4$ to test against the **original** reference. The [bound above](#first-short) then raises $p\ge2$ to $p\ge4$.
 
 <a name="reduction"></a>
 
