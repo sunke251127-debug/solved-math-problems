@@ -653,6 +653,25 @@ $$
 $$
 [合并误差](Patterns/AxisFlowFrameEstimate.lean)还计入剩余振幅的模。保留圆弧上的积分仍待估计。
 
+<a name="root-decay"></a>
+
+## 两根的衰减
+
+令 $S(X)=\sum_{j=1}^p X^j$，$Z=e^{-ip\theta/2}S(X)/S(x)$。将原方程的根乘以同一相位，再除以实半径处的正根，得到 $Y$。[旋转后的方程](Patterns/AxisFlowEllipseRotate.lean)与[模平方的损失估计](Patterns/AxisFlowEllipseComplex.lean)给出
+$$
+ Y^2=(1-\rho)ZY+\rho,\qquad
+ 1-|Y|^2\ge e\left(1-|Z|^2+(1-e^2)(\Im Z)^2\right).
+$$
+虚部项保留了两种铺法之间的方差。配对长度 $j$ 和 $p-j$ 得到[虚部绝对值的下界](Patterns/AxisFlowEllipseImaginary.lean)。取[两个独立长度](Patterns/AxisFlowEllipsePairs.lean)的相位差，对余弦取平均得到单格内部的方差。再加上自由几何项，当 $p|\theta|\le2\pi$ 时，无论 $L=A$ 还是 $L=B$，均有
+$$
+ |L|^2\left(1+V\left(\frac{\sin(p|\theta|/2)}{p/2}\right)^2\right)\le1 .
+$$
+[此界](Patterns/AxisFlowEllipseWindow.lean)在重根处也成立。当 $k\ge278$、$p|\theta|\le2$ 且 $|u|\ge10$ 时，再用[与得分无关的幂估计](Patterns/AxisFlowEllipseUniform.lean)得到
+$$
+ |L|^{r-1}(u/10)^{46}\le5\cdot10^{-14}.
+$$
+[最后一式](Patterns/AxisFlowEllipseOutside.lean)只估计根的幂。其余振幅和角度范围仍须另外控制。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

@@ -381,3 +381,11 @@ example {x t : ℝ} {A B : ℂ} (h : SaddlePoint c z x) (hr : h.range)
     ‖h.atAngle d w m t-frameEstimate w m d c z x t A B‖ ≤
       1/10^16+2/10^17*‖frameAmp w m d c z x t A B‖ :=
   h.frame_single hr he ht hh d w m
+
+example {x t : ℝ} (h : SaddlePoint c z x) (hk : 278 ≤ c.k)
+    (hl : (c.p:ℝ)*|t| ≤ 2) (ht : 10 ≤ |waveSD c z x*t|) :
+    ∃ A B : ℂ, PhasePair c.p x (Patterns.Density.share c.p x z) t A B ∧
+      ‖A‖^(slotsAt c-1)*(waveSD c z x*t/10)^46 ≤ 5/10^14 ∧
+      ‖B‖^(slotsAt c-1)*(waveSD c z x*t/10)^46 ≤ 5/10^14 := by
+  obtain ⟨A,B,hh⟩ := phase_roots c.p x (Patterns.Density.share c.p x z) t
+  exact ⟨A,B,hh,h.root_tail hk hl ht hh⟩

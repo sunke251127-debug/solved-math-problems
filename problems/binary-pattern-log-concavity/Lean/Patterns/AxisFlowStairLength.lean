@@ -40,7 +40,7 @@ theorem term_length (hp : 24 ≤ p) (hb : b ≤ 1) (hs : 2 ≤ s)
     · rw [← hj,mul_zero]
       exact mul_nonneg (term_nn _ _ _ _ _ _ _) (term_nn _ _ _ _ _ _ _)
     have hw := (support ht hb).mp hj
-    have hu := Nat.mul_le_mul_left (p-2) (Nat.le_succ j)
+    have hu := Nat.mul_le_mul_left (p-2) (show j ≤ j+1 by omega)
     have hpos : 0 < term p b s (n+1) r j b := term_pos ht hb (by omega) (by omega)
     have ha := term_adjacent hp hb hs hn r j b
     rw [term_one_more,term_one_more] at ha

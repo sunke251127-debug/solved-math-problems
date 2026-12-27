@@ -1,4 +1,5 @@
 import Patterns.AxisFlowCoreWitness
+import Patterns.AxisFlowEllipseOutside
 import Patterns.AxisFlowFrameEstimate
 import Patterns.AxisFlowOnlyShortRows
 import Patterns.AxisFlowRegularFloor

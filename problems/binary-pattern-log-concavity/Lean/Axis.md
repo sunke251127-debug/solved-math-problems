@@ -653,6 +653,25 @@ $$
 $$
 The [combined error](Patterns/AxisFlowFrameEstimate.lean) includes the modulus of the remaining amplitude. These estimates leave the evaluation of the retained integrals open.
 
+<a name="root-decay"></a>
+
+## Decay of the two roots
+
+Let $S(X)=\sum_{j=1}^p X^j$ and $Z=e^{-ip\theta/2}S(X)/S(x)$. Rotating a physical root by the same phase and dividing by the positive real root gives $Y$. The [quadratic equation](Patterns/AxisFlowEllipseRotate.lean) and the [loss estimate](Patterns/AxisFlowEllipseComplex.lean) give
+$$
+ Y^2=(1-\rho)ZY+\rho,\qquad
+ 1-|Y|^2\ge e\left(1-|Z|^2+(1-e^2)(\Im Z)^2\right).
+$$
+The imaginary part accounts for the variance of the choice between the two tile types. Pairing lengths $j$ and $p-j$ gives a [lower bound for its magnitude](Patterns/AxisFlowEllipseImaginary.lean). Averaging the cosine difference over [two independent lengths](Patterns/AxisFlowEllipsePairs.lean) gives the ordinary tile variance. Combining them with the free geometric factor gives, for $p|\theta|\le2\pi$ and either $L=A$ or $L=B$,
+$$
+ |L|^2\left(1+V\left(\frac{\sin(p|\theta|/2)}{p/2}\right)^2\right)\le1 .
+$$
+The [bound](Patterns/AxisFlowEllipseWindow.lean) holds even at a double root. If $k\ge278$, $p|\theta|\le2$ and $|u|\ge10$, a [uniform power estimate](Patterns/AxisFlowEllipseUniform.lean) then gives
+$$
+ |L|^{r-1}(u/10)^{46}\le5\cdot10^{-14}.
+$$
+This [last estimate](Patterns/AxisFlowEllipseOutside.lean) applies to the powers alone. Bounding the amplitude and covering the remaining angles are separate steps.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts
