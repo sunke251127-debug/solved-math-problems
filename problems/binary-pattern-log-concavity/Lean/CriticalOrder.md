@@ -10,6 +10,8 @@ In the [example through score 7](IntegerSearch.md#example) with $P=2,K=4,z=35$, 
 
 Fix positive integers $P,K$ and let $j$ be the first odd integer at least $K$. Keep all four directions, all $p\ge P$, all splits and every supported integer word length. Restrict the center score to $K\le k\le J$ with $j\le J$. Write $\Gamma_J$ for the infimum and $D$ for the reference. A center $d$ specifies a length, while a column allows that length to vary. A failure means $G_d<D$. A weight is valid when there are no failures.
 
+[From the root to the entire axis](Ray.md#formula) gives the global criterion for one finite table and explains why the set of winners eventually stabilizes.
+
 <a name="list"></a>
 
 ## 1　Separate the first failure from the minimum

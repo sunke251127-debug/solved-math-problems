@@ -42,6 +42,8 @@ $$
 
 对全得分的下确界，[`Patterns.Weighted.Uniform.global_count`](Patterns/UniformCount.lean) 仍以第二个数控制 $k\le J$ 的全部最优中心。对满足 $G\le D$ 且 $p\to\infty$ 的任意序列，[`Patterns.Weighted.Uniform.score_diverges`](Patterns/UniformCount.lean) 给出 $k\to\infty$，即使权重本身也趋于无穷。
 
+一阶许可区间内可用[一张固定串长表](Ray.zh-CN.md)。权重充分大后，所有最优中心组成的集合也不再变化。
+
 <a name="product"></a>
 
 ## 2　为什么误差只需和权重成正比

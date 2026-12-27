@@ -9,9 +9,9 @@ The [all-weight pattern bound](Uniform.md) fixes a finite set of columns on the 
 | Parameters | Range for computing the infimum | Range for testing the reference |
 |---|---|---|
 | $j>P$ | All of $[0,W]$, including the first-order root | All of $[0,\infty)$, with failure above $W$ |
-| $j\le P$ | Any prescribed $[0,U]$ | Any prescribed $[0,U]$ |
+| $j\le P$ | All of $[0,\infty)$ | All of $[0,\infty)$ |
 
-Here $W$ is the [first-order root](Axis.md#model) of the shortest descending pattern at score $j$. Write $C$ for the weights with nonnegative first correction, the closed interval in the first row or the whole nonnegative axis in the second row. Lean gives an [explicit bound](LongPattern.md) for the pattern parameter $p$ and proves existence of a common word-length bound $N$. This proof does not supply a numerical routine for finding $N$. A separate [selection rule at a given weight](IntegerSearch.md) finds all minimizers even to the right of the first-order root.
+Here $W$ is the [first-order root](Axis.md#model) of the shortest descending pattern at score $j$. Write $C$ for the weights with nonnegative first correction, the closed interval in the first row or the whole nonnegative axis in the second row. Lean gives an [explicit bound](Uniform.md) for the pattern parameter $p$ and proves existence of a common word-length bound $N$. This proof does not supply a numerical routine for finding $N$. A separate [selection rule at a given weight](IntegerSearch.md) finds all minimizers even to the right of the first-order root.
 
 [Finite list](#compact) · [Ties](#ties) · [Extending to all scores](#all) · [Reproduction](#check)
 
@@ -21,7 +21,7 @@ Here $W$ is the [first-order root](Axis.md#model) of the shortest descending pat
 
 Let $\Gamma_J$ be the infimum of the original $G$ in the stated band, with four orientations, every $p\ge P$ and every split and word length. Write $D$ for the two-term reference. By [`Patterns.Weighted.LongPattern.sharp`](Patterns/LongPatternScores.lean), $\Gamma_J\le D$. The constant term comes from column limits at score $K$ with pattern length tending to infinity. The odd term comes from the shortest descending pattern at score $j$. When the first correction is negative, long words in that odd column already fail by [`Patterns.Weighted.LongPattern.window_cap`](Patterns/LongPatternScores.lean).
 
-On any compact subset of $C$, [`Patterns.Weighted.LongPattern.compact_minimum`](Patterns/LongPatternMinimum.lean) gives a single $N$. When $j>P$, [`Patterns.Weighted.LongPattern.global_minimum`](Patterns/LongPatternMinimum.lean) applies to all of $C$. At each weight,
+On compact subsets of $C$, [`Patterns.Weighted.LongPattern.compact_minimum`](Patterns/LongPatternMinimum.lean) gives a single $N$. [`Patterns.Weighted.Ray.cap_table`](Patterns/RayCap.lean) covers all of $C$, even for $j\le P$, by [adding a final ray](Ray.md#corner). At each weight in this set,
 
 $$
 \begin{aligned}
@@ -50,15 +50,15 @@ Take a finite subcover on the compact set and then a maximum over the remaining 
 
 By [`Patterns.Weighted.LongPattern.Retains.shorter`](Patterns/LongPatternList.lean), a competitor outside the list is either strictly beaten by a shorter word in the list or ties $D$ with a representative inside the list and has an entire tail of equalities with $D$ in its own column.
 
-* **All tied minimizers are in the list.** In the second case [`Patterns.Weighted.LastShift.flat_failure`](Patterns/LastShiftWitness.lean) gives a shorter strict failure in that column, so this competitor cannot minimize. [`Patterns.Weighted.LastShift.compact_complete`](Patterns/LastShiftList.lean) and [`Patterns.Weighted.LastShift.cap_complete`](Patterns/LastShiftList.lean) apply to all positive integer parameters. [One step back in the large-length formula](IntegerSearch.md#constant) suffices without using the [certified second-order signs](Second.md#signs). [General nonvanishing of the second correction](../two-run/critical-function/04-rigidity.md) remains a separate proof outside Lean.
-* Return to the validity set $E$ with **all scores allowed**. If a finite center at $k\le J$ ties the reference at $z\in E$, the center itself belongs to the list by [`Patterns.Weighted.LastShift.contacts_in_list`](Patterns/LastShiftList.lean). By [`Patterns.Weighted.LongPattern.ties_compact`](Patterns/LongPatternContacts.lean) and [`Patterns.Weighted.LongPattern.ties_count`](Patterns/LongPatternContacts.lean) there are only finitely many such weights in any compact set, at most $24N^3(2N+1)$. The count is of distinct weights. [`Patterns.Weighted.LongPattern.ties_global`](Patterns/LongPatternContacts.lean) covers the entire nonnegative axis when $j>P$.
-* Hence if pairwise distinct valid contact weights converge to a finite value, any choice of corresponding equality centers must have scores tending to infinity by [`Patterns.Weighted.LongPattern.score_diverges`](Patterns/LongPatternContacts.lean).
+* **All tied minimizers are in the list.** In the second case [`Patterns.Weighted.LastShift.flat_failure`](Patterns/LastShiftWitness.lean) gives a shorter strict failure in that column, so this competitor cannot minimize. [`Patterns.Weighted.LastShift.compact_complete`](Patterns/LastShiftList.lean) handles compact weight sets. [`Patterns.Weighted.Ray.whole_axis`](Patterns/RayCap.lean) gives a single list even on an unbounded cap. [One step back in the large-length formula](IntegerSearch.md#constant) suffices without using the [certified second-order signs](Second.md#signs). [General nonvanishing of the second correction](../two-run/critical-function/04-rigidity.md) remains a separate proof outside Lean.
+* Return to the validity set $E$ with **all scores allowed**. [`Patterns.Weighted.Ray.finite_pairs`](Patterns/RayContacts.lean) proves there are only finitely many pairs of a weight $z\in E$ and a finite center tying $D$ with $k\le J$ on the whole axis. With the common length cutoff $N$, [`Patterns.Weighted.LongPattern.ties_count`](Patterns/LongPatternContacts.lean) bounds the number of distinct weights by $24N^3(2N+1)$.
+* For a sequence of distinct valid contact weights, the scores of any chosen contacts tend to infinity by [`Patterns.Weighted.Ray.escape`](Patterns/RayContacts.lean), even if the weights have no finite limit.
 
 <a name="all"></a>
 
 ## 3　Removing the score ceiling
 
-Write $E_J=\{z\ge0:\Gamma_J(z)=D(z)\}$. By [`Patterns.Weighted.LongPattern.test_compact`](Patterns/LongPatternWindow.lean), membership on a bounded interval requires only $z\in C$ and the comparisons in the list. For $j>P$, [`Patterns.Weighted.LongPattern.test_global`](Patterns/LongPatternWindow.lean) and [`Patterns.Weighted.LongPattern.window_pieces`](Patterns/LongPatternWindow.lean) subdivide all of $E_J$ at finitely many real algebraic cuts, testing the cuts separately. For $j\le P$, [`Patterns.Weighted.LongPattern.window_local`](Patterns/LongPatternWindow.lean) gives the same result up to any real algebraic upper endpoint.
+Write $E_J=\{z\ge0:\Gamma_J(z)=D(z)\}$. By [`Patterns.Weighted.Ray.test`](Patterns/RayCap.lean), check $z\in C$ and just the comparisons in the list. [`Patterns.Weighted.Ray.pieces`](Patterns/RayCap.lean) subdivides all of $E_J$ at finitely many real algebraic cuts. Test the cuts separately to retain isolated successes.
 
 [`Patterns.Weighted.LongPattern.window_anti`](Patterns/LongPatternStable.lean) and [`Patterns.Weighted.LongPattern.valid_iff_windows`](Patterns/LongPatternScores.lean) give
 
@@ -66,7 +66,7 @@ $$
  E_{J+1}\subseteq E_J,\qquad E=\bigcap_{J\ge j} E_J .
 $$
 
-Using one $J$ to decide all scores needs an additional proof that this nested sequence stabilizes. On any compact set [`Patterns.Weighted.LongPattern.compact_iff_table`](Patterns/LongPatternStable.lean) proves this equivalent to existence of [one correct length table](LocalAxis.md#table). [`Patterns.Weighted.LongPattern.global_iff_table`](Patterns/LongPatternStable.lean) gives the equivalence on the whole axis when $j>P$. For an interval count alone, the nested intersection also provides information.
+Using one $J$ to decide all scores needs an additional proof that the nested sequence stabilizes. On any set of weights [`Patterns.Weighted.Ray.stabilizes_iff`](Patterns/RayDetect.lean) proves this equivalent to existence of [one correct length table](LocalAxis.md#table). For the full axis, [`Patterns.Weighted.Ray.global_test`](Patterns/RayDetect.lean) spells out the [extra condition at infinity](Ray.md#scores).
 
 **Conditional result for the global minimum.** Given the [high-score estimate and strict improvement at low density](Bulk.md#columns), [`Patterns.Weighted.LongPattern.full`](Patterns/LongPatternFull.lean) extends the finite minimum formula to all scores throughout $C\cap[0,U]$, with simultaneous bounds $J,N$. [`Patterns.Weighted.LongPattern.full_cap`](Patterns/LongPatternFull.lean) uses all of $C$ when $j>P$. If $16U\le\max(16,P+2)^2$, [`Patterns.Weighted.LongPattern.full_small`](Patterns/LongPatternFull.lean) needs only the high-score estimate. [`Patterns.Weighted.LastShift.full_list`](Patterns/LastShiftList.lean) also retains every tied optimizer under these hypotheses.
 

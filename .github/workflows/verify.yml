@@ -64,11 +64,14 @@ jobs:
           (( ${#modules[@]} > 0 ))
           lake exe cache get "${modules[@]}"
 
-      - name: Check the row and column estimates
-        run: lake build Patterns.UniformLinear Patterns.UniformSlope
+      - name: Check the row estimates and the two inverse variables
+        run: lake build Patterns.UniformLinear Patterns.UniformSlope Patterns.RayReverse Patterns.RayMoments
 
-      - name: Build the uniform pattern bound and density certificates
-        run: lake build Patterns.UniformCount Patterns.PeakWindow
+      - name: Check the first two coefficients at infinite weight
+        run: lake build Patterns.RayDerivatives Patterns.RaySeparate
+
+      - name: Build the finite tables and density certificates
+        run: lake build Patterns.RayGlobal Patterns.RayDetect Patterns.PeakWindow
 
       - name: Build all Lean proofs
         run: |

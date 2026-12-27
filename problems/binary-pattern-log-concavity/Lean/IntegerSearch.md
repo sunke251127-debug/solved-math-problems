@@ -2,7 +2,7 @@
 
 [简体中文](IntegerSearch.zh-CN.md) · [Model and reference](Axis.md#model) · [One list for many weights](ScoreBands.md) · [Lean guide](README.md#critical)
 
-For [one set of columns at all weights](Uniform.md#finite), the same search works with the explicit bound independent of the weight. The candidate count is then uniform as well. The roots selecting the lengths still depend on the weight.
+For [one set of columns at all weights](Uniform.md#finite), the same search works with the explicit bound independent of the weight. The candidate count is then uniform as well. The roots selecting the lengths still depend on the weight. See [the global criterion](Ray.md#formula) for replacing these moving choices by a single list.
 
 **At any given weight $z\ge0$, a finite set of lengths determines the infimum and contains every center attaining it.** Fix positive integers $P,K$ and take a score ceiling $J$ at least as large as the first odd score $j=K+\mathbf1_{2\mid K}$. Keep all four orientations, every actual parameter $p\ge P$, all splits and all lengths. Only the center score satisfies $K\le k\le J$. The neighboring rows are unchanged. Write $\Gamma_J$ for the resulting infimum and $D$ for the two-term reference.
 

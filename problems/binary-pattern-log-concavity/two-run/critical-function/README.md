@@ -15,7 +15,7 @@ These are AI-assisted research notes. The arguments combine analysis, integer co
 | How far can the first failure be at score three? | [Exact interval and first length](../../Lean/Third.md) · [Calculator](third_score.py) |
 | How does the first failure constrain the optimum? | [Three possible lengths and the inverse calculation](../../Lean/ThirdOptimal.md) |
 | When is eight the shortest failing length? | [Quintic threshold and persistence through length fifteen](../../Lean/ShortWords.md) |
-| What if only the score is bounded? | [Weight-dependent cutoff](../../Lean/LongPattern.md) · [Same columns at every weight](../../Lean/Uniform.md) · [One finite length list on the first-order cap when the root exists](../../Lean/ScoreBands.md) |
+| What if only the score is bounded? | [Weight-dependent cutoff](../../Lean/LongPattern.md) · [Same columns at every weight](../../Lean/Uniform.md) · [Common length list and eventual winners](../../Lean/Ray.md) |
 | How do I find every minimizer at a fixed weight? | [Selection and proof for bounded scores](../../Lean/IntegerSearch.md) · [Rational solver](../score_band.py) |
 | Can a short word prevent infinite switching? | [A finite list at the root](../../Lean/CriticalOrder.md#list) · [Exact criterion, including tangencies](../../Lean/CriticalOrder.md#switch) |
 | Where can equality occur? | [Discrete proof of the neighboring-score test](04-discrete.md) · [Second-order signs and strict bounds](../../Lean/Second.md) · [Finite ties and degree bounds](../../Lean/Contacts.md) |

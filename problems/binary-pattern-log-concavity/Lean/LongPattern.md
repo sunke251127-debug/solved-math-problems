@@ -18,7 +18,7 @@ $$
  p<R(J,U),\qquad R(J,U)=\max\{5,\lceil32(J+3)^2U\rceil\}.
 $$
 
-For example, at score 1 and weight 2 the exclusion starts at $p=1024$. If all we know is $k\le8,\ z\le3$, it starts at $p=11616$. These are sufficient cutoffs. Given a score bound, [a second theorem](ScoreBands.md#compact) also gives existence of a word-length bound on compact weight sets where the first correction is nonnegative.
+For example, at score 1 and weight 2 the exclusion starts at $p=1024$. If all we know is $k\le8,\ z\le3$, it starts at $p=11616$. These are sufficient cutoffs. Given a score bound, [a second theorem](ScoreBands.md#compact) also gives existence of a word-length bound on the [entire set of weights with nonnegative first correction](Ray.md#corner).
 
 <a name="rows"></a>
 

@@ -42,6 +42,8 @@ $$
 
 Even for the unrestricted infimum, the second bound counts all winners with $k\le J$ by [`Patterns.Weighted.Uniform.global_count`](Patterns/UniformCount.lean). For any sequence with $G\le D$ and $p\to\infty$, [`Patterns.Weighted.Uniform.score_diverges`](Patterns/UniformCount.lean) forces $k\to\infty$ even if the weights also diverge.
 
+[One fixed list of lengths](Ray.md) suffices throughout the first-order cap. For sufficiently large weights even the set of winning tuples stops changing.
+
 <a name="product"></a>
 
 ## 2. Why the error is linear in the weight

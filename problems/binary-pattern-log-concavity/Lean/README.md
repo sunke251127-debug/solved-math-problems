@@ -14,6 +14,7 @@
 | How long can the pattern be at score $k$? | [An explicit cutoff](LongPattern.md) | [显式模式长度界](LongPattern.zh-CN.md) |
 | Which columns work for **every** weight? | [One pattern cutoff for the half-line](Uniform.md) | [全部权重共用的模式长度界](Uniform.zh-CN.md) |
 | When does a single finite list give the infimum? | [Bounded scores](ScoreBands.md) | [得分范围与有限表](ScoreBands.zh-CN.md) |
+| Can the optimum switch forever at large weights? | [One formula and all winners](Ray.md) | [无穷远处的公式与最优中心](Ray.zh-CN.md) |
 | Which lengths attain the infimum at a given weight? | [All minimizers in a score band](IntegerSearch.md) | [任意权重下的最优串长](IntegerSearch.zh-CN.md) |
 | Can a short word prevent infinite switching? | [Finite contacts and moving lengths](CriticalOrder.md) | [有限取等与无穷切换](CriticalOrder.zh-CN.md) |
 | Which columns are needed? | [Density bounds and the minimum](Bulk.md) | [密度界与全局最小值](Bulk.zh-CN.md) |
@@ -75,8 +76,10 @@ Run `lake build` in this directory. A Lean file with `import Patterns` can use a
 | [Explicit exclusion](LongPattern.md) for every supported length, weight and orientation | [`Patterns.Weighted.LongPattern.third`](Patterns/LongPatternReference.lean) · [`Patterns.Weighted.LongPattern.optimizer_lt`](Patterns/LongPatternBound.lean) |
 | [Linear loss at arbitrary weights](Uniform.md#product) and the all-activity pattern cutoff | [`Patterns.Weighted.Uniform.fall`](Patterns/UniformGap.lean) · [`Patterns.Weighted.Uniform.third`](Patterns/UniformCutoff.lean) |
 | [One set of columns for the whole axis](Uniform.md#finite), candidate counts and ties | [`Patterns.Weighted.Uniform.search`](Patterns/UniformSearch.lean) · [`Patterns.Weighted.Uniform.search_count`](Patterns/UniformCount.lean) · [`Patterns.Weighted.Uniform.band_count`](Patterns/UniformCount.lean) |
-| [One length cutoff for a score band](ScoreBands.md#compact) on compact subsets of the first-order cap | [`Patterns.Weighted.LongPattern.compact_minimum`](Patterns/LongPatternMinimum.lean) · [`Patterns.Weighted.LongPattern.test_global`](Patterns/LongPatternWindow.lean) |
-| [Locally finite active contact weights](ScoreBands.md#ties) at bounded scores | [`Patterns.Weighted.LongPattern.ties_compact`](Patterns/LongPatternContacts.lean) · [`Patterns.Weighted.LongPattern.score_diverges`](Patterns/LongPatternContacts.lean) |
+| [One table throughout the first-order cap](ScoreBands.md#compact), including unbounded caps | [`Patterns.Weighted.Ray.cap_table`](Patterns/RayCap.lean) · [`Patterns.Weighted.Ray.whole_axis`](Patterns/RayCap.lean) · [`Patterns.Weighted.Ray.pieces`](Patterns/RayCap.lean) |
+| [Joint limit at infinite weight and length](Ray.md#corner), including the zero linear coefficient | [`Patterns.Weighted.Ray.separate`](Patterns/RaySeparate.lean) · [`Patterns.Weighted.Ray.second_positive`](Patterns/RayDerivatives.lean) · [`Patterns.Weighted.Ray.eventually_complete`](Patterns/RayBound.lean) |
+| [Final formula and complete set of tied minimizers](Ray.md#formula), and the global switching criterion in a band | [`Patterns.Weighted.Ray.eventual_law`](Patterns/RayChoice.lean) · [`Patterns.Weighted.Ray.eventual_winners`](Patterns/RayWinners.lean) · [`Patterns.Weighted.Ray.finite_iff`](Patterns/RayGlobal.lean) · [`Patterns.Weighted.Ray.obstruction`](Patterns/RayGlobal.lean) |
+| [Finite valid contacts](ScoreBands.md#ties) at bounded scores, and the [criterion for all scores](Ray.md#scores) | [`Patterns.Weighted.Ray.finite_pairs`](Patterns/RayContacts.lean) · [`Patterns.Weighted.Ray.escape`](Patterns/RayContacts.lean) · [`Patterns.Weighted.Ray.stabilizes_iff`](Patterns/RayDetect.lean) · [`Patterns.Weighted.Ray.global_test`](Patterns/RayDetect.lean) |
 | [All scores](Bulk.md#columns) under the high-score estimate and strict improvement at low density | [`Patterns.Weighted.LongPattern.uniform_minimum`](Patterns/LongPatternApplications.lean) · [`Patterns.Weighted.LongPattern.full_cap`](Patterns/LongPatternFull.lean) |
 | [Return criterion](LocalAxis.md#transfer) for $1\le P\le55$ under long-family, contact and high-score hypotheses | [`Patterns.Weighted.LocalAxis.two_intervals`](Patterns/LocalTwo.lean) · [`Patterns.Weighted.LocalAxis.two_of_estimates`](Patterns/LocalScoreSide.lean) |
 | [Location of short contacts](Contacts.md#location) and a switch test in the remaining small-parameter case | [`Patterns.Weighted.Joint.contact.location`](Patterns/ContactLocation.lean) · [`Patterns.Weighted.Joint.short_switch`](Patterns/ContactSwitch.lean) |
@@ -175,7 +178,7 @@ In the weighted statements, `useDegree = false` selects the original factor $k+1
 
 ## Two-interval criterion
 
-The [word model](Axis.md#model) handles all positive starting parameters and cutoffs. The [conditional reduction](Axis.md#reduction) uses a left derivative at equality, including at a corner in the reference. It intersects the individual tests over infinitely many centers. The [return criterion](LocalAxis.md#transfer) uses only signs at valid contacts and high-score control near them. The [finite sampling criterion](LocalAxis.md#probe) takes a proven word-length table as input. [Two length bounds](FiniteAxis.md) give a criterion without a prior cutoff. The remaining quantifier requires a successful test for arbitrarily large horizons. [Bounded scores](ScoreBands.md) already admit finite tests on compact sets without analytic assumptions. The [density argument](Bulk.md) specifies the additional inputs used to remove the score bound.
+The [word model](Axis.md#model) handles all positive starting parameters and cutoffs. The [conditional reduction](Axis.md#reduction) uses a left derivative at equality, including at a corner in the reference. It intersects the individual tests over infinitely many centers. The [return criterion](LocalAxis.md#transfer) uses only signs at valid contacts and high-score control near them. The [finite sampling criterion](LocalAxis.md#probe) takes a proven word-length table as input. [Two length bounds](FiniteAxis.md) give a criterion without a prior cutoff. The remaining quantifier requires a successful test for arbitrarily large horizons. [Bounded scores](ScoreBands.md) admit a [finite validity test on the whole axis](Ray.md) without additional hypotheses. The [density argument](Bulk.md) specifies the additional inputs used to remove the score bound.
 
 The following earlier criterion concerns finite families.
 
@@ -235,6 +238,7 @@ For the [eventual theorem](../two-run/envelope-eventual.md), the starting length
 | Shortest failing length, its exact root and persistent failures | [ShortWordsTest](ShortWordsTest.lean) |
 | Explicit pattern cutoffs, the endpoint margin and zero neighbors | [LongPatternTest](LongPatternTest.lean) |
 | Both branches of the all-weight cutoff, the reference margin, the minimum and ties | [UniformTest](UniformTest.lean) |
+| The vanishing first coefficient, the whole cap, eventual minimizers and two global criteria | [RayTest](RayTest.lean) |
 | Even starting score, unbounded cap and two signs at a critical root | [ScoreBandsTest](ScoreBandsTest.lean) |
 | The density cutoff, an interior minimum and finite-column reduction | [BulkTest](BulkTest.lean) |
 | Integer switches, rounding errors, global hypotheses and the score-689 example | [TurningTest](TurningTest.lean) |
