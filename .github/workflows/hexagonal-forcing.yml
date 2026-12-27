@@ -46,6 +46,9 @@ jobs:
           python3 code/lean_leaves.py
           python3 code/lean_join.py
           python3 -S code/lean_eight.py
+          python3 -S code/lean_assembly.py
+          python3 -S code/lean_catalogue8.py
+          python3 -S code/lean_coverage8.py
           python3 code/lean_strings.py --search
           python3 code/check_strings.py
           python3 code/lean_transfer.py

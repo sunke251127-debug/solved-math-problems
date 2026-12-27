@@ -8,6 +8,7 @@ import RootGain
 import Offset
 import AtTheRoot
 import BareWidth
+import Complete8
 import CompleteJoint8
 import CoreCycles
 import ExtraT
@@ -1032,3 +1033,60 @@ import TinyT
 #print axioms Hex.Honey.Grow.frequencies8
 #print axioms Hex.Honey.Grow.jointN_initial
 #print axioms Hex.Honey.Grow.jointN_lower_both
+#print axioms Hex.Honey.World.join_two
+#print axioms Hex.Honey.CommonDisk.join
+#print axioms Hex.Honey.CommonDisk.meet
+#print axioms Hex.Honey.CommonDisk.overlap_at
+#print axioms Hex.Honey.OverlapAt.legal
+#print axioms Hex.Honey.OverlapAt.perfect
+#print axioms Hex.Honey.OverlapAt.add
+#print axioms Hex.Honey.needed_optimum
+#print axioms Hex.Honey.Central.fork
+#print axioms Hex.Honey.Chart.limb_map
+#print axioms Hex.Honey.QuotientData.score_open
+#print axioms Hex.Honey.QuotientData.limb_check
+#print axioms Hex.Honey.QuotientData.socket_at
+#print axioms Hex.Honey.QuotientData.fixed_two
+#print axioms Hex.Honey.QuotientData.CenterTable.center
+#print axioms Hex.Honey.Angular.rotate
+#print axioms Hex.Honey.Angular.swap
+#print axioms Hex.Honey.Congruent.angular
+#print axioms Hex.Honey.Grow.local_exact
+#print axioms Hex.Honey.Grow.IdentifiesList.add
+#print axioms Hex.Honey.Grow.IdentifiesList.complete
+#print axioms Hex.Honey.Grow.different_keys
+#print axioms Hex.Honey.Grow.KeyPartition.add
+#print axioms Hex.Honey.Grow.apart_of_clear
+#print axioms Hex.Honey.Grow.clear_of_apart
+#print axioms Hex.Honey.Grow.in_layout
+#print axioms Hex.Honey.Grow.within_layout
+#print axioms Hex.Honey.Grow.accepts_of
+#print axioms Hex.Honey.Grow.sound_layout
+#print axioms Hex.Honey.Grow.JoinsAt.of_matrix
+#print axioms Hex.Honey.World.fork_in_frame
+#print axioms Hex.Honey.World.Key.zero_missing
+#print axioms Hex.Honey.World.Key.pair_cost
+#print axioms Hex.Honey.Charge.Menu.free_pair
+#print axioms Hex.Honey.World.middle_in_frame
+#print axioms Hex.Honey.World.eight_leaf
+#print axioms Hex.Honey.World.order_eight
+#print axioms Hex.Honey.World.eight_hub
+#print axioms Hex.Honey.World.triple_clip
+#print axioms Hex.Honey.World.triple_cover
+#print axioms Hex.Honey.World.oct_kind
+#print axioms Hex.Honey.World.oct_stock
+#print axioms Hex.Honey.Grow.cover8
+#print axioms Hex.Honey.Grow.octAll_valid
+#print axioms Hex.Honey.Grow.oct_different
+#print axioms Hex.Honey.Grow.oct_counts
+#print axioms Hex.Honey.Grow.oct_sizes
+#print axioms Hex.Honey.Grow.complete8
+#print axioms Hex.Honey.Grow.N_eight
+#print axioms Hex.Honey.Grow.oct_labels
+#print axioms Hex.Honey.Grow.label_unique
+#print axioms Hex.Honey.Grow.has_label
+#print axioms Hex.Honey.World.oct_kind_iff
+#print axioms Hex.Honey.World.oct_same
+#print axioms Hex.Honey.World.oct_hub_iff
+#print axioms Hex.Honey.Grow.nodup_sides
+#print axioms Hex.Honey.Grow.sparse_keys

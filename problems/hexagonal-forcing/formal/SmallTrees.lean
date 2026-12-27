@@ -61,12 +61,9 @@ theorem JoinAt.parent {D : World} {i j : D.Area} {t : D.Gate}
     (h : D.JoinAt j i t) : t ∈ D.split.neighbors j :=
   (D.at_joint.mp h.joint).1
 
-theorem fork_tree (hk : 3 ≤ k) (a : Optimal D.A k) (C : Fintype.card D.Area=3)
-    (m : j ∈ D.hubs) (n : i ≠ j) (b : r ≠ j) (v : i ≠ r) :
-    ∃ t u, D.JoinAt j i t ∧ D.JoinAt j r u ∧ D.hue t.val ≠ D.hue u.val := by
-  obtain ⟨t,h,e⟩ := D.joint_colours hk a m true
-  obtain ⟨u,g,f⟩ := D.joint_colours hk a m false
-  have d : t ≠ u := by rintro rfl;rw [e] at f;contradiction
+theorem join_two (hk : 3 ≤ k) (a : Optimal D.A k) (C : Fintype.card D.Area=3)
+    (h : t ∈ D.joint j) (g : u ∈ D.joint j) (d : t ≠ u) :
+    ∃ x y, D.JoinAt j x t ∧ D.JoinAt j y u ∧ x ≠ y ∧ ({x,y,j} : Finset D.Area)=univ := by
   obtain ⟨x,s,p⟩ := D.pair_regions h
   obtain ⟨y,o,q⟩ := D.pair_regions g
   have z : x ≠ y := by
@@ -96,6 +93,15 @@ theorem fork_tree (hk : 3 ≤ k) (a : Optimal D.A k) (C : Fintype.card D.Area=3)
     omega
   have ax : D.JoinAt j x t := ⟨s,w,h,two h y (by simp [w',d])⟩
   have ay : D.JoinAt j y u := ⟨o,w',g,two g x (by simp [w,d.symm])⟩
+  exact ⟨x,y,ax,ay,z,all⟩
+
+theorem fork_tree (hk : 3 ≤ k) (a : Optimal D.A k) (C : Fintype.card D.Area=3)
+    (m : j ∈ D.hubs) (n : i ≠ j) (b : r ≠ j) (v : i ≠ r) :
+    ∃ t u, D.JoinAt j i t ∧ D.JoinAt j r u ∧ D.hue t.val ≠ D.hue u.val := by
+  obtain ⟨t,h,e⟩ := D.joint_colours hk a m true
+  obtain ⟨u,g,f⟩ := D.joint_colours hk a m false
+  have d : t ≠ u := by rintro rfl;rw [e] at f;contradiction
+  obtain ⟨x,y,ax,ay,_,all⟩ := D.join_two hk a C h g d
   have pick (i : D.Area) (n : i ≠ j) : i=x ∨ i=y := by
     have a : i ∈ ({x,y,j} : Finset D.Area) := by rw [all];simp
     simpa [n] using a
