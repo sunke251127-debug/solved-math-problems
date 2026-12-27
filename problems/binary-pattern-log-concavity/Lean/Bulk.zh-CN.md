@@ -12,7 +12,7 @@ $$
 
 因此权重不超过 $U$ 时，只需在长度 $16\le p+2<4\sqrt U$ 中寻找密度低谷。下文[前三步](#proof)对连续函数的结论已全部形式化。[从密度回到整数计数](#columns)还需高得分估计和特定情形下的严格改进。[长模式界](LongPattern.zh-CN.md)已有显式公式。全文中的 $x$ 是生成函数的半径，权重始终为原始的 $z$。
 
-[长度界](#proof) · [有限得分](#pressure) · [大权重](#share) · [严格分离](#separation) · [全局最优](#columns) · [双区间](#side) · [复算](#check)
+[长度界](#proof) · [有限得分](#pressure) · [大权重](#share) · [分隔区间](#strip) · [严格分离](#separation) · [全局最优](#columns) · [双区间](#side) · [复算](#check)
 
 <a name="proof"></a>
 
@@ -94,6 +94,28 @@ $$
 (1+4t)tE_j'(t)\ge ((j+1)\sqrt{1+4t}-1)E_j(t),\qquad E_j(t)=t^j/C_j(t)^2.
 $$
 此时 $t\ge2000$，故奇数支相对初值的损失[至多](Patterns/AxisPressureRadial.lean)为 $3/40$。参照的两支都严格大于 $23/25$，从而出现[严格低谷](Patterns/AxisPressureLarge.lean)，得到上述有限违例。仅凭有效点处的斜率还不能确定区间个数。
+
+<a name="strip"></a>
+
+## 整个闭区间都失效
+
+当 $P\ge55$、$K\ge278$ 时，记 $t=z/P^2$。由 [`Patterns.Weighted.AxisPressure.separate`](Patterns/AxisPressureSeparate.lean)，每个正的有效权重都满足以下两种情形之一。
+
+* $t<506$ 且 $S<3/100$。
+* $t>756$ 且 $S>1/4$。
+
+对每个 $506\le t\le756$ 和任意得分上限 $N$，[`Patterns.Weighted.AxisPressure.excluded_strip`](Patterns/AxisPressureSeparate.lean) 都给出方向 III、$p=P$、$k>N$ 的有限违例。这就分开了两个候选范围，各自内部的[连通性检验](Axis.zh-CN.md#hole)仍需证明。
+
+**四个半径给出的上界。** 取 $p=P$，沿用上文方程，把试探半径换成 $1-c/P$。当 $8\le c\le15$ 时，该半径的 $P-2$ 次幂[随 $P$ 递增](Patterns/AxisPressureShifted.lean)。[四次有理数检验](Patterns/AxisPressureFour.lean)保证当 $t\ge u$ 时，方程左边在试探半径处至少为 $15$。所选根处 $a\le1/c$、$q\le10^{-5}$。将上界代入[二次式比较](Patterns/AxisPressureQuadratic.lean)，得到密度严格小于 $r$。
+
+| $u$ | $c$ | $r$ |
+|---:|---:|---:|
+| $506$ | $1000/79$ | $0.980$ |
+| $600$ | $1000/78$ | $0.964$ |
+| $702$ | $2500/193$ | $0.952$ |
+| $756$ | $4000/307$ | $0.944$ |
+
+**参照下界。** 写 $m=j+1$。当 $t=s(s+1)$ 时，两个特征根为 $s+1,-s$。直到 $s=27$ 为止，[幂估计](Patterns/AxisPressureMonomial.lean)将 $m^2(s/(s+1))^m$ 的上界归结为 $m=280$ 的值。在 $s=22$ 处得到[起点的斜率界](Patterns/AxisPressureEntrance.lean)。取 $s=24,26,27$，分别给出截至 $t=600,702,756$ 的[参照下界](Patterns/AxisPressureFloors.lean)，与前三个目标逐一配合。再往右，若 $S\le1/4$，[连续两次改进](Patterns/AxisPressureBootstrap.lean)给出 $m/\sqrt t>8$、$m/\sqrt t>9.7$，奇数支的损失至多为 $25/484$，足以使用第四个目标。
 
 <a name="separation"></a>
 

@@ -36,3 +36,18 @@ example (hp : 55 ≤ p) (hz : 2000*(p:ℝ)^2 ≤ z) :
 
 example (hp : 1 ≤ P) (hz : 2000*((max P 55:ℕ):ℝ)^2 ≤ z) (h : z ∈ valid P K) :
     1/4 < AxisBand.drop P (firstOddAtLeast K) z := large_drop hp hz h
+
+example (hp : 55 ≤ P) (hk : 278 ≤ K)
+    (hl : 506*(P:ℝ)^2 ≤ z) (hu : z ≤ 756*(P:ℝ)^2) (N : ℕ) :
+    ∃ c : Center, c.fits P K ∧ c.p = P ∧ N < c.k ∧
+      0 < c.row z c.k ∧ c.gap z < reference P K z :=
+  excluded_strip hp hk hl hu N
+
+example (hp : 55 ≤ P) (hk : 278 ≤ K) (hz : 0 < z) (h : z ∈ valid P K) :
+    ¬AxisBand.Middle P K z := no_middle hp hk hz h
+
+example (hp : 55 ≤ P) (hk : 278 ≤ K) (h : ¬AtMostTwo (valid P K)) :
+    ∃ b ∈ valid P K, ∃ d ∈ valid P K, 1 < b ∧ b < d ∧
+      ((b/(P:ℝ)^2 < 506 ∧ ∀ᶠ J in atTop, AxisBand.Slow P K J b) ∨
+       (756 < b/(P:ℝ)^2 ∧ ∀ᶠ J in atTop, AxisBand.Fast P K J b d)) :=
+  AxisPressure.remaining hp hk h

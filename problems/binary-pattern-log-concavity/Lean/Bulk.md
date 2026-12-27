@@ -12,7 +12,7 @@ $$
 
 Up to weight $U$, only lengths $16\le p+2<4\sqrt U$ can give a density dip. Lean proves the [first three steps](#proof) for the continuous function in full. [Returning to integer counts](#columns) needs a high-score estimate and a strict improvement in a specified case. [The pattern cutoff](LongPattern.md) is now explicit. Here $x$ is the generating function radius and $z$ is the original weight.
 
-[Length bound](#proof) · [Finite scores](#pressure) · [Large weights](#share) · [Strict separation](#separation) · [Global optimum](#columns) · [Two intervals](#side) · [Reproduction](#check)
+[Length bound](#proof) · [Finite scores](#pressure) · [Large weights](#share) · [Separating interval](#strip) · [Strict separation](#separation) · [Global optimum](#columns) · [Two intervals](#side) · [Reproduction](#check)
 
 <a name="proof"></a>
 
@@ -94,6 +94,28 @@ $$
 (1+4t)tE_j'(t)\ge ((j+1)\sqrt{1+4t}-1)E_j(t),\qquad E_j(t)=t^j/C_j(t)^2.
 $$
 Since $t\ge2000$, the loss in value on the odd branch is [at most](Patterns/AxisPressureRadial.lean) $3/40$. Both reference branches now exceed $23/25$. This gives a [strict dip](Patterns/AxisPressureLarge.lean) and hence the finite violations above. The slope at valid points by itself does not settle the number of intervals.
+
+<a name="strip"></a>
+
+## A closed interval of failures
+
+For $P\ge55$, $K\ge278$, set $t=z/P^2$. Every positive valid weight satisfies one of the following by [`Patterns.Weighted.AxisPressure.separate`](Patterns/AxisPressureSeparate.lean).
+
+* $t<506$ and $S<3/100$.
+* $t>756$ and $S>1/4$.
+
+At every $506\le t\le756$ and every score ceiling $N$, [`Patterns.Weighted.AxisPressure.excluded_strip`](Patterns/AxisPressureSeparate.lean) gives a finite witness in direction III with $p=P$, $k>N$. This separates the two possible ranges. It leaves the [connectedness tests](Axis.md#hole) inside them open.
+
+**Upper bound from four radii.** Use the preceding equation at $p=P$ and replace the trial radius by $1-c/P$. For $8\le c\le15$ its [shifted power](Patterns/AxisPressureShifted.lean) with exponent $P-2$ increases with $P$. The [four rational checks](Patterns/AxisPressureFour.lean) make the left side of the equation at least $15$ at that radius whenever $t\ge u$. At the selected root we have $a\le1/c$, $q\le10^{-5}$. The [quadratic comparison](Patterns/AxisPressureQuadratic.lean) at the upper corner then gives a profile strictly below $r$.
+
+| $u$ | $c$ | $r$ |
+|---:|---:|---:|
+| $506$ | $1000/79$ | $0.980$ |
+| $600$ | $1000/78$ | $0.964$ |
+| $702$ | $2500/193$ | $0.952$ |
+| $756$ | $4000/307$ | $0.944$ |
+
+**Lower bound on the reference.** Write $m=j+1$. For $t=s(s+1)$ the two characteristic roots are $s+1,-s$. Up to $s=27$, the [power bound](Patterns/AxisPressureMonomial.lean) reduces $m^2(s/(s+1))^m$ to its value at $m=280$. At $s=22$ this bounds the [initial drop](Patterns/AxisPressureEntrance.lean). At $s=24,26,27$ it gives [lower bounds](Patterns/AxisPressureFloors.lean) for the reference through $t=600,702,756$, respectively, matching the first three targets. Beyond the last threshold, if $S\le1/4$, [two successive estimates](Patterns/AxisPressureBootstrap.lean) give $m/\sqrt t>8$ and then $m/\sqrt t>9.7$. The loss in value is at most $25/484$, which suffices for the fourth target.
 
 <a name="separation"></a>
 

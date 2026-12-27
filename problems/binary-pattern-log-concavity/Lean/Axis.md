@@ -139,7 +139,9 @@ To obtain $v$, keep the column that returns at $w$. Take its [last pass](Pattern
 | Large drop | At the departure $v\ge b$ in the column returning at $w$, $p\ge55$, $S(v)>1/4$ and $T_m(v)>1/4$. |
 | Intermediate success | $S(b)\le1/4$ and either $S(b)\ge3/100$ or $b>2000P^2$. |
 
-The last row concerns all scores. It can occur for some cutoffs. The [analytic estimates](../two-run/critical-function/10-axis.md) use these thresholds in a specific parameter range. The Lean result here is the necessary condition alone.
+The last row concerns all scores. It can occur for some cutoffs.
+
+**For $P\ge55$, $K\ge278$**, the [closed interval of failures](Bulk.md#strip) rules out the last row. The first row is impossible by the length cutoff. By [`Patterns.Weighted.AxisPressure.remaining`](Patterns/AxisPressureCases.lean) one of the two remaining tests must apply for all large $J$. A single valid $b$ fixes which one. A small drop requires $b<506P^2$, a large drop requires $b>756P^2$. The [analytic proof](../two-run/critical-function/10-axis.md) excludes these contacts. Their unconditional exclusion in Lean remains open.
 
 <a name="three"></a>
 

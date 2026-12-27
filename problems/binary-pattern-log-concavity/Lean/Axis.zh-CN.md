@@ -139,7 +139,9 @@ $$
 | 下降快 | 取在 $w$ 恢复的列，在离开点 $v\ge b$ 有 $p\ge55$、$S(v)>1/4$ 和 $T_m(v)>1/4$。 |
 | 中间区域有效 | $S(b)\le1/4$，并且 $S(b)\ge3/100$ 或 $b>2000P^2$。 |
 
-末行是所有得分都通过的条件，在部分截断下确实可能成立。[解析估计](../two-run/critical-function/10-axis.md)在特定参数范围使用这些阈值。这里的 Lean 结论只给出必要条件。
+末行涉及全部得分，在某些截断下确实可能成立。
+
+**当 $P\ge55$、$K\ge278$ 时**，[整段失效](Bulk.zh-CN.md#strip)排除了末行。首行由模式长度下限直接排除。由 [`Patterns.Weighted.AxisPressure.remaining`](Patterns/AxisPressureCases.lean)，其余两种检验中必有同一种对所有足够大的 $J$ 成立。由同一个有效点 $b$ 决定是哪一种。下降慢对应 $b<506P^2$，下降快对应 $b>756P^2$。[解析证明](../two-run/critical-function/10-axis.md)排除了这两类接触。Lean 中仍需无条件排除它们。
 
 <a name="three"></a>
 
