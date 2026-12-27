@@ -70,7 +70,7 @@ theorem mass_decay (ht : 5 ≤ T) (hb : 3 ≤ b) :
   have hh := Recovery.mass_step T 2
   change Recovery.mass T 3*3 = Recovery.mass T 2*(T+2+1) at hh
   calc
-    _ = cost T*2*(2-1)*(3*(T+2+1)) := by norm_num <;> ring
+    _ = cost T*2*(2-1)*(3*(T+2+1)) := by norm_num; ring
     _ < 4*Recovery.mass T 2*(3*(T+2+1)) := he
     _ = 12*(Recovery.mass T 2*(T+2+1)) := by ring
     _ = _ := by rw [← hh]; ring

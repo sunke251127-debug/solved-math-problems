@@ -266,4 +266,36 @@ This proves the strict switch between $K=11$ and $K=12$ and identifies all cases
 <a name="lean"></a>
 ## 7　Verification scope
 
-The Lean sources give [existence of the limit](../Lean/Patterns/FixedRateClassification.lean) for binary word counts, the [full-degree parameter bound](../Lean/Patterns/FixedRateFull.lean), [strict remainder bounds](../Lean/Patterns/FixedRateSpeed.lean), [bounds by score](../Lean/Patterns/FixedRateScore.lean). [Rounding to integer lengths](../Lean/Patterns/FixedRateApproximation.lean) gives the [full-degree supremum](../Lean/Patterns/FixedRateCap.lean). Including short rows gives the [sharp supremum for $P=2,3$](../Lean/Patterns/FixedRateLow.lean) and the [sharp supremum for $P=4,5$](../Lean/Patterns/FixedRateSharp.lean). At eight bits Lean covers the [rational peak](../Lean/Patterns/FixedRateEight.lean), [both comparisons at the transition](../Lean/Patterns/FixedRateSix.lean) and [centers realizing the rational value](../Lean/Patterns/FixedRateCandidate.lean). Exclusion of the other remainders, the other optimal constants and (6) are proved in the text. The [script](verify_fixed_rate.py) checks rational identities and word counts. It does not formalize those proofs.
+[The main Lean statements](../Lean/Patterns/FixedRateMaximum.lean) are `best_lub` for the supremum, `attained_iff` for attainment, and `best_iff` for the complete list of centers. The formal definition of $C_P$ uses the supremum of the right side of (5) with parameter $1/u>1$. The proof below also identifies the maximum on the closed unit interval. Estimate (6) for all positive weights uses a separate sign argument.
+
+| Step | Lean sources |
+|---|---|
+| Start with binary word counts | [Existence](../Lean/Patterns/FixedRateClassification.lean) · [Limit and normalization](../Lean/Patterns/FixedRateScore.lean) |
+| Full degree, every cutoff | [Strict bound](../Lean/Patterns/FixedRateFull.lean) · [Rounding](../Lean/Patterns/FixedRateApproximation.lean) · [Supremum](../Lean/Patterns/FixedRateCap.lean) · [Endpoint](../Lean/Patterns/FixedRateEndpoint.lean) |
+| Add the two short remainders | [Half bound](../Lean/Patterns/FixedRateSpeed.lean) · [Cutoffs $P=2,3$](../Lean/Patterns/FixedRateLow.lean) · [Cutoffs $P=4,5$](../Lean/Patterns/FixedRateSharp.lean) |
+| Isolate the eight-bit family | [Positive degree](../Lean/Patterns/FixedRatePositive.lean) · [Degree zero](../Lean/Patterns/FixedRateFlat.lean) · [All short centers for $p\ge6$](../Lean/Patterns/FixedRateWide.lean) |
+| Locate the switch | [Orientation](../Lean/Patterns/FixedRateOrientation.lean) · [Peak](../Lean/Patterns/FixedRateEight.lean) · [Comparison](../Lean/Patterns/FixedRateSix.lean) · [Attaining centers](../Lean/Patterns/FixedRateCandidate.lean) · [Dichotomy](../Lean/Patterns/FixedRateSwitch.lean) |
+| Evaluate the curve maximum | [Critical point equation](../Lean/Patterns/FixedRateEquation.lean) · [Bounds and strict decrease](../Lean/Patterns/FixedRateOptimizer.lean) |
+
+<a name="moment"></a>
+### A single root gives the unique maximum
+
+Take $p\ge3$ and $m=p-2$. Rewrite (1) as $M(u)=\sum_{i=0}^{p-1}(2i-m)u^i=0$. Since $M(0)=-m$ and $M(1)=p$, there is an [interior root](../Lean/Patterns/FixedRateMoment.lean). For $q\ge0$ and an integer $i\ge0$, the [power comparison](../Lean/Patterns/FixedRateTangent.lean) gives
+
+$$
+ q^{2i}\ge q^m(1+(2i-m)(q-1)).
+$$
+
+If $q\ne1$, the term at $i=0$ is strict. Multiply by $u^i$ and sum. The linear term cancels, so $S_p(q^2u)>q^m S_p(u)$. Given $v\ge0,\ v\ne u$, take $q=\sqrt{v/u}$ to obtain $f_p(v)<f_p(u)$. Thus [every interior root is the unique maximizer](../Lean/Patterns/FixedRateVariational.lean), proving uniqueness of the root as well.
+
+### Another proof for short rows
+
+The formal proof takes a shortcut in `5. For $m\ge1$ it uses
+
+$$
+ 2(k+1)(k+2)\le (N+2)(N+3)(m+1).
+$$
+
+At $k=N+m$ the difference factors as $(m-1)(N^2+N-2m-2)$. This [pair estimate](../Lean/Patterns/FixedRatePair.lean) lets the proof reuse the tiling ratios. When $v=1$, the [three initial checks](../Lean/Patterns/FixedRateStarts.lean) have $b=3,4,5$ at height $2N-1$. The [two inductions](../Lean/Patterns/FixedRateGain.lean) extend the comparison to larger slack and height. When $v=0$ the missing factor $T-3$ suffices. At $m=0$ the proof instead keeps the exact left boundary contribution.
+
+[Lean examples](../Lean/FixedRateTest.lean) exercise both sides of the switch. The independent [integer script](verify_fixed_rate.py) checks the four polynomial bounds in `5 and compares the formula with finite word counts.

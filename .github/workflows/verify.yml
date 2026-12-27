@@ -71,7 +71,8 @@ jobs:
             Patterns.ChampionIntercept Patterns.ChampionActive \
             Patterns.ThreeBitMargin Patterns.ExcessSharp \
             Patterns.DimerSignAll Patterns.SmallSignEven Patterns.SmallSignSeries Patterns.SmallSignParity \
-            Patterns.FixedRateLong Patterns.FixedRateShort Patterns.FixedRateSix
+            Patterns.FixedRateLong Patterns.FixedRateShort Patterns.FixedRateSix \
+            Patterns.FixedRatePositive Patterns.FixedRateTangent
 
       - name: Check the independent reductions for all weights and the final ray
         run: |

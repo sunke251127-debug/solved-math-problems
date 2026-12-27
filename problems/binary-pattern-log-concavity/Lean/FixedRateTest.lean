@@ -31,3 +31,31 @@ example (K : ℕ) : IsLUB (values 2 K) 4 := by
   exact low_lub le_rfl (by decide) K
 
 example (K : ℕ) : cap 3 ∉ values 3 K := low_omitted (by decide) le_rfl K
+
+example (P K : ℕ) (hp : 2 ≤ P) : IsLUB (values P K) (optimum P K) := best_lub hp K
+
+example : optimum 6 6 = 864/5915 := by
+  rw [at_optimum (by decide : 6 ≤ 11),max_self,eight_max]
+
+example : optimum 6 11 ∈ values 6 11 :=
+  (attained_iff (by decide : 2 ≤ 6) 11).mpr ⟨rfl,le_rfl⟩
+
+example : optimum 6 12 ∉ values 6 12 := by
+  intro h
+  exact (by decide : ¬ 12 ≤ 11) (((attained_iff (by decide : 2 ≤ 6) 12).mp h).2)
+
+example {c : Axis.Center} (h : c.fits 6 7) :
+    normalized c = optimum 6 7 ↔
+      c.p=6 ∧ c.base=false ∧ c.start=false ∧ c.k=7 ∧ c.n=2*c.k+3 := by
+  rw [best_iff (by decide : 2 ≤ 6) h]
+  norm_num [At,max_eq_right (by decide : 6 ≤ 7)]
+
+example (P : ℕ) (h : 3 ≤ P) :
+    ∃! u : ℝ, u ∈ Set.Ioo (0:ℝ) 1 ∧
+      2*u*deriv (geometric P) u=((P:ℝ)-2)*geometric P u := equation h
+
+example (P : ℕ) (h : 3 ≤ P) :
+    4/(P:ℝ)^2 < cap P ∧ cap P < 4/((P:ℝ)-1)^2 :=
+  ⟨cap_strict (by omega),cap_upper h⟩
+
+example : cap 7 < cap 6 := cap_decreases (by decide)

@@ -1,4 +1,4 @@
-import Patterns.FixedRateSharp
+import Patterns.FixedRateScore
 
 /-!
 # An exact family realizing each finite full-degree ratio

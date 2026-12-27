@@ -1,4 +1,5 @@
 import Patterns.FixedRateApproximation
+import Patterns.FixedRateSharp
 
 /-!
 # The exact supremum for centers of full degree

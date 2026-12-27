@@ -25,7 +25,7 @@ theorem absent (hp : 2 ≤ c.p) (h : ¬ 0 < c.row 0 (c.k+1)) : HasRate c 0 := by
     apply le_antisymm _ (c.row_nonneg _ hz)
     exact not_lt.mp fun h' =>
       h ((c.support_fixed le_rfl hp _).mpr ((c.support_fixed hz hp _).mp h'))
-  simp only [Center.gap,hn,mul_zero,zero_div,sub_zero,mul_one]
+  simp only [id,Center.gap,hn,mul_zero,zero_div,sub_zero,mul_one]
 
 theorem short_limit (hp : 2 ≤ c.p) (hn : c.n < Ratio.needed c) :
     HasRate c 0 ∨ ∃ m v, Space.Strip c m v := by

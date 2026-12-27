@@ -106,7 +106,7 @@ $$
  \tag{5}
 $$
 
-严格号利用 $R>(1+t/x)^p>1$。反过来，任取 $0<u<1$，用方向 IV、奇数 $k\to\infty$，让 $D/t\to u/(1-u)$。第一个因子等于一，$\epsilon=0$，乘积中每一项趋于 $1/u$。故 (5) 右端可逼近。沿偶数得分也可取方向 I，此时首因子趋于一，边界项与主项之比为 $\epsilon t/[x(m+1)(1-1/R)]\to0$。因此任意得分下截断下，满次数类的上确界均为 $C_p$，从不取到。$p=2$ 时再令 $u\downarrow0$。
+严格号利用 $R>(1+t/x)^p>1$。反过来，任取 $0<u<1$，用方向 IV、奇数 $k\to\infty$，让 $D/t\to u/(1-u)$。第一个因子等于一，$\epsilon=0$，乘积中每一项趋于 $1/u$。故 (5) 右端可逼近。沿偶数得分也可取方向 I，此时首因子趋于一，边界项与主项之比为 $\epsilon t/[x(m+1)(1-1/R)]\to0$。因此无论得分下限取何值，满次数类的上确界均为 $C_p$，从不取到。$p=2$ 时再令 $u\downarrow0$。
 
 **正权重的推论。** 由[四至六位的符号定理](small-pattern-sign.zh-CN.md#top)，$2\le p\le4$ 时若行列式能为负，则相应极限来自满次数类，且 $-G_c(z)/z$ 在每个 $z>0$ 都严格小于这个极限。因此
 
@@ -266,4 +266,36 @@ $$
 <a name="lean"></a>
 ## 7　验证范围
 
-Lean 稿从实际串计数证明[极限存在](../Lean/Patterns/FixedRateClassification.lean)，给出[满次数的参数界](../Lean/Patterns/FixedRateFull.lean)、[两种余量的严格界](../Lean/Patterns/FixedRateSpeed.lean)、[按得分的统一界](../Lean/Patterns/FixedRateScore.lean)。[按实际长度取整](../Lean/Patterns/FixedRateApproximation.lean)给出[满次数的上确界](../Lean/Patterns/FixedRateCap.lean)。加入短行后，见[$P=2,3$ 的锐上确界](../Lean/Patterns/FixedRateLow.lean)和[$P=4,5$ 的锐上确界](../Lean/Patterns/FixedRateSharp.lean)。八位情形已写入[有理式峰值](../Lean/Patterns/FixedRateEight.lean)、[切换两侧的严格比较](../Lean/Patterns/FixedRateSix.lean)和[取到有理值的中心](../Lean/Patterns/FixedRateCandidate.lean)。其余余量的排除、其余锐常数和 (6) 的证明见正文。[复核脚本](verify_fixed_rate.py)检查有理式和实际计数，不能代替完整的形式化证明。
+[Lean 主定理](../Lean/Patterns/FixedRateMaximum.lean)中，`best_lub` 给出上确界，`attained_iff` 判定何时能取到，`best_iff` 列出全部等号位置。形式化定义用参数 $1/u>1$ 对 (5) 右端取上确界，来表示 $C_P$。下面给出转到闭区间极大值的证明。全权重估计 (6) 另见正文。
+
+| 步骤 | Lean 源码 |
+|---|---|
+| 从实际二元串计数出发 | [存在性](../Lean/Patterns/FixedRateClassification.lean) · [极限及归一化](../Lean/Patterns/FixedRateScore.lean) |
+| 任意门槛的满次数情形 | [严格上界](../Lean/Patterns/FixedRateFull.lean) · [取整构造](../Lean/Patterns/FixedRateApproximation.lean) · [上确界](../Lean/Patterns/FixedRateCap.lean) · [端点](../Lean/Patterns/FixedRateEndpoint.lean) |
+| 加入短行的两种余量 | [半数界](../Lean/Patterns/FixedRateSpeed.lean) · [门槛 $P=2,3$](../Lean/Patterns/FixedRateLow.lean) · [门槛 $P=4,5$](../Lean/Patterns/FixedRateSharp.lean) |
+| 分离八位例外 | [正次数](../Lean/Patterns/FixedRatePositive.lean) · [零次](../Lean/Patterns/FixedRateFlat.lean) · [$p\ge6$ 的所有短行](../Lean/Patterns/FixedRateWide.lean) |
+| 确定切换位置 | [方向](../Lean/Patterns/FixedRateOrientation.lean) · [峰值](../Lean/Patterns/FixedRateEight.lean) · [比较](../Lean/Patterns/FixedRateSix.lean) · [取到的中心](../Lean/Patterns/FixedRateCandidate.lean) · [二分](../Lean/Patterns/FixedRateSwitch.lean) |
+| 计算曲线最大值 | [临界点方程](../Lean/Patterns/FixedRateEquation.lean) · [上下界与严格递减性](../Lean/Patterns/FixedRateOptimizer.lean) |
+
+<a name="moment"></a>
+### 由一个根得到唯一极大值
+
+取 $p\ge3$ 和 $m=p-2$。将 (1) 改写为 $M(u)=\sum_{i=0}^{p-1}(2i-m)u^i=0$。由于 $M(0)=-m$，$M(1)=p$，有一个[内点根](../Lean/Patterns/FixedRateMoment.lean)。对任意 $q\ge0$ 及整数 $i\ge0$，[幂的不等式](../Lean/Patterns/FixedRateTangent.lean)给出
+
+$$
+ q^{2i}\ge q^m(1+(2i-m)(q-1)).
+$$
+
+若 $q\ne1$，在 $i=0$ 处为严格不等式。乘以 $u^i$ 求和，一次项恰好消掉，故 $S_p(q^2u)>q^m S_p(u)$。任取 $v\ge0,\ v\ne u$，令 $q=\sqrt{v/u}$，即得 $f_p(v)<f_p(u)$。所以[每个内点根都是唯一极大点](../Lean/Patterns/FixedRateVariational.lean)，从而根也唯一。
+
+### 另一条短行证明
+
+第 5 节在形式化时还可以缩短。对 $m\ge1$，用
+
+$$
+ 2(k+1)(k+2)\le (N+2)(N+3)(m+1).
+$$
+
+在 $k=N+m$ 时右减左为 $(m-1)(N^2+N-2m-2)$。由[得分因子的乘积界](../Lean/Patterns/FixedRatePair.lean)可复用铺法比值。当 $v=1$ 时，只需在高度 $2N-1$ 上核对 $b=3,4,5$ 的[三个多项式](../Lean/Patterns/FixedRateStarts.lean)，再[对余量和高度归纳](../Lean/Patterns/FixedRateGain.lean)。当 $v=0$ 时，少掉的 $T-3$ 因子已经够用。若 $m=0$，则保留左项的精确边界贡献。
+
+[Lean 例子](../Lean/FixedRateTest.lean)覆盖切换两侧。[独立整数脚本](verify_fixed_rate.py)检查第 5 节原来的四个多项式界，并对照有限字长的实际计数。
