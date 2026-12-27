@@ -34,19 +34,25 @@ theorem hub_from_tags (a : Optimal D.A 6) (C : Fintype.card D.Area=3) (f : 0<D.q
   obtain ⟨l,v⟩ := D.read_tag y
   exact ⟨C,j,i,l,h,w,v⟩
 
+/- Split the thirteen scalar possibilities before constructing a proof of
+the disjunction. Every remaining alternative is now a closed computation. -/
+private theorem six_options {m f s a b c d u v w : ℕ}
+    (h : Options 0 3 f s a b c d u v w) (e : f+s+a+b+c+d+u+v+w=m) :
+    m=1 ∨ (m=2 ∧ 0<c ∧ 0<u) ∨ (m=2 ∧ 0<d ∧ 0<s) ∨
+    (m=3 ∧ 0<f ∧ 0<a ∧ 0<u) ∨ (m=3 ∧ 0<f ∧ 0<b ∧ 0<s) ∨
+    (m=3 ∧ 0<a ∧ 1<s) := by
+  subst m
+  simp [Options] at h
+  rcases h with H|H|H|H|H|H <;>
+    obtain ⟨rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl⟩ := H <;> decide
+
 theorem six_profiles (a : Optimal D.A 6) :
     Fintype.card D.Area=1 ∨ D.DoubleOrder 5 8 ∨ D.DoubleOrder 7 6 ∨
       D.HubOrder 2 8 ∨ D.HubOrder 4 6 ∨ D.ShortOrder := by
   have f := D.optimal_options (by decide) a.2.2.1 a.2.2.2
   have g := (D.profile_ledger (k:=6) (by decide) (a.2.2.1 ▸ D.firm (witness_iff D.A))
     (D.clean_min a.2.2.1 a.2.2.2).2.1).1
-  norm_num [candidate,Options] at f
-  have h : Fintype.card D.Area=1 ∨
-      (Fintype.card D.Area=2 ∧ 0<D.qty 5 ∧ 0<D.qty 8) ∨
-      (Fintype.card D.Area=2 ∧ 0<D.qty 7 ∧ 0<D.qty 6) ∨
-      (Fintype.card D.Area=3 ∧ 0<D.qty 0 ∧ 0<D.qty 2 ∧ 0<D.qty 8) ∨
-      (Fintype.card D.Area=3 ∧ 0<D.qty 0 ∧ 0<D.qty 4 ∧ 0<D.qty 6) ∨
-      (Fintype.card D.Area=3 ∧ 0<D.qty 2 ∧ 1<D.qty 6) := by omega
+  have h := six_options f g
   rcases h with c|⟨c,x,y⟩|⟨c,x,y⟩|⟨c,u,x,y⟩|⟨c,u,x,y⟩|⟨c,x,y⟩
   · exact .inl c
   · exact .inr (.inl (D.pair_from_tags c (by decide) (by decide) x y))
