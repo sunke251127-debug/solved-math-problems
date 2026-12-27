@@ -7,6 +7,8 @@ Take $P,K\ge1$. Let $j$ be the first odd score at least $K$ and fix $J\ge j$. Ke
 <a name="test"></a>
 ## 1. An integer test for the last interval
 
+**To obtain the answer directly**, use the [two cutoffs and six exceptions](Recovery.md#rule). For any $J\ge j$, [`Patterns.Weighted.Recovery.closed_form`](Patterns/RecoveryDecision.lean) proves the answer agrees with the scan below. The scan also identifies individual witnesses.
+
 [`Space.obstruction`](Patterns/SpaceDecision.lean) takes just three natural numbers. Its answer has two equivalent interpretations.
 
 | Bit | Centers | Weights |
@@ -40,6 +42,8 @@ $$
 Thus $p\le4$ eventually passes in the band. For each orientation, $p$ and $k$, the code $2m+v<k$ recovers the length. The [scan](Patterns/SpaceScan.lean) uses one representative split and at most $k$ lengths per column, with $\max(P,5)\le p<B$ from the [uniform pattern cutoff](Uniform.md). It terminates, but the conservative upper bound can make a full scan expensive.
 
 [`Patterns.Weighted.Space.narrow`](Patterns/SpaceStable.lean) · [`Patterns.Weighted.Space.Strip.code`](Patterns/SpaceProbe.lean) · [`Patterns.Weighted.Space.sample_same`](Patterns/SpaceEntry.lean) · [`Patterns.Weighted.Space.scan_iff`](Patterns/SpaceScan.lean)
+
+The [exclusion of positive degrees](Recovery.md#positive) leaves only $m=0$ for permanent failures. Thus [`Patterns.Weighted.Recovery.two_lengths`](Patterns/RecoveryWitnesses.lean) leaves at most **two** lengths per column.
 
 <a name="ties"></a>
 ## 3. Three counts, with an exact test for ties

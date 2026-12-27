@@ -8,7 +8,7 @@ $$
  j\le P,\qquad (P,K)\notin\{(5,4),(5,5),(6,4),(6,5),(7,4),(7,6)\}.
 $$
 
-[`Patterns.Weighted.Slope.necessary`](Patterns/SlopeExceptions.lean) proves this necessity. If the condition fails, **one fixed center** of score at most $j$ violates the inequality at every sufficiently large weight by [`Patterns.Weighted.Slope.fixed_failure`](Patterns/SlopeExceptions.lean). The [converse in the research draft](../two-run/critical-function/03-last.md) also needs control of all higher scores.
+[`Patterns.Weighted.Slope.necessary`](Patterns/SlopeExceptions.lean) proves this necessity. If the condition fails, **one fixed center** of score at most $j$ violates the inequality at every sufficiently large weight by [`Patterns.Weighted.Slope.fixed_failure`](Patterns/SlopeExceptions.lean). The [converse in the research draft](../two-run/critical-function/03-last.md) also needs control of all higher scores. For every $J\ge j$ the [bounded score converse](Recovery.md#rule) is unconditional.
 
 <a name="six"></a>
 ## 1. Six explicit crossings

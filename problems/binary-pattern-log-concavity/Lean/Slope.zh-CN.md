@@ -8,7 +8,7 @@ $$
  j\le P,\qquad (P,K)\notin\{(5,4),(5,5),(6,4),(6,5),(7,4),(7,6)\}.
 $$
 
-[`Patterns.Weighted.Slope.necessary`](Patterns/SlopeExceptions.lean) 证明这条必要条件。若条件不满足，[`Patterns.Weighted.Slope.fixed_failure`](Patterns/SlopeExceptions.lean) 给出**同一个固定中心**，其得分至多为 $j$，且它在全部充分大的权重处都失效。[研究稿中的充分性](../two-run/critical-function/03-last.md)还须控制所有更高得分。
+[`Patterns.Weighted.Slope.necessary`](Patterns/SlopeExceptions.lean) 证明这条必要条件。若条件不满足，[`Patterns.Weighted.Slope.fixed_failure`](Patterns/SlopeExceptions.lean) 给出**同一个固定中心**，其得分至多为 $j$，且它在全部充分大的权重处都失效。[研究稿中的充分性](../two-run/critical-function/03-last.md)还须控制所有更高得分。 对任意 $J\ge j$，[固定得分范围内的充分性](Recovery.zh-CN.md#rule)无需额外假设。
 
 <a name="six"></a>
 ## 1　六组具体交点

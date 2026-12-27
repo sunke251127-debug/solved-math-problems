@@ -7,6 +7,8 @@
 <a name="test"></a>
 ## 1　最后一段的整数判定
 
+**直接取答案**可以用[两个截断和六组例外](Recovery.zh-CN.md#rule)。对任意 $J\ge j$，[`Patterns.Weighted.Recovery.closed_form`](Patterns/RecoveryDecision.lean) 证明直接判据与下方搜索一致。搜索还可以定位具体见证。
+
 [`Space.obstruction`](Patterns/SpaceDecision.lean) 只读入三个自然数。它的结果有两种等价的解释。
 
 | 返回值 | 中心 | 权重 |
@@ -40,6 +42,8 @@ $$
 因此 $p\le4$ 在该得分范围内最终通过。固定方向、$p$ 和 $k$ 后，编号 $2m+v<k$ 就能恢复串长。[搜索](Patterns/SpaceScan.lean)对每列只取一种代表拆分，至多检查 $k$ 个串长，按[全轴模式截断](Uniform.zh-CN.md)取 $\max(P,5)\le p<B$。搜索必定终止，但上界保守，扫完整张表可能费时。
 
 [`Patterns.Weighted.Space.narrow`](Patterns/SpaceStable.lean) · [`Patterns.Weighted.Space.Strip.code`](Patterns/SpaceProbe.lean) · [`Patterns.Weighted.Space.sample_same`](Patterns/SpaceEntry.lean) · [`Patterns.Weighted.Space.scan_iff`](Patterns/SpaceScan.lean)
+
+[排除正次数](Recovery.zh-CN.md#positive)之后，长期失效只剩 $m=0$。因此 [`Patterns.Weighted.Recovery.two_lengths`](Patterns/RecoveryWitnesses.lean) 把每列候选限制到至多**两个**串长。
 
 <a name="ties"></a>
 ## 3　三个计数和平手判定

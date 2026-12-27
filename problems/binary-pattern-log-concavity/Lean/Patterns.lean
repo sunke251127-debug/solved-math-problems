@@ -50,6 +50,7 @@ import Patterns.RayDetect
 import Patterns.SlopeExceptions
 import Patterns.RatioDichotomy
 import Patterns.SpaceDecision
+import Patterns.RecoveryTransfer
 import Patterns.CriticalOrderCounts
 import Patterns.CriticalOrderLocal
 import Patterns.FiniteAxisFifteen

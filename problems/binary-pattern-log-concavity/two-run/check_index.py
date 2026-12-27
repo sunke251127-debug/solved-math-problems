@@ -208,6 +208,7 @@ def check_axis_guides(base):
         base / "Lean" / "Slope",
         base / "Lean" / "Ratio",
         base / "Lean" / "Space",
+        base / "Lean" / "Recovery",
         base / "Lean" / "ScoreBands",
         base / "Lean" / "FiniteAxis",
         base / "Lean" / "LowScores",

@@ -29,6 +29,8 @@ $$
 
 让 $j$ 再增大并对角选取 $z$ 就能逼近 $2/3$。因此固定任何得分截断后，存在一个有限位置，严格胜过这一整类逃向无穷的参数。$p\ge2$ 的情形可用首个保留奇数列的负斜率，见[全权重定理](global-activity.md)。
 
+**与形式化证明的接口。** 本页 (1) 在 $k\to\infty$ 时给出 [`Recovery.Estimate`](../Lean/Patterns/RecoveryTransfer.lean) 所需的上界。保留的起点 $P=1$ 时，按实际 $p=1$ 和 $p\ge2$ 分成两个子序列，统一取上界 $2/3$。在 [Lean 的传递步骤](../Lean/Recovery.zh-CN.md#tail)中，这个估计仍是输入。[有界得分的充分必要条件](../Lean/Recovery.zh-CN.md#rule)独立于本页。
+
 下面的组合估计是第一行的关键。隐常数不依赖 $p,k,n,z$。对 $p\ge2$、$k$ 充分大、$z>0$，
 
 $$

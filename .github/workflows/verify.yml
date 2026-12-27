@@ -64,10 +64,13 @@ jobs:
           (( ${#modules[@]} > 0 ))
           lake exe cache get "${modules[@]}"
 
+      - name: Check the two natural number bounds before building the literal word model
+        run: lake build Patterns.RecoveryExclusion Patterns.RecoveryCeiling
+
       - name: Check the independent reductions for all weights and the final ray
         run: |
           lake build Patterns.UniformCount Patterns.RayGlobal Patterns.SlopeExceptions \
-            Patterns.RatioDichotomy Patterns.SpaceDecision
+            Patterns.RatioDichotomy Patterns.SpaceDecision Patterns.RecoveryTransfer
 
       - name: Check the density bounds and the minimizing lengths
         run: lake build Patterns.PeakWindow
