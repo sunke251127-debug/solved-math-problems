@@ -2,6 +2,8 @@
 
 [English](LongPattern.md) · [模型与参照](Axis.zh-CN.md#model) · [串长的有限归约](ScoreBands.zh-CN.md) · [密度与高得分](Bulk.zh-CN.md#columns) · [Lean 导航](README.md#critical)
 
+得分固定后，[另一个显式界](Uniform.zh-CN.md)可将权重从截断公式中消去。给定权重时，两种截断可取较小者。
+
 **显式截断。** 末位为 1 的二进制串允许重叠命中。基本模式取 01 或 10，额外模式取 $0^a1^b$ 或 $1^a0^b$，每次额外命中乘 $z\ge0$。设 $p=a+b-2\ge P\ge1$。记串长 $n\ge1$、得分 $k\ge K\ge1$ 处的加权计数为 $b_k>0$，写 $G=(k+1)(1-b_{k-1}b_{k+1}/b_k^2)$，[两项参照](Axis.zh-CN.md#model)为 $D$。在四个方向和每种拆分中，Lean 证明
 
 $$

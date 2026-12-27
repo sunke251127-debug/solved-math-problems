@@ -2,6 +2,8 @@
 
 [中文](LongPattern.zh-CN.md) · [Model and reference](Axis.md#model) · [Bounding the word length](ScoreBands.md) · [Density and high scores](Bulk.md#columns) · [Lean index](README.md#critical)
 
+At a fixed score, a [second bound](Uniform.md) removes the weight from the cutoff. The smaller of the two cutoffs works at every weight.
+
 **Explicit cutoff.** Binary words end in 1 and occurrences may overlap. The base pattern is 01 or 10. Each hit of the extra pattern $0^a1^b$ or $1^a0^b$ contributes a factor $z\ge0$. Let $p=a+b-2\ge P\ge1$. For word length $n\ge1$ and score $k\ge K\ge1$, let $b_k>0$ be the weighted count, $G=(k+1)(1-b_{k-1}b_{k+1}/b_k^2)$ and $D$ the [two-term reference](Axis.md#model). Lean proves the following for all four orientations and every split.
 
 $$

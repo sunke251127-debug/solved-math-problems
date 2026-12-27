@@ -12,6 +12,7 @@
 | How does the first failure constrain the optimum? | [Three possible lengths](ThirdOptimal.md) | [最短失效与最优长度](ThirdOptimal.zh-CN.md) |
 | When is eight the shortest failing length? | [Short words](ShortWords.md) | [最短失效串与恢复点](ShortWords.zh-CN.md) |
 | How long can the pattern be at score $k$? | [An explicit cutoff](LongPattern.md) | [显式模式长度界](LongPattern.zh-CN.md) |
+| Which columns work for **every** weight? | [One pattern cutoff for the half-line](Uniform.md) | [全部权重共用的模式长度界](Uniform.zh-CN.md) |
 | When does a single finite list give the infimum? | [Bounded scores](ScoreBands.md) | [得分范围与有限表](ScoreBands.zh-CN.md) |
 | Which lengths attain the infimum at a given weight? | [All minimizers in a score band](IntegerSearch.md) | [任意权重下的最优串长](IntegerSearch.zh-CN.md) |
 | Can a short word prevent infinite switching? | [Finite contacts and moving lengths](CriticalOrder.md) | [有限取等与无穷切换](CriticalOrder.zh-CN.md) |
@@ -72,6 +73,8 @@ Run `lake build` in this directory. A Lean file with `import Patterns` can use a
 | [The first possible failure](ShortWords.md#onset) and its quintic | [`Patterns.Weighted.FiniteAxis.shortest_eight`](Patterns/FiniteAxisFirst.lean) · [`Patterns.Weighted.FiniteAxis.quintic_enclosure`](Patterns/FiniteAxisQuintic.lean) |
 | [Persistent failure through length fifteen](ShortWords.md#kernel), verified by kernel reduction | [`Patterns.Weighted.FiniteAxis.irreversible`](Patterns/FiniteAxisFifteen.lean) · [`Patterns.Weighted.FiniteAxis.before_valid`](Patterns/FiniteAxisFifteen.lean) |
 | [Explicit exclusion](LongPattern.md) for every supported length, weight and orientation | [`Patterns.Weighted.LongPattern.third`](Patterns/LongPatternReference.lean) · [`Patterns.Weighted.LongPattern.optimizer_lt`](Patterns/LongPatternBound.lean) |
+| [Linear loss at arbitrary weights](Uniform.md#product) and the all-activity pattern cutoff | [`Patterns.Weighted.Uniform.fall`](Patterns/UniformGap.lean) · [`Patterns.Weighted.Uniform.third`](Patterns/UniformCutoff.lean) |
+| [One set of columns for the whole axis](Uniform.md#finite), candidate counts and ties | [`Patterns.Weighted.Uniform.search`](Patterns/UniformSearch.lean) · [`Patterns.Weighted.Uniform.search_count`](Patterns/UniformCount.lean) · [`Patterns.Weighted.Uniform.band_count`](Patterns/UniformCount.lean) |
 | [One length cutoff for a score band](ScoreBands.md#compact) on compact subsets of the first-order cap | [`Patterns.Weighted.LongPattern.compact_minimum`](Patterns/LongPatternMinimum.lean) · [`Patterns.Weighted.LongPattern.test_global`](Patterns/LongPatternWindow.lean) |
 | [Locally finite active contact weights](ScoreBands.md#ties) at bounded scores | [`Patterns.Weighted.LongPattern.ties_compact`](Patterns/LongPatternContacts.lean) · [`Patterns.Weighted.LongPattern.score_diverges`](Patterns/LongPatternContacts.lean) |
 | [All scores](Bulk.md#columns) under the high-score estimate and strict improvement at low density | [`Patterns.Weighted.LongPattern.uniform_minimum`](Patterns/LongPatternApplications.lean) · [`Patterns.Weighted.LongPattern.full_cap`](Patterns/LongPatternFull.lean) |
@@ -231,6 +234,7 @@ For the [eventual theorem](../two-run/envelope-eventual.md), the starting length
 | Ranking and depth estimates for all radii, with the enlarged score ranges | [PeakTest](PeakTest.lean) |
 | Shortest failing length, its exact root and persistent failures | [ShortWordsTest](ShortWordsTest.lean) |
 | Explicit pattern cutoffs, the endpoint margin and zero neighbors | [LongPatternTest](LongPatternTest.lean) |
+| Both branches of the all-weight cutoff, the reference margin, the minimum and ties | [UniformTest](UniformTest.lean) |
 | Even starting score, unbounded cap and two signs at a critical root | [ScoreBandsTest](ScoreBandsTest.lean) |
 | The density cutoff, an interior minimum and finite-column reduction | [BulkTest](BulkTest.lean) |
 | Integer switches, rounding errors, global hypotheses and the score-689 example | [TurningTest](TurningTest.lean) |

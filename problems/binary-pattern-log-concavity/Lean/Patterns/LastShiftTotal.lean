@@ -20,12 +20,12 @@ theorem covering (hp : 1 ≤ P) (hk : 1 ≤ K) (hz : 0 ≤ z) (hu : z ≤ U)
   intro c hc
   exact mem_iUnion₂.mpr ⟨_,bound_columns hp hk hz hu he hc,rfl,hc.2.2⟩
 
-theorem total (hp : 1 ≤ P) (hk : 1 ≤ K) (hz : 0 ≤ z) (hu : z ≤ U)
-    (he : y ≤ reference P K z) (hy : y ∈ lowerBounds (scores P K J z)) :
+theorem total_of_cover (hp : 1 ≤ P) (hk : 1 ≤ K) (hz : 0 ≤ z)
+    (he : y ≤ reference P K z) (hy : y ∈ lowerBounds (scores P K J z))
+    (hcvr : attaining P K J z y ⊆ ⋃ c ∈ columns P K J B, fiber c z y) :
     (attaining P K J z y).Finite ∧
-      (attaining P K J z y).ncard ≤ budget J (bound J U) := by
+      (attaining P K J z y).ncard ≤ budget J B := by
   classical
-  let B := bound J U
   obtain ⟨hf,hb⟩ := column_count P K J B
   let s := hf.toFinset
   let a (c : Center) : Finset Center :=
@@ -35,7 +35,7 @@ theorem total (hp : 1 ≤ P) (hk : 1 ≤ K) (hz : 0 ≤ z) (hu : z ≤ U)
     simp [a,hc]
   have ht : attaining P K J z y ⊆ ↑(s.biUnion a) := by
     intro c hc
-    obtain ⟨d,hd,hi⟩ := mem_iUnion₂.mp (covering hp hk hz hu he hc)
+    obtain ⟨d,hd,hi⟩ := mem_iUnion₂.mp (hcvr hc)
     exact Finset.mem_biUnion.mpr ⟨d,hf.mem_toFinset.mpr hd,show c ∈ (↑(a d) : Set Center)
       from (ha d hd).symm ▸ hi⟩
   have hu' := (s.biUnion a).finite_toSet
@@ -52,6 +52,12 @@ theorem total (hp : 1 ≤ P) (hk : 1 ≤ K) (hz : 0 ≤ z) (hu : z ≤ U)
     _ ≤ _ := by
       rw [Finset.sum_const,smul_eq_mul]
       exact Nat.mul_le_mul_right _ ((ncard_eq_toFinset_card _ hf).symm.le.trans hb)
+
+theorem total (hp : 1 ≤ P) (hk : 1 ≤ K) (hz : 0 ≤ z) (hu : z ≤ U)
+    (he : y ≤ reference P K z) (hy : y ∈ lowerBounds (scores P K J z)) :
+    (attaining P K J z y).Finite ∧
+      (attaining P K J z y).ncard ≤ budget J (bound J U) :=
+  total_of_cover hp hk hz he hy (covering hp hk hz hu he)
 
 theorem band_count (hp : 1 ≤ P) (hk : 1 ≤ K) (hj : firstOddAtLeast K ≤ J)
     (hz : 0 ≤ z) (hu : z ≤ U) (hy : IsGLB (scores P K J z) y) :

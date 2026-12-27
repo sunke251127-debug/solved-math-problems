@@ -2,6 +2,8 @@
 
 [English](ScoreBands.md) · [计数与参照](Axis.zh-CN.md#model) · [显式模式长度界](LongPattern.zh-CN.md) · [双区间检验](LocalAxis.zh-CN.md) · [证明导航](README.md#critical)
 
+[与权重无关的模式界](Uniform.zh-CN.md)已给出全轴共用的有限候选列。本页进一步讨论哪些情况下连串长也能固定。
+
 **结论。** 固定 $P,K\ge1$。取 $j$ 为不小于 $K$ 的首个奇数。若只比较 $K\le k\le J$ 且 $j\le J$，可以在权重变化时共用一张有限表，同时求下确界和判定参照是否成立。只限制中心得分，左右邻项仍用原行。模式长度和串长事先都没有上界。
 
 | 参数 | 求下确界的权重范围 | 判定参照的权重范围 |

@@ -2,6 +2,8 @@
 
 [English](IntegerSearch.md) · [原模型与参照](Axis.zh-CN.md#model) · [多个权重共用的表](ScoreBands.zh-CN.md) · [Lean 导航](README.md#critical)
 
+[整条权重轴共用的模式界](Uniform.zh-CN.md#finite)也适用于下文的选点公式，同时给出与权重无关的候选数上界。决定串长的根仍随权重变化。
+
 **给定任一权重 $z\ge0$，只需比较有限多个串长，就能求出下确界，并找全达到它的中心。** 固定正整数 $P,K$，得分上限 $J$ 至少覆盖首个奇数 $j=K+\mathbf1_{2\mid K}$。仍考虑四个方向、所有实际参数 $p\ge P$、所有拆分和所有长度。只限制中心得分 $K\le k\le J$，计算邻项时保留原行。下文用 $\Gamma_J$ 表示这个下确界，$D$ 表示两项参照。
 
 [算例](#example) · [为什么不会漏掉整段并列](#constant) · [Lean 选点公式](#search) · [程序与复核](#checks)

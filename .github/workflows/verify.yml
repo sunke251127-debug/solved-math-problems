@@ -57,16 +57,20 @@ jobs:
           ./elan-init -y --default-toolchain none --no-modify-path
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
-      - name: Fetch the imported mathlib modules and build the proof
+      - name: Fetch the imported mathlib modules
         run: |
           lean --version
           mapfile -t modules < <(awk '/^import Mathlib\./ {print $2}' Patterns/*.lean | sort -u)
           (( ${#modules[@]} > 0 ))
           lake exe cache get "${modules[@]}"
-          # Build one direction at a time to limit peak memory during kernel checks.
-          # Check the density certificates before the longer score-three builds.
-          # Lake reuses this target in the full build below.
-          lake build Patterns.PeakWindow
+
+      - name: Build the uniform pattern bound and density certificates
+        run: lake build Patterns.UniformCount Patterns.PeakWindow
+
+      - name: Build all Lean proofs
+        run: |
+          # Lake reuses the earlier targets. Limit peak memory during the kernel checks.
+          # Build the large score-three certificates one direction at a time.
           for dir in I II III IV
           do
             lake build "Patterns.ScoreThreeNear${dir}" "Patterns.ScoreThreeFar${dir}"

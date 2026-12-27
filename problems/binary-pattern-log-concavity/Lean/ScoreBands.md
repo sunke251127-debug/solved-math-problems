@@ -2,6 +2,8 @@
 
 [中文](ScoreBands.zh-CN.md) · [Counts and reference](Axis.md#model) · [Explicit pattern bound](LongPattern.md) · [Two-interval tests](LocalAxis.md) · [Proof index](README.md#critical)
 
+The [all-weight pattern bound](Uniform.md) fixes a finite set of columns on the entire axis. Here we ask when the word lengths can also be fixed.
+
 **Result.** Fix $P,K\ge1$ and let $j$ be the first odd score at least $K$. For scores $K\le k\le J$ with $j\le J$, one finite table suffices to find the infimum and test the reference as the weight varies in the ranges below. Only the center score is restricted. Both neighbors still use the original row. Neither pattern length nor word length has an initial bound.
 
 | Parameters | Range for computing the infimum | Range for testing the reference |
