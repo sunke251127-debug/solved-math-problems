@@ -16,7 +16,7 @@ $$
 
 [Lean 还证明了树宽的精确分类](problems/hexagonal-forcing/formal/TightWidth.lean)。最优规模下，单格的树宽为 2，其余均为 3。多用一格且 $k\ge2$ 时，树宽 3 总能达到，树宽 4 当且仅当 $k\ge9$ 才能达到。[联合分类](problems/hexagonal-forcing/notes/18-外层取等与树宽的联合分类.md)覆盖所有外层格数最少的规模。
 
-完整的 Lean 分类确定了[五阶的 232 类](problems/hexagonal-forcing/formal/Complete5.lean)与[七阶的 167 类](problems/hexagonal-forcing/formal/Complete7.lean)。用前两项辨识强迫谱[首次在六阶失效](problems/hexagonal-forcing/formal/FirstFailure.lean)。[一般计数下界](problems/hexagonal-forcing/formal/ShapeNumber.lean)推出 $k=26$ 的 224 格最优图至少有 **1,029,193,452** 类。
+完整的 Lean 分类确定了[五阶的 232 类](problems/hexagonal-forcing/formal/Complete5.lean)与[七阶的 167 类](problems/hexagonal-forcing/formal/Complete7.lean)。用前两项辨识强迫谱[首次在六阶失效](problems/hexagonal-forcing/formal/FirstFailure.lean)。[一般计数下界](problems/hexagonal-forcing/formal/ShapeNumber.lean)推出 $k=26$ 的 224 格最优图至少有 **1,029,193,452** 类。 [直排谱在每个允许的规模都可实现](problems/hexagonal-forcing/formal/AllLengths.lean)。$k=46$ 时已证明[至少 1,693,052,928 类最优图有同一张完整强迫谱](problems/hexagonal-forcing/formal/Equispectral.lean)。
 
 [结论与反例](problems/hexagonal-forcing/RESULTS.md) · [论文 PDF](problems/hexagonal-forcing/output/pdf/六角系统中最大独立集强迫数的精确极值.pdf) · [Lean 主定理](problems/hexagonal-forcing/formal/Direct.lean) · [GitHub 验证](https://github.com/sunke251127-debug/solved-math-problems/actions/workflows/hexagonal-forcing.yml)
 
