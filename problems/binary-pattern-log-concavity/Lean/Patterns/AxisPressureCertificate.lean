@@ -15,7 +15,7 @@ open Density Set
 variable {p B : ℕ} {c u r z : ℝ}
 
 def Certificate (B : ℕ) (u c r : ℝ) : Prop :=
-  55 ≤ B ∧ 8 ≤ c ∧ c ≤ 15 ∧ 0 < u ∧ 7800 ≤ u*c^2 ∧
+  55 ≤ B ∧ 8 ≤ c ∧ c ≤ 54 ∧ 0 < u ∧ 7800 ≤ u*c^2 ∧
     15 ≤ 196*u*c^2 * radius B c ^ (B-2) ∧
     0 ≤ r ∧ r ≤ 1 ∧ upperSquare (1/c) < r * lowerVar (1/c) (1/B)
 

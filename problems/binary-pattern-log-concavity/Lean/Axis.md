@@ -444,6 +444,18 @@ $$
 $$
 The bound uses the **starting width** $P$. It follows by comparing with the [affine odd estimate](Patterns/AxisFlowShortOdd.lean). Shorter lengths at smaller weights and the intervening length range still need separate arguments.
 
+<a name="tight"></a>
+
+## A departure close to the last success
+
+Assume there are at least three components. For every $P,K\ge1$, [`Patterns.Weighted.AxisFlow.near_exit`](Patterns/AxisFlowNearExit.lean) gives two unrestricted successes $0<b<d$. For every $t>b$, all sufficiently high finite score ceilings have a recovery at $u\le b$ and a departure at $b\le v<\min(t,d)$. To see this, take the last success before a second failure, then choose a failed weight between $b$ and $t$ in that gap.
+
+For $P\ge55$, $K\ge278$, [`Patterns.Weighted.AxisFlow.tight_wide`](Patterns/AxisFlowTight.lean) therefore gives a contact with **strictly positive first correction**. The same center satisfies the [short](#short-words) and [long](#long-band) restrictions whenever the respective length condition holds. A front contact cannot be long. A back contact must satisfy
+$$
+ z>756P^2,\qquad z/P^2\ge10^{28}\ \Longrightarrow\ G<1/5.
+$$
+For this last bound take $t=2b$. At the valid weight $b$ use a [density trial](Patterns/AxisFlowLargeTrial.lean) of width $\max(P,270)$ and radius parameter $54$, then use monotonicity of the reference up to $v$. The finite contact at $v$ need not be an unrestricted success. [`Patterns.Weighted.AxisFlow.tight`](Patterns/AxisFlowTight.lean) also covers $P<55$ with $PK\ge45000$ and $K\ge278$, allowing an additional contact at $p<55$ and replacing $P$ in the lower bound on $z$ by $\max(P,55)$.
+
 <a name="three"></a>
 
 ## The first cutoff and all three-bit patterns

@@ -194,3 +194,12 @@ example {P K : ℕ} (hP : 1 ≤ P) (hK : 1 ≤ K) (hc : c.fits P K)
     (hn : 12*usable c ≤ (orderAt c-1)*(c.p-1)*(c.p-3)) :
     reference P K z < c.gap z :=
   compensated_strict hP hK hc hp hl hn hz
+
+example {P K : ℕ} (hp : 1 ≤ P) (hb : z ∈ valid P K)
+    (hz : 10^28 ≤ z/(P:ℝ)^2) : reference P K z < 1/5 :=
+  large_value hp hb le_rfl (by linarith [hb.1]) hz
+
+example (hn : ¬AtMostTwo (valid 55 278)) :
+    ∃ z, ∃ c : Center, Tight 55 278 z c := by
+  obtain ⟨z,_,c,h⟩ := tight_wide (by decide : 55 ≤ 55) (by decide : 278 ≤ 278) hn
+  exact ⟨z,c,h⟩

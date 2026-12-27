@@ -444,6 +444,18 @@ $$
 $$
 这里用的是**起始宽度** $P$，结论来自与[奇数列的仿射估计](Patterns/AxisFlowShortOdd.lean)比较。较小权重下的短串和中间长度范围还需要单独的论证。
 
+<a name="tight"></a>
+
+## 在末次通过之后紧接着失效
+
+假设至少有三段。对任意 $P,K\ge1$，[`Patterns.Weighted.AxisFlow.near_exit`](Patterns/AxisFlowNearExit.lean) 给出两个全局有效权重 $0<b<d$。对每个 $t>b$，得分上限足够高的有限窗口都有一次恢复 $u\le b$ 和一次离开 $b\le v<\min(t,d)$。证明取第二个失效点之前的末次通过，再在紧接着的空隙中选一个介于 $b$ 与 $t$ 之间的失效点。
+
+当 $P\ge55$, $K\ge278$ 时，[`Patterns.Weighted.AxisFlow.tight_wide`](Patterns/AxisFlowTight.lean) 因此给出一个**一次项严格为正**的接触点。对同一个中心，达到相应长度条件时，[短串](#short-words)和[长串](#long-band)的限制都适用。前侧接触不可能是长串。后侧接触满足
+$$
+ z>756P^2,\qquad z/P^2\ge10^{28}\ \Longrightarrow\ G<1/5.
+$$
+最后一项取 $t=2b$。先在有效权重 $b$ 取宽度 $\max(P,270)$、半径参数 $54$ 的[密度试验](Patterns/AxisFlowLargeTrial.lean)，再用参照值到 $v$ 的单调性。有限窗口的接触点 $v$ 未必全局有效。[`Patterns.Weighted.AxisFlow.tight`](Patterns/AxisFlowTight.lean) 也覆盖 $P<55$ 且 $PK\ge45000$ 和 $K\ge278$，此时允许额外的 $p<55$ 接触，且 $z$ 下界中的 $P$ 改用 $\max(P,55)$。
+
 <a name="three"></a>
 
 ## 首个截断的全部三位模式

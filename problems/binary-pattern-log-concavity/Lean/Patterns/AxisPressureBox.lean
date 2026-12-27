@@ -21,7 +21,7 @@ theorem radius_floor (hp : 55 ≤ p) (hx : x ≤ radius p c) :
   rw [mul_comm,← div_le_iff₀ hp']
   linarith
 
-theorem radius_width (hp : 55 ≤ p) (hc : 8 ≤ c) (hc' : c ≤ 15) (hx : x ≤ radius p c) :
+theorem radius_width (hp : 55 ≤ p) (hc : 8 ≤ c) (hc' : c ≤ 54) (hx : x ≤ radius p c) :
     width p x ≤ 1/c := by
   have ht := sub_pos.mpr (hx.trans_lt (radius_mem hp hc hc').2)
   have hp' : 0 < (p:ℝ) := Nat.cast_pos.mpr (by omega)
@@ -30,7 +30,7 @@ theorem radius_width (hp : 55 ≤ p) (hc : 8 ≤ c) (hc' : c ≤ 15) (hx : x ≤
   field_simp
   linarith only [radius_floor hp hx]
 
-theorem radius_cutoff (hp : 55 ≤ p) (hc : 8 ≤ c) (hc' : c ≤ 15)
+theorem radius_cutoff (hp : 55 ≤ p) (hc : 8 ≤ c) (hc' : c ≤ 54)
     (hu : 0 < u) (hl : 7800 ≤ u*c^2) (hz : u*(p:ℝ)^2 ≤ z)
     (hx : 0 < x) (ht : x ≤ radius p c) (he : test p z x = 0) :
     geom (x^p) ≤ 1/100000 := by

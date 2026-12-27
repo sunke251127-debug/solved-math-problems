@@ -6766,3 +6766,9 @@ standard Patterns.Weighted.AxisFlow.compensated_strict
 standard Patterns.Weighted.AxisFlow.long_lower
 standard Patterns.Weighted.AxisFlow.excess_odd
 standard Patterns.Weighted.AxisFlow.first_from_width
+standard Patterns.Weighted.AxisFlow.large_trial
+standard Patterns.Weighted.AxisFlow.large_value
+standard Patterns.Weighted.AxisFlow.near_exit
+standard Patterns.Weighted.AxisFlow.bounds
+standard Patterns.Weighted.AxisFlow.tight
+standard Patterns.Weighted.AxisFlow.tight_wide

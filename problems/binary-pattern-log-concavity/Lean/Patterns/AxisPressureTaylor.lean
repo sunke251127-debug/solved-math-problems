@@ -27,7 +27,7 @@ theorem quadratic_power (ha : 0 ≤ a) (hb : a ≤ b) (n : ℕ) :
 
 def radius (p : ℕ) (c : ℝ) := 1-c/p
 
-theorem radius_mem (hp : 55 ≤ p) (hc : 8 ≤ c) (hc' : c ≤ 15) :
+theorem radius_mem (hp : 55 ≤ p) (hc : 8 ≤ c) (hc' : c ≤ 54) :
     0 < radius p c ∧ radius p c < 1 := by
   have hh : (55:ℝ) ≤ p := by exact_mod_cast hp
   have h₀ : 0 < (p:ℝ) := by linarith

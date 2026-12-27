@@ -3,7 +3,7 @@ import Patterns.AxisPressureTaylor
 /-!
 # Monotone comparison with an arbitrary first length
 
-For trial parameters between 8 and 15, the shifted power
+For trial parameters between 8 and 54, the shifted power
 of the trial radius increases with the integer length. Only
 the first admissible length has to be evaluated.
 -/
@@ -13,7 +13,7 @@ namespace Patterns.Weighted.AxisPressure
 
 variable {p B : ℕ} {c : ℝ}
 
-theorem radius_gain (hp : 55 ≤ p) (hc : 8 ≤ c) (hc' : c ≤ 15) :
+theorem radius_gain (hp : 55 ≤ p) (hc : 8 ≤ c) (hc' : c ≤ 54) :
     4 * radius p c ≤ ((p:ℝ)-1)*(p-2)*(radius (p+1) c - radius p c) := by
   have hh : (55:ℝ) ≤ p := by exact_mod_cast hp
   have h₀ : 0 < (p:ℝ) := by linarith
@@ -22,7 +22,7 @@ theorem radius_gain (hp : 55 ≤ p) (hc : 8 ≤ c) (hc' : c ≤ 15) :
   rw [radius_diff hp,← mul_div_assoc,le_div_iff₀ (by positivity)]
   nlinarith only [mul_le_mul_of_nonneg_left hc h₁,hh,sq_nonneg ((p:ℝ)-55)]
 
-theorem radius_step (hp : 55 ≤ p) (hc : 8 ≤ c) (hc' : c ≤ 15) :
+theorem radius_step (hp : 55 ≤ p) (hc : 8 ≤ c) (hc' : c ≤ 54) :
     radius p c ^ (p-2) ≤ radius (p+1) c ^ (p+1-2) := by
   let a := radius p c
   let b := radius (p+1) c
@@ -49,7 +49,7 @@ theorem radius_step (hp : 55 ≤ p) (hc : 8 ≤ c) (hc' : c ≤ 15) :
   linarith only [mul_le_mul_of_nonneg_right hg hh,
     congrArg (fun r : ℝ => r*a) he]
 
-theorem radius_lower (hB : 55 ≤ B) (hp : B ≤ p) (hc : 8 ≤ c) (hc' : c ≤ 15) :
+theorem radius_lower (hB : 55 ≤ B) (hp : B ≤ p) (hc : 8 ≤ c) (hc' : c ≤ 54) :
     radius B c ^ (B-2) ≤ radius p c ^ (p-2) := by
   induction p,hp using Nat.le_induction with
   | base => exact le_rfl

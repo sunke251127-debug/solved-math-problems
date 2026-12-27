@@ -15,7 +15,7 @@ open Density Set
 
 variable {p B : ℕ} {c u z : ℝ}
 
-theorem radius_test (hB : 55 ≤ B) (hp : B ≤ p) (hc : 8 ≤ c) (hc' : c ≤ 15)
+theorem radius_test (hB : 55 ≤ B) (hp : B ≤ p) (hc : 8 ≤ c) (hc' : c ≤ 54)
     (hu : 0 < u) (hr : 15 ≤ 196*u*c^2 * radius B c ^ (B-2))
     (hz : u*(p:ℝ)^2 ≤ z) : 0 ≤ test p z (radius p c) := by
   obtain ⟨hx,h⟩ := radius_mem (hB.trans hp) hc hc'
@@ -35,7 +35,7 @@ theorem radius_test (hB : 55 ≤ B) (hp : B ≤ p) (hc : 8 ≤ c) (hc' : c ≤ 1
   unfold test
   linarith only [hl,hr,hw]
 
-theorem radius_root (hB : 55 ≤ B) (hp : B ≤ p) (hc : 8 ≤ c) (hc' : c ≤ 15)
+theorem radius_root (hB : 55 ≤ B) (hp : B ≤ p) (hc : 8 ≤ c) (hc' : c ≤ 54)
     (hu : 0 < u) (hr : 15 ≤ 196*u*c^2 * radius B c ^ (B-2))
     (hz : u*(p:ℝ)^2 ≤ z) :
     ∃ x, 0 < x ∧ x ≤ radius p c ∧ test p z x = 0 := by

@@ -6775,3 +6775,9 @@ import Patterns
 #print axioms Patterns.Weighted.AxisFlow.long_lower
 #print axioms Patterns.Weighted.AxisFlow.excess_odd
 #print axioms Patterns.Weighted.AxisFlow.first_from_width
+#print axioms Patterns.Weighted.AxisFlow.large_trial
+#print axioms Patterns.Weighted.AxisFlow.large_value
+#print axioms Patterns.Weighted.AxisFlow.near_exit
+#print axioms Patterns.Weighted.AxisFlow.bounds
+#print axioms Patterns.Weighted.AxisFlow.tight
+#print axioms Patterns.Weighted.AxisFlow.tight_wide
