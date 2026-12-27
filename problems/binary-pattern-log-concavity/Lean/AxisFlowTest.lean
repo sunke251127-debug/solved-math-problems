@@ -322,3 +322,14 @@ example {P K : ℕ} {s : LocalAxis.Side} (h : AxisBand.Point P K s z c)
     lowerFall c z ≤ upperFall c z := by
   obtain ⟨hl,hu⟩ := slope_range h hz hp hk hn
   exact hl.trans hu
+
+example {p b s n r h j : ℕ} (hp : 24 ≤ p) (hb : b ≤ 1) (hs : 2 ≤ s)
+    (hn : n+1 ≤ (s-1)*p) (hh : h ≤ j) :
+    Space.term p b s (n+1) r h b*Space.term p b s n r j b ≤
+      Space.term p b s n r h b*Space.term p b s (n+1) r j b :=
+  term_length hp hb hs hn r hh
+
+example (h : Below c) (hp : 24 ≤ c.p) (hk : 12 ≤ c.k)
+    (hn : 2 ≤ c.n) (hz : 0 < z) (hr : 0 < c.row z (c.k-1)) :
+    rateChange c (c.n-1) (c.k-1) z ≤ 0 ∧ 0 ≤ rateChange c (c.n+1) (c.k-1) z :=
+  h.rate_signs hp hk hn le_rfl hz hr

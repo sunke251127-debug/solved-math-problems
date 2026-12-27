@@ -542,6 +542,23 @@ $$
 
 因此在 $4N<3rp$ 时，两个系数 $p(1-q_k)-2$、$(p-2)v_k-p$ 都[至少为 $1/10$](Patterns/AxisFlowSpeedSign.lean)。当 $p\ge2$ 时，[`Patterns.Weighted.AxisFlow.slope_range`](Patterns/AxisFlowSpeedSlope.lean) 把正权重接触点的 $-zG'$ 夹在 `lowerFall` 和 `upperFall` 之间。若 $P\ge55$、$K\ge278$ 且出现第三段，则前侧接触处的下界小于 $3/100$，或后侧接触处的上界大于 $1/4$。[`Patterns.Weighted.AxisFlow.length_witness`](Patterns/AxisFlowSpeedWitness.lean) 保留原始截断及两侧串长限制。还需分别排除这两种可能。
 
+<a name="pair-order"></a>
+
+## 额外命中的次数怎样随串长变化？
+
+固定得分和朝向，以 $U_h(L)$ 表示权重次数为 $h$ 的系数，$s$ 表示自由阶数。当 $p\ge24$、$s\ge2$ 且 $L+1\le(s-1)p$ 时，[`Patterns.Weighted.AxisFlow.term_length`](Patterns/AxisFlowStairLength.lean) 给出
+$$
+    U_i(L+1)U_j(L)\le U_i(L)U_j(L+1)\qquad(i\le j).
+$$
+即使部分系数为零，乘积比较仍然成立。取正权重，若两个串长下总计数都为正，则[额外命中的平均次数](Patterns/AxisFlowStairCounts.lean)不会减少。
+
+把两个普通步换成一个双步时，先[提出铺法数](Patterns/AxisFlowStairTerm.lean)。剩下的比较用到偏移计数及其一阶差分。两者的相邻比都递减，每步都至少损失当前值的 $1/(p+1)$。在[二次下界](Patterns/AxisFlowStairQuad.lean)中取 $y=p-u-v$，其中 $u,v\in\{1,\ldots,p\}$ 独立均匀。[二次式的均值](Patterns/AxisFlowStairAverage.lean)为
+$$
+    \mathbb E[y(4p-1+y)]=(p^2-24p+11)/6\ge0.
+$$
+
+特别地，假设 $k\ge12$、$4N<3rp$、$L\ge2$ 且 $p\ge24$。在正权重下，对当前计数为正的每个得分 $i\ge k-1$，[`Patterns.Weighted.AxisFlow.Below.rate_signs`](Patterns/AxisFlowStairShort.lean) 给出 $zq_i'\le0\le zv_i'$。斜率估计还需要二阶得分差的大小。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

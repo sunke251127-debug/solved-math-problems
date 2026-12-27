@@ -542,6 +542,23 @@ Here $L\ge1$ and $r$ is the slot count. For a single step the [two finite sums](
 
 Thus at $4N<3rp$ the two coefficients $p(1-q_k)-2$ and $(p-2)v_k-p$ are each [at least $1/10$](Patterns/AxisFlowSpeedSign.lean). At a positive contact with $p\ge2$, [`Patterns.Weighted.AxisFlow.slope_range`](Patterns/AxisFlowSpeedSlope.lean) bounds $-zG'$ between `lowerFall` and `upperFall`. For $P\ge55$, $K\ge278$ a third component would require a front contact with the former below $3/100$ or a back contact with the latter above $1/4$. [`Patterns.Weighted.AxisFlow.length_witness`](Patterns/AxisFlowSpeedWitness.lean) keeps the original cutoffs and both length restrictions. Neither possibility has yet been excluded by these bounds.
 
+<a name="pair-order"></a>
+
+## How does the extra-hit count change with length?
+
+Let $U_h(L)$ denote the coefficient of weight degree $h$ at a fixed score and orientation, and let $s$ be the free order. For $p\ge24$, $s\ge2$ and $L+1\le(s-1)p$, [`Patterns.Weighted.AxisFlow.term_length`](Patterns/AxisFlowStairLength.lean) gives
+$$
+    U_i(L+1)U_j(L)\le U_i(L)U_j(L+1)\qquad(i\le j).
+$$
+The two sides remain defined even for zero coefficients. With positive weight and positive totals at both lengths, [the mean number of extra hits](Patterns/AxisFlowStairCounts.lean) is nondecreasing.
+
+To replace two ordinary steps by one dimer, [factor out the number of tilings](Patterns/AxisFlowStairTerm.lean). The remaining comparison uses an offset row and its first difference. Both have ordered successive ratios and lose at least $1/(p+1)$ of their value per step. In [the quadratic bound](Patterns/AxisFlowStairQuad.lean), let $y=p-u-v$ for two independent uniform steps $u,v\in\{1,\ldots,p\}$. The [mean of the quadratic](Patterns/AxisFlowStairAverage.lean) is
+$$
+    \mathbb E[y(4p-1+y)]=(p^2-24p+11)/6\ge0.
+$$
+
+In particular, take $k\ge12$, $4N<3rp$, $L\ge2$ and $p\ge24$. For every score $i\ge k-1$ with positive current count at positive weight, [`Patterns.Weighted.AxisFlow.Below.rate_signs`](Patterns/AxisFlowStairShort.lean) gives $zq_i'\le0\le zv_i'$. These signs alone do not bound the second differences in the slope estimate.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts
