@@ -42,13 +42,25 @@ Up to translation, rotation and reflection, the numbers of optimal shapes for $k
 
 At $k=4$ two distinct optimal shapes first share a forcing polynomial, $30X^4+62X^5+34X^6+2X^7$. [This pair is unique at that size](formal/Collision.lean). The coefficient of $X^j$ counts maximum independent sets whose smallest forcing subset has size $j$. [Full table and proof guide, in Chinese](notes/17-最优形状与强迫谱的形式化.md)
 
+## Outer area and treewidth
+
+At least $H(k)$ hexagons touch the exterior. If exactly $H(k)$ do, then [the possible numbers of interior hexagons](formal/OuterExact.lean) are all integers from zero through
+
+$$
+B(k)=\max(0,\lfloor(k-5)/4\rfloor)+\mathbf{1}_{\{10,12\}}(k).
+$$
+
+[The original graph has treewidth](formal/TightWidth.lean) 4 whenever this minimum outer layer surrounds at least one interior hexagon. At the minimum total area the treewidth is 2 for $k=1$ and 3 for $k\ge2$. For **one extra hexagon** and $k\ge2$, width 3 always occurs and width 4 first occurs at $k=9$. [These are the only possibilities](formal/ExactWidth.lean).
+
+Even without a perfect matching, [the treewidth is at most $3+c$](formal/ClusterWidth.lean), where $c$ is the size of the largest edge-connected cluster of interior hexagons, or zero if none exist. [Proof and references in Chinese](notes/18-外层取等与树宽的联合分类.md).
+
 ## Verification
 
-- [`Hex.Honey.answer`](formal/Direct.lean) starts from finite cell sets and maximum independent sets. [`main_result`](formal/Exact.lean) and [`limit`](formal/Asymptotic.lean) give the period and limit. [Run the 274-module Lean check and fresh kernel replay](formal/README.md).
+- [`Hex.Honey.answer`](formal/Direct.lean) starts from finite cell sets and maximum independent sets. [`main_result`](formal/Exact.lean) and [`limit`](formal/Asymptotic.lean) give the period and limit. [Run the 322-module Lean check and fresh kernel replay](formal/README.md).
 - With Python 3.10+ and the standard library, `python3 code/chain.py 7 --spectrum` reconstructs the example and its histogram. [The direct vertex-level checker](code/independent.py) also verifies it without contracting matching edges.
 - [A memoized algorithm](code/frontier.py) computes the full forcing histogram from coordinates. Try `python3 code/frontier.py --chain 100` or `python3 code/frontier.py --offset 10 8`. [Lean verifies the recurrence](formal/FrontRecur.lean) and [checks finite certificates from coordinates](formal/SpectrumCheck.lean). The [Python and C++ comparisons](notes/16-强迫谱的状态压缩算法.md) provide additional tests.
 - The complete catalogue through $k=12$ contains 3,127,437 optimal shapes up to translation, rotation and reflection. For $5\le k\le12$ its completeness uses structural reductions and finite computations. [Scope and method](notes/12-最优形状的树上分类.md) · [Offline viewer, download the raw HTML](图册.html) · [Reproduction commands](RESULTS.md)
-- The general minimum number of maximum independent sets uses a separate [computer-assisted proof](notes/11-最优规模下的最大独立集最少数.md). The complete classification of sizes attaining the minimum outer layer has a [separate proof](notes/14-外层取等的全部规模.md). Neither is needed to establish $H(k)$.
+- The general minimum number of maximum independent sets uses a separate [computer-assisted proof](notes/11-最优规模下的最大独立集最少数.md). It is independent of the proof of $H(k)$.
 
 ## Background
 
