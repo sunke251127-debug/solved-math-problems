@@ -1,4 +1,4 @@
-"""Check the k = 5 and 7 coordinate banks in Lean.
+"""Check the k = 5 and 7 coordinate banks and the joint k = 8 bank in Lean.
 
 The compressed archives supply candidate cell sets, in the order given
 below. The Lean witness reconstructs each spectrum from the grid, verifies
@@ -15,8 +15,16 @@ from lean_spectra import HEADER, END, instance
 from lean57 import shelling
 
 STORE = FOLDER.parent/'data'/'optimal'
-GROUPS = {5: [('10',29),('5-6',59),('F-2-6',144)], 7: [('F-6-6',167)]}
-CHUNK = {5: 10, 7: 8}
+GROUPS = {5: [('10',29),('5-6',59),('F-2-6',144)], 7: [('F-6-6',167)],
+          8: [('F-6-8',1188),('6-6-6',913)]}
+CHUNK = {5: 10, 7: 8, 8: 5}
+
+@lru_cache(None)
+def joint_candidates(k):
+    with gzip.open(STORE/f'spectra{k}.csv.gz','rt',encoding='utf-8') as f:
+        data={(r['file'],int(r['row'])):int(r['maximum_sets']) for r in csv.DictReader(f)}
+    bottom=min(data.values())
+    return {key for key,mass in data.items() if mass==bottom}
 
 def opt_order(P,order,up,down):
  """Compare graph traversals on the transitive reduction.
@@ -97,7 +105,8 @@ def rows(k):
             shapes=[[tuple(map(int,v.split(':'))) for v in line.split()] for line in stream]
         assert len(shapes)==num
         for j,S in enumerate(shapes):
-            yield filename,j+1,witness_shape(S)
+            if k != 8 or (filename,j+1) in joint_candidates(k):
+                yield filename,j+1,witness_shape(S)
 
 def generate(k,short=False):
     contents={}
@@ -156,7 +165,11 @@ theorem verified{k}_{i} : Entry.Valid item{k}_{i} {k} :=
 def check(k,records):
     with gzip.open(STORE/f'spectra{k}.csv.gz','rt',encoding='utf-8') as f:
         ref={(r['file'],int(r['row'])):r for r in csv.DictReader(f)}
-    assert len(ref)==len(records)
+    if k==8:
+        assert {(name,j) for name,j,poly in records}==joint_candidates(k)
+        assert len(records)==80
+    else:
+        assert len(ref)==len(records)
     for name,j,poly in records:
         r=ref[name,j]
         assert sum(poly)==int(r['maximum_sets'])
@@ -165,7 +178,7 @@ def check(k,records):
 def run():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--write',action='store_true')
-    parser.add_argument('--k',type=int,choices=[5,7],nargs='+',default=[5,7])
+    parser.add_argument('--k',type=int,choices=[5,7,8],nargs='+',default=[5,7,8])
     args=parser.parse_args()
     for k in args.k:
         sources,n=generate(k)

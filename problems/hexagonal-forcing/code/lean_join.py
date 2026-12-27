@@ -59,11 +59,16 @@ def records(label, xs):
 
 @cache
 def tails(k):
+    Y,codes=extend_rooms(bodies(k))
+    assert len(Y)=={2:10,6:60}[k]
+    return Y,codes
+
+def extend_rooms(bodies_here):
     Y=[]
     codes=[]
     for T,s in rooms():
         row=[]
-        for X in bodies(k):
+        for X in bodies_here:
             R=turn(X,s)
             mark=bump([p for p in R if p!=s[0]],[O]+T)
             if mark is None:
@@ -73,12 +78,14 @@ def tails(k):
                 Y.append(Z)
             row.append(mark)
         codes.append(arr(row))
-    assert len(Y)=={2:10,6:60}[k]
     return Y,codes
 
 def tailproof(k):
-    Y,C=tails(k)
-    out=start('TailCheck' if k==2 else 'TailCheck\nimport Leaves6')
+    modules='TailCheck' if k==2 else 'TailCheck\nimport Leaves6'
+    emit_tails(k,*tails(k),modules)
+
+def emit_tails(k,Y,C,modules):
+    out=start(modules)
     out+=records(f'add{k}',Y)
     out+=[f'def add{k}codes : List (List Mark) := [','  '+',\n  '.join(C)+']','',
           f'theorem add{k}_checked : TailList branch{k} add{k} :=',
@@ -138,6 +145,11 @@ Posts=dict(A=Strip[0],B=Strip[2],C=Strip[3])
 Hub=sorted(real_cells(Core,Strip))
 
 def at_post(k,letter):
+    data,marks=place_at(tails(k)[0],letter)
+    assert len(data)=={2:6,6:13}[k]
+    return data,marks
+
+def place_at(choices,letter):
     s=Posts[letter]
     rest=sorted(set(Hub)-port(*s))
     # Use the same order as Seat.model for the conflict indices.
@@ -146,14 +158,13 @@ def at_post(k,letter):
     assert sorted(R)==rest
     data=[]
     marks=[]
-    for X in tails(k)[0]:
+    for X in choices:
         V=turn(X,s)
         b=bump(R,V)
         if not b:
             b=f'.save {len(data)}'
             data.append(V)
         marks.append(b)
-    assert len(data)=={2:6,6:13}[k]
     return data,marks
 
 def hubproof():

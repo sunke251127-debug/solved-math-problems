@@ -47,8 +47,9 @@ structure Key (i : D.Area) (r : β → β → Prop) (c : Bool) where
   toLocal : ∀ s, OrderStates D.le s → ∃ f, OrderStates r f ∧
     ∀ x ∈ D.sites i, s x=recolour c (f (slot x))
 
-theorem region_key (h : (D.sector i).Compact) (C : Coding A β r)
-    (F : Chart c) (y : A.image F.f=D.clip i) : Nonempty (D.Key i r c) := by
+theorem placed_key (h : (D.sector i).Compact) (C : Coding A β r)
+    (F : Chart c) (y : A.image F.f=D.clip i) : ∃ K : D.Key i r c,
+      ∀ w ∈ verts A, K.slot (D.lab (F.point w))=C.label w := by
   choose! v m e using fun b (a : b ∈ D.sites i) => D.atSite.mp a
   let hit := fun u => C.label (F.inverse.point u)
   let slot := hit ∘ v
@@ -86,21 +87,29 @@ theorem region_key (h : (D.sector i).Compact) (C : Coding A β r)
     rw [d,F.inverse.truth_map,w _ (u b n),e b n] at q
     change recolour c (s b)=f (slot b) at q
     exact (recolour_twice c _).symm.trans (congrArg _ q)
-  refine ⟨⟨slot,C.law,?_,?_,forward,back⟩⟩
+  have locate (w) (a : w ∈ verts A) : slot (D.lab (F.point w))=C.label w := by
+    have b : F.point w ∈ verts (D.clip i) := by rw [← y,← F.verts_image];exact mem_image_of_mem _ a
+    have l := D.clip_label b
+    refine state_separates C.law (fun f g => (recolour_same (c:=c)).mp ?_)
+    obtain ⟨s,_,d⟩ := read f g
+    have g := d _ b
+    simp only [hit,F.unpoint] at g
+    exact (d _ (u _ l)).symm.trans ((congrArg s (e _ l)).trans g)
+  refine ⟨⟨slot,C.law,?_,?_,forward,back⟩,locate⟩
   · intro x
     obtain ⟨w,a,j,_⟩ := C.both x true
     have b : F.point w ∈ verts (D.clip i) := by rw [← y,← F.verts_image];exact mem_image_of_mem _ a
-    have l := D.clip_label b
-    refine ⟨_,l,state_separates C.law (fun f g => (recolour_same (c:=c)).mp ?_)⟩
-    obtain ⟨s,_,d⟩ := read f g
-    have g := d _ b
-    simp only [hit,F.unpoint,j] at g
-    exact (d _ (u _ l)).symm.trans ((congrArg s (e _ l)).trans g)
+    exact ⟨_,D.clip_label b,(locate w a).trans j⟩
   intro x a z b l
   apply state_separates D.law
   intro s g
   obtain ⟨f,_,d⟩ := back s g
   rw [d _ a,d _ b,l]
+
+theorem region_key (h : (D.sector i).Compact) (C : Coding A β r)
+    (F : Chart c) (y : A.image F.f=D.clip i) : Nonempty (D.Key i r c) := by
+  obtain ⟨K,_⟩ := D.placed_key h C F y
+  exact ⟨K⟩
 
 end World
 end Honey
