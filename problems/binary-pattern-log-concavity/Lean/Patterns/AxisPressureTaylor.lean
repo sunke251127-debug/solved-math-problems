@@ -42,6 +42,6 @@ theorem radius_diff (hp : 55 ≤ p) (c : ℝ) :
   unfold radius
   rw [Nat.cast_succ]
   field_simp
-  <;> ring
+  ring
 
 end Patterns.Weighted.AxisPressure

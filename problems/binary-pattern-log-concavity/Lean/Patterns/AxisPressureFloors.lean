@@ -45,16 +45,19 @@ theorem odd_floor (ha : 22 ≤ a) (ha' : a ≤ 27) (hk : 278 ≤ K)
 theorem at_first (hk : 278 ≤ K) (ht : 0 ≤ t) (hu : t ≤ 600) :
     98/100 ≤ oddGap (firstOddAtLeast K) t := by
   apply odd_floor (a:=24) (by norm_num) (by norm_num) hk ht (by linarith)
+  rw [show (280:ℕ) = 70*4 by decide,pow_mul]
   norm_num [ratioRoot]
 
 theorem at_second (hk : 278 ≤ K) (ht : 0 ≤ t) (hu : t ≤ 702) :
     964/1000 ≤ oddGap (firstOddAtLeast K) t := by
   apply odd_floor (a:=26) (by norm_num) (by norm_num) hk ht (by linarith)
+  rw [show (280:ℕ) = 70*4 by decide,pow_mul]
   norm_num [ratioRoot]
 
 theorem at_third (hk : 278 ≤ K) (ht : 0 ≤ t) (hu : t ≤ 756) :
     952/1000 ≤ oddGap (firstOddAtLeast K) t := by
   apply odd_floor (a:=27) (by norm_num) (by norm_num) hk ht (by linarith)
+  rw [show (280:ℕ) = 70*4 by decide,pow_mul]
   norm_num [ratioRoot]
 
 end Patterns.Weighted.AxisPressure

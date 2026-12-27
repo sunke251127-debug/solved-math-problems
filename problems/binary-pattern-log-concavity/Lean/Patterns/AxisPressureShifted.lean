@@ -37,7 +37,7 @@ theorem radius_step (hp : 55 ≤ p) (hc : 8 ≤ c) (hc' : c ≤ 15) :
     rw [radius_diff hp,radius]
     have h₀ : 0 < (p:ℝ) := Nat.cast_pos.mpr (by omega)
     field_simp
-    <;> ring
+    ring
   have hk := quadratic_power ha (sub_nonneg.mp hh) (p-3)
   rw [show p-3+2 = p+1-2 by omega,Nat.cast_sub (by omega : 3 ≤ p),
     Nat.cast_ofNat] at hk

@@ -25,7 +25,7 @@ theorem trial_loss_eq (ha : 0 < a) (ho : j%2=1) :
     exact hb.symm
   rw [hr,loss,ratioRoot,div_pow a,pow_succ (a+1) j,pow_succ a j,mul_pow a]
   field_simp
-  <;> ring
+  ring
 
 theorem trial_loss_le (ha : 0 < a) (ho : j%2=1)
     (hq : ratioRoot a ^ (j+1) ≤ q) (hq' : q < 1)

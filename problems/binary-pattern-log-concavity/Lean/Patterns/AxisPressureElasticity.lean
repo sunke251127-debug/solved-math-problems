@@ -28,7 +28,7 @@ theorem velocity_eq (ht : 0 < t) (ho : j%2=1) :
     rw [← pow_succ,Nat.sub_add_cancel (by omega : 1 ≤ j)]]
   unfold velocity
   field_simp
-  <;> ring
+  ring
 
 theorem radial_bound (ht : 0 < t) (ho : j%2=1) :
     (((j:ℝ)+1) * disc t - 1) * loss j t ≤ (1+4*t) * response (j/2) t := by

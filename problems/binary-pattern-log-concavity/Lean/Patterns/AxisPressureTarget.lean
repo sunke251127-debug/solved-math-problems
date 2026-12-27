@@ -27,7 +27,7 @@ theorem radius_test (hB : 55 ≤ B) (hp : B ≤ p) (hc : 8 ≤ c) (hc' : c ≤ 1
     have h₀ : 0 < (p:ℝ) := Nat.cast_pos.mpr (by omega)
     unfold radius
     field_simp
-    <;> ring
+    ring
   have ht := mul_le_mul_of_nonneg_right hz (sq_nonneg (1-radius p c))
   rw [mul_assoc,he] at ht
   have hl := mul_le_mul ht (radius_lower hB hp hc hc')

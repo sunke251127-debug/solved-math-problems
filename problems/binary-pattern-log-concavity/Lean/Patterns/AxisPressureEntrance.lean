@@ -38,6 +38,7 @@ theorem entrance (hj : 279 ≤ j) (ho : j%2=1) :
   have ht := square_tail (by norm_num : (22:ℝ) ≤ 22) (by norm_num) hj ho
   rw [show (22:ℝ)*(22+1)=506 by norm_num] at ht
   have hh : 46 * (41/10 * 280^2 * ratioRoot 22 ^ 280) < 2025 * (3/100) := by
+    rw [show (280:ℕ) = 70*4 by decide,pow_mul]
     norm_num [ratioRoot]
   have he := mul_le_mul_of_nonneg_left (entrance_response hj ho)
     (by positivity : 0 ≤ (j:ℝ)+1)
