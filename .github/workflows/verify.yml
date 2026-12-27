@@ -72,7 +72,7 @@ jobs:
             Patterns.ThreeBitMargin Patterns.ExcessSharp \
             Patterns.DimerSignAll Patterns.SmallSignEven Patterns.SmallSignSeries Patterns.SmallSignParity \
             Patterns.FixedRateLong Patterns.FixedRateShort Patterns.FixedRateSix \
-            Patterns.FixedRatePositive Patterns.FixedRateTangent
+            Patterns.FixedRatePositive Patterns.FixedRateTangent Patterns.ManyRootsAll
 
       - name: Check the independent reductions for all weights and the final ray
         run: |

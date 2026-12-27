@@ -100,6 +100,7 @@ import Patterns.ExcessUnbounded
 import Patterns.DimerSignAll
 import Patterns.SmallSignAll
 import Patterns.FixedRateAll
+import Patterns.ManyRootsAll
 
 
 import Patterns.EnvelopeSwitch

@@ -30,7 +30,6 @@ theorem test_eq (hk : 4 ≤ k) :
     Nat.cast_sub (show 3 ≤ 2*k by omega),Nat.cast_add,Nat.cast_one,Nat.cast_ofNat]
   unfold test
   field_simp
-  ring
 
 theorem test_lower (k : ℕ) : 1/2-2/((k:ℝ)+1) < test k := by
   unfold test
@@ -47,7 +46,6 @@ theorem witness (hk : 4 ≤ k) (hab : a+b=5) :
     · change 2*0+3 ≤ k+0
       omega
     · rw [hp]
-      decide
     rw [hp,mul_zero]
     change 2*k+2=k+0+(k+0)+0+(5-4+1)
     omega

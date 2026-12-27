@@ -29,19 +29,20 @@ theorem step_limit (hx : 0 < x) (i : ℕ) :
   apply (tendsto_const_nhds.add (tendsto_const_nhds.div hs hx.ne')).congr'
   filter_upwards [eventually_ge_atTop 1] with t ht
   have ht' : 0 < (t:ℝ) := by exact_mod_cast ht
+  change 1 + 1 / (((slack x t:ℝ)+(1+i))/t) = step ((slack x t:ℝ)+1+i) t
   rw [step,← add_assoc]
   field_simp <;> ring
 
 theorem block_limit (hx : 0 < x) (p : ℕ) :
-    Tendsto (fun t : ℕ => block ((slack x t:ℝ)+1) t p) atTop (𝓝 ((1+1/x)^p)) := by
+    Tendsto (fun t : ℕ => Ratio.block ((slack x t:ℝ)+1) t p) atTop (𝓝 ((1+1/x)^p)) := by
   induction p with
-  | zero => simp only [block,pow_zero]; exact tendsto_const_nhds
+  | zero => simp only [Ratio.block,pow_zero]; exact tendsto_const_nhds
   | succ p ih =>
     rw [pow_succ]
     exact ih.mul (step_limit hx p)
 
 theorem spread_limit (hx : 0 < x) (p : ℕ) :
-    Tendsto (fun t : ℕ => spread (block ((slack x t:ℝ)+1) t p))
+    Tendsto (fun t : ℕ => spread (Ratio.block ((slack x t:ℝ)+1) t p))
       atTop (𝓝 (spread ((1+1/x)^p))) := by
   have ht := block_limit hx p
   exact (ht.add (tendsto_const_nhds.div ht (by positivity))).sub tendsto_const_nhds

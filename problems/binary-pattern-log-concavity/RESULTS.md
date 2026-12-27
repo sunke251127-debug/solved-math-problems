@@ -127,6 +127,8 @@ $$
 
 [四根例子](two-run/many-roots.zh-CN.md#four)只需 $p=16,k=18,n=64$。另有[从八位起的二次族](two-run/many-roots.zh-CN.md#eight)，得分下限 $11$ 不能再降。一般构造是数学证明，[整数复核](two-run/verify_many_roots.py)只检验有限例子。
 
+四次例子的 Lean 稿从 [`Patterns.Weighted.ManyRoots.compute`](Lean/Patterns/ManyRootsCount.lean) 的有限计数公式出发。由 [`Patterns.Weighted.ManyRoots.Match64.determinant`](Lean/Patterns/ManyRootsQuartic.lean) 得整系数四次式，再由 [`Patterns.Weighted.ManyRoots.four_roots`](Lean/Patterns/ManyRootsQuartic.lean) 得四个互不相交的开区间和全部非负权重上的线性因子分解。
+
 <a name="fixed-rate"></a>
 
 #### 固定中心的极限斜率

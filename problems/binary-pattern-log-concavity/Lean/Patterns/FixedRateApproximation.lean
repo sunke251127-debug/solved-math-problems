@@ -16,7 +16,7 @@ variable {x r : ℝ} {p : ℕ}
 
 theorem trial_eq (d p t : ℕ) :
     trial p d t =
-      4 / ((((d:ℝ)+1+p)/t)*(((d:ℝ)+1+p+1)/t)*spread (block ((d:ℝ)+1) t p)) := by
+      4 / ((((d:ℝ)+1+p)/t)*(((d:ℝ)+1+p+1)/t)*spread (Ratio.block ((d:ℝ)+1) t p)) := by
   rw [trial,formula,div_mul_div_comm,div_mul_eq_mul_div,div_div_eq_mul_div]
   ring
 
@@ -31,7 +31,7 @@ theorem trial_scaled (hx : 0 < x) (hp : 1 ≤ p) :
   apply (tendsto_const_nhds.div hc hd.ne').congr'
   filter_upwards with t
   rw [trial_eq]
-  simp only [add_assoc]
+  simp only [Pi.div_apply,Pi.mul_apply,add_assoc]
 
 theorem trial_limit (hr : 1 < r) (hp : 1 ≤ p) :
     Tendsto (fun m : ℕ => trial p (slack (1/(r-1)) (2*m+3)) (2*m+3))

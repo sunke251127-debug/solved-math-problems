@@ -76,7 +76,7 @@ $$
 *证明。* 取行偏移 $t=-1,0,1$，置 $s=k+t+d$。由[双格展开 (4)](global-tail.md)，用 $i$ 个双格、边界指标 $b=0,\ldots,\epsilon$ 的项，在乘 $z^i$ 前为
 
 $$
- \binom{r-i}{i}\,[v^j](1-v)^{-s-1}(1+v+\cdots+v^{p-1})^q,
+ \binom{r-i}{i}\,\left[v^j\right]\,(1-v)^{-s-1}(1+v+\cdots+v^{p-1})^q,
  \quad r=k+t+\rho-b,\quad q=r-2i,\quad
  j=x_i-2t+b-\epsilon.
  \tag{3}
@@ -181,4 +181,6 @@ $$
 <a name="scope"></a>
 ## 7　复核范围
 
-上面的全参数构造是数学证明。[整数脚本](verify_many_roots.py)核对短证据，并在 $1\le d_*\le12$、$k=400$、$\ell=4d_*$ 时复核四个方向的变号。当前 Lean 工作从原始串计数验证符号和取根所需的步骤，完整的一般构造尚未全部形式化。本页是 AI 辅助研究稿，尚未经独立同行评审。
+上面的全参数构造是数学证明。[整数脚本](verify_many_roots.py)核对短证据，并在 $1\le d_*\le12$、$k=400$、$\ell=4d_*$ 时复核四个方向的变号。一般构造尚未完成形式化。本页是 AI 辅助研究稿，尚未经独立同行评审。
+
+**四次例子的 Lean 稿。** [行走公式](../Lean/Patterns/ManyRootsWalk.lean)利用余量小于两倍宽度，只需一次容斥。[九个系数](../Lean/Patterns/ManyRootsTable.lean)用整数归约计算。[四根定理](../Lean/Patterns/ManyRootsQuartic.lean)对全部拆分给出四个开区间，并在整个非负轴上证明行列式为首项系数乘四个一次因子。见[示例](../Lean/ManyRootsTest.lean)。

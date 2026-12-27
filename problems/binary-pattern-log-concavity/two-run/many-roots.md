@@ -76,7 +76,7 @@ If $e=1$ the left row has one further term with the same estimate relative to $w
 *Proof.* For the row offset $t=-1,0,1$ set $s=k+t+d$. By the [dimer expansion (4)](global-tail.md), the term for $i$ dimers and boundary index $b=0,\ldots,\epsilon$ before multiplication by $z^i$ is
 
 $$
- \binom{r-i}{i}\,[v^j](1-v)^{-s-1}(1+v+\cdots+v^{p-1})^q,
+ \binom{r-i}{i}\,\left[v^j\right]\,(1-v)^{-s-1}(1+v+\cdots+v^{p-1})^q,
  \quad r=k+t+\rho-b,\quad q=r-2i,\quad
  j=x_i-2t+b-\epsilon.
  \tag{3}
@@ -181,4 +181,6 @@ with signs positive, negative, positive at $0,1024,2048$.
 <a name="scope"></a>
 ## 7. Verification scope
 
-The full construction above is a mathematical proof. The [integer script](verify_many_roots.py) checks the short certificates and verifies the sign changes for $1\le d_*\le12$, $k=400$, $\ell=4d_*$ in all four orientations. The Lean development covers sign and root arguments starting from actual word counts. The general construction has yet to be fully formalized. This AI-assisted research draft has not undergone independent peer review.
+The full construction above is a mathematical proof. The [integer script](verify_many_roots.py) checks the short certificates and verifies the sign changes for $1\le d_*\le12$, $k=400$, $\ell=4d_*$ in all four orientations. The general construction has yet to be fully formalized. This AI-assisted research draft has not undergone independent peer review.
+
+**Lean draft for the quartic.** The [walk formula](../Lean/Patterns/ManyRootsWalk.lean) uses a single inclusion-exclusion correction since the slack is less than two widths. Integer reduction computes [all nine entries](../Lean/Patterns/ManyRootsTable.lean). For every split the [four-root theorem](../Lean/Patterns/ManyRootsQuartic.lean) gives the four open intervals and a factorization into the leading coefficient and four linear factors over the entire nonnegative axis. See the [example](../Lean/ManyRootsTest.lean).
