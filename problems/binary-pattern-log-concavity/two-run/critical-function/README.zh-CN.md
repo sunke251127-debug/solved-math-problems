@@ -22,6 +22,7 @@
 | $P=1$ 时最终最优串长如何随截断改变？ | [长度公式](../../Lean/ThreeBit.zh-CN.md#formula) · [两组并列的比较](../../Lean/ThreeBit.zh-CN.md#ties) · [高分条件](../../Lean/ThreeBit.zh-CN.md#all) |
 | 高分时边界项如何影响上界？ | [三步损失的锐常数](../../Lean/HermiteRate.zh-CN.md#peaks) · [从有限串到极限](../global-tail.md#hermite-rate) |
 | 实际串计数何时趋于这两个锐常数？ | [余量有界时的所有权重](../../Lean/Excess.zh-CN.md#result) · [余下的高分估计](../../Lean/Excess.zh-CN.md#scope) |
+| 三位模式的固定中心能两次失去普通对数凹性吗？ | [系数符号与唯一可能的变号](../dimer-sign.zh-CN.md#result) · [全部增长余量](../dimer-sign.zh-CN.md#limit) |
 | 哪些最优串可以任意长？ | [唯一可能的列](../../Lean/Cover.zh-CN.md#column) · [从右侧趋近](../../Lean/Cover.zh-CN.md#root) · [连续性](../../Lean/Cover.zh-CN.md#continuity) |
 | 给定权重，怎样找全最优串长？ | [得分有界时的选点与证明](../../Lean/IntegerSearch.zh-CN.md) · [有理数程序](../score_band.py) |
 | 短串会阻止无穷切换吗？ | [根处的有限表](../../Lean/CriticalOrder.zh-CN.md#list) · [允许相切的充要条件](../../Lean/CriticalOrder.zh-CN.md#switch) |

@@ -43,7 +43,7 @@ theorem param_pos (c : Center) (hz : 0 < z) : 0 < parameter c z := by
 
 theorem square (c : Center) (hz : 0 < z) : 4 * parameter c z ^ 2 = (c.k:ℝ)/z := by
   rw [parameter,div_pow,mul_pow,Real.sq_sqrt (Nat.cast_nonneg c.k),Real.sq_sqrt hz.le]
-  field_simp
+  field_simp <;> norm_num
 
 theorem scaling (hc : c.p=1) (hz : 0 < z) (he : excess c=m)
     (hm : 3 ≤ m) (hk : m+4 < c.k) :

@@ -37,9 +37,10 @@ theorem high_quotient (hk : Tendsto k atTop atTop) (hr : Near k r) (hs : Near k 
 theorem high_negative (hk : Tendsto k atTop atTop) (hr : Near k r) (hs : Near k s)
     (hx : Tendsto x atTop atTop) (e : Bool) (hm : 3 ≤ m) :
     ∀ᶠ i in atTop, rate e (r i) (s i) m (k i:ℝ)⁻¹ (x i) < 0 := by
-  have hh := div_lt_one (sq_pos_of_pos (lead_pos e m))
+  have hh := (div_lt_one (sq_pos_of_pos (lead_pos e m))).mpr (lead_compare e hm)
   filter_upwards [(high_quotient hk hr hs hx e hm).eventually_lt_const
-    (hh.mpr (lead_compare e hm)),hx.eventually (eventually_gt_atTop 0)] with i he hi
+    hh,hx.eventually (eventually_gt_atTop 0)] with i he hi
+  unfold rate
   exact mul_neg_of_pos_of_neg (by positivity) (sub_neg.mpr he)
 
 end Patterns.Weighted.Excess

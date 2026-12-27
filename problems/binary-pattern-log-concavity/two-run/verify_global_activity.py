@@ -244,6 +244,69 @@ def check_excess():
     print(f"{tests} exact three-row excess comparisons in all four orientations.")
 
 
+def check_dimer_signs(limit=54):
+    """Recover every determinant from overlapping hits in the word automaton."""
+    from check_index import literal_rows
+
+    def product(a, b):
+        out = Counter()
+        for i, x in a.items():
+            for j, y in b.items():
+                out[i+j] += x*y
+        return out
+
+    matrices = (
+        ((24, 60, 18, 0), (64, 132, 33, 1), (56, 92, 19, 1), (16, 20, 4, 0)),
+        ((8, 32, 18, 2), (32, 92, 33, 1), (40, 80, 17, 1), (16, 20, 4, 0)),
+    )
+    centers = changes = bounds = edges = 0
+    for tag, (base, first, second) in {
+        "I": ("10", "001", "011"), "II": ("01", "110", "100"),
+        "III": ("01", "001", "011"), "IV": ("10", "110", "100"),
+    }.items():
+        e, shift, degree = TAGS[tag]
+        rows = literal_rows(base, first, limit)
+        assert rows == literal_rows(base, second, limit)
+        for (n, k), b in rows.items():
+            if not k:
+                continue
+            r, s = k+shift, k+degree
+            m = 2*n-2*s-r-e
+            det = product(b, b)
+            det.subtract(product(rows.get((n, k-1), {}), rows.get((n, k+1), {})))
+            assert all(t <= r and (v >= 0 or t == r) for t, v in det.items())
+            assert (det[r] < 0) == bool(r % 2 and m >= 3)
+            centers += 1
+            l = r//2
+            if r % 2 == 0:
+                assert det[r] > 0
+                if e:
+                    w = n-e-s-l
+                    coeff = sum(c*(l-1)**i*w**j for i, row in enumerate(matrices[shift])
+                                for j, c in enumerate(row))
+                    assert w >= 0 and coeff > 0
+                    assert (det[r-1]*(s+w)*(s+1)*(w+1)*(w+2)
+                            == coeff*comb(s+w, w)**2)
+                    edges += 1
+            elif m < 3:
+                assert not rows.get((n, k+1))
+            else:
+                w = n-e-s-l-1
+                h = comb(s+w+1, s-1)*comb(s+w, s+1)
+                assert -det[r] == h > 0 and det[r-1] > 0
+                rate = F((k+1)*h, b[l]**2)
+                assert rate == F((k+1)*s*w*(s+w+1)*(w+1),
+                                 (s+1)*(w+2)*((l+1)*(w+1)+e*(s+w+1))**2)
+                assert rate < F(4, k+1)+F(12, m)
+                changes += 1
+                if l:
+                    assert (24*s*(s+w+1)*det[r-2]
+                            >= h*l*(l+1)*(l+2)*(5*l+3)*(w+2))
+                    bounds += 1
+    print(f"{centers} three-bit determinants through length {limit}, both splits. "
+          f"{changes} sign changes, {edges} boundary coefficients, {bounds} root bounds.")
+
+
 def check_candidates():
     tests = 0
     for j in range(3, 30, 2):
@@ -273,4 +336,5 @@ if __name__ == "__main__":
     check_slopes()
     check_hermite_rates()
     check_excess()
+    check_dimer_signs()
     check_candidates()

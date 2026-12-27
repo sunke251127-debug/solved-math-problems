@@ -53,6 +53,6 @@ $$
 <a name="scope"></a>
 ## 3　不限得分还需什么？
 
-若三位模式序列满足 $k,z\to\infty$ 且损失始终不低于某个 $b>2/3$，余量必趋于无穷。因此给定 $p\ge2$ 的[高分估计](Recovery.zh-CN.md#tail)，$p\ge1$ 的估计等价于只检验 $p=1$ 且 $m\to\infty$ 的情形。余下两项的[独立论证](../two-run/global-tail.md)另列。
+若三位模式序列满足 $k,z\to\infty$ 且损失始终不低于某个 $b>2/3$，余量必趋于无穷。因此给定 $p\ge2$ 的[高分估计](Recovery.zh-CN.md#tail)，$p\ge1$ 的估计等价于只检验 $p=1$ 且 $m\to\infty$ 的情形。[有限系数法](../two-run/dimer-sign.zh-CN.md#limit)处理增长余量。[更长模式](../two-run/global-tail.md)另行论证。这两个估计在此处的 Lean 归约中仍为输入。
 
 * [`Patterns.Weighted.Excess.diverges`](Patterns/ExcessCut.lean) · [`Patterns.Weighted.Excess.estimate_iff`](Patterns/ExcessTransfer.lean)

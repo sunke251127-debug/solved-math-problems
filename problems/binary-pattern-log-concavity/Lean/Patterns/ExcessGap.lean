@@ -47,7 +47,7 @@ theorem identity (hp : c.p=1) (hu : 0 < u) (hv : 0 < v) (hk : (c.k:ℝ) = v^2)
     -c.gap (u^2) / u^2 =
       rate (edge c) (R c c.k) (S c c.k) m (v^2)⁻¹ (v/(2*u)) := by
   rw [Center.gap,ratios hp hu hv h hm hr,hk,rate]
-  have he : 4*(v/(2*u))^2*(1+(v^2)⁻¹) = (v^2+1)/u^2 := by field_simp
+  have he : 4*(v/(2*u))^2*(1+(v^2)⁻¹) = (v^2+1)/u^2 := by field_simp <;> norm_num
   rw [he]
   ring
 

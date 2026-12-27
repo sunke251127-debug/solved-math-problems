@@ -53,6 +53,6 @@ With $m$ fixed, the coefficient of $x^j$ tends to $1/(j!w!)$. A positive finite 
 <a name="scope"></a>
 ## 3　What remains for unrestricted scores?
 
-If a three-bit sequence with $k,z\to\infty$ stays above a fixed $b>2/3$, its excess must tend to infinity. Given the [high-score estimate](Recovery.md#tail) for $p\ge2$, the estimate for $p\ge1$ is therefore equivalent to its restriction to $p=1$ and $m\to\infty$. The two remaining estimates have [separate arguments](../two-run/global-tail.md).
+If a three-bit sequence with $k,z\to\infty$ stays above a fixed $b>2/3$, its excess must tend to infinity. Given the [high-score estimate](Recovery.md#tail) for $p\ge2$, the estimate for $p\ge1$ is therefore equivalent to its restriction to $p=1$ and $m\to\infty$. The [finite coefficient proof](../two-run/dimer-sign.md#limit) settles growing excess. [Longer patterns](../two-run/global-tail.md) require a separate argument. Both remain inputs to this Lean reduction.
 
 * [`Patterns.Weighted.Excess.diverges`](Patterns/ExcessCut.lean) · [`Patterns.Weighted.Excess.estimate_iff`](Patterns/ExcessTransfer.lean)
