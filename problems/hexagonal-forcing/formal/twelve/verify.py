@@ -26,7 +26,7 @@ PAGES = 11
 PARTS = PAGES+4
 SIZE = {10: 60, 11: 157, 12: 411, 13: 1097}
 TABLES = [f"Table{n}" for n in SIZE]
-GLUE = TABLES + ["Complete6", "ChartJoin", "GeneralJoint", "MomentLaw", "JointWings", "LastAudit"]
+GLUE = TABLES + ["Complete6", "ChartJoin", "GeneralJoint", "MomentLaw", "JointWings", "BottomLaw", "LastAudit"]
 PART_NAMES = [f"part{i}" for i in range(PARTS)]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 CLAIMS = set("""Hex.Honey.Grow.table10
@@ -142,7 +142,16 @@ Hex.Honey.World.price_pair_iff
 Hex.Honey.World.assembly9
 Hex.Honey.World.assembly10
 Hex.Honey.jointN_nine_ten
-Hex.Honey.jointN_to_ten""".split())
+Hex.Honey.jointN_to_ten
+Hex.Honey.joint_bottom
+Hex.Honey.joint_bottom_count
+Hex.Honey.joint_bottom_small
+Hex.Honey.joint_bottom_decode
+Hex.Honey.joint_bottom_valid
+Hex.Honey.joint_bottom_exact
+Hex.Honey.joint_bottom_ends
+Hex.Honey.joint_bottom_central
+Hex.Honey.joint_bottom_peak""".split())
 
 
 def require(test, msg):

@@ -1,4 +1,4 @@
-import JointWings
+import BottomLaw
 
 /-! Dependency audit for the table aggregation and its consequences. -/
 #print axioms Hex.Honey.Grow.table10
@@ -115,3 +115,12 @@ import JointWings
 #print axioms Hex.Honey.World.assembly10
 #print axioms Hex.Honey.jointN_nine_ten
 #print axioms Hex.Honey.jointN_to_ten
+#print axioms Hex.Honey.joint_bottom
+#print axioms Hex.Honey.joint_bottom_count
+#print axioms Hex.Honey.joint_bottom_small
+#print axioms Hex.Honey.joint_bottom_decode
+#print axioms Hex.Honey.joint_bottom_valid
+#print axioms Hex.Honey.joint_bottom_exact
+#print axioms Hex.Honey.joint_bottom_ends
+#print axioms Hex.Honey.joint_bottom_central
+#print axioms Hex.Honey.joint_bottom_peak

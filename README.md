@@ -30,6 +30,8 @@ For $k=4n+3+r\ge4$ and $0\le r<4$, [Lean proves the secondary minimum](problems/
 
 [Lean classifies all joint optima through order ten](problems/hexagonal-forcing/formal/twelve/JointWings.lean). The 364 classes at order nine split into groups of 234 and 130 with different forcing distributions. At ten the counts are 732 and 696. See [geometric certificates and tables](problems/hexagonal-forcing/notes/34-九阶与十阶的联合最优格形.md).
 
+For joint optimizers at fixed $k$, [one count suffices](problems/hexagonal-forcing/formal/twelve/BottomLaw.lean) to recover the entire forcing distribution. The [decoder](problems/hexagonal-forcing/code/bottom_counts.py) takes the number of maximum independent sets with forcing number $k$.
+
 [Proof guide and example](problems/hexagonal-forcing/README.md) · [Paper, Chinese PDF](problems/hexagonal-forcing/output/pdf/六角系统中最大独立集强迫数的精确极值.pdf) · [Lean theorem](problems/hexagonal-forcing/formal/Direct.lean) · [GitHub checks](https://github.com/sunke251127-debug/solved-math-problems/actions/workflows/hexagonal-forcing.yml)
 
 ---
