@@ -54,6 +54,8 @@ For $n\ge1$, [Lean proves the exact secondary minimum](formal/JointRegular.lean)
 
 [One extra unit](notes/26-一个余量的形状分类与次级极值.md) gives three region profiles for every optimum at $k=4n+4$, $n>0$. Lean proves [$J(4n+4)=2a_n$](formal/JointExtra.lean) for $n\ge0$ and the [complete path criterion](formal/ExtraPath.lean) for $n>0$.
 
+[Recover the exceptional region from one coefficient](notes/27-位置分类与共同交点.md). For $n>0$ there are [exactly $1+\lfloor n/2\rfloor$ joint spectra](formal/ExtraT.lean) at $k=4n+4$. Any two distinct ones meet on the positive axis at [exactly 1 and a common irrational number near 0.30053222](formal/PositiveOrder.lean).
+
 ## Outer area and treewidth
 
 At least $H(k)$ hexagons touch the exterior. If exactly $H(k)$ do, then [the possible numbers of interior hexagons](formal/OuterExact.lean) are all integers from zero through
@@ -68,7 +70,7 @@ Even without a perfect matching, [the treewidth is at most $3+c$](formal/Cluster
 
 ## Verification
 
-- [`Hex.Honey.answer`](formal/Direct.lean) starts from finite cell sets and maximum independent sets. [`main_result`](formal/Exact.lean) and [`limit`](formal/Asymptotic.lean) give the period and limit. [Run the 920-module Lean check and fresh kernel replay](formal/README.md).
+- [`Hex.Honey.answer`](formal/Direct.lean) starts from finite cell sets and maximum independent sets. [`main_result`](formal/Exact.lean) and [`limit`](formal/Asymptotic.lean) give the period and limit. [Run the 957-module Lean check and fresh kernel replay](formal/README.md).
 - With Python 3.10+ and the standard library, `python3 code/chain.py 7 --spectrum` reconstructs the example and its histogram. [The direct vertex-level checker](code/independent.py) also verifies it without contracting matching edges.
 - [A memoized algorithm](code/frontier.py) computes the full forcing histogram from coordinates. Try `python3 code/frontier.py --chain 100` or `python3 code/frontier.py --offset 10 8`. [Lean verifies the recurrence](formal/FrontRecur.lean) and [checks finite certificates from coordinates](formal/SpectrumCheck.lean). The [Python and C++ comparisons](notes/16-强迫谱的状态压缩算法.md) provide additional tests.
 - The complete catalogue through $k=12$ contains 3,127,437 optimal shapes up to translation, rotation and reflection. For $5\le k\le12$ its completeness uses structural reductions and finite computations. [Scope and method](notes/12-最优形状的树上分类.md) · [Offline viewer, download the raw HTML](图册.html) · [Reproduction commands](RESULTS.md)

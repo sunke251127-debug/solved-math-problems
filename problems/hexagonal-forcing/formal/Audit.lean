@@ -6,16 +6,17 @@ import OuterEstimate
 import WeightedRare
 import RootGain
 import Offset
-import AllJoint
+import AtTheRoot
 import BareWidth
 import CoreCycles
-import ExtraPath
-import FirstFailure
+import ExtraT
+import MeanOrder
 import Pair17
 import ShapeNumber
 import SharpFibre
 import SplitSmall
 import TightWidth
+import TinyT
 
 #print axioms Hex.Bipartite.forcing_iff
 #print axioms Hex.scc_forcing
@@ -895,3 +896,101 @@ import TightWidth
 #print axioms Hex.Honey.World.joint_extra
 #print axioms Hex.Honey.World.joint_extra_iff
 #print axioms Hex.Honey.joint_extra_path
+#print axioms Hex.Honey.Charge.stride_span
+#print axioms Hex.Honey.Charge.eight_rates_A
+#print axioms Hex.Honey.Charge.eight_rates_C
+#print axioms Hex.Honey.Charge.wide_modes
+#print axioms Hex.Honey.Charge.moved_one
+#print axioms Hex.Honey.Charge.Motion.insert
+#print axioms Hex.Honey.Charge.Motion.next
+#print axioms Hex.Honey.Charge.Pending.add
+#print axioms Hex.Honey.Charge.Motion.read
+#print axioms Hex.Honey.Charge.Special.fit
+#print axioms Hex.Honey.Charge.Special.all_tags
+#print axioms Hex.Honey.Charge.Special.entries
+#print axioms Hex.Honey.Charge.Special.certified
+#print axioms Hex.Honey.Charge.Special.motion
+#print axioms Hex.Honey.Charge.before_diff
+#print axioms Hex.Honey.Charge.bottom_step
+#print axioms Hex.Honey.Charge.moved_span
+#print axioms Hex.Honey.Charge.map_moved
+#print axioms Hex.Honey.Charge.moved_zero
+#print axioms Hex.Honey.Charge.moved_witness
+#print axioms Hex.Honey.Charge.record_extreme
+#print axioms Hex.Honey.Charge.example_at
+#print axioms Hex.Honey.Charge.low_at
+#print axioms Hex.Honey.Charge.low_drop
+#print axioms Hex.Honey.Charge.low_descends
+#print axioms Hex.Honey.World.extra_rates
+#print axioms Hex.Honey.World.route_chain
+#print axioms Hex.Honey.World.reverse_chain
+#print axioms Hex.Honey.World.leaf_last
+#print axioms Hex.Honey.World.head_leaf
+#print axioms Hex.Honey.World.marked_tail
+#print axioms Hex.Honey.World.parity_prefix
+#print axioms Hex.Honey.World.mark_at
+#print axioms Hex.Honey.World.marked_value
+#print axioms Hex.Honey.World.orient_mark
+#print axioms Hex.Honey.World.read_station
+#print axioms Hex.Honey.Charge.sum_packet
+#print axioms Hex.Honey.Charge.fold_initial
+#print axioms Hex.Honey.Charge.fold_final
+#print axioms Hex.Honey.Charge.fold_inside
+#print axioms Hex.Honey.Charge.four_packets
+#print axioms Hex.Honey.Charge.six_packets
+#print axioms Hex.Honey.Charge.eight_packets
+#print axioms Hex.Honey.Charge.six_end
+#print axioms Hex.Honey.Charge.eight_end
+#print axioms Hex.Honey.Charge.six_left
+#print axioms Hex.Honey.Charge.eight_left
+#print axioms Hex.Honey.Charge.regular_step
+#print axioms Hex.Honey.Charge.wide_step
+#print axioms Hex.Honey.Charge.move_inside
+#print axioms Hex.Honey.Charge.move_last
+#print axioms Hex.Honey.Charge.whole_bill
+#print axioms Hex.Honey.World.law_at_mark
+#print axioms Hex.Honey.World.recover_position
+#print axioms Hex.Honey.pattern_inj
+#print axioms Hex.Honey.extra_spectrum
+#print axioms Hex.Honey.extra_bins_iff
+#print axioms Hex.Honey.extra_low_iff
+#print axioms Hex.Honey.extra_interval
+#print axioms Hex.Honey.all_spectra_finite
+#print axioms Hex.Honey.T_lower
+#print axioms Hex.Honey.T_initial
+#print axioms Hex.Honey.T_regular
+#print axioms Hex.Honey.joint_range
+#print axioms Hex.Honey.T_extra
+#print axioms Hex.Honey.extra_signature
+#print axioms Hex.Honey.extra_sixteen
+#print axioms Hex.Honey.extra_twenty
+#print axioms Hex.Honey.Charge.cayley
+#print axioms Hex.Honey.Charge.moved_left
+#print axioms Hex.Honey.Charge.moved_right
+#print axioms Hex.Honey.Charge.migrate
+#print axioms Hex.Honey.Charge.wave_next
+#print axioms Hex.Honey.Charge.end_diff
+#print axioms Hex.Honey.Charge.end_zero
+#print axioms Hex.Honey.Charge.end_one
+#print axioms Hex.Honey.Charge.wave_end
+#print axioms Hex.Honey.Charge.crossing_factor
+#print axioms Hex.Honey.Charge.profile_step
+#print axioms Hex.Honey.Charge.profile_difference
+#print axioms Hex.Honey.Charge.quintic_lt
+#print axioms Hex.Honey.Charge.quintic_root
+#print axioms Hex.Honey.Charge.cross_band
+#print axioms Hex.Honey.Charge.root_iff
+#print axioms Hex.Honey.Charge.cross_irrational
+#print axioms Hex.Honey.Charge.weight_positive
+#print axioms Hex.Honey.sum_coeff
+#print axioms Hex.Honey.sum_at_pattern
+#print axioms Hex.Honey.compare_profile
+#print axioms Hex.Honey.two_crossings
+#print axioms Hex.Honey.positive_order
+#print axioms Hex.Honey.rational_signature
+#print axioms Hex.Honey.common_value
+#print axioms Hex.Honey.sum_derivative
+#print axioms Hex.Honey.derivative_gap
+#print axioms Hex.Honey.cost_gap
+#print axioms Hex.Honey.cost_strict
+#print axioms Hex.Honey.cost_iff
