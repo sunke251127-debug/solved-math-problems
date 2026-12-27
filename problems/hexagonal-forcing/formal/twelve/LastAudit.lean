@@ -1,4 +1,4 @@
-import GeneralJoint
+import MomentLaw
 
 /-! Dependency audit for the table aggregation and its consequences. -/
 #print axioms Hex.Honey.Grow.table10
@@ -65,3 +65,30 @@ import GeneralJoint
 #print axioms Hex.Honey.World.defect_gap
 #print axioms Hex.Honey.World.defect_vector
 #print axioms Hex.Honey.World.near_optimum
+#print axioms Hex.Honey.word_law
+#print axioms Hex.Honey.joint_words
+#print axioms Hex.Honey.joint_realization
+#print axioms Hex.Honey.joint_decode
+#print axioms Hex.Honey.joint_classify
+#print axioms Hex.Honey.joint_labels
+#print axioms Hex.Honey.joint_moments
+#print axioms Hex.Honey.joint_support
+#print axioms Hex.Honey.joint_top
+#print axioms Hex.Honey.joint_enlarge
+#print axioms Hex.Honey.joint_spectral_range
+#print axioms Hex.Honey.T_all
+#print axioms Hex.Honey.T_formula
+#print axioms Hex.Honey.T_nine_to_eighteen
+#print axioms Hex.Honey.joint_mean_count
+#print axioms Hex.Honey.joint_fibre
+#print axioms Hex.Honey.joint_fibre_values
+#print axioms Hex.Honey.joint_fibre_max
+#print axioms Hex.Honey.mean_fails_iff
+#print axioms Hex.Honey.four_way_iff
+#print axioms Hex.Honey.first_failures
+#print axioms Hex.Honey.joint_pair17
+#print axioms Hex.Honey.joint_mean_histogram
+#print axioms Hex.Honey.joint_gaps
+#print axioms Hex.Honey.second_moment_separation
+#print axioms Hex.Honey.minimum_gap_17
+#print axioms Hex.Honey.twenty_six_histogram

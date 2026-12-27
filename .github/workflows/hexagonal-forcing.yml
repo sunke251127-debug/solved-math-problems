@@ -61,6 +61,9 @@ jobs:
           python3 -S code/lean_peak.py
           python3 -S code/lean_chart_cover.py
           python3 -S code/tile_atlas.py
+          python3 -S code/lean_tile_rates.py
+          python3 -S code/lean_letters.py
+          python3 -S code/word_moments.py
           python3 -S formal/twelve/verify.py plan
           python3 code/lean_strings.py --search
           python3 code/check_strings.py
@@ -170,7 +173,7 @@ jobs:
           path: ${{ runner.temp }}/hex
           merge-multiple: false
 
-      - name: Verify membership and digests, compile and replay the last eight modules
+      - name: Verify membership and digests, compile and replay the last nine modules
         run: |
           bin="$(lean --print-prefix)/bin"
           python3 -u twelve/verify.py join --bundles "$RUNNER_TEMP/hex" \

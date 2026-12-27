@@ -26,7 +26,7 @@ PAGES = 11
 PARTS = PAGES+3
 SIZE = {10: 60, 11: 157, 12: 411, 13: 1097}
 TABLES = [f"Table{n}" for n in SIZE]
-GLUE = TABLES + ["Complete6", "ChartJoin", "GeneralJoint", "LastAudit"]
+GLUE = TABLES + ["Complete6", "ChartJoin", "GeneralJoint", "MomentLaw", "LastAudit"]
 PART_NAMES = [f"part{i}" for i in range(PARTS)]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 CLAIMS = set("""Hex.Honey.Grow.table10
@@ -92,7 +92,34 @@ Hex.Honey.joint_some_matching
 Hex.Honey.joint_all_matchings
 Hex.Honey.World.defect_gap
 Hex.Honey.World.defect_vector
-Hex.Honey.World.near_optimum""".split())
+Hex.Honey.World.near_optimum
+Hex.Honey.word_law
+Hex.Honey.joint_words
+Hex.Honey.joint_realization
+Hex.Honey.joint_decode
+Hex.Honey.joint_classify
+Hex.Honey.joint_labels
+Hex.Honey.joint_moments
+Hex.Honey.joint_support
+Hex.Honey.joint_top
+Hex.Honey.joint_enlarge
+Hex.Honey.joint_spectral_range
+Hex.Honey.T_all
+Hex.Honey.T_formula
+Hex.Honey.T_nine_to_eighteen
+Hex.Honey.joint_mean_count
+Hex.Honey.joint_fibre
+Hex.Honey.joint_fibre_values
+Hex.Honey.joint_fibre_max
+Hex.Honey.mean_fails_iff
+Hex.Honey.four_way_iff
+Hex.Honey.first_failures
+Hex.Honey.joint_pair17
+Hex.Honey.joint_mean_histogram
+Hex.Honey.joint_gaps
+Hex.Honey.second_moment_separation
+Hex.Honey.minimum_gap_17
+Hex.Honey.twenty_six_histogram""".split())
 
 
 def require(test, msg):
@@ -370,7 +397,7 @@ def run():
                 # The earlier jobs already replayed every import from scratch.
                 # Replay just the new declarations, sequentially to cap memory.
                 replay(n, False)
-            print("Complete catalogue and uniform joint extremum PASS.", flush=True)
+            print("Complete catalogue, secondary optimum and inverse theorem PASS.", flush=True)
 
 
 if __name__=="__main__":

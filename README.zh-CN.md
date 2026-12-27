@@ -18,13 +18,15 @@ $$
 
 完整的 Lean 分类确定了[五阶的 232 类](problems/hexagonal-forcing/formal/Complete5.lean)与[七阶的 167 类](problems/hexagonal-forcing/formal/Complete7.lean)。用前两项辨识强迫谱[首次在六阶失效](problems/hexagonal-forcing/formal/FirstFailure.lean)。[一般计数下界](problems/hexagonal-forcing/formal/ShapeNumber.lean)推出 $k=26$ 的 224 格最优图至少有 **1,029,193,452** 类。 [直排谱在每个允许的规模都可实现](problems/hexagonal-forcing/formal/AllLengths.lean)。$k=46$ 时已证明[至少 1,693,052,928 类最优图有同一张完整强迫谱](problems/hexagonal-forcing/formal/Equispectral.lean)。
 
-$n>0$ 时，Lean 已给出 [$J(4n+3)$ 的精确值](problems/hexagonal-forcing/formal/JointRegular.lean)和[联合取等的路径判据](problems/hexagonal-forcing/formal/MinimumPath.lean)。51 阶有至少 **4,353,556,544** 类同谱图同时达到两项最小值。这一余类的[全部联合最优图同谱](problems/hexagonal-forcing/formal/AllJoint.lean)已由 Lean 验证。[两阶矩分类](problems/hexagonal-forcing/notes/25-联合最优谱的两阶矩分类.md)使用独立的计算机辅助证明覆盖所有余类。 [四的倍数阶](problems/hexagonal-forcing/notes/26-一个余量的形状分类与次级极值.md)也已有 [Lean 充要判据](problems/hexagonal-forcing/formal/ExtraPath.lean)，$n>0$ 时 $J(4n+4)=2J(4n+3)$。 [一个系数恢复八端区的位置](problems/hexagonal-forcing/notes/27-位置分类与共同交点.md)，联合最优谱恰有 $1+\lfloor n/2\rfloor$ 种，异谱对还有同一个无理交点。 八阶[80 类联合最优形状的几何参数](problems/hexagonal-forcing/notes/28-八阶联合最优形状的完整分类.md)已由 [Lean 证明完备且唯一](problems/hexagonal-forcing/formal/CompleteJoint8.lean)。
+$n>0$ 时，Lean 已给出 [$J(4n+3)$ 的精确值](problems/hexagonal-forcing/formal/JointRegular.lean)和[联合取等的路径判据](problems/hexagonal-forcing/formal/MinimumPath.lean)。51 阶有至少 **4,353,556,544** 类同谱图同时达到两项最小值。这一余类的[全部联合最优图同谱](problems/hexagonal-forcing/formal/AllJoint.lean)已由 Lean 验证。 [四的倍数阶](problems/hexagonal-forcing/notes/26-一个余量的形状分类与次级极值.md)也已有 [Lean 充要判据](problems/hexagonal-forcing/formal/ExtraPath.lean)，$n>0$ 时 $J(4n+4)=2J(4n+3)$。 [一个系数恢复八端区的位置](problems/hexagonal-forcing/notes/27-位置分类与共同交点.md)，联合最优谱恰有 $1+\lfloor n/2\rfloor$ 种，异谱对还有同一个无理交点。 八阶[80 类联合最优形状的几何参数](problems/hexagonal-forcing/notes/28-八阶联合最优形状的完整分类.md)已由 [Lean 证明完备且唯一](problems/hexagonal-forcing/formal/CompleteJoint8.lean)。
 
 八阶[全部 2,101 类最小格数图](problems/hexagonal-forcing/notes/29-八阶全部最优形状的分类.md)的 [Lean 分类](problems/hexagonal-forcing/formal/Complete8.lean)给出 1,188 类枢纽型与 913 类三六端型。细分的六个组不随完美匹配的选择而改变。
 
 [六阶最优图](problems/hexagonal-forcing/notes/31-六阶的完整分类与多区域下界.md)的 [Lean 完整分类](problems/hexagonal-forcing/formal/twelve/Complete6.lean)给出 4,309 类，恰有 11 类达到最大独立集总数的最小值 512。限定多个区域后最小值为 2,080，恰有 125 类取等。至此一至八阶的最优图数、次级极值、联合最优图数与联合最优谱数均有形式化证明。
 
 对 $k=4n+3+r\ge4$、$0\le r<4$，[Lean 证明](problems/hexagonal-forcing/formal/twelve/GeneralJoint.lean)最大独立集总数的最小值为 $J(k)=2^r a_n$，其中 $a_0=64$，$a_1=26880$，$a_{n+2}=416a_{n+1}-256a_n$。当 $k\ge7$ 时，[十九种截短图](problems/hexagonal-forcing/notes/tiles19.svg)、共享端类型与 13 格区数给出[联合取等判据](problems/hexagonal-forcing/notes/32-所有余类的次级极值与十九种截短格形.md)。
+
+[两阶矩重构定理](problems/hexagonal-forcing/formal/twelve/MomentLaw.lean)适用于所有正整数阶的联合最优图。一个均值对应的不同谱数只能为 1、2、4。首次出现两种是在 $k=17$，首次出现四种是在 $k=26$。另有[各重数的精确计数和二阶矩最小间隔](problems/hexagonal-forcing/notes/33-联合最优谱的重构与二阶矩最小间隔.md)。
 
 [结论与反例](problems/hexagonal-forcing/RESULTS.md) · [论文 PDF](problems/hexagonal-forcing/output/pdf/六角系统中最大独立集强迫数的精确极值.pdf) · [Lean 主定理](problems/hexagonal-forcing/formal/Direct.lean) · [GitHub 验证](https://github.com/sunke251127-debug/solved-math-problems/actions/workflows/hexagonal-forcing.yml)
 
