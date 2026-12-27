@@ -64,17 +64,13 @@ jobs:
           (( ${#modules[@]} > 0 ))
           lake exe cache get "${modules[@]}"
 
-      - name: Check the coefficient and binomial identities and the short witnesses
+      - name: Check the independent reductions for all weights and the final ray
         run: |
-          lake build Patterns.RatioLeading Patterns.RatioSupport Patterns.UniformCutoff \
-            Patterns.RayDerivatives Patterns.RaySeparate Patterns.SlopeParallel \
-            Patterns.SlopeFive Patterns.SlopeSix Patterns.SlopeSeven \
-            Patterns.SpaceLimit Patterns.SpaceCheck Patterns.SpaceStrip
-
-      - name: Build the finite tables, density certificates and final classification criteria
-        run: |
-          lake build Patterns.RayGlobal Patterns.SlopeExceptions Patterns.PeakWindow \
+          lake build Patterns.UniformCount Patterns.RayGlobal Patterns.SlopeExceptions \
             Patterns.RatioDichotomy Patterns.SpaceDecision
+
+      - name: Check the density bounds and the minimizing lengths
+        run: lake build Patterns.PeakWindow
 
       - name: Build all Lean proofs
         run: |

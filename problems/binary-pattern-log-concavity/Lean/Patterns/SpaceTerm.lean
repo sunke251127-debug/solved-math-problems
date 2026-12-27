@@ -41,9 +41,8 @@ theorem term_step (p b s n r i a : ℕ) :
       (∑ j ∈ range p, term p b s n (r+1) (i+1) (a+j+1)) + term p b s n r i (a+p) := by
   cases r with
   | zero =>
-    rw [term,core_step,over (by omega : 1 < 2*(i+1)),mul_zero,add_zero]
-    simp only [term,over (by omega : 1 < 2*(i+1)),over (by omega : 0 < 2*(i+1)),
-      mul_zero,add_zero]
+    simp only [term,core_step p s n 0 i a,over (by omega : 1 < 2*(i+1)),
+      over (by omega : 0 < 2*(i+1)),mul_zero,add_zero]
   | succ r =>
     rw [term,core_step p s n (r+1),core_step p s n r,mul_add,mul_sum]
     simp only [term,sum_add_distrib]
