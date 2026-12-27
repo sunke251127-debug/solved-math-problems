@@ -63,4 +63,6 @@ $$
 * **无条件结论。** 对所有得分都有效的权重，若有限中心在 $k\le J$ 处达到 $D$，则由权重和该中心组成的二元组只有有限多个，见 [`Patterns.Weighted.Ray.finite_pairs`](Patterns/RayContacts.lean)。不限制得分时，对任意两两不同的有效接触权重序列，[`Patterns.Weighted.Ray.escape`](Patterns/RayContacts.lean) 说明接触得分趋于无穷。无需假设权重收敛。
 * **等价条件。** 在任意权重集合上，[`Patterns.Weighted.Ray.stabilizes_iff`](Patterns/RayDetect.lean) 证明，得分截断后的有效性判据最终不变，等价于有一张有限串长表配合一阶符号判定有效性。在全轴上，[`Patterns.Weighted.Ray.global_test`](Patterns/RayDetect.lean) 说明需要且只需要[各紧集上可检出失效](LocalAxis.zh-CN.md#table)，以及以下两种情况之一。或者充分大的权重全部有效，或者同一个固定有限中心在每个充分大的权重处都失效。对所有参数验证这些前提是独立的工作。
 
+对 $j>P$ 以及 $j\le P$ 中的六组例外，[同一个固定中心](Slope.zh-CN.md#six)给出第二种情况。因此，对这些参数，[`Patterns.Weighted.Slope.detection`](Patterns/SlopeExceptions.lean) 只留下紧集上的条件。
+
 全得分双区间结论见[解析证明与区间证书](../two-run/critical-function/25-axis.md)。仅凭分段有限，无法把区间数限制为二。

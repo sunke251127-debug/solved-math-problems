@@ -21,7 +21,7 @@ theorem factorials (s : ℕ) (a b d k : ℝ) (hb : b ≠ 0) :
   have hf : 0 < (s.factorial:ℝ) := by positivity
   rw [Nat.factorial_succ (s+1),Nat.factorial_succ s]
   push_cast
-  field_simp <;> ring
+  field_simp
 
 variable (c : Center)
 
@@ -45,16 +45,17 @@ theorem balance (t : ℝ) :
   rw [factor,← pow_mul,← pow_succ']
   split
   · rw [← pow_add,← pow_add]
-    congr 1 <;> omega
+    congr 1
+    omega
   rw [one_mul,← pow_add]
-  congr 1 <;> omega
+  congr 1
+  omega
 
 theorem cancel_power {l h r f : ℝ} (q a b d k : ℝ)
     (hh : h ≠ 0) (hb : b ≠ 0) (he : f*l*r = t*h^2) :
     k*t - q*f*(l*a)*(r*d)/(h*b)^2 = t*(k-q*a*d/b^2) := by
   rw [show q*f*(l*a)*(r*d) = (q*a*d)*(f*l*r) by ring,he]
   field_simp
-  ring
 
 theorem rescaled (ht : 0 < t) (h : atPair (1/t) u (countForm c c.k) ≠ 0) :
     (compactGap c).val t u = t*(quotient c).val (1/t) u := by

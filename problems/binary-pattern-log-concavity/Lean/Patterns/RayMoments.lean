@@ -44,10 +44,11 @@ theorem average_coeff {p : ℕ} (hp : 1 ≤ p) (a s : ℕ) :
   simp only [mul_one,mul_zero,add_zero,zero_add,div_self he] at hf
   have h₁ : Second.first s a p (singles p) / p = midOne s a p := by
     unfold Second.first singles midOne
-    field_simp <;> ring
+    field_simp
   have h₂ : Second.second s a p (singles p) (squares p) / p = midTwo s a p := by
     unfold Second.second singles squares midTwo
-    field_simp <;> ring
+    field_simp
+    ring
   rw [h₁,h₂] at hf
   exact hf
 

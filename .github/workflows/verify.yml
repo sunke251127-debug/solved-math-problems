@@ -64,11 +64,11 @@ jobs:
           (( ${#modules[@]} > 0 ))
           lake exe cache get "${modules[@]}"
 
-      - name: Check the row estimates and the first two coefficients at infinite weight
-        run: lake build Patterns.UniformCutoff Patterns.RayDerivatives Patterns.RaySeparate
+      - name: Check row estimates, slope bounds and the first two coefficients at infinite weight
+        run: lake build Patterns.UniformCutoff Patterns.RayDerivatives Patterns.RaySeparate Patterns.SlopeLoss Patterns.SlopeParallel Patterns.SlopeFive Patterns.SlopeSix Patterns.SlopeSeven
 
-      - name: Build the finite tables and density certificates
-        run: lake build Patterns.RayGlobal Patterns.RayDetect Patterns.PeakWindow
+      - name: Build the finite tables, density certificates and final classification criteria
+        run: lake build Patterns.RayGlobal Patterns.SlopeExceptions Patterns.PeakWindow
 
       - name: Build all Lean proofs
         run: |

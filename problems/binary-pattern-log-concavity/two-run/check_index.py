@@ -5,6 +5,7 @@ import re
 from datetime import date
 from fractions import Fraction
 from functools import cache
+from math import comb
 from pathlib import Path
 from urllib.parse import unquote
 
@@ -204,6 +205,7 @@ def check_axis_guides(base):
         base / "Lean" / "LongPattern",
         base / "Lean" / "Uniform",
         base / "Lean" / "Ray",
+        base / "Lean" / "Slope",
         base / "Lean" / "ScoreBands",
         base / "Lean" / "FiniteAxis",
         base / "Lean" / "LowScores",
@@ -271,6 +273,55 @@ def check_fifth_table(base):
     print(f"{len(expected)} fifth-score minima matched to Lean and both guides.")
 
 
+def check_slope_table(base):
+    """Rebuild the six orientation-III brackets and match them to the proof and guides."""
+    lean = base / "Lean"
+    cases = ((5, 4), (5, 5), (6, 4), (6, 5), (7, 4), (7, 6))
+    scale = 10**12
+    expected = []
+    for p, cutoff in cases:
+        suffix = {5: "Five", 6: "Six", 7: "Seven"}[p]
+        filename = f"Patterns/Slope{suffix}.lean"
+        source = " ".join((lean / filename).read_text(encoding="utf-8").split())
+        name = f"root{p}_{cutoff}"
+        k = 5 if p == 5 else cutoff
+        n = 2*k + p - 3
+        center = f"word{p}_{k}"
+        declaration = f"def {center} : Center := ⟨false,false,{p},0,{n},{k},"
+        bracket = re.search(
+            rf"theorem {name} : ∃ t ∈ Ioo \((\d+)/{scale}\) \((\d+)/{scale}\), "
+            rf"Crossing {p} {cutoff} {center} t :=", source)
+        if declaration not in source or not bracket:
+            raise ValueError(f"Check center or crossing statement for {name}")
+        q, hi = map(int, bracket.groups())
+        left, mid, right = (comb(n, i) for i in (2*k-2, 2*k, 2*k+2))
+        extra = (k-2)*(2*k-3)
+        u, v = (k+1)*(mid**2-left*right), (k+1)*extra*right
+        j = cutoff + (cutoff % 2 == 0)
+
+        def difference(z):
+            t = z/p**2
+            a, b = 1, 1
+            for _ in range(1, j):
+                a, b = b, b + t*a
+            ref = min(Fraction(cutoff+1, cutoff+2),
+                      Fraction(j+1, j+2) * (1 - (j+1)*t**j/b**2))
+            return (u - v*z)/mid**2 - ref
+
+        if hi != q + 1 or not difference(Fraction(q, scale)) > 0 > difference(Fraction(hi, scale)):
+            raise ValueError(f"Check exact signs for {name}")
+        if v*(j+2)*p**2 <= 4*mid**2:
+            raise ValueError(f"Insufficient descent for {name}")
+        expected.append(
+            f"| $({p},{cutoff})$ | $({k},{n})$ | $({left}+{extra}z,{mid},{right})$ | "
+            f"$({u}-{v}z)/{mid**2}$ | ${q}$ | [`Patterns.Weighted.Slope.{name}`]({filename}) |")
+    for guide in (lean / "Slope.md", lean / "Slope.zh-CN.md"):
+        rows = [s for s in guide.read_text(encoding="utf-8").splitlines() if s.startswith("| $(")]
+        if rows != expected:
+            raise ValueError(f"Check the affine witnesses in {guide.name}")
+    print(f"{len(cases)} crossing intervals matched to Lean and both guides.")
+
+
 def main():
     base = Path(__file__).resolve().parents[1]
     repo = base.parents[1]
@@ -284,6 +335,7 @@ def main():
     check_examples(repo, base)
     check_critical_table(base)
     check_fifth_table(base)
+    check_slope_table(base)
     check_axis_guides(base)
     lean_guides = set(lean.glob("*.md"))
     pages = {index, *lean_guides, *registers, repo / "README.md", repo / "README.zh-CN.md",

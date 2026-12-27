@@ -61,6 +61,10 @@ $$
 
 **[当权重趋于无穷](Lean/Ray.zh-CN.md)。** 在同一得分范围内，[`Patterns.Weighted.Ray.eventual_law`](Lean/Patterns/RayChoice.lean) 证明 $\Gamma_J$ 最终由同一个有理系数分式给出，分子和分母次数均至多 $J+1$。[`Patterns.Weighted.Ray.eventual_winners`](Lean/Patterns/RayWinners.lean) 还给出固定的有限最优中心集合，允许为空。证明同时处理 $1/z$ 和 $1/n$，包括[一次项为零时的二次项](Lean/Ray.zh-CN.md#corner)。全轴上用有限多个实系数有理函数表示最优值，等价于[一张固定表给出最优值](Lean/Patterns/RayGlobal.lean)。
 
+**[全得分有效集无界的必要条件](Lean/Slope.zh-CN.md)。** [`Patterns.Weighted.Slope.necessary`](Lean/Patterns/SlopeExceptions.lean) 给出 $j\le P$，且 $(P,K)$ 须排除 $(5,4),(5,5),(6,4),(6,5),(7,4),(7,6)$。否则[一个固定中心](Lean/Patterns/SlopeExceptions.lean)在所有充分大权重处都失效，得分至多为 $j$。六组例外有[宽度 $10^{-12}$ 的代数交点区间](Lean/Slope.zh-CN.md#six)，给出全局上界。[充分性和完整最终公式](two-run/critical-function/03-last.md)仍用解析归约和整数证书。
+
+**[精确斜率与渐近线](Lean/Slope.zh-CN.md#rate)。** 令 $R=4/((j+2)P^2)$。对任意 $0\le x\le y$，[`Patterns.Weighted.Slope.optimal`](Lean/Patterns/SlopeOptimal.lean) 给出最优上界 $D(x)-D(y)\le R(y-x)$，且 $D(z)+Rz$ [非减趋于](Lean/Patterns/SlopeAsymptote.lean) $Q_j+(j-1)(j+3)/(3(j+2))$。[`Patterns.Weighted.Slope.classify`](Lean/Patterns/SlopeParallel.lean) 因而能判定所有始终有支撑、间隙为 $a-bz$ 且 $b\ge R$ 的中心是否唯一一次穿过参照。
+
 **[任意权重下的全部最优串长](Lean/IntegerSearch.zh-CN.md)。** 对 $z\ge0$、$K\le k\le J$ 且 $j\le J$，Lean 证明[有限选点](Lean/Patterns/IntegerSearchMinimum.lean)同时给出下确界并保留所有有限取等中心，包括一阶根右侧。设 $\Gamma_J$ 为受限下确界。若 $\Gamma_J<D$ 则必在有限串达到。任一最终恒等于 $D$ 的列都在 $(k+1)p-1$ 处[严格失效](Lean/Patterns/LastShiftWitness.lean)。每列只需比较初始有限段和[次数至多 $4(k+d)-2$ 的多项式](Lean/Patterns/IntegerSearchDegree.lean)每个实根给出的两个整数。$\Gamma_J$ 在每个给定权重处是[次数至多 $J+1$ 的有理系数多项式之比](Lean/Patterns/IntegerSearchField.lean)。推广至全体得分的[充要条件和充分估计](Lean/Patterns/IntegerSearchAll.lean)另列。[独立程序](two-run/score_band.py)还找出最早违例。$P=1,K=4,J=8,z=120$ 时，首个违例在方向 III、串长 9，最小值在方向 IV、串长 12。
 
 **全得分有效集上的接触。** [`Patterns.Weighted.Ray.finite_pairs`](Lean/Patterns/RayContacts.lean) 证明，在全轴上，有效权重与得分不超过 $J$ 的取等中心组成的二元组只有有限多个。一列两两不同的有效取等权重上，任取相应中心，其得分都趋于无穷，无需假设权重收敛。[`Patterns.Weighted.Ray.global_test`](Lean/Patterns/RayDetect.lean) 给出全得分有效性可用固定串长表和一阶符号判定的充要条件，包括[无穷远处所需的条件](Lean/Ray.zh-CN.md#scores)。
