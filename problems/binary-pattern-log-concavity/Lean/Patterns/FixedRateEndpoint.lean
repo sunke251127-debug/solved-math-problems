@@ -52,7 +52,7 @@ theorem endpoint (hp : 2 ≤ P) : 4/(P:ℝ)^2 ≤ cap P := by
   apply le_of_tendsto hf
   filter_upwards [eventually_gt_atTop (0:ℝ)] with t ht
   have hr : 1 < a t := lt_add_of_pos_right _ (by positivity)
-  rw [← shape_eq hp hr]
+  rw [Pi.div_apply,← shape_eq hp hr]
   exact shape_le hp hr
 
 theorem short_lt (hp : 2 ≤ P) (hc : P ≤ c.p) (he : normalized c < 4/(c.p:ℝ)^2) :

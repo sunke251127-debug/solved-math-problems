@@ -62,6 +62,7 @@ theorem large_choose (hT : 22 ≤ T) (he : 4 ≤ e) :
     have h : 100 ≤ (22+4).choose 5 := by rw [← bin_eq]; decide
     have hu := h.trans (Nat.choose_le_choose 5 (by omega : 22+4 ≤ T+4))
     rw [show T+1+4=T+4+1 by omega,Nat.choose_succ_succ' (T+4) 5]
+    change 100*T ≤ (T+4).choose (5+1) at ih
     omega
 
 theorem hundred {b : ℕ} (hT : 22 ≤ T) (he : 4 ≤ e) (hb : b ≤ T) :

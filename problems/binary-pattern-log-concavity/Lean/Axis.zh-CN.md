@@ -84,6 +84,25 @@ $$
 
 反向只需有一个这样的 $J$。在 $u$ 紧左侧和 $v$ 到 $d$ 之间各取一次失效，与两个**不限得分**的通过点合在一起即违反四点判据，见 [`Patterns.Weighted.AxisBand.criterion`](Patterns/AxisBandUniversal.lean)。要完成双区间猜想，还需排除这种构型。两个权重仅在当前得分范围内通过不足以推出原问题的反例。
 
+<a name="slope"></a>
+
+### 前两处接触的导数次序
+
+记 $T_c(z)=-zG_c'(z)$，$S(z)=-z\,dO_j(z/P^2)/dz$。在恢复点 $u$，所选中心与参照相等，在紧左侧更低。离开点 $v$ 的同一比较在右侧成立。只要一条光滑分支在接触点等于参照，就可用它做比较，得到以下[单侧约束](Patterns/AxisBandContact.lean)。换支处两行都适用。
+
+| 生效分支 | $u$ 处恢复 | $v$ 处离开 |
+|---|---|---|
+| 常数支 | $T_i(u)\le0$ | $T_m(v)\ge0$ |
+| 奇数支 | $T_i(u)\le S(u)$ | $T_m(v)\ge S(v)$ |
+
+**下降速率为什么递增？** 令 $j=2r+1$，$x=z/P^2>0$，$y=1/x$，$A_r(y)=y^r C_{2r+1}(1/y)$。[相邻项比值](Patterns/AxisBandFactor.lean)满足 $F_0=2+y$ 和 $F_{r+1}=2+y-1/F_r$。各项为正且递增，导数非增。因此 $L_r=A_r'/A_r$ 为非负非增函数之和。对[倒数变量下的损失](Patterns/AxisBandResponse.lean)求导得到
+$$
+ S(z)=Q_j(j+1)\frac{x+2L_r(y)}{A_r(y)^2}.
+$$
+随 $z$ 增大，分子严格增大，分母非增，得到 [`Patterns.Weighted.AxisBand.drop_strict`](Patterns/AxisBandOdd.lean)。由 $yL_r(y)\le r$ 还有 $S\le j(Q_j-O_j)$。常数支生效时必有 $S\le j(Q_j-Q_K)<1/4$，见 [`Patterns.Weighted.AxisBand.switch_bound`](Patterns/AxisBandSwitch.lean)。
+
+若 $u\le v$，便有 $T_i(u)\le T_m(v)$。若 $u<v$ 且 $T_i(u)>0$，则恢复时奇数支已严格生效，此后两中心的斜率不等式严格成立。[`Patterns.Weighted.AxisBand.necessary`](Patterns/AxisBandOrder.lean) 同时保留两处固定的全局有效权重和这些限制。还须对实际串计数排除这种次序。
+
 <a name="reduction"></a>
 
 ## 双区间的条件归约

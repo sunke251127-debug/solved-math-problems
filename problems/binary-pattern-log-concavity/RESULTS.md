@@ -43,6 +43,8 @@ $$
 
 **[只截得分，保留所有模式长度和串长](Lean/Axis.zh-CN.md#band)。** 任意正整数 $P,K$ 下，若有第三段，则存在两个固定的全局有效权重 $b,d$，对每个足够大的 $J$ 都有 $u\le b\le v<w\le d$。在 $K\le k\le J$ 内，$u,w$ 从左恢复，$v$ 向右失效。每处都能选择一个在该点及紧邻失效侧最小化整段得分的有限中心，见 [`Patterns.Weighted.AxisBand.minimizing`](Lean/Patterns/AxisBandEdge.lean)。[`Patterns.Weighted.AxisBand.persist`](Lean/Patterns/AxisBandTriple.lean) 给出上述必要条件。[`Patterns.Weighted.AxisBand.criterion`](Lean/Patterns/AxisBandUniversal.lean) 表明只要有一个这样的 $J\ge j$ 就足以推翻区间数上界。这一等价式仍需配合排除三处接触的论证。
 
+**[恢复与离开的斜率次序](Lean/Axis.zh-CN.md#slope)。** 记奇数支对数权重的下降速率为 $S=-z\,dO_j(z/P^2)/dz$。对任意正整数 $P,K$ 和 $z>0$，[`Patterns.Weighted.AxisBand.drop_strict`](Lean/Patterns/AxisBandOdd.lean) 给出 $S$ 严格递增，[`Patterns.Weighted.AxisBand.active`](Lean/Patterns/AxisBandSwitch.lean) 给出 $S\ge1/4$ 时奇数支严格生效。上述三处接触的前两处必须有 $-uG_i'(u)\le-vG_m'(v)$，见 [`Patterns.Weighted.AxisBand.necessary`](Lean/Patterns/AxisBandOrder.lean)。允许换支及单点。这是必要条件。
+
 <a name="return-test"></a>
 
 #### 恢复点与有限检验

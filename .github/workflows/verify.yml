@@ -64,6 +64,9 @@ jobs:
           (( ${#modules[@]} > 0 ))
           lake exe cache get "${modules[@]}"
 
+      - name: Check the derivative and switch of the odd reference branch
+        run: lake build Patterns.AxisBandSwitch
+
       - name: Check the integer bounds, permanent failures and exact switches
         run: |
           lake build Patterns.RecoveryExclusion Patterns.RecoveryCeiling \

@@ -37,7 +37,7 @@ theorem cap_two : cap 2 = 4 := by
   rw [add_zero,one_pow,div_one] at hh
   apply le_of_tendsto hh
   filter_upwards [eventually_gt_atTop (1:ℝ)] with r hr
-  rw [← two_shape hr]
+  rw [Pi.div_apply,← two_shape hr]
   exact shape_le hp hr
 
 theorem above_half (hp : 2 ≤ P) (hl : P ≤ 3) : 1/2 < cap P := by

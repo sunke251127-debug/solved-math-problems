@@ -84,6 +84,25 @@ All three marked weights $u,v,w$ belong to $E_J$. Immediately to the left of $u,
 
 Conversely a single such $J$ suffices. Pick a failure just before $u$ and one between $v$ and $d$. Together with the two **unrestricted** successes they violate the four-point criterion. See [`Patterns.Weighted.AxisBand.criterion`](Patterns/AxisBandUniversal.lean). The remaining step for the conjecture is to exclude these configurations. Two successes of the band alone do not imply the unrestricted conclusion.
 
+<a name="slope"></a>
+
+### Derivative order at the first two marks
+
+Write $T_c(z)=-zG_c'(z)$ and $S(z)=-z\,dO_j(z/P^2)/dz$. At a return $u$ the minimizing gap agrees with the reference and is smaller just to the left. At a departure $v$ the same comparison holds on the right. Test each smooth branch equal to the minimum at the mark. This gives the following [one-sided inequalities](Patterns/AxisBandContact.lean), including both rows at a tie.
+
+| Active branch | Return at $u$ | Departure at $v$ |
+|---|---|---|
+| Constant | $T_i(u)\le0$ | $T_m(v)\ge0$ |
+| Odd | $T_i(u)\le S(u)$ | $T_m(v)\ge S(v)$ |
+
+**Why the drop increases.** Write $j=2r+1$, $x=z/P^2>0$, $y=1/x$ and $A_r(y)=y^r C_{2r+1}(1/y)$. The [consecutive ratios](Patterns/AxisBandFactor.lean) satisfy $F_0=2+y$ and $F_{r+1}=2+y-1/F_r$. Each is positive and increasing with decreasing derivative. Thus $L_r=A_r'/A_r$ is a sum of nonnegative decreasing functions. Differentiating the [reversed loss](Patterns/AxisBandResponse.lean) gives
+$$
+ S(z)=Q_j(j+1)\frac{x+2L_r(y)}{A_r(y)^2}.
+$$
+As $z$ grows, the numerator strictly increases and the denominator does not increase. This proves [`Patterns.Weighted.AxisBand.drop_strict`](Patterns/AxisBandOdd.lean). The bound $yL_r(y)\le r$ also gives $S\le j(Q_j-O_j)$. The constant branch can be active only when $S\le j(Q_j-Q_K)<1/4$, by [`Patterns.Weighted.AxisBand.switch_bound`](Patterns/AxisBandSwitch.lean).
+
+For $u\le v$ we obtain $T_i(u)\le T_m(v)$. If $u<v$ and $T_i(u)>0$, the odd branch must already be strictly active at the return. The inequality is then strict. [`Patterns.Weighted.AxisBand.necessary`](Patterns/AxisBandOrder.lean) retains these restrictions with the two fixed successes. It remains to rule out the ordered drops for the actual word counts.
+
 <a name="reduction"></a>
 
 ## The conditional interval reduction

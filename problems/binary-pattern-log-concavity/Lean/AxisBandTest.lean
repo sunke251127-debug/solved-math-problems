@@ -23,3 +23,14 @@ example (hp : 1 ≤ P) (hk : 1 ≤ K) (ht : t ∈ valid P K) (hd : d ∈ valid P
     (hi : Edge P K J .left t i) (hm : Edge P K J .right t m)
     (hl : Edge P K J .left w l) : ¬AtMostTwo (valid P K) :=
   AxisBand.singleton hp hk ht hd htw hwd hi hm hl
+
+example {u v : ℝ} (hp : 1 ≤ P) (hk : 1 ≤ K)
+    (hi : Edge P K J .left u i) (hm : Edge P K J .right v m) (huv : u ≤ v) :
+    fall i.gap u ≤ fall m.gap v :=
+  hi.ordered hm hp hk huv
+
+example (hp : 1 ≤ P) (ht : 0 < t)
+    (hi : Edge P K J .left t i) (hm : Edge P K J .right t m)
+    (he : scale 1 K = oddBranch P (Patterns.firstOddAtLeast K) t) :
+    fall i.gap t ≤ 0 ∧ 0 < fall m.gap t :=
+  ⟨hi.left_flat ht he.le,(drop_pos hp ht _).trans_le (hm.right_odd hp ht he.ge)⟩
