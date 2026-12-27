@@ -6,13 +6,14 @@ import OuterEstimate
 import WeightedRare
 import RootGain
 import Offset
+import AllJoint
 import BareWidth
 import CoreCycles
 import FirstFailure
-import LineStats
-import MinimumPath
+import Pair17
 import ShapeNumber
 import SharpFibre
+import SplitSmall
 import TightWidth
 
 #print axioms Hex.Bipartite.forcing_iff
@@ -794,3 +795,48 @@ import TightWidth
 #print axioms Hex.Honey.Branch.H_Y
 #print axioms Hex.Honey.Branch.Y_three
 #print axioms Hex.Honey.Branch.Comparison.combine
+#print axioms Hex.reverse_only
+#print axioms Hex.reverse_pins
+#print axioms Hex.Honey.World.movable_global
+#print axioms Hex.Honey.World.exact_frequency
+#print axioms Hex.Honey.World.on_set
+#print axioms Hex.Honey.World.move_union
+#print axioms Hex.Honey.World.move_erase
+#print axioms Hex.Honey.World.move_join
+#print axioms Hex.Honey.World.moves_count
+#print axioms Hex.Honey.World.Key.reverse_row
+#print axioms Hex.Honey.World.Key.move_pins
+#print axioms Hex.Honey.World.Key.move_size
+#print axioms Hex.Honey.World.stitch_price
+#print axioms Hex.Honey.World.same_input
+#print axioms Hex.Honey.World.payout_step
+#print axioms Hex.Honey.World.step_path
+#print axioms Hex.Honey.World.rates
+#print axioms Hex.Honey.World.tail_value
+#print axioms Hex.Honey.World.path_frequency
+#print axioms Hex.Honey.World.frequency_sum
+#print axioms Hex.Honey.Charge.same_flag
+#print axioms Hex.Honey.Charge.same_bill
+#print axioms Hex.Honey.Charge.Menu.bills
+#print axioms Hex.Honey.Charge.Menu.use_bills
+#print axioms Hex.Honey.Charge.hub_rates
+#print axioms Hex.Honey.Charge.six_rates
+#print axioms Hex.Honey.insert_total
+#print axioms Hex.Honey.bill_sum
+#print axioms Hex.Honey.match_mass
+#print axioms Hex.Honey.joint_frequencies
+#print axioms Hex.Honey.joint_same
+#print axioms Hex.Honey.joint_law
+#print axioms Hex.Honey.joint_bins_iff
+#print axioms Hex.Honey.joint_interval
+#print axioms Hex.Honey.price_unique
+#print axioms Hex.Honey.bins_sum
+#print axioms Hex.Honey.cost_sum_of
+#print axioms Hex.Honey.Grow.Report.moments
+#print axioms Hex.Honey.Grow.split9_example
+#print axioms Hex.Honey.Grow.split10_example
+#print axioms Hex.Honey.Grow.split12_example
+#print axioms Hex.Honey.Grow.split17A_example
+#print axioms Hex.Honey.Grow.split17B_example
+#print axioms Hex.Honey.Grow.different_small
+#print axioms Hex.Honey.Grow.pair17

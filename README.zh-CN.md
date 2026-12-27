@@ -18,7 +18,7 @@ $$
 
 完整的 Lean 分类确定了[五阶的 232 类](problems/hexagonal-forcing/formal/Complete5.lean)与[七阶的 167 类](problems/hexagonal-forcing/formal/Complete7.lean)。用前两项辨识强迫谱[首次在六阶失效](problems/hexagonal-forcing/formal/FirstFailure.lean)。[一般计数下界](problems/hexagonal-forcing/formal/ShapeNumber.lean)推出 $k=26$ 的 224 格最优图至少有 **1,029,193,452** 类。 [直排谱在每个允许的规模都可实现](problems/hexagonal-forcing/formal/AllLengths.lean)。$k=46$ 时已证明[至少 1,693,052,928 类最优图有同一张完整强迫谱](problems/hexagonal-forcing/formal/Equispectral.lean)。
 
-$n>0$ 时，Lean 已给出 [$J(4n+3)$ 的精确值](problems/hexagonal-forcing/formal/JointRegular.lean)和[联合取等的路径判据](problems/hexagonal-forcing/formal/MinimumPath.lean)。51 阶有至少 **4,353,556,544** 类同谱图同时达到两项最小值。
+$n>0$ 时，Lean 已给出 [$J(4n+3)$ 的精确值](problems/hexagonal-forcing/formal/JointRegular.lean)和[联合取等的路径判据](problems/hexagonal-forcing/formal/MinimumPath.lean)。51 阶有至少 **4,353,556,544** 类同谱图同时达到两项最小值。这一余类的[全部联合最优图同谱](problems/hexagonal-forcing/formal/AllJoint.lean)已由 Lean 验证。[两阶矩分类](problems/hexagonal-forcing/notes/25-联合最优谱的两阶矩分类.md)使用独立的计算机辅助证明覆盖所有余类。
 
 [结论与反例](problems/hexagonal-forcing/RESULTS.md) · [论文 PDF](problems/hexagonal-forcing/output/pdf/六角系统中最大独立集强迫数的精确极值.pdf) · [Lean 主定理](problems/hexagonal-forcing/formal/Direct.lean) · [GitHub 验证](https://github.com/sunke251127-debug/solved-math-problems/actions/workflows/hexagonal-forcing.yml)
 

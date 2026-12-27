@@ -61,7 +61,7 @@ def nodes(P, order, up, down, start=None, choose_order=None):
     records.reverse()
     return p, records
 
-def tables(T, matching=None):
+def tables(T, matching=None, pack=digit_list):
     P = Poset(T)
     pm, names = matching or P.mate, P.block
     assert all(names[x]==names[y] for x,y in pm.items())
@@ -116,7 +116,7 @@ def tables(T, matching=None):
         a=arrows.index((block[i],block[t]))
         refs.append(a);avail[a]=j
     out={}
-    def add(key,values):out[key]=digit_list(list(values),False)
+    def add(key,values):out[key]=pack(list(values),False)
     def cols(keys,values):
         for label,v in zip(keys.split(),zip(*values)):add(label,v)
     def coord(label,S):cols(label+'X '+label+'Y',list(S))
@@ -189,8 +189,8 @@ def nextStep (i j : Fin {m}) : Fin {d} :=
   pick {d-1} {F['hop']} ({m}*i.val+j.val)
 """
 
-def instance(label,T,choose_order=None):
-    sizes,F,view = tables(T)
+def instance(label,T,choose_order=None,pack=digit_list):
+    sizes,F,view = tables(T,pack=pack)
     h,n,m,d,width = sizes
     p,rs = nodes(*view,choose_order=choose_order)
     name = 'C'+label
