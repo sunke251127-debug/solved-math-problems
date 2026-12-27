@@ -8,9 +8,9 @@ import RootGain
 import Offset
 import BareWidth
 import CoreCycles
-import Equispectral
 import FirstFailure
 import LineStats
+import MinimumPath
 import ShapeNumber
 import SharpFibre
 import TightWidth
@@ -715,3 +715,82 @@ import TightWidth
 #print axioms Hex.Honey.Charge.family_lower
 #print axioms Hex.Honey.Charge.exponential
 #print axioms Hex.Honey.Charge.billion_twins
+#print axioms Hex.Honey.domino_rows
+#print axioms Hex.Honey.Sector.sight_perfect
+#print axioms Hex.Honey.Sector.sight_constant
+#print axioms Hex.Honey.Sector.truncated_flat
+#print axioms Hex.Honey.J_regular
+#print axioms Hex.Honey.J_next
+#print axioms Hex.Honey.J_values
+#print axioms Hex.Honey.same_joint
+#print axioms Hex.Honey.joint_billion
+#print axioms Hex.Honey.joint_path
+#print axioms Hex.Honey.World.smooth_extend
+#print axioms Hex.Honey.World.read_clip
+#print axioms Hex.Honey.World.rows_iff
+#print axioms Hex.Honey.World.pay_price
+#print axioms Hex.Honey.World.pay_observe
+#print axioms Hex.Honey.World.free_lower
+#print axioms Hex.Honey.World.clip_lower
+#print axioms Hex.Honey.World.shared_lower
+#print axioms Hex.Honey.World.clipped_optimal
+#print axioms Hex.Honey.World.six_optimal
+#print axioms Hex.Honey.World.region_key
+#print axioms Hex.Honey.World.Key.eligible
+#print axioms Hex.Honey.World.global_form
+#print axioms Hex.Honey.World.global_mass
+#print axioms Hex.Honey.World.Key.row_full
+#print axioms Hex.Honey.World.six_rows
+#print axioms Hex.Honey.World.hub_rows
+#print axioms Hex.Honey.World.regular_optimum
+#print axioms Hex.Honey.World.Alternates.opposite
+#print axioms Hex.Honey.World.regular
+#print axioms Hex.Honey.World.all_linked
+#print axioms Hex.Honey.World.keep_linked
+#print axioms Hex.Honey.World.Alternates.six_degree
+#print axioms Hex.Honey.World.Alternates.pick_leaf
+#print axioms Hex.Honey.World.peel_from
+#print axioms Hex.Honey.World.Peel.subtree
+#print axioms Hex.Honey.World.two_cuts
+#print axioms Hex.Honey.World.split_rows
+#print axioms Hex.Honey.World.leaf_sum
+#print axioms Hex.Honey.World.reply_ends
+#print axioms Hex.Honey.World.large_test
+#print axioms Hex.Honey.World.SmallRows.test
+#print axioms Hex.Honey.World.endpoint
+#print axioms Hex.Honey.World.branch_compare
+#print axioms Hex.Honey.World.hub_reply
+#print axioms Hex.Honey.World.collect_compare
+#print axioms Hex.Honey.World.peel_amount
+#print axioms Hex.Honey.World.minimal_degree
+#print axioms Hex.Honey.World.amount_step
+#print axioms Hex.Honey.World.last_area
+#print axioms Hex.Honey.World.tree_bound
+#print axioms Hex.Honey.World.mass_regular
+#print axioms Hex.Honey.World.six_cells_iff
+#print axioms Hex.Honey.World.four_cells
+#print axioms Hex.Honey.World.minimum_cells
+#print axioms Hex.Honey.World.trace_line
+#print axioms Hex.Honey.World.path_iff
+#print axioms Hex.Honey.World.joint_regular
+#print axioms Hex.Honey.Charge.Menu.flag
+#print axioms Hex.Honey.Charge.verify
+#print axioms Hex.Honey.Charge.Menu.size
+#print axioms Hex.Honey.Charge.Menu.off
+#print axioms Hex.Honey.Charge.Verified.six
+#print axioms Hex.Honey.Charge.Verified.hub
+#print axioms Hex.Honey.Charge.Menu2A.checked
+#print axioms Hex.Honey.Charge.Menu3A.checked
+#print axioms Hex.Honey.Charge.Menu3B.checked
+#print axioms Hex.Honey.Charge.Menu3C.checked
+#print axioms Hex.Honey.Charge.Menu3D.checked
+#print axioms Hex.Honey.Branch.step_decomp
+#print axioms Hex.Honey.Branch.E_square
+#print axioms Hex.Honey.Branch.expand
+#print axioms Hex.Honey.Branch.Y_expand
+#print axioms Hex.Honey.Branch.X_expand
+#print axioms Hex.Honey.Branch.total
+#print axioms Hex.Honey.Branch.Beats.cross
+#print axioms Hex.Honey.Branch.H_Y
+#print axioms Hex.Honey.Branch.Y_three
+#print axioms Hex.Honey.Branch.Comparison.combine

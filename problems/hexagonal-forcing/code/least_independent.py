@@ -7,7 +7,9 @@ from lattice import ROOT,dec,near,walk
 from itertools import combinations,product
 from functools import lru_cache
 from collections import Counter,defaultdict
-import json,gzip
+import argparse,json,gzip
+
+scale_unit=352
 
 def placements(S):
     for v in sorted(S):
@@ -83,14 +85,19 @@ def model(l,h):
     # by 352.  Its row sums are 25*352 and 6*352.
     a,b=1,1
     for _ in range(h):
-        a,b=((352*25-464*19)*a+19*(400*a+64*b),
-             (352*25-464*19)*b+19*(96*a+16*b))
+        if scale_unit==32:
+            # Compute (D-16I) from D itself. The denominator 32 is
+            # applied independently on the rows in reg and special.
+            a,b=400*a+64*b-16*a,96*a+16*b-16*b
+        else:
+            a,b=((352*25-464*19)*a+19*(400*a+64*b),
+                 (352*25-464*19)*b+19*(96*a+16*b))
     if l==-1:return 16*a-64*b,-96*a+400*b
     for _ in range(l):a,b=400*a+64*b,96*a+16*b
     return a,b
 
 def factor(t,v):
-    a,b=(25,6) if t else (1,1)
+    a,b=((14,3) if scale_unit==32 else (25,6)) if t else (1,1)
     return (48*a+8*b,8*a) if v else (a,b)
 
 def evaluate(table,legs,outside=None):
@@ -119,7 +126,7 @@ def reg(q,d,Z,W,table,info):
             a,b=model(Z.bit_count()//2,k)
             if W&r:a,b=48*a+8*b,8*a
             a<<=d;b<<=d
-            x*=352**k;y*=352**k
+            x*=scale_unit**k;y*=scale_unit**k
             assert x>=a and x+y>=a+b
             info['checks']+=1
             if x==a and y==b:
@@ -162,7 +169,7 @@ def special(q,D,d,Z,N,W,table,info):
         power=sum(v[1] for v in opts)
         m=(Z.bit_count()+2*N.bit_count()-D)//2+2*surplus
         a,b=model(m,power)
-        scale=(256 if m<0 else 1)*352**power
+        scale=(256 if m<0 else 1)*scale_unit**power
         assert cost*scale>(56*a+8*b)*2**(d+surplus)
         info['checks']+=1
 
@@ -219,4 +226,11 @@ def audit():
     assert grand==753240
     print('Full numerical local inequalities checked twice.',pairings,'original graphs.',flush=True)
 
-if __name__=='__main__':audit()
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--integral',action='store_true',
+                        help='Use the integral basis in note 23')
+    if parser.parse_args().integral:
+        scale_unit=32
+        print('Integral basis via D-16I, scaled by 32')
+    audit()
