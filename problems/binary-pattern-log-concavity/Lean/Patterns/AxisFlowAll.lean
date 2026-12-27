@@ -1,7 +1,6 @@
-import Patterns.AxisFlowActualCap
 import Patterns.AxisFlowPositive
 import Patterns.AxisFlowRegularFloor
 import Patterns.AxisFlowShort
-import Patterns.AxisFlowTight
+import Patterns.AxisFlowTightMean
 
 /-! Weight derivatives of finite rows by shortening a marked occurrence. -/

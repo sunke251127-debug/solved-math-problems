@@ -221,3 +221,12 @@ example (hc : c.fits 55 278) (hl : LongWord c) (hz : 0 ≤ z)
 example (hz : 0 ≤ z) (he : 0 ≤ firstCoeff 55 571 z) :
     firstCoeff 55 571 z ≤ firstCoeff 55 577 z :=
   coeff_rise (by decide) hz (by decide) (by decide) he (by decide)
+
+example {Z : ℝ} (m : Model Z) (hb : m.boundary = 0) :
+    baseline m 278 - baseline m 279 = premium m 279 :=
+  baseline_drop m hb (by decide : (278+1)%2=1)
+
+example (h : Tight 55 278 z c) (ha : 0 < firstCoeff 55 279 z) (hl : LongWord c) :
+    ∃ hz : 0 ≤ z,
+      ¬EnoughMean (c.atWeight z hz).model c.p (usable c) (slotsAt c) (orderAt c) :=
+  h.misses_mean (by decide) (by decide) ha.le hl

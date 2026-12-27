@@ -391,6 +391,21 @@ $$
 $$
 这里已有 $p=P$。当 $j\ge50$ 且 $j\ge10(p+2)$ 时，对每个 $z\ge0$，任一更大的奇指标都能[保留非负性与下界](Patterns/AxisFlowProfileRise.lean)。证明先在[有理递推](Patterns/AxisFlowProfileFloor.lean)的下分支得到 $j\,\mathrm{lower}_j\ge11/10$，再[比较相邻指标的两侧差分](Patterns/AxisFlowProfileContract.lean)。一次项控制极限展开，仍须证明有限长度的比较。
 
+<a name="mean-test"></a>
+
+## 归结到一个条件均值比较
+
+考虑 $P\ge1$, $K\ge278$ 且一次项为正的[受限接触](#tight)。取长串 $p\ge55$, $N\ge(3r+4)p$。记 $F_i^s$ 为零偏移、实际首边、二项式阶数 $s$ 的计数，取 $H_i^s=(s+1)F_i^{s+1}/F_i^s$。记 $A_i$ 为未按长度倾斜时的总质量，$C_i$ 为对应的平均耗时。[`Patterns.Weighted.AxisFlow.Tight.misses_mean`](Patterns/AxisFlowTightMean.lean) 表明长串接触要求
+$$
+ N(H_{r-1}^{s-1}-H_{r+1}^s)\le (C_{r+1}-C_{r-1}+1)(N-3ps/2).
+$$
+因此只要证明**严格反向不等式**就能排除这种情形。归约分四步。
+
+1. 首边为零时，$\mu_i=2C_i-ip$ 是单格数的均值。对奇数 $r$，在原缩放权重处取 $T_r=\mu_r E_r/(1+E_r)$。[单格计数的卡西尼恒等式](Patterns/AxisFlowPremium.lean)给出 $T_r=2C_r-C_{r-1}-C_{r+1}$。[一次项](Patterns/AxisFlowCorrection.lean)恰为 $C_{r+1}-C_{r-1}+1-(r+1)T_r$。
+2. 实际首边可能改变两端的均值。因为首边为正时必有 $s\le r$，[分离首边贡献](Patterns/AxisFlowEdgeCorrection.lean)后仍得到实际首边下的 $sT_r\le C_{r+1}-C_{r-1}+1$。
+3. [低参照值检验](Patterns/AxisFlowMeanTest.lean)与[指标界](#actual-cap)给出无标记模型的 $\mu_r\le8p/5$。缩放权重超过 $10^{28}$ 时使用密度比较，低于此值时用[幂估计](Patterns/AxisFlowRootPower.lean)。
+4. 在 $u=p(1-\delta)$ 处，无标记模型的[比较质量](Patterns/AxisFlowTangent.lean)至少为 $(1-\delta\mu_r)A_r$。[位移代价中的二次项](Patterns/AxisFlowQuadraticDebit.lean)给出因子 $N-3ps/2$。最后[恢复相邻两阶](Patterns/AxisFlowMeanRows.lean)，得到所述[必要不等式](Patterns/AxisFlowMeanContact.lean)。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

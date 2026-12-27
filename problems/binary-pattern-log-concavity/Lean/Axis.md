@@ -391,6 +391,21 @@ $$
 $$
 In fact $p=P$ here. For $j\ge50$ and $j\ge10(p+2)$, [propagation of the sign and the lower bound](Patterns/AxisFlowProfileRise.lean) holds at every later odd index for every $z\ge0$. The proof bounds the lower branch of the [rational recurrence](Patterns/AxisFlowProfileFloor.lean) by $j\,\mathrm{lower}_j\ge11/10$, then [compares the two adjacent differences](Patterns/AxisFlowProfileContract.lean) at consecutive indices. The correction controls the limiting expansion. A finite-length comparison is still required.
 
+<a name="mean-test"></a>
+
+## A single comparison of conditional means
+
+At a [restricted contact](#tight) for $P\ge1$, $K\ge278$, with positive first correction, take a long word with $p\ge55$, $N\ge(3r+4)p$. Let $F_i^s$ denote the count at zero offset, with the actual boundary and binomial order $s$. Put $H_i^s=(s+1)F_i^{s+1}/F_i^s$. Let $A_i$ be the total mass at full reserve and $C_i$ the corresponding mean consumption. [`Patterns.Weighted.AxisFlow.Tight.misses_mean`](Patterns/AxisFlowTightMean.lean) shows that a long contact requires
+$$
+ N(H_{r-1}^{s-1}-H_{r+1}^s)\le (C_{r+1}-C_{r-1}+1)(N-3ps/2).
+$$
+Thus a **strict reverse inequality** would exclude this case. The reduction to this inequality has four parts.
+
+1. With zero boundary, $\mu_i=2C_i-ip$ is the mean number of singles. For odd $r$, let $T_r=\mu_r E_r/(1+E_r)$ at the original scaled weight. [Cassini for the count of singles](Patterns/AxisFlowPremium.lean) gives $T_r=2C_r-C_{r-1}-C_{r+1}$. The [first correction](Patterns/AxisFlowCorrection.lean) is exactly $C_{r+1}-C_{r-1}+1-(r+1)T_r$.
+2. The actual boundary may change the two means. [Removing its contribution](Patterns/AxisFlowEdgeCorrection.lean) gives $sT_r\le C_{r+1}-C_{r-1}+1$ at the actual boundary since a positive boundary forces $s\le r$.
+3. The [low reference test](Patterns/AxisFlowMeanTest.lean) and the [index bound](#actual-cap) imply $\mu_r\le8p/5$ for the unmarked model. Above $10^{28}$ this uses the density comparison. Below that threshold, a [power estimate](Patterns/AxisFlowRootPower.lean) suffices.
+4. At $u=p(1-\delta)$ the [comparison mass](Patterns/AxisFlowTangent.lean) is at least $(1-\delta\mu_r)A_r$ in the unmarked model. The [quadratic term](Patterns/AxisFlowQuadraticDebit.lean) in the cost of this shift yields the factor $N-3ps/2$. [Restoring the two orders](Patterns/AxisFlowMeanRows.lean) then gives the claimed [necessary inequality](Patterns/AxisFlowMeanContact.lean).
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts
