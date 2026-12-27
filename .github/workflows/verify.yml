@@ -67,7 +67,8 @@ jobs:
       - name: Check the reference slopes and the pressure of the score distribution
         run: |
           lake build Patterns.AxisBandSwitch Patterns.AxisBandGrowth \
-            Patterns.AxisBandPrevious Patterns.AxisPressureProfile
+            Patterns.AxisBandPrevious Patterns.AxisPressureProfile \
+            Patterns.AxisPressureScaled Patterns.AxisPressureRadial
 
       - name: Check the integer bounds, permanent failures and exact switches
         run: |

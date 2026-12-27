@@ -12,7 +12,7 @@ $$
 
 因此权重不超过 $U$ 时，只需在长度 $16\le p+2<4\sqrt U$ 中寻找密度低谷。下文[前三步](#proof)对连续函数的结论已全部形式化。[从密度回到整数计数](#columns)还需高得分估计和特定情形下的严格改进。[长模式界](LongPattern.zh-CN.md)已有显式公式。全文中的 $x$ 是生成函数的半径，权重始终为原始的 $z$。
 
-[长度界](#proof) · [有限得分](#pressure) · [严格分离](#separation) · [全局最优](#columns) · [双区间](#side) · [复算](#check)
+[长度界](#proof) · [有限得分](#pressure) · [大权重](#share) · [严格分离](#separation) · [全局最优](#columns) · [双区间](#side) · [复算](#check)
 
 <a name="proof"></a>
 
@@ -71,6 +71,29 @@ $$
  D B(x)(r-s-1)\le r(B(y)-B(x)).
 $$
 除以串长[取极限](Patterns/AxisPressureSecant.lean)，再在 $y=x$ 处从右求导，得 $D x\mu'(x)\le\mu(x)^2$。这就是[密度检验](Patterns/AxisPressureProfile.lean)。非正目标由密度为正即得。$p=1$ 的密度严格大于一。
+
+<a name="share"></a>
+
+## 大权重下的必要斜率
+
+取任意 $p\ge\max(P,55)$ 与 $z\ge2000p^2$。记不小于 $K$ 的首个奇数为 $j$，$t=z/P^2$，奇数支的对数下降量为 $S=-tO_j'(t)$。由 [`Patterns.Weighted.AxisPressure.trial_bound`](Patterns/AxisPressureUpper.lean) 和 [`Patterns.Weighted.AxisPressure.large_drop`](Patterns/AxisPressureLarge.lean)，每个有效点都满足 $D<23/25$ 和 $S>1/4$。若 $S\le1/4$，则存在得分任意高的有限违例。
+
+**先固定单体比例。** [试探半径](Patterns/AxisPressureTrial.lean) $x_*=1-40/(3p)$ 满足 $x_*^p\ge1/4600000$。由[介值定理](Patterns/AxisPressureChoose.lean)，方程
+$$
+196zx^{p-2}(1-x)^2=15(1-x^p)^2
+$$
+存在解 $0<x\le x_*$，使 $e=7/8$ 精确成立。令 $a=1/(p(1-x))$、$d=1/p$、$q=x^p/(1-x^p)$，则 $a\le3/40$、$d\le1/55$、$q\le1/10000$。[缩放比较](Patterns/AxisPressureScaled.lean)给出
+$$
+\left(\frac{15a}{8}+\frac1{16}-\frac{7q}{8}\right)^2<
+\frac{23}{25}\left(\frac{15a(a-d)}8-\frac{7q(1+q)}8+\frac{105}{512}(1/2-a+q)^2\right).
+$$
+由此该点密度严格小于 $23/25$。
+
+**估计参照。** 若 $S\le1/4$，由[指数下界](Patterns/AxisPressureSeventh.lean)得 $(j+1)/\sqrt t>7$。再对[二步递推](Patterns/AxisPressureVelocity.lean)求导并利用共轭根幂次的符号，得到
+$$
+(1+4t)tE_j'(t)\ge ((j+1)\sqrt{1+4t}-1)E_j(t),\qquad E_j(t)=t^j/C_j(t)^2.
+$$
+此时 $t\ge2000$，故奇数支相对初值的损失[至多](Patterns/AxisPressureRadial.lean)为 $3/40$。参照的两支都严格大于 $23/25$，从而出现[严格低谷](Patterns/AxisPressureLarge.lean)，得到上述有限违例。仅凭有效点处的斜率还不能确定区间个数。
 
 <a name="separation"></a>
 

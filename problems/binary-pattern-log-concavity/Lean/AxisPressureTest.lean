@@ -30,3 +30,9 @@ example (hp : 2 ≤ p) (hx : x ∈ Ioo (0:ℝ) 1) (hz : 0 < z)
 example {Z : ℝ} (m : Model Z) (hp : 2 ≤ p) (hx : x ∈ Ioo (0:ℝ) 1) (hz : 0 < m.z) :
     Tendsto (AxisPressure.score m p x) atTop (𝓝 (1 / AxisPressure.speed p m.z x)) :=
   score_limit m hp hx.1 hx.2 hz
+
+example (hp : 55 ≤ p) (hz : 2000*(p:ℝ)^2 ≤ z) :
+    ∃ y ∈ Ioo (0:ℝ) 1, Density.profile p y z < 23/25 := trial_profile hp hz
+
+example (hp : 1 ≤ P) (hz : 2000*((max P 55:ℕ):ℝ)^2 ≤ z) (h : z ∈ valid P K) :
+    1/4 < AxisBand.drop P (firstOddAtLeast K) z := large_drop hp hz h

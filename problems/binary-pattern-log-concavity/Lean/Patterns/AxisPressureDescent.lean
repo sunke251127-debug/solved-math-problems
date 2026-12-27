@@ -27,7 +27,6 @@ theorem ratio_step {f : ℕ → ℝ} (h : Accepts K D f) (hk : K ≤ k+1)
   apply le_of_eq
   unfold forward
   field_simp
-  <;> ring
 
 theorem descend {F : ℕ → ℝ} (hd : 0 < D) (hst : s ≤ t) (htr : t < r)
     (h : ∀ i, s ≤ i → i < t → 0 < F i ∧

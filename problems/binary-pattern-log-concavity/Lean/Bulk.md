@@ -12,7 +12,7 @@ $$
 
 Up to weight $U$, only lengths $16\le p+2<4\sqrt U$ can give a density dip. Lean proves the [first three steps](#proof) for the continuous function in full. [Returning to integer counts](#columns) needs a high-score estimate and a strict improvement in a specified case. [The pattern cutoff](LongPattern.md) is now explicit. Here $x$ is the generating function radius and $z$ is the original weight.
 
-[Length bound](#proof) · [Finite scores](#pressure) · [Strict separation](#separation) · [Global optimum](#columns) · [Two intervals](#side) · [Reproduction](#check)
+[Length bound](#proof) · [Finite scores](#pressure) · [Large weights](#share) · [Strict separation](#separation) · [Global optimum](#columns) · [Two intervals](#side) · [Reproduction](#check)
 
 <a name="proof"></a>
 
@@ -71,6 +71,29 @@ $$
  D B(x)(r-s-1)\le r(B(y)-B(x)).
 $$
 Divide by length and [pass to the limit](Patterns/AxisPressureSecant.lean). Differentiate from the right at $y=x$ to obtain $D x\mu'(x)\le\mu(x)^2$. This is [the density test](Patterns/AxisPressureProfile.lean). Nonpositive targets follow from positivity. The profile at $p=1$ exceeds one.
+
+<a name="share"></a>
+
+## A necessary slope at large weights
+
+Take any $p\ge\max(P,55)$ and $z\ge2000p^2$. Write $j$ for the first odd score at least $K$, $t=z/P^2$ and $S=-tO_j'(t)$ for the odd branch's logarithmic drop. Every valid point has $D<23/25$ and $S>1/4$ by [`Patterns.Weighted.AxisPressure.trial_bound`](Patterns/AxisPressureUpper.lean) and [`Patterns.Weighted.AxisPressure.large_drop`](Patterns/AxisPressureLarge.lean). If $S\le1/4$, there are finite violations at arbitrarily high scores.
+
+**Choose the fraction first.** The [trial radius](Patterns/AxisPressureTrial.lean) $x_*=1-40/(3p)$ satisfies $x_*^p\ge1/4600000$. The equation
+$$
+196zx^{p-2}(1-x)^2=15(1-x^p)^2
+$$
+has a solution $0<x\le x_*$ by the [intermediate value theorem](Patterns/AxisPressureChoose.lean). It selects $e=7/8$ exactly. Put $a=1/(p(1-x))$, $d=1/p$ and $q=x^p/(1-x^p)$. Then $a\le3/40$, $d\le1/55$ and $q\le1/10000$. The [scaled comparison](Patterns/AxisPressureScaled.lean) gives
+$$
+\left(\frac{15a}{8}+\frac1{16}-\frac{7q}{8}\right)^2<
+\frac{23}{25}\left(\frac{15a(a-d)}8-\frac{7q(1+q)}8+\frac{105}{512}(1/2-a+q)^2\right).
+$$
+Thus this profile is strictly below $23/25$.
+
+**Bound the reference.** If $S\le1/4$, the [exponential lower bound](Patterns/AxisPressureSeventh.lean) forces $(j+1)/\sqrt t>7$. Differentiating the [two-step recurrence](Patterns/AxisPressureVelocity.lean) and using the sign of the conjugate power yields
+$$
+(1+4t)tE_j'(t)\ge ((j+1)\sqrt{1+4t}-1)E_j(t),\qquad E_j(t)=t^j/C_j(t)^2.
+$$
+Since $t\ge2000$, the loss in value on the odd branch is [at most](Patterns/AxisPressureRadial.lean) $3/40$. Both reference branches now exceed $23/25$. This gives a [strict dip](Patterns/AxisPressureLarge.lean) and hence the finite violations above. The slope at valid points by itself does not settle the number of intervals.
 
 <a name="separation"></a>
 

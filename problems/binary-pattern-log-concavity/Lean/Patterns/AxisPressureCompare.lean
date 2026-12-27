@@ -28,7 +28,7 @@ theorem solution_step (hp : 0 < p) (hx : 0 < x) (h : x < 1) (hz : 0 < z) (c : �
     have := sub_pos.mpr h
     unfold geom
     field_simp
-    <;> ring
+    ring
   rw [he,add_mul,one_mul]
 
 theorem Evolves.compare {F H G I : ℕ → ℝ} (hf : Evolves p z t F H)

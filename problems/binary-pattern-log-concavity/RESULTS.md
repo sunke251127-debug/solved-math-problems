@@ -181,6 +181,8 @@ Lean 稿用 [`Patterns.Weighted.FixedRate.limit`](Lean/Patterns/FixedRateScore.l
 
 **[用有限行证明密度上界](Lean/Bulk.zh-CN.md#pressure)。** 对所有正整数 $P,K$、$z>0$，成立必有 $D\le h_P(z)$，见 [`Patterns.Weighted.AxisPressure.valid_bound`](Lean/Patterns/AxisPressureWitness.lean)。若 $h_P(z)<D$，对每个给定的 $J$，方向 III 均有 $k>J$ 的有限违例。证明从字面计数的正系数递推得到最优得分比例的极限，再对两个半径的最优得分比较取导数。无需高得分近似。等号处能否有严格的有限违例还需要额外论证。
 
+**[大权重下的斜率检验](Lean/Bulk.zh-CN.md#share)。** 对 $P,K\ge1$ 和 $z\ge2000\max(P,55)^2$，若有效则 $D<23/25$ 且首个保留奇数支的对数下降量 $S>1/4$，见 [`Patterns.Weighted.AxisPressure.large_drop`](Lean/Patterns/AxisPressureLarge.lean)。构造精确的 $7/8$ 单体比例压低密度，另一侧用两步递推的导数抬高参照。若 $S\le1/4$，方向 III 有得分任意高的有限违例。此结论还不控制有限接触中心的导数。
+
 **[连续密度与全局最优](Lean/Bulk.zh-CN.md)。** 对 $p\ge1$、$z>0$、$0<x<1$，[`Patterns.Weighted.LocalAxis.weight_bound`](Lean/Patterns/LocalProfile.lean)和[短模式界](Lean/Patterns/DensityLength.lean)证明 $H_p(x,z)\le1$ 只可能发生于 $16\le p+2<4\sqrt z$。截在 1 的下确界[在紧集上取到](Lean/Patterns/LocalFloor.lean)，且[连续](Lean/Patterns/LocalTube.lean)。[`Patterns.Weighted.LocalAxis.Rectangles.uniform_minimum`](Lean/Patterns/LocalMinimum.lean)在[有限列条件](Lean/Bulk.zh-CN.md#columns)下给出有界权重区间上的矩形归约，并保留全部最优中心。[长模式条件已消去](Lean/Patterns/LongPatternApplications.lean)。[高得分尾界与低密度处的严格改进](two-run/envelope-effective.md)可由解析证明提供。在一阶许可范围的紧子集上，[全局值也可归约到有限个串长和参照](Lean/Patterns/LongPatternFull.lean)。
 
 **[首次接触的权重](Lean/Barrier.zh-CN.md)。** 每个 $p\ge14$ 有唯一的 $Z_p$。在该点，$1$ 是真正取到的最小值。权重更大时密度有严格低于 $1$ 的点。[指数下界](Lean/Patterns/BulkBarrier.lean)给出 $Z_p>72p^2\exp(70/p+800/p^2)>10^6$。在 $p=55$ 时，[有理数检验](Lean/Patterns/BulkWitness.lean)给出 $Z_{55}<1187190.20276$。当 $p\ge300000$ 时有 $Z_p<73p^2$。

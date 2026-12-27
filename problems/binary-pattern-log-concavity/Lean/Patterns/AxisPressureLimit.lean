@@ -21,7 +21,7 @@ theorem log_count :
 
 theorem log_sandwich {f : ℕ → ℝ} {a b : ℝ} (ha : 0 < a)
     (hf : ∀ n, 1 ≤ n → 0 < f n)
-    (h : ∀ n, 1 ≤ n → a ≤ ((n:ℝ)+1) * f n ∧ f n ≤ b) :
+    (h : ∀ n : ℕ, 1 ≤ n → a ≤ ((n:ℝ)+1) * f n ∧ f n ≤ b) :
     Tendsto (fun n : ℕ => Real.log (f n) / n) atTop (𝓝 0) := by
   have small (u : ℝ) : Tendsto (fun n : ℕ => u / n) atTop (𝓝 0) :=
     tendsto_const_nhds.div_atTop tendsto_natCast_atTop_atTop
