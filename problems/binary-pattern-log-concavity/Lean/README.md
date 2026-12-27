@@ -477,3 +477,5 @@ lake build
 When adding a theorem, include its `#print axioms` request and inspect the exact dependencies before adding a profile. Put examples in a file ending in `Test.lean` and link it in the [test guide](#independent-tests).
 
 The [workflow](../../../.github/workflows/verify.yml) runs the [integer, interval and documentation checks](../README.md#复算) alongside the Lean build, examples and audit. Both jobs must pass.
+
+For pull requests from this repository, the workflow caches Lake build products for shared dependencies. The key includes the toolchain, the Lake configuration, the manifest and the tracked prerequisite sources. The `AxisBand`, `AxisPressure` and `AxisFlow` modules are built after the cache is saved. Every run still checks the full library, all examples and both axiom reports. A manual run or a push to `main` skips this project cache.

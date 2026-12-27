@@ -64,12 +64,24 @@ jobs:
           (( ${#modules[@]} > 0 ))
           lake exe cache get "${modules[@]}"
 
-      - name: Check the reference slopes and the pressure of the score distribution
+      # Only same-repository PRs reuse the compiled prerequisites. The
+      # three active module families, tests and audits run after the save.
+      - name: Identify the shared Lean inputs
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        id: inputs
         run: |
-          lake build Patterns.AxisBandSwitch Patterns.AxisBandGrowth \
-            Patterns.AxisBandPrevious Patterns.AxisPressureProfile \
-            Patterns.AxisPressureStrip Patterns.AxisFlowShares \
-            Patterns.AxisFlowPositive Patterns.AxisBandObstruction Patterns.AxisPressureAll
+          key=$(git ls-files -s -- lean-toolchain lake-manifest.json lakefile.toml Patterns/ \
+            ':(exclude)Patterns/AxisBand*.lean' ':(exclude)Patterns/AxisPressure*.lean' \
+            ':(exclude)Patterns/AxisFlow*.lean' | sha256sum | cut -d' ' -f1)
+          echo "key=lean-deps-v1-$key" >> "$GITHUB_OUTPUT"
+
+      - name: Restore the shared Lean build
+        if: steps.inputs.outputs.key != ''
+        id: deps
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: problems/binary-pattern-log-concavity/Lean/.lake/build
+          key: ${{ steps.inputs.outputs.key }}
 
       - name: Check the integer bounds, permanent failures and exact switches
         run: |
@@ -88,8 +100,25 @@ jobs:
             Patterns.PermanentSharp Patterns.ChampionGlobal Patterns.ThreeBitRestricted \
             Patterns.CoverAll Patterns.HermiteRateSequences Patterns.ExcessUnbounded \
             Patterns.SmallSignAll Patterns.FixedRateAll Patterns.ManyRootsAll \
-            Patterns.AxisBandOrdinary Patterns.AxisBandObstruction \
-            Patterns.AxisBandGain Patterns.AxisPressureAll Patterns.AxisFlowAll
+            Patterns.RayWinners Patterns.LongPatternStable Patterns.LocalSplit \
+            Patterns.LocalReturns Patterns.ScoreTwoStrict Patterns.FiniteAxisUniversal \
+            Patterns.DensityDominant Patterns.BulkRate Patterns.LocalFloor \
+            Patterns.RecoveryLeft Patterns.PermanentLine Patterns.RatioFixed
+
+      - name: Save the shared Lean build
+        if: steps.inputs.outputs.key != '' && steps.deps.outputs.cache-hit != 'true'
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: problems/binary-pattern-log-concavity/Lean/.lake/build
+          key: ${{ steps.inputs.outputs.key }}
+
+      - name: Check the reference slopes and the pressure of the score distribution
+        run: |
+          lake build Patterns.AxisBandSwitch Patterns.AxisBandGrowth \
+            Patterns.AxisBandPrevious Patterns.AxisPressureProfile \
+            Patterns.AxisPressureStrip Patterns.AxisFlowShares \
+            Patterns.AxisFlowPositive Patterns.AxisBandObstruction Patterns.AxisPressureAll \
+            Patterns.AxisBandOrdinary Patterns.AxisBandGain Patterns.AxisFlowAll
 
       - name: Check the density bounds and the minimizing lengths
         run: lake build Patterns.PeakWindow
