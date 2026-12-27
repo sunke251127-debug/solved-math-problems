@@ -559,6 +559,31 @@ $$
 
 特别地，假设 $k\ge12$、$4N<3rp$、$L\ge2$ 且 $p\ge24$。在正权重下，对当前计数为正的每个得分 $i\ge k-1$，[`Patterns.Weighted.AxisFlow.Below.rate_signs`](Patterns/AxisFlowStairShort.lean) 给出 $zq_i'\le0\le zv_i'$。斜率估计还需要二阶得分差的大小。
 
+<a name="arc-slope"></a>
+
+## 斜率能否只用整数串长来比较？
+
+可以。在正权重且 $k\ge2$ 的接触点，取当前串长两侧的整数邻居。[`Patterns.Weighted.AxisFlow.ArcSeries.scan`](Patterns/AxisFlowArcExtract.lean) 对任意半径 $0<x<1$ 从生成函数提取实系数，
+$$
+  \frac1{2\pi}\int_{-\pi}^{\pi} F(xe^{it})e^{-int}\,dt = f_n x^n .
+$$
+[计数和标记计数](Patterns/AxisFlowArcWords.lean)使用同一圆周。乘以 $X/x$ 或 $x/X$ 就得到[前一或后一串长](Patterns/AxisFlowArcShift.lean)。后一种平移需要常数项为零，正得分保证此条件。
+
+任取 $a>0$，令 $f_i=a^{k-i}b_i/b_k$。以 $Q_i$ 表示前一串长的计数除以 $xb_i$，或后一串长的计数乘以 $x/b_i$。记
+$$
+  g_i=A f_i(Q_i-1),\qquad h_i=f_i(\mu_i-u-vi)+w g_i,\qquad A>0 .
+$$
+提取系数时还可加入减去当前串长后的长度标记。对 $f,g,h$ 分别算中心值、缩放后的对称差与反对称差。[两种线性组合](Patterns/AxisFlowArcCollect.lean)都在积分前完成。对应的[双线性式](Patterns/AxisFlowArcCoordinates.lean)为
+$$
+  D(f,g)=s^2\big(f_kg_k-(f_{k-1}g_{k+1}+g_{k-1}f_{k+1})/2\big),\qquad s>0 .
+$$
+[`Patterns.Weighted.AxisFlow.ArcPanel.gap`](Patterns/AxisFlowArcBounds.lean) 给出 $G=(k+1)D(f,f)/s^2$。将 $-zG'$ 与下式比较，
+$$
+  \frac{k+1}{s^2}\left(2(h_kD(f,f)-D(f,h))
+       -\frac wA(D(g,g)-g_k^2D(f,f))\right).
+$$
+在 $w\ge0$ 时它是[下界](Patterns/AxisFlowArcBounds.lean)，在 $w\le0$ 时是上界。只需用到乘积比较 $Q_{k-1}Q_{k+1}\le Q_k^2$。[`Patterns.Weighted.AxisFlow.arc_witness`](Patterns/AxisFlowArcWitness.lean) 用于 $P\ge55$、$K\ge278$。排除两类接触仍需给出足够强的积分数值界。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

@@ -559,6 +559,31 @@ $$
 
 In particular, take $k\ge12$, $4N<3rp$, $L\ge2$ and $p\ge24$. For every score $i\ge k-1$ with positive current count at positive weight, [`Patterns.Weighted.AxisFlow.Below.rate_signs`](Patterns/AxisFlowStairShort.lean) gives $zq_i'\le0\le zv_i'$. These signs alone do not bound the second differences in the slope estimate.
 
+<a name="arc-slope"></a>
+
+## Can the slope be read from integer lengths alone?
+
+Yes. At a positive contact with $k\ge2$, use the two integer neighbors of the current length. [`Patterns.Weighted.AxisFlow.ArcSeries.scan`](Patterns/AxisFlowArcExtract.lean) extracts a real sequence from its generating function on every circle of radius $0<x<1$,
+$$
+  \frac1{2\pi}\int_{-\pi}^{\pi} F(xe^{it})e^{-int}\,dt = f_n x^n .
+$$
+[Counts and marked counts](Patterns/AxisFlowArcWords.lean) use the same circle. Multiplication by $X/x$ or $x/X$ gives the [preceding or following length](Patterns/AxisFlowArcShift.lean). The factor for the following length needs a zero constant term, which holds at positive scores.
+
+Choose any $a>0$ and put $f_i=a^{k-i}b_i/b_k$. Let $Q_i$ be the preceding count divided by $xb_i$ or the following count multiplied by $x/b_i$. Put
+$$
+  g_i=A f_i(Q_i-1),\qquad h_i=f_i(\mu_i-u-vi)+w g_i,\qquad A>0 .
+$$
+A length mark may also be centered at the extracted length. For $f,g,h$, compute the middle value, the scaled symmetric difference and the scaled antisymmetric difference. The [two combinations](Patterns/AxisFlowArcCollect.lean) are taken before integration. Their [bilinear form](Patterns/AxisFlowArcCoordinates.lean) is
+$$
+  D(f,g)=s^2\big(f_kg_k-(f_{k-1}g_{k+1}+g_{k-1}f_{k+1})/2\big),\qquad s>0 .
+$$
+[`Patterns.Weighted.AxisFlow.ArcPanel.gap`](Patterns/AxisFlowArcBounds.lean) gives $G=(k+1)D(f,f)/s^2$. Compare $-zG'$ with
+$$
+  \frac{k+1}{s^2}\left(2(h_kD(f,f)-D(f,h))
+       -\frac wA(D(g,g)-g_k^2D(f,f))\right).
+$$
+This is a [lower bound](Patterns/AxisFlowArcBounds.lean) for $w\ge0$ and an upper bound for $w\le0$. Only the product comparison $Q_{k-1}Q_{k+1}\le Q_k^2$ is needed. [`Patterns.Weighted.AxisFlow.arc_witness`](Patterns/AxisFlowArcWitness.lean) applies the bounds at $P\ge55$, $K\ge278$. Numerical enclosures strong enough to exclude both kinds of contact are still needed.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

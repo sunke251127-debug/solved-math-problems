@@ -333,3 +333,14 @@ example (h : Below c) (hp : 24 ≤ c.p) (hk : 12 ≤ c.k)
     (hn : 2 ≤ c.n) (hz : 0 < z) (hr : 0 < c.row z (c.k-1)) :
     rateChange c (c.n-1) (c.k-1) z ≤ 0 ∧ 0 ≤ rateChange c (c.n+1) (c.k-1) z :=
   h.rate_signs hp hk hn le_rfl hz hr
+
+example (x : ℝ) (hx : 0 < x) (hu : x < 1) (hz : 0 ≤ z) :
+    arcScan x c.n (arcWords c i z) = (c.row z i:ℂ)*(x:ℂ)^c.n :=
+  arc_count c i hx hu hz
+
+example {P K : ℕ} {d : LocalAxis.Side} (h : AxisBand.Point P K d z c)
+    (hk : 2 ≤ c.k) (hz : 0 < z) (A B : ArcPanel)
+    (ha : 0 ≤ A.adjust) (hb : B.adjust ≤ 0) (x : ℝ) (hx : 0 < x) :
+    arcScore c.k x (A.basic c z x) = c.gap z ∧ A.bound c z x ≤ B.bound c z x :=
+  ⟨A.gap hz.le h.rows.2.1 hx,
+    (A.bound_lower h hk hz hx ha).trans (B.bound_upper h hk hz hx hb)⟩
