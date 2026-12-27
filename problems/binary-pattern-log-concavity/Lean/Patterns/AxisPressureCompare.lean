@@ -16,6 +16,7 @@ variable {p : ℕ} {t x z : ℝ}
 theorem solution_step (hp : 0 < p) (hx : 0 < x) (h : x < 1) (hz : 0 < z) (c : ℝ) :
     Evolves p z (price p z x) (solution c x) (fun n => geom x * solution c x n) := by
   intro n hn
+  dsimp only
   have ht : solution c x (n+1) = solution c x n * (1/x) := by
     rw [solution,solution,pow_succ,div_mul_div_comm,mul_one]
   constructor

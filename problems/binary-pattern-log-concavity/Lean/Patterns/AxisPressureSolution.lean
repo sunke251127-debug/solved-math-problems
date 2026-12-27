@@ -38,11 +38,11 @@ theorem balance (hp : 0 < p) (hx : 0 < x) (h : x < 1) (hz : 0 < z) :
   have hr := root_pos hp hx h hz
   have hg := geom_pos hx h
   calc
-    _ = 1 + 1/geom x := by unfold geom; field_simp <;> ring
+    _ = 1 + 1/geom x := by unfold geom; field_simp; ring
     _ = 1 + (words p x * root p z x + z*x^p)/(geom x * root p z x^2) := by
       rw [← characteristic p hx hz]
       field_simp
-    _ = _ := by unfold price base; field_simp <;> ring
+    _ = _ := by unfold price base; field_simp
 
 theorem shift_solution {d : ℕ} (hd : d ≤ n) (hx : 0 < x) (c : ℝ) :
     solution c x (n-d) = solution c x n * x^d := by

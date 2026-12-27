@@ -35,9 +35,11 @@ theorem one_more (h : p ≤ n) (k : ℕ) :
   unfold plain
   cases k with
   | zero =>
-    rw [row,show (bare m).boundary=0 by rfl,zero_mul,earlier,mul_zero] <;> rfl
+    rw [row,show (bare m).boundary=0 by rfl,zero_mul,earlier,mul_zero]
+    rfl
   | succ k =>
-    rw [row,earlier,zero_add,row_shift (bare m) p (k+1) n k p,if_pos h] <;> rfl
+    rw [row,earlier,zero_add,row_shift (bare m) p (k+1) n k p,if_pos h]
+    rfl
 
 theorem renewal (h : p ≤ n) (k : ℕ) :
     mainRow m p (n+1) (k+1) = mainRow m p n (k+1) +
