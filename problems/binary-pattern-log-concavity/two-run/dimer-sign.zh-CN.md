@@ -221,8 +221,41 @@ $$
 
 除以 $k^2$ 后，当 $k,w$ 足够大时右边至少是 $\min(k,w)$ 的一个正常数倍。所以 $Z/k\to\infty$。这已足够处理[三位模式临界证明](hermite.md)中的普通符号问题。若指定正的定量下界，仍须另行估计。
 
+<a name="score"></a>
+## 7　有显式门槛的得分界
+
+固定边界标志。下面的修正对每个 $z>0$ 及所有串长成立，余量无需预先有界。
+
+| $\epsilon$ | $f_\epsilon(w)$ | $C_\epsilon=\max_{w\ge1} f_\epsilon(w)$ | 最优的 $m$ 所成集合 $\mathcal M_\epsilon$ | 其余情形的最大值 $B_\epsilon$ |
+|---|---|---|---|---|
+| $0$ | $4w/((w+1)(w+2))$ | $2/3$ | $3,5$ | $3/5$ |
+| $1$ | $4w(w+1)/((w+2)(w+3)^2)$ | $40/147$ | $10$ | $15/56$ |
+
+表中取整数最大值。损失为正时 $r$ 为奇数，$m=2w+1+\epsilon$ 且 $w\ge1$。为了把 (1) 同表中数值比较，只用
+
+$$
+\frac{s(s+w+1)}{s+1}\le k+1+w,\qquad
+2\left(l+1+\epsilon\frac{s+w+1}{w+1}\right)
+ \ge (k+1)\left(1+\frac{2\epsilon}{w+1}\right).
+$$
+
+第一式来自 $s\le k+1$，第二式来自 $s\ge k$ 和 $2l+1\ge k$。于是 (1) 的右端至多为 $f_\epsilon(w)(1+w/(k+1))$。再用 $wf_\epsilon(w)\le4$ 和[整数极值](../Lean/Patterns/HermiteRateMaximum.lean)，得到
+
+$$
+-\frac Gz<C_\epsilon+\frac4{k+1},\qquad
+-\frac Gz<B_\epsilon+\frac4{k+1}\quad
+(m\notin\mathcal M_\epsilon).
+\tag{11}
+$$
+
+第二式适用于余量不在最优集合内的情形。损失非正时两条界自然成立。所以要保证 $-G/z<u$，只需检查 $(k+1)(u-C_\epsilon)\ge4$。例如没有边界修正时，$k\ge119$ 就可取 $u=7/10$。
+
+[有限修正](../Lean/Patterns/DimerSignCorrection.lean) · [指标换算](../Lean/Patterns/DimerSignProfile.lean) · [显式门槛](../Lean/Patterns/DimerSignPeak.lean)
+
+## 验证范围
+
 本页是有限组合证明。[独立检验](verify_global_activity.py)用精确算术复核实例。[有界余量的 Lean 结果](../Lean/Excess.zh-CN.md)处理另一条极限论证。
 
 Lean 文件分步处理[望远镜求和恒等式](../Lean/Patterns/DimerSignKernel.lean)、[区间端点比较](../Lean/Patterns/DimerSignEndpoint.lean)、[两张边界系数矩阵](../Lean/Patterns/DimerSignBoundary.lean)以及[从 (1) 到 (2)](../Lean/Patterns/DimerSignRate.lean) 的推导。
 
-要看原始计数界，先读[行展开](../Lean/Patterns/DimerSignRows.lean)和[行列式恒等式](../Lean/Patterns/DimerSignLiteral.lean)。由[严格有限不等式](../Lean/Patterns/DimerSignFinite.lean)得到[原始计数的统一界](../Lean/Patterns/DimerSignBound.lean)。上文的正根与极限论证另计。
+要看原始计数界，先读[行展开](../Lean/Patterns/DimerSignRows.lean)和[行列式恒等式](../Lean/Patterns/DimerSignLiteral.lean)。由[严格有限不等式](../Lean/Patterns/DimerSignFinite.lean)得到[原始计数的统一界](../Lean/Patterns/DimerSignBound.lean)。[变号判据](../Lean/Patterns/DimerSignCross.lean)包含根处导数严格为负和[准确的极限损失](../Lean/Patterns/DimerSignLimit.lean)。正根的定量下界 (10) 另见第 6 节论证。

@@ -64,6 +64,6 @@ theorem reverse_lower (hf : ∀ i : ℕ, i < n → 0 ≤ f i) (ha : a+1=n)
   have hh := single_le_sum (s:=range n) (f:=fun i : ℕ => f i * x^(n-i))
     (fun i hi => mul_nonneg (hf i (mem_range.mp hi)) (pow_nonneg hx _))
     (mem_range.mpr (by omega : a < n))
-  rwa [show n-a=1 by omega,pow_one] at hh
+  simpa only [show n-a=1 by omega,pow_one] using hh
 
 end Patterns.Weighted.DimerSign

@@ -30,3 +30,16 @@ example {c : Axis.Center} (hp : c.p=1) {z : ℝ} (hz : 0 < z) :
 example {c : Axis.Center} (hp : c.p=1) {z : ℝ} (hz : 0 < z)
     {b : ℕ} (he : Excess.R c c.k=2*b) : 0 < c.gap z :=
   DimerSign.even_gap hp hz he
+
+example {c : Axis.Center} (hp : c.p=1) (hm : 3 ≤ Excess.excess c)
+    {b : ℕ} (hr : Excess.R c c.k = 2*b+1) :
+    ∃ Z : ℝ, DimerSign.Crossing c Z :=
+  DimerSign.word_crossing hp hm hr
+
+example {c : Axis.Center} (hp : c.p=1) (he : Excess.edge c=false)
+    (hk : 119 ≤ c.k) {z : ℝ} (hz : 0 < z) :
+    Excess.loss c z < 7/10 := by
+  apply DimerSign.threshold hp hz he
+  have h : (119:ℝ) ≤ c.k := by exact_mod_cast hk
+  norm_num [HermiteRate.peak]
+  linarith

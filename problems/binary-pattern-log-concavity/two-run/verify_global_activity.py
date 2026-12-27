@@ -298,6 +298,14 @@ def check_dimer_signs(limit=54):
                 assert rate == F((k+1)*s*w*(s+w+1)*(w+1),
                                  (s+1)*(w+2)*((l+1)*(w+1)+e*(s+w+1))**2)
                 assert rate < F(4, k+1)+F(8, m+4)
+                profile = (F(4*w*(w+1), (w+2)*(w+3)**2) if e
+                           else F(4*w, (w+1)*(w+2)))
+                peak, runner, best = ((F(40, 147), F(15, 56), (10,)) if e
+                                      else (F(2, 3), F(3, 5), (3, 5)))
+                assert m == 2*w+1+e and rate <= profile*(1+F(w, k+1))
+                assert profile*w <= 4 and (profile == peak) == (m in best)
+                assert profile <= (peak if m in best else runner)
+                assert rate <= profile+F(4, k+1)
                 changes += 1
                 if l:
                     assert (24*s*(s+w+1)*det[r-2]

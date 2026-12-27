@@ -22,6 +22,10 @@ theorem active_last (hJ : 5 ≤ J) (hz : s < z) :
   by_cases hp : P=5
   · have hr := ordered.2.trans hz
     simp only [Active,finalScore,if_pos hp,hr.not_ge,hz.not_ge,hr.le,hz.le]
+    rcases le_total J 7 with hj|hj
+    · rw [min_eq_left hj]
+      omega
+    rw [min_eq_right hj]
     omega
   rw [Active,finalScore,if_neg hp,if_neg hp]
 

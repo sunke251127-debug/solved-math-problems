@@ -1,5 +1,4 @@
-import Patterns.DimerSignBound
-import Patterns.DimerSignFraction
-import Patterns.DimerSignSimple
+import Patterns.DimerSignCross
+import Patterns.DimerSignPeak
 
 /-! Finite coefficient comparisons for a three-bit extra pattern. -/

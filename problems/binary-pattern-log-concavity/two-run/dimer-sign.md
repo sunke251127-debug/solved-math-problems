@@ -221,8 +221,41 @@ $$
 
 Dividing by $k^2$, the right side grows at least as fast as a positive constant times $\min(k,w)$ for large $k,w$. This proves $Z/k\to\infty$. The bound suffices for the ordinary sign question in [the three-bit argument](hermite.md). Estimates for a prescribed positive gap require additional work.
 
+<a name="score"></a>
+## 7　An explicit score cutoff
+
+Fix the boundary bit. The correction below works for all $z>0$ and all lengths, with no upper bound on the excess.
+
+| $\epsilon$ | $f_\epsilon(w)$ | $C_\epsilon=\max_{w\ge1} f_\epsilon(w)$ | Maximizing set $\mathcal M_\epsilon$ of $m$ | Best remaining value $B_\epsilon$ |
+|---|---|---|---|---|
+| $0$ | $4w/((w+1)(w+2))$ | $2/3$ | $3,5$ | $3/5$ |
+| $1$ | $4w(w+1)/((w+2)(w+3)^2)$ | $40/147$ | $10$ | $15/56$ |
+
+The maximum is over integers. At a positive loss we have odd $r$, $m=2w+1+\epsilon$ and $w\ge1$. To compare (1) with the table, use
+
+$$
+\frac{s(s+w+1)}{s+1}\le k+1+w,\qquad
+2\left(l+1+\epsilon\frac{s+w+1}{w+1}\right)
+ \ge (k+1)\left(1+\frac{2\epsilon}{w+1}\right).
+$$
+
+The first inequality follows from $s\le k+1$, the second from $s\ge k$ and $2l+1\ge k$. The right side of (1) is therefore at most $f_\epsilon(w)(1+w/(k+1))$. Since $wf_\epsilon(w)\le4$, the [integer maxima](../Lean/Patterns/HermiteRateMaximum.lean) give
+
+$$
+-\frac Gz<C_\epsilon+\frac4{k+1},\qquad
+-\frac Gz<B_\epsilon+\frac4{k+1}\quad
+(m\notin\mathcal M_\epsilon).
+\tag{11}
+$$
+
+Both bounds hold also when the loss is nonpositive. To guarantee $-G/z<u$ it suffices to check $(k+1)(u-C_\epsilon)\ge4$. For example, without a boundary correction, $k\ge119$ suffices for $u=7/10$.
+
+[Finite correction](../Lean/Patterns/DimerSignCorrection.lean) · [Index conversion](../Lean/Patterns/DimerSignProfile.lean) · [Explicit cutoff](../Lean/Patterns/DimerSignPeak.lean)
+
+## Verification scope
+
 This is a finite combinatorial proof. The [independent checks](verify_global_activity.py) test instances with exact arithmetic. The [Lean results on bounded excess](../Lean/Excess.md) cover a separate limiting argument.
 
 The Lean files isolate the [telescoping identity](../Lean/Patterns/DimerSignKernel.lean), the [endpoint comparison](../Lean/Patterns/DimerSignEndpoint.lean), the [two boundary matrices](../Lean/Patterns/DimerSignBoundary.lean) and the [reduction from (1) to (2)](../Lean/Patterns/DimerSignRate.lean).
 
-For the literal bound, start with the [row expansion](../Lean/Patterns/DimerSignRows.lean) and the [determinant identity](../Lean/Patterns/DimerSignLiteral.lean). The [strict finite inequality](../Lean/Patterns/DimerSignFinite.lean) yields [the bound on the original counts](../Lean/Patterns/DimerSignBound.lean). The root and limit arguments above are separate.
+For the literal bound, start with the [row expansion](../Lean/Patterns/DimerSignRows.lean) and the [determinant identity](../Lean/Patterns/DimerSignLiteral.lean). The [strict finite inequality](../Lean/Patterns/DimerSignFinite.lean) yields [the bound on the original counts](../Lean/Patterns/DimerSignBound.lean). The [crossing criterion](../Lean/Patterns/DimerSignCross.lean) includes a negative derivative and [the exact limiting rate](../Lean/Patterns/DimerSignLimit.lean). The quantitative root estimate (10) uses the separate argument in Section 6.
