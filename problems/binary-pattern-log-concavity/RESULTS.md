@@ -49,6 +49,8 @@ $$
 
 **[用较短串重算斜率](Lean/Axis.zh-CN.md#shorter)。** 四种方向均有 [`Patterns.Weighted.AxisFlow.difference`](Lean/Patterns/AxisFlowDifference.lean)。相隔 $p$ 的两长度上，得分 $i+1$ 的权重导数之差等于短串得分 $i$ 的普通单块总权重，已扣除边界项。对 $z>0$、$k\ge2$ 且三列均正的中心，[`Patterns.Weighted.AxisFlow.gap_derivative`](Lean/Patterns/AxisFlowShares.lean) 将间隙的导数写成按较短长度求和的表达式。每列归一化后非负，三列的二阶差分尚需控制。
 
+**[中心得分必须允许一次额外命中](Lean/Axis.zh-CN.md#first-hit)。** 对正整数 $P,K$、$p\ge\max(P,8)$、$k\ge K$、$z\ge0$，若有限比较 $G\le D$，则 [`Patterns.Weighted.AxisFlow.first_hit`](Lean/Patterns/AxisFlowFirst.lean) 给出中心列一次项系数严格为正，因而 $n\ge2k+p-2$。边界和方向还能提高这个下界。证明比较了整条仿射直线与参照的两个分支，不要求 $j\le P$。当 $z>0$ 时，[`Patterns.Weighted.AxisFlow.shorter_witness`](Lean/Patterns/AxisFlowPositive.lean) 给出一个较短长度上的严格正贡献。
+
 **[一段失效固定一列](Lean/Axis.zh-CN.md#hole)。** 对所有正整数 $P,K$，[`Patterns.Weighted.AxisBand.pairs`](Lean/Patterns/AxisBandHole.lean) 将第三段等价地改写为两个固定的有效点和两个失效开区间。每个开区间都能固定同一个模式、方向和得分 $k\ge4$，两端的串长可以不同，但各自都取该列最小值。于是恢复时若 $p\ge55$，这段开始时也能选 $p\ge55$ 的离开点。[`Patterns.Weighted.AxisBand.obstruction`](Lean/Patterns/AxisBandObstruction.lean) 给出四种必要情形，仍须排除相应参数下的情形才能证明全部截断的区间数。
 
 **[首个截断的三位模式](Lean/Axis.zh-CN.md#three)。** 对所有 $z>0$ 和 $p=1$ 的中心，在 $-G/z$ 上乘 $(1+\lfloor r/2\rfloor/(12z))^2$ 后仍严格低于[原上确界](Lean/ThreeBit.zh-CN.md#cap)，见 [`Patterns.Weighted.AxisBand.three_gain`](Lean/Patterns/AxisBandGain.lean)。取 $P=K=1$，由此和前三个得分的严格比较得到[任意 $z\ge0$ 都无三位模式取等或失效](Lean/Patterns/AxisBandThree.lean)。剩余比较仍需遍历 $p\ge2$。

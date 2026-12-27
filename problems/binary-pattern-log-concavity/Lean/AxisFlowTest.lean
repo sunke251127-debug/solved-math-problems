@@ -20,3 +20,18 @@ example (hz : 0 < z) (hk : 2 ≤ c.k) (h : AxisBand.Supported c z) :
     HasDerivAt c.gap
       (-(AxisBand.multiple c z * ∑ l ∈ range (steps c), increment c l z) / z) z :=
   gap_derivative hk hz h
+
+variable {P K : ℕ}
+
+example (hp : 1 ≤ P) (hk : 1 ≤ K) (hz : 0 ≤ z) (hc : c.fits P K)
+    (hl : 8 ≤ c.p) (hg : c.gap z ≤ reference P K z) :
+    2*c.k+c.p ≤ c.n+2 := by
+  have h := (AxisFlow.length hp hk hz hc hl hg).2
+  unfold Recovery.total at h
+  omega
+
+example (hp : 1 ≤ P) (hk : 1 ≤ K) (hz : 0 < z) (hc : c.fits P K)
+    (hl : 8 ≤ c.p) (hg : c.gap z = reference P K z) :
+    0 < atLength marked c c.n c.k z := by
+  rw [derivative_eq c _ hz]
+  exact AxisFlow.positive hp hk hz hc hl hg.le

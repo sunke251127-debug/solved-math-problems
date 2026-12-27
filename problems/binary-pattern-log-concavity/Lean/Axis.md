@@ -130,6 +130,24 @@ $$
 $$
 [`Patterns.Weighted.AxisFlow.mean_sum`](Patterns/AxisFlowShares.lean) lists these lengths in increasing order. For $k\ge2$ and three positive rows, apply this to each mean in the formula for $T$. The individual means are sums of nonnegative terms. Their second difference still needs a separate sign argument.
 
+<a name="first-hit"></a>
+
+### A necessary hit at the central score
+
+Let $d$ be the degree shift, $\rho$ the row shift and $e$ the boundary indicator. Write $T=2k+d+\rho$ in this subsection only. For $p\ge8$, $z\ge0$ and $G\le D$, [`Patterns.Weighted.AxisFlow.first_hit`](Patterns/AxisFlowFirst.lean) gives $[z]b_{n,k}>0$. The exact length test for this coefficient is
+$$
+ 2\le k+\rho,\qquad
+ n\ge T+p-2+e\,\mathbf1_{k+\rho=2}.
+$$
+This applies to ties and strict violations, without assuming a minimum over lengths. When $z>0$, [`Patterns.Weighted.AxisFlow.shorter_witness`](Patterns/AxisFlowPositive.lean) gives a strictly positive term in the sum of ordinary tiles at the lower score.
+
+**Why a constant central row cannot work.** With a single slot, the reference and gap are affine, and the endpoint tests at zero and at infinity suffice. With more slots, either all three rows are constant or only the lower row can vary. In the latter case the spare length is $b=n-T\in\{p-4,p-3\}$ and $G(z)=G(0)-sz$. The [binomial comparison](Patterns/AxisFlowSpeed.lean) and [intercept estimate](Patterns/AxisFlowHeight.lean) give
+$$
+ s(k+3)p^2<4,\qquad s(k+3)p^2(b+3)<48,\qquad
+ G(0)>1+\frac{4k(k+4)}{(k+3)(b+3)}.
+$$
+The first bound controls the slope beyond the displacement in the [upper line for the odd branch](Patterns/SlopeReference.lean). The other two keep the gap above one up to that displacement. [`Patterns.Weighted.AxisFlow.no_flat`](Patterns/AxisFlowNoFlat.lean) combines them for every $P,K\ge1$.
+
 <a name="hole"></a>
 
 ## One column per interval of failure

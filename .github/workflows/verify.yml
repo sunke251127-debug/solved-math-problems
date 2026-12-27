@@ -68,7 +68,8 @@ jobs:
         run: |
           lake build Patterns.AxisBandSwitch Patterns.AxisBandGrowth \
             Patterns.AxisBandPrevious Patterns.AxisPressureProfile \
-            Patterns.AxisPressureStrip Patterns.AxisFlowShares
+            Patterns.AxisPressureStrip Patterns.AxisFlowShares \
+            Patterns.AxisFlowPositive Patterns.AxisBandObstruction Patterns.AxisPressureAll
 
       - name: Check the integer bounds, permanent failures and exact switches
         run: |

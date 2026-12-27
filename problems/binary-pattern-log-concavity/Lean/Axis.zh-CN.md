@@ -130,6 +130,24 @@ $$
 $$
 [`Patterns.Weighted.AxisFlow.mean_sum`](Patterns/AxisFlowShares.lean) 按长度递增次序求和。对 $k\ge2$ 且三列均正的中心，将公式代入 $T$ 中的三个均值即可。各均值都是非负项之和，二阶差分的符号仍需另证。
 
+<a name="first-hit"></a>
+
+### 中心列必须允许一次额外命中
+
+记 $d$ 为次数偏移，$\rho$ 为行偏移，$e$ 为边界指示量。本小节另记 $T=2k+d+\rho$。若 $p\ge8$、$z\ge0$ 且 $G\le D$，[`Patterns.Weighted.AxisFlow.first_hit`](Patterns/AxisFlowFirst.lean) 给出 $[z]b_{n,k}>0$。这个系数为正的精确长度条件为
+$$
+ 2\le k+\rho,\qquad
+ n\ge T+p-2+e\,\mathbf1_{k+\rho=2}.
+$$
+无论取等还是严格违反下界都适用，无需预设长度最优。若 $z>0$，[`Patterns.Weighted.AxisFlow.shorter_witness`](Patterns/AxisFlowPositive.lean) 还给出较低得分的普通单块和中的一个严格正项。
+
+**为何能排除常数中心列？** 只有一个槽时，参照和间隙都是仿射函数，检验零点和充分大的权重就够了。槽数更多时，要么三列都为常数，要么只有较低得分列可变。后一情形的剩余长度 $b=n-T\in\{p-4,p-3\}$，且 $G(z)=G(0)-sz$。[二项式比较](Patterns/AxisFlowSpeed.lean)和[截距估计](Patterns/AxisFlowHeight.lean)给出
+$$
+ s(k+3)p^2<4,\qquad s(k+3)p^2(b+3)<48,\qquad
+ G(0)>1+\frac{4k(k+4)}{(k+3)(b+3)}.
+$$
+第一式控制[奇数支上界直线](Patterns/SlopeReference.lean)平移量之后的斜率。后两式保证平移量以内间隙大于一。[`Patterns.Weighted.AxisFlow.no_flat`](Patterns/AxisFlowNoFlat.lean) 将其合并，适用于所有 $P,K\ge1$。
+
 <a name="hole"></a>
 
 ## 一段失效固定一列

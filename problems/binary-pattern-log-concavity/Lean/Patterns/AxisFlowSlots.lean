@@ -17,7 +17,8 @@ theorem initial_slot (n s a : ℕ) :
     shifted n (s+1) a = shifted n (s+1) (a+1) + shifted n s (a+1) := by
   rcases lt_trichotomy a n with h|h|h
   · unfold shifted
-    rw [if_pos h.le,if_pos h,if_pos h,show n-a=n-(a+1)+1 by omega,
+    simp only [if_pos h.le,if_pos (show a+1 ≤ n from h)]
+    rw [show n-a=n-(a+1)+1 by omega,
       Nat.choose_succ_succ',Nat.cast_add]
     ring
   · subst a
