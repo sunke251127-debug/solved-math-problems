@@ -375,6 +375,22 @@ $$
 $$
 只有比较多项式使用单格权重 $u$。实际三行仍取原权重。[均值下界](Patterns/AxisFlowFreeFloor.lean)用到最大总位移 $rp$。由[两次帕斯卡差分](Patterns/AxisFlowPascalPrice.lean)，每个[单格](Patterns/AxisFlowPartialCredit.lean)都能抵消端点估计的 $B$ 倍。回到原串计数还需要另做变阶比较。
 
+<a name="actual-cap"></a>
+
+## 在实际槽数处使用一次项
+
+对任意允许的 $P,K$，设 $p\ge55$, $k\ge278$, $N\ge(3r+4)p$, $z\ge0$ 且 $G\le D$。记 $j$ 为首个不小于 $K$ 的奇得分。[`Patterns.Weighted.AxisFlow.sharp_index`](Patterns/AxisFlowSeparateIndex.lean) 给出
+$$
+ 3(r-j)p^2<13(r+2),\qquad 200(r+1)\le201(j+1).
+$$
+因此 $r=j$ 或 $j\ge20(p+2)$。证明中，[单步剩余代价](Patterns/AxisFlowDebitBound.lean)满足 $2(1-u/p)p^2\le13/3$。两个指标再远一些，指标差就足以补偿[奇列极限](Patterns/AxisFlowOddIndex.lean)中自变量的变化。
+
+记 $d_i(p,z)$ 为方向 IV 在奇得分 $i$ 的一次项。在同样条件下，[`Patterns.Weighted.AxisFlow.actual_cap`](Patterns/AxisFlowActualCap.lean) 给出
+$$
+ d_j(P,z)\ge0\quad\Longrightarrow\quad d_r(p,z)\ge d_j(P,z).
+$$
+这里已有 $p=P$。当 $j\ge50$ 且 $j\ge10(p+2)$ 时，对每个 $z\ge0$，任一更大的奇指标都能[保留非负性与下界](Patterns/AxisFlowProfileRise.lean)。证明先在[有理递推](Patterns/AxisFlowProfileFloor.lean)的下分支得到 $j\,\mathrm{lower}_j\ge11/10$，再[比较相邻指标的两侧差分](Patterns/AxisFlowProfileContract.lean)。一次项控制极限展开，仍须证明有限长度的比较。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

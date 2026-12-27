@@ -207,3 +207,17 @@ example (hn : ¬AtMostTwo (valid 55 278)) :
 example : 0 < effective 55 100000 280 (279*55) :=
   (allowance (p:=55) (n:=100000) (s:=280) (M:=279*55)
     (by decide) (by decide) (by decide) (by decide)).pos
+
+example (hc : c.fits 55 278) (hl : LongWord c) (hz : 0 ≤ z)
+    (hg : c.gap z ≤ reference 55 278 z) : slotsAt c = 279 := by
+  have hj : Patterns.firstOddAtLeast 278 = 279 := by decide
+  have hh := sharp_index (by decide) (by decide) hc hc.1 hc.2 hl hz hg
+  have ho := (long_contact (by decide) (by decide) hc hc.1 hc.2 hz hg hl).2.1
+  have hm := Patterns.firstOddAtLeast_le_of_odd (hc.2.trans (slot_range c).1) ho
+  have he := (split_index hc.1 (Patterns.firstOddAtLeast_odd 278) ho hm hh).1
+  have := hc.1
+  omega
+
+example (hz : 0 ≤ z) (he : 0 ≤ firstCoeff 55 571 z) :
+    firstCoeff 55 571 z ≤ firstCoeff 55 577 z :=
+  coeff_rise (by decide) hz (by decide) (by decide) he (by decide)

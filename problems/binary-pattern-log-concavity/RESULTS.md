@@ -211,6 +211,8 @@ Lean 稿用 [`Patterns.Weighted.FixedRate.limit`](Lean/Patterns/FixedRateScore.l
 
 **[同阶奇行误差](Lean/Axis.zh-CN.md#effective)。** 在 $p\ge4$、$r$ 为奇数、$2\le s\le r+1$ 且 $N\ge(3r+4)p$ 时，记 $B=(s-1)(p-1)(p-3)/(12N)$。对 $B\le1$，改用 $u=p(1-(1-B)s/(2(N-rp-s)))$ 给出同阶误差上界 $E_r(z/u^2)$。
 
+**[一次项传到实际槽数](Lean/Axis.zh-CN.md#actual-cap)。** 若 $p\ge55$, $k\ge278$, $N\ge(3r+4)p$, $z\ge0$ 且 $G\le D$，则 $3(r-j)p^2<13(r+2)$。只有 $j\ge20(p+2)$ 才能有 $r>j$。方向 IV 在 $j$ 的一次项若非负，则在 $r$ 处至少一样大。
+
 **[固定双格数的逐项比较](Lean/Axis.zh-CN.md#pieces)。** 对任意 $p\ge1$，$s+1$ 个自由部件和 $q$ 个有界部件的相邻余量计数比介于 $1+s/(t+1)$ 和 $1+(s+q)/(t+1)$。当 $q\le s+2$ 且满足链接中的两组条件之一，按双格数分组后的相邻项乘积至多是对应中心项乘积的 $64$ 倍。尚须合并需要移动双格的项。
 
 **[从右邻移走一个双格](Lean/Axis.zh-CN.md#to-left)。** 对 $p\ge55$ 和导读所列两组余量及普通格条件，移到左边的逐项代价至多为 $25$。两边都没有普通格时，若 $p\ge32$、$15(t+p)\le4p(s+2)$、$k\le2(i+1)$，移除一个双格后补回非负权重，逐项代价至多为 $9z/(5(kp)^2)$（$k\ge1$）。

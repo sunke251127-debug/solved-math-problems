@@ -1,4 +1,4 @@
-import Patterns.AxisFlowEffective
+import Patterns.AxisFlowActualCap
 import Patterns.AxisFlowPositive
 import Patterns.AxisFlowRegularFloor
 import Patterns.AxisFlowShort

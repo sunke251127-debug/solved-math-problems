@@ -375,6 +375,22 @@ $$
 $$
 The ordinary weight $u$ applies only to the comparison polynomial. All three actual rows keep the original weights. The [mean bound](Patterns/AxisFlowFreeFloor.lean) uses the largest total shift $rp$. The [two Pascal differences](Patterns/AxisFlowPascalPrice.lean) recover the fraction $B$ of the endpoint estimate at each [single step](Patterns/AxisFlowPartialCredit.lean). The word counts still require a separate change of order.
 
+<a name="actual-cap"></a>
+
+## The first correction at the actual index
+
+Suppose $p\ge55$, $k\ge278$, $N\ge(3r+4)p$, $z\ge0$ and $G\le D$ for any admissible $P,K$. With $j$ the first odd score at least $K$, [`Patterns.Weighted.AxisFlow.sharp_index`](Patterns/AxisFlowSeparateIndex.lean) gives
+$$
+ 3(r-j)p^2<13(r+2),\qquad 200(r+1)\le201(j+1).
+$$
+Either $r=j$ or $j\ge20(p+2)$. Indeed the [remaining step cost](Patterns/AxisFlowDebitBound.lean) satisfies $2(1-u/p)p^2\le13/3$. A larger separation of the indices would already pay for changing the argument of the [odd limit](Patterns/AxisFlowOddIndex.lean).
+
+Write $d_i(p,z)$ for the first correction in direction IV at odd score $i$. Under the same hypotheses, [`Patterns.Weighted.AxisFlow.actual_cap`](Patterns/AxisFlowActualCap.lean) gives
+$$
+ d_j(P,z)\ge0\quad\Longrightarrow\quad d_r(p,z)\ge d_j(P,z).
+$$
+In fact $p=P$ here. For $j\ge50$ and $j\ge10(p+2)$, [propagation of the sign and the lower bound](Patterns/AxisFlowProfileRise.lean) holds at every later odd index for every $z\ge0$. The proof bounds the lower branch of the [rational recurrence](Patterns/AxisFlowProfileFloor.lean) by $j\,\mathrm{lower}_j\ge11/10$, then [compares the two adjacent differences](Patterns/AxisFlowProfileContract.lean) at consecutive indices. The correction controls the limiting expansion. A finite-length comparison is still required.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts
