@@ -71,7 +71,8 @@ def target(n,corner):
     return a
 
 def outputs(hist,Z,W,parent,tight):
-    # Use input scale 275 at every nontrivial endpoint, i.e. L*e.
+    h0,h1=mat(L,E)
+    y0,y1=mat(M,(h0,h1))
     a=b=0
     for k,h in hist.items():
         out=k&parent
@@ -82,7 +83,7 @@ def outputs(hist,Z,W,parent,tight):
         a0=(Z&tight).bit_count()-t
         c0=(Z&~(tight|parent)).bit_count()-c
         u0=W.bit_count()-u
-        val=h*pow(13728,a0)*pow(2200,t)*pow(56,c0)*pow(8,c)*pow(275,u0)*pow(66,u)
+        val=h*pow(y0,a0)*pow(y1,t)*pow(56,c0)*pow(8,c)*pow(h0,u0)*pow(h1,u)
         if out:b+=val
         else:a+=val
     return a,b
@@ -99,7 +100,7 @@ def regular_check(label,d):
         for Z in subsets((1<<size)-1,s):
             for W0 in legal(X,Z,lam):
                 # All selected unit-weight positions except possibly the
-                # parent have t=6/25. If t=1, treat that position as private.
+                # parent receive L*e. If t=1, treat that position as private.
                 if not (W0|Z):continue
                 cases+=1
                 for p in bits(Z|W0):
@@ -242,4 +243,12 @@ def audit(write=False):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--write',action='store_true')
-    audit(parser.parse_args().write)
+    parser.add_argument('--integral',action='store_true',
+                        help='Use the integral basis in note 23')
+    cfg=parser.parse_args()
+    if cfg.integral:
+        L=(12,2,3,0)
+        assert D==tuple(16*x+32*y for x,y in zip((1,0,0,1),L))
+        assert mm(L,L)==tuple(6*x+12*y for x,y in zip((1,0,0,1),L))
+        print('Integral basis, W',mat(L,E),'Z',mat(M,mat(L,E)))
+    audit(cfg.write)

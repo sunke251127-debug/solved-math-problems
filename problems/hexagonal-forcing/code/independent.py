@@ -11,7 +11,6 @@ from collections import Counter,defaultdict
 from pathlib import Path
 import gzip, hashlib, json, sys
 from itertools import combinations
-import networkx as nx
 from chain import chain, H
 from lattice import ROOT
 sys.path.insert(0,str(ROOT/'previous'))
@@ -30,6 +29,8 @@ def encode_graph(S):
     return vertices,nb
 
 def find_mate(nb):
+    # Only the original certificate generator uses this optional package.
+    import networkx as nx
     G=nx.Graph()
     G.add_nodes_from(range(len(nb)))
     G.add_edges_from((v,w) for v,N in enumerate(nb) for w in bits(N))

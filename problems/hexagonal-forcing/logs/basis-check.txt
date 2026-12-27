@@ -1,0 +1,73 @@
+Integer basis and original endpoint checks
+least integral
+Integral basis, W (14, 3) Z (696, 112)
+check 0 0 patterns 4 inequalities 16 equal 16 PASS
+check 0 1 patterns 1 inequalities 32 equal 0 PASS
+check 6 0 patterns 141 inequalities 416 equal 12 PASS
+check 6 1 patterns 352 inequalities 3968 equal 0 PASS
+check 6 2 patterns 115 inequalities 5152 equal 0 PASS
+check 6 3 patterns 5 inequalities 960 equal 0 PASS
+check 8 1 patterns 197 inequalities 544 equal 24 PASS
+check 8 2 patterns 1652 inequalities 19964 equal 0 PASS
+check 8 3 patterns 2109 inequalities 110384 equal 0 PASS
+check 10 2 patterns 2306 inequalities 9389 equal 48 PASS
+check 10 3 patterns 26706 inequalities 410056 equal 0 PASS
+check 12 3 patterns 18451 inequalities 84451 equal 132 PASS
+root 2 2 patterns 3 tests 19 PASS
+root 2 3 patterns 1 tests 16 PASS
+root 4 3 patterns 41 tests 537 PASS
+root 5 2 patterns 28 tests 3408 PASS
+root 5 3 patterns 63 tests 6136 PASS
+root 7 3 patterns 934 tests 97792 PASS
+checks 753240
+p 3 standalone min 44 admissible large units 1
+p 4 standalone min 128 admissible large units 2
+p 5 standalone min 256 admissible large units 4
+p 6 standalone min 512 admissible large units 11
+least original
+check 0 0 patterns 4 inequalities 16 equal 16 PASS
+check 0 1 patterns 1 inequalities 32 equal 0 PASS
+check 6 0 patterns 141 inequalities 416 equal 12 PASS
+check 6 1 patterns 352 inequalities 3968 equal 0 PASS
+check 6 2 patterns 115 inequalities 5152 equal 0 PASS
+check 6 3 patterns 5 inequalities 960 equal 0 PASS
+check 8 1 patterns 197 inequalities 544 equal 24 PASS
+check 8 2 patterns 1652 inequalities 19964 equal 0 PASS
+check 8 3 patterns 2109 inequalities 110384 equal 0 PASS
+check 10 2 patterns 2306 inequalities 9389 equal 48 PASS
+check 10 3 patterns 26706 inequalities 410056 equal 0 PASS
+check 12 3 patterns 18451 inequalities 84451 equal 132 PASS
+root 2 2 patterns 3 tests 19 PASS
+root 2 3 patterns 1 tests 16 PASS
+root 4 3 patterns 41 tests 537 PASS
+root 5 2 patterns 28 tests 3408 PASS
+root 5 3 patterns 63 tests 6136 PASS
+root 7 3 patterns 934 tests 97792 PASS
+checks 753240
+p 3 standalone min 44 admissible large units 1
+p 4 standalone min 128 admissible large units 2
+p 5 standalone min 256 admissible large units 4
+p 6 standalone min 512 admissible large units 11
+least_independent integral
+Integral basis via D-16I, scaled by 32
+q,D 4 0 partial checks 48 PASS
+q,D 6 0 partial checks 10544 PASS
+q,D 8 0 partial checks 141436 PASS
+q,D 10 0 partial checks 560881 PASS
+q,D 12 0 partial checks 645332 PASS
+q,D 2 2 partial checks 645367 PASS
+q,D 4 2 partial checks 645904 PASS
+q,D 5 1 partial checks 655448 PASS
+q,D 7 1 partial checks 753240 PASS
+Full numerical local inequalities checked twice. 317 original graphs.
+least_independent original
+q,D 4 0 partial checks 48 PASS
+q,D 6 0 partial checks 10544 PASS
+q,D 8 0 partial checks 141436 PASS
+q,D 10 0 partial checks 560881 PASS
+q,D 12 0 partial checks 645332 PASS
+q,D 2 2 partial checks 645367 PASS
+q,D 4 2 partial checks 645904 PASS
+q,D 5 1 partial checks 655448 PASS
+q,D 7 1 partial checks 753240 PASS
+Full numerical local inequalities checked twice. 317 original graphs.
