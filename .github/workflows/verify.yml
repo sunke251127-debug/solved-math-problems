@@ -70,7 +70,7 @@ jobs:
             Patterns.PermanentCut Patterns.PermanentSigns \
             Patterns.ChampionIntercept Patterns.ChampionActive \
             Patterns.ThreeBitMargin Patterns.ExcessSharp \
-            Patterns.DimerSignMove Patterns.DimerSignBoundary Patterns.DimerSignRate
+            Patterns.DimerSignAll
 
       - name: Check the independent reductions for all weights and the final ray
         run: |

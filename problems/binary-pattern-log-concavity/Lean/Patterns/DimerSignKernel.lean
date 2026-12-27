@@ -42,7 +42,7 @@ theorem D_raise (s : ℕ) (x : ℤ) :
 theorem D_ratio (s : ℕ) (x : ℤ) :
     D s (x+1) * ((x:ℝ)+1) = D s x * ((s:ℝ)+x+1) := by
   have he := vertical ((s:ℤ)+x+1) s
-  rw [add_sub_cancel] at he
+  rw [add_sub_cancel_right] at he
   push_cast at he
   rw [show (s:ℝ)+x+1-s=x+1 by ring] at he
   unfold D

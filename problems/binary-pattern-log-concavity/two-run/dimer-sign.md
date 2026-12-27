@@ -83,6 +83,8 @@ On this interval the unweighted sum in (5) is $H_{v+1}-H_u\le0$. In fact $A_{v+1
 <a name="cassini"></a>
 ## 3　Move the tiling lengths, keeping the degrees fixed
 
+[Alternating mass identity](../Lean/Patterns/DimerSignCassini.lean) · [Paired difference](../Lean/Patterns/DimerSignExchange.lean) · [Weighted sign test](../Lean/Patterns/DimerSignOrder.lean)
+
 For $a\ge1$, $h=0,1$, the second comparison is
 
 $$

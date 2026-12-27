@@ -33,7 +33,7 @@ theorem peaks {U : ℤ → ℕ}
   obtain ⟨i,_,hi,hu⟩ := he
   have hw : U r ≤ U m := by
     have ht : (fun j : ℤ => U (-j)) (-r) ≤ (fun j : ℤ => U (-j)) (-m) := by
-      apply along (by omega)
+      apply along (f:=fun j => U (-j)) (l:=-r) (r:=-m) (by omega)
       intro j _ hj
       dsimp only
       rw [show -j=-(j+1)+1 by omega]

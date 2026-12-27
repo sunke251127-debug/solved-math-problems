@@ -20,8 +20,9 @@ def tiles (a i : ℤ) : ℕ :=
 
 theorem tiles_cast (a i : ℤ) : (tiles a i:ℝ) = W a i := by
   unfold tiles W bin
-  rw [show (0 ≤ i ∧ 2*i ≤ a) = (0 ≤ i ∧ i ≤ a-i) by apply propext; omega]
-  split <;> simp
+  by_cases h : 0 ≤ i ∧ 2*i ≤ a
+  · rw [if_pos h,if_pos (by omega)]
+  rw [if_neg h,if_neg (by omega),Nat.cast_zero]
 
 theorem W_nonneg (a i : ℤ) : 0 ≤ W a i := bin_nonneg _ _
 
