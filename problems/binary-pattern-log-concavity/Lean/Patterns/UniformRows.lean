@@ -61,7 +61,7 @@ theorem step_le (p s n r a : ℕ) :
     simp only [block,row]
     exact le_add_of_nonneg_right (mul_nonneg m.hb (LongPattern.shift_nonnegative _ _ _))
   | succ r =>
-    rw [row m p s n (r+1+1)]
+    rw [row]
     exact le_add_of_nonneg_right (mul_nonneg m.hz (nonnegative m _ _ _ _ _))
 
 theorem step_lower (ht : t ≤ p) (s n r a : ℕ) :

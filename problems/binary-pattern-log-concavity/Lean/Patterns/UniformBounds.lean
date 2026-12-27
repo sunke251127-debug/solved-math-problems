@@ -69,7 +69,7 @@ theorem right_idle (p s n r a : ℕ) :
         (mul_le_mul_of_nonneg_left (baseline m _ _ _ _ _) (Nat.cast_nonneg n)))
       (Nat.cast_nonneg p))
   unfold block at hh
-  rw [row (idle m) p (s+2) n (r+2),he,zero_mul,add_zero]
+  rw [row,he,zero_mul,add_zero]
   linarith only [hh]
 
 end Patterns.Weighted.Uniform

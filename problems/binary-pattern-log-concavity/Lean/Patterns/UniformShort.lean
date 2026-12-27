@@ -21,27 +21,27 @@ theorem short (hb : m.boundary ≤ 1) (hp : 1 ≤ p) (s r : ℕ)
     have ht : m.boundary ≤ (p:ℝ) := hb.trans (by exact_mod_cast hp)
     have hh := block_le (LongPattern.shift_anti n s) p a
     unfold block at hh
-    rw [row m p s n 1 a,row m p s n 0 a,Nat.cast_zero]
+    rw [row,row,Nat.cast_zero]
     linarith only [hh,mul_le_mul_of_nonneg_right ht (LongPattern.shift_nonnegative n s a)]
   | one =>
     have ht : n < a+p := by simpa using hn
     have hh := block_le (anti m p s n 1) p a
     unfold block at hh
-    rw [row m p s n 2 a,outside m ht,mul_zero,add_zero,Nat.cast_one]
+    rw [row,outside m ht,mul_zero,add_zero,Nat.cast_one]
     linarith only [hh,mul_nonneg (Nat.cast_nonneg (α:=ℝ) p) (nonnegative m p s n 1 a)]
   | more r ih _ =>
     rw [show (r+2)/2 = r/2+1 by omega,Nat.succ_mul] at hn
     have hi := ih (a:=a+p) (by omega)
     have hz := mul_le_mul_of_nonneg_left hi m.hz
     have hh : m.z * row m p s n r (a+p) ≤ row m p s n (r+2) a := by
-      rw [row m p s n (r+2)]
+      rw [row]
       exact le_add_of_nonneg_left
         (Finset.sum_nonneg fun _ _ => nonnegative m _ _ _ _ _)
     have hu := mul_le_mul_of_nonneg_left hh
       (by positivity : 0 ≤ ((r:ℝ)+2)*p)
     have ht := block_le (anti m p s n (r+2)) p a
     unfold block at ht
-    rw [row m p s n (r+2+1)]
+    rw [row]
     push_cast
     linarith only [ht,hz,hu,
       mul_nonneg (Nat.cast_nonneg (α:=ℝ) p) (nonnegative m p s n (r+2) a)]

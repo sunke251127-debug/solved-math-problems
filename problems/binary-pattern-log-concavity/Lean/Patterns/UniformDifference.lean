@@ -22,7 +22,8 @@ theorem base_change (n s a : ℕ) :
     rw [shifted,shifted,if_pos h.le,if_pos ha,← Nat.sub_sub]
     rw [Nat.cast_sub h.le,Nat.cast_one] at hh
     linarith only [hh]
-  rw [shifted n s (a+1),if_neg (by omega),sub_zero]
+  have he : shifted n s (a+1) = 0 := by rw [shifted,if_neg (by omega)]
+  rw [he,sub_zero]
   exact mul_le_mul_of_nonneg_right
     ((sub_nonpos.mpr (Nat.cast_le.mpr h)).trans (Nat.cast_nonneg _))
     (LongPattern.shift_nonnegative _ _ _)

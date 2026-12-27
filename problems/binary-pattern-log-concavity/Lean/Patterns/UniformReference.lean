@@ -25,7 +25,6 @@ theorem odd_drop (ht : 0 < t) (ho : j%2 = 1) (h : (start j:ℝ) ≤ t) :
   unfold scale
   rw [show (j:ℝ)+1+1 = j+2 by ring]
   field_simp
-  ring
 
 theorem change_scale (ht : 0 < t) (ho : j%2 = 1) (h : (start j:ℝ) ≤ t)
     (hk : 1 ≤ k) (hj : j ≤ k+1) :

@@ -39,7 +39,7 @@ theorem row_change (hq : m.z = 0 ∨ q = p) (s n r a : ℕ) :
     have he := mul_le_mul_of_nonneg_left (base_change n s a) m.hb
     have h₀ := mul_nonneg m.hb (LongPattern.shift_nonnegative n s a)
     unfold block at hs
-    rw [row m p s n 1 a,row m p s n 1 (a+1),show reserve q n 1 = n by
+    rw [row,row,show reserve q n 1 = n by
       rw [reserve,show 1/2 = (0:ℕ) by decide,Nat.cast_zero,zero_mul,sub_zero],
       Nat.cast_one]
     linarith only [hs,he,h₀]
@@ -58,7 +58,7 @@ theorem row_change (hq : m.z = 0 ∨ q = p) (s n r a : ℕ) :
       linarith only [mul_le_mul_of_nonneg_left hi m.hz,
         mul_nonneg m.hz (nonnegative m p s n r (a+p))]
     unfold block at hs
-    rw [row m p s n (r+2) a,row m p s n (r+2) (a+1)]
+    rw [row,row]
     push_cast at hs ⊢
     linarith only [hs,hv]
 

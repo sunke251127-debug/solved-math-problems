@@ -24,7 +24,7 @@ theorem baseline (p s n r a : ℕ) : row (idle m) p s n r a ≤ row m p s n r a 
     | zero => simp only [row,idle,le_refl]
     | succ r =>
       refine le_trans ?_ (step_le m p s n (r+1) a)
-      rw [row (idle m) p s n (r+1+1)]
+      rw [row]
       have he : (idle m).z = 0 := rfl
       rw [he,zero_mul,add_zero]
       exact sum_le_sum fun i _ => ih _
@@ -39,7 +39,7 @@ theorem extra_step (p s n r a : ℕ) :
       block p (extra m p s n (r+1)) a + m.z * row m p s n r (a+p) := by
   have he : (idle m).z = 0 := rfl
   unfold block extra
-  rw [row m p s n (r+2),row (idle m) p s n (r+2),he,zero_mul,add_zero,sum_sub_distrib]
+  rw [row,row,he,zero_mul,add_zero,sum_sub_distrib]
   ring
 
 theorem delete (p s n r a : ℕ) :

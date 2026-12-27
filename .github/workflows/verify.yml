@@ -64,6 +64,9 @@ jobs:
           (( ${#modules[@]} > 0 ))
           lake exe cache get "${modules[@]}"
 
+      - name: Check the row and column estimates
+        run: lake build Patterns.UniformLinear Patterns.UniformSlope
+
       - name: Build the uniform pattern bound and density certificates
         run: lake build Patterns.UniformCount Patterns.PeakWindow
 
