@@ -257,3 +257,15 @@ example {Z : ℝ} (m : Model Z) :
   have h : Central 55 11509 279 278 :=
     ⟨by decide,by decide,by decide,by decide,by decide,by decide⟩
   simpa only [Nat.cast_ofNat] using h.odd m (by decide)
+
+example (hc : c.fits 55 278) (ho : slotsAt c%2=1) (hz : 0 ≤ z)
+    (hl : 3*(slotsAt c*c.p) ≤ 4*usable c) (hu : usable c ≤ (3*slotsAt c+4)*c.p) :
+    reference 55 278 z < c.gap z :=
+  central_odd (by decide) (by decide) hc (central_word hc.1 hc.2 hl hu) ho hz
+
+example {Z : ℝ} (m : Model Z) (n : ℕ) (h : Central 55 n 280 279) :
+    (280:ℝ)*tier m 55 n 279 0 278*tier m 55 n 281 0 280 <
+      279*tier m 55 n 279 0 279*tier m 55 n 281 0 279 := by
+  have ht := h.diagonal m
+  norm_num at ht
+  exact ht

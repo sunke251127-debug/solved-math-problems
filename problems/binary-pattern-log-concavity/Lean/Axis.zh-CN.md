@@ -467,6 +467,20 @@ $$
 $$
 [逐对消去](Patterns/AxisFlowInsideDescent.lean)把可能的亏损归到两个二项式系数的乘积。[中点下界](Patterns/AxisFlowKernelRows.lean)在二项式支撑外仍然成立。要得到得分不等式还须处理阶数的变化。
 
+<a name="middle-order"></a>
+
+## 中段换阶时的严格余量
+
+令 $p\ge55$、$k\ge278$、$3rp/4\le n\le(3r+4)p$，其中实际槽数为 $r$，阶数为 $s$，可用长度为 $n$。[`Patterns.Weighted.AxisFlow.Central.diagonal`](Patterns/AxisFlowCentralDiagonal.lean) 给出
+$$
+ (s+1)B_{r-1}^{s-1}B_{r+1}^{s+1}<sB_{r-1}^s B_{r+1}^s .
+$$
+上标表示二项式阶数。结合[奇数槽比较](#middle-minor)，得到 [`Patterns.Weighted.AxisFlow.central_odd`](Patterns/AxisFlowCentralGap.lean)。在此区间内，所有奇数槽行对任意非负权重和允许的起点都严格高于参考值。
+
+记 $H,V$ 为 $r-1$ 槽、$s-1$ 阶的自由均值和方差，记 $T=\min((H+s)/s,23p/50)$。[两个方差界](Patterns/AxisFlowCentralBounds.lean)分别为 $sV\le(57/100)H(H+s)$ 与 $V\le(114/1000)sp^2$。所以[换阶损失](Patterns/AxisFlowCentralLimit.lean)至多为 $(57/100)T$。在 $s$ 阶上，可用长度每增加一个单位，均值[至少增加 $43/100$](Patterns/AxisFlowCentralRise.lean)。两步之内，[单步平均距离](Patterns/AxisFlowCentralMass.lean)均至少为 $2T/3$。
+
+连续两个单步提供 $(43/75)T$ 的下降。一个双步能提供至少三个单步的下降量。先单后双的分支总权重[不超过](Patterns/AxisFlowCentralAdvance.lean)首步为双的分支总权重。因此双步的多余部分可以补上缺的一步，且 $43/75-57/100=1/300$。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

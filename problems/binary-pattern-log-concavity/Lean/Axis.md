@@ -467,6 +467,20 @@ $$
 $$
 [Pair removal](Patterns/AxisFlowInsideDescent.lean) reduces the possible deficit to a product of two binomial coefficients. The [midpoint bound](Patterns/AxisFlowKernelRows.lean) applies even beyond the binomial support. This comparison still needs the change of order to give a score inequality.
 
+<a name="middle-order"></a>
+
+## The change of order in the middle band
+
+Take $p\ge55$, $k\ge278$ and $3rp/4\le n\le(3r+4)p$ with actual slot count $r$, order $s$ and usable length $n$. [`Patterns.Weighted.AxisFlow.Central.diagonal`](Patterns/AxisFlowCentralDiagonal.lean) proves
+$$
+ (s+1)B_{r-1}^{s-1}B_{r+1}^{s+1}<sB_{r-1}^s B_{r+1}^s .
+$$
+The superscripts indicate binomial orders. Combined with the [odd comparison](#middle-minor), this gives [`Patterns.Weighted.AxisFlow.central_odd`](Patterns/AxisFlowCentralGap.lean). Every odd-slot row in this band is strictly above the reference for every nonnegative activity and all compatible cutoffs.
+
+Let $H,V$ be the free mean and variance at $r-1$ slots and order $s-1$. Write $T=\min((H+s)/s,23p/50)$. The [two variance estimates](Patterns/AxisFlowCentralBounds.lean) give $sV\le(57/100)H(H+s)$ and $V\le(114/1000)sp^2$. Thus [changing the order](Patterns/AxisFlowCentralLimit.lean) costs at most $(57/100)T$. At order $s$ each extra unit of length increases the mean by [at least $43/100$](Patterns/AxisFlowCentralRise.lean). The [average ordinary distance](Patterns/AxisFlowCentralMass.lean) is at least $2T/3$ throughout the two steps.
+
+Two singles therefore provide $(43/75)T$. A double step provides at least three single-step gains. The branches starting with a single then a double have [no greater total mass](Patterns/AxisFlowCentralAdvance.lean) than the branches starting with a double. The extra gain covers the missing single and $43/75-57/100=1/300$.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

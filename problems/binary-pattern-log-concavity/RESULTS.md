@@ -223,6 +223,8 @@ Lean 稿用 [`Patterns.Weighted.FixedRate.limit`](Lean/Patterns/FixedRateScore.l
 
 **[中段相邻槽比较](Lean/Axis.zh-CN.md#middle-minor)。** 允许任意非负首边权重。若 $p\ge55$、$s\ge278$、$|r-s|\le1$、$3rp\le4n$ 且 $n\le(3r+4)p$，奇数槽 $r$ 在固定阶数下的相邻行乘积至多是中心平方的 $1+x^r/C_r(x)^2$ 倍，$x=z/p^2$。
 
+**[中段换阶与奇数槽排除](Lean/Axis.zh-CN.md#middle-order)。** $p\ge55$、$k\ge278$、$3rp/4\le n\le(3r+4)p$ 时，两槽均值下降比换阶损失至少多出 $T/300$。结合固定阶数的乘积界，对任意非负权重排除这一段的全部奇数槽行。
+
 **[固定双格数的逐项比较](Lean/Axis.zh-CN.md#pieces)。** 对任意 $p\ge1$，$s+1$ 个自由部件和 $q$ 个有界部件的相邻余量计数比介于 $1+s/(t+1)$ 和 $1+(s+q)/(t+1)$。当 $q\le s+2$ 且满足链接中的两组条件之一，按双格数分组后的相邻项乘积至多是对应中心项乘积的 $64$ 倍。尚须合并需要移动双格的项。
 
 **[从右邻移走一个双格](Lean/Axis.zh-CN.md#to-left)。** 对 $p\ge55$ 和导读所列两组余量及普通格条件，移到左边的逐项代价至多为 $25$。两边都没有普通格时，若 $p\ge32$、$15(t+p)\le4p(s+2)$、$k\le2(i+1)$，移除一个双格后补回非负权重，逐项代价至多为 $9z/(5(kp)^2)$（$k\ge1$）。
