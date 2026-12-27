@@ -33,9 +33,8 @@ theorem Inside.base_ratio (h : Inside p n 0 (a+1) s)
   rw [base_step,add_mul,one_mul,add_comm (5/(p:ℝ)*_)]
   apply add_le_add le_rfl
   rw [div_mul_eq_mul_div,le_div_iff₀ hp₀]
-  have hh := congrArg (fun y : ℝ => (p:ℝ)*y) ht
-  dsimp only at hh
-  linarith only [mul_le_mul_of_nonneg_right he (base_nn m p n (a+1) s),hh]
+  apply le_of_mul_le_mul_left _ (show 0 < (s:ℝ)+1 by positivity)
+  linarith only [mul_le_mul_of_nonneg_right he (base_nn m p n (a+1) s),ht]
 
 theorem Inside.base_product (h : Inside p n 0 (a+d) s)
     (m : Model Z) (hp : 55 ≤ p) (hs : 1 ≤ s) :
