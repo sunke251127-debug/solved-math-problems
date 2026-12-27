@@ -244,6 +244,32 @@ $$
 
 两者都要求 $2k+p\le n+2$，且中心行的一次项系数为正。对任意截断，[`Patterns.Weighted.AxisPressure.negative_reference`](Patterns/AxisPressureNegative.lean) 给出 $D<0$，条件为 $k\ge124$ 和 $z/p^2\ge k^2/36$。因此非负接触必须在这个权重界以下。剩余的接触情形尚未在 Lean 中排除。
 
+<a name="reserve"></a>
+
+## 长串的条件方差
+
+固定槽数 $i$、串长 $n$ 和偏移 $a$，令 $F_s$ 表示二项式阶数为 $s$ 的[加权行](Patterns/AxisFlowZone.lean)。代价为 $c$ 的铺法按自身权重乘 $\binom{n-a-c}{s}$ 加权。剩余长度 $n-a-c-s$ 的[均值和方差](Patterns/AxisFlowSpread.lean)为
+$$
+ H_s=(s+1)F_{s+1}/F_s,\qquad V_s=H_s(H_{s+1}+1-H_s).
+$$
+
+取共同的指标上界 $R$，要求
+$$
+ p\ge4,\qquad R\ge1,\qquad i,s\le R,\qquad a+(i+2R)p\le n.
+$$
+[`Patterns.Weighted.AxisFlow.variance_bound`](Patterns/AxisFlowInterlace.lean) 给出 $0\le V_s\le ip^2/4$，允许任意非负标记权重和边界权重。若偏移 $a+d$ 仍满足长度条件，[`Patterns.Weighted.AxisFlow.offset_bounds`](Patterns/AxisFlowInterlace.lean) 给出 $11d/12\le H_s(a)-H_s(a+d)\le d$。
+
+归纳在以下两步间交替进行。
+
+1. 零阶时平移一位使均值恰好下降一。更高阶用[帕斯卡恒等式](Patterns/AxisFlowDefect.lean)得到
+$$
+ (1-H_{s+1}(a)+H_{s+1}(a+1)) H_s(a+1)(H_s(a+1)+s+1)=(s+1)V_s(a+1).
+$$
+当 $s+1\le R$ 且两处偏移都满足长度条件时，用方差界及 $H_s\ge R(2p-1)$ 得下降量与一的偏差至多为 $1/12$。
+2. 增加一槽时，各分支均值介于前一步偏移为 $a+p$ 和 $a$ 时的均值之间。双槽跳跃由前一步的[交错界](Patterns/AxisFlowBranches.lean)落在同一区间。在[共同中点](Patterns/AxisFlowMixing.lean)处估计二阶矩，每一步至多增加 $p^2/4$。
+
+以上都是有限不等式。比较三个相邻得分还要控制行比值。
+
 <a name="three"></a>
 
 ## 首个截断的全部三位模式

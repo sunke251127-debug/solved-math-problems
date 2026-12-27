@@ -70,3 +70,17 @@ example {t : ℝ} (ht : 5/4 < t) : ¬RegularPairs 5 t := by
   rw [regular_iff (p:=5) (z:=t) (by decide) (by linarith)]
   norm_num
   linarith
+
+example {Z : ℝ} (m : Model Z) :
+    0 ≤ spread (tier m 4 24 2 0) 2 ∧ spread (tier m 4 24 2 0) 2 ≤ 8 := by
+  have h := variance_bound m (p:=4) (R:=2) (n:=24) (i:=2) (a:=0) (s:=2)
+    le_rfl (by decide) le_rfl (by unfold Room; decide) le_rfl
+  norm_num at h
+  exact h
+
+example {Z : ℝ} (m : Model Z) :
+    freeMean (tier m 4 28 2 4) 2 + 11/3 ≤ freeMean (tier m 4 28 2 0) 2 := by
+  have h := (offset_bounds m (p:=4) (R:=2) (n:=28) (i:=2) (a:=0) (d:=4) (s:=2)
+    le_rfl (by decide) le_rfl (by unfold Room; decide) le_rfl).1
+  norm_num at h
+  linarith

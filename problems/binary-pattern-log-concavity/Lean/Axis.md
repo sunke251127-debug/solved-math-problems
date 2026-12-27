@@ -244,6 +244,32 @@ and the [odd loss formula](Patterns/AxisPressureOffsetLoss.lean) give $S<1/100$ 
 
 Both require $2k+p\le n+2$ and a positive linear coefficient in the central row. At all cutoffs, [`Patterns.Weighted.AxisPressure.negative_reference`](Patterns/AxisPressureNegative.lean) gives $D<0$ for $k\ge124$ and $z/p^2\ge k^2/36$. Thus a nonnegative contact must lie strictly below this weight threshold. Excluding the remaining contacts is still open in Lean.
 
+<a name="reserve"></a>
+
+## Conditional variance on long rows
+
+For fixed slot count $i$, length $n$ and offset $a$, let $F_s$ be the [weighted row](Patterns/AxisFlowZone.lean) of binomial order $s$. A tiling of cost $c$ receives its own weight times $\binom{n-a-c}{s}$. The [mean and variance](Patterns/AxisFlowSpread.lean) of the remaining length $n-a-c-s$ are
+$$
+ H_s=(s+1)F_{s+1}/F_s,\qquad V_s=H_s(H_{s+1}+1-H_s).
+$$
+
+Take a common index bound $R$ with
+$$
+ p\ge4,\qquad R\ge1,\qquad i,s\le R,\qquad a+(i+2R)p\le n.
+$$
+[`Patterns.Weighted.AxisFlow.variance_bound`](Patterns/AxisFlowInterlace.lean) gives $0\le V_s\le ip^2/4$ for all nonnegative marking and boundary weights. If the length condition holds also at $a+d$, [`Patterns.Weighted.AxisFlow.offset_bounds`](Patterns/AxisFlowInterlace.lean) gives $11d/12\le H_s(a)-H_s(a+d)\le d$.
+
+The induction alternates two steps.
+
+1. At order zero, shifting by one reduces the mean by one. At higher orders [Pascal's identity](Patterns/AxisFlowDefect.lean) gives
+$$
+ (1-H_{s+1}(a)+H_{s+1}(a+1)) H_s(a+1)(H_s(a+1)+s+1)=(s+1)V_s(a+1).
+$$
+The variance bound and $H_s\ge R(2p-1)$ bound the defect by $1/12$ whenever $s+1\le R$ and both offsets fit.
+2. The next slot has branches with means between the previous means at $a+p$ and $a$. The two-slot jump lies in this interval by [interlacing](Patterns/AxisFlowBranches.lean) at the preceding step. Testing second moments at the [common midpoint](Patterns/AxisFlowMixing.lean) costs at most $p^2/4$ per step.
+
+These are finite inequalities. Comparing three adjacent scores still requires control of the row ratios.
+
 <a name="three"></a>
 
 ## The first cutoff and all three-bit patterns

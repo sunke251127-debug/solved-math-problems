@@ -1,3 +1,4 @@
+import Patterns.AxisFlowInterlace
 import Patterns.AxisFlowPositive
 import Patterns.AxisFlowRegularFloor
 import Patterns.AxisFlowShort
