@@ -39,7 +39,8 @@ theorem left (d p t : ℕ) :
     have hd := bin_pos d t
     rw [block_end,ih,← Nat.add_assoc,bin_symm (d+p+1) t,bin_next,
       bin_symm t (d+p),step,Nat.cast_add]
-    field_simp <;> ring
+    field_simp
+    ring
 
 theorem right (d p t : ℕ) :
     block ((d:ℝ)+1) t p = bin (d+t) p / bin d p := by
@@ -48,7 +49,8 @@ theorem right (d p t : ℕ) :
   | succ p ih =>
     have hd := bin_pos d p
     rw [block_end,ih,bin_next,bin_next,step,Nat.cast_add]
-    field_simp <;> ring
+    field_simp
+    ring
 
 def A (p t x : ℕ) : ℝ :=
   let a : ℝ := (x-1).choose p
@@ -59,7 +61,8 @@ theorem identity {a b y v : ℝ} (ha : 0 < a) (hb : 0 < b) :
     4*v*a*b/(y*(y+1)*(b-a)^2) = 4*v/(y*(y+1)*spread (b/a)) := by
   have hs : spread (b/a) = (b-a)^2/(a*b) := by
     rw [spread]
-    field_simp <;> ring
+    field_simp
+    ring
   rw [hs,← mul_div_assoc,div_div_eq_mul_div]
   ring
 

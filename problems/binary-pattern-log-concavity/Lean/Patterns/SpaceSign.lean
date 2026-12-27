@@ -41,10 +41,12 @@ theorem sign (f : Coeff) {z : ℝ} (hz : (height f : ℝ) ≤ z) :
     simp only [if_neg h]
     refine ⟨fun he => (h he).elim,fun hp => ?_,fun hn => ?_⟩
     · have ha : -(a:ℝ) ≤ (a.natAbs:ℝ) := by
-        exact_mod_cast (show -a ≤ (a.natAbs:ℤ) by omega)
+        have h' := (Int.cast_le (R:=ℝ)).mpr (show -a ≤ (a.natAbs:ℤ) by omega)
+        rwa [Int.cast_neg,Int.cast_natCast] at h'
       linarith only [ha,hb,mul_le_mul_of_nonneg_left (hh.2.1 hp) hz']
     · have ha : (a:ℝ) ≤ (a.natAbs:ℝ) := by
-        exact_mod_cast (show a ≤ (a.natAbs:ℤ) by omega)
+        have h' := (Int.cast_le (R:=ℝ)).mpr (show a ≤ (a.natAbs:ℤ) by omega)
+        rwa [Int.cast_natCast] at h'
       linarith only [ha,hb,mul_le_mul_of_nonneg_left (hh.2.2 hn) hz']
 
 theorem sign_iff (f : Coeff) {z : ℝ} (hz : (height f : ℝ) ≤ z) :

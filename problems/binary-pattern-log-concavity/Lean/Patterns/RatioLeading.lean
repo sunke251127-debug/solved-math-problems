@@ -31,7 +31,7 @@ theorem coefficient (d k m : ℕ) (hp : 1 ≤ p) (hl : 1 ≤ s) :
   rw [row_left d p s hl,middle,sum_eq,add_zero,formula_rows,
     show ((d+s+1).choose (s+1):ℝ) = bin d (s+1) by rw [bin,Nat.add_assoc],
     Nat.cast_add,Nat.cast_one]
-  field_simp <;> ring
+  field_simp
 
 theorem leading (hP : 1 ≤ P) (hp : P ≤ p) (hj : j ≤ P)
     (hr : j ≤ 2*m+1) (hk : k ≤ 2*m+1) (hs : s ≤ k+1) (hl : 1 ≤ s)

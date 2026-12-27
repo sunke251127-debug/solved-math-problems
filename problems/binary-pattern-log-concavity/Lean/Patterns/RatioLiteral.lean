@@ -45,10 +45,11 @@ theorem extended_eval (ht : 0 < t) (hb : 0 < entryAt c t c.k) :
 theorem extended_continuous (hb : 0 < entryAt c 0 c.k) :
     ContinuousAt (extended c) 0 := by
   have he : Continuous (Ray.factor c) := by
+    change Continuous (fun t : ℝ => if (c.k+rowShift c)%2 = 0 then t^2 else 1)
     by_cases h : (c.k+rowShift c)%2 = 0
-    · simp only [Ray.factor,h,if_true]
+    · simp only [if_pos h]
       exact continuous_id.pow 2
-    simp only [Ray.factor,h,if_false]
+    simp only [if_neg h]
     exact continuous_const
   have h₁ := entry_continuous c (c.k-1)
   have h₂ := entry_continuous c c.k

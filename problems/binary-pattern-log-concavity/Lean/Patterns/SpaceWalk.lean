@@ -49,7 +49,7 @@ theorem near (h : n < a+s+q+p) :
   induction q generalizing a with
   | zero => rfl
   | succ q ih =>
-    have he (i : ℕ) : walk p s n q (a+i+1) = shifted n (s+q) (a+i+1) := ih _ (by omega)
+    have he (i : ℕ) : walk p s n q (a+i+1) = shifted n (s+q) (a+i+1) := ih (a:=a+i+1) (by omega)
     rw [walk]
     simp only [he]
     rw [telescope,shift_zero (by omega : n < a+p+(s+q+1)),sub_zero,Nat.add_assoc]
@@ -65,6 +65,6 @@ theorem walk_pos (hp : 1 ≤ p) (h : a+s+q ≤ n) :
     exact_mod_cast Nat.choose_pos (by omega : s ≤ n-a)
   | succ q ih =>
     rw [walk]
-    exact sum_pos' (fun _ _ => walk_nn _ _ _ _ _) ⟨0,mem_range.mpr hp,ih _ (by omega)⟩
+    exact sum_pos' (fun _ _ => walk_nn _ _ _ _ _) ⟨0,mem_range.mpr hp,ih (a:=a+0+1) (by omega)⟩
 
 end Patterns.Weighted.Space
