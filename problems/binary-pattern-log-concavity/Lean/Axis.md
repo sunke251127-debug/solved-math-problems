@@ -6,7 +6,7 @@
 
 **Separate inputs.** The [all-parameter theorem](../two-run/critical-function/25-axis.md) also uses short-word estimates, a classification for the long extras and interval computations. Given the local hypotheses below, Lean proves the intersection formula and interval count in Section 2 of that argument.
 
-**Checking the draft.** [Root decay](#root-decay) and the [integral error for nine readings](#outer-track) are new derivations on this branch. Check the build, examples and axiom audit for the same commit in [PR #10](https://github.com/sunke251127-debug/solved-math-problems/pull/10/checks).
+**Checking the draft.** [Root decay](#root-decay), [integral errors](#outer-track) and the [minimum share at large scores](#negative-ratio) are drafts. Check the build, examples and axiom audit for the same commit in [PR #10](https://github.com/sunke251127-debug/solved-math-problems/pull/10/checks).
 
 **Checking just the number of intervals?** The [return criterion](LocalAxis.md) gives a second conditional reduction. With a proven word-length table each candidate needs only a test at the weight itself and one rational probe to its left. [Density and finite columns](Bulk.md) explains which tail estimates ensure such a table exists.
 
@@ -738,7 +738,36 @@ $$
 $$
 The [polynomial times the Gaussian](Patterns/AxisFlowBellPrimitive.lean) integrates to at most $741$. For $H\ge q$, the [model integral](Patterns/AxisFlowBellIntegral.lean) is at least $25(H-q)/48-H/10^5$. Combining with the count test for $G\le qQ_k$ gives $H<q+0.0073$.
 
-These Lean sources await the full build and axiom audit. Smaller scores and the remaining shares still need estimates.
+The next section removes the assumption on the share in the same score range.
+
+<a name="negative-ratio"></a>
+
+## How small can the ordinary-tile share be?
+
+For a [candidate saddle](Patterns/AxisFlowSaddleRange.lean) with $k\ge10^{18}$ the draft proves
+$$
+ e>0.41,\qquad H<1.0073,\qquad G<0.944\ \Longrightarrow\ H<0.9514 .
+$$
+In particular [`Patterns.Weighted.AxisFlow.thin_wide`](Patterns/AxisFlowThinProfile.lean) confines a possible failure for $P\ge55$, $K\ge10^{18}$ to such a candidate. The share bound is a conclusion. The [previous test](#profile-test) supplies the last step once the following argument rules out $e\le1/4$.
+
+**Keeping both roots.** Write $M,C$ for the full normalized middle and curvature counts. Let $r$ be the slot count and $j$ the first odd integer at least $k$. Put $\eta=(1+1.9e)^{1-r}$. On $0\le p\theta\le0.01$, [the second power](Patterns/AxisFlowThinBoth.lean) satisfies $\lvert B\rvert^{r-1}\le\eta\lvert A\rvert^{r-1}$. This comparison retains the dependence on the share even when the two moduli approach each other. With
+$$
+ L=\frac{1+e}{2}\int_0^{10}\exp(-u^2/2)\,du,\qquad
+ E(g,y)=0.005(1+g)+1.005y,
+$$
+the [two integral estimates](Patterns/AxisFlowThinApproximation.lean) give
+$$
+ \lvert\pi M-L\rvert\le L E(0,\eta),\qquad
+ \lvert 2\pi C-LH\rvert\le L E(H,4r\eta).
+$$
+
+**Using the odd column.** For $e\le0.01$, pairing the powers with exponents $i,p-i$ gives [a lower bound](Patterns/AxisFlowThinWeight.lean) of $0.55$ on $ze^2/p^2$. This allows the [trial](Patterns/AxisFlowThinChoice.lean) $w=(1+1.4e)^{-j-1}\ge1.02\eta$. Otherwise use $w=0$ and $r\eta\le0.001$. The [necessary inequality](Patterns/AxisFlowThinFull.lean) is
+$$
+ (1-w)2C+\big(4(r-1)w-1.1\big)M\le0 .
+$$
+For $H\ge1.2$ the [lower bound on the same expression](Patterns/AxisFlowThinMargin.lean) is positive. For $e\le1/4$ a [direct estimate](Patterns/AxisFlowThinLower.lean) gives $H\ge1.3$, which is impossible.
+
+The build and axiom audit are pending. The remaining shares still require a slope estimate. The result does not cover every score.
 
 <a name="pieces"></a>
 

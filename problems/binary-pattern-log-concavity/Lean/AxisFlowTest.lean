@@ -444,3 +444,17 @@ example {x : ℝ} (h : SaddlePoint c z x) (hr : h.range)
     (he : 1/4 ≤ Patterns.Density.share c.p x z) (hg : h.score < 944/1000) :
     Patterns.Density.profile c.p x z < 9514/10000 :=
   h.bell_after hr hk he hg
+
+example {x : ℝ} (h : SaddlePoint c z x) (hr : h.range)
+    (hk : 1000000000000000000 ≤ c.k) :
+    41/100 < Patterns.Density.share c.p x z ∧
+      Patterns.Density.profile c.p x z < 10073/10000 :=
+  ⟨h.large_share hr hk,h.bell_flat hr hk (h.thin_exclude hr hk).le⟩
+
+example {P K : ℕ} (hp : 55 ≤ P) (hk : 1000000000000000000 ≤ K)
+    (hn : ¬AtMostTwo (valid P K)) :
+    ∃ c : Center, c.fits P K ∧ ∃ z x, ∃ h : SaddlePoint c z x, h.range ∧ h.exception ∧
+      41/100 < Patterns.Density.share c.p x z ∧
+      Patterns.Density.profile c.p x z < 10073/10000 ∧
+      (h.score < 944/1000 → Patterns.Density.profile c.p x z < 9514/10000) :=
+  thin_wide hp hk hn

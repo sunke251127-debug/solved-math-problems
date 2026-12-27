@@ -6,7 +6,7 @@
 
 **仍需外部证明。** [双区间定理](../two-run/critical-function/25-axis.md)的全参数结论还要用短串估计、长模式子族分类和严格区间计算。Lean 已从这些局部假设推出第 2 节的交集公式和区间数上界。下文把假设与无条件定理分列。
 
-**怎样核验新稿。** [两根的衰减](#root-decay)和[九个读数的积分误差](#outer-track)是本分支的新推导。请在 [PR #10](https://github.com/sunke251127-debug/solved-math-problems/pull/10/checks) 核对同一提交的编译、示例与公理审计结果。
+**怎样核验新稿。** [两根的衰减](#root-decay)、[积分误差](#outer-track)和[大得分下的单格比例下界](#negative-ratio)是本分支的新稿。请在 [PR #10](https://github.com/sunke251127-debug/solved-math-problems/pull/10/checks) 核对同一提交的编译、示例与公理审计结果。
 
 **只想核对区间数？** [恢复点判据](LocalAxis.zh-CN.md)给出另一条条件归约。给定正确的串长检验表后，每个候选权重只需查该点和左侧的一个有理数。[连续密度与有限列](Bulk.zh-CN.md)解释哪些尾部估计保证存在这样的表。
 
@@ -738,7 +738,36 @@ $$
 $$
 其中[多项式与高斯函数之积](Patterns/AxisFlowBellPrimitive.lean)的积分至多为 $741$。当 $H\ge q$ 时，[近似式的积分](Patterns/AxisFlowBellIntegral.lean)至少为 $25(H-q)/48-H/10^5$。结合 $G\le qQ_k$ 的计数判据，得到 $H<q+0.0073$。
 
-这批 Lean 稿仍待完整编译与公理审计。较低得分和其余单格比例还需估计。
+下一节在相同得分范围内去掉单格比例的下界。
+
+<a name="negative-ratio"></a>
+
+## 单格比例最低可以多小？
+
+对于 $k\ge10^{18}$ 的[候选鞍点](Patterns/AxisFlowSaddleRange.lean)，新稿给出
+$$
+ e>0.41,\qquad H<1.0073,\qquad G<0.944\ \Longrightarrow\ H<0.9514 .
+$$
+因此在 $P\ge55$、$K\ge10^{18}$ 时，[`Patterns.Weighted.AxisFlow.thin_wide`](Patterns/AxisFlowThinProfile.lean) 把可能的反例限制到这类鞍点。这里单格比例下界由推导给出。下文先排除 $e\le1/4$，再用[上一节的估计](#profile-test)完成这一步。
+
+**保留两条根。** 记完整的归一化中心计数和曲率为 $M,C$，槽数为 $r$，首个不小于 $k$ 的奇数为 $j$。令 $\eta=(1+1.9e)^{1-r}$。在 $0\le p\theta\le0.01$ 上，[两条根的幂](Patterns/AxisFlowThinBoth.lean)满足 $\lvert B\rvert^{r-1}\le\eta\lvert A\rvert^{r-1}$。即使两根的模彼此接近，这个比较也能保留单格比例的影响。取
+$$
+ L=\frac{1+e}{2}\int_0^{10}\exp(-u^2/2)\,du,\qquad
+ E(g,y)=0.005(1+g)+1.005y,
+$$
+[两个积分估计](Patterns/AxisFlowThinApproximation.lean)给出
+$$
+ \lvert\pi M-L\rvert\le L E(0,\eta),\qquad
+ \lvert 2\pi C-LH\rvert\le L E(H,4r\eta).
+$$
+
+**利用奇数列。** 当 $e\le0.01$ 时，按指数 $i,p-i$ 配对可得 $ze^2/p^2$ 的[下界](Patterns/AxisFlowThinWeight.lean)为 $0.55$，因此可以[选取](Patterns/AxisFlowThinChoice.lean) $w=(1+1.4e)^{-j-1}\ge1.02\eta$。其余情形取 $w=0$，利用 $r\eta\le0.001$。计数必须满足[线性不等式](Patterns/AxisFlowThinFull.lean)
+$$
+ (1-w)2C+\big(4(r-1)w-1.1\big)M\le0 .
+$$
+当 $H\ge1.2$ 时，[同一表达式的下界](Patterns/AxisFlowThinMargin.lean)严格为正。但在 $e\le1/4$ 时，[直接估计](Patterns/AxisFlowThinLower.lean)给出 $H\ge1.3$，因此不可能。
+
+编译与公理审计待核。其余比例还需斜率估计，较低得分也仍需处理。
 
 <a name="pieces"></a>
 
