@@ -51,7 +51,7 @@ $$
 <a name="flat"></a>
 ## 3　余下的固定见证只能是零次
 
-当 $j\le P$ 时，[`Patterns.Weighted.Recovery.two_lengths`](Patterns/RecoveryWitnesses.lean) 将每列的剩余长度减到至多两个，包括六组例外。对每个保留下来的串长，中项计数在**全部**非负权重下保持不变。
+当 $j\le P$ 时，[`Patterns.Weighted.Recovery.two_lengths`](Patterns/RecoveryWitnesses.lean) 将每列的剩余长度减到至多两个，包括六组例外。对每个保留下来的串长，中项计数在**全部**非负权重下保持不变。[完整名单](Permanent.zh-CN.md#list)进一步将串长减为至多一个，并给出 $p=P$、$k\le14$ 和 $n\le30$。
 
 仍设 $j\le P$，再排除六组例外。若 $m=0$，比较的分母为 $F(T,b)$，其中 $T=2k$ 或 $2k+1$。当 $k\ge3$ 时写 $a=(k-2)(2k-3)$。奇数情形的左邻系数上界可从 $a$ 增至 $a+k-1$。利用 $F$ 变化的精确比值即可吸收这一增量，只有 $k=3,b=2$ 需直接核对。得分二有[单独的上界](Patterns/RecoveryFlat.lean)。
 

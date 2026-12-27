@@ -56,7 +56,7 @@ theorem band_strict (hp : 1 ≤ P) (hk : 1 ≤ K) (hj : firstOddAtLeast K ≤ P)
 theorem small (hp : c.p ≤ 2) (hz : 0 ≤ z) (h : c.gap z ≤ reference P K z) :
     needed c ≤ c.n := by
   have hi := FiniteAxis.upper_row hz h
-  have hp' := c.hp
+  have hp' : 1 ≤ c.p := c.hp
   rcases (by omega : c.p = 1 ∨ c.p = 2) with he|he
   · have ht := FiniteAxis.short_support he hz hi
     unfold needed

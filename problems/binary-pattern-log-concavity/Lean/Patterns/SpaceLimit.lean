@@ -18,8 +18,7 @@ variable {p s n r a b i m : ℕ}
 theorem series_limit (p b s n r a m : ℕ) :
     Tendsto (fun z : ℝ => series p b s n r a m z / z^m) atTop (𝓝 (term p b s n r m a)) := by
   induction m with
-  | zero => simpa [series] using
-      (tendsto_const_nhds (x:=term p b s n r 0 a) (f:=(atTop : Filter ℝ)))
+  | zero => simp [series]
   | succ m ih =>
     have ht : Tendsto (fun z : ℝ => z) atTop atTop := tendsto_id
     have hh := (ih.div_atTop ht).add
@@ -29,7 +28,7 @@ theorem series_limit (p b s n r a m : ℕ) :
     filter_upwards [eventually_gt_atTop (0:ℝ)] with z hz
     change series p b s n r a m z / z^m / z + _ = series p b s n r a (m+1) z / _
     rw [series,series,sum_range_succ _ (m+1),pow_succ]
-    field_simp <;> ring
+    field_simp
 
 theorem truncate (h : ∀ i : ℕ, m < i → term p b s n r i a = 0)
     {M : ℕ} (hm : m ≤ M) (z : ℝ) :

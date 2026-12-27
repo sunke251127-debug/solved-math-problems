@@ -51,7 +51,7 @@ Therefore $(k+1)LR(j+2)P^2<4M^2$ in every positive degree, including at the six 
 <a name="flat"></a>
 ## 3. The only possible fixed witnesses have degree zero
 
-[`Patterns.Weighted.Recovery.two_lengths`](Patterns/RecoveryWitnesses.lean) gives at most two remaining lengths per column when $j\le P$, even at exceptional pairs. At either length the middle count is constant at **every** nonnegative weight.
+[`Patterns.Weighted.Recovery.two_lengths`](Patterns/RecoveryWitnesses.lean) gives at most two remaining lengths per column when $j\le P$, even at exceptional pairs. At either length the middle count is constant at **every** nonnegative weight. The [complete list](Permanent.md#list) reduces this further to one length with $p=P$, $k\le14$ and $n\le30$.
 
 Continue with $j\le P$ and exclude the six pairs. For $m=0$ the denominator comparison is $F(T,b)$ with $T=2k$ or $2k+1$. For $k\ge3$ put $a=(k-2)(2k-3)$. In the odd case the left coefficient may increase from $a$ to $a+k-1$. The exact change in $F$ absorbs it except at $k=3,b=2$, checked directly. Score two has a [separate bound](Patterns/RecoveryFlat.lean).
 

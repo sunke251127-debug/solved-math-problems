@@ -18,7 +18,8 @@
 | Which parameters force bounded validity? | [Sharp fall and six explicit crossings](Slope.md) | [最优下降界与六组交点](Slope.zh-CN.md) |
 | When are all violating centers a finite set? | [Whole-axis criterion](Ratio.md) | [全轴违例与取等](Ratio.zh-CN.md) |
 | Which score bands recover? | [Six exceptions and the exact rule](Recovery.md) | [六组例外与充要条件](Recovery.zh-CN.md) |
-| How can one find all permanent failures? | [Integer decision](Space.md) | [最终失效的整数判定](Space.zh-CN.md) |
+| Which fixed centers fail at arbitrarily large weights? | [Exact list and sharp bounds](Permanent.md) | [完整名单与最优上界](Permanent.zh-CN.md) |
+| How does the integer search work? | [The two remainders and sign tests](Space.md) | [两种余长与符号判定](Space.zh-CN.md) |
 | Which lengths attain the infimum at a given weight? | [All minimizers in a score band](IntegerSearch.md) | [任意权重下的最优串长](IntegerSearch.zh-CN.md) |
 | Can a short word prevent infinite switching? | [Finite contacts and moving lengths](CriticalOrder.md) | [有限取等与无穷切换](CriticalOrder.zh-CN.md) |
 | Which columns are needed? | [Density bounds and the minimum](Bulk.md) | [密度界与全局最小值](Bulk.zh-CN.md) |
@@ -91,6 +92,7 @@ Run `lake build` in this directory. A Lean file with `import Patterns` can use a
 | [Two possible residual lengths](Space.md#strips) and the stable set of all failing centers for $j\le P$ | [`Patterns.Weighted.Space.coeff_iff`](Patterns/SpaceLimit.lean) · [`Patterns.Weighted.Space.restrict`](Patterns/SpaceStrip.lean) · [`Patterns.Weighted.Space.stable`](Patterns/SpaceStable.lean) |
 | [Final validity in a score band](Space.md#test) for any positive parameters, including [slope ties](Space.md#ties) | [`Patterns.Weighted.Space.late_iff`](Patterns/SpaceCheck.lean) · [`Patterns.Weighted.Space.scan_iff`](Patterns/SpaceScan.lean) · [`Patterns.Weighted.Space.decides`](Patterns/SpaceDecision.lean) · [`Patterns.Weighted.Space.window_bounded`](Patterns/SpaceDecision.lean) |
 | [Exact recovery rule](Recovery.md#rule) for every bounded score band | [`Patterns.Weighted.Recovery.positive_strip`](Patterns/RecoveryBracket.lean) · [`Patterns.Weighted.Recovery.zero_strip`](Patterns/RecoveryZero.lean) · [`Patterns.Weighted.Recovery.recovery_iff`](Patterns/RecoveryClassification.lean) · [`Patterns.Weighted.Recovery.closed_form`](Patterns/RecoveryDecision.lean) |
+| [Every permanent failure](Permanent.md#list) when $j\le P$, including all splits | [`Patterns.Weighted.Permanent.frequent_iff`](Patterns/PermanentClassification.lean) · [`Patterns.Weighted.Permanent.crossing_iff`](Patterns/PermanentClassification.lean) · [`Patterns.Weighted.Permanent.sharp`](Patterns/PermanentSharp.lean) |
 | [The remaining obstruction at unrestricted scores](Recovery.md#tail) and the conditional transfer | [`Patterns.Weighted.Recovery.strict_tail_iff`](Patterns/RecoveryEscape.lean) · [`Patterns.Weighted.Recovery.valid_of_estimate`](Patterns/RecoveryTransfer.lean) |
 | [All scores](Bulk.md#columns) under the high-score estimate and strict improvement at low density | [`Patterns.Weighted.LongPattern.uniform_minimum`](Patterns/LongPatternApplications.lean) · [`Patterns.Weighted.LongPattern.full_cap`](Patterns/LongPatternFull.lean) |
 | [Return criterion](LocalAxis.md#transfer) for $1\le P\le55$ under long-family, contact and high-score hypotheses | [`Patterns.Weighted.LocalAxis.two_intervals`](Patterns/LocalTwo.lean) · [`Patterns.Weighted.LocalAxis.two_of_estimates`](Patterns/LocalScoreSide.lean) |
@@ -206,6 +208,7 @@ These are conditional deductions. The [binary pattern analysis](../two-run/criti
 | [Infinitely many switches](../two-run/envelope-steps.md) in column 3, including the exact word-length comparison at 3,534,123,909,962,772. | [Separation across all other columns, lengths and orientations](../two-run/envelope-separation.md) uses analysis and an integer certificate. The [finite reduction](../two-run/envelope-effective.md) uses effective estimates and quantifier elimination. |
 | One odd score controls all column limits. There is an exact finite-word test for the indicated third column. The abstract slope and Cassini hypotheses imply the large-score bound. | [The all-cutoff criterion](../two-run/envelope-low.md) also needs the factor estimates, [integer certificates](../two-run/verify_envelope_low.py) and comparison across the remaining patterns and scores. |
 | For $J\ge j$ the score band recovers exactly when $j\le P$ and [six pairs are excluded](Recovery.md). These conditions are necessary at unrestricted scores too. | The [transfer to all scores](Recovery.md#tail) assumes the [high-score estimate](../two-run/global-tail.md). The [final minimizing formula](../two-run/critical-function/03-last.md) uses additional integer comparisons. |
+| For $j\le P$ all [fixed permanent failures](Permanent.md) have $k\le14$ and $n\le30$. Both bounds are sharp. | The onset for a fixed score band may depend on its upper limit. [Uniformity for unbounded scores](Permanent.md#tail) uses a separate estimate. |
 | [The two candidates](../two-run/envelope-exact.md) give the finite-word infimum for $z\le1$ and the infimum of the column limits for every $z\ge0$. | [Uniformity in the target, the two switches and first ties at large cutoffs](../two-run/envelope.md) use analysis and rational certificates. |
 | [`Patterns.Density.wordProfile_iff`](Patterns/DensitySharp.lean) proves the length-16 boundary for the limiting profile. | [Which finite length minimizes the gap and why length 57 has the lowest critical weight](../two-run/density.md) |
 | [`Patterns.Hermite.all_iff`](Patterns/HermiteSharp.lean) and [`Patterns.Hermite.equality_iff`](Patterns/HermiteSharp.lean) give the two sharp step-three inequalities. | [How the Hermite thresholds determine the first tie for finite words](../two-run/hermite.md) |
@@ -256,6 +259,7 @@ For the [eventual theorem](../two-run/envelope-eventual.md), the starting length
 | Binomial estimate at equality, full degree, the finite set of all failures and the opposite case | [RatioTest](RatioTest.lean) |
 | The residual length, three integer coefficients, six positive comparisons and a negative one | [SpaceTest](SpaceTest.lean) |
 | Six exceptions, neighboring parameters, a large score band and conditional transfer | [RecoveryTest](RecoveryTest.lean) |
+| A score-fourteen witness, changes of orientation and simultaneous failure sets | [PermanentTest](PermanentTest.lean) |
 | Even starting score, unbounded cap and two signs at a critical root | [ScoreBandsTest](ScoreBandsTest.lean) |
 | The density cutoff, an interior minimum and finite-column reduction | [BulkTest](BulkTest.lean) |
 | Integer switches, rounding errors, global hypotheses and the score-689 example | [TurningTest](TurningTest.lean) |

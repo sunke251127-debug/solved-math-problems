@@ -38,12 +38,12 @@ theorem whole_axis (hp : 1 ≤ P) (hk : 1 ≤ K) (hj : firstOddAtLeast K ≤ J)
   exact ⟨N,hN⟩
 
 theorem test (hp : 1 ≤ P) (hk : 1 ≤ K) (hj : firstOddAtLeast K ≤ J) :
-    ∃ N, ∀ z, z ∈ window P K J ↔ WindowTest P K J N z := by
+    ∃ N, ∀ z, z ∈ LongPattern.window P K J ↔ WindowTest P K J N z := by
   obtain ⟨N,hN⟩ := cap_retains hp hk J
   exact ⟨N,fun z => window_test hp hk hj (hN z)⟩
 
 theorem pieces (hp : 1 ≤ P) (hk : 1 ≤ K) (hj : firstOddAtLeast K ≤ J) :
-    Pieces (fun z => z ∈ window P K J) := by
+    Pieces (fun z => z ∈ LongPattern.window P K J) := by
   obtain ⟨N,hN⟩ := test hp hk hj
   exact (test_pieces hp hk J N).congr fun z _ => (hN z).symm
 

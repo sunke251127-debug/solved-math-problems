@@ -209,6 +209,7 @@ def check_axis_guides(base):
         base / "Lean" / "Ratio",
         base / "Lean" / "Space",
         base / "Lean" / "Recovery",
+        base / "Lean" / "Permanent",
         base / "Lean" / "ScoreBands",
         base / "Lean" / "FiniteAxis",
         base / "Lean" / "LowScores",
@@ -325,6 +326,76 @@ def check_slope_table(base):
     print(f"{len(cases)} crossing intervals matched to Lean and both guides.")
 
 
+def literal_rows(base, extra, limit):
+    """Count overlaps by score and extra hits, conditioning only the last bit."""
+    prefixes = {pat[:i] for pat in (base, extra) for i in range(len(pat))}
+    edges = {}
+    for state in prefixes:
+        for bit in "01":
+            s = state + bit
+            target = max((p for p in prefixes if s.endswith(p)), key=len)
+            edges[state, bit] = target, int(s.endswith(base)), int(s.endswith(extra))
+    states = {("", 0, 0): 1}
+    rows = {}
+    for n in range(1, limit + 1):
+        new = {}
+        for (state, k, h), count in states.items():
+            for bit in "01":
+                target, a, b = edges[state, bit]
+                key = target, k+a+b, h+b
+                new[key] = new.get(key, 0) + count
+                if bit == "1":
+                    poly = rows.setdefault((n, k+a+b), {})
+                    poly[h+b] = poly.get(h+b, 0) + count
+        states = new
+    return rows
+
+
+def check_permanent_table(base):
+    """Recover the six rows from the original words at the remaining lengths."""
+    def interval(scores):
+        if not scores:
+            return "—"
+        lo, hi = scores[0], scores[-1]
+        if scores != list(range(lo, hi+1)):
+            raise ValueError(f"Permanent scores are not consecutive: {scores}")
+        return f"${lo}$" if lo == hi else rf"${lo}\le k\le{hi}$"
+
+    lean = base / "Lean"
+    cases = ((5, 4), (5, 5), (6, 4), (6, 5), (7, 4), (7, 6))
+    orientations = (("10", "01"), ("01", "10"), ("01", "01"), ("10", "10"))
+    expected = []
+    total = 0
+    for p, cutoff in cases:
+        j = cutoff + (cutoff % 2 == 0)
+        entries = []
+        for short, (x, y) in orientations:
+            splits = [literal_rows(short, x*(a+1) + y*(p-a+1), 35) for a in range(p+1)]
+            if any(rows != splits[0] for rows in splits[1:]):
+                raise ValueError(f"Split mismatch at {p}, {short}, {x}")
+            scores = []
+            for k in range(cutoff, 16):
+                n = 2*k + int(short == "10") + p - 3
+                left, mid, right = (splits[0][n, i] for i in (k-1, k, k+1))
+                if set(left) != {0, 1} or set(mid) != {0} or set(right) != {0}:
+                    raise ValueError(f"Check degrees at {(p, k, n, short, x)}")
+                diff = (k+1)*left[1]*right[0]*(j+2)*p*p - 4*mid[0]**2
+                if diff == 0:
+                    raise ValueError(f"Tied slope at {(p, k, n, short, x)}")
+                if diff > 0:
+                    scores.append(k)
+            entries.append(scores)
+        count = sum(map(len, entries)) * (p+1)
+        total += count
+        cells = [f"$({p},{cutoff})$", *map(interval, entries), f"${count}$"]
+        expected.append("| " + " | ".join(cells) + " |")
+    for guide in (lean / "Permanent.md", lean / "Permanent.zh-CN.md"):
+        rows = [s for s in guide.read_text(encoding="utf-8").splitlines() if re.match(r"\| \$\(\d+,", s)]
+        if rows != expected:
+            raise ValueError(f"Check permanent failures in {guide.name} against {expected}")
+    print(f"{total} permanent failures across six parameter pairs matched to both guides.")
+
+
 def main():
     base = Path(__file__).resolve().parents[1]
     repo = base.parents[1]
@@ -339,6 +410,7 @@ def main():
     check_critical_table(base)
     check_fifth_table(base)
     check_slope_table(base)
+    check_permanent_table(base)
     check_axis_guides(base)
     lean_guides = set(lean.glob("*.md"))
     pages = {index, *lean_guides, *registers, repo / "README.md", repo / "README.zh-CN.md",

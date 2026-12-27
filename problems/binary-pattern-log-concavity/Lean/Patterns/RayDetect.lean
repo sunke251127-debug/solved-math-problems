@@ -23,16 +23,16 @@ theorem stabilizes_iff (hp : 1 ≤ P) (hk : 1 ≤ K) :
   exact ⟨N,table_of_test hp hk h (fun z _ => hN z)⟩
 
 theorem final_band (hp : 1 ≤ P) (hk : 1 ≤ K) (hj : firstOddAtLeast K ≤ J) :
-    (∀ᶠ z : ℝ in atTop, z ∈ window P K J) ∨
+    (∀ᶠ z : ℝ in atTop, z ∈ LongPattern.window P K J) ∨
       ∃ c : Center, c.k ≤ J ∧ ∀ᶠ z : ℝ in atTop, fails P K c z := by
   obtain ⟨N,hN⟩ := eventually_retains hp hk J
   have hs : ∀ᶠ z : ℝ in atTop, ∀ d ∈ list P K J N, ∀ w ≥ z, fails P K d z ↔ fails P K d w :=
     (eventually_all_finite (list_finite P K J N)).mpr
       fun d _ => final_piece (fails_pieces P K d)
-  by_cases h : ∀ᶠ z : ℝ in atTop, z ∈ window P K J
+  by_cases h : ∀ᶠ z : ℝ in atTop, z ∈ LongPattern.window P K J
   · exact .inl h
   right
-  have he : ∃ᶠ z : ℝ in atTop, z ∉ window P K J := by simpa [Frequently] using h
+  have he : ∃ᶠ z : ℝ in atTop, z ∉ LongPattern.window P K J := by simpa [Frequently] using h
   obtain ⟨z,hz,hr,ht,hu⟩ :=
     (he.and_eventually (hN.and (hs.and (eventually_ge_atTop (0:ℝ))))).exists
   rw [window_iff hp hk hj hu] at hz
@@ -46,7 +46,7 @@ def FinalTest (P K : ℕ) : Prop :=
 
 theorem final_iff (hp : 1 ≤ P) (hk : 1 ≤ K) :
     FinalTest P K ↔ ∃ J ≥ firstOddAtLeast K,
-      ∀ᶠ z : ℝ in atTop, z ∈ valid P K ↔ z ∈ window P K J := by
+      ∀ᶠ z : ℝ in atTop, z ∈ valid P K ↔ z ∈ LongPattern.window P K J := by
   constructor
   · rintro (hv|⟨c,hc⟩)
     · exact ⟨_,le_rfl,hv.mono fun _ h => iff_of_true h (valid_subset hp hk le_rfl h)⟩

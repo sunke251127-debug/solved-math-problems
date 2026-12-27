@@ -41,9 +41,9 @@ theorem top_exists (hp : 2 ≤ c.p) (hz : 0 ≤ z) (hi : 0 < c.row z k) :
     intro i he
     have := ((coeff_iff c hp k i).mp he).1
     exact mem_Iic.mpr (by omega)
-  obtain ⟨m,hm,hh⟩ := hf.exists_isGreatest ⟨0,constant_pos hp hz hi⟩
+  obtain ⟨m,hm,hh⟩ := Set.exists_max_image S id hf ⟨0,constant_pos hp hz hi⟩
   refine ⟨m,hm,fun i h => le_antisymm ?_ (term_nn _ _ _ _ _ _ _)⟩
-  exact not_lt.mp fun he => h.not_ge (hh he)
+  exact not_lt.mp fun he => h.not_ge (hh i he)
 
 theorem neighbors (hp : 2 ≤ c.p) (hz : 0 ≤ z) (hg : c.gap z ≤ reference P K z) :
     ∃ l m u, Top c (c.k-1) l ∧ Top c c.k m ∧ Top c (c.k+1) u := by

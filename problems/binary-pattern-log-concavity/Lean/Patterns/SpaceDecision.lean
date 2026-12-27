@@ -37,7 +37,7 @@ theorem decides (hp : 1 ≤ P) (hk : 1 ≤ K) (hj : firstOddAtLeast K ≤ J) :
   exact ⟨c,(exact_iff hp hk h).mpr ⟨hi,(permanent hp).mp he.frequently⟩⟩
 
 theorem final_window (hp : 1 ≤ P) (hk : 1 ≤ K) (hj : firstOddAtLeast K ≤ J) :
-    ∀ᶠ z : ℝ in atTop, z ∈ window P K J ↔ obstruction P K J = false := by
+    ∀ᶠ z : ℝ in atTop, z ∈ LongPattern.window P K J ↔ obstruction P K J = false := by
   cases he : obstruction P K J with
   | false =>
     have h := (Ray.final_band hp hk hj).resolve_right (fun ht => by
@@ -52,7 +52,7 @@ theorem final_window (hp : 1 ≤ P) (hk : 1 ≤ K) (hj : firstOddAtLeast K ≤ J
       (by decide)
 
 theorem window_bounded (hp : 1 ≤ P) (hk : 1 ≤ K) (hj : firstOddAtLeast K ≤ J) :
-    BddAbove (window P K J) ↔ obstruction P K J = true := by
+    BddAbove (LongPattern.window P K J) ↔ obstruction P K J = true := by
   constructor
   · rintro ⟨u,hu⟩
     obtain ⟨z,hz,he⟩ := ((eventually_gt_atTop u).and (final_window hp hk hj)).exists

@@ -4,7 +4,7 @@ import Patterns.RecoveryEscape
 # Transfer from the analytic high-score estimate
 
 The estimate below is an explicit input. Its single exceptional
-constant is 2/3 when P=1. In the recovery case P=1 forces j=1,
+constant is 2/3 when P=1. Under j≤P the case P=1 forces j=1,
 so there is still strict separation from the reference rate.
 The bounded score classification requires no such input.
 -/
@@ -23,23 +23,22 @@ def Estimate (P K : ℕ) :=
     (∀ i, (c i).fits P K ∧ 0 < (c i).row (z i) (c i).k) →
     ∀ a : ℝ, edge P < a → ∀ᶠ i in atTop, -(c i).gap (z i) / z i < a
 
-theorem edge_lt (hp : 1 ≤ P) (hk : 1 ≤ K) (hg : Good P K) :
+theorem edge_lt (hp : 1 ≤ P) (hk : 1 ≤ K) (hj : firstOddAtLeast K ≤ P) :
     edge P < Ray.rate P (firstOddAtLeast K) := by
   by_cases h : P=1
   · have hi : firstOddAtLeast K = P := by
       have h₁ := firstOddAtLeast_pos K hk
-      have h₂ := hg.1
       omega
     rw [hi,h]
     norm_num [edge,Ray.rate]
   rw [edge,if_neg h]
   exact Ray.rate_pos hp _
 
-theorem no_escape (hp : 1 ≤ P) (hk : 1 ≤ K) (hg : Good P K) (hs : Estimate P K) :
+theorem no_escape (hp : 1 ≤ P) (hk : 1 ≤ K) (hj : firstOddAtLeast K ≤ P) (hs : Estimate P K) :
     ¬ Escape P K := by
   rintro ⟨z,c,hz,hi,he⟩
   let j := firstOddAtLeast K
-  obtain ⟨a,ha,hr⟩ := exists_between (edge_lt hp hk hg)
+  obtain ⟨a,ha,hr⟩ := exists_between (edge_lt hp hk hj)
   have hl := hs z c hz hi (fun i => ⟨(he i).1,(he i).2.1⟩) a ha
   have ht : Tendsto (fun i => Slope.intercept P j/z i) atTop (𝓝 0) :=
     tendsto_const_nhds.div_atTop hz
@@ -52,7 +51,7 @@ theorem no_escape (hp : 1 ≤ P) (hk : 1 ≤ K) (hg : Good P K) (hs : Estimate P
 
 theorem strict_of_estimate (hp : 1 ≤ P) (hk : 1 ≤ K) (hs : Estimate P K) :
     StrictTail P K ↔ Good P K :=
-  (strict_tail_iff hp hk).trans ⟨And.left,fun hg => ⟨hg,no_escape hp hk hg hs⟩⟩
+  (strict_tail_iff hp hk).trans ⟨And.left,fun hg => ⟨hg,no_escape hp hk hg.1 hs⟩⟩
 
 theorem valid_of_estimate (hp : 1 ≤ P) (hk : 1 ≤ K) (hs : Estimate P K) :
     (∀ᶠ z : ℝ in atTop, z ∈ valid P K) ↔ Good P K := by

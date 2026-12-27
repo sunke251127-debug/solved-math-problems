@@ -17,6 +17,7 @@
 | 一阶修正没有给出截断时，哪些参数仍会永久失效？ | [六条短串与精确交点区间](../../Lean/Slope.zh-CN.md#six) · [最优下降界](../../Lean/Slope.zh-CN.md#rate) · [研究稿的完整分类](03-last.md) |
 | 曾经失效的中心集合何时有限？ | [固定得分范围的充要条件](../../Lean/Ratio.zh-CN.md#axis) · [二项式因子配对](../../Lean/Ratio.zh-CN.md#product) |
 | 固定得分范围最终恢复吗？ | [两个截断的充要条件](../../Lean/Recovery.zh-CN.md#rule) · [排除正次数](../../Lean/Recovery.zh-CN.md#positive) · [有限搜索](../../Lean/Space.zh-CN.md#test) |
+| 哪些固定中心越过交点就一直失效？ | [六组例外的完整名单与最优上界](../../Lean/Permanent.zh-CN.md#list) · [得分一致性](../../Lean/Permanent.zh-CN.md#tail) |
 | 给定权重，怎样找全最优串长？ | [得分有界时的选点与证明](../../Lean/IntegerSearch.zh-CN.md) · [有理数程序](../score_band.py) |
 | 短串会阻止无穷切换吗？ | [根处的有限表](../../Lean/CriticalOrder.zh-CN.md#list) · [允许相切的充要条件](../../Lean/CriticalOrder.zh-CN.md#switch) |
 | 哪些根和权重可能取等？ | [相邻列判据的离散证明](04-discrete.zh-CN.md) · [二阶符号与严格上界](../../Lean/Second.zh-CN.md) · [有限取等与代数次数](../../Lean/Contacts.zh-CN.md) |

@@ -19,6 +19,7 @@ These are AI-assisted research notes. The arguments combine analysis, integer co
 | What forces bounded validity even without a first-order cutoff? | [Six short words and exact crossing brackets](../../Lean/Slope.md#six) · [Sharp rate of decrease](../../Lean/Slope.md#rate) · [Full classification in the draft](03-last.md) |
 | Which centers ever violate the reference? | [Exact finiteness criterion at bounded scores](../../Lean/Ratio.md#axis) · [Pairing the binomial factors](../../Lean/Ratio.md#product) |
 | Does a fixed score band eventually recover? | [Exact condition on the two cutoffs](../../Lean/Recovery.md#rule) · [Positive degrees](../../Lean/Recovery.md#positive) · [Finite scan](../../Lean/Space.md#test) |
+| Which fixed centers fail forever after one crossing? | [All six cases and both sharp bounds](../../Lean/Permanent.md#list) · [The remaining uniformity question](../../Lean/Permanent.md#tail) |
 | How do I find every minimizer at a fixed weight? | [Selection and proof for bounded scores](../../Lean/IntegerSearch.md) · [Rational solver](../score_band.py) |
 | Can a short word prevent infinite switching? | [A finite list at the root](../../Lean/CriticalOrder.md#list) · [Exact criterion, including tangencies](../../Lean/CriticalOrder.md#switch) |
 | Where can equality occur? | [Discrete proof of the neighboring-score test](04-discrete.md) · [Second-order signs and strict bounds](../../Lean/Second.md) · [Finite ties and degree bounds](../../Lean/Contacts.md) |

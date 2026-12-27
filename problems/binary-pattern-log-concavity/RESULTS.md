@@ -65,6 +65,8 @@ $$
 
 **[每个有界得分范围最终恢复的充要条件](Lean/Recovery.zh-CN.md)。** 保留 $K\le k\le J$ 且 $j\le J$ 时，上述必要条件同时充分，判据与 $J$ 无关。[`Patterns.Weighted.Recovery.recovery_iff`](Lean/Patterns/RecoveryClassification.lean) 和 [`Patterns.Weighted.Recovery.strict`](Lean/Patterns/RecoveryClassification.lean) 覆盖全部模式拆分和串长。条件满足时，所有有限正支撑中心最终同时严格高于参照。否则同一个固定中心足以永久压低参照。[`Patterns.Weighted.Recovery.closed_form`](Lean/Patterns/RecoveryDecision.lean) 将有限搜索化为两个参数的判断。
 
+**[哪些固定中心能一直失效？](Lean/Permanent.zh-CN.md#list)** 若 $j\le P$，由 [`Patterns.Weighted.Permanent.frequent_iff`](Lean/Patterns/PermanentClassification.lean) 及 [`Patterns.Weighted.Permanent.crossing_iff`](Lean/Patterns/PermanentClassification.lean)，在任意大的权重处失效等价于入选表格，也等价于从唯一的代数交点之后一直失效。所有入选者都有 $p=P,\ n=2k+\rho+d+P-3$。每个方向与得分只剩一个串长，拆分不限。得分至多 $14$、串长至多 $30$，方向 III 的[同一个例子](Lean/Patterns/PermanentSharp.lean)同时达到两界。对每个固定的 $J\ge14$，全部失效中心最终恰好是同一张表。由 [`Patterns.Weighted.Permanent.fourteen`](Lean/Patterns/PermanentTransfer.lean)，若某一得分上界以上最终一致严格通过，则上界可取 $14$。
+
 **[怎样推广到无界得分？](Lean/Recovery.zh-CN.md#tail)** 起效权重仍可依赖 $J$。由 [`Patterns.Weighted.Recovery.strict_tail_iff`](Lean/Patterns/RecoveryEscape.lean)，若上述判据成立，只需且必须排除 $z,k$ 同时趋于无穷且 $G\le D$ 的序列。[`Patterns.Weighted.Recovery.valid_of_estimate`](Lean/Patterns/RecoveryTransfer.lean) 以[独立高分估计](two-run/global-tail.md)为假设得到全得分的最终恢复判据。
 
 **[精确斜率与渐近线](Lean/Slope.zh-CN.md#rate)。** 令 $R=4/((j+2)P^2)$。对任意 $0\le x\le y$，[`Patterns.Weighted.Slope.optimal`](Lean/Patterns/SlopeOptimal.lean) 给出最优上界 $D(x)-D(y)\le R(y-x)$，且 $D(z)+Rz$ [非减趋于](Lean/Patterns/SlopeAsymptote.lean) $Q_j+(j-1)(j+3)/(3(j+2))$。[`Patterns.Weighted.Slope.classify`](Lean/Patterns/SlopeParallel.lean) 因而能判定所有始终有支撑、间隙为 $a-bz$ 且 $b\ge R$ 的中心是否唯一一次穿过参照。
@@ -79,7 +81,7 @@ $$
 
 **[哪些得分范围最终恢复？](Lean/Space.zh-CN.md)** 取 $K\le k\le J$ 且 $j\le J$。[`Patterns.Weighted.Space.decides`](Lean/Patterns/SpaceDecision.lean) 和 [`Patterns.Weighted.Space.window_bounded`](Lean/Patterns/SpaceDecision.lean) 给出只用整数的充要判定。返回真等价于存在一个固定中心长期失效，也等价于这段得分的有效集有上界。返回假则所有充分大的权重都通过这段得分。要推广到全部得分，仍需一致控制高得分。
 
-若 $j\le P$，连同全部拆分在内的[失效中心集合最终固定](Lean/Patterns/SpaceStable.lean)。写 $m$ 为中项次数，则只剩 $p\ge5,\ r\ge2m+3$ 及 $n=r+s+(p-2)m+p-4+v$，其中 $v=0,1$ 且 $p-4+v\ge2$。按[编号](Lean/Patterns/SpaceProbe.lean) $2m+v<k$，每列至多检验 $k$ 个位置。[三个二项式计数](Lean/Space.zh-CN.md#ties)就能处理斜率不等的情形。平手时再比较消去分母后的整数多项式，从最高非零项决定符号。 当 $m\ge1$ 时，[`Patterns.Weighted.Recovery.positive_strip`](Lean/Patterns/RecoveryBracket.lean) 用四个单变量正系数多项式和两个递推不等式排除全部长期失效。因此每列最终最多只剩 $m=0$ 的两个长度。
+若 $j\le P$，连同全部拆分在内的[失效中心集合最终固定](Lean/Patterns/SpaceStable.lean)。写 $m$ 为中项次数，则只剩 $p\ge5,\ r\ge2m+3$ 及 $n=r+s+(p-2)m+p-4+v$，其中 $v=0,1$ 且 $p-4+v\ge2$。按[编号](Lean/Patterns/SpaceProbe.lean) $2m+v<k$，每列至多检验 $k$ 个位置。[三个二项式计数](Lean/Space.zh-CN.md#ties)就能处理斜率不等的情形。平手时再比较消去分母后的整数多项式，从最高非零项决定符号。当 $m\ge1$ 时，[`Patterns.Weighted.Recovery.positive_strip`](Lean/Patterns/RecoveryBracket.lean) 用四个单变量正系数多项式和两个递推不等式排除全部长期失效。在 $m=0$ 时，[进一步的比较](Lean/Permanent.zh-CN.md#proof)排除 $v=0$ 并逐项判定 $v=1$。
 
 **[连续密度与全局最优](Lean/Bulk.zh-CN.md)。** 对 $p\ge1$、$z>0$、$0<x<1$，[`Patterns.Weighted.LocalAxis.weight_bound`](Lean/Patterns/LocalProfile.lean)和[短模式界](Lean/Patterns/DensityLength.lean)证明 $H_p(x,z)\le1$ 只可能发生于 $16\le p+2<4\sqrt z$。截在 1 的下确界[在紧集上取到](Lean/Patterns/LocalFloor.lean)，且[连续](Lean/Patterns/LocalTube.lean)。[`Patterns.Weighted.LocalAxis.Rectangles.uniform_minimum`](Lean/Patterns/LocalMinimum.lean)在[有限列条件](Lean/Bulk.zh-CN.md#columns)下给出有界权重区间上的矩形归约，并保留全部最优中心。[长模式条件已消去](Lean/Patterns/LongPatternApplications.lean)。[高得分尾界与低密度处的严格改进](two-run/envelope-effective.md)可由解析证明提供。在一阶许可范围的紧子集上，[全局值也可归约到有限个串长和参照](Lean/Patterns/LongPatternFull.lean)。
 
