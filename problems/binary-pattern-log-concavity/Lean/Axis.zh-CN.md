@@ -420,6 +420,20 @@ $$
 
 [`Patterns.Weighted.AxisFlow.valid_restricted`](Patterns/AxisFlowScreenRows.lean) 给出上述检验与[短串检验](#short-words)合用前后有效权重集的等式。[`Patterns.Weighted.AxisFlow.universal_restricted`](Patterns/AxisFlowScreenRows.lean) 将猜想等价地归结到缩小后的行族。实际得分仍然无上界。
 
+<a name="tilt-length"></a>
+
+## 一次几何倾斜给出长度比较
+
+记 $F$ 为偏移 $a$ 上的非负线性组合，$B_s(n)$ 为 $\binom{n-a}{s}$ 的同一组合，支撑外取零。[耗时分布](Patterns/AxisFlowTiltRows.lean)可以表示四种方向。取 $s\ge256$, $9/10\le q<1$, $M=s/(1-q)$ 且 $F(q^a)>0$。只在一个长度上检验
+$$
+  s F\big(q^a(n-a+1/2-M)^2\big)\le(12/25)M^2 F(q^a).
+$$
+[`Patterns.Weighted.AxisFlow.Concentrated.length`](Patterns/AxisFlowTiltLength.lean) 给出
+$$
+ B_{s+2}(n) B_{s+2}(n+2)<B_{s+2}(n+1)^2.
+$$
+为看清倾斜的作用，令 $H(j)=q^j\binom js$, $J=\lfloor M\rfloor$, $L=s(j+1/2-M)^2/M^2$。[相邻差分](Patterns/AxisFlowTiltBoth.lean)给出 $H(j)\ge(1-5L/8)H(J)$，且 $L\ge29/50$ 时 $H(j)\le4H(J)/5$。因此 [$(L-1/2)H(j)\le(4/5)(L-12/25)H(J)$](Patterns/AxisFlowTiltTail.lean)。求和后得到[条件方差](Patterns/AxisFlowTiltConditional.lean)至多 $M^2/(2s)$。阶数 $s+1$ 的[自由均值增量](Patterns/AxisFlowTiltRise.lean)介于 $3/8$ 与 $1$ 之间。再用帕斯卡恒等式即得严格比较。对具体行族还须验证前提。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

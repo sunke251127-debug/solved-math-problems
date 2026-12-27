@@ -420,6 +420,20 @@ Here is why the strict reverse inequality holds. Write $t=ps/N\le1/4$, $d_i=C_{i
 
 [`Patterns.Weighted.AxisFlow.valid_restricted`](Patterns/AxisFlowScreenRows.lean) gives equality of the two sets of weights after these tests and the [short-row test](#short-words). [`Patterns.Weighted.AxisFlow.universal_restricted`](Patterns/AxisFlowScreenRows.lean) transfers the conjecture to this smaller family. It still includes unbounded scores.
 
+<a name="tilt-length"></a>
+
+## A length comparison from one geometric tilt
+
+Write $F$ for a positive linear combination of offsets $a$, and $B_s(n)$ for the same combination of $\binom{n-a}{s}$, with zero below the support. The [cost distribution](Patterns/AxisFlowTiltRows.lean) gives all four rows. Suppose $s\ge256$, $9/10\le q<1$, $M=s/(1-q)$ and $F(q^a)>0$. Test a single length,
+$$
+  s F\big(q^a(n-a+1/2-M)^2\big)\le(12/25)M^2 F(q^a).
+$$
+[`Patterns.Weighted.AxisFlow.Concentrated.length`](Patterns/AxisFlowTiltLength.lean) gives
+$$
+ B_{s+2}(n) B_{s+2}(n+2)<B_{s+2}(n+1)^2.
+$$
+To see the effect of the tilt, put $H(j)=q^j\binom js$, $J=\lfloor M\rfloor$, $L=s(j+1/2-M)^2/M^2$. The [successive differences](Patterns/AxisFlowTiltBoth.lean) give $H(j)\ge(1-5L/8)H(J)$ and $H(j)\le4H(J)/5$ when $L\ge29/50$. Hence [$(L-1/2)H(j)\le(4/5)(L-12/25)H(J)$](Patterns/AxisFlowTiltTail.lean). Summing gives [conditional variance](Patterns/AxisFlowTiltConditional.lean) at most $M^2/(2s)$. The [change in the free mean](Patterns/AxisFlowTiltRise.lean) at order $s+1$ is between $3/8$ and $1$. Pascal's identity gives the displayed strict inequality. Checking the hypothesis for a family of rows is a separate step.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

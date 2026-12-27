@@ -236,3 +236,11 @@ example (hc : c.fits 55 278) (hl : LongWord c) (hv : z ∈ valid 55 278) :
   long_valid (by decide) (by decide) hc hc.1 hc.2 hl hv
 
 example : valid 1 1 = restrictedSet 1 1 := valid_restricted (by decide) (by decide)
+
+example {Z : ℝ} (m : Model Z) {p n a : ℕ} (h : Tests m p n i a 276) :
+    tier m p n i a 278*tier m p (n+2) i a 278 < tier m p (n+1) i a 278^2 :=
+  h.length
+
+example {q M v : ℝ} {F : OffsetSum} {n : ℕ} (h : Concentrated F n 276 q M v) :
+    3/8 ≤ freeMean (weightedRow F (n+1)) 277-freeMean (weightedRow F n) 277 :=
+  h.rise.1
