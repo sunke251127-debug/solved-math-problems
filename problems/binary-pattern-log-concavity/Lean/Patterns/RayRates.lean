@@ -67,6 +67,7 @@ theorem iv_origin (hb : c.base = true) (hs : c.start = true) (ho : c.k%2 = 1) :
   have ht : 0 < (c.p:ℝ) := by exact_mod_cast c.hp
   rw [odd_origin c (by simpa [hr] using ho),he,hr,Nat.add_zero,lead_odd ho,pref,hd,rate]
   push_cast
-  field_simp <;> ring
+  field_simp
+  ring
 
 end Patterns.Weighted.Ray

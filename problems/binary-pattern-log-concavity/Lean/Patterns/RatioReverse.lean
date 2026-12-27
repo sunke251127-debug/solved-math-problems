@@ -43,7 +43,11 @@ theorem rev_continuous (p b s n r a : ℕ) :
   | one => exact continuous_const
   | more r ih ih' =>
     have h : Continuous (fun t : ℝ => if r%2 = 0 then t else 1) := by
-      by_cases hr : r%2 = 0 <;> simp [hr]
+      by_cases hr : r%2 = 0
+      · simp only [if_pos hr]
+        exact continuous_id
+      · simp only [if_neg hr]
+        exact continuous_const
     exact (h.mul (continuous_finset_sum (range p) fun i _ => ih' (a+i+1))).add (ih (a+p))
 
 theorem even_top (p b s n m a : ℕ) :

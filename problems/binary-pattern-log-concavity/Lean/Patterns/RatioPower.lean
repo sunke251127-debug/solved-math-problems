@@ -18,7 +18,8 @@ theorem recurrence (hr : 0 < r) (n : ℕ) :
       spread (r^(n+1)) - spread (r^n) + spread r * (spread (r^(n+1)) + 2) := by
   rw [pow_succ,pow_succ]
   unfold spread
-  field_simp <;> ring
+  field_simp
+  ring
 
 theorem increment (hr : 1 < r) (n : ℕ) :
     (2*((n:ℝ)+1)+1) * spread r < spread (r^(n+2)) - spread (r^(n+1)) := by
@@ -33,7 +34,7 @@ theorem increment (hr : 1 < r) (n : ℕ) :
     have he' := h 0
     have hz : spread 1 = 0 := by norm_num [spread]
     simp only [pow_zero,pow_one,zero_add,hz] at he he'
-    rw [Nat.cast_zero]
+    simp only [zero_add,pow_one,Nat.cast_zero]
     linarith only [he,he']
   | succ n ih =>
     rw [Nat.cast_succ,recurrence hp (n+1)]
@@ -42,6 +43,7 @@ theorem increment (hr : 1 < r) (n : ℕ) :
 theorem powers (hr : 1 < r) {m : ℕ} (hm : 2 ≤ m) :
     (m:ℝ)^2 * spread r < spread (r^m) := by
   obtain ⟨n,rfl⟩ : ∃ n, m = n+2 := ⟨m-2,by omega⟩
+  clear hm
   induction n with
   | zero =>
     have he := increment hr 0
@@ -56,6 +58,7 @@ theorem powers (hr : 1 < r) {m : ℕ} (hm : 2 ≤ m) :
 theorem unit_spread {x : ℝ} (hx : 0 < x) :
     spread (step x 1) = 1/(x*(x+1)) := by
   rw [spread,step]
-  field_simp <;> ring
+  field_simp
+  ring
 
 end Patterns.Weighted.Ratio

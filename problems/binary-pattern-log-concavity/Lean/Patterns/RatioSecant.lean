@@ -17,7 +17,8 @@ def spread (r : ℝ) := r + 1/r - 2
 
 theorem spread_eq (hy : 0 < y) : spread y = (y-1)^2/y := by
   rw [spread]
-  field_simp <;> ring
+  field_simp
+  ring
 
 theorem spread_pos (h : 1 < y) : 0 < spread y := by
   have hy := zero_lt_one.trans h
@@ -44,7 +45,8 @@ theorem forward (hy : 0 < y) (hu : 0 < u) (p : ℕ) :
     (block y u (p+1)-1)/u = (block y u p-1)/u + block y u p/(y+p) := by
   have h : 0 < y+p := by positivity
   rw [block,step]
-  field_simp <;> ring
+  field_simp
+  ring
 
 theorem backward (hy : 0 < y) (hu : 0 < u) (p : ℕ) :
     (1/block y u (p+1)-1)/u =
@@ -52,7 +54,8 @@ theorem backward (hy : 0 < y) (hu : 0 < u) (p : ℕ) :
   have h : 0 < y+p := by positivity
   have hl := block_pos hy hu.le p
   rw [block,step]
-  field_simp <;> ring
+  field_simp
+  ring
 
 theorem secant (hy : 0 < y) (hu : 0 < u) (h : u ≤ v) (p : ℕ) :
     spread (block y u p)/u ≤ spread (block y v p)/v := by

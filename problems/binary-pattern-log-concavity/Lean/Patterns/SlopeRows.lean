@@ -16,9 +16,9 @@ open Axis Joint FiniteAxis.IntPoly Set
 variable {P K : ℕ} {c : Center} {a b u v : ℝ}
 
 theorem from_counts (hc : c.fits P K) (l d m r : ℕ) (hm : 0 < m)
-    (hl : FiniteAxis.IntPoly.counts c.base c.start c.p c.n (c.k-1) = [l,d])
-    (hm' : FiniteAxis.IntPoly.counts c.base c.start c.p c.n c.k = [m,0])
-    (hr : FiniteAxis.IntPoly.counts c.base c.start c.p c.n (c.k+1) = [r])
+    (hl : FiniteAxis.IntPoly.counts c.base c.start c.p c.n (c.k-1) = [(l:ℤ),(d:ℤ)])
+    (hm' : FiniteAxis.IntPoly.counts c.base c.start c.p c.n c.k = [(m:ℤ),0])
+    (hr : FiniteAxis.IntPoly.counts c.base c.start c.p c.n (c.k+1) = [(r:ℤ)])
     (ha : a = ((c.k:ℝ)+1)*(1-l*(r:ℝ)/(m:ℝ)^2))
     (hb : b = ((c.k:ℝ)+1)*d*r/(m:ℝ)^2)
     (hs : Ray.rate P (firstOddAtLeast K) < b) :

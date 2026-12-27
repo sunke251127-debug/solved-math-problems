@@ -26,7 +26,8 @@ theorem step_add (hy : 0 < y) (ht : 0 ≤ t) (u : ℝ) :
     step y (t+u) = step y t * step (y+t) u := by
   have h := hy.trans_le (le_add_of_nonneg_right ht)
   unfold step
-  field_simp <;> ring
+  field_simp
+  ring
 
 theorem pair (hx : 0 < x) (hy : 0 < y) (hz : 0 < z) (h : y+z ≤ 2*x) :
     (step x 1)^2 ≤ step y 1 * step z 1 := by

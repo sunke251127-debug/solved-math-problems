@@ -60,7 +60,6 @@ theorem corrected_limit (hp : 1 ≤ P) (K : ℕ) :
     tendsto_const_nhds.add (tendsto_const_nhds.mul h₃)
   apply h₄.congr'
   filter_upwards [final_odd hp K,eventually_gt_atTop (0:ℝ)] with z hz hz'
-  change _ = reference P K z + rate P j*z
   rw [hz,correct_at ho,error_eq (show 0 < z/(P:ℝ)^2 by positivity),one_div,inv_div]
 
 theorem parallel (hp : 1 ≤ P) (K : ℕ) (hx : 0 ≤ x) :
