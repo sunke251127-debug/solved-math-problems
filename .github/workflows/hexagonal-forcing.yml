@@ -51,6 +51,7 @@ jobs:
           python3 code/lean_twins.py
           python3 code/check_twins.py
           python3 code/lean_menus.py
+          python3 -S code/lean_more_menus.py
           python3 -S code/lean_split.py
           python3 -S code/joint_chain.py
           python3 code/least.py --integral

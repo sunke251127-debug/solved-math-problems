@@ -7,11 +7,9 @@ from lean_spectra import tables, instance
 from state import states
 
 
-def build(k, j, cells):
-    title = f'best{k}_{j}'
+def layout(cells, title, n):
     sizes, _, (p, order, _, _) = tables(cells)
     m = sizes[2]
-    n = 0 if k == 2 else 3
     rows = list(states(p))
 
     def shuffle(mask):
@@ -30,6 +28,23 @@ def build(k, j, cells):
     geo = content.split(f'apply validate mesh order nextStep C{title}.rows\n')[1]
     geo = geo.rsplit('  · decide +kernel\n', 1)[0]
     assert len(rows) == sum(poly)
+    return m, tags, ports, geo, poly
+
+
+def port_list(m, ports):
+    return f'def posts : List (Fin {m} × Bool) := [' + ','.join(
+        f'({x},{"true" if d else "false"})' for x,d in ports)+']\n'
+
+
+def tag_list(tags):
+    return 'def tags : List Tag := [\n  ' + ',\n  '.join(
+        f'⟨{a},{b}⟩' for a,b in tags) + ']\n'
+
+
+def build(k, j, cells):
+    title = f'best{k}_{j}'
+    n = 0 if k == 2 else 3
+    m, tags, ports, geo, poly = layout(cells, title, n)
     pose = chr(65+j)
     src = f"""import MenuTypes
 import SpecBest{k}{pose}
@@ -43,10 +58,8 @@ open Hex.Table Hex.Frontier Hex.Honey.Grow Hex.Honey.Grow.C{title}
 attribute [local instance 2500] Hex.Table.bounded
 
 namespace Menu{k}{pose}
-def tags : List Tag := [
-  """ + ',\n  '.join(f'⟨{a},{b}⟩' for a,b in tags) + ']\n'
-    src += f'def posts : List (Fin {m} × Bool) := [' + ','.join(
-        f'({x},{"true" if d else "false"})' for x,d in ports)+']\n'
+"""
+    src += tag_list(tags) + port_list(m, ports)
     src += f"""
 theorem checked : Verified {title} order {n} tags posts := by
   apply verify mesh order nextStep {poly} C{title}.rows

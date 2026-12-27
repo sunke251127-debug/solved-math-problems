@@ -38,7 +38,7 @@ theorem last_ends (i) : D.freeEnds {i}=D.joint i := by
   ext t
   simp [D.end_in,D.in_ties]
 
-theorem cut_ends (a : D.Alternates) (m : i ∈ S) (l : D.ties S i={t}) :
+theorem cut_binary (a : D.Binary) (m : i ∈ S) (l : D.ties S i={t}) :
     ∃ W : Finset D.Gate, Disjoint W (D.joint i) ∧
       D.freeEnds S=W ∪ (D.joint i).erase t ∧ D.freeEnds (S.erase i)=insert t W := by
   let W := D.freeEnds S \ D.joint i
@@ -48,7 +48,7 @@ theorem cut_ends (a : D.Alternates) (m : i ∈ S) (l : D.ties S i={t}) :
     intro y
     obtain ⟨_,x,v,d,b⟩ := D.in_ties.mp y
     have z := D.at_area.mpr (D.at_joint.mp b).1
-    rw [a.neighbours q p n,mem_insert,mem_singleton] at z
+    rw [D.neighbours_of a q p n,mem_insert,mem_singleton] at z
     exact (mem_erase.mp v).1 (z.resolve_left d)
   refine ⟨W,sdiff_disjoint,?_,?_⟩
   · ext u
@@ -75,6 +75,11 @@ theorem cut_ends (a : D.Alternates) (m : i ∈ S) (l : D.ties S i={t}) :
   obtain ⟨x,s,v,n⟩ := D.end_in.mp b
   exact D.end_in.mpr ⟨_,mem_erase.mpr ⟨fun e => g (e ▸ v),s⟩,v,
     fun d => n (D.ties_mono (erase_subset ..) _ d)⟩
+
+theorem cut_ends (a : D.Alternates) (m : i ∈ S) (l : D.ties S i={t}) :
+    ∃ W : Finset D.Gate, Disjoint W (D.joint i) ∧
+      D.freeEnds S=W ∪ (D.joint i).erase t ∧ D.freeEnds (S.erase i)=insert t W :=
+  D.cut_binary a.binary m l
 
 theorem two_cuts (a : D.Alternates) (p : D.Peel S i j t u) :
     ∃ W : Finset D.Gate, Disjoint W (D.joint i) ∧ Disjoint W (D.joint j) ∧
