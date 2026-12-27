@@ -54,7 +54,7 @@ theorem propagate_mass {A B : ℕ} (ht : 5 ≤ T)
       _ ≤ A*b*((b-1)*(T+b+1)) := Nat.mul_le_mul_left _ (step_mass ht hb)
       _ = A*b*(b-1)*(T+b+1) := (Nat.mul_assoc _ _ _).symm
       _ < B*Recovery.mass T b*(T+b+1) := Nat.mul_lt_mul_of_pos_right ih (by omega)
-      _ = _ := by rw [Nat.mul_assoc B,← mass_step,Nat.mul_assoc B (Recovery.mass T (b+1))]
+      _ = _ := by rw [Nat.mul_assoc B,← Recovery.mass_step,Nat.mul_assoc B (Recovery.mass T (b+1))]
 
 theorem mass_bound (ht : 5 ≤ T) (hb : 2 ≤ b) :
     cost T*b*(b-1) < 4*Recovery.mass T b := by
@@ -67,7 +67,7 @@ theorem mass_decay (ht : 5 ≤ T) (hb : 3 ≤ b) :
     (T+3)*cost T*b*(b-1) < 36*Recovery.mass T b := by
   apply propagate_mass ht _ hb
   have he := Nat.mul_lt_mul_of_pos_right (two ht) (show 0 < 3*(T+2+1) by positivity)
-  have hh := mass_step T 2
+  have hh := Recovery.mass_step T 2
   change Recovery.mass T 3*3 = Recovery.mass T 2*(T+2+1) at hh
   calc
     _ = cost T*2*(2-1)*(3*(T+2+1)) := by norm_num <;> ring

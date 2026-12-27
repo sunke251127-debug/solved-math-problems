@@ -21,3 +21,13 @@ example : eight 6 = 864/5915 := eight_max
 example : shape 6 (6/5) < eight (max 6 11) := beats_shapes (by decide) (by norm_num)
 example : eight 12 < shape 6 (6/5) := twelve_lt
 example : eight 6 ∈ values 6 4 := eight_mem 4
+
+example (P K : ℕ) (h : 2 ≤ P) :
+    IsLUB (longValues P K) (cap P) ∧ cap P ∉ longValues P K :=
+  ⟨long_lub h K,long_omitted h K⟩
+
+example (K : ℕ) : IsLUB (values 2 K) 4 := by
+  rw [← cap_two]
+  exact low_lub le_rfl (by decide) K
+
+example (K : ℕ) : cap 3 ∉ values 3 K := low_omitted (by decide) le_rfl K
