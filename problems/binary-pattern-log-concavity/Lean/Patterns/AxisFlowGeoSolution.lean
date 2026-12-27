@@ -30,7 +30,7 @@ theorem GeoLaw.solve (h : GeoLaw F E V)
     have ht := center_tilt hp hs hx.1
     have hh : ContinuousAt (fun y : ℝ => 1-(s:ℝ)/y) x :=
       continuousAt_const.sub (continuousAt_const.div continuousAt_id ht.pos.ne')
-    exact (((h.second ht.q_pos ht.upper).continuousAt.comp x hh).add
+    exact (((h.second ht.q_pos ht.upper).continuousAt.comp (f:=fun y : ℝ => 1-(s:ℝ)/y) hh).add
       continuousAt_id).continuousWithinAt
   have he : f L ≤ R := by
     have hx := initial_cost hw hp hs (rfl : L=47/200*(p:ℝ)*s)

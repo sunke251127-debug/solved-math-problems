@@ -14,7 +14,7 @@ open Density
 
 variable {p i j s a n : ℕ} {P T u v w x y z q d r t g M : ℝ}
 
-theorem variance_price (ht : 9/40 ≤ t) (ha : 99/100 ≤ x) (hd : 0 ≤ d)
+theorem variance_price (ht : 9/40 ≤ t) (ha : 99/100 ≤ x) (_hd : 0 ≤ d)
     (hl : x*t ≤ (12*t^2+1/5)*d) : x/6 ≤ d^2+2*t*d := by
   have hx : 0 < x := by linarith
   have ht' : 0 ≤ t := by linarith
