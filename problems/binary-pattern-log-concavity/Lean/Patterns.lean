@@ -101,6 +101,7 @@ import Patterns.DimerSignAll
 import Patterns.SmallSignAll
 import Patterns.FixedRateAll
 import Patterns.ManyRootsAll
+import Patterns.AxisBandAll
 
 
 import Patterns.EnvelopeSwitch

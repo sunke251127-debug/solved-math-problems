@@ -80,7 +80,7 @@ jobs:
             Patterns.RatioDichotomy Patterns.SpaceDecision Patterns.RecoveryTransfer \
             Patterns.PermanentSharp Patterns.ChampionGlobal Patterns.ThreeBitRestricted \
             Patterns.CoverAll Patterns.HermiteRateSequences Patterns.ExcessUnbounded \
-            Patterns.SmallSignAll Patterns.FixedRateAll Patterns.ManyRootsAll
+            Patterns.SmallSignAll Patterns.FixedRateAll Patterns.ManyRootsAll Patterns.AxisBandAll
 
       - name: Check the density bounds and the minimizing lengths
         run: lake build Patterns.PeakWindow

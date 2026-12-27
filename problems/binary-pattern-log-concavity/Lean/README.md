@@ -11,6 +11,7 @@ A center fixes the orientation, the two run lengths, the word length $n$ and the
 | What you want to check | Where to start | Scope |
 |---|---|---|
 | Does a given weight belong to the validity set? | [Word counts](Axis.md#model) → [`Patterns.Weighted.Axis.valid_iff`](Patterns/AxisWords.lean) | Test $G\ge D$ at every supported center. No assumption of a finite minimizer. |
+| What would refute the interval count? | [Three contacts](Axis.md#band) → [`Patterns.Weighted.AxisBand.criterion`](Patterns/AxisBandUniversal.lean) | An exact criterion for all positive cutoffs. The two passing weights still require unrestricted validity. |
 | Why at most two intervals? | [Local hypotheses](Axis.md#reduction) → [`Patterns.Weighted.Axis.Contacts.two_intervals`](Patterns/AxisRecovery.lean) | Conditional reduction in the remaining range $2\le P\le24$. See the [case split and external certificates](../two-run/critical-function/25-axis.md) for the analytic argument. |
 | When do all sufficiently large weights work? | [Recovery for bounded scores](#permanent) → [Unrestricted scores](#unbounded-scores) | Each finite upper cutoff $J$ may have its own starting weight. The unrestricted transfer needs a uniform estimate. |
 | What happens at one fixed center? | [Optimal slopes](#fixed-rate) → [Examples](FixedRateTest.lean) | For $P\ge2$ take $z\to\infty$ first, then optimize over centers. The score may vary only in the second step. |
@@ -88,6 +89,7 @@ Run `lake build` in this directory. A Lean file with `import Patterns` can use a
 | [Finite ties, count and algebraic degree](Contacts.md#bounds) for every orientation and every positive cutoff | [`Patterns.Weighted.Joint.contact.algebraic`](Patterns/ContactFinite.lean) · [`Patterns.Weighted.Joint.contact_bound`](Patterns/ContactCount.lean) · [`Patterns.Weighted.Joint.contact.length_degree`](Patterns/ContactMinimal.lean) |
 | [Boundary and value](Contacts.md#boundary) under explicit detection or attainment conditions | [`Patterns.Weighted.Joint.recurrent_boundary`](Patterns/ContactNearby.lean) · [`Patterns.Weighted.Joint.Decided.in_field`](Patterns/ContactField.lean) |
 | Two-interval reduction for $2\le P\le24$ under [explicit analytic hypotheses](Axis.md#reduction) | [`Patterns.Weighted.Axis.Contacts.factor`](Patterns/AxisRecovery.lean) · [`Patterns.Weighted.Axis.Contacts.two_intervals`](Patterns/AxisRecovery.lean) |
+| [Two fixed successes and three minimizing centers](Axis.md#band) at every sufficiently large score ceiling | [`Patterns.Weighted.AxisBand.minimizing`](Patterns/AxisBandEdge.lean) · [`Patterns.Weighted.AxisBand.persist`](Patterns/AxisBandTriple.lean) · [`Patterns.Weighted.AxisBand.universal`](Patterns/AxisBandUniversal.lean) |
 | [Returns and rational probes](LocalAxis.md) for any positive $P,K$. A supplied length table gives a finite two-interval test | [`Patterns.Weighted.LocalAxis.returns_iff`](Patterns/LocalShape.lean) · [`Patterns.Weighted.LocalAxis.Table.probe_iff`](Patterns/LocalFinite.lean) · [`Patterns.Weighted.LocalAxis.Table.full_test`](Patterns/LocalFinite.lean) |
 | [Finite detection](LocalAxis.md#table) on compact sets and a quartic contact bound for a given table | [`Patterns.Weighted.LocalAxis.compact_iff`](Patterns/LocalCompact.lean) · [`Patterns.Weighted.LocalAxis.cuts_count`](Patterns/LocalCount.lean) |
 
@@ -387,6 +389,7 @@ For the [eventual theorem](../two-run/envelope-eventual.md), the starting length
 | Nested patterns, shifts in length and score | [NestedTest](NestedTest.lean) · [DimerTest](DimerTest.lean) |
 | [Full-support backward ratios](../two-run/johnson.md) via the local inequality and a finite proof of conditional monotonicity, including the sharp Poisson example | [JohnsonTest](JohnsonTest.lean) |
 | Literal support, a derivative at a corner, a singleton, a ray and integer certificates through $P=500$ | [AxisTest](AxisTest.lean) |
+| Fixed success weights, coincident edges and minimization over unrestricted lengths | [AxisBandTest](AxisBandTest.lean) |
 | Four orientations, valid and invalid sign certificates, and strict endpoint bounds | [SecondTest](SecondTest.lean) |
 | Fixed columns, first failures, algebraic boundaries and the hypotheses for rational switching | [JointTest](JointTest.lean) |
 | Algebraic degrees, tie counts, transcendental weights and the contact hypotheses | [ContactTest](ContactTest.lean) |

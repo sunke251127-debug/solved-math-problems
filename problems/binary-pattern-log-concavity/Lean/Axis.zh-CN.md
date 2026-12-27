@@ -68,6 +68,22 @@ $$
 
 下一步见[第 5 列的最优串长与切换速度](Fifth.zh-CN.md)。
 
+<a name="band"></a>
+
+## 如果有第三段，就有三处接触
+
+固定 $P,K\ge1$，记不小于 $K$ 的第一个奇数为 $j$。只检查 $K\le k\le J$ 的全部正中心，成立集记为 $E_J$。模式长度和串长均无上限。取 $J\ge j$，则 $E$ 的每个有效权重也在 $E_J$ 内。
+
+**等价判据。** 若 $E$ 超过两段，则可固定两个权重 $b,d\in E$，使每个足够大的 $J$ 都有
+$$
+                  1<u\le b\le v<w\le d.
+$$
+这三处标记 $u,v,w$ 都属于 $E_J$。在 $u,w$ 紧左侧以及 $v$ 紧右侧，得分范围内有比较失效。每处都能选出一个有限中心，在该点及紧邻的失效侧始终取到整段得分的最小值。中心允许随位置和 $J$ 改变。三处权重均为代数数，所选得分至少为三。允许 $u=v$，从而覆盖单点。
+
+**为什么能固定两个权重？** 在原问题中取依次失效、通过、失效、通过的 $a<b<x<d$。两个有限违例在增大上限后仍在。[得分范围的成立集闭](Patterns/AxisBandClosed.lean)，于是可取 $a$ 后的首次通过、$x$ 前的末次通过以及 $x$ 后的首次通过。后面还有通过点，保证所需失效侧仍在一阶许可范围内。由其[有限表](Ray.zh-CN.md)及有理函数比较的单侧稳定性得到 [`Patterns.Weighted.AxisBand.minimizing`](Patterns/AxisBandEdge.lean)，进而得到 [`Patterns.Weighted.AxisBand.persist`](Patterns/AxisBandTriple.lean)。
+
+反向只需有一个这样的 $J$。在 $u$ 紧左侧和 $v$ 到 $d$ 之间各取一次失效，与两个**不限得分**的通过点合在一起即违反四点判据，见 [`Patterns.Weighted.AxisBand.criterion`](Patterns/AxisBandUniversal.lean)。要完成双区间猜想，还需排除这种构型。两个权重仅在当前得分范围内通过不足以推出原问题的反例。
+
 <a name="reduction"></a>
 
 ## 双区间的条件归约
@@ -98,7 +114,9 @@ $B<V$ 时第二段为空，$B=V$ 时保留单点。[`Patterns.Weighted.Axis.Cont
 lake build Patterns.AxisRecovery Patterns.AxisTable Patterns.FifthOptimal
 lake build Patterns.FifthLengths Patterns.FifthLocal Patterns.FifthWindow
 lake build Patterns.FifthAsymptotic Patterns.FifthConstant
+lake build Patterns.AxisBandAll
 lake env lean AxisTest.lean
+lake env lean AxisBandTest.lean
 lake env lean FifthTest.lean
 python -B -E -S -X utf8 ../two-run/check_index.py
 ~~~

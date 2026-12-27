@@ -68,6 +68,22 @@ The [rational enclosure](Patterns/FifthRoot.lean) is $34.40365248857920037<t<34.
 
 Read on in [Optimal lengths and switch spacing](Fifth.md).
 
+<a name="band"></a>
+
+## Three contacts forced by a third interval
+
+Fix $P,K\ge1$ and let $j$ be the first odd score at least $K$. Write $E_J$ for the set where every supported center with $K\le k\le J$ passes. There is no bound on either length. Take $J\ge j$. Every success of $E$ belongs to $E_J$.
+
+**An exact test.** If $E$ has more than two components, one can fix two weights $b,d\in E$ such that for every sufficiently large $J$ there are
+$$
+                  1<u\le b\le v<w\le d.
+$$
+All three marked weights $u,v,w$ belong to $E_J$. Immediately to the left of $u,w$ the band fails. Immediately to the right of $v$ it fails as well. At each mark a finite center attains the band minimum both there and throughout a neighborhood on the failing side. The center can depend on the mark and on $J$. The marks are algebraic and each selected score is at least three. The case $u=v$ includes a singleton.
+
+**Why the same two weights?** Take points $a<b<x<d$ that fail, pass, fail and pass for the full problem. The two finite violations persist as the ceiling grows. In the [closed band](Patterns/AxisBandClosed.lean), take the first pass after $a$, the last pass before $x$ and the first pass after $x$. The later success keeps the failing sides inside the first-order cap. Its [finite table](Ray.md) and one-sided constancy of rational comparisons give [`Patterns.Weighted.AxisBand.minimizing`](Patterns/AxisBandEdge.lean). This proves [`Patterns.Weighted.AxisBand.persist`](Patterns/AxisBandTriple.lean).
+
+Conversely a single such $J$ suffices. Pick a failure just before $u$ and one between $v$ and $d$. Together with the two **unrestricted** successes they violate the four-point criterion. See [`Patterns.Weighted.AxisBand.criterion`](Patterns/AxisBandUniversal.lean). The remaining step for the conjecture is to exclude these configurations. Two successes of the band alone do not imply the unrestricted conclusion.
+
 <a name="reduction"></a>
 
 ## The conditional interval reduction
@@ -98,7 +114,9 @@ Prepare Lean 4.28.0 and Mathlib using the [dependency instructions](README.md). 
 lake build Patterns.AxisRecovery Patterns.AxisTable Patterns.FifthOptimal
 lake build Patterns.FifthLengths Patterns.FifthLocal Patterns.FifthWindow
 lake build Patterns.FifthAsymptotic Patterns.FifthConstant
+lake build Patterns.AxisBandAll
 lake env lean AxisTest.lean
+lake env lean AxisBandTest.lean
 lake env lean FifthTest.lean
 python -B -E -S -X utf8 ../two-run/check_index.py
 ~~~

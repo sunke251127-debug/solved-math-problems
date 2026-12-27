@@ -41,6 +41,8 @@ $$
 
 **从原始计数到双区间归约。** [`Patterns.Weighted.Axis.valid_iff`](Lean/Patterns/AxisWords.lean)与[`Patterns.Weighted.Axis.valid_closed`](Lean/Patterns/AxisClosed.lean)证明逐一比较有限中心的等价性和成立集的闭性。[`Patterns.Weighted.Axis.endpoint`](Lean/Patterns/AxisFailure.lean)证明当首个保留奇数列 $j>P$ 时，所有超过长串根的权重均失效。对剩余 $2\le P\le24$，[`Patterns.Weighted.Axis.Contacts.factor`](Lean/Patterns/AxisRecovery.lean)和[`Patterns.Weighted.Axis.Contacts.two_intervals`](Lean/Patterns/AxisRecovery.lean)在[三组明确的外部输入](Lean/Axis.zh-CN.md#reduction)下给出交集公式和区间数上界。
 
+**[只截得分，保留所有模式长度和串长](Lean/Axis.zh-CN.md#band)。** 任意正整数 $P,K$ 下，若有第三段，则存在两个固定的全局有效权重 $b,d$，对每个足够大的 $J$ 都有 $u\le b\le v<w\le d$。在 $K\le k\le J$ 内，$u,w$ 从左恢复，$v$ 向右失效。每处都能选择一个在该点及紧邻失效侧最小化整段得分的有限中心，见 [`Patterns.Weighted.AxisBand.minimizing`](Lean/Patterns/AxisBandEdge.lean)。[`Patterns.Weighted.AxisBand.persist`](Lean/Patterns/AxisBandTriple.lean) 给出上述必要条件。[`Patterns.Weighted.AxisBand.criterion`](Lean/Patterns/AxisBandUniversal.lean) 表明只要有一个这样的 $J\ge j$ 就足以推翻区间数上界。这一等价式仍需配合排除三处接触的论证。
+
 <a name="return-test"></a>
 
 #### 恢复点与有限检验
