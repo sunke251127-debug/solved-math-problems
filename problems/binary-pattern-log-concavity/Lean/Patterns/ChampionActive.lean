@@ -70,14 +70,16 @@ theorem active_of_le (h : Candidate P K J k)
     (hl : ∀ i, Candidate P K J i → row P k z ≤ row P i z) : Active P K J z k := by
   by_cases hP : P=5
   · subst P
-    simp only [Candidate,if_pos rfl] at h hl
+    rw [Candidate,if_pos rfl] at h
+    have hu (i : ℕ) (hi : 5 ≤ i ∧ i ≤ 7 ∧ i ≤ J) : row 5 k z ≤ row 5 i z :=
+      hl i (by rwa [Candidate,if_pos rfl])
     rw [Active,if_pos rfl]
     rcases (by omega : k=5 ∨ k=6 ∨ k=7) with rfl|rfl|rfl
     · refine .inl ⟨rfl,?_⟩
-      exact or_iff_not_imp_left.mpr fun he => five_six.mp (hl 6 (by omega))
-    · refine .inr (.inl ⟨rfl,h.2.2,six_five.mp (hl 5 (by omega)),?_⟩)
-      exact or_iff_not_imp_left.mpr fun he => six_seven.mp (hl 7 (by omega))
-    exact .inr (.inr ⟨rfl,h.2.2,seven_six.mp (hl 6 (by omega))⟩)
+      exact or_iff_not_imp_left.mpr fun he => five_six.mp (hu 6 (by omega))
+    · refine .inr (.inl ⟨rfl,h.2.2,six_five.mp (hu 5 (by omega)),?_⟩)
+      exact or_iff_not_imp_left.mpr fun he => six_seven.mp (hu 7 (by omega))
+    exact .inr (.inr ⟨rfl,h.2.2,seven_six.mp (hu 6 (by omega))⟩)
   rw [Active,if_neg hP]
   rwa [Candidate,if_neg hP] at h
 

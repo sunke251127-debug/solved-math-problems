@@ -53,7 +53,7 @@ theorem intercept (h : Listed P K c) :
 
 theorem literal (h : Listed P K c) (hz : 0 ≤ z) :
     c.gap z = value P c.k c.base c.start z := by
-  rw [h.line hz,intercept h,value_eq]
+  rw [h.line hz,intercept h,value_eq,Permanent.rate]
 
 theorem checked_comparisons (h : Slope.Exceptional P K) :
     verify (test P K) = true := by

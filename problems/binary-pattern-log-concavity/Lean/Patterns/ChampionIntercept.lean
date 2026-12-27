@@ -56,15 +56,15 @@ theorem initial_eq (p k : ℕ) (u : Bool) : (a p k u:ℝ) / d p k u = initial p 
     ((k:ℝ)+1)*(1-(lost T w:ℝ)/four T w)
   rw [Nat.cast_mul,Nat.cast_mul,Nat.cast_add,Nat.cast_one,Nat.cast_sub (lost_le T w),
     Nat.cast_mul]
-  field_simp <;> ring
+  field_simp
 
-theorem rate_eq (p k : ℕ) (u v : Bool) : (b p k u v:ℝ) / d p k u = rate p k u v := by
+theorem rate_eq (p k : ℕ) (u v : Bool) : (b p k u v:ℝ) / d p k u = (num p k u v:ℝ) / den p k u := by
   have hf : 0 < (((p-3+1)*(p-3+2):ℕ):ℝ) := by positivity
-  rw [b,d,rate,Nat.cast_mul,Nat.cast_mul (den p k u)]
+  rw [b,d,Nat.cast_mul,Nat.cast_mul (den p k u)]
   exact mul_div_mul_right _ _ hf.ne'
 
 theorem value_eq (p k : ℕ) (u v : Bool) (z : ℝ) :
-    value p k u v z = initial p k u - rate p k u v*z := by
+    value p k u v z = initial p k u - (num p k u v:ℝ)/den p k u*z := by
   rw [value,sub_div,initial_eq,← div_mul_eq_mul_div,rate_eq]
 
 end Patterns.Weighted.Champion

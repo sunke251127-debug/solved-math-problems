@@ -21,15 +21,18 @@ theorem ordered : 505 < r ∧ r < s := by norm_num [r,s]
 
 theorem five (z : ℝ) : row 5 5 z = (23166-126*z)/4356 := by
   norm_num [row,value,a,b,d,four,lost,Permanent.num,Permanent.den,Permanent.left,
-    Permanent.size,Recovery.rising,Nat.factorial] <;> ring
+    Permanent.size,Recovery.rising,Nat.factorial]
+  ring
 
 theorem six (z : ℝ) : row 5 6 z = (50960-252*z)/8281 := by
   norm_num [row,value,a,b,d,four,lost,Permanent.num,Permanent.den,Permanent.left,
-    Permanent.size,Recovery.rising,Nat.factorial] <;> ring
+    Permanent.size,Recovery.rising,Nat.factorial]
+  ring
 
 theorem seven (z : ℝ) : row 5 7 z = (100640-440*z)/14400 := by
   norm_num [row,value,a,b,d,four,lost,Permanent.num,Permanent.den,Permanent.left,
-    Permanent.size,Recovery.rising,Nat.factorial] <;> ring
+    Permanent.size,Recovery.rising,Nat.factorial]
+  ring
 
 theorem five_six : row 5 5 z ≤ row 5 6 z ↔ z ≤ r := by
   rw [five,six,r]
