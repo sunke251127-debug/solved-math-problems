@@ -49,16 +49,23 @@ def emit(name, lines):
 
 
 def instance(j, v):
-    name = 'Sample16'+chr(65+j)
+    return certify_spectrum('Sample16'+chr(65+j), v, 16, PIVOTS[j], 'lean_sixteen')
+
+
+def certify_spectrum(name, v, k, pivot, script):
+    def write(n, lines):
+        save(script, n, [s.replace('code/lean_sixteen.py', 'code/'+script+'.py')
+                         for s in lines])
+
     X = v['cells']
     t = 2-min(y for _,y in X)
     T = shelling({(x+2,y+t) for x,y in X})
     sizes,F,view = tables(T)
     h,n,m,d,_ = sizes
-    assert sorted(PIVOTS[j])==list(range(m))
-    p,rs = nodes(*view,choose_order=lambda *args: PIVOTS[j])
-    assert p[16] and not any(p[:16])
-    assert [n*2,m,sum(p),p[16]]==[v['stats'][u] for u in [0,2,6,7]]
+    assert sorted(pivot)==list(range(m))
+    p,rs = nodes(*view,choose_order=lambda *args: pivot)
+    assert p[k] and not any(p[:k])
+    assert [n*2,m,sum(p),p[k]]==[v['stats'][u] for u in [0,2,6,7]]
     G = mesh_body(name,sizes,F)
     lines = header('PanelPorts','SpectrumCheck')
     lines += [G, f'def shape : List Pt := {points(T)}','',
@@ -80,7 +87,7 @@ def instance(j, v):
 theorem listing : mesh.lists shape := by
   unfold Layout.lists
   decide +kernel''', '', 'end '+name]
-    emit(name+'Grid',lines)
+    write(name+'Grid',lines)
     lines = header(name+'Grid')
     lines += ['namespace '+name,'','''theorem law : order.legal := by
   unfold Matrix.legal
@@ -89,7 +96,7 @@ theorem listing : mesh.lists shape := by
 theorem trace : mesh.links.accounts order nextStep := by
   unfold Links.accounts
   decide +kernel''','', 'end '+name]
-    emit(name+'Law',lines)
+    write(name+'Law',lines)
     lines = header(name+'Law','Exact')
     lines += ['namespace '+name,'', f'def steps : List (Row {m}) := [',
               '  '+',\n  '.join(map(row,rs))+']', '',
@@ -99,9 +106,9 @@ theorem trace : mesh.links.accounts order nextStep := by
   · decide +kernel
   · decide +kernel
 
-theorem optimal : Optimal shape.toFinset 16 :=
+theorem optimal : Optimal shape.toFinset {k} :=
   distribution.best (by rw [formula];decide) (by decide)''','', 'end '+name]
-    emit(name+'DAG',lines)
+    write(name+'DAG',lines)
     return view,T
 
 

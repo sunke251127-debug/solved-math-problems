@@ -222,7 +222,7 @@ jobs:
           python3 -B -S -u code/frontier.py --wide "$RUNNER_TEMP/wide" --catalogue
 
   coordinates:
-    name: Check catalogues, symmetry and order-sixteen examples
+    name: Check catalogues, symmetry and examples at orders 10 and 16
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     defaults:
@@ -287,6 +287,14 @@ jobs:
           python3 -S code/rows16.py --blocks "$RUNNER_TEMP/blocks"
           python3 -S code/gallery16.py
           python3 -S code/lean_sixteen.py
+
+      - name: Verify the order-ten tree and symmetry census
+        run: |
+          python3 -S code/lean_ledgers.py
+          python3 -S code/lean_mirror_ten.py
+          python3 -S code/books10.py --blocks "$RUNNER_TEMP/blocks"
+          python3 -S code/gallery10.py
+          python3 -S code/lean_ten_trees.py
 
       - name: Compare the original coordinate archives and the independent moment tests
         run: |
