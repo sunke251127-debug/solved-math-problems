@@ -9001,3 +9001,17 @@ standard Patterns.Weighted.AxisFlow.PulseData.central_scale
 standard Patterns.Weighted.AxisFlow.CompactScan.tiny_approx
 standard Patterns.Weighted.AxisFlow.CompactScan.tiny_window
 standard Patterns.Weighted.AxisFlow.CompactScan.tiny_outer
+standard Patterns.Weighted.AxisFlow.tiny_speed
+standard Patterns.Weighted.AxisFlow.CompactScan.tiny_height
+standard Patterns.Weighted.AxisFlow.tiny_triangle
+standard Patterns.Weighted.AxisFlow.tiny_rotate
+standard Patterns.Weighted.AxisFlow.tiny_rotations
+standard Patterns.Weighted.AxisFlow.tiny_ordinary
+standard Patterns.Weighted.AxisFlow.tiny_special
+standard Patterns.Weighted.AxisFlow.tiny_mix_eq
+standard Patterns.Weighted.AxisFlow.tiny_convex
+standard Patterns.Weighted.AxisFlow.CompactScan.tiny_mix
+standard Patterns.Weighted.AxisFlow.tiny_ratio
+standard Patterns.Weighted.AxisFlow.tiny_amp_product
+standard Patterns.Weighted.AxisFlow.tiny_amp_eq
+standard Patterns.Weighted.AxisFlow.CompactScan.tiny_envelope

@@ -1033,6 +1033,8 @@ $$
 
 同一论证给出 $|A^{r-1}|\le e^{-u^2/4}$，适用范围一直到 $u=16$。验证待核。
 
+仍取 $0\le u\le8$，从边界振幅中分离出最后的相位 $e^{-i\mu t}$，将剩余因子记为 $M$。两种边界条件的贡献构成[凸组合](Patterns/AxisFlowTinyMix.lean)。取 $t=u/\sigma$，[振幅估计](Patterns/AxisFlowTinyEnvelope.lean)给出 $|M|\le1.01$ 和 $|M-1|\le2.01t+10^{-4}$。验证待核。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

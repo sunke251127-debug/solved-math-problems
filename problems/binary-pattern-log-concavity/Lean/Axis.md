@@ -1033,6 +1033,8 @@ $$
 
 The same argument gives $|A^{r-1}|\le e^{-u^2/4}$ through $u=16$. Verification pending.
 
+In the same interval $0\le u\le8$, remove the final clock $e^{-i\mu t}$ from the boundary amplitude and call the resulting factor $M$. Its two boundary contributions form a [convex combination](Patterns/AxisFlowTinyMix.lean). With $t=u/\sigma$, the [bounds](Patterns/AxisFlowTinyEnvelope.lean) are $|M|\le1.01$ and $|M-1|\le2.01t+10^{-4}$. Verification pending.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

@@ -9010,3 +9010,17 @@ import Patterns
 #print axioms Patterns.Weighted.AxisFlow.CompactScan.tiny_approx
 #print axioms Patterns.Weighted.AxisFlow.CompactScan.tiny_window
 #print axioms Patterns.Weighted.AxisFlow.CompactScan.tiny_outer
+#print axioms Patterns.Weighted.AxisFlow.tiny_speed
+#print axioms Patterns.Weighted.AxisFlow.CompactScan.tiny_height
+#print axioms Patterns.Weighted.AxisFlow.tiny_triangle
+#print axioms Patterns.Weighted.AxisFlow.tiny_rotate
+#print axioms Patterns.Weighted.AxisFlow.tiny_rotations
+#print axioms Patterns.Weighted.AxisFlow.tiny_ordinary
+#print axioms Patterns.Weighted.AxisFlow.tiny_special
+#print axioms Patterns.Weighted.AxisFlow.tiny_mix_eq
+#print axioms Patterns.Weighted.AxisFlow.tiny_convex
+#print axioms Patterns.Weighted.AxisFlow.CompactScan.tiny_mix
+#print axioms Patterns.Weighted.AxisFlow.tiny_ratio
+#print axioms Patterns.Weighted.AxisFlow.tiny_amp_product
+#print axioms Patterns.Weighted.AxisFlow.tiny_amp_eq
+#print axioms Patterns.Weighted.AxisFlow.CompactScan.tiny_envelope
