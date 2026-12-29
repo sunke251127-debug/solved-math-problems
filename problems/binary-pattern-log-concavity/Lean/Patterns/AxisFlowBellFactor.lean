@@ -67,7 +67,8 @@ theorem BellWindow.factor (b : BellWindow h t A B) :
     exact h.height_range.2
   have hh := norm_add_le (X*(bellFront c z x t A B-Q)) ((Q:ℂ)*(X-1))
   rw [show X*(bellFront c z x t A B-Q)+(Q:ℂ)*(X-1) =
-    bellFactor c z x t A B-Q by unfold bellFactor; dsimp [X]; ring,norm_mul,norm_mul] at hh
+    bellFactor c z x t A B-Q by unfold bellFactor; dsimp [X]; ring,
+    norm_mul X _,norm_mul (Q:ℂ) (X-1)] at hh
   apply hh.trans
   apply (add_le_add (mul_le_of_le_one_left (norm_nonneg _) hx)
     (mul_le_of_le_one_left (norm_nonneg _) ht)).trans

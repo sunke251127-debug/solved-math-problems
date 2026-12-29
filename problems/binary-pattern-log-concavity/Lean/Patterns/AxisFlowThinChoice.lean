@@ -61,7 +61,7 @@ theorem SaddlePoint.thin_choice (h : SaddlePoint c z x) (hr : h.range)
     exact thin_dominates (by omega) ((odd_le_succ c.k).trans (by omega)) he ht hm
   refine ⟨0,le_rfl,zero_lt_one,?_,.inr (thin_decay ha ht)⟩
   rw [mul_zero]
-  unfold loss
+  unfold Switch.loss
   positivity
 
 end Patterns.Weighted.AxisFlow

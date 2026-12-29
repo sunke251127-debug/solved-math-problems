@@ -55,8 +55,7 @@ theorem PhysicalPair.near (h : PhysicalPair p x z t U V) (hp : 0 < p)
   have hz' := branch_undo (X:=U-V) (by positivity : 0 ≤ 1+waveRatio (Density.share p x z))
     hr hw hv (hb.trans he)
   rw [branch_gap_eq hp hx hu hz]
-  exact ⟨hy.trans (by linarith only [mul_nonneg
-    (mul_nonneg hq.le (show 0 ≤ (p:ℝ)*|t| by positivity)) hr.le]),
-    hz'.trans_eq (by ring)⟩
+  have hn := mul_nonneg (mul_nonneg hq.le (show 0 ≤ (p:ℝ)*|t| by positivity)) hr.le
+  exact ⟨hy.trans (by linarith only [hn]),hz'.trans_eq (by ring)⟩
 
 end Patterns.Weighted.AxisFlow

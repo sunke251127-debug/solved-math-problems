@@ -25,7 +25,7 @@ theorem bell_projection (hq : 0 ≤ q) (hl : q ≤ 1) (ha : ‖A-X‖ ≤ x) (hb
   rw [Complex.sub_re,Complex.sub_re,Complex.ofReal_re,Complex.re_ofReal_mul,
     two_mul,Complex.add_re,← two_mul] at ht
   apply ht.trans
-  rw [show 2*A-(q:ℂ)*B-(v:ℂ) =
+  rw [← two_mul A,show 2*A-(q:ℂ)*B-(v:ℂ) =
     (2*X-(q:ℂ)*Y-(v:ℂ))+(2*(A-X)-(q:ℂ)*(B-Y)) by ring]
   apply (norm_add_le _ _).trans
   apply add_le_add he

@@ -10,9 +10,8 @@ satisfies the bound at every index.
 
 noncomputable section
 namespace Patterns.Weighted.AxisFlow
-open Axis
 
-variable {p n s r a b i j m k : ℕ} {c : Center} {x z t w q u v y R L E : ℝ} {X Y U V A B D J H M S Z : ℂ}
+variable {p n s r a b i j m k : ℕ} {x z t w q u v y R L E : ℝ} {X Y U V A B D J H M S Z : ℂ}
 
 structure WaveBudget (S Z : ℂ) (R : ℝ) : Prop where
   pos : 0 < R

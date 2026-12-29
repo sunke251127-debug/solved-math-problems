@@ -42,7 +42,7 @@ theorem focus_mean (hu : 0 ≤ u) (hv : 0 ≤ v) (hr : 0 ≤ R)
   linarith only [he,mul_nonneg hd (sub_nonneg.mpr ht)]
 
 theorem ArcPanel.focus (A : ArcPanel) (hz : 0 ≤ z) (hi : 0 < c.row z c.k)
-    (hq : 0 ≤ q) (hb : q ≤ 1) (hg : c.gap z ≤ q*scale 1 c.k) :
+    (hq : 0 ≤ q) (hb : q ≤ 1) (hg : c.gap z ≤ q*Patterns.Weighted.scale 1 c.k) :
     2*(A.basic c z (saddleScale c)).curv ≤ q := by
   have hp (i : ℕ) : 0 ≤ A.val c z i :=
     mul_nonneg (div_nonneg (pow_nonneg A.scale_pos.le _) (pow_nonneg A.scale_pos.le _))

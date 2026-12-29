@@ -47,7 +47,7 @@ theorem WavePart.reflect (w : WavePart) (m : WaveMode) (a : ArcPanel)
   have hl := m.reflect a c z (by omega : 1 ≤ c.k-1) t
   have hm := m.reflect a c z c.hk t
   have hr := m.reflect a c z (by omega : 1 ≤ c.k+1) t
-  have ht : conj (2:ℂ) = 2 := by norm_num
+  have ht : conj (2:ℂ) = 2 := by rw [show (2:ℂ)=1+1 by norm_num,map_add,map_one]
   cases w <;> simp [integrand,combine,blend,hl,hm,hr,ht]
 
 end Patterns.Weighted.AxisFlow

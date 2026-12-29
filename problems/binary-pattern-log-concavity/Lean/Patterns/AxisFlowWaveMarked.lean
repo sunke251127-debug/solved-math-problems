@@ -10,9 +10,8 @@ through the zeros of the discriminant.
 
 noncomputable section
 namespace Patterns.Weighted.AxisFlow
-open Axis
 
-variable {p n s r a b i j m k : ℕ} {c : Center} {x z t w q u v y R L E : ℝ} {X Y U V A B D J H M S Z : ℂ}
+variable {p n s r a b i j m k : ℕ} {x z t w q u v y R L E : ℝ} {X Y U V A B D J H M S Z : ℂ}
 
 theorem WaveBudget.next_bound (h : WaveBudget S Z R) (r : ℕ) :
     R^2*‖waveF S Z (r+1)‖ ≤ R^(r+2) := by

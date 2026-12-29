@@ -769,6 +769,28 @@ $$
 
 编译与公理审计待核。其余比例还需斜率估计，较低得分也仍需处理。
 
+<a name="radial"></a>
+
+## 宽度与斜率主项
+
+设 $p\ge55$、$k\ge10^{18}$，并满足[鞍点范围](Patterns/AxisFlowSaddleRange.lean)中的其余条件。记 $a=1/[p(1-x)]$，$b=1/p$，$q=x^p/(1-x^p)$，$d=1/2-a+q$。按 $p$ 和 $p^2$ 分别归一化速度和方差，得到
+$$
+ v=a(a-b),\quad s=v-q(1+q),\quad A=v+es,\quad f=e(1-e^2),
+ \qquad m=a+1/2-ed,\quad V_0=A+fd^2 .
+$$
+由[差值恒等式](Patterns/AxisFlowRadialDifference.lean)
+$$
+ m^2-V_0=a+(1/2-ed)^2+e\big((ed)^2-1/4\big)+(1+e)ab
+$$
+及 $H=m^2/V_0<1.0073$，得 $a<0.09$、$d>0.41$。[尾项估计](Patterns/AxisFlowRadialTail.lean)给出 $300q(1+q)(1+2q)\le v$。若 $z/p^2<506$，再由[权重恒等式与截断幂的估计](Patterns/AxisFlowRadialBand.lean)得到 $a>0.055$ 和 $e>1/2$。
+
+定义
+$$
+ B=\frac{(1+e)(2a-b)v-eq(1+q)(1+2q)-2fds}{2d},
+ \qquad T=\frac{HA}{dm}-\frac{HB}{V_0}.
+$$
+[主项的界](Patterns/AxisFlowRadialLower.lean)为 $T<0.165$，若 $z/p^2<506$，还有 $T>0.0029$。这里估计的是代数式 $T$。要将它用于有限行的斜率，还需一致控制两者之间的误差。Lean 编译与公理审计待核。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

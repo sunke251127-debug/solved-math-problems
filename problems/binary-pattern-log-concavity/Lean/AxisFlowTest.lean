@@ -458,3 +458,16 @@ example {P K : ℕ} (hp : 55 ≤ P) (hk : 1000000000000000000 ≤ K)
       Patterns.Density.profile c.p x z < 10073/10000 ∧
       (h.score < 944/1000 → Patterns.Density.profile c.p x z < 9514/10000) :=
   thin_wide hp hk hn
+
+example {x : ℝ} (h : SaddlePoint c z x) (hr : h.range)
+    (hk : 1000000000000000000 ≤ c.k) :
+    AxisPressure.width c.p x < 9/100 ∧ 41/100 < radialLoss c.p x ∧
+      (z/(c.p:ℝ)^2 < 506 → 11/200 < AxisPressure.width c.p x ∧
+        1/2 < Patterns.Density.share c.p x z) :=
+  h.radial_range hr hk
+
+example {x : ℝ} (h : SaddlePoint c z x) (hr : h.range)
+    (hk : 1000000000000000000 ≤ c.k) :
+    saddlePrediction c z x < 33/200 ∧
+      (z/(c.p:ℝ)^2 < 506 → 29/10000 < saddlePrediction c z x) :=
+  h.slope_prediction hr hk

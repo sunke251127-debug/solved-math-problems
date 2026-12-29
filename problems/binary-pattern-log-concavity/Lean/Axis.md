@@ -769,6 +769,28 @@ For $H\ge1.2$ the [lower bound on the same expression](Patterns/AxisFlowThinMarg
 
 The build and axiom audit are pending. The remaining shares still require a slope estimate. The result does not cover every score.
 
+<a name="radial"></a>
+
+## Width and the leading expression for the slope
+
+Assume the [saddle range](Patterns/AxisFlowSaddleRange.lean) with $p\ge55$ and $k\ge10^{18}$. Write $a=1/[p(1-x)]$, $b=1/p$, $q=x^p/(1-x^p)$ and $d=1/2-a+q$. The normalized speed and variance are
+$$
+ v=a(a-b),\quad s=v-q(1+q),\quad A=v+es,\quad f=e(1-e^2),
+ \qquad m=a+1/2-ed,\quad V_0=A+fd^2 .
+$$
+The [difference identity](Patterns/AxisFlowRadialDifference.lean)
+$$
+ m^2-V_0=a+(1/2-ed)^2+e\big((ed)^2-1/4\big)+(1+e)ab
+$$
+and $H=m^2/V_0<1.0073$ give $a<0.09$ and $d>0.41$. The [tail estimate](Patterns/AxisFlowRadialTail.lean) gives $300q(1+q)(1+2q)\le v$. At $z/p^2<506$, the [activity identity and the bound on the omitted powers](Patterns/AxisFlowRadialBand.lean) also imply $a>0.055$ and $e>1/2$.
+
+Define
+$$
+ B=\frac{(1+e)(2a-b)v-eq(1+q)(1+2q)-2fds}{2d},
+ \qquad T=\frac{HA}{dm}-\frac{HB}{V_0}.
+$$
+The [proposed slope bound](Patterns/AxisFlowRadialLower.lean) gives $T<0.165$ throughout this range and $T>0.0029$ if $z/p^2<506$. These inequalities concern the algebraic expression $T$. Comparing $T$ to the finite row slope still requires a uniform error estimate. The Lean build and axiom audit are pending.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

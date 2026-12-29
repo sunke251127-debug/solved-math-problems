@@ -28,7 +28,7 @@ theorem SaddlePoint.thin_log (h : SaddlePoint c z x) (hr : h.range)
   have hm := mul_le_mul he hd h.loss.le (by norm_num)
   have hg : 1/(1-x) ≤ 53/200*(c.p:ℝ) := by
     rw [show 1/(1-x)=1+Density.geom x by
-      rw [Density.geom]; field_simp [sub_pos.mpr hu]; ring]
+      rw [Density.geom,← sub_eq_iff_eq_add,← sub_div,div_self (sub_pos.mpr hu).ne']]
     rw [AxisPressure.speed,saddle_speed] at ht
     linarith only [ht,hm]
   rw [div_le_iff₀ (sub_pos.mpr hu)] at hg
