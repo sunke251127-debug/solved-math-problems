@@ -10935,3 +10935,10 @@ import Patterns
 #print axioms Patterns.Weighted.AxisFlow.WideRow.loss_free
 #print axioms Patterns.Weighted.AxisFlow.WideRow.loss_even
 #print axioms Patterns.Weighted.AxisFlow.WideRow.fixed_error
+#print axioms Patterns.Weighted.AxisFlow.WideRow.score_gain
+#print axioms Patterns.Weighted.AxisFlow.WideRow.gain
+#print axioms Patterns.Weighted.AxisFlow.WideRow.literal
+#print axioms Patterns.Weighted.AxisFlow.WideRow.room
+#print axioms Patterns.Weighted.AxisFlow.WideRow.literal_gain
+#print axioms Patterns.Weighted.AxisFlow.second_four
+#print axioms Patterns.Weighted.AxisFlow.second_five_up_iff

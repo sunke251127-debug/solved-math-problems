@@ -1724,6 +1724,8 @@ $$
 
 For the endpoint row let $f_j$ be the shifted binomial coefficient at offset $pi+j$ and put $T=\sum_{j=1}^{p-1}f_j$. Pairing reflected offsets gives [the square bound](Patterns/AxisFlowRowWideSquare.lean) $T^2\ge(p-1)^2 f_0f_p$. When $r=2i+2$ and the boundary is one, [keeping the first ordinary tile](Patterns/AxisFlowRowWideExtra.lean) improves the lower bound to $B\ge z^i(i+1)(T+pf_p)$. The mixed term pays for the rest of the even error.
 
+In fact a [product comparison](Patterns/AxisFlowRowWideGain.lean) with any nonnegative parameter $t\le2k+1$ suffices. Indeed, $6(k+1)-4(t+1)+(t+2)z\ge1$ for $z\ge1$. Thus at $p=4$ the preceding estimates imply $G>(2-z)/3$ up to $z=16/5$ for $k\ge4$ and $z\ge1$. Above that weight the [separated bound](Patterns/AxisFlowSepFirst.lean) $G\ge-z/8$ is sufficient. The unit interval and scores up to three are already strict. At $(P,K)=(2,1)$ the [remaining comparisons](Patterns/AxisFlowRowFourSecond.lean) therefore have $5\le p\le40$ and $k\ge4$, with $k\le15$ when $p\ge26$.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

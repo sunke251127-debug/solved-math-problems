@@ -1724,6 +1724,8 @@ $$
 
 令 $f_j$ 表示偏移为 $pi+j$ 的二项式系数，记 $T=\sum_{j=1}^{p-1}f_j$。对称偏移配对给出[平方界](Patterns/AxisFlowRowWideSquare.lean) $T^2\ge(p-1)^2 f_0f_p$。若 $r=2i+2$ 且边界为一，[保留首个普通格](Patterns/AxisFlowRowWideExtra.lean)可将下界提高到 $B\ge z^i(i+1)(T+pf_p)$。平方中的交叉项足以控制偶数情形的剩余误差。
 
+事实上，[乘积比较](Patterns/AxisFlowRowWideGain.lean)的非负参数只要满足 $t\le2k+1$ 即可，因为 $z\ge1$ 时有 $6(k+1)-4(t+1)+(t+2)z\ge1$。因此在 $p=4$ 时，上面的估计给出 $G>(2-z)/3$，其有效范围到达 $z=16/5$，要求 $k\ge4$ 且 $z\ge1$。更大的权重由[分离下界](Patterns/AxisFlowSepFirst.lean) $G\ge-z/8$ 处理。单位区间和不超过三的得分已知有严格不等式。因此在 $(P,K)=(2,1)$ 时，[余下比较](Patterns/AxisFlowRowFourSecond.lean)只需考虑 $5\le p\le40$、$k\ge4$，其中 $p\ge26$ 时还可要求 $k\le15$。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

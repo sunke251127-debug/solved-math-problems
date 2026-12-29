@@ -325,13 +325,13 @@ Lean 稿用 [`Patterns.Weighted.FixedRate.limit`](Lean/Patterns/FixedRateScore.l
 
 **[首个截断的整条非负射线](Lean/Axis.zh-CN.md#first-ray)。** 对 $P=K=1$，成立集为 $[0,\infty)$。每个非负权重下，下确界都不能由有限串取到。对 $p=5$、$k\ge4$ 有 $G\ge-4z/5$。验证待核。
 
-**[固定命中次数的加强比较](Lean/Axis.zh-CN.md#diagonal-gain)。** 对任意宽度、正得分及命中次数，令 $s=k+\delta$，则 $(s+1)b_{k-1,i}b_{k+1,i}\le s b_{k,i}^2$。缩放后的配对条件可推出 $G\ge(k+1)/(s+1)-Az-B/4$。当 $(P,K)=(2,1)$ 时只需检查 $2\le p\le40$、$k\ge4$，其中 $p\ge26$ 时还可限于 $k\le15$。验证待核。
+**[固定命中次数的加强比较](Lean/Axis.zh-CN.md#diagonal-gain)。** 对任意宽度、正得分及命中次数，令 $s=k+\delta$，则 $(s+1)b_{k-1,i}b_{k+1,i}\le s b_{k,i}^2$。缩放后的配对条件可推出 $G\ge(k+1)/(s+1)-Az-B/4$。验证待核。
 
-**[实际宽度二的牛顿比较](Lean/Axis.zh-CN.md#width-two-newton)。** 在 $(P,K)=(2,1)$ 时，实际宽度 $p=2$ 的有限正中心对一切 $z\ge0$ 有 $G>(2-z)/3$。只需检查 $3\le p\le40$、$k\ge4$，其中 $p\ge26$ 时可限于 $k\le15$。验证待核。
+**[实际宽度二的牛顿比较](Lean/Axis.zh-CN.md#width-two-newton)。** 在 $(P,K)=(2,1)$ 时，实际宽度 $p=2$ 的有限正中心对一切 $z\ge0$ 有 $G>(2-z)/3$。验证待核。
 
-**[前缀和的阶乘加权不等式](Lean/Axis.zh-CN.md#row-newton)。** 前缀和判据给出 $p=3$ 的乘积界。对 $(P,K)=(2,1)$，宽度三的正中心在一切 $z\ge0$ 时满足 $G>(2-z)/3$。余下 $4\le p\le40$、$k\ge4$，其中 $p\ge26$ 时有 $k\le15$。验证待核。
+**[前缀和的阶乘加权不等式](Lean/Axis.zh-CN.md#row-newton)。** 前缀和判据给出 $p=3$ 的乘积界。对 $(P,K)=(2,1)$，宽度三的正中心在一切 $z\ge0$ 时满足 $G>(2-z)/3$。验证待核。
 
-**[分组后的乘积比较](Lean/Axis.zh-CN.md#row-blocks)。** 在 $p=4$ 且 $0\le z\le16/5$ 时，所有长度的无标记路径都满足两项条件。由此在 $k\ge2$ 的指定支撑范围内可用乘积因子 $2k/(2k+1)$。在 $p\ge4$、$z\ge1$、$4\le k\le r\le s+1$ 时，若无标记路径满足核条件，则同次数乘积超过正中心平方的比例至多为 $z/(6(k+1))$。验证待核。
+**[分组后的乘积比较](Lean/Axis.zh-CN.md#row-blocks)。** 在 $(P,K)=(2,1)$ 时，实际宽度 $p=4$ 的有限正中心对所有 $z\ge0$ 满足 $G>(2-z)/3$。只需再检查 $5\le p\le40$、$k\ge4$，其中 $p\ge26$ 时可限于 $k\le15$。验证待核。
 
 **[固定双格数的逐项比较](Lean/Axis.zh-CN.md#pieces)。** 对任意 $p\ge1$，$s+1$ 个自由部件和 $q$ 个有界部件的相邻余量计数比介于 $1+s/(t+1)$ 和 $1+(s+q)/(t+1)$。当 $q\le s+2$ 且满足链接中的两组条件之一，按双格数分组后的相邻项乘积至多是对应中心项乘积的 $64$ 倍。尚须合并需要移动双格的项。
 

@@ -10926,3 +10926,10 @@ standard Patterns.Weighted.AxisFlow.WideRow.loss_odd
 standard Patterns.Weighted.AxisFlow.WideRow.loss_free
 standard Patterns.Weighted.AxisFlow.WideRow.loss_even
 standard Patterns.Weighted.AxisFlow.WideRow.fixed_error
+standard Patterns.Weighted.AxisFlow.WideRow.score_gain
+standard Patterns.Weighted.AxisFlow.WideRow.gain
+standard Patterns.Weighted.AxisFlow.WideRow.literal
+standard Patterns.Weighted.AxisFlow.WideRow.room
+standard Patterns.Weighted.AxisFlow.WideRow.literal_gain
+standard Patterns.Weighted.AxisFlow.second_four
+standard Patterns.Weighted.AxisFlow.second_five_up_iff

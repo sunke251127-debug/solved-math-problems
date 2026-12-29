@@ -1495,3 +1495,11 @@ example {Z : ℝ} {m : Model Z} {e : Bool} {p n r s k : ℕ}
       6*((k:ℝ)+1)*(RowNewton.entryAt m p n r s^2-
         RowNewton.entryAt m p n (r-1) s*RowNewton.entryAt m p n (r+1) s) :=
   WideRow.fixed_error hh hp hz he hk hr hl
+
+example (hp : c.p=4) (hz : 0 ≤ z) (hi : 0 < c.row z c.k) :
+    reference 2 1 z < c.gap z := second_four hp hz hi
+
+example (hz : 0 ≤ z) : z ∈ valid 2 1 ↔
+    ∀ c : Center, 5 ≤ c.p → c.p ≤ 40 → 4 ≤ c.k → (26 ≤ c.p → c.k ≤ 15) →
+      0 < c.row z c.k → reference 2 1 z ≤ c.gap z :=
+  second_five_up_iff hz
