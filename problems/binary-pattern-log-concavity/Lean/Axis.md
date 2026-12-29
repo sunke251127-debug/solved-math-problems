@@ -1482,6 +1482,14 @@ For $p\ge11$, $s\ge4$ and $1\le q<s$, put $X=s+q$. Three applications with $a=1/
 $$(p-2)^2 F(X,t)\le(t+1)(t+2)(t+3)H.$$
 The two square decompositions use [short lengths](Patterns/AxisFlowTransportMomentShort.lean) $0\le t\le13$ and [long lengths](Patterns/AxisFlowTransportMomentLong.lean) $t\ge14$. The estimates concern the forward comparison.
 
+### Consequence for the first cutoff
+
+For $p\ge11$, $k\ge4$, $z\ge0$ and a positive middle count, [both length comparisons](Patterns/AxisFlowTransportEleven.lean) give
+$$G\ge-15z/16.$$
+For $t\ge14$, use $4(k+1)(q+1)\le(X+1)(X+3)$. For $t\le13$, the numerator of the rate picks up at most $5/4$ and the two length factors contribute at most $25(p-2)^2/4$. The short polynomial estimate supplies exactly their product.
+
+At $P=K=1$ any competing center of width at least eleven would require $z>55/32$. The linear bound then strictly exceeds the reference. The [remaining test](Patterns/AxisFlowTransportElevenFirst.lean) is equivalent to validity and ranges over $5\le p\le10$. Each width still includes varying scores, lengths and weights.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

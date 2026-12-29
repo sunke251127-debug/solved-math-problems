@@ -1482,6 +1482,14 @@ $$(t+1)B_{s-1,q}(t+1)=(s+q)B_{s,q}(t)-pq B_{s,q-1}(t+1-p).$$
 $$(p-2)^2 F(X,t)\le(t+1)(t+2)(t+3)H.$$
 两组平方分解分别处理[短长度](Patterns/AxisFlowTransportMomentShort.lean) $0\le t\le13$ 与[长长度](Patterns/AxisFlowTransportMomentLong.lean) $t\ge14$，用于正向比较。
 
+### 对首个截断的推论
+
+当 $p\ge11$、$k\ge4$、$z\ge0$ 且中间计数为正时，[两段比较](Patterns/AxisFlowTransportEleven.lean)合起来给出
+$$G\ge-15z/16.$$
+对 $t\ge14$ 使用 $4(k+1)(q+1)\le(X+1)(X+3)$。对 $t\le13$，得分比率分子中的附加因子至多为 $5/4$，两个长度因子的乘积至多为 $25(p-2)^2/4$。短长度多项式估计正好包含这两个上界的乘积。
+
+当 $P=K=1$ 时，宽度至少为十一的竞争中心必须满足 $z>55/32$，这时所得线性下界严格高于参考值。与有效性等价的[剩余判据](Patterns/AxisFlowTransportElevenFirst.lean)仅涉及 $5\le p\le10$。每个宽度仍涉及不同的得分、长度和权重。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

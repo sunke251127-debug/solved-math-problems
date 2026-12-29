@@ -1249,3 +1249,13 @@ example {X Y : ℝ} (hx : 5 ≤ X) (hy : 14 ≤ Y) :
 example {X Y : ℝ} (hx : 5 ≤ X) (hy : 0 ≤ Y) (ht : Y ≤ 13) :
     25*(X+1)*X*(X-1)*(Y+3) ≤ 3*(X+5)*momentPoly X Y :=
   moment_short hx hy ht
+
+example (hp : 11 ≤ c.p) (hk : 4 ≤ c.k) (hz : 0 ≤ z) (hi : 0 < c.row z c.k) :
+    -(15/16*z) ≤ c.gap z := eleven_gap hp hk hz hi
+
+example (hp : 11 ≤ c.p) (hz : 0 ≤ z) (hi : 0 < c.row z c.k) :
+    reference 1 1 z < c.gap z := first_eleven_strict hp hz hi
+
+example (hz : 0 ≤ z) : z ∈ valid 1 1 ↔
+    ∀ c : Center, 5 ≤ c.p → c.p ≤ 10 → FirstCheck c z → reference 1 1 z ≤ c.gap z :=
+  first_six_widths_iff hz
