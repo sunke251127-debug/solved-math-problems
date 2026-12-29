@@ -1750,6 +1750,8 @@ $$
 
 对 $b\in\{2,4\}$ 和 $0\le z\le b$，把谱因子两两配对，至多留下一个。偶数路径上留下的因子缩放后权重至多为 $b$，奇数路径上则至多为 $2b$。其余因子的权重至多为 $4b$。因此在所有 $p\ge5$ 时，[两张表](Patterns/AxisFlowRowRateActual.lean)都推出任意正长度 $i$ 的[无标记路径](Patterns/AxisFlowRowRatePath.lean)满足核与前缀和条件，参数为 $bi$。空路径使用卷积单位元。
 
+从路径到对角乘积要再添 $s-i$ 个自由因子。当 $1\le b$、$i\le k$、$s\le k+1$ 时，总参数满足 $s-i+bi\le bk+1$。对任一可用的参数 $t$，[统一估计](Patterns/AxisFlowRowScaled.lean)给出 $(t+1)A\le tH$，其中 $A$ 是对角乘积，$H$ 则在同样的两个外侧行取中央次数。[线性选取](Patterns/AxisFlowRowLinear.lean)给出 $t=bk+1$。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

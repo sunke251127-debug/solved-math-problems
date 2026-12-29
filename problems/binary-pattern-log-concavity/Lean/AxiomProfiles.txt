@@ -10980,3 +10980,11 @@ standard Patterns.Weighted.AxisFlow.RowNewton.table_two
 standard Patterns.Weighted.AxisFlow.RowNewton.table_four
 standard Patterns.Weighted.AxisFlow.RowNewton.rate_two
 standard Patterns.Weighted.AxisFlow.RowNewton.rate_four
+standard Patterns.Weighted.AxisFlow.RowNewton.Certified.budget
+standard Patterns.Weighted.AxisFlow.RowNewton.ordered
+standard Patterns.Weighted.AxisFlow.RowNewton.Budget.compare
+standard Patterns.Weighted.AxisFlow.RowNewton.Budget.left
+standard Patterns.Weighted.AxisFlow.RowNewton.Budget.diagonal
+standard Patterns.Weighted.AxisFlow.RowNewton.AtRate.tiles
+standard Patterns.Weighted.AxisFlow.RowNewton.AtRate.budget
+standard Patterns.Weighted.AxisFlow.RowNewton.AtRate.diagonal

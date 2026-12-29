@@ -1750,6 +1750,8 @@ For a nondecreasing kernel with $F_1=0$, [chain the adjacent inequalities](Patte
 
 For $b\in\{2,4\}$ and $0\le z\le b$, pair the spectral factors except for a possible leftover. A leftover on an even path has scaled weight at most $b$, and one on an odd path has scaled weight at most $2b$. The other weights are at most $4b$. The [two tables](Patterns/AxisFlowRowRateActual.lean) therefore give, at every $p\ge5$, the kernel and prefix sum conditions for all [unmarked paths](Patterns/AxisFlowRowRatePath.lean) of positive length $i$ with parameter $bi$. The empty path uses the convolution identity.
 
+To pass from a path to the diagonal product, add $s-i$ free factors. For $1\le b$, $i\le k$ and $s\le k+1$ the total cost satisfies $s-i+bi\le bk+1$. A [common estimate](Patterns/AxisFlowRowScaled.lean) for any admissible cost $t$ gives $(t+1)A\le tH$, where $A$ is the diagonal product and $H$ uses the same two outer rows at the central degree. The [linear choice](Patterns/AxisFlowRowLinear.lean) gives $t=bk+1$.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

@@ -10989,3 +10989,11 @@ import Patterns
 #print axioms Patterns.Weighted.AxisFlow.RowNewton.table_four
 #print axioms Patterns.Weighted.AxisFlow.RowNewton.rate_two
 #print axioms Patterns.Weighted.AxisFlow.RowNewton.rate_four
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.Certified.budget
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.ordered
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.Budget.compare
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.Budget.left
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.Budget.diagonal
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.AtRate.tiles
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.AtRate.budget
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.AtRate.diagonal

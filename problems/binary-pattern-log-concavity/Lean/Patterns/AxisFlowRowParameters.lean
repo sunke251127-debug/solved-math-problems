@@ -54,12 +54,25 @@ theorem Certified.track (h : Certified p m.z) (hk : 2 ≤ k) (hi : i ≤ s)
   rw [expansion,Nat.sub_add_cancel hi,show s=s-1+1 by omega,tiled_track] at hv
   exact hv
 
-theorem Certified.order (h : Certified p m.z) (hi : i ≤ s) (hij : i ≤ j) (hj : j ≤ i+2) :
+/-- One parameter controls every track needed at degree `s`. -/
+structure Budget (m : Model Z) (p k s t : ℕ) : Prop where
+  smooth : Fibre.SmoothPath p m.z
+  track : ∀ {i : ℕ}, i ≤ s → i ≤ k → 1 ≤ s → s ≤ k+1 →
+    Condition t (Avoid.track (Weighted.bare m) p i (s-1))
+
+theorem Certified.budget (h : Certified p m.z) (hk : 2 ≤ k) : Budget m p k s (2*k) :=
+  ⟨h.smooth,fun {_} hi => h.track hk hi⟩
+
+theorem ordered (h : Fibre.SmoothPath p m.z) (hi : i ≤ s) (hij : i ≤ j) (hj : j ≤ i+2) :
     Precedes (Avoid.track (Weighted.bare m) p i s) (Avoid.track (Weighted.bare m) p j s) := by
   rcases (show j=i ∨ j=i+1 ∨ j=i+2 by omega) with rfl|rfl|rfl
   · exact fun _ _ _ => le_of_eq (mul_comm _ _)
-  · exact (Fibre.bare_pair h.smooth (by omega : i ≤ s+1)).1
-  exact Fibre.bare_skip h.smooth hi
+  · exact (Fibre.bare_pair h (by omega : i ≤ s+1)).1
+  exact Fibre.bare_skip h hi
+
+theorem Certified.order (h : Certified p m.z) (hi : i ≤ s) (hij : i ≤ j) (hj : j ≤ i+2) :
+    Precedes (Avoid.track (Weighted.bare m) p i s) (Avoid.track (Weighted.bare m) p j s) :=
+  ordered h.smooth hi hij hj
 
 end RowNewton
 

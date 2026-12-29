@@ -39,22 +39,29 @@ theorem positive (m : Model Z) (hp : 1 ≤ p) (hn : a+i+s ≤ n) :
       rw [Fibre.advance]
       exact add_pos_of_pos_of_nonneg ht (mul_nonneg m.hz (Fibre.row_nn _ _ _ _ _ _))
 
+theorem Budget.compare (h : Budget m p k s t) (hp : 1 ≤ p)
+    (hs : 1 ≤ s) (hsk : s ≤ k+1) (hik : i ≤ k) (hi : i ≤ s)
+    (hij : i ≤ j) (hj : j ≤ i+2) (hn : i+s ≤ n) :
+    ((t:ℝ)+1)*plain m p i n (s-1)*plain m p j n (s+1) ≤
+      (t:ℝ)*plain m p i n s*plain m p j n s := by
+  have hf := Fibre.bare_kernel h.smooth (show i ≤ s-1+1 by omega)
+  have ho := ordered (m:=m) h.smooth hi hij hj
+  have hx : 0 < Avoid.track (Weighted.bare m) p i s (n+1) :=
+    positive _ hp (by omega : 0+i+s ≤ n)
+  have ht := h.track hi hik hs hsk
+  have hr : unitPart ⊛ Avoid.track (Weighted.bare m) p i (s-1)=
+      Avoid.track (Weighted.bare m) p i s := by rw [Fibre.raise,Nat.sub_add_cancel hs]
+  rw [← hr] at ho hx
+  have hu := bridge hf ht ho hx (Fibre.track_nn _ _ _ _ _)
+  rw [hr,Fibre.raise] at hu
+  exact hu
+
 theorem Certified.compare (h : Certified p m.z) (hp : 1 ≤ p) (hk : 2 ≤ k)
     (hs : 1 ≤ s) (hsk : s ≤ k+1) (hik : i ≤ k) (hi : i ≤ s)
     (hij : i ≤ j) (hj : j ≤ i+2) (hn : i+s ≤ n) :
     (2*(k:ℝ)+1)*plain m p i n (s-1)*plain m p j n (s+1) ≤
       2*(k:ℝ)*plain m p i n s*plain m p j n s := by
-  have hf := Fibre.bare_kernel h.smooth (show i ≤ s-1+1 by omega)
-  have ho := h.order hi hij hj
-  have hx : 0 < Avoid.track (Weighted.bare m) p i s (n+1) :=
-    positive _ hp (by omega : 0+i+s ≤ n)
-  have ht := h.track hk hi hik hs hsk
-  have hr : unitPart ⊛ Avoid.track (Weighted.bare m) p i (s-1)=
-      Avoid.track (Weighted.bare m) p i s := by rw [Fibre.raise,Nat.sub_add_cancel hs]
-  rw [← hr] at ho hx
-  have hu := bridge hf ht ho hx (Fibre.track_nn _ _ _ _ _)
-  rw [hr,Fibre.raise,Nat.cast_mul,Nat.cast_ofNat] at hu
-  exact hu
+  simpa only [Nat.cast_mul,Nat.cast_ofNat] using (h.budget (s:=s) hk).compare hp hs hsk hik hi hij hj hn
 
 end RowNewton
 
