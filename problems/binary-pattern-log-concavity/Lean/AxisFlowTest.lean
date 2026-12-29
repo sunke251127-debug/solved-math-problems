@@ -684,33 +684,33 @@ example {x b : ℝ} (h : SaddleAt c z x) (hz : 0 < z) :
   h.pulse_area hz b
 
 example {x t : ℝ} {A B : ℂ} (h : CompactScan c z x) (hu : x ≤ 1/1000000000)
-    (ht : |t| ≤ Real.pi) (q : PhasePair c.p x (Density.share c.p x z) t A B) :
+    (ht : |t| ≤ Real.pi) (q : PhasePair c.p x (Patterns.Density.share c.p x z) t A B) :
     ‖A^(slotsAt c-1)‖ ≤ Real.exp (-((waveSD c z x*t)^2/13)) ∧
     ‖B^(slotsAt c-1)‖ ≤ Real.exp (-(waveSD c z x^2/10)) := by
   obtain ⟨ha,hb,_⟩ := h.powers hu ht q
   exact ⟨ha,hb⟩
 
 example {x : ℝ} (h : CompactScan c z x) (hu : x ≤ 1/1000000000) :
-    (∫ u in (0:ℝ)..16, pulseRead c z x (1+1/10^12) u) < Density.profile c.p x z/50000 :=
+    (∫ u in (0:ℝ)..16, pulseRead c z x (1+1/10^12) u) < Patterns.Density.profile c.p x z/50000 :=
   h.tiny_center hu
 
 example {x t : ℝ} (h : CompactScan c z x) (hu : x ≤ 1/1000000000)
     (ht : 0 ≤ t) (hl : t ≤ 1) :
-    let e := Density.share c.p x z
-    let v := (1+waveRatio e)*(t^2*Density.spread c.p x e)
+    let e := Patterns.Density.share c.p x z
+    let v := (1+waveRatio e)*(t^2*Patterns.Density.spread c.p x e)
     ‖phaseLinear c.p x e t+phaseConstant c.p x e t-1+↑(v/2:ℝ)‖ ≤ t/2*v :=
   h.tiny_average hu ht hl
 
 example {x u : ℝ} {A B : ℂ} (h : CompactScan c z x) (hx : x ≤ 1/1000000000)
     (hu : 0 ≤ u) (hl : u ≤ 8)
-    (hh : PhasePair c.p x (Density.share c.p x z) (u/waveSD c z x) A B)
+    (hh : PhasePair c.p x (Patterns.Density.share c.p x z) (u/waveSD c z x) A B)
     (ha : ‖A-1‖ ≤ 2*(u^2/(slotsAt c:ℝ))/3) :
     ‖A^(slotsAt c-1)-(bellModel u:ℂ)‖ ≤ (u/68+1/1000)*u^2*bellWeight u :=
   (h.tiny_window hx hu hl hh ha).2
 
 example {x u : ℝ} {A B : ℂ} (h : CompactScan c z x) (hx : x ≤ 1/1000000000)
     (hu : 0 ≤ u) (hl : u ≤ 8)
-    (hh : PhasePair c.p x (Density.share c.p x z) (u/waveSD c z x) A B)
+    (hh : PhasePair c.p x (Patterns.Density.share c.p x z) (u/waveSD c z x) A B)
     (ha : ‖A-1‖ ≤ 2*(u^2/(slotsAt c:ℝ))/3) (hd : pulseGain c.p x z/2 ≤ ‖A-B‖) :
     ‖tinyAmp c z x (u/waveSD c z x) A B-1‖ ≤ 201/100*(u/waveSD c z x)+1/10000 :=
   (h.tiny_envelope hx hu hl hh ha hd).2
@@ -728,12 +728,12 @@ example {m : ℕ} {x : ℝ} (h : CompactBand c z x m) :
   h.waste
 
 example {x : ℝ} (h : CompactScan c z x) :
-    (∫ u in (0:ℝ)..10, pulseRead c z x (1+1/10^12) u) < Density.profile c.p x z/10^9 :=
+    (∫ u in (0:ℝ)..10, pulseRead c z x (1+1/10^12) u) < Patterns.Density.profile c.p x z/10^9 :=
   h.center_budget
 
 example {m : ℕ} {x b u : ℝ} {A B : ℂ} (h : BroadWindow c z x b m)
     (hu : 0 ≤ u) (hl : u ≤ 10)
-    (hq : PhasePair c.p x (Density.share c.p x z) (u/waveSD c z x) A B) :
+    (hq : PhasePair c.p x (Patterns.Density.share c.p x z) (u/waveSD c z x) A B) :
     let d := (m:ℝ)*(u/waveSD c z x)
     let E := broadEnvelope c z x (u/waveSD c z x) A B-(bellModel u:ℂ)
     |E.re| ≤ (40+31*u^2+5*u^4)*d^2*bellWeight u :=
@@ -755,11 +755,11 @@ example : FiniteAxis.Universal ↔
   universal_cutoffs
 
 example {x b : ℝ} (h : FarCandidate P K c z x b) (hs : ¬LongWord c) :
-    (slotsAt c:ℝ)*Density.share c.p x z < 100000 ∧ 1/10 < x :=
+    (slotsAt c:ℝ)*Patterns.Density.share c.p x z < 100000 ∧ 1/10 < x :=
   h.short_small_share hs
 
 example {x b : ℝ} (h : FarCandidate P K c z x b) (hs : ¬LongWord c) :
-    1/10 < x ∧ Density.share c.p x z ≤ 1/10^13 ∧ (slotsAt c:ℝ) ≤ 10^63 :=
+    1/10 < x ∧ Patterns.Density.share c.p x z ≤ 1/10^13 ∧ (slotsAt c:ℝ) ≤ 10^63 :=
   h.short_needed hs
 
 example {x b : ℝ} (h : FarCandidate P K c z x b) :
@@ -767,17 +767,17 @@ example {x b : ℝ} (h : FarCandidate P K c z x b) :
   h.level
 
 example {x b : ℝ} (h : FarCandidate P K c z x b) (hs : ¬LongWord c) :
-    4*(slotsAt c:ℝ)*Real.exp (-(2*((slotsAt c:ℝ)-1)*Density.share c.p x z)) ≤
+    4*(slotsAt c:ℝ)*Real.exp (-(2*((slotsAt c:ℝ)-1)*Patterns.Density.share c.p x z)) ≤
       farLoad P K z+8/25 :=
   h.prefactor hs
 
 example {x b : ℝ} (h : FarCandidate P K c z x b) (hs : ¬LongWord c) :
-    143/100 ≤ Density.profile c.p x z :=
+    143/100 ≤ Patterns.Density.profile c.p x z :=
   (show FarShort P K c z x b from ⟨h,hs⟩).profile_floor
 
 example {x b u : ℝ} {A B : ℂ} (h : FarShort P K c z x b)
     (hu : 0 ≤ u) (hl : u ≤ 10)
-    (hq : PhasePair c.p x (Density.share c.p x z) (u/waveSD c z x) A B) :
+    (hq : PhasePair c.p x (Patterns.Density.share c.p x z) (u/waveSD c z x) A B) :
     ‖pulseBranch c z x (farLevel P K z+1/10^12) (u/waveSD c z x) B A‖ ≤
       (farLoad P K z+17/50)*bellModel u :=
   h.second_center hu hl hq
@@ -872,7 +872,7 @@ example (hp : 1 ≤ P) (hk : 1 ≤ K) (hu : K ≤ 11990) :
   tail_bounded hp hk hu
 
 example {b x : ℝ} (h : FarBand c z x b) (hs : ¬LongWord c) :
-    (slotsAt c:ℝ)*Density.share c.p x z < 100000 :=
+    (slotsAt c:ℝ)*Patterns.Density.share c.p x z < 100000 :=
   h.sparse hs
 
 example (hp : 18 ≤ P) (hw : P ≤ 54) (hk : 1 ≤ K) (hu : K ≤ 123)
