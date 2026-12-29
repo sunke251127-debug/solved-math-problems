@@ -861,3 +861,12 @@ example (hp : 1 ≤ P) (hk : 1 ≤ K) (hu : K ≤ 11990)
     (hz : 0 ≤ z) (ht : z ≤ 1187190.2024) :
     z ∈ valid P K ↔ z ∈ LongPattern.window P K 999999999999999999 :=
   tail_window hp hk hu (by norm_num) hz ht
+
+example (hp : 55 ≤ P) (hk : 1 ≤ K) (hu : K ≤ 89) :
+    valid P K = LongPattern.window P K 999999999999999999 :=
+  tail_low hp hk hu
+
+example (hp : 1 ≤ P) (hk : 1 ≤ K) (hu : K ≤ 11990) :
+    ∃ N, ∀ z ∈ Set.Icc (0:ℝ) 1187190.2024,
+      z ∈ valid P K ↔ LongPattern.WindowTest P K 999999999999999999 N z :=
+  tail_bounded hp hk hu

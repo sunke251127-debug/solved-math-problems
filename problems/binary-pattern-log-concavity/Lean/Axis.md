@@ -1183,6 +1183,13 @@ Choose a score ceiling $J$ at least as large as the first retained odd score, wi
 
 For $K\le11990$ the [relative integral estimate](Patterns/AxisFlowTailRelative.lean) recovers a factor $1-1/12000$ of the minimum density, times the scale at the actual score. The [reference margin](Patterns/AxisFlowTailMargin.lean) absorbs both losses for $0<z\le1187190.2024$. Thus for $0\le z\le1187190.2024$ the [window alone](Patterns/AxisFlowTailUniversal.lean) is equivalent to validity at every starting width. One may take $J=10^{18}-1$. This bounds the actual score but leaves the width and word length unbounded in the definition of the window.
 
+<a name="low-window"></a>
+## One score window for all weights
+
+**Draft, pending verification.** Write $j$ for the first odd integer at least $K$. Suppose $(j+1)P\le\max(11556,90(P+35))$. This includes all $1\le K\le89$. A supported center with $p\ge55$ and $k\ge10^{18}$ has [strict room](Patterns/AxisFlowTailRegion.lean) at every nonnegative weight. For $z/p^2\ge2000$ the [trial odd score](Patterns/AxisFlowTailNegative.lean) gives $D<-1/40$ while the [count estimate](Patterns/AxisFlowTailFloor.lean) gives $G>-1/40$ at a potential obstruction.
+
+For $P\ge55$ the [original validity set](Patterns/AxisFlowTailExact.lean) therefore equals the window up to $10^{18}-1$. When $P<j$ a single finite list works globally. Independently, for every $P\ge1$ and $1\le K\le11990$ a [finite list](Patterns/AxisFlowTailBounded.lean) works uniformly on $[0,1187190.2024]$. The proof uses compactness. It supplies neither a practical list size nor a bound of two on the number of intervals.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

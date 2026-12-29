@@ -1183,6 +1183,13 @@ $$
 
 若 $K\le11990$，[相对积分估计](Patterns/AxisFlowTailRelative.lean)给出的下界为最小密度乘以 $1-1/12000$，再乘实际得分的缩放因子。对 $0<z\le1187190.2024$，[原参照的余量](Patterns/AxisFlowTailMargin.lean)足以覆盖两项损失。因此在 $0\le z\le1187190.2024$ 内，任意起始宽度的有效性均等价于[得分窗口本身](Patterns/AxisFlowTailUniversal.lean)，可取 $J=10^{18}-1$。这里的窗口仅限制实际得分，定义中仍允许任意大的宽度和串长。
 
+<a name="low-window"></a>
+## 整条权重轴共用一个得分窗口
+
+**证明稿，验证待核。** 记 $j$ 为不小于 $K$ 的最小奇数。设 $(j+1)P\le\max(11556,90(P+35))$，这包括所有 $1\le K\le89$ 的情形。若正中心的 $p\ge55$ 且 $k\ge10^{18}$，则在所有非负权重下都有[严格余量](Patterns/AxisFlowTailRegion.lean)。对 $z/p^2\ge2000$，[试取一个奇数得分](Patterns/AxisFlowTailNegative.lean)给出 $D<-1/40$，而[计数估计](Patterns/AxisFlowTailFloor.lean)给出潜在违例处的 $G>-1/40$。
+
+因此当 $P\ge55$ 时，[原有效集](Patterns/AxisFlowTailExact.lean)等于上限为 $10^{18}-1$ 的得分窗口。若还有 $P<j$，全轴可共用一张有限表。另对任意 $P\ge1$ 和 $1\le K\le11990$，[有限表](Patterns/AxisFlowTailBounded.lean)在 $[0,1187190.2024]$ 内统一有效。证明用到紧致性，尚未给出实用的表长，也未将区间数限制为二。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

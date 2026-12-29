@@ -5,6 +5,6 @@ import Patterns.AxisFlowRegularFloor
 import Patterns.AxisFlowShort
 import Patterns.AxisFlowStairShort
 import Patterns.AxisFlowEntryAlternatives
-import Patterns.AxisFlowTailUniversal
+import Patterns.AxisFlowTailBounded
 
 /-! Weight derivatives of finite rows by shortening a marked occurrence. -/

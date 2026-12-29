@@ -1,4 +1,5 @@
 import Patterns.AxisFlowTailSaddle
+import Patterns.LongPatternScores
 
 /-!
 # A score window for the small-width family
