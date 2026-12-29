@@ -1287,6 +1287,12 @@ $$\max\left(\frac{s+1}{t+1},\frac1p\right)\le g_q(t)
 Consequently $g_q(n)\le4g_w(t)$ whenever $n\ge t$ and $q\le s+1$, with no restriction on $w$. The [cross-product version](Patterns/AxisFlowUlcShare.lean) bounds the drop in the marked share by $1/3$ even at the first length. For $p\ge2$ and $s\ge7$, first apply the [same marker](Patterns/AxisFlowUlcFixed.lean) to all three lengths. Increasing the left marker by a fraction $y\ge0$ and reducing the right by at least that fraction costs [at most](Patterns/AxisFlowUlcRestore.lean) a factor $1+y/3$, provided the left numerator uses at most $s+1$ gates.
 
 
+For the central count $i\ge1$, put $q=r-2i\ge2$ and $m=q+i$. The [binomial identities](Patterns/AxisFlowUlcChoose.lean) give the following test. Suppose the three counts are $\binom{m+1}{i-1}A,\binom mi B,\binom{m-1}{i+1}C$. Then $AC\le xB^2$ suffices for the [local inequality](Patterns/AxisFlowUlcCombine.lean) provided
+
+$$q(q-1)(m+1)^2x\le(q+2)(q+1)m^2.$$
+
+When $s\ge7$ and $q+1\le s$, the [test holds](Patterns/AxisFlowUlcCost.lean) for the shift factor multiplied by $1+(2m-q)/(3q(m+1))$. For $q=2$ the right marker disappears. Here $g_3(n)\le3g_1(t)$ for $n\ge t$ gives an [alternative factor](Patterns/AxisFlowUlcLast.lean) of $3m/(m+1)$ multiplying the shift factor, also within the bound.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

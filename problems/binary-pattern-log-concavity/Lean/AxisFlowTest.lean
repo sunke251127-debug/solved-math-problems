@@ -1002,3 +1002,13 @@ example {p q s t n : ℕ} (hp : 1 ≤ p) (ht : t ≤ n) (hq : q ≤ s+1) (w : �
 example {A B C D : ℝ} (ha : 0 ≤ A) (hb : 0 ≤ B) (hc : 0 ≤ C) (hd : 0 ≤ D)
     (he : A*D ≤ 4*B*C) : 3*(A*D-B*C) ≤ (A+B)*(C+D) :=
   share_third ha hb hc hd he
+
+example {q m s : ℕ} (hq : 2 ≤ q) (hm : q+1 ≤ m) (hs : q+1 ≤ s) :
+    hitCost q m ((1+markExtra q m/3)*shiftCost s) :=
+  marked_cost hq hm hs
+
+example {q m j : ℕ} {A B C x : ℝ} (hj : 1 ≤ j) (hq : 2 ≤ q) (hm : m = q+j)
+    (hc : hitCost q m x) (hh : A*C ≤ x*B^2) :
+    hitLocal j m (((m+1).choose (j-1):ℝ)*A) ((m.choose j:ℝ)*B)
+      (((m-1).choose (j+1):ℝ)*C) :=
+  hit_combine hj hq hm hc hh

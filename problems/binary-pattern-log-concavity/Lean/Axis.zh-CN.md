@@ -1287,6 +1287,12 @@ $$\max\left(\frac{s+1}{t+1},\frac1p\right)\le g_q(t)
 因此 $g_q(n)\le4g_w(t)$ 对所有 $n\ge t$ 和 $q\le s+1$ 成立，$w$ 不受限制。[交叉相乘](Patterns/AxisFlowUlcShare.lean)后，标记项占比的降幅至多为 $1/3$，起点也成立。对 $p\ge2$ 和 $s\ge7$，先把三个长度都取为[相同标记权重](Patterns/AxisFlowUlcFixed.lean)。若左端权重相对增加 $y\ge0$、右端相对减少至少这么多，则只需[额外乘以](Patterns/AxisFlowUlcRestore.lean) $1+y/3$，条件是左端分子至多有 $s+1$ 个有界因子。
 
 
+对中心命中数 $i\ge1$，令 $q=r-2i\ge2$、$m=q+i$。[二项式恒等式](Patterns/AxisFlowUlcChoose.lean)给出如下判据。设三个计数为 $\binom{m+1}{i-1}A,\binom mi B,\binom{m-1}{i+1}C$。若 $AC\le xB^2$，则只要满足下式就能得到[局部不等式](Patterns/AxisFlowUlcCombine.lean)：
+
+$$q(q-1)(m+1)^2x\le(q+2)(q+1)m^2.$$
+
+当 $s\ge7$ 且 $q+1\le s$ 时，平移因子乘以 $1+(2m-q)/(3q(m+1))$ [满足判据](Patterns/AxisFlowUlcCost.lean)。当 $q=2$ 时，右端标记项消失。此时 $g_3(n)\le3g_1(t)$ 对 $n\ge t$ 成立，可在平移因子上[改乘](Patterns/AxisFlowUlcLast.lean) $3m/(m+1)$，仍满足判据。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

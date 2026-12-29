@@ -303,7 +303,7 @@ Lean 稿用 [`Patterns.Weighted.FixedRate.limit`](Lean/Patterns/FixedRateScore.l
 
 **[两次长度平移](Lean/Axis.zh-CN.md#ulc-shift)。** 对 $p\ge2$，平移一次后与 $xF_s$ 比较，$s\ge4$ 时把二次平移的差缩减到交叉项。当 $s\ge7$ 时得到因子 $1+5/(3(s-2))$。验证待核。
 
-**[首边项比较](Lean/Axis.zh-CN.md#ulc-boundary)。** 当 $p\ge1$、$q\le s+1$、$n\ge t$ 时，$g_q(n)\le4g_w(t)$，标记项占比的降幅至多为 $1/3$。验证待核。
+**[首边项比较](Lean/Axis.zh-CN.md#ulc-boundary)。** 当 $p\ge1$、$q\le s+1$、$n\ge t$ 时，$g_q(n)\le4g_w(t)$，标记项占比的降幅至多为 $1/3$。当 $s\ge7$ 时，二项式因子的比较也覆盖右端没有标记项的情形。验证待核。
 
 **[固定双格数的逐项比较](Lean/Axis.zh-CN.md#pieces)。** 对任意 $p\ge1$，$s+1$ 个自由部件和 $q$ 个有界部件的相邻余量计数比介于 $1+s/(t+1)$ 和 $1+(s+q)/(t+1)$。当 $q\le s+2$ 且满足链接中的两组条件之一，按双格数分组后的相邻项乘积至多是对应中心项乘积的 $64$ 倍。尚须合并需要移动双格的项。
 

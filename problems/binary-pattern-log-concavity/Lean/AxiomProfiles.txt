@@ -9721,3 +9721,15 @@ standard Patterns.Weighted.AxisFlow.share_third
 standard Patterns.Weighted.AxisFlow.share_adjust
 standard Patterns.Weighted.AxisFlow.blend_restore
 standard Patterns.Weighted.AxisFlow.blend_shifts
+standard Patterns.Weighted.AxisFlow.blend_odds
+standard Patterns.Weighted.AxisFlow.last_odds
+standard Patterns.Weighted.AxisFlow.blend_last
+standard Patterns.Weighted.AxisFlow.mark_rate
+standard Patterns.Weighted.AxisFlow.mark_extra
+standard Patterns.Weighted.AxisFlow.mark_last
+standard Patterns.Weighted.AxisFlow.marked_cost
+standard Patterns.Weighted.AxisFlow.plain_cost
+standard Patterns.Weighted.AxisFlow.last_cost
+standard Patterns.Weighted.AxisFlow.hit_choose_left
+standard Patterns.Weighted.AxisFlow.hit_choose_right
+standard Patterns.Weighted.AxisFlow.hit_combine

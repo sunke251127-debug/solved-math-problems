@@ -9730,3 +9730,15 @@ import Patterns
 #print axioms Patterns.Weighted.AxisFlow.share_adjust
 #print axioms Patterns.Weighted.AxisFlow.blend_restore
 #print axioms Patterns.Weighted.AxisFlow.blend_shifts
+#print axioms Patterns.Weighted.AxisFlow.blend_odds
+#print axioms Patterns.Weighted.AxisFlow.last_odds
+#print axioms Patterns.Weighted.AxisFlow.blend_last
+#print axioms Patterns.Weighted.AxisFlow.mark_rate
+#print axioms Patterns.Weighted.AxisFlow.mark_extra
+#print axioms Patterns.Weighted.AxisFlow.mark_last
+#print axioms Patterns.Weighted.AxisFlow.marked_cost
+#print axioms Patterns.Weighted.AxisFlow.plain_cost
+#print axioms Patterns.Weighted.AxisFlow.last_cost
+#print axioms Patterns.Weighted.AxisFlow.hit_choose_left
+#print axioms Patterns.Weighted.AxisFlow.hit_choose_right
+#print axioms Patterns.Weighted.AxisFlow.hit_combine
