@@ -1756,6 +1756,17 @@ $$
 
 [合并上述估计](Patterns/AxisFlowRowSecondInitial.lean)得到 $[0,4]\subseteq V_{2,1}$。整个区间上的下确界是 $(2-z)/3$，且没有正的有限中心能取到它。当 $1\le z\le2$ 时用 $t=2k+1$ 和 $d=6$，当 $2\le z\le4$ 时用 $t=4k+1$ 和 $d=8$。其余情形由已有的小宽度、低分数及单位区间估计覆盖。权重大于四的部分还需单独处理。
 
+<a name="wide-moments"></a>
+## 在矩估计中保留两个格数
+
+**证明稿，验证待核。** 记 $B_{s,q}(t)$ 为 $(1-x)^{-s-1}(1+x+\cdots+x^{p-1})^q$ 中 $t$ 次项的系数，令 $L=B_{s,q+2}(t+p-2)/B_{s,q}(t)$。对 $p\ge18$、$s\ge4$、$1\le q<s$ 和 $t\ge0$，[前一项的估计](Patterns/AxisFlowPivotMomentRate.lean)为
+
+$$
+(t+1)^2 L\ge48(p-2)^2s(q+1).
+$$
+
+保留移位卷积的[前四项](Patterns/AxisFlowPivotMomentWeights.lean)，各自的权重除以 $(p-2)^2$ 后至少为 $1/2,51/16,191/16,267/8$。三步矩估计给出关于 $X=s+q$ 和 $t$ 的多项式。当 $X\ge6$ 时用 $4s(q+1)\le(X+1)^2$，当 $X=5$ 时用 $s(q+1)=8$。两种情况下，[扣除明确的平方项](Patterns/AxisFlowPivotMomentScalar.lean)后各项系数都非负。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

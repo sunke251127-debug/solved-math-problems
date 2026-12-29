@@ -1548,3 +1548,7 @@ example (hz : z ∈ Set.Icc (0:ℝ) 4) : IsGLB (values 2 1 z) (reference 2 1 z) 
 example (hz : z ∈ Set.Icc (0:ℝ) 4) :
     IsGLB (values 2 1 z) ((2-z)/3) ∧ (2-z)/3 ∉ values 2 1 z :=
   second_initial_formula hz
+
+example (p s q t : ℕ) (hp : 18 ≤ p) (hs : 4 ≤ s) (hq : 1 ≤ q) (hr : q+1 ≤ s) :
+    48*((p:ℝ)-2)^2*s*(q+1) ≤ ((t:ℝ)+1)^2*prevRate p s q t :=
+  WideMoment.rate_lower hp hs hq hr t

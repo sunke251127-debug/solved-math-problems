@@ -1756,6 +1756,17 @@ In the fixed-degree estimate the factor $8$ in the bound for the interior sum ca
 
 [Combining the bounds](Patterns/AxisFlowRowSecondInitial.lean) gives $[0,4]\subseteq V_{2,1}$. The sharp value is $(2-z)/3$ throughout this interval and no finite positive center attains it. For $1\le z\le2$ use $t=2k+1$ and $d=6$. For $2\le z\le4$ use $t=4k+1$ and $d=8$. The earlier small-width, low-score and unit-interval estimates cover all other cases in the stated range. The question above weight four remains separate.
 
+<a name="wide-moments"></a>
+## Keeping both slot counts in the moment estimate
+
+**Draft, pending verification.** Write $B_{s,q}(t)$ for the coefficient of degree $t$ in $(1-x)^{-s-1}(1+x+\cdots+x^{p-1})^q$ and $L=B_{s,q+2}(t+p-2)/B_{s,q}(t)$. For $p\ge18$, $s\ge4$, $1\le q<s$ and $t\ge0$ the [bound for the preceding coefficient](Patterns/AxisFlowPivotMomentRate.lean) is
+
+$$
+(t+1)^2 L\ge48(p-2)^2s(q+1).
+$$
+
+Keep the [first four contributions](Patterns/AxisFlowPivotMomentWeights.lean) to the shifted convolution. After division by $(p-2)^2$ their weights are at least $1/2,51/16,191/16,267/8$. Three moment inequalities then give a polynomial in $X=s+q$ and $t$. For $X\ge6$ use $4s(q+1)\le(X+1)^2$. For $X=5$ use $s(q+1)=8$. In both cases [subtracting explicit squares](Patterns/AxisFlowPivotMomentScalar.lean) leaves nonnegative coefficients.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts
