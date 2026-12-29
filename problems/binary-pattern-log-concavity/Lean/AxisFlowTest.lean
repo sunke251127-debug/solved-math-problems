@@ -667,3 +667,9 @@ example (hp : c.p = 2) (hk : 1000000000000000000 ≤ c.k)
 
 example {x : ℝ} (h : CompactScan c z x) (hp : c.p = 2) :
     49000 < waveSD c z x^2 := (h.two hp).2
+
+example (hp : c.p = 1) (hk : 1000000000000000000 ≤ c.k) (hz : 0 ≤ z)
+    (ht : z ≤ 1187800) (hn : 2*c.n ≤ 3*c.k+6000) : 1 < c.gap z :=
+  edge_one hp hk hz ht hn
+
+example {x : ℝ} (h : CompactScan c z x) : 1199 < waveSD c z x^2 := h.total

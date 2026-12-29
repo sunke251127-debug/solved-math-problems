@@ -1,7 +1,7 @@
 import Patterns.AxisFlowTestContact
 import Patterns.AxisFlowSmallReserve
 import Patterns.AxisFlowEdgeSpacing
-import Patterns.AxisFlowDoubleGap
+import Patterns.AxisFlowUnarySpeed
 import Patterns.AxisFlowEntryAlternatives
 
 /-!
@@ -32,6 +32,7 @@ structure CompactScan (c : Center) (z x : ℝ) : Prop where
   first : c.p = 1 → 99999999/100000000 ≤ (slotsAt c:ℝ)*Density.share 1 x z
   excess : 1+3/5000000 < Density.profile c.p x z
   ceiling : c.gap z ≤ 1
+  one : c.p = 1 → 3*c.k+6000 < 2*c.n ∧ 1199 < waveSD c z x^2
   two : c.p = 2 → 2*c.k+100000 < c.n ∧ 49000 < waveSD c z x^2
   three : c.p = 3 → 2*c.k+100000 < c.n ∧ 49000 < waveSD c z x^2
   four : 4 ≤ c.p → spaced c z x 4000 1300
@@ -53,7 +54,8 @@ theorem compact_scan (hk : 1000000000000000000 ≤ K) (hc : c.p ≤ 54)
     fun hp => compact_share hp hx.1.1 hx.1.2 hw ht.le,
     fun hp => hx.one_reserve hp hh hn hw ht.le hr,
     hx.profile_excess hw hc hn ht.le,
-    hg,fun hp => hx.two hp hh hw ht.le hg,
+    hg,fun hp => hx.one hp hh hz.le ht.le hg,
+    fun hp => hx.two hp hh hw ht.le hg,
     fun hp => hx.three hp hh hw ht.le hg,
     fun hp => hx.four hp hc hh hw ht.le hg,
     fun hp => hx.five hp hc hh hw ht.le hg,

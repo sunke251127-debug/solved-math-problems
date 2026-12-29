@@ -1,4 +1,4 @@
-import Patterns.AxisFlowCompactScan
+import Patterns.AxisFlowCompactTotal
 
 /-!
 # A single integral at a possible third component

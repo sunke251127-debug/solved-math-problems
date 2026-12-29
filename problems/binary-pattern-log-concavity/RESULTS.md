@@ -271,7 +271,7 @@ Lean 稿用 [`Patterns.Weighted.FixedRate.limit`](Lean/Patterns/FixedRateScore.l
 
 **[三个计数共用一个积分](Lean/Axis.zh-CN.md#single-test)。** 对正权重、宽度 $p\ge1$ 和相邻三行均有支撑的情形，[半径唯一](Lean/Patterns/AxisFlowFullRadius.lean)。当 $K\ge10^{18}$ 时，反例将要求某个三行积分为负。若 $P\le17$ 或 $K\ge\exp(129)$，积分必须来自 $1<z<1187800$，且该点的密度比大于 $1+3/5000000$。[证明稿](Lean/Patterns/AxisFlowScanAlternatives.lean)待核。
 
-**[最短串附近的严格比较](Lean/Axis.zh-CN.md#edge-spacing)。** 取 $k\ge10^{18}$。若 $0\le z\le1187800$，[代码稿](Lean/Patterns/AxisFlowEdgeRule.lean)在 $p\ge4$、$n\le2k+4000$ 或 $p\ge5$、$n\le2k+10^7$ 时给出 $G>1$。对 $p\ge18$、$0\le z\le4k^2$、$n\le2k+10^{13}$，[同一结论](Lean/Patterns/AxisFlowEdgeRemote.lean)也已写成 Lean 稿。宽度 $p=3$ 允许所有 $z\ge0$，在 $n\le2k+10^5$ 时[同样得到严格比较](Lean/Patterns/AxisFlowTripleGap.lean)。在 $p=2$、$0\le z\le1187800$ 下，[递推比较](Lean/Patterns/AxisFlowDoubleGap.lean)也覆盖这一长度范围。验证待核。
+**[最短串附近的严格比较](Lean/Axis.zh-CN.md#edge-spacing)。** 取 $k\ge10^{18}$。若 $0\le z\le1187800$，[代码稿](Lean/Patterns/AxisFlowEdgeRule.lean)在 $p\ge4$、$n\le2k+4000$ 或 $p\ge5$、$n\le2k+10^7$ 时给出 $G>1$。对 $p\ge18$、$0\le z\le4k^2$、$n\le2k+10^{13}$，[同一结论](Lean/Patterns/AxisFlowEdgeRemote.lean)也已写成 Lean 稿。宽度 $p=3$ 允许所有 $z\ge0$，在 $n\le2k+10^5$ 时[同样得到严格比较](Lean/Patterns/AxisFlowTripleGap.lean)。在 $p=2$、$0\le z\le1187800$ 下，[递推比较](Lean/Patterns/AxisFlowDoubleGap.lean)也覆盖这一长度范围。若 $p=1$、$0\le z\le1187800$，[三步比较](Lean/Patterns/AxisFlowUnaryGap.lean)给出 $2n\le3k+6000$ 时的严格界。在紧区间剩余反例条件中，所有宽度都满足[总方差下界](Lean/Patterns/AxisFlowCompactTotal.lean) $rV>1199$。验证待核。
 
 **[固定双格数的逐项比较](Lean/Axis.zh-CN.md#pieces)。** 对任意 $p\ge1$，$s+1$ 个自由部件和 $q$ 个有界部件的相邻余量计数比介于 $1+s/(t+1)$ 和 $1+(s+q)/(t+1)$。当 $q\le s+2$ 且满足链接中的两组条件之一，按双格数分组后的相邻项乘积至多是对应中心项乘积的 $64$ 倍。尚须合并需要移动双格的项。
 

@@ -976,6 +976,10 @@ $$
 
 当 $p=2$ 时，两个最短单格砖与一个双格砖等长。令 $t=(1+\sqrt{1+4z})/2$，$e=1/(2t-1)$。把超出最短长度 $j$ 的计数乘以 $j!$，得到[精确递推](Patterns/AxisFlowDoubleRecurrence.lean)。若 $s\ge10^6$、$r\ge50000$、$0\le j\le100004$、$0\le z\le1187800$，[矩的上下界](Patterns/AxisFlowDoubleBound.lean)以 $s+er\pm(10^5+2j)$ 为底，共用因子 $et^{r+1}$，这个因子的相对误差至多为 $10^{-9}$。[三行比较](Patterns/AxisFlowDoubleGap.lean)给出 $G>1$，适用于 $n\le2k+10^5$。因此权重为正且 $G\le1$ 的接触点按鞍点记号满足 $rV>49000$。验证待核。
 
+当 $p=1$ 时用两倍串长。若 $0\le z\le1187800$ 且 $2n\le3k+6000$，[匹配求和](Patterns/AxisFlowUnaryLeading.lean)从首个可行项开始，相邻两项的比值至多为 $1/5500$。行号每增加一，首项的单格砖数量就减少三。[三步比较](Patterns/AxisFlowUnaryGap.lean)给出 $G>1$。
+
+**紧区间内所有宽度。** 在 $1<z<1187800$ 时，剩余候选满足[统一下界](Patterns/AxisFlowCompactTotal.lean) $rV>1199$，其中 $r$ 表示中心行的槽位数。还需在 Lean 中证明剩余范围的有限积分非负。上述代码验证待核。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

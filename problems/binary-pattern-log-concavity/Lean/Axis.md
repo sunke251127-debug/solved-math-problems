@@ -976,6 +976,10 @@ At $p=3$, a dimer consumes one unit of excess. The [binomial sum](Patterns/AxisF
 
 At $p=2$ the shortest two singles have the same length as a dimer. Write $t=(1+\sqrt{1+4z})/2$, $e=1/(2t-1)$. Multiplying the coefficient at excess $j$ by $j!$ gives an [exact recurrence](Patterns/AxisFlowDoubleRecurrence.lean). For $s\ge10^6$, $r\ge50000$, $0\le j\le100004$ and $0\le z\le1187800$, the [moment bounds](Patterns/AxisFlowDoubleBound.lean) use bases $s+er\pm(10^5+2j)$ and a common scale $et^{r+1}$ with relative error at most $10^{-9}$ in the scale. The [comparison](Patterns/AxisFlowDoubleGap.lean) gives $G>1$ for $n\le2k+10^5$. At a positive-weight contact with $G\le1$ this forces $rV>49000$ in the saddle notation. Verification pending.
 
+At $p=1$ use the doubled length. Under $0\le z\le1187800$ and $2n\le3k+6000$ the [matching sum](Patterns/AxisFlowUnaryLeading.lean) has ratio at most $1/5500$ after its first feasible term. The number of singles in that term falls by three between successive rows. The [three-step comparison](Patterns/AxisFlowUnaryGap.lean) gives $G>1$.
+
+**All widths in the compact scan.** With $1<z<1187800$, the [common lower bound](Patterns/AxisFlowCompactTotal.lean) on the remaining candidates is $rV>1199$. Here $r$ is the central slot count. Proving nonnegativity of the finite integral on the remaining range is still open in Lean. Verification pending.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts
