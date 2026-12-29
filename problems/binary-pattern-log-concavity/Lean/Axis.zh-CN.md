@@ -1913,6 +1913,10 @@ $$
 
 对前 $l\le d$ 步，只要 $2(t+3l)\le s$，[迭代估计](Patterns/AxisFlowPivotFiveRepeat.lean)就给出至少 $1+7l/(5s)$ 倍的增长。条件允许时取 $l=d-1$，得到[上界 $Y'$](Patterns/AxisFlowPivotScaledAhead.lean)。因此只需证明 $2t+1<5q$ 时的[短段判据](Patterns/AxisFlowPivotScaledTest.lean)。该判据能推出 $(2,1)$ 的整条射线，判据本身仍待证。
 
+### 核验多项式的符号
+
+[整数比较](Patterns/AxisFlowPackSign.lean)现在也适用于有符号系数。对四元多项式，先将[四个指数按混合进位制编码](Patterns/AxisFlowPackIndex.lean)。若系数绝对值之和严格小于 $2^k$，就以 $2^{k+1}$ 为底，给每个系数加上 $2^k$。所得数位的最高位为一，当且仅当原系数非负。[可靠性定理](Patterns/AxisFlowPackTerm.lean)证明了检验通过的多项式在四个变量均非负时取非负值。系数界和位掩码都由 Lean 内核核验。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

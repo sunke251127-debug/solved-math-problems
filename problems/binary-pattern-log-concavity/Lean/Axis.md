@@ -1913,6 +1913,10 @@ Each of the [two adjacent levels](Patterns/AxisFlowPivotFiveBoost.lean) gains at
 
 The [iterated step](Patterns/AxisFlowPivotFiveRepeat.lean) gains a factor of at least $1+7l/(5s)$ over any initial $l\le d$ steps with $2(t+3l)\le s$. Using $l=d-1$ when available gives the [bound $Y'$](Patterns/AxisFlowPivotScaledAhead.lean). Thus it suffices to prove the [shorter test](Patterns/AxisFlowPivotScaledTest.lean) for $2t+1<5q$. Its implication for the full ray at $(2,1)$ is proved. The test remains open.
 
+### Checking a polynomial sign
+
+The [integer comparison](Patterns/AxisFlowPackSign.lean) now allows signed coefficients. To evaluate a polynomial in four variables, [encode each exponent tuple](Patterns/AxisFlowPackIndex.lean) in mixed radix. For a strict bound $2^k$ on the total absolute coefficient mass, use base $2^{k+1}$ and add $2^k$ to each coefficient. Its high bit is one exactly when the original coefficient is nonnegative. [The soundness theorem](Patterns/AxisFlowPackTerm.lean) proves that a successful mask check gives nonnegativity on the nonnegative orthant. The kernel checks the mass bound and the mask.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

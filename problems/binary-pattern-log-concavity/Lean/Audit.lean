@@ -11319,3 +11319,15 @@ import Patterns
 #print axioms Patterns.Weighted.AxisFlow.PairFrame.five_scaled
 #print axioms Patterns.Weighted.AxisFlow.FiveShort.forward
 #print axioms Patterns.Weighted.AxisFlow.FiveShort.ray
+#print axioms Patterns.Weighted.AxisFlow.Packed.signed_digits
+#print axioms Patterns.Weighted.AxisFlow.Packed.checked_nonneg
+#print axioms Patterns.Weighted.AxisFlow.Packed.monomial_nonneg
+#print axioms Patterns.Weighted.AxisFlow.Packed.monomial_add
+#print axioms Patterns.Weighted.AxisFlow.Packed.index_add
+#print axioms Patterns.Weighted.AxisFlow.Packed.index_le
+#print axioms Patterns.Weighted.AxisFlow.Packed.unpack_index
+#print axioms Patterns.Weighted.AxisFlow.Packed.coefficient_bound
+#print axioms Patterns.Weighted.AxisFlow.Packed.regroup
+#print axioms Patterns.Weighted.AxisFlow.Packed.powers_add_bound
+#print axioms Patterns.Weighted.AxisFlow.Packed.Term.nonneg
+#print axioms Patterns.Weighted.AxisFlow.Packed.numeral_eq

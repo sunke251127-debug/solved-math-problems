@@ -11310,3 +11310,15 @@ standard Patterns.Weighted.AxisFlow.five_scaled_le
 standard Patterns.Weighted.AxisFlow.PairFrame.five_scaled
 standard Patterns.Weighted.AxisFlow.FiveShort.forward
 standard Patterns.Weighted.AxisFlow.FiveShort.ray
+standard Patterns.Weighted.AxisFlow.Packed.signed_digits
+standard Patterns.Weighted.AxisFlow.Packed.checked_nonneg
+standard Patterns.Weighted.AxisFlow.Packed.monomial_nonneg
+standard Patterns.Weighted.AxisFlow.Packed.monomial_add
+only_propext Patterns.Weighted.AxisFlow.Packed.index_add
+no_axioms Patterns.Weighted.AxisFlow.Packed.index_le
+only_propext Patterns.Weighted.AxisFlow.Packed.unpack_index
+standard Patterns.Weighted.AxisFlow.Packed.coefficient_bound
+standard Patterns.Weighted.AxisFlow.Packed.regroup
+no_axioms Patterns.Weighted.AxisFlow.Packed.powers_add_bound
+standard Patterns.Weighted.AxisFlow.Packed.Term.nonneg
+standard Patterns.Weighted.AxisFlow.Packed.numeral_eq

@@ -1717,3 +1717,9 @@ example {s q t : ℕ} (hs : 4 ≤ s) (hq : q+2 ≤ s) (ht : 2*(t+3) ≤ s) :
   FiveMoment.early_step hs hq ht
 
 example (H : FiveShort) : valid 2 1 = Set.Ici 0 := H.ray
+
+open Packed in
+example (a b c d : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hd : 0 ≤ d) :
+    0 ≤ (a+2*b)*(a+b)-a*b+c*d+1 := by
+  exact Term.nonneg ((varA+2*varB)*(varA+varB)-varA*varB+varC*varD+1)
+    (k:=10) (by decide +kernel) (x:=(a,b,c,d)) ⟨ha,hb,hc,hd⟩
