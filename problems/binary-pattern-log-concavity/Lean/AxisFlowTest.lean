@@ -593,3 +593,18 @@ example {K : ℕ} (hk : 1000000000000000000 ≤ K) (hn : ¬AtMostTwo (valid 1 K)
     ∃ c : Center, c.fits 1 K ∧ c.p ≤ 54 ∧ c.n < 163*c.k ∧
       ∃ z, 1 < z ∧ 0 < firstCoeff 1 (firstOddAtLeast K) z ∧ boundedEntry 1 K c z :=
   bounded_entry_needed le_rfl hk (.inl (by decide)) hn
+
+example {P K : ℕ} {z : ℝ} (hp : 1 ≤ P) (hu : P ≤ 55)
+    (hk : 1000000000000000000 ≤ K) (hz : 1187800 ≤ z)
+    (ht : z ≤ 10^32*(P:ℝ)^2) : z ∉ valid P K :=
+  entry_forbidden hp hu hk hz ht
+
+example {K : ℕ} {z : ℝ} (hk : 1000000000000000000 ≤ K)
+    (hv : z ∈ valid 17 K) : z < 1187800 :=
+  valid_compact (by decide) (by decide) hk (.inl le_rfl) hv
+
+example {P K : ℕ} (hp : 1 ≤ P) (hu : P ≤ 17) (hk : 1000000000000000000 ≤ K)
+    (hn : ¬AtMostTwo (valid P K)) :
+    ∃ c : Center, c.fits P K ∧ c.p ≤ 54 ∧ c.n < 163*c.k ∧
+      ∃ z, 1 < z ∧ z < 1187800 ∧ boundedEntry P K c z :=
+  localized_entry hp hk (.inl hu) hn

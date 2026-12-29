@@ -19,13 +19,11 @@ def remoteRegion (P K : ℕ) (z : ℝ) : Prop :=
   let t := z/(P:ℝ)^2
   18 ≤ P ∧ j < Real.exp 129 ∧ 10^32 < t ∧ (j+1)^2 ≤ 129^2*t ∧ 1600*t < j^2
 
-theorem remote_range (hp : 1 ≤ P) (hk : 1000000000000000000 ≤ K)
-    (hc : c.p < 55) (ha : 0 ≤ firstCoeff P (firstOddAtLeast K) z) (h : remoteExit P K c z) :
+theorem remote_parameters (hp : 1 ≤ P) (hk : 1000000000000000000 ≤ K)
+    (hu : P ≤ 54) (ha : 0 ≤ firstCoeff P (firstOddAtLeast K) z)
+    (hz : 0 ≤ z) (hx : 10^32 < z/(P:ℝ)^2) (hr : reference P K z < 137/1000) :
     remoteRegion P K z := by
-  have hu : P ≤ 54 := h.1.2.2.1.1.1.trans (by omega)
   have hm : (P:ℝ) ≤ 54 := by exact_mod_cast hu
-  have hx := h.2.1
-  have hz := h.1.1.1
   have hn : 0 < z/(P:ℝ)^2 := by linarith only [hx]
   have hj := hk.trans (le_firstOddAtLeast K)
   have ho := firstOddAtLeast_odd K
@@ -37,10 +35,16 @@ theorem remote_range (hp : 1 ≤ P) (hk : 1000000000000000000 ≤ K)
   have hb := hh.trans (by linarith only [hm,hl] :
     (P:ℝ)+1+upper (firstOddAtLeast K) (coord P z) ≤ 55001/1000)
   have ht := remote_twenty hy he hn hf hu hj ho ha (hb.trans (by norm_num))
-  have hd := remote_active hk hn.le (h.1.2.2.1.2.2.ge.trans_lt h.2.2.1)
+  have hd := remote_active hk hn.le hr
   obtain ⟨hs,hq⟩ := remote_size_bounds he ht hd hb
   obtain ⟨h₁,h₂⟩ := remote_index hy he hn hf hu hj ho ha hs hq
-  exact ⟨remote_start hp hk ha h,h₁,hx,h₂,remote_ceiling hy hn hf ht⟩
+  exact ⟨remote_minimum hp hk hz hx hr ha,h₁,hx,h₂,remote_ceiling hy hn hf ht⟩
+
+theorem remote_range (hp : 1 ≤ P) (hk : 1000000000000000000 ≤ K)
+    (hc : c.p < 55) (ha : 0 ≤ firstCoeff P (firstOddAtLeast K) z) (h : remoteExit P K c z) :
+    remoteRegion P K z :=
+  remote_parameters hp hk (h.1.2.2.1.1.1.trans (by omega : c.p ≤ 54)) ha
+    h.1.1.1 h.2.1 (h.1.2.2.1.2.2.ge.trans_lt h.2.2.1)
 
 theorem remote_cutoff (h : remoteRegion P K z) : (K:ℝ) < Real.exp 129 :=
   lt_of_le_of_lt (Nat.cast_le.mpr (le_firstOddAtLeast K)) h.2.1

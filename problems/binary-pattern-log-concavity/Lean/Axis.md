@@ -903,6 +903,21 @@ The [reserve](Patterns/AxisFlowDeepRoom.lean) at offset $a$ for $i$ slots become
 Hence, for $K\ge10^{18}$, a candidate entry with $p\le54$ must have $N<(3r+4)q$. Since $r\le k+1$ and $n\le N+1$, the [original length](Patterns/AxisFlowCompactLength.lean) satisfies $n\le162k+378<163k$. The short rows and the high-weight exit remain open. Build and axiom audit pending.
 
 
+<a name="forbidden"></a>
+
+## A closed interval of excluded weights
+
+The draft [`Patterns.Weighted.AxisFlow.entry_forbidden`](Patterns/AxisFlowEntryForbidden.lean) applies directly to the valid set. For $1\le P\le55$, $K\ge10^{18}$, it gives
+$$
+ [1187800,10^{32}P^2]\cap\mathrm{valid}(P,K)=\varnothing.
+$$
+
+* At width $55$ and share $3493/4000$, the [trial polynomial](Patterns/AxisFlowEntryTrial.lean) has a root in $(0,24/31]$ whenever $z\ge1187800$. The mean of the geometric distribution is at most $24/7$, so the [density ratio](Patterns/AxisFlowEntryRatio.lean) is below $99999/100000$.
+* For $z/P^2\le10^{32}$, the odd-column loss gives $D>1-2/10^{12}$. Validity would require the density ratio to be at least $D$.
+
+For $1\le P\le54$ the [second range](Patterns/AxisFlowEntryRegions.lean) also disappears if $P\le17$ or $K\ge\exp(129)$. Under either condition every valid weight is below $1187800$. The number of components inside each remaining range is still open. Verification pending.
+
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

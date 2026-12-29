@@ -903,6 +903,21 @@ $$
 因此对 $K\ge10^{18}$，若进入点满足 $p\le54$，则必有 $N<(3r+4)q$。由 $r\le k+1$ 与 $n\le N+1$ 得到[原始串长](Patterns/AxisFlowCompactLength.lean)上界 $n\le162k+378<163k$。更短的串和高权重退出点仍待排除。编译与公理审计待核。
 
 
+<a name="forbidden"></a>
+
+## 有效集之外的闭区间
+
+证明稿 [`Patterns.Weighted.AxisFlow.entry_forbidden`](Patterns/AxisFlowEntryForbidden.lean) 直接约束有效集。若 $1\le P\le55$，$K\ge10^{18}$，则
+$$
+ [1187800,10^{32}P^2]\cap\mathrm{valid}(P,K)=\varnothing.
+$$
+
+* 取宽度 $55$ 和份额 $3493/4000$，[试探多项式](Patterns/AxisFlowEntryTrial.lean)在 $(0,24/31]$ 内有根，只需 $z\ge1187800$。此时几何分布的均值至多为 $24/7$，[密度比](Patterns/AxisFlowEntryRatio.lean)严格小于 $99999/100000$。
+* 当 $z/P^2\le10^{32}$ 时，奇列损失给出 $D>1-2/10^{12}$。有效性要求密度比至少为 $D$。
+
+对 $1\le P\le54$，若 $P\le17$ 或 $K\ge\exp(129)$，则[高权重范围](Patterns/AxisFlowEntryRegions.lean)也被排除，全部有效权重都小于 $1187800$。每个剩余范围内的连通分支数仍待证明。验证待核。
+
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

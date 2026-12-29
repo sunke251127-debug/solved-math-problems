@@ -1,4 +1,5 @@
 import Patterns.AxisFlowRemoteContact
+import Patterns.AxisFlowEntryForbidden
 
 /-!
 # Isolating a short crossing above the uniform cutoff
@@ -40,10 +41,10 @@ theorem remote_exit (hp : 1 ≤ P) (hk : 1000000000000000000 ≤ K)
     (valid_profile hp hb hv hu (show x ∈ Ioo (0:ℝ) 1 from ⟨hx,by linarith only [hu']⟩))
   exact ⟨hw,h,hy,h.2.2.1.2.2.le.trans_lt (hs'.trans_lt (remote_compare hb hx hu' he)),hf.2.1⟩
 
-theorem remote_witness (hp : 1 ≤ P) (hk : 1000000000000000000 ≤ K)
+theorem localized_witness (hp : 1 ≤ P) (hk : 1000000000000000000 ≤ K)
     (hn : ¬AtMostTwo (valid P K)) :
     ∃ c : Center, c.fits P K ∧ c.p < 55 ∧ ∃ z, 1 < z ∧
-      0 < firstCoeff P (firstOddAtLeast K) z ∧ (compactEntry P K c z ∨ remoteExit P K c z) := by
+      0 < firstCoeff P (firstOddAtLeast K) z ∧ ((compactEntry P K c z ∧ z < 1187800) ∨ remoteExit P K c z) := by
   have hk' : 1 ≤ K := by omega
   have hh : High P K := ⟨by omega,.inr (le_trans (by omega : 45000 ≤ K)
     (Nat.le_mul_of_pos_left K hp))⟩
@@ -57,10 +58,18 @@ theorem remote_witness (hp : 1 ≤ P) (hk : 1000000000000000000 ≤ K)
   · have h := hi.point hp hk' hj
     have ha := hpos u h.1.1 ((hu.trans hv).trans_lt hvd)
     obtain ⟨hw,hf⟩ := compact_entry hp hk hj hi hu hb' hu' hs ha
-    exact ⟨i,h.2.2.1.1,hw,u,(h.arithmetic hp hk').2,ha,.inl hf⟩
+    have hu₀ := entry_window hp (h.2.2.1.1.1.trans hw.le) hk hb hu'
+    exact ⟨i,h.2.2.1.1,hw,u,(h.arithmetic hp hk').2,ha,.inl ⟨hf,hu.trans_lt hu₀⟩⟩
   have h := hl.point hp hk' hj
   have ha := hpos v h.1.1 hvd
   obtain ⟨hw,hf⟩ := remote_exit hp hk h hb hb' hv ht.le hu' hs ha
   exact ⟨l,h.2.2.1.1,hw,v,(h.arithmetic hp hk').2,ha,.inr hf⟩
+
+theorem remote_witness (hp : 1 ≤ P) (hk : 1000000000000000000 ≤ K)
+    (hn : ¬AtMostTwo (valid P K)) :
+    ∃ c : Center, c.fits P K ∧ c.p < 55 ∧ ∃ z, 1 < z ∧
+      0 < firstCoeff P (firstOddAtLeast K) z ∧ (compactEntry P K c z ∨ remoteExit P K c z) := by
+  obtain ⟨c,hs,hc,z,hz,ha,ht⟩ := localized_witness hp hk hn
+  exact ⟨c,hs,hc,z,hz,ha,ht.imp_left And.left⟩
 
 end Patterns.Weighted.AxisFlow
