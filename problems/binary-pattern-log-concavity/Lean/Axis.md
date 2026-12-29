@@ -1771,6 +1771,8 @@ For the [forward comparison](Patterns/AxisFlowPivotExactForward.lean), compare t
 
 In the [reverse direction](Patterns/AxisFlowPivotExactReverse.lean), keep $2(m+1)\ge k+1+q$ for $m=r-i$ and $q=r-2i$. As $p\ge18$ implies $L\ge5p^2/6\ge270$, the same slope works. The [combined inequality](Patterns/AxisFlowPivotWider.lean) is $G\ge(k+1)/(s+1)-z/3$ for $k\ge4$ and $z\ge0$. Including the low scores gives $G>(2-z)/3$ at every positive finite center with $p\ge18$.
 
+Consequently the [whole-ray question](Patterns/AxisFlowPivotRemaining.lean) for $(P,K)=(2,1)$ is equivalent to testing $G\ge(2-z)/3$ just for $z>4$, $5\le p\le17$ and $k\ge4$. The thirteen widths still require an argument uniform in score and word length.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

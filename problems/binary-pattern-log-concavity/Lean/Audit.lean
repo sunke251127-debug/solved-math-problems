@@ -11044,3 +11044,6 @@ import Patterns
 #print axioms Patterns.Weighted.AxisFlow.lift_eighteen
 #print axioms Patterns.Weighted.AxisFlow.eighteen_gap
 #print axioms Patterns.Weighted.AxisFlow.second_eighteen
+#print axioms Patterns.Weighted.AxisFlow.second_reference
+#print axioms Patterns.Weighted.AxisFlow.second_thirteen_iff
+#print axioms Patterns.Weighted.AxisFlow.second_ray_iff

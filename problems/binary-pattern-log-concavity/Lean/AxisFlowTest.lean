@@ -1564,3 +1564,13 @@ example (hp : 18 ≤ c.p) (hk : 4 ≤ c.k) : LiftPairs c (1/3) 0 :=
 example (hp : 18 ≤ c.p) (hz : 0 ≤ z) (hi : 0 < c.row z c.k) :
     reference 2 1 z < c.gap z :=
   second_eighteen hp hz hi
+
+example (hz : 0 ≤ z) : z ∈ valid 2 1 ↔
+    ∀ c : Center, 5 ≤ c.p → c.p ≤ 17 → 4 ≤ c.k → 0 < c.row z c.k →
+      (2-z)/3 ≤ c.gap z :=
+  second_thirteen_iff hz
+
+example : valid 2 1 = Set.Ici 0 ↔
+    ∀ z : ℝ, 4 < z → ∀ c : Center, 5 ≤ c.p → c.p ≤ 17 → 4 ≤ c.k →
+      0 < c.row z c.k → (2-z)/3 ≤ c.gap z :=
+  second_ray_iff

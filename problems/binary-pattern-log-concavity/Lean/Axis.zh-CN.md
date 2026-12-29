@@ -1771,6 +1771,8 @@ $$
 
 在[反向比较](Patterns/AxisFlowPivotExactReverse.lean)中，令 $m=r-i$、$q=r-2i$，保留 $2(m+1)\ge k+1+q$。因 $p\ge18$ 时 $L\ge5p^2/6\ge270$，可用同一斜率。对 $k\ge4$ 和 $z\ge0$，[合并后的不等式](Patterns/AxisFlowPivotWider.lean)为 $G\ge(k+1)/(s+1)-z/3$。再加上低分数情形，对所有 $p\ge18$ 的正有限中心都有 $G>(2-z)/3$。
 
+因此对 $(P,K)=(2,1)$，[整条非负射线都有效](Patterns/AxisFlowPivotRemaining.lean)这一命题等价于只在 $z>4$、$5\le p\le17$、$k\ge4$ 时验证 $G\ge(2-z)/3$。这十三个宽度还需要对分数和词长都适用的论证。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

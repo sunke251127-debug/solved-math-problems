@@ -25,7 +25,7 @@ theorem slots (hs : 4 ≤ s) (hq : 1 ≤ q) (hy : 0 ≤ Y) :
     have hh : q=1 := by omega
     rw [he,hh]
     norm_num
-    <;> linarith only [small hy]
+    linarith only [small hy]
   have hx : 6 ≤ (s:ℝ)+q := by exact_mod_cast (show 6 ≤ s+q by omega)
   apply le_trans _ (large hx hy)
   apply mul_le_mul_of_nonneg_right _ (by positivity)
