@@ -761,7 +761,138 @@ Hex.Honey.Grow.PivotList.coverage
 Hex.Honey.Grow.PivotList.complete
 Hex.Honey.Grow.PivotList.count
 Hex.Honey.Grow.PivotList.count_iff
-Hex.Honey.Grow.all_locks_nine""".split())
+Hex.Honey.Grow.all_locks_nine
+Hex.Frontier.fixed_alternative
+Hex.Frontier.alternatives_at_sink
+Hex.Honey.same_price
+Hex.Honey.Chart.uniform_map
+Hex.Honey.Chart.price_map
+Hex.Honey.PricedArm.turn
+Hex.Honey.QuotientData.CenterTable.priced_at
+Hex.Honey.QuotientData.CenterTable.priced_arm
+Hex.Honey.PivotAt.priced
+Hex.Honey.PricedPivot.fixed
+Hex.Honey.OverlapAt.add_prices
+Hex.Honey.PricedArm.attach
+Hex.Honey.SupportedPivot.charge_pair
+Hex.Honey.World.ten_branch_loss
+Hex.Honey.World.ten_loss_iff
+Hex.Honey.World.extend_zone
+Hex.Honey.World.place_rest
+Hex.Honey.World.place_zone
+Hex.Honey.World.place_branch
+Hex.Honey.World.place_negative_ten
+Hex.Honey.Congruent.keeps_negative_ten
+Hex.Honey.OverlapAt.extend_state
+Hex.Honey.OverlapAt.extend_varies
+Hex.Honey.OverlapAt.extend_spoke
+Hex.Honey.OverlapAt.extend_side
+Hex.Honey.OverlapAt.extend_mark
+Hex.Honey.Chart.separate_verts
+Hex.Honey.Chart.varies_map
+Hex.Honey.Chart.spoke_map
+Hex.Honey.Chart.side_map
+Hex.Honey.Chart.mark_map
+Hex.Honey.MarkedLimb.map
+Hex.Honey.MarkedLimb.turn
+Hex.Honey.World.side_gate
+Hex.Honey.World.varies_rest
+Hex.Honey.World.spoke_joint
+Hex.Honey.World.different_side
+Hex.Honey.World.marked_negative
+Hex.Honey.QuotientData.CenterTable.side
+Hex.Honey.QuotientData.CenterTable.varies
+Hex.Honey.QuotientData.CenterTable.spoke
+Hex.Honey.QuotientData.CenterTable.marked
+Hex.Honey.SupportedPivot.negative
+Hex.Honey.Grow.three_phases
+Hex.Honey.Grow.read_marks
+Hex.Honey.World.three_by_phase
+Hex.Honey.World.three_form
+Hex.Honey.World.loss_pair_hue
+Hex.Honey.World.ten_star
+Hex.Honey.World.TenStar.apart
+Hex.Honey.World.TenStar.inside
+Hex.Honey.World.TenStar.shared
+Hex.Honey.World.TenStar.make_arm
+Hex.Honey.World.TenStar.two_arms
+Hex.Honey.World.TenStar.last_side
+Hex.Honey.Grow.fork_row
+Hex.Honey.World.NineArm.fork_size
+Hex.Honey.World.NineArm.fork_comm
+Hex.Honey.World.NineArm.fork_at
+Hex.Honey.World.NineArm.fork_list
+Hex.Honey.World.NineArm.fork_across
+Hex.Honey.World.at_crown
+Hex.Honey.World.short_across
+Hex.Honey.World.TenStar.total
+Hex.Honey.World.TenStar.covered
+Hex.Honey.cover_negative_ten
+Hex.Honey.Grow.PricedBoard.far
+Hex.Honey.Grow.PricedBoard.free
+Hex.Honey.Grow.PricedBoard.len
+Hex.Honey.Grow.PricedPins.add
+Hex.Honey.Grow.PricedPins.nil
+Hex.Honey.Grow.PricedBoard.append
+Hex.Honey.Grow.SideSignals.add
+Hex.Honey.Grow.SideSignals.nil
+Hex.Honey.Grow.SideSignals.append
+Hex.Honey.Grow.CrownPin.switch
+Hex.Honey.Grow.NegativeStock.sound
+Hex.Honey.Grow.sound_negative
+Hex.Honey.Grow.Booklet.negative
+Hex.Honey.Grow.NegativeBook.add
+Hex.Honey.Grow.NegativeBook.catalogue
+Hex.Honey.World.place_area
+Hex.Honey.World.place_port
+Hex.Honey.World.place_clip_sub
+Hex.Honey.World.place_clip_eq
+Hex.Honey.Grow.retaining
+Hex.Honey.Grow.fixed_hub_test
+Hex.Honey.Grow.anchor_unique
+Hex.Honey.Grow.marked_hub_unique
+Hex.Honey.World.thirteen_hub
+Hex.Honey.World.keep_hub_area
+Hex.Honey.World.rigid_at_hub
+Hex.Honey.World.rigid_loss
+Hex.Honey.World.loss_degree
+Hex.Honey.World.negative_hub_iff
+Hex.Honey.World.loss_pattern
+Hex.Honey.World.only_loss_hub
+Hex.Honey.World.locate_loss
+Hex.Honey.World.place_degree_le
+Hex.Honey.World.place_degree_eq
+Hex.Honey.World.place_loss
+Hex.Honey.Pose.direction
+Hex.Honey.Pose.home_point
+Hex.Honey.Pose.compose
+Hex.Honey.Pose.reverse
+Hex.Honey.ParityMotion.congruent
+Hex.Honey.ParityMotion.symm
+Hex.Honey.ParityMotion.trans
+Hex.Honey.ParityMotion.refl
+Hex.Honey.Grow.DirectCount.unique
+Hex.Honey.Grow.DirectCount.from_type
+Hex.Honey.Grow.reversed_by
+Hex.Honey.Asymmetric.no_flip
+Hex.Honey.Grow.choose_by
+Hex.Honey.Grow.CountsClasses.doubled
+Hex.Honey.negative_asymmetric
+Hex.Honey.negative_no_flip
+Hex.Honey.Congruent.keeps_negative
+Hex.Honey.negative_direct
+Hex.Honey.negative_ten_direct
+Hex.Honey.Grow.SignedList.directed
+Hex.Honey.Grow.SignedList.directed_iff
+Hex.Honey.Grow.Doubles.menu
+Hex.Honey.Grow.SignedList.all_rows
+Hex.Honey.Grow.SignedList.all_layouts
+Hex.Honey.Grow.SignedList.coverage
+Hex.Honey.Grow.SignedList.complete
+Hex.Honey.Grow.SignedList.count
+Hex.Honey.Grow.SignedList.count_iff
+Hex.Honey.Grow.all_short_costs
+Hex.Honey.Grow.all_long_costs""".split())
 
 
 def require(test, msg):
@@ -1085,6 +1216,70 @@ Block9c4p01x3 Block9c4p01x4 Block9c4p01x5 Block9c4p01x6 Block9c4p01x7 Block9c4p0
 Block9c4p01x9 Cards9c1p01 Cards9c2p01 Cards9c3p01 Cards9c4p01 Collected9
 Distinct9 Empty9c0 Empty9c5 NonaResult LocksNine
 """.split())
+    # Negative-incidence systems at k=10 share the geometry of
+    # the k=9 three-way terminals in the same partition.
+    tag = PART_NAMES[PAGES]
+    groups[tag].extend(["AllCostsTen","SignedCount"])
+    owners[tag].update("""
+DuoFloor DuoArm DuoCheck DuoJoin DuoGeo DuoMark
+DuoPlace DuoSignal DuoWitness DuoFinish DuoHub DuoSigns
+DuoGate DuoTurn DuoLong DuoCover DuoBoard DuoImage
+DuoRigid DuoFix DuoThird DuoLocate DuoTransfer DirectMotion
+DirectCount DirectDouble DuoChiral SignedCount Fee10x0 Fee10x1
+Fee10x2 Fee10x3 Fee10x4 Fee10x5 Fee10x6 Fee10x7
+Fee10x8 Fee10x9 Fee10y0 Fee10y1 Fee10y10 Fee10y11
+Fee10y12 Fee10y13 Fee10y14 Fee10y15 Fee10y16 Fee10y17
+Fee10y18 Fee10y19 Fee10y2 Fee10y20 Fee10y21 Fee10y22
+Fee10y23 Fee10y24 Fee10y25 Fee10y26 Fee10y27 Fee10y28
+Fee10y29 Fee10y3 Fee10y30 Fee10y31 Fee10y32 Fee10y33
+Fee10y34 Fee10y35 Fee10y36 Fee10y37 Fee10y38 Fee10y39
+Fee10y4 Fee10y40 Fee10y41 Fee10y42 Fee10y43 Fee10y44
+Fee10y45 Fee10y46 Fee10y47 Fee10y48 Fee10y49 Fee10y5
+Fee10y50 Fee10y51 Fee10y52 Fee10y53 Fee10y54 Fee10y55
+Fee10y56 Fee10y57 Fee10y58 Fee10y59 Fee10y6 Fee10y60
+Fee10y61 Fee10y62 Fee10y63 Fee10y64 Fee10y65 Fee10y66
+Fee10y67 Fee10y68 Fee10y69 Fee10y7 Fee10y70 Fee10y71
+Fee10y72 Fee10y73 Fee10y74 Fee10y75 Fee10y76 Fee10y77
+Fee10y78 Fee10y79 Fee10y8 Fee10y80 Fee10y81 Fee10y82
+Fee10y83 Fee10y84 Fee10y85 Fee10y86 Fee10y87 Fee10y88
+Fee10y89 Fee10y9 Fee10y90 Fee10y91 Fee10y92 Fee10y93
+Fee10y94 Fee10y95 ForksY ScreensY ForkRowY0 ForkRowY1
+ForkRowY10 ForkRowY11 ForkRowY12 ForkRowY2 ForkRowY3 ForkRowY4
+ForkRowY5 ForkRowY6 ForkRowY7 ForkRowY8 ForkRowY9 DoubleMenu
+Tray10c1p0x Tray10c1p0xx0 Tray10c1p0xx3 Tray10c1p0xx6 Tray10c1p0xx9 Tray10c1p1y
+Tray10c1p1yx0 Tray10c1p1yx12 Tray10c1p1yx15 Tray10c1p1yx18 Tray10c1p1yx21 Tray10c1p1yx24
+Tray10c1p1yx27 Tray10c1p1yx3 Tray10c1p1yx30 Tray10c1p1yx33 Tray10c1p1yx36 Tray10c1p1yx39
+Tray10c1p1yx42 Tray10c1p1yx6 Tray10c1p1yx9 Tray10c2p0x Tray10c2p0xx0 Tray10c2p0xx3
+Tray10c2p0xx6 Tray10c2p0y Tray10c2p0yx0 Tray10c2p0yx12 Tray10c2p0yx15 Tray10c2p0yx18
+Tray10c2p0yx21 Tray10c2p0yx24 Tray10c2p0yx27 Tray10c2p0yx3 Tray10c2p0yx30 Tray10c2p0yx33
+Tray10c2p0yx36 Tray10c2p0yx39 Tray10c2p0yx6 Tray10c2p0yx9 Tray10c2p1x Tray10c2p1xx0
+Tray10c2p1xx3 Tray10c2p1xx6 Tray10c2p1xx9 Tray10c2p1y Tray10c2p1yx0 Tray10c2p1yx12
+Tray10c2p1yx15 Tray10c2p1yx18 Tray10c2p1yx21 Tray10c2p1yx24 Tray10c2p1yx27 Tray10c2p1yx3
+Tray10c2p1yx30 Tray10c2p1yx33 Tray10c2p1yx36 Tray10c2p1yx39 Tray10c2p1yx42 Tray10c2p1yx6
+Tray10c2p1yx9 Tray10c3p0x Tray10c3p0xx0 Tray10c3p0xx3 Tray10c3p0xx6 Tray10c3p0xx9
+Tray10c3p0y Tray10c3p0yx0 Tray10c3p0yx12 Tray10c3p0yx15 Tray10c3p0yx18 Tray10c3p0yx21
+Tray10c3p0yx24 Tray10c3p0yx27 Tray10c3p0yx3 Tray10c3p0yx30 Tray10c3p0yx33 Tray10c3p0yx36
+Tray10c3p0yx39 Tray10c3p0yx42 Tray10c3p0yx6 Tray10c3p0yx9 Tray10c3p1x Tray10c3p1xx0
+Tray10c3p1xx3 Tray10c3p1xx6 Tray10c3p1y Tray10c3p1yx0 Tray10c3p1yx12 Tray10c3p1yx15
+Tray10c3p1yx18 Tray10c3p1yx21 Tray10c3p1yx24 Tray10c3p1yx27 Tray10c3p1yx3 Tray10c3p1yx30
+Tray10c3p1yx33 Tray10c3p1yx36 Tray10c3p1yx39 Tray10c3p1yx6 Tray10c3p1yx9 Tray10c4p0x
+Tray10c4p0xx0 Tray10c4p0xx3 Tray10c4p0xx6 Tray10c4p0xx9 Tray10c4p0y Tray10c4p0yx0
+Tray10c4p0yx12 Tray10c4p0yx15 Tray10c4p0yx18 Tray10c4p0yx21 Tray10c4p0yx24 Tray10c4p0yx27
+Tray10c4p0yx3 Tray10c4p0yx30 Tray10c4p0yx33 Tray10c4p0yx36 Tray10c4p0yx39 Tray10c4p0yx42
+Tray10c4p0yx45 Tray10c4p0yx48 Tray10c4p0yx51 Tray10c4p0yx54 Tray10c4p0yx57 Tray10c4p0yx6
+Tray10c4p0yx60 Tray10c4p0yx63 Tray10c4p0yx66 Tray10c4p0yx69 Tray10c4p0yx9 Tray10c4p1x
+Tray10c4p1xx0 Tray10c4p1y Tray10c4p1yx0 Tray10c4p1yx12 Tray10c4p1yx15 Tray10c4p1yx3
+Tray10c4p1yx6 Tray10c4p1yx9 Block10c1p01x0 Block10c1p01x1 Block10c1p01x2 Block10c1p01x3
+Block10c2p01x0 Block10c2p01x1 Block10c2p01x2 Block10c2p10x0 Block10c2p10x1 Block10c2p10x2
+Block10c2p10x3 Block10c3p01x0 Block10c3p01x1 Block10c3p01x2 Block10c3p01x3 Block10c3p10x0
+Block10c3p10x1 Block10c3p10x2 Block10c4p01x0 Block10c4p01x1 Block10c4p01x2 Block10c4p01x3
+Block10c4p10x0 Cards10c1p01 Cards10c2p01 Cards10c2p10 Cards10c3p01 Cards10c3p10
+Cards10c4p01 Cards10c4p10 Collected10 Distinct10 Empty10c0p0 Empty10c0p1
+Empty10c5p0 Empty10c5p1 DuoResult AllCostsTen
+""".split())
+    # Check the same 64 leaves in smaller Lean environments.
+    owners[PART_NAMES[PAGES+5]].update("""Keys11p1111 Keys11p1112 Keys11p1121 Keys11p1122 Keys11p1211 Keys11p1212 Keys11p1221 Keys11p1222 Keys11p2111 Keys11p2112 Keys11p2121 Keys11p2122 Keys11p2211 Keys11p2212 Keys11p2221 Keys11p2222""".split())
+    owners[PART_NAMES[PAGES]].update("""Keys9p11 Keys9p12 Keys9p21 Keys9p22 Keys10p1 Keys10p2""".split())
     return owners, groups
 
 
@@ -1253,9 +1448,10 @@ def run():
                 return 3950
             if n.startswith(("Bench", "Span", "Imprint", "Reaches")):
                 return 5100
-            if n=="FullKeys":
+            if n=="FullKeys" or n.startswith(("Keys11p","Keys9p","Keys10p")):
                 return 6400
-            if n.startswith(("Crown9c","Lock9x","Tray9c","Block9c","Empty9c","Cards9c","Distinct9",
+            if n.startswith(("Fee10x","Fee10y","Tray10c","Block10c","Empty10c","Cards10c","Distinct10","ForkRowY",
+                             "Crown9c","Lock9x","Tray9c","Block9c","Empty9c","Cards9c","Distinct9",
                              "TrineW","TrinePair","TrineRow","Ray11x","Grid11c","Strip11c","Plate11c","FullGrid")):
                 return 5000
             if n in GLUE:

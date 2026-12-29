@@ -78,6 +78,10 @@ jobs:
           python3 -S code/lean_pivot_frames.py
           python3 -S code/lean_pivot_groups.py
           python3 -S code/contact_symmetry.py pivot
+          python3 -S code/lean_negative_arms.py
+          python3 -S code/lean_negative_frames.py
+          python3 -S code/lean_negative_groups.py
+          python3 -S code/contact_symmetry.py negative
           python3 -S code/lean_wide_caps.py
           python3 -S code/lean_wide_centers.py
           python3 -S code/lean_wide_frames.py

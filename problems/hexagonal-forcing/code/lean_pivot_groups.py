@@ -8,7 +8,7 @@ from lean_long_frames import mask, combine
 from lean_wing_caps import turn, bump, pose, closed, port, points, arr, seat
 from lean_catalogue8 import match, transforms
 from lean_joint_frames import token
-from lean_wide_groups import prove_distinct
+from lean_wide_groups import key_parts
 from lean_wide_frames import glue
 from lean_coverage8 import inclusion
 
@@ -69,10 +69,7 @@ def collect():
            'theorem all_rows : PivotBook family 9 keys bins 5561 :=',
            '  '+combine(names,'add','witness'),'','end PivotList','']
     end_file('Collected9',out)
-    out=header('Collected9')+OPTIONS+['namespace PivotList','']
-    out+=prove_distinct()
-    out+=['end PivotList','']
-    end_file('Distinct9',out)
+    key_parts('Distinct9','Keys9p','Collected9','PivotList',2)
 
 
 def canonical(j,flip):

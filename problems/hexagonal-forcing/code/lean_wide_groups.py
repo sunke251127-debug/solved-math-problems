@@ -23,6 +23,35 @@ def prove_distinct(start='bins',prefix='seg',width=6):
     return L
 
 
+def key_parts(name, prefix, table, scope, levels, *, degree=22, begin=header,
+              deliver=end_file):
+    """Separate the kernel reductions. Every leaf still proves Nodup
+    for its original bucket, and every split node is checked by Buck.fork."""
+    from itertools import product
+    assert 1 <= levels < 6
+    setup = ['set_option maxRecDepth 50000','set_option maxHeartbeats 90000000','',
+             'namespace '+scope,'']
+    parts = []
+    for addr in product('12', repeat=levels):
+        bits = ''.join(addr)
+        start = 'bins'+''.join('.'+p for p in addr)
+        module = prefix+bits
+        parts.append(module)
+        out = begin(table) + setup
+        for line in prove_distinct(start, 'seg'+bits, 6-levels):
+            out.append(line.replace('finish 22','finish '+str(degree))
+                       .replace('theorem unique','theorem unique'+bits))
+        deliver(module, out+['end '+scope,''])
+
+    def collect_parts(path=''):
+        if len(path) == levels:
+            return 'unique'+path
+        return '(Buck.fork '+collect_parts(path+'1')+' '+collect_parts(path+'2')+')'
+    out = begin(*parts) + setup
+    out += ['theorem unique : Buck.distinct 6 bins :=', '  '+collect_parts(), '']
+    deliver(name, out+['end '+scope,''])
+
+
 def grids(j):
     return [f'Grid11c{j}p{u}{v}' for u,v in options(j)]
 
@@ -39,12 +68,7 @@ def collect():
             '  '+combine(names,'add','witness'),'']
     out += ['end WideList','']
     end_file('FullGrid',out)
-    out=header('FullGrid')
-    out+=['set_option maxRecDepth 50000','set_option maxHeartbeats 65000000','',
-          'namespace WideList','']
-    out+=prove_distinct()
-    out+=['end WideList','']
-    end_file('FullKeys',out)
+    key_parts('FullKeys','Keys11p','FullGrid','WideList',4)
 
 
 def cover():

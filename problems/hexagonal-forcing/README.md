@@ -64,6 +64,8 @@ For $n\ge1$, the [first path theorem](formal/MinimumPath.lean) specializes this 
 
 At $k=9$ and 75 cells, [minimizers with a three-way terminal](notes/41-九阶最优形状中三方共用端的全部全等类.md) form [exactly 5,561 congruence classes](formal/twelve/NonaResult.lean). Lean verifies four families of sizes 1,022, 1,694, 1,809 and 1,036 and proves that every such shape has exactly one representative. A [row index](data/pivot_join.csv) connects these representatives to the coordinate archive.
 
+For every $k\ge 1$, [a negative incidence rules out every nonidentity grid symmetry](formal/twelve/DuoChiral.lean). A unique marked contact fixes the 13-cell hub. At $k=10$ the [negative subclass](notes/42-负权最优图的不对称性与十阶完整分类.md) gives [1,950 congruence classes](formal/twelve/DuoResult.lean) or [3,900 classes under translations and rotations](formal/twelve/SignedCount.lean). Both counts are proved in Lean. The [archive index](data/negative_join.csv) also identifies each representative by coordinates.
+
 A [single count determines the whole frequency table](formal/twelve/BottomLaw.lean) for joint optima of any fixed positive order. Count just the maximum independent sets with forcing number $k$. The [decoder](code/bottom_counts.py) recovers both the table and, for $k\ge7$, the path reading up to reversal. See [the proof and all extremal readings](notes/35-最低项重构与两个极值.md).
 
 The [sharp spacing theorem](formal/twelve/StepLaw.lean) classifies every closest pair of attainable counts and gives the exact tolerance for integer errors. At order 17 the minimum distance is 128. The [decoder with an error bound](code/bottom_steps.py) recovers one table with a guaranteed error at most 63. See [the formula and equality cases](notes/36-最低项最小间隔与取等对.md).

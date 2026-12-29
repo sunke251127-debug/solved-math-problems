@@ -14,6 +14,7 @@ from pathlib import Path
 DATA = Path(__file__).resolve().parents[1] / 'data'
 GROUPS = {
     'pivot': ('k9_F-F-2-6-6', 75, 38415, 5561),
+    'negative': ('k10_F-2-6-6-6', 84, 817172, 1950),
 }
 
 
