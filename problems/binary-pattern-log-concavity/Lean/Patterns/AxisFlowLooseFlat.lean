@@ -26,7 +26,7 @@ theorem flat_boxes (hv : v ≤ 2*(s+1+1)) (q w t : ℕ) :
     boxes 4 s q t * boxes 4 (s+2) (w+3) v ≤
     192*(boxes 4 (s+1) (q+3) t * boxes 4 (s+1) w v) := by
   have hl := four_gain 4 s q t (show 0+0 ≤ 0 by decide)
-  simp only [sum_range_one,boxes_zero (by decide : 1 ≤ 4),one_mul,Nat.add_zero] at hl
+  simp only [zero_add,sum_range_one,boxes_zero (by decide : 1 ≤ 4),one_mul,Nat.add_zero] at hl
   have hu := four_tail 4 (s+1) w v 0
   simp only [sum_range_zero,zero_add,Nat.cast_ofNat,Nat.add_zero] at hu
   have hh : boxes 4 (s+2) (w+3) v ≤ 192*boxes 4 (s+1) w v := by

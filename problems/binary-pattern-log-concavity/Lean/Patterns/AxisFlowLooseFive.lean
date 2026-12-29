@@ -18,7 +18,7 @@ theorem five_gain (hs : k ≤ s+1) (ht : t+1 ≤ 11) (q : ℕ) :
     (k:ℝ)/11*boxes 5 s q t ≤ boxes 5 (s+1) (q+3) (t+1) := by
   have ha := box_power (s:=s) (t:=t) (d:=1) 5 q (by decide : 0 < 11) ht
   have hb := four_gain 5 s q t (show 0+1 ≤ 1 by decide)
-  simp only [sum_range_one,boxes_zero (by decide : 1 ≤ 5),one_mul] at hb
+  simp only [zero_add,sum_range_one,boxes_zero (by decide : 1 ≤ 5),one_mul] at hb
   rw [pow_one,Nat.cast_ofNat] at ha
   have hh : (k:ℝ) ≤ s+1 := by exact_mod_cast hs
   have hf : (k:ℝ)/11 ≤ 1+(s:ℝ)/11 := by linarith only [hh]

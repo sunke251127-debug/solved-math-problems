@@ -32,6 +32,7 @@ theorem LooseStrip.product (h : LooseStrip p k s a b) (n : ℕ) (hz : 0 ≤ z) (
   have hh := Moves.raw (h.related n i j) (part_nn _ _ _ _) (part_nn _ _ _ _)
   rw [price_weigh]
   unfold weigh
+  simp only [div_eq_mul_inv] at hh ⊢
   linarith only [mul_le_mul_of_nonneg_left hh (show 0 ≤ z^i*z^j by positivity)]
 
 theorem loose_strip (hp : 4 ≤ c.p) (hk : 1000000000 ≤ c.k)
