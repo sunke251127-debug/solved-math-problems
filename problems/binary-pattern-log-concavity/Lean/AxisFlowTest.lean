@@ -1602,3 +1602,7 @@ example (p s q d t : ℕ) (hp : 5 ≤ p) (hs : 4 ≤ s) (hq : q+2*d ≤ s) :
       (((t+(p-2)*d:ℕ):ℝ)+1)*(((t+(p-2)*d:ℕ):ℝ)+2)*
         scoreRate p s (q+2*d) (t+(p-2)*d) :=
   WindowSlope.iterate hp hs hq t
+
+example (p s q t : ℕ) (hp : 7 ≤ p) :
+    8*(s:ℝ)*(p*hitLag (p-1) (boxes p s q) t) ≤ (t:ℝ)*boxes p s (q+1) t :=
+  SevenMoment.endpoint hp s q t

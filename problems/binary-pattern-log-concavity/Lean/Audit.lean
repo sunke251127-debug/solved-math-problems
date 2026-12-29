@@ -11100,3 +11100,9 @@ import Patterns
 #print axioms Patterns.Weighted.AxisFlow.WindowSlope.iterate
 #print axioms Patterns.Weighted.AxisFlow.WindowSlope.factor
 #print axioms Patterns.Weighted.AxisFlow.PairFrame.raised_move_excess
+#print axioms Patterns.Weighted.AxisFlow.SevenMoment.seven_sum
+#print axioms Patterns.Weighted.AxisFlow.SevenMoment.average
+#print axioms Patterns.Weighted.AxisFlow.SevenMoment.power
+#print axioms Patterns.Weighted.AxisFlow.SevenMoment.complete
+#print axioms Patterns.Weighted.AxisFlow.SevenMoment.endpoint
+#print axioms Patterns.Weighted.AxisFlow.SevenMoment.trade

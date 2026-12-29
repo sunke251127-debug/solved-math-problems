@@ -1792,6 +1792,14 @@ $$
 
 在自由格数 $s\ge4$ 时记 $R(q,t)=B_{s,q}(t+2)/B_{s+1,q+1}(t)$。若 $p\ge5$ 且 $q+2d\le s$，则[归一化比值](Patterns/AxisFlowPivotIterate.lean) $(t+1)(t+2)R(q,t)$ 在把 $(q,t)$ 换成 $(q+2d,t+(p-2)d)$ 时不减。对 $p\ge7$，两个[层因子](Patterns/AxisFlowPivotGain.lean)各自的增量至少是相应窗口占比的 $4/p$ 倍，合起来足以抵消[代价的变化](Patterns/AxisFlowPivotPrice.lean)。所得[正向估计](Patterns/AxisFlowPivotDistortion.lean)保留了两个长度因子。
 
+另一个几何和估计控制有界窗口的最后一项。对 $p\ge7$ 和 $y\ge0$，[连续幂的和](Patterns/AxisFlowPivotMean.lean)满足 $\sum_{i=0}^{p-1}(1+y)^i\ge8py$。当 $p=7$ 时减去 $35(y+5/3)(y-1/3)^2$ 即可。取 $y=s/t$，倒序读取窗口，得到对 $q\ge1$ 和 $s\ge1$ 成立的[系数比较](Patterns/AxisFlowPivotEndpoint.lean)
+
+$$
+ (s+q-qt/(8s))B_{s,q}(t)\le(t+1)B_{s-1,q}(t+1).
+$$
+
+当 $t=0$ 时，最后一项为零，结论也成立。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

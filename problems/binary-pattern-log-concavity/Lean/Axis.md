@@ -1792,6 +1792,14 @@ Divide the sum by $x^m$ for $x>0$ and take its [tangent](Patterns/AxisFlowPivotT
 
 At free capacity $s\ge4$ put $R(q,t)=B_{s,q}(t+2)/B_{s+1,q+1}(t)$. If $p\ge5$ and $q+2d\le s$, the [normalized ratio](Patterns/AxisFlowPivotIterate.lean) $(t+1)(t+2)R(q,t)$ does not decrease when $(q,t)$ is replaced by $(q+2d,t+(p-2)d)$. For $p\ge7$ each of the two [level factors](Patterns/AxisFlowPivotGain.lean) gains at least $4/p$ times its window share. Together these pay for the [change in price](Patterns/AxisFlowPivotPrice.lean). The [forward estimate](Patterns/AxisFlowPivotDistortion.lean) now uses the full two length factors.
 
+A second geometric estimate controls the final term of a bounded window. For $p\ge7$ and $y\ge0$ the [sum of the first powers](Patterns/AxisFlowPivotMean.lean) satisfies $\sum_{i=0}^{p-1}(1+y)^i\ge8py$. The case $p=7$ follows by subtracting $35(y+5/3)(y-1/3)^2$. Apply this with $y=s/t$ to the window read in reverse order. For $q\ge1$ and $s\ge1$ the resulting [coefficient comparison](Patterns/AxisFlowPivotEndpoint.lean) gives
+
+$$
+ (s+q-qt/(8s))B_{s,q}(t)\le(t+1)B_{s-1,q}(t+1).
+$$
+
+This also holds at $t=0$ by the vanishing of the last term.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

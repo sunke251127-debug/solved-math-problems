@@ -11091,3 +11091,9 @@ standard Patterns.Weighted.AxisFlow.WindowSlope.once
 standard Patterns.Weighted.AxisFlow.WindowSlope.iterate
 standard Patterns.Weighted.AxisFlow.WindowSlope.factor
 standard Patterns.Weighted.AxisFlow.PairFrame.raised_move_excess
+standard Patterns.Weighted.AxisFlow.SevenMoment.seven_sum
+standard Patterns.Weighted.AxisFlow.SevenMoment.average
+standard Patterns.Weighted.AxisFlow.SevenMoment.power
+standard Patterns.Weighted.AxisFlow.SevenMoment.complete
+standard Patterns.Weighted.AxisFlow.SevenMoment.endpoint
+standard Patterns.Weighted.AxisFlow.SevenMoment.trade
