@@ -1509,6 +1509,25 @@ Why retain $U$? Write $u$ for the bounded parts on the other side and $v$ for it
 
 The [resulting bound](Patterns/AxisFlowTransportNine.lean) is $G\ge-8z/9$ for $p=9$ and $k\ge4$. At $P=K=1$ a tie would force $z>3/2$, where this bound exceeds the reference. The [remaining test](Patterns/AxisFlowTransportNineFirst.lean) uses $5\le p\le8$.
 
+<a name="window-change"></a>
+## How the last term changes in a bounded window
+
+**Draft, pending verification.** Write $B_{s,q}(t)$ for the coefficient of $x^t$ in $(1-x)^{-s-1}(1+x+\dots+x^{p-1})^q$. Set negative indices to zero. Put $r_t=B_{s,q}(t-1)/B_{s,q}(t)$. For $p\ge1$, $s\ge2$, the [two-endpoint estimate](Patterns/AxisFlowTransportRatioSpan.lean) is
+$$
+s(r_{t+d}-r_t)\le d(1-r_t)(1-r_{t+d}).
+$$
+It follows by adding the adjacent inequalities after dividing by both unused fractions.
+
+For $p\ge2$ and $s\ge1$, write $D=B_{s+1,q+1}$ and $a_t=1-pB_{s+1,q}(t-p+1)/D(t)$. Removing the same amount from each term gives the [triangular sum](Patterns/AxisFlowTransportWindowMass.lean)
+$$
+a_t D(t)=\sum_{i=0}^{p-2}(i+1)B_{s,q}(t-i).
+$$
+This share decreases with length and increases with the number of bounded parts, both weakly. The [one-step loss](Patterns/AxisFlowTransportWindowPeel.lean) satisfies
+$$
+s(a_t-a_{t+1})D(t)\le p(p-1)(1-r_t)B_{s,q}(t-p+2)
+$$
+whenever $t+2\ge p$. At earlier steps the share stays at one.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

@@ -1287,3 +1287,14 @@ example {z : ℝ} (hp : c.p=9) (hk : 4 ≤ c.k)
 example {z : ℝ} (hz : 0 ≤ z) : z ∈ valid 1 1 ↔
     ∀ c : Center, 5 ≤ c.p → c.p ≤ 8 → FirstCheck c z → reference 1 1 z ≤ c.gap z :=
   first_four_widths_iff hz
+
+example {p s q t b : ℕ} (hp : 2 ≤ p) (hs : 1 ≤ s) (hb : p-1+b=t+1) :
+    (s:ℝ)*(windowShare p (s+1) q t-windowShare p (s+1) q (t+1))*
+        boxes p (s+1) (q+1) t ≤
+      (p:ℝ)*(p-1:ℝ)*(1-boxRatio p s q t)*boxes p s q b :=
+  window_peel_bound hp hs q hb
+
+example {p s q t d : ℕ} (hp : 1 ≤ p) (hs : 2 ≤ s) :
+    (s:ℝ)*(boxRatio p s q (t+d)-boxRatio p s q t) ≤
+      (d:ℝ)*(1-boxRatio p s q t)*(1-boxRatio p s q (t+d)) :=
+  box_ratio_span hp hs q t d

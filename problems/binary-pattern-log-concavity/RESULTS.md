@@ -321,6 +321,8 @@ Lean 稿用 [`Patterns.Weighted.FixedRate.limit`](Lean/Patterns/FixedRateScore.l
 
 **[受限部件的贡献](Lean/Axis.zh-CN.md#bounded-parts)。** 当 $k\ge4$ 时，$G$ 的下界为 $-15z/16$（$p\ge11$）、$-11z/12$（$p=10$）和 $-8z/9$（$p=9$）。当 $P=K=1$ 时等价判据仅余 $5\le p\le8$。验证待核。
 
+**[受限窗口末项的变化](Lean/Axis.zh-CN.md#window-change)。** 当 $p\ge2$、$s\ge1$ 时，减去末项后的剩余比例满足三角加权和恒等式和一步降幅上界。验证待核。
+
 **[固定双格数的逐项比较](Lean/Axis.zh-CN.md#pieces)。** 对任意 $p\ge1$，$s+1$ 个自由部件和 $q$ 个有界部件的相邻余量计数比介于 $1+s/(t+1)$ 和 $1+(s+q)/(t+1)$。当 $q\le s+2$ 且满足链接中的两组条件之一，按双格数分组后的相邻项乘积至多是对应中心项乘积的 $64$ 倍。尚须合并需要移动双格的项。
 
 **[从右邻移走一个双格](Lean/Axis.zh-CN.md#to-left)。** 对 $p\ge55$ 和导读所列两组余量及普通格条件，移到左边的逐项代价至多为 $25$。两边都没有普通格时，若 $p\ge32$、$15(t+p)\le4p(s+2)$、$k\le2(i+1)$，移除一个双格后补回非负权重，逐项代价至多为 $9z/(5(kp)^2)$（$k\ge1$）。

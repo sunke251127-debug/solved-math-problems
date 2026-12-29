@@ -1509,6 +1509,25 @@ $$
 
 [所得下界](Patterns/AxisFlowTransportNine.lean)为 $G\ge-8z/9$，条件是 $p=9$、$k\ge4$。在 $P=K=1$ 处，若出现等号则 $z>3/2$，此时下界严格高于参考值。[剩余判据](Patterns/AxisFlowTransportNineFirst.lean)仅涉及 $5\le p\le8$。
 
+<a name="window-change"></a>
+## 受限窗口末项的变化
+
+**证明稿，待核验。** 记 $B_{s,q}(t)$ 为 $(1-x)^{-s-1}(1+x+\dots+x^{p-1})^q$ 的 $x^t$ 系数，负下标取零。令 $r_t=B_{s,q}(t-1)/B_{s,q}(t)$。对 $p\ge1$、$s\ge2$ 有[保留两端因子的估计](Patterns/AxisFlowTransportRatioSpan.lean)
+$$
+s(r_{t+d}-r_t)\le d(1-r_t)(1-r_{t+d}).
+$$
+逐步除以两端的剩余比例，所得相邻不等式可以直接相加。
+
+现设 $p\ge2$、$s\ge1$，记 $D=B_{s+1,q+1}$、$a_t=1-pB_{s+1,q}(t-p+1)/D(t)$。从每一项中减去相同的量，得到[三角加权和](Patterns/AxisFlowTransportWindowMass.lean)
+$$
+a_t D(t)=\sum_{i=0}^{p-2}(i+1)B_{s,q}(t-i).
+$$
+该比例随长度非增、随受限部件数非减。[一步的降幅](Patterns/AxisFlowTransportWindowPeel.lean)满足
+$$
+s(a_t-a_{t+1})D(t)\le p(p-1)(1-r_t)B_{s,q}(t-p+2)
+$$
+其中 $t+2\ge p$。更早的步数中该比例始终为一。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较
