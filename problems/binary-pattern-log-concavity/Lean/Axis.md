@@ -1649,6 +1649,13 @@ $$
 
 The remaining comparison concerns three rows at **the same degree**.
 
+For that comparison let $F_j=\binom{n-2i-j}{s}$, interpreted as zero outside support. For $r\le s+1$, the [Cassini recurrence](Patterns/AxisFlowFibreDefect.lean) bounds the excess $B_{r-1,s}B_{r+1,s}-B_{r,s}^2$ by the following [endpoint terms](Patterns/AxisFlowFibreEnds.lean).
+
+* At $r=2i+1$ the bound is $z^{2i+1}F_0F_2$.
+* At $r=2i+2$ the bound is zero for $e=0$, and $z^{2i+1}F_2(F_0+F_1)$ for $e=1$ and $z\ge1$.
+
+For a lower bound on the middle row, retain [one ordinary tile](Patterns/AxisFlowFibreTerms.lean) in the odd case, and [zero or two](Patterns/AxisFlowFibreTwoTerms.lean) in the even case. At $r=4$, $e=1$, [three shortest ordinary tiles](Patterns/AxisFlowFibreFourth.lean) give a further $F_1$.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

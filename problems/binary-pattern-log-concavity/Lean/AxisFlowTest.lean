@@ -1398,3 +1398,7 @@ example {Z : ℝ} (m : Model Z) {e : Bool} {n r s t : ℕ}
     ((s:ℝ)+1)*((t:ℝ)+1)*(Fibre.fixed m n (r-1) (s-1)*Fibre.fixed m n (r+1) (s+1)) ≤
       (s:ℝ)*t*(Fibre.fixed m n (r-1) s*Fibre.fixed m n (r+1) s) :=
   Fibre.rectangle he hr' hr hn hcap hs ht hu
+
+example {Z : ℝ} (m : Model Z) (n s : ℕ) (he : m.boundary=1) :
+    m.z*(2*shifted n s 3+(5+m.z)*shifted n s 4)+shifted n s 3 ≤ Fibre.fixed m n 4 s :=
+  Fibre.marked_fourth m he s n

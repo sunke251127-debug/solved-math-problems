@@ -1649,6 +1649,13 @@ $$
 
 余下的问题是比较**二项式次数相同**的三行。
 
+令 $F_j=\binom{n-2i-j}{s}$，在支撑外取零。对 $r\le s+1$，[卡西尼递推](Patterns/AxisFlowFibreDefect.lean)把 $B_{r-1,s}B_{r+1,s}-B_{r,s}^2$ 的上界化为以下[端点项](Patterns/AxisFlowFibreEnds.lean)。
+
+* 当 $r=2i+1$ 时，上界为 $z^{2i+1}F_0F_2$。
+* 当 $r=2i+2$ 时，若 $e=0$，上界为零。若 $e=1$ 且 $z\ge1$，上界为 $z^{2i+1}F_2(F_0+F_1)$。
+
+估计中间行的下界时，奇数情形保留[一个普通块](Patterns/AxisFlowFibreTerms.lean)，偶数情形保留[零个或两个普通块](Patterns/AxisFlowFibreTwoTerms.lean)。在 $r=4$、$e=1$ 时，[三个最短普通块](Patterns/AxisFlowFibreFourth.lean)还能多给出 $F_1$。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较
