@@ -1371,3 +1371,18 @@ example {A B : ℝ} (h : LiftPairs c A B) (ha : 0 ≤ A) (hb : 0 ≤ B)
 example (h : LiftPairs c (1/3) 0) (hk : 2 ≤ c.k)
     (hz : 0 ≤ z) (hi : 0 < c.row z c.k) : reference 2 1 z < c.gap z :=
   h.second hk hz hi
+
+example (hp : 5 ≤ c.p) (hk : 4 ≤ c.k) {A B : ℝ} (ha : 0 ≤ A) (hb : 0 ≤ B)
+    (he : EdgeRate c.p A) (hf : ForwardCertificate c.p c.k (orderAt c) A B)
+    (hr : ReverseCertificate c.p c.k (orderAt c) A B) : LiftPairs c A B :=
+  lift_of_certificates hp hk ha hb he hf hr
+
+example (hp : 1 ≤ P) (hc : c.fits P 1) (hw : 24 ≤ c.p)
+    (he : 384*P^2 ≤ (c.p-1)^2) (hz : 0 ≤ z) (hi : 0 < c.row z c.k) :
+    reference P 1 z < c.gap z :=
+  wide_one hp hc hw he hz hi
+
+example (hz : 0 ≤ z) : z ∈ valid 2 1 ↔
+    ∀ c : Center, 2 ≤ c.p → c.p ≤ 40 → 4 ≤ c.k → (26 ≤ c.p → c.k ≤ 15) →
+      0 < c.row z c.k → reference 2 1 z ≤ c.gap z :=
+  second_widths_iff hz

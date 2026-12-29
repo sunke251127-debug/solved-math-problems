@@ -1630,6 +1630,12 @@ $$
 
 For $k\ge2$ the intercept exceeds $2/3$. With $B=0$ and $A\le4/(3P^2)$ this implies [strict comparison at cutoff one](Patterns/AxisFlowPivotLine.lean). These conclusions are conditional on the scaled comparisons for unequal hit counts.
 
+### Fewer widths at minimum score one
+
+The [original three tests](Patterns/AxisFlowPivotCertificates.lean) imply the scaled pair inequalities. At the two support boundaries the middle count vanishes. In the interior, scaling preserves the ratio of lower counts and increases the previous count. For $K=1$, the comparison is strict at every finite supported center with $p\ge24$ and $(p-1)^2\ge384P^2$. If $k\ge16$, it suffices that $p\ge15$ and $(p-1)^2\ge150P^2$.
+
+For $P=2$, [the remaining comparison](Patterns/AxisFlowPivotSecond.lean) has $2\le p\le40$ and $k\ge4$, with $k\le15$ when $p\ge26$. These tests still range over all supported lengths.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts
