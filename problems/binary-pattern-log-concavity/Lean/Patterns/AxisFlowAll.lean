@@ -13,6 +13,6 @@ import Patterns.AxisFlowRowFourAssembly
 import Patterns.AxisFlowRowFourSecond
 import Patterns.AxisFlowLagFourHigh
 import Patterns.AxisFlowRowRateActual
-import Patterns.AxisFlowRowWideLinear
+import Patterns.AxisFlowRowSecondInitial
 
 /-! Weight derivatives of finite rows by shortening a marked occurrence. -/

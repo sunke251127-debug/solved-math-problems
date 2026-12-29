@@ -10998,3 +10998,9 @@ standard Patterns.Weighted.AxisFlow.WideRow.scaled_error
 standard Patterns.Weighted.AxisFlow.WideRow.lift_strict
 standard Patterns.Weighted.AxisFlow.WideRow.high_gain
 standard Patterns.Weighted.AxisFlow.WideRow.rate_gain
+standard Patterns.Weighted.AxisFlow.second_wide_initial
+standard Patterns.Weighted.AxisFlow.second_initial_strict
+standard Patterns.Weighted.AxisFlow.second_initial_unattained
+standard Patterns.Weighted.AxisFlow.second_initial
+standard Patterns.Weighted.AxisFlow.second_initial_glb
+standard Patterns.Weighted.AxisFlow.second_initial_formula

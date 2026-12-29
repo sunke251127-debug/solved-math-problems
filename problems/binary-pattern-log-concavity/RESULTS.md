@@ -333,7 +333,7 @@ Lean 稿用 [`Patterns.Weighted.FixedRate.limit`](Lean/Patterns/FixedRateScore.l
 
 **[分组后的乘积比较](Lean/Axis.zh-CN.md#row-blocks)。** 在 $(P,K)=(2,1)$ 时，实际宽度 $p=4$ 的有限正中心对所有 $z\ge0$ 满足 $G>(2-z)/3$。只需再检查 $5\le p\le40$、$k\ge4$，其中 $p\ge26$ 时可限于 $k\le15$。验证待核。
 
-**[宽度从五起的相邻长度比较](Lean/Axis.zh-CN.md#adjacent-lengths)。** 若 $p\ge5$、$b\in\{2,4\}$、$0\le z\le b$，则所有正长度 $i$ 的无标记路径都满足核与前缀和条件，参数为 $bi$。相应的对角乘积参数为 $bk+1$。固定次数误差估计的系数可取到 $8p/5$。验证待核。
+**[第二组参数到权重四](Lean/Axis.zh-CN.md#adjacent-lengths)。** 在 $(P,K)=(2,1)$ 时，整个区间 $0\le z\le4$ 都有效。每个正的有限中心都严格高于下确界 $(2-z)/3$。验证待核。
 
 **[固定双格数的逐项比较](Lean/Axis.zh-CN.md#pieces)。** 对任意 $p\ge1$，$s+1$ 个自由部件和 $q$ 个有界部件的相邻余量计数比介于 $1+s/(t+1)$ 和 $1+(s+q)/(t+1)$。当 $q\le s+2$ 且满足链接中的两组条件之一，按双格数分组后的相邻项乘积至多是对应中心项乘积的 $64$ 倍。尚须合并需要移动双格的项。
 

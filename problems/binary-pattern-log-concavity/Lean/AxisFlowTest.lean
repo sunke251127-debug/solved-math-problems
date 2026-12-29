@@ -1536,3 +1536,15 @@ example (k : ℕ) {u A B M : ℝ} (hz : 2 ≤ z) (hb : 0 < B)
     (hf : -z*B^2 ≤ 8*((k:ℝ)+1)*(B^2-M)) :
     (2-z)/3 < ((k:ℝ)+1)*(1-A/B^2) :=
   WideRow.high_gain hz hb hu ht hc hf
+
+example : Set.Icc 0 4 ⊆ valid 2 1 := second_initial
+
+example (hz : z ∈ Set.Icc (0:ℝ) 4) : reference 2 1 z ∉ values 2 1 z :=
+  second_initial_unattained hz
+
+example (hz : z ∈ Set.Icc (0:ℝ) 4) : IsGLB (values 2 1 z) (reference 2 1 z) :=
+  second_initial_glb hz
+
+example (hz : z ∈ Set.Icc (0:ℝ) 4) :
+    IsGLB (values 2 1 z) ((2-z)/3) ∧ (2-z)/3 ∉ values 2 1 z :=
+  second_initial_formula hz

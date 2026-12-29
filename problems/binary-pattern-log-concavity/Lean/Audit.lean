@@ -11007,3 +11007,9 @@ import Patterns
 #print axioms Patterns.Weighted.AxisFlow.WideRow.lift_strict
 #print axioms Patterns.Weighted.AxisFlow.WideRow.high_gain
 #print axioms Patterns.Weighted.AxisFlow.WideRow.rate_gain
+#print axioms Patterns.Weighted.AxisFlow.second_wide_initial
+#print axioms Patterns.Weighted.AxisFlow.second_initial_strict
+#print axioms Patterns.Weighted.AxisFlow.second_initial_unattained
+#print axioms Patterns.Weighted.AxisFlow.second_initial
+#print axioms Patterns.Weighted.AxisFlow.second_initial_glb
+#print axioms Patterns.Weighted.AxisFlow.second_initial_formula

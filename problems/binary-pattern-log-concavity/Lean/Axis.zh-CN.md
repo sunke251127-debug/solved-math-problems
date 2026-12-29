@@ -1754,6 +1754,8 @@ $$
 
 在固定次数估计中，因 $p\ge4$ 时 $2p\le(p-1)^2$，内部和估计中的因子 $8$ 可换为 $2p$，偶数行平方的交叉项也能用它控制。再用 $i\ge1$ 时的 $4(2i+3)\le5(i+1)^2$，在上面同样的光滑性、次数和边界条件下得到[误差界](Patterns/AxisFlowRowWideError.lean) $d(k+1)(H-B^2)\le zB^2$，其中 $0\le d\le8p/5$。当 $p\ge5$ 时取 $d=8$。在 $0\le t\le4k+1$ 和 $z\ge2$ 时有 $24(k+1)-16(t+1)+(5t+8)z>0$，从而可与 $(2-z)/3$ 作[严格比较](Patterns/AxisFlowRowWideLinear.lean)。
 
+[合并上述估计](Patterns/AxisFlowRowSecondInitial.lean)得到 $[0,4]\subseteq V_{2,1}$。整个区间上的下确界是 $(2-z)/3$，且没有正的有限中心能取到它。当 $1\le z\le2$ 时用 $t=2k+1$ 和 $d=6$，当 $2\le z\le4$ 时用 $t=4k+1$ 和 $d=8$。其余情形由已有的小宽度、低分数及单位区间估计覆盖。权重大于四的部分还需单独处理。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较
