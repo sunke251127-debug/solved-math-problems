@@ -11276,3 +11276,16 @@ standard Patterns.Weighted.AxisFlow.FiveForward.center
 standard Patterns.Weighted.AxisFlow.FiveForward.test
 standard Patterns.Weighted.AxisFlow.FiveForward.gap
 standard Patterns.Weighted.AxisFlow.FiveForward.ray
+standard Patterns.Weighted.AxisFlow.FiveMoment.average
+standard Patterns.Weighted.AxisFlow.FiveMoment.complete
+standard Patterns.Weighted.AxisFlow.FiveMoment.endpoint
+standard Patterns.Weighted.AxisFlow.FiveMoment.trade
+standard Patterns.Weighted.AxisFlow.FiveMoment.terms
+standard Patterns.Weighted.AxisFlow.FiveMoment.four_terms
+standard Patterns.Weighted.AxisFlow.FiveMoment.first_step
+standard Patterns.Weighted.AxisFlow.FiveMoment.second_step
+standard Patterns.Weighted.AxisFlow.FiveMoment.third_step
+standard Patterns.Weighted.AxisFlow.FiveMoment.tail_nn
+standard Patterns.Weighted.AxisFlow.FiveMoment.inner_nn
+standard Patterns.Weighted.AxisFlow.FiveMoment.combine
+standard Patterns.Weighted.AxisFlow.FiveMoment.floor_bound

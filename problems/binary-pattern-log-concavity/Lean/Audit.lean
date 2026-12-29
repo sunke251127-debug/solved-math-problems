@@ -11285,3 +11285,16 @@ import Patterns
 #print axioms Patterns.Weighted.AxisFlow.FiveForward.test
 #print axioms Patterns.Weighted.AxisFlow.FiveForward.gap
 #print axioms Patterns.Weighted.AxisFlow.FiveForward.ray
+#print axioms Patterns.Weighted.AxisFlow.FiveMoment.average
+#print axioms Patterns.Weighted.AxisFlow.FiveMoment.complete
+#print axioms Patterns.Weighted.AxisFlow.FiveMoment.endpoint
+#print axioms Patterns.Weighted.AxisFlow.FiveMoment.trade
+#print axioms Patterns.Weighted.AxisFlow.FiveMoment.terms
+#print axioms Patterns.Weighted.AxisFlow.FiveMoment.four_terms
+#print axioms Patterns.Weighted.AxisFlow.FiveMoment.first_step
+#print axioms Patterns.Weighted.AxisFlow.FiveMoment.second_step
+#print axioms Patterns.Weighted.AxisFlow.FiveMoment.third_step
+#print axioms Patterns.Weighted.AxisFlow.FiveMoment.tail_nn
+#print axioms Patterns.Weighted.AxisFlow.FiveMoment.inner_nn
+#print axioms Patterns.Weighted.AxisFlow.FiveMoment.combine
+#print axioms Patterns.Weighted.AxisFlow.FiveMoment.floor_bound

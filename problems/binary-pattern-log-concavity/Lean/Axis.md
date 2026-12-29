@@ -1893,6 +1893,14 @@ $$
 
 [The implication](Patterns/AxisFlowPivotMeanRay.lean) from this test to $E(2,1)=[0,\infty)$ is conditional. The upper bound $Y$ for the forward product uses the [last length step](Patterns/AxisFlowPivotPaceAhead.lean). The [mean length](Patterns/AxisFlowPivotMeanPosition.lean) is shared by all four boundary choices.
 
+For $s\ge4$ and $1\le q<s$, three moment inequalities replace $R$ by a [cubic lower bound](Patterns/AxisFlowPivotFivePoly.lean). With $X=s+q$, $a=X-t/5$, $b=X-1-(t+1)/5$ and $c=X-2-3(t+2)/10$,
+
+$$
+R\ge 10+\frac{10a}{t+1}+\frac{5ab}{(t+1)(t+2)}+\frac{abc}{(t+1)(t+2)(t+3)}.
+$$
+
+The [five-power estimate](Patterns/AxisFlowPivotFiveMean.lean) bounds the loss from a part reaching the upper limit. The cubic holds for every residual length.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

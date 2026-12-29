@@ -1703,3 +1703,7 @@ example (H : FiveForward) (hp : c.p=5) (hk : 4 ≤ c.k) (hz : 0 ≤ z)
   H.gap hp hk hz hi
 
 example (H : FiveForward) : valid 2 1 = Set.Ici 0 := H.ray
+
+example {s q : ℕ} (hs : 4 ≤ s) (hq : 1 ≤ q) (hr : q+1 ≤ s) (t : ℕ) :
+    FiveMoment.poly ((s:ℝ)+q) t ≤ ((t:ℝ)+1)*(t+2)*(t+3)*prevRate 5 s q t :=
+  FiveMoment.floor_bound hs hq hr t

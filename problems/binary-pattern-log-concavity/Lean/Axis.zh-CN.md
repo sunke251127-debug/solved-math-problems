@@ -1893,6 +1893,14 @@ $$
 
 目前已证该条件[推出](Patterns/AxisFlowPivotMeanRay.lean) $E(2,1)=[0,\infty)$，条件本身仍待证。正向乘积的上界 $Y$ 用到了[最后一个长度步](Patterns/AxisFlowPivotPaceAhead.lean)。四种边界选取共用同一[剩余长度均值上界](Patterns/AxisFlowPivotMeanPosition.lean)。
 
+当 $s\ge4$、$1\le q<s$ 时，三个矩不等式给出 $R$ 的[三次多项式下界](Patterns/AxisFlowPivotFivePoly.lean)。令 $X=s+q$、$a=X-t/5$、$b=X-1-(t+1)/5$、$c=X-2-3(t+2)/10$，则
+
+$$
+R\ge 10+\frac{10a}{t+1}+\frac{5ab}{(t+1)(t+2)}+\frac{abc}{(t+1)(t+2)(t+3)}.
+$$
+
+[五项幂和估计](Patterns/AxisFlowPivotFiveMean.lean)控制有界变量达到上限带来的损失。三次多项式下界对所有剩余长度成立。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较
