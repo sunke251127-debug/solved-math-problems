@@ -1997,26 +1997,30 @@ $$
 
 ### 最低得分为一时的宽度三估计
 
-取 $P=3,K=1$，参考值为 $2/3-4z/27$。在实际宽度 $p=3$ 时，计入偶数行的[两个额外位置](Patterns/AxisFlowTrioFirst.lean)后，三个连续项的重数为 $1,2,3$。由[平方估计](Patterns/AxisFlowTrioSquares.lean)得到
+取 $P=3,K=1$，目前得到的[三个宽度的判据](Patterns/AxisFlowSevenThree.lean)表明，$E(3,1)=[0,\infty)$ 当且仅当以下范围的每个正支撑中心都满足
+
+$$
+G\ge 2/3-4z/27\qquad(4\le p\le6,\ k\ge4,\ z>1).
+$$
+
+长度和得分都没有上界。Lean 证明还需覆盖这三个宽度。
+
+在实际宽度 $p=3$ 时，计入偶数行的[两个额外位置](Patterns/AxisFlowTrioFirst.lean)后，三个连续项的重数为 $1,2,3$。由[平方估计](Patterns/AxisFlowTrioSquares.lean)得到
 
 $$
 G\ge\frac{k+1}{k+2}-\frac{z}{\max(7,k+2)}
 \quad(k\ge4,\ z\ge1).
 $$
 
-结合单位区间和低得分的结果，这一宽度在所有非负权重下都满足[严格比较](Patterns/AxisFlowTrioWords.lean)。[射线判据](Patterns/AxisFlowTrioRange.lean)还需处理 $4\le p\le59$、$k\ge4$、$z>1$，长度任意。这里尚未得到 $P=3$ 的整条射线。
+结合单位区间和低得分的结果，这一宽度在所有非负权重下都满足[严格比较](Patterns/AxisFlowTrioWords.lean)。[第一步归约](Patterns/AxisFlowTrioRange.lean)排除了宽度至少六十的情形。
 
-由[四项估计](Patterns/AxisFlowTrioWeights.lean)和[平方证书](Patterns/AxisFlowTrioSquare.lean)可以降低宽度上界。[宽度至少十的估计](Patterns/AxisFlowTrioTen.lean)为 $G\ge(k+1)/(s+1)-4z/27$，其中 $k\ge4$，$s\in\{k,k+1\}$。因此[六个宽度的判据](Patterns/AxisFlowTrioNarrow.lean)只需比较 $4\le p\le9$、$k\ge4$、$z>1$。
+由[四项估计](Patterns/AxisFlowTrioWeights.lean)和[平方证书](Patterns/AxisFlowTrioSquare.lean)可以降低宽度上界。[宽度至少十的估计](Patterns/AxisFlowTrioTen.lean)为 $G\ge(k+1)/(s+1)-4z/27$，其中 $k\ge4$，$s\in\{k,k+1\}$。由此得到[六个宽度的判据](Patterns/AxisFlowTrioNarrow.lean)。
 
 当 $p\in\{8,9\}$ 时，在前一命中数的计数中保留[第五项](Patterns/AxisFlowOctWeights.lean)，再保留位置因子，就能处理[内部正向乘积](Patterns/AxisFlowOctForward.lean)。[三个多项式比较](Patterns/AxisFlowOctSigns.lean)以首个可行位置为起点，按 $3(s+q-5)/4$ 和 $s+q-5$ 两处分段。
 
-反向比较中，当 $p\ge5$ 时，[一个受限段](Patterns/AxisFlowDelayOrder.lean)只需移动 $p-3$ 个长度单位。结合之前两个受限段移动 $p-1$ 的结果，可以[每两次命中处理三个受限段](Patterns/AxisFlowDelayThird.lean)。在估计中保留命中数的差，就能处理 $p\ge7$ 的[内部反向乘积](Patterns/AxisFlowDelayPay.lean)。[反向边界](Patterns/AxisFlowDelayBoundary.lean)使用连续七步的估计。
+反向比较中，当 $p\ge5$ 时，[一个受限段](Patterns/AxisFlowDelayOrder.lean)只需移动 $p-3$ 个长度单位。结合之前两个受限段移动 $p-1$ 的结果，可以[每两次命中处理三个受限段](Patterns/AxisFlowDelayThird.lean)。在估计中保留命中数的差，就能处理 $p\ge7$ 的[内部反向乘积](Patterns/AxisFlowDelayPay.lean)。[反向边界](Patterns/AxisFlowDelayBoundary.lean)使用连续七步的估计。结合正向比较，得到[四个宽度的判据](Patterns/AxisFlowDelayFour.lean)。
 
-[四个宽度的判据](Patterns/AxisFlowDelayFour.lean)表明，$E(3,1)=[0,\infty)$ 当且仅当以下范围的每个正支撑中心都满足比较式。
-
-$$
-G\ge 2/3-4z/27\qquad(4\le p\le7,\ k\ge4,\ z>1).
-$$
+当 $p=7$ 时，[保留六个系数](Patterns/AxisFlowSevenRate.lean)，权重依次为 $6,5,4,3,2,1$。相邻下标可以[节省一个位置](Patterns/AxisFlowSevenUnit.lean)，将移动步数从五步降到四步。下标间距更大时，在 $t+5d\le s+q$ 的范围内利用[连续移动带来的增量](Patterns/AxisFlowSevenRepeat.lean)加强比较。[七个多项式检查](Patterns/AxisFlowSevenChecks.lean)及其[覆盖证明](Patterns/AxisFlowSevenSigns.lean)给出全部范围内的[正向不等式](Patterns/AxisFlowSevenPay.lean)。
 
 <a name="pieces"></a>
 

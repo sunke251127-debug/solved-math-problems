@@ -1846,3 +1846,19 @@ example : valid 3 1 = Set.Ici 0 ↔
     ∀ w : ℝ, 1 < w → ∀ d : Center, 4 ≤ d.p → d.p ≤ 7 → 4 ≤ d.k →
       0 < d.row w d.k → 2/3-4*w/27 ≤ d.gap w :=
   SlotDelay.four_widths_iff
+
+example {s q t : ℕ} (hs : 1 ≤ s) (hq : q ≤ s) (ht : t ≤ s+q) :
+    93/100 ≤ windowShare 7 s q t :=
+  Seven.short_share hs hq ht
+
+example : SlotDelay.Ahead 7 := Seven.ahead
+
+example (hp : 7 ≤ c.p) (hk : 4 ≤ c.k)
+    (hz : 0 ≤ z) (hi : 0 < c.row z c.k) :
+    2/3-4*z/27 < c.gap z :=
+  Seven.seven_strict hp hk hz hi
+
+example : valid 3 1 = Set.Ici 0 ↔
+    ∀ w : ℝ, 1 < w → ∀ d : Center, 4 ≤ d.p → d.p ≤ 6 → 4 ≤ d.k →
+      0 < d.row w d.k → 2/3-4*w/27 ≤ d.gap w :=
+  Seven.three_widths_iff

@@ -1997,26 +1997,30 @@ $$
 
 ### The width-three estimate at minimum score one
 
-For $P=3,K=1$ the reference is $2/3-4z/27$. At actual width $p=3$, the [two extra positions](Patterns/AxisFlowTrioFirst.lean) in an even row give multiplicities $1,2,3$ for three consecutive terms. Their [square estimate](Patterns/AxisFlowTrioSquares.lean) leads to
+The [three-width criterion](Patterns/AxisFlowSevenThree.lean) is the current reduction for $P=3,K=1$. It gives $E(3,1)=[0,\infty)$ if and only if every supported center satisfies
+
+$$
+G\ge 2/3-4z/27\qquad(4\le p\le6,\ k\ge4,\ z>1).
+$$
+
+Length and score have no upper bound. These three widths remain open in Lean.
+
+At actual width $p=3$, the [two extra positions](Patterns/AxisFlowTrioFirst.lean) in an even row give multiplicities $1,2,3$ for three consecutive terms. Their [square estimate](Patterns/AxisFlowTrioSquares.lean) leads to
 
 $$
 G\ge\frac{k+1}{k+2}-\frac{z}{\max(7,k+2)}
 \quad(k\ge4,\ z\ge1).
 $$
 
-Together with the unit interval and low scores, this proves [strict comparison](Patterns/AxisFlowTrioWords.lean) at this width for every nonnegative weight. The [ray criterion](Patterns/AxisFlowTrioRange.lean) leaves $4\le p\le59$, $k\ge4$, $z>1$ and unrestricted length. The full ray for $P=3$ remains open here.
+Together with the unit interval and low scores, this proves [strict comparison](Patterns/AxisFlowTrioWords.lean) at this width for every nonnegative weight. The [first reduction](Patterns/AxisFlowTrioRange.lean) also removes all widths from sixty onward.
 
-The [four-term estimate](Patterns/AxisFlowTrioWeights.lean) and its [square certificate](Patterns/AxisFlowTrioSquare.lean) improve the upper width cutoff. The [bound from width ten](Patterns/AxisFlowTrioTen.lean) is $G\ge(k+1)/(s+1)-4z/27$ for $k\ge4$, where $s\in\{k,k+1\}$. The [six-width criterion](Patterns/AxisFlowTrioNarrow.lean) therefore only asks for comparisons at $4\le p\le9$, $k\ge4$, $z>1$.
+The [four-term estimate](Patterns/AxisFlowTrioWeights.lean) and its [square certificate](Patterns/AxisFlowTrioSquare.lean) improve the upper width cutoff. The [bound from width ten](Patterns/AxisFlowTrioTen.lean) is $G\ge(k+1)/(s+1)-4z/27$ for $k\ge4$, where $s\in\{k,k+1\}$. This gives the [six-width criterion](Patterns/AxisFlowTrioNarrow.lean).
 
 For $p\in\{8,9\}$ a [fifth term](Patterns/AxisFlowOctWeights.lean) in the previous-hit count and the exact placement factor suffice for the [interior forward product](Patterns/AxisFlowOctForward.lean). The [three polynomial inequalities](Patterns/AxisFlowOctSigns.lean) split the length at $3(s+q-5)/4$ and $s+q-5$ from the first feasible index.
 
-For $p\ge5$, [one bounded slot](Patterns/AxisFlowDelayOrder.lean) requires a length shift of only $p-3$. Combining it with the pair shift $p-1$ gives [three slots per two hits](Patterns/AxisFlowDelayThird.lean). Keeping the difference of the hit counts in the estimate settles the [interior reverse product](Patterns/AxisFlowDelayPay.lean) for $p\ge7$. The [reverse boundary](Patterns/AxisFlowDelayBoundary.lean) uses seven consecutive steps.
+For $p\ge5$, [one bounded slot](Patterns/AxisFlowDelayOrder.lean) requires a length shift of only $p-3$. Combining it with the pair shift $p-1$ gives [three slots per two hits](Patterns/AxisFlowDelayThird.lean). Keeping the difference of the hit counts in the estimate settles the [interior reverse product](Patterns/AxisFlowDelayPay.lean) for $p\ge7$. The [reverse boundary](Patterns/AxisFlowDelayBoundary.lean) uses seven consecutive steps. Combining both directions gives the [four-width criterion](Patterns/AxisFlowDelayFour.lean).
 
-The [four-width criterion](Patterns/AxisFlowDelayFour.lean) states that $E(3,1)=[0,\infty)$ if and only if every supported center in the following range satisfies the comparison.
-
-$$
-G\ge 2/3-4z/27\qquad(4\le p\le7,\ k\ge4,\ z>1).
-$$
+For $p=7$, the [six retained coefficients](Patterns/AxisFlowSevenRate.lean) have weights $6,5,4,3,2,1$. At separation one the [saved position](Patterns/AxisFlowSevenUnit.lean) reduces the delay from five to four. For larger separations, [growth over successive delays](Patterns/AxisFlowSevenRepeat.lean) strengthens the comparison when $t+5d\le s+q$. The [seven polynomial checks](Patterns/AxisFlowSevenChecks.lean) and their [coverage](Patterns/AxisFlowSevenSigns.lean) prove the [forward inequality](Patterns/AxisFlowSevenPay.lean) in all ranges.
 
 <a name="pieces"></a>
 
