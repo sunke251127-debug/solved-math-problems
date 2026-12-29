@@ -1052,6 +1052,17 @@ $$
 
 在 $[0,8]$ 上，[高斯二阶矩](Patterns/AxisFlowTinySecond.lean)至少为 $11/10$，[误差积分](Patterns/AxisFlowTinyPrimitive.lean)至多为 $1957/2000$。因此 $[0,16]$ 上的积分至少为 $H/10$，与严格上界 $H/50000$ 矛盾。其他半径及猜想的其他分支仍需证明。验证待核。
 
+<a name="broad-arc"></a>
+### 剩余紧区间的圆弧
+
+取 $m=54$ 的条件为 $1+\operatorname{geom}(x)\le54$，否则取 $m=164$。[两种尺度估计](Patterns/AxisFlowBroadSize.lean)给出
+
+$$
+(m/\sigma)^2\le 3\cdot10^{-6},\qquad r(m/\sigma)^2\le2916 H.
+$$
+
+[外弧](Patterns/AxisFlowBroadOutside.lean)满足 $mt\ge1/20$。[内弧](Patterns/AxisFlowBroadResidual.lean)只保留主根。两段舍去的部分都以 $12r\exp(-r/(8\cdot10^{15}))$ 为绝对值上界。该上界在整个半圆上的[积分](Patterns/AxisFlowBroadDecay.lean)至多为 $10^{-12}$。验证待核。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

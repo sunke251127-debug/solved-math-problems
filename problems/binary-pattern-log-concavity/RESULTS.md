@@ -281,6 +281,8 @@ Lean 稿用 [`Patterns.Weighted.FixedRate.limit`](Lean/Patterns/FixedRateScore.l
 
 **[紧区间候选的半径下界](Lean/Axis.zh-CN.md#tiny-exclusion)。** 对 $x\le10^{-9}$，实部积分在 $[0,16]$ 上的下界 $H/10$ 与反例所需的严格上界 $H/50000$ 矛盾。因此 [CompactScan.radius_floor](Lean/Patterns/AxisFlowTinyExclude.lean) 将紧区间分支缩至 $10^{-9}<x\le163/164$。验证待核。
 
+**[剩余紧区间的圆弧](Lean/Axis.zh-CN.md#broad-arc)。** 依据半径选 $m=54$ 或 $164$。在 $mt\ge1/20$ 时舍去整段，在另一段仅舍去次根。两者共用的[绝对值上界](Lean/Patterns/AxisFlowBroadDecay.lean)在整段的积分至多为 $10^{-12}$。验证待核。
+
 **[固定双格数的逐项比较](Lean/Axis.zh-CN.md#pieces)。** 对任意 $p\ge1$，$s+1$ 个自由部件和 $q$ 个有界部件的相邻余量计数比介于 $1+s/(t+1)$ 和 $1+(s+q)/(t+1)$。当 $q\le s+2$ 且满足链接中的两组条件之一，按双格数分组后的相邻项乘积至多是对应中心项乘积的 $64$ 倍。尚须合并需要移动双格的项。
 
 **[从右邻移走一个双格](Lean/Axis.zh-CN.md#to-left)。** 对 $p\ge55$ 和导读所列两组余量及普通格条件，移到左边的逐项代价至多为 $25$。两边都没有普通格时，若 $p\ge32$、$15(t+p)\le4p(s+2)$、$k\le2(i+1)$，移除一个双格后补回非负权重，逐项代价至多为 $9z/(5(kp)^2)$（$k\ge1$）。

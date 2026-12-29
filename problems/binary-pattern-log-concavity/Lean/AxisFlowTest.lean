@@ -718,3 +718,10 @@ example {x : ℝ} (h : CompactScan c z x) : 1/1000000000 < x :=
   h.radius_floor
 
 example : (∫ u in (0:ℝ)..8, tinyError u) ≤ 1957/2000 := tiny_error_integral
+
+example {z' x : ℝ} (h : CompactScan c z' x) : ∃ m : ℕ, CompactBand c z' x m :=
+  h.band
+
+example {m : ℕ} {x : ℝ} (h : CompactBand c z x m) :
+    pulseEnd c z x*broadWaste c ≤ 1/10^12 :=
+  h.waste

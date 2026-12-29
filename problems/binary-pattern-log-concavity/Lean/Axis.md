@@ -1052,6 +1052,17 @@ $$
 
 On $[0,8]$ the [Gaussian second moment](Patterns/AxisFlowTinySecond.lean) is at least $11/10$ and the [error integral](Patterns/AxisFlowTinyPrimitive.lean) is at most $1957/2000$. Thus the integral on $[0,16]$ is at least $H/10$, contradicting the strict upper bound $H/50000$. Other radii and the other branches of the conjecture still need proofs. Verification pending.
 
+<a name="broad-arc"></a>
+### The remaining compact arc
+
+Choose $m=54$ if $1+\operatorname{geom}(x)\le54$ and $m=164$ otherwise. The [two scale estimates](Patterns/AxisFlowBroadSize.lean) give
+
+$$
+(m/\sigma)^2\le 3\cdot10^{-6},\qquad r(m/\sigma)^2\le2916 H.
+$$
+
+The [outer arc](Patterns/AxisFlowBroadOutside.lean) has $mt\ge1/20$. On the [inner arc](Patterns/AxisFlowBroadResidual.lean), retain only the leading branch. The omitted contribution on either arc is bounded in absolute value by $12r\exp(-r/(8\cdot10^{15}))$. Its [integral bound](Patterns/AxisFlowBroadDecay.lean) over the entire semicircle is $10^{-12}$. Verification pending.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts
