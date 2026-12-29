@@ -10595,3 +10595,13 @@ import Patterns
 #print axioms Patterns.Weighted.AxisFlow.window_allowance
 #print axioms Patterns.Weighted.AxisFlow.window_cover
 #print axioms Patterns.Weighted.AxisFlow.score_rate_pair_move
+#print axioms Patterns.Weighted.AxisFlow.move_factor_pos
+#print axioms Patterns.Weighted.AxisFlow.move_factor_square
+#print axioms Patterns.Weighted.AxisFlow.move_dilute
+#print axioms Patterns.Weighted.AxisFlow.move_scale
+#print axioms Patterns.Weighted.AxisFlow.score_rate_pair_moves
+#print axioms Patterns.Weighted.AxisFlow.score_rate_move_factor
+#print axioms Patterns.Weighted.AxisFlow.move_square
+#print axioms Patterns.Weighted.AxisFlow.PairFrame.move_excess
+#print axioms Patterns.Weighted.AxisFlow.PairFrame.move_pay
+#print axioms Patterns.Weighted.AxisFlow.move_test

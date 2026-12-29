@@ -1314,3 +1314,12 @@ example {p s q t : ℕ} (hp : 5 ≤ p) (hu : p ≤ 8) (hs : 4 ≤ s) (hq : q+2 �
     ((t:ℝ)+1)*(t+2)*scoreRate p (s-1) q t ≤
       (((t+(p-2):ℕ):ℝ)+1)*(((t+(p-2):ℕ):ℝ)+2)*scoreRate p (s-1) (q+2) (t+(p-2)) :=
   score_rate_pair_move hp hu hs hq t
+
+example {p k s r w i j n a t : ℕ} (F : PairFrame p k s r w i j)
+    (hp : 5 ≤ p) (hu : p ≤ 8)
+    (hl : (rawSlice p s n r i a).forward (rawSlice p s n w j a))
+    (ht : n=sliceStart p s r i a+t) :
+    let S := rawSlice p s n r i a
+    let T := rawSlice p s n w j a
+    S.excess T ≤ (((i:ℝ)-j)^2*moveCost t ((p:ℝ)-2))*(S.mid*T.mid) :=
+  F.move_excess hp hu hl ht

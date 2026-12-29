@@ -1569,6 +1569,14 @@ $$
 \ge \frac2{p-1}+\frac{2(s-1)}{(s+1)(p+1)}.
 $$
 
+### Cost of a forward pair
+
+For $d=i-j\ge1$, use the comparison $d$ times at the full displacement $d(p-2)$. The actual delay on the other side is smaller, so the monotonicity of the unnormalized ratio applies at the end. With $h=p-2$, the [forward excess](Patterns/AxisFlowTransportMoveSquare.lean) divided by the product of middle entries is at most
+$$
+d^2\frac{h^2(2t+h+3)^2}{(t+1)(t+2)(t+h+1)(t+h+2)}.
+$$
+The [resulting test](Patterns/AxisFlowTransportMoveTest.lean) has no dependence on $d$. It applies to interior forward pairs and leaves the boundary and reverse comparisons separate.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

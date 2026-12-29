@@ -10586,3 +10586,13 @@ standard Patterns.Weighted.AxisFlow.window_margin_scaled
 standard Patterns.Weighted.AxisFlow.window_allowance
 standard Patterns.Weighted.AxisFlow.window_cover
 standard Patterns.Weighted.AxisFlow.score_rate_pair_move
+standard Patterns.Weighted.AxisFlow.move_factor_pos
+standard Patterns.Weighted.AxisFlow.move_factor_square
+standard Patterns.Weighted.AxisFlow.move_dilute
+standard Patterns.Weighted.AxisFlow.move_scale
+standard Patterns.Weighted.AxisFlow.score_rate_pair_moves
+standard Patterns.Weighted.AxisFlow.score_rate_move_factor
+standard Patterns.Weighted.AxisFlow.move_square
+standard Patterns.Weighted.AxisFlow.PairFrame.move_excess
+standard Patterns.Weighted.AxisFlow.PairFrame.move_pay
+standard Patterns.Weighted.AxisFlow.move_test

@@ -1569,6 +1569,14 @@ $$
 \ge \frac2{p-1}+\frac{2(s-1)}{(s+1)(p+1)}.
 $$
 
+### 正向配对的代价
+
+对 $d=i-j\ge1$，在完整位移 $d(p-2)$ 上迭代比较 $d$ 次。另一侧实际位移较小，最后使用未归一化比率的单调性。记 $h=p-2$，把[正向超额](Patterns/AxisFlowTransportMoveSquare.lean)除以中列两项的乘积，所得上界为
+$$
+d^2\frac{h^2(2t+h+3)^2}{(t+1)(t+2)(t+h+1)(t+h+2)}.
+$$
+[所得判据](Patterns/AxisFlowTransportMoveTest.lean)与 $d$ 无关，适用于内部正向配对，边界与反向比较仍需单独处理。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较
