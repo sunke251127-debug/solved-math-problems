@@ -1802,3 +1802,26 @@ example : FiniteAxis.Universal ↔
     ∀ P K : ℕ, 1 ≤ P → 1 ≤ K → K < 1000000000000000000 →
       (3 ≤ P ∨ (P=2 ∧ 2 ≤ K) ∨ 4 ≤ K) → AtMostTwo (valid P K) :=
   universal_after_third
+
+example (hp : c.p = 3) (hk : 4 ≤ c.k) (hz : 1 ≤ z)
+    (hi : 0 < c.row z c.k) : Trio.bound c.k z ≤ c.gap z :=
+  Trio.words hp hk hz hi
+
+example (hp : c.p = 3) (hz : 0 ≤ z) (hi : 0 < c.row z c.k) :
+    reference 3 1 z < c.gap z :=
+  Trio.strict hp hz hi
+
+example : valid 3 1 = Set.Ici 0 ↔
+    ∀ w : ℝ, 1 < w → ∀ d : Center, 4 ≤ d.p → d.p ≤ 59 → 4 ≤ d.k →
+      0 < d.row w d.k → 2/3-4*w/27 ≤ d.gap w :=
+  Trio.third_ray_iff
+
+example (hp : 10 ≤ c.p) (hk : 4 ≤ c.k)
+    (hz : 0 ≤ z) (hi : 0 < c.row z c.k) :
+    2/3-4*z/27 < c.gap z :=
+  Trio.ten_strict hp hk hz hi
+
+example : valid 3 1 = Set.Ici 0 ↔
+    ∀ w : ℝ, 1 < w → ∀ d : Center, 4 ≤ d.p → d.p ≤ 9 → 4 ≤ d.k →
+      0 < d.row w d.k → 2/3-4*w/27 ≤ d.gap w :=
+  Trio.six_widths_iff

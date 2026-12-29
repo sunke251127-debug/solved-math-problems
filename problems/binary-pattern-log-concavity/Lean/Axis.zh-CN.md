@@ -1993,6 +1993,21 @@ $$
 P\ge3\quad\lor\quad(P=2\ \land\ K\ge2)\quad\lor\quad K\ge4.
 $$
 
+<a name="trio-ray"></a>
+
+### 最低得分为一时的宽度三估计
+
+取 $P=3,K=1$，参考值为 $2/3-4z/27$。在实际宽度 $p=3$ 时，计入偶数行的[两个额外位置](Patterns/AxisFlowTrioFirst.lean)后，三个连续项的重数为 $1,2,3$。由[平方估计](Patterns/AxisFlowTrioSquares.lean)得到
+
+$$
+G\ge\frac{k+1}{k+2}-\frac{z}{\max(7,k+2)}
+\quad(k\ge4,\ z\ge1).
+$$
+
+结合单位区间和低得分的结果，这一宽度在所有非负权重下都满足[严格比较](Patterns/AxisFlowTrioWords.lean)。[射线判据](Patterns/AxisFlowTrioRange.lean)还需处理 $4\le p\le59$、$k\ge4$、$z>1$，长度任意。这里尚未得到 $P=3$ 的整条射线。
+
+由[四项估计](Patterns/AxisFlowTrioWeights.lean)和[平方证书](Patterns/AxisFlowTrioSquare.lean)可以降低宽度上界。[宽度至少十的估计](Patterns/AxisFlowTrioTen.lean)为 $G\ge(k+1)/(s+1)-4z/27$，其中 $k\ge4$，$s\in\{k,k+1\}$。因此[六个宽度的判据](Patterns/AxisFlowTrioNarrow.lean)只需比较 $4\le p\le9$、$k\ge4$、$z>1$。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

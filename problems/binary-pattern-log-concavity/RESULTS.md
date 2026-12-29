@@ -45,6 +45,8 @@ $$
 
 **[两个截断的共同端点](Lean/Axis.zh-CN.md#third-interval)。** $E(1,2)=E(1,3)=[0,w]$，其中 $4.413436023<w<4.413436024$，$w$ 为方程 $3+16z+30z^2+10z^3-4z^4=0$ 的唯一正根。整个区间内，有限中心都取不到下确界。验证待核。[剩余的全称命题](Lean/Patterns/AxisFlowTipRemaining.lean)只需覆盖正整数 $P,K$ 中满足 $K<10^{18}$ 且 $P\ge3\ \lor\ (P=2\land K\ge2)\ \lor\ K\ge4$ 的情形。
 
+**[最低得分为一时的宽度三估计](Lean/Axis.zh-CN.md#trio-ray)。** 取 $P=3,K=1$，所有满足 $p=3$ 或 $p\ge10$ 的有限中心严格高于 $2/3-4z/27$，对所有 $z\ge0$ 成立。射线判据只需比较 $4\le p\le9$、$k\ge4$、$z>1$。验证待核。
+
 **从原始计数到双区间归约。** [`Patterns.Weighted.Axis.valid_iff`](Lean/Patterns/AxisWords.lean)与[`Patterns.Weighted.Axis.valid_closed`](Lean/Patterns/AxisClosed.lean)证明逐一比较有限中心的等价性和成立集的闭性。[`Patterns.Weighted.Axis.endpoint`](Lean/Patterns/AxisFailure.lean)证明当首个保留奇数列 $j>P$ 时，所有超过长串根的权重均失效。对剩余 $2\le P\le24$，[`Patterns.Weighted.Axis.Contacts.factor`](Lean/Patterns/AxisRecovery.lean)和[`Patterns.Weighted.Axis.Contacts.two_intervals`](Lean/Patterns/AxisRecovery.lean)在[三组明确的外部输入](Lean/Axis.zh-CN.md#reduction)下给出交集公式和区间数上界。
 
 **[只截得分，保留所有模式长度和串长](Lean/Axis.zh-CN.md#band)。** 任意正整数 $P,K$ 下，若有第三段，则存在两个固定的全局有效权重 $b,d$，对每个足够大的 $J$ 都有 $u\le b\le v<w\le d$。在 $K\le k\le J$ 内，$u,w$ 从左恢复，$v$ 向右失效。每处都能选择一个在该点及紧邻失效侧最小化整段得分的有限中心，见 [`Patterns.Weighted.AxisBand.minimizing`](Lean/Patterns/AxisBandEdge.lean)。[`Patterns.Weighted.AxisBand.persist`](Lean/Patterns/AxisBandTriple.lean) 给出上述必要条件。[`Patterns.Weighted.AxisBand.criterion`](Lean/Patterns/AxisBandUniversal.lean) 表明只要有一个这样的 $J\ge j$ 就足以推翻区间数上界。这一等价式仍需配合排除三处接触的论证。

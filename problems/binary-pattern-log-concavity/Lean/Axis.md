@@ -1993,6 +1993,21 @@ $$
 P\ge3\quad\lor\quad(P=2\ \land\ K\ge2)\quad\lor\quad K\ge4.
 $$
 
+<a name="trio-ray"></a>
+
+### The width-three estimate at minimum score one
+
+For $P=3,K=1$ the reference is $2/3-4z/27$. At actual width $p=3$, the [two extra positions](Patterns/AxisFlowTrioFirst.lean) in an even row give multiplicities $1,2,3$ for three consecutive terms. Their [square estimate](Patterns/AxisFlowTrioSquares.lean) leads to
+
+$$
+G\ge\frac{k+1}{k+2}-\frac{z}{\max(7,k+2)}
+\quad(k\ge4,\ z\ge1).
+$$
+
+Together with the unit interval and low scores, this proves [strict comparison](Patterns/AxisFlowTrioWords.lean) at this width for every nonnegative weight. The [ray criterion](Patterns/AxisFlowTrioRange.lean) leaves $4\le p\le59$, $k\ge4$, $z>1$ and unrestricted length. The full ray for $P=3$ remains open here.
+
+The [four-term estimate](Patterns/AxisFlowTrioWeights.lean) and its [square certificate](Patterns/AxisFlowTrioSquare.lean) improve the upper width cutoff. The [bound from width ten](Patterns/AxisFlowTrioTen.lean) is $G\ge(k+1)/(s+1)-4z/27$ for $k\ge4$, where $s\in\{k,k+1\}$. The [six-width criterion](Patterns/AxisFlowTrioNarrow.lean) therefore only asks for comparisons at $4\le p\le9$, $k\ge4$, $z>1$.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts
