@@ -608,3 +608,10 @@ example {P K : ℕ} (hp : 1 ≤ P) (hu : P ≤ 17) (hk : 1000000000000000000 ≤
     ∃ c : Center, c.fits P K ∧ c.p ≤ 54 ∧ c.n < 163*c.k ∧
       ∃ z, 1 < z ∧ z < 1187800 ∧ boundedEntry P K c z :=
   localized_entry hp hk (.inl hu) hn
+
+example {g t : ℝ} (hg : 0 ≤ g) (ht : 0 ≤ t) (hu : t ≤ 1) :
+    ∃ u y : ℝ, 0 < u ∧ g*u = y ∧ 0 ≤ Packed.valueAt (Packed.form 2 u y) t :=
+  (Packed.cover2 hg).bound ht hu
+
+example {g : ℝ} (hg : 0 ≤ g) : Packed.Covered 54 g :=
+  Packed.cover54 hg

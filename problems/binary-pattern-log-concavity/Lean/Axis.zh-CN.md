@@ -918,6 +918,23 @@ $$
 对 $1\le P\le54$，若 $P\le17$ 或 $K\ge\exp(129)$，则[高权重范围](Patterns/AxisFlowEntryRegions.lean)也被排除，全部有效权重都小于 $1187800$。每个剩余范围内的连通分支数仍待证明。验证待核。
 
 
+<a name="packed"></a>
+
+## 紧区间上的系数证书
+
+设 $p\in\{2,54\}$，$g\ge0$，$0\le t\le1$。[两端宽度的证明](Patterns/AxisFlowPackEdges.lean)给出 $U>0$，$Y=gU$ 使[齐次式](Patterns/AxisFlowPackInput.lean)满足
+$$
+ tK(A+tF)^2+(R+tS)\big(2W(A+tF)-(R+tS)\big)\ge0.
+$$
+这里 $K$ 是齐次式的一个系数。截断参数不参与这项计算。
+
+1. 作代换 $g=(a+cX)/(b+dX)$，逐段取 $X\ge0$。最后一段取 $d=0$。
+2. 把关于 $t$ 的三次式写入[四次 Bernstein 基底](Patterns/AxisFlowPackBernstein.lean)，五个分子都是关于 $X$ 的整系数多项式。
+3. 将每个带符号多项式拆成两个自然数系数多项式，再[逐项比较](Patterns/AxisFlowPackProof.lean)。在 $1$ 处的值控制每一位，在 $2^{w+1}$ 处的值控制次数。每一位的额外标志位记录差值的符号。
+
+整数计算交给 Lean 内核直接检查。还需另证它与方差估计的关系。验证待核。
+
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

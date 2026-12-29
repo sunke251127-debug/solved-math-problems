@@ -918,6 +918,23 @@ $$
 For $1\le P\le54$ the [second range](Patterns/AxisFlowEntryRegions.lean) also disappears if $P\le17$ or $K\ge\exp(129)$. Under either condition every valid weight is below $1187800$. The number of components inside each remaining range is still open. Verification pending.
 
 
+<a name="packed"></a>
+
+## A coefficient certificate for the compact range
+
+For $p\in\{2,54\}$, $g\ge0$, $0\le t\le1$. The [endpoint proofs](Patterns/AxisFlowPackEdges.lean) give $U>0$, $Y=gU$ such that the [homogeneous form](Patterns/AxisFlowPackInput.lean) satisfies
+$$
+ tK(A+tF)^2+(R+tS)\big(2W(A+tF)-(R+tS)\big)\ge0.
+$$
+Here $K$ is a coefficient of the form. The cutoff does not occur in this calculation.
+
+1. Write $g=(a+cX)/(b+dX)$ on each subinterval, with $X\ge0$. The final interval has $d=0$.
+2. Write the cubic in $t$ in the [degree-four Bernstein basis](Patterns/AxisFlowPackBernstein.lean). The five numerators are polynomials in $X$ with integer coefficients.
+3. For each signed polynomial, [compare](Patterns/AxisFlowPackProof.lean) two natural polynomials. Evaluation at $1$ bounds every digit. Evaluation at $2^{w+1}$ bounds the degree. One guard bit per digit records the sign of each difference.
+
+The kernel checks the integers directly. The connection with the variance bound is a separate step. Verification pending.
+
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts
