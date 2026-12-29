@@ -309,7 +309,7 @@ Lean 稿用 [`Patterns.Weighted.FixedRate.limit`](Lean/Patterns/FixedRateScore.l
 
 **[相邻三个得分](Lean/Axis.zh-CN.md#transport)。** 固定任意命中次数 $i$，三个得分下的计数满足 $a_i c_i\le b_i^2$，包括零项。当 $p\ge5$、$k\ge4$ 且（$A\ge1$ 或 $A(p-1)^2\ge32$）时，两个支撑边缘均已覆盖，内部两种方向待证。验证待核。
 
-**[内部比值](Lean/Axis.zh-CN.md#transport-ratio)。** 两个长度范围可共用 $(U-V)^2\le16\delta^2 UV$，其中 $\delta$ 是相对长度增量。验证待核。
+**[内部比值](Lean/Axis.zh-CN.md#transport-ratio)。** 两个长度范围可共用 $(U-V)^2\le16\delta^2 UV$，其中 $\delta$ 是相对长度增量。当 $p\ge5$、$k\ge11$ 且满足所述边缘条件时，两个标量判据足以推出 $G\ge-(Az+B/4)$。验证待核。
 
 **[固定双格数的逐项比较](Lean/Axis.zh-CN.md#pieces)。** 对任意 $p\ge1$，$s+1$ 个自由部件和 $q$ 个有界部件的相邻余量计数比介于 $1+s/(t+1)$ 和 $1+(s+q)/(t+1)$。当 $q\le s+2$ 且满足链接中的两组条件之一，按双格数分组后的相邻项乘积至多是对应中心项乘积的 $64$ 倍。尚须合并需要移动双格的项。
 

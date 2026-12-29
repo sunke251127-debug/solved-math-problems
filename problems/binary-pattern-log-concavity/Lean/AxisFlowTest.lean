@@ -1102,3 +1102,16 @@ example {p s q t v u : ℕ} {U V : ℝ} (hp : 1 ≤ p) (hs : 1 ≤ s) (hq : q+2*
     (h : ∀ y : ℝ, 0 ≤ y → scoreRate p s q t ≤ y*scoreRate p s u v → U ≤ y*V) :
     (U-V)^2 ≤ 16*(((v:ℝ)-t)/(t+1:ℝ))^2*(U*V) :=
   score_rate_distortion hp hs hq ht hw hu hV hU h
+
+example {p s r t a n : ℕ} (hp : 2 ≤ p) (hi : 1 ≤ i) (hr : 2*i ≤ r)
+    (ht : n=sliceStart p s r i a+t) :
+    (((r-2*i:ℕ):ℝ)+1)*(((r-2*i:ℕ):ℝ)+2)*(rawSlice p s n r i a).prev =
+      (((r-i:ℕ):ℝ)+1)*i*prevRate p s (r-2*i) t*(rawSlice p s n r i a).mid :=
+  raw_prev_rate hp hi hr ht
+
+example {A B : ℝ} (hp : 5 ≤ c.p) (hk : 11 ≤ c.k) (ha : 0 ≤ A) (hb : 0 ≤ B)
+    (he : EdgeRate c.p A)
+    (hf : ForwardCertificate c.p c.k (orderAt c) A B)
+    (hr : ReverseCertificate c.p c.k (orderAt c) A B)
+    (hz : 0 ≤ z) (hi : 0 < c.row z c.k) : -(A*z+B/4) ≤ c.gap z :=
+  (off_of_certificates hp hk ha hb he hf hr).gap ha hb hz hi

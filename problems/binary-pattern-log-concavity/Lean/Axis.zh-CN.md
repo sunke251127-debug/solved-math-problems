@@ -1356,6 +1356,15 @@ $$g_{s,q+h}(v)\le\frac{(s+h+1)(s+h+2)}{(s+1)(s+2)}g_{s,q}(t).$$
 
 $$(U-V)^2\le16\delta^2 UV.$$
 
+**两个标量判据。** 记 $K=k+1$、$q=r-2i$、$m=r-i$、$Q=(q+1)(q+2)$，令 $H(t)=D_{s,q+2}(t+p-2)/D_{s,q}(t)$。[前一命中数的计数](Patterns/AxisFlowTransportPrevious.lean)满足 $Q b_{i-1}=i(m+1)H(t)b_i$。根据[两个判据](Patterns/AxisFlowTransportCertificate.lean)，设 $p\ge5$、$k\ge11$、$A,B\ge0$ 且满足 $A\ge1$ 或 $A(p-1)^2\ge32$，只需证明
+
+$$QK^2 x\le AK(m+1)H(t)+BQ.$$
+
+* [正向](Patterns/AxisFlowTransportForwardRatio.lean)取 $x=16(p-1)^2/(t+1)^2$，范围为 $1\le q<k$、$m\ge q+1$、$t\ge0$。
+* [反向](Patterns/AxisFlowTransportReverseRatio.lean)取 $x=(9+75(q+2)/K)/Q$，范围为 $0\le q<k$、$2(m+1)\ge K$、$t\ge2$。
+
+两个判据都成立时，所有非负权重下，只要中间计数为正，就有 $G\ge-(Az+B/4)$。这两个充分条件都只涉及第一列。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

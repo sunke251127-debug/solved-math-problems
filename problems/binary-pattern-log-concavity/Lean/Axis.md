@@ -1356,6 +1356,15 @@ In the other direction assume $s\ge1$, $q+2i\le s+1$ and $t\le v\le t+pi$. Put $
 
 $$(U-V)^2\le16\delta^2 UV.$$
 
+**Two scalar tests.** Let $K=k+1$, $q=r-2i$, $m=r-i$, $Q=(q+1)(q+2)$, and set $H(t)=D_{s,q+2}(t+p-2)/D_{s,q}(t)$. The [exact preceding count](Patterns/AxisFlowTransportPrevious.lean) satisfies $Q b_{i-1}=i(m+1)H(t)b_i$. By [the two tests](Patterns/AxisFlowTransportCertificate.lean), for $p\ge5$, $k\ge11$, $A,B\ge0$ and either $A\ge1$ or $A(p-1)^2\ge32$, it suffices to show
+
+$$QK^2 x\le AK(m+1)H(t)+BQ.$$
+
+* [Forward](Patterns/AxisFlowTransportForwardRatio.lean) uses $x=16(p-1)^2/(t+1)^2$ for $1\le q<k$, $m\ge q+1$, $t\ge0$.
+* [Reverse](Patterns/AxisFlowTransportReverseRatio.lean) uses $x=(9+75(q+2)/K)/Q$ for $0\le q<k$, $2(m+1)\ge K$, $t\ge2$.
+
+With both tests, $G\ge-(Az+B/4)$ for all nonnegative weights with positive central count. These are sufficient conditions on the first column alone.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts
