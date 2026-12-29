@@ -9419,3 +9419,8 @@ import Patterns
 #print axioms Patterns.Weighted.AxisFlow.HighRow.estimate
 #print axioms Patterns.Weighted.AxisFlow.all_widths_cutoff
 #print axioms Patterns.Weighted.AxisFlow.universal_below
+#print axioms Patterns.Weighted.AxisFlow.compact_above_one
+#print axioms Patterns.Weighted.AxisFlow.compact_score
+#print axioms Patterns.Weighted.AxisFlow.below_saddle
+#print axioms Patterns.Weighted.AxisFlow.wide_saddle
+#print axioms Patterns.Weighted.AxisFlow.compact_window

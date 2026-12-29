@@ -9410,3 +9410,8 @@ standard Patterns.Weighted.AxisFlow.HighRow.left_gap
 standard Patterns.Weighted.AxisFlow.HighRow.estimate
 standard Patterns.Weighted.AxisFlow.all_widths_cutoff
 standard Patterns.Weighted.AxisFlow.universal_below
+standard Patterns.Weighted.AxisFlow.compact_above_one
+standard Patterns.Weighted.AxisFlow.compact_score
+standard Patterns.Weighted.AxisFlow.below_saddle
+standard Patterns.Weighted.AxisFlow.wide_saddle
+standard Patterns.Weighted.AxisFlow.compact_window

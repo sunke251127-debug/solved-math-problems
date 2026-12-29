@@ -1174,6 +1174,13 @@ $$
 
 [Patterns.Weighted.AxisFlow.universal_below](Patterns/AxisFlowHighCutoff.lean) 将全称命题归约到 $P\ge1$ 且 $1\le K<10^{18}$。这个上界只约束截断，实际得分 $k\ge K$、模式宽度和串长都仍然没有上界。
 
+<a name="actual-score"></a>
+## 较小截断下排除高实际得分
+
+**证明稿，验证待核。** 任取 $P,K\ge1$。若权重 $0\le z<1187800$、实际得分 $k\ge10^{18}$，则[宽度 $p\le54$ 的所有正中心](Patterns/AxisFlowTailCompact.lean)均有 $G>D$。对较短的串，[紧区间积分](Patterns/AxisFlowBroadExclude.lean)在三列都为正且 $z>1$ 时给出 $G>1$。更长的串用[离散估计](Patterns/AxisFlowCompactLong.lean)直接与原参照比较。
+
+取不小于首个保留奇数得分的上限 $J$，并要求 $J+1\ge10^{18}$。[得分窗口等价式](Patterns/AxisFlowTailWindow.lean)在窗口外只保留宽度 $p\ge55$、可用长度 $N$ 满足 $4N<3rp$ 的中心，其中 $r$ 为槽数。这一范围内的违例无需假设局部最小性，即可使用[鞍点估计](Patterns/AxisFlowTailSaddle.lean)。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

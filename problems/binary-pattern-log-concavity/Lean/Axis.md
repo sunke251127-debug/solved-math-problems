@@ -1174,6 +1174,13 @@ Let $e_i$ be the difference between the conditional and zero-order mean decremen
 
 [Patterns.Weighted.AxisFlow.universal_below](Patterns/AxisFlowHighCutoff.lean) reduces the full conjecture to $P\ge1$ and $1\le K<10^{18}$. This bounds only the cutoff. The actual score $k\ge K$, width and length still have no upper bound.
 
+<a name="actual-score"></a>
+## Removing large actual scores at smaller cutoffs
+
+**Draft, pending verification.** Fix any $P,K\ge1$. For weights $0\le z<1187800$ and actual scores $k\ge10^{18}$, [every supported center of width $p\le54$](Patterns/AxisFlowTailCompact.lean) has $G>D$. The [compact integral](Patterns/AxisFlowBroadExclude.lean) gives $G>1$ at shorter lengths when all three rows are positive and $z>1$. For longer words the [discrete estimate](Patterns/AxisFlowCompactLong.lean) uses the exact reference.
+
+Choose a score ceiling $J$ at least as large as the first retained odd score, with $J+1\ge10^{18}$. The [window equivalence](Patterns/AxisFlowTailWindow.lean) leaves only widths $p\ge55$ and usable lengths $N$ with $4N<3rp$ above the window. Here $r$ counts the slots. A failure in this region supplies the [saddle estimates](Patterns/AxisFlowTailSaddle.lean) without assuming a local minimum.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

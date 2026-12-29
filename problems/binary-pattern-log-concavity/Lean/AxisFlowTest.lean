@@ -4,6 +4,7 @@ import Patterns.AxisBandFirstWindow
 /-! Shorter-length identities, length comparisons and the first cutoff. -/
 
 noncomputable section
+open Patterns (firstOddAtLeast)
 open Patterns.Weighted Patterns.Weighted.Axis Patterns.Weighted.AxisFlow Finset
 
 variable (c : Center) (i : ℕ) {z : ℝ}
@@ -842,3 +843,16 @@ example (hp : 1 ≤ P) (hk : 1000000000000000000 ≤ K) :
 example : FiniteAxis.Universal ↔
     ∀ P K : ℕ, 1 ≤ P → 1 ≤ K → K < 1000000000000000000 → AtMostTwo (valid P K) :=
   universal_below
+
+example (hp : 1 ≤ P) (hk : 1 ≤ K) (hc : c.fits P K)
+    (hw : c.p ≤ 54) (hh : 1000000000000000000 ≤ c.k)
+    (hz : 0 ≤ z) (ht : z < 1187800) (hi : 0 < c.row z c.k) :
+    reference P K z < c.gap z :=
+  compact_score hp hk hc hw hh hz ht hi
+
+example {J : ℕ} (hp : 1 ≤ P) (hk : 1 ≤ K) (hj : firstOddAtLeast K ≤ J)
+    (hJ : 1000000000000000000 ≤ J+1) (hz : 0 ≤ z) (ht : z < 1187800) :
+    z ∈ valid P K ↔ z ∈ LongPattern.window P K J ∧
+      ∀ c : Center, c.fits P K → J < c.k → 55 ≤ c.p → Below c →
+        0 < c.row z c.k → reference P K z ≤ c.gap z :=
+  compact_window hp hk hj hJ hz ht
