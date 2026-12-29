@@ -49,6 +49,26 @@ jobs:
           python3 -S code/lean_assembly.py
           python3 -S code/lean_catalogue8.py
           python3 -S code/lean_coverage8.py
+          python3 -S code/lean_six_tips.py
+          python3 -S code/lean_six_cores.py
+          python3 -S code/lean_six_frames.py
+          python3 -S code/lean_six_groups.py
+          python3 -S code/lean_six_pairs.py
+          python3 -S code/lean_caps.py
+          python3 -S code/lean_slim.py
+          python3 -S code/lean_thirteen.py
+          python3 -S code/lean_cold.py
+          python3 -S code/lean_peak.py
+          python3 -S code/lean_chart_cover.py
+          python3 -S code/tile_atlas.py
+          python3 -S code/lean_tile_rates.py
+          python3 -S code/lean_letters.py
+          python3 -S code/word_moments.py
+          python3 -S code/bottom_counts.py
+          python3 -S code/bottom_field.py
+          python3 -S code/lean_wing_caps.py
+          python3 -S code/lean_joint_frames.py
+          python3 -S formal/twelve/verify.py plan
           python3 code/lean_strings.py --search
           python3 code/check_strings.py
           python3 code/lean_transfer.py
@@ -74,30 +94,94 @@ jobs:
           python3 code/offset.py --blocks "$RUNNER_TEMP/blocks"
           python3 -S code/joint_census.py --blocks "$RUNNER_TEMP/blocks"
 
-      - name: Install elan
-        working-directory: ${{ runner.temp }}
-        run: |
-          curl --fail --silent --show-error --location --retry 3 \
-            https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz \
-            --output elan.tar.gz
-          echo "797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan.tar.gz" | sha256sum --check
-          tar -xzf elan.tar.gz elan-init
-          ./elan-init -y --default-toolchain none --no-modify-path
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Load pinned Lean and mathlib
+        run: bash bootstrap.sh
 
-      - name: Load pinned Lean and the mathlib import closure
-        run: |
-          lean --version
-          mapfile -t modules < <(awk '/^import Mathlib\./ {print $2}' *.lean | sort -u)
-          (( ${#modules[@]} > 0 ))
-          lake exe cache get "${modules[@]}"
-          test -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Finset/Card.olean
-
-      - name: Start from empty output, check axiom sets, replay every import of Audit
+      - name: Rebuild the core, audit dependencies and replay from scratch
         run: |
           bin="$(lean --print-prefix)/bin"
           python3 -u check.py --mathlib .lake/packages/mathlib \
-            --lean "$bin/lean" --leanchecker "$bin/leanchecker" --workers 3 --replay
+            --lean "$bin/lean" --leanchecker "$bin/leanchecker" --workers 3 --replay \
+            --export "$RUNNER_TEMP/hex/core"
+
+      - name: Keep only the replayed modules and their manifest
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: core
+          path: ${{ runner.temp }}/hex/core
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 6
+
+  pages:
+    name: Geometric certificates · part ${{ matrix.part }}
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    defaults:
+      run:
+        shell: bash
+        working-directory: problems/hexagonal-forcing/formal
+    env:
+      MATHLIB_NO_CACHE_ON_UPDATE: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0 # v6.0.3
+        with:
+          persist-credentials: false
+
+      - name: Load pinned Lean and mathlib
+        run: bash bootstrap.sh
+
+      - name: Compile a disjoint part and replay its entire import closure
+        run: |
+          bin="$(lean --print-prefix)/bin"
+          python3 -u twelve/verify.py piece --part ${{ matrix.part }} --bundles "$RUNNER_TEMP/hex" \
+            --mathlib .lake/packages/mathlib --lean "$bin/lean" --leanchecker "$bin/leanchecker" --workers 3
+
+      - name: Keep only the replayed modules and their manifest
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: part${{ matrix.part }}
+          path: ${{ runner.temp }}/hex/part${{ matrix.part }}
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 6
+
+  complete:
+    name: Full classification and axiom checks
+    needs: [lean, pages]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    defaults:
+      run:
+        shell: bash
+        working-directory: problems/hexagonal-forcing/formal
+    env:
+      MATHLIB_NO_CACHE_ON_UPDATE: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0 # v6.0.3
+        with:
+          persist-credentials: false
+
+      - name: Load pinned Lean and mathlib
+        run: bash bootstrap.sh
+
+      - name: Download only this run's proof bundles
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: ${{ runner.temp }}/hex
+          merge-multiple: false
+
+      - name: Verify membership and digests, compile and replay the last eleven modules
+        run: |
+          bin="$(lean --print-prefix)/bin"
+          python3 -u twelve/verify.py join --bundles "$RUNNER_TEMP/hex" \
+            --mathlib .lake/packages/mathlib --lean "$bin/lean" --leanchecker "$bin/leanchecker"
 
   spectra:
     name: Verify forcing histograms independently

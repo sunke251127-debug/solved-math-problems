@@ -98,13 +98,13 @@ from lean_banks import rows
 def lookup(k):
     return {canon(Y):(i,list(Y)) for i,(_,_,Y) in enumerate(rows(k))}
 
-def check_cell(k,H,X,Y,matches):
+def check_cell(k,H,X,Y,matches,*,gallery=None):
     refused=bump(X,Y)
     if refused:
         return refused
     S=list(H)+list(X)+list(Y)
     assert len(S)==len(set(S))
-    idx,T=lookup(k)[canon(S)]
+    idx,T=(lookup(k) if gallery is None else gallery)[canon(S)]
     g=next(transforms(S,set(T)))
     V=[moved(p,g) for p in S]
     f=arr(str(T.index(p)) for p in V)
@@ -112,12 +112,12 @@ def check_cell(k,H,X,Y,matches):
     matches.append(idx)
     return f'.land {idx} {pose(g)} {f} {b}'
 
-def matrix(k,label,loads,hn,H,sname,S,rname,R):
+def matrix(k,label,loads,hn,H,sname,S,rname,R,*,gallery=None):
     matches=[]
     tests=[]
     for i,X in enumerate(S):
         out=start(loads)
-        codes=[check_cell(k,H,X,Y,matches) for Y in R]
+        codes=[check_cell(k,H,X,Y,matches,gallery=gallery) for Y in R]
         name=label+'Row'+str(i)
         out+=[f'def {name}plan : List MatchCase := [','  '+',\n  '.join(codes)+']','',
               f'theorem {name}pass : OnStock (PairTest (stock bank{k}) {hn} {sname}row{i}) {rname} :=',

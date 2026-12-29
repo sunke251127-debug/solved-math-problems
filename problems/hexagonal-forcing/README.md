@@ -48,9 +48,15 @@ The [complete classification for $k=5$](formal/Complete5.lean) has **232** class
 
 [One full forcing distribution](formal/AllLengths.lean) is realized at every admissible size. At minimum size, [a family with exactly classified congruences](formal/Equispectral.lean) gives at least $6^{\lfloor(k-3)/4\rfloor}$ noncongruent optima **with the very same coefficients** for each $k\ge7$. At $k=46$ the family has 1,693,052,928 classes on 399 cells. [Proof guide and independent tests](notes/22-最优链的完整强迫谱与同谱形状.md)
 
-For $n\ge1$, [Lean proves the exact secondary minimum](formal/JointRegular.lean) $J(4n+3)=a_n$ and a [necessary and sufficient path criterion](formal/MinimumPath.lean). At $k=51$, at least 4,353,556,544 classes simultaneously attain both minima and share all coefficients. [Integer proof](notes/23-联合最优图的整数递推与路径判据.md)
+[The general secondary minimum](formal/twelve/GeneralJoint.lean) counts maximum independent sets among the shapes of least area. Write $k=4n+3+r$ with $0\le r\le3$. For $k\ge4$ it is $J(k)=2^r a_n$, where $a_0=64$, $a_1=26880$ and $a_{n+2}=416a_{n+1}-256a_n$. For $k\ge7$, [nineteen local shapes](notes/tiles19.svg), the types of the shared ends and the number of 13-cell regions give a [necessary and sufficient criterion](notes/32-所有余类的次级极值与十九种截短格形.md). Any optimal system with a positive regional defect has strictly more than $649J(k)/362$ maximum independent sets for $k\ge3$.
 
-[Every joint minimizer at $k=4n+3$ for $n>0$ shares the entire distribution](formal/AllJoint.lean). Across all residues a [computer-assisted argument](notes/25-联合最优谱的两阶矩分类.md) classifies joint distributions by two moments. At $k=17$ [two Lean examples](formal/Pair17.lean) agree on mass and first moment but have different second moments.
+For $n\ge1$, the [first path theorem](formal/MinimumPath.lean) specializes this criterion to $k=4n+3$. At $k=51$, at least 4,353,556,544 classes simultaneously attain both minima and share all coefficients. [Integer proof](notes/23-联合最优图的整数递推与路径判据.md)
+
+[Every joint minimizer at $k=4n+3$ for $n>0$ shares the entire distribution](formal/AllJoint.lean). For all positive orders, [two moments determine the entire distribution](formal/twelve/MomentLaw.lean) among joint minimizers. For $k\ge7$ two readings give the same distribution exactly when they agree up to reversal. The [sharp count and separation formulas](notes/33-联合最优谱的重构与二阶矩最小间隔.md) give the number of distributions with each mean and the smallest possible difference between second factorial moments at a common mean. The [order-17 pair](formal/Pair17.lean) attains this gap of 262,144.
+
+[Classifying the joint minima at orders 9 and 10](formal/twelve/JointWings.lean) gives 364 and 1,428 congruence classes. The two spectra at each order account for 234 and 130 classes at nine, then 732 and 696 at ten. The [proof and tables](notes/34-九阶与十阶的联合最优格形.md) include a [coordinate crosswalk](data/wing_join.csv). The full area-only classification in Lean runs through order 8.
+
+A [single count determines the whole frequency table](formal/twelve/BottomLaw.lean) for joint optima of any fixed positive order. Count just the maximum independent sets with forcing number $k$. The [decoder](code/bottom_counts.py) recovers both the table and, for $k\ge7$, the path reading up to reversal. See [the proof and all extremal readings](notes/35-最低项重构与两个极值.md).
 
 [One extra unit](notes/26-一个余量的形状分类与次级极值.md) gives three region profiles for every optimum at $k=4n+4$, $n>0$. Lean proves [$J(4n+4)=2a_n$](formal/JointExtra.lean) for $n\ge0$ and the [complete path criterion](formal/ExtraPath.lean) for $n>0$.
 
@@ -59,6 +65,8 @@ For $n\ge1$, [Lean proves the exact secondary minimum](formal/JointRegular.lean)
 At $k=8$ the [80 joint optima](formal/CompleteJoint8.lean) admit [two complete parameterizations](notes/28-八阶联合最优形状的完整分类.md). The 48 and 32 possible placements give distinct shapes. See the [coordinate index](data/plans8.csv).
 
 [All 2,101 optimal shapes at order eight](notes/29-八阶全部最优形状的分类.md) now have a [Lean classification](formal/Complete8.lean). Exactly 1,188 use a hub and 913 have three six-terminal regions. The six geometric types are independent of the choice of perfect matching. The [assembly index](data/assembly8.csv) links every attachment to the coordinates.
+
+The [complete order-six classification](formal/twelve/Complete6.lean) gives **4,309** classes, with 128, 1,048 and 3,133 on one, two and three regions. [The 11 minimizers of $J(6)=512$](notes/31-六阶的完整分类与多区域下界.md) share one forcing polynomial. Among shapes with at least two regions the minimum is **2,080**, achieved by exactly 125 classes. This completes the Lean counts of shapes, joint optima and joint spectra for $1\le k\le8$.
 
 ## Outer area and treewidth
 
@@ -74,10 +82,10 @@ Even without a perfect matching, [the treewidth is at most $3+c$](formal/Cluster
 
 ## Verification
 
-- [`Hex.Honey.answer`](formal/Direct.lean) starts from finite cell sets and maximum independent sets. [`main_result`](formal/Exact.lean) and [`limit`](formal/Asymptotic.lean) give the period and limit. [Run the 1145-module Lean check and fresh kernel replay](formal/README.md).
+- [`Hex.Honey.answer`](formal/Direct.lean) starts from finite cell sets and maximum independent sets. [`main_result`](formal/Exact.lean) and [`limit`](formal/Asymptotic.lean) give the period and limit. [Run the 4,673-module Lean check and fresh kernel replay](formal/README.md).
 - With Python 3.10+ and the standard library, `python3 code/chain.py 7 --spectrum` reconstructs the example and its histogram. [The direct vertex-level checker](code/independent.py) also verifies it without contracting matching edges.
 - [A memoized algorithm](code/frontier.py) computes the full forcing histogram from coordinates. Try `python3 code/frontier.py --chain 100` or `python3 code/frontier.py --offset 10 8`. [Lean verifies the recurrence](formal/FrontRecur.lean) and [checks finite certificates from coordinates](formal/SpectrumCheck.lean). The [Python and C++ comparisons](notes/16-强迫谱的状态压缩算法.md) provide additional tests.
-- The complete catalogue through $k=12$ contains 3,127,437 optimal shapes up to translation, rotation and reflection. For $5\le k\le12$ its completeness uses structural reductions and finite computations. [Scope and method](notes/12-最优形状的树上分类.md) · [Offline viewer, download the raw HTML](图册.html) · [Reproduction commands](RESULTS.md)
+- The complete catalogue through $k=12$ contains 3,127,437 optimal shapes up to translation, rotation and reflection. For $9\le k\le12$ its completeness uses separate structural reductions and finite computations. [Scope and method](notes/12-最优形状的树上分类.md) · [Offline viewer, download the raw HTML](图册.html) · [Reproduction commands](RESULTS.md)
 - The general minimum number of maximum independent sets uses a separate [computer-assisted proof](notes/11-最优规模下的最大独立集最少数.md). It is independent of the proof of $H(k)$.
 
 ## Background
