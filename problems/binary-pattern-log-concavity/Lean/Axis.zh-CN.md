@@ -1407,6 +1407,18 @@ $$F(v)G(u)\le F(u)G(v)\quad(u+2\le v).$$
 
 较弱的要求是乘上任意稳定因子后，在 $i+2\le j$ 一侧的系数非负。两行同时与正长度上支撑为区间的对数凹行、或卷积单位元做[共同卷积](Patterns/AxisFlowBiFree.lean)时，仍能保留该要求。因此任意自由部件数下的间距条件，可以归约到零个自由部件时的较弱符号要求。
 
+<a name="bivariate"></a>
+## 宽度四的二元级数
+
+**证明稿，验证待核。** 记 $I=xy$、$P=x+y$、$H=x^2+y^2$、$h_d=\sum_{i=0}^d x^iy^{d-i}$、$E_d=y^d-x^d$。满足符号条件的级数乘上 $H$ 后，间距一处可能出现负系数。间距二处的移位至多落到对角线，其系数为零。因此即使再乘任意稳定因子，仍满足[较弱的条件](Patterns/AxisFlowBiJump.lean)。
+
+令 $S(X)=1+X+X^2+X^3$，$D=(1-x)(1-y)$。两个二格因子的交叉项满足
+$$
+ F=\frac{x^2 S(y)^2+y^2 S(x)^2}{D^2}=H+2P h_2+R.
+$$
+[余项](Patterns/AxisFlowBiCross.lean)是一组稳定乘积之和，其中一个因子是尾和 $\sum_{d\ge3}h_d=(h_3-I h_2)/D$。代入并清分母后，一个[多项式恒等式](Patterns/AxisFlowBiCrossPoly.lean)就覆盖了所有次数。
+
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

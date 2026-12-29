@@ -1170,3 +1170,8 @@ example {F G : Bi.Series} (hf : Bi.Good F) (hg : Bi.Balanced G) : Bi.Good (F*G) 
 example {f g u : Patterns.Length.Coeffs} (h : Bi.Weak (Bi.minor f g))
     (hu : Smooth u) : Apart (Patterns.Conv.convolve u f) (Patterns.Conv.convolve u g) :=
   Bi.apart_after h hu
+
+example : Bi.Weak (Bi.jump*Bi.delta 1) := Bi.weak_edge
+
+example : Bi.Stable Bi.rest ∧ Bi.mixFactor = Bi.jump+Bi.cubic+Bi.rest :=
+  ⟨Bi.stable_rest,Bi.mixFactor_split⟩

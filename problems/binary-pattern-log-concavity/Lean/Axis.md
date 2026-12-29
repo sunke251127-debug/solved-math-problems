@@ -1407,6 +1407,18 @@ An ordinary tile moves the length by at least two. In the crossed comparison add
 
 The weaker requirement asks for nonnegative entries at $i+2\le j$ after multiplication by any stable factor. It survives [common convolution](Patterns/AxisFlowBiFree.lean) with a log-concave row of interval support on positive lengths, or with the unit for convolution. Thus the separated order for all free legs reduces to this weaker requirement at zero free legs.
 
+<a name="bivariate"></a>
+## Width four in two variables
+
+**Draft, pending verification.** Write $I=xy$, $P=x+y$, $H=x^2+y^2$, $h_d=\sum_{i=0}^d x^iy^{d-i}$ and $E_d=y^d-x^d$. Multiplication by $H$ can turn a good series into one with negative entries at separation one. At separation two the shifted entry lands at worst on the diagonal, where it is zero. This gives the [weak condition](Patterns/AxisFlowBiJump.lean) even after multiplication by any stable factor.
+
+Put $S(X)=1+X+X^2+X^3$ and $D=(1-x)(1-y)$. The cross term in a pair of two-cell factors satisfies
+$$
+ F=\frac{x^2 S(y)^2+y^2 S(x)^2}{D^2}=H+2P h_2+R.
+$$
+The [remainder](Patterns/AxisFlowBiCross.lean) is a sum of stable products. One factor is the tail $\sum_{d\ge3}h_d=(h_3-I h_2)/D$. Substitution and cancellation of the denominators give a single [polynomial identity](Patterns/AxisFlowBiCrossPoly.lean) for all degrees.
+
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts
