@@ -38,7 +38,7 @@ theorem diagonal_region {f : ℕ → ℕ → ℤ}
     have he : Degree₂ d d (fun a b => f (2+a) b) :=
       ⟨fun b => hd (A 2) (C b),fun a => hd (C (2+a)) ⟨1,0,by simp⟩⟩
     exact signs_nonneg he hh a j
-  interval_cases i
+  rcases (show i=0 ∨ i=1 by omega) with h|h <;> subst i
   · obtain ⟨b,rfl⟩ := Nat.exists_eq_add_of_le (show 2 ≤ j by omega)
     exact line_nonneg (hd (C 0) (A 2)) ha b
   obtain ⟨b,rfl⟩ := Nat.exists_eq_add_of_le (show 1 ≤ j by omega)
