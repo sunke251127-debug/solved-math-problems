@@ -1071,3 +1071,15 @@ example {A B : ℝ} (hp : 4 ≤ c.p) (hk : 4 ≤ c.k)
       ScoreSlice.Pays c.k u v A B (rawSlice c.p (orderAt c) c.n r u (Patterns.Weighted.Joint.offset c))
         (rawSlice c.p (orderAt c) c.n w v (Patterns.Weighted.Joint.offset c))) :
     OffHits c A B := off_of_frame hp hk h
+
+example {d : ℕ} (hd : 5 ≤ d) :
+    (d:ℝ)^2*(d-1:ℝ) ≤ ((d+5).choose 7:ℝ) ∧
+    ((d:ℝ)+1)^2*(d:ℝ)^2*(d-1:ℝ) ≤ 32*((d+5).choose 7:ℝ) :=
+  seventh_bound hd
+
+example {p k s r w u v a n : ℕ} {A B : ℝ} (h : PairFrame p k s r w u v)
+    (hp : 5 ≤ p) (ha : 0 ≤ A) (he : EdgeRate p A)
+    (hl : (rawSlice p s n r u a).forward (rawSlice p s n w v a))
+    (hn : n < sliceStart p s r u a) :
+    ScoreSlice.Pays k u v A B (rawSlice p s n r u a) (rawSlice p s n w v a) :=
+  h.forward_edge hp ha he hl hn

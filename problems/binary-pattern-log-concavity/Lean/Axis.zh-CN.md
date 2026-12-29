@@ -1329,6 +1329,12 @@ $$a_i c_i\le b_i^2.$$
 
 [四种情形](Patterns/AxisFlowTransportCases.lean)包括两个内部方向和两个支撑边缘。内部的[相对超出量](Patterns/AxisFlowTransportRatio.lean)至多为 $(U-V)^2/(UV)$，其中 $U,V$ 是外侧与中间计数的交叉乘积，取 $U>V>0$。正向边缘有 $L_i=n+1$ 或 $L_i=n+2$。反向边缘有 $2i=r+1$。
 
+**正向边缘。** 设 $p\ge5$、$k\ge4$、$A\ge0$，且 $A\ge1$ 或 $A(p-1)^2\ge32$。两个缺失长度的配对不等式都由[正向边缘定理](Patterns/AxisFlowTransportForwardEdge.lean)推出，无需使用 $B$。令 $d=p-2$。当 $d\ge5$ 时，[两个估计](Patterns/AxisFlowTransportSeventh.lean)
+
+$$d^2(d-1)\le\binom{d+5}7,\qquad (d+1)^2d^2(d-1)\le32\binom{d+5}7$$
+
+可在 $d=5$ 处展开证明。当 $d=3,4$ 时，保留[可用位置之比](Patterns/AxisFlowTransportShortEdge.lean) $q/(q+2)$，其中 $q=r-2i$。另一侧的[右邻得分比较](Patterns/AxisFlowTransportEarlyRight.lean)抵消余下因子。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

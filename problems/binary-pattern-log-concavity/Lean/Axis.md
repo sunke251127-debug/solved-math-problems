@@ -1329,6 +1329,12 @@ For $p,k\ge4$, [separate the boundaries](Patterns/AxisFlowTransportMerge.lean) b
 
 The [four cases](Patterns/AxisFlowTransportCases.lean) consist of two interior directions and two support edges. In the interior the [relative excess](Patterns/AxisFlowTransportRatio.lean) is at most $(U-V)^2/(UV)$, where $U,V$ are cross-products of the outer and central counts, ordered by $U>V>0$. At the forward edge $L_i=n+1$ or $L_i=n+2$. At the reverse edge $2i=r+1$.
 
+**Forward edge.** Suppose $p\ge5$, $k\ge4$, $A\ge0$ and either $A\ge1$ or $A(p-1)^2\ge32$. At either missing length the paired comparison follows from [the forward edge theorem](Patterns/AxisFlowTransportForwardEdge.lean) with no use of $B$. Put $d=p-2$. For $d\ge5$, the [two estimates](Patterns/AxisFlowTransportSeventh.lean)
+
+$$d^2(d-1)\le\binom{d+5}7,\qquad (d+1)^2d^2(d-1)\le32\binom{d+5}7$$
+
+follow by expanding at $d=5$. For $d=3,4$ keep the [available-site ratio](Patterns/AxisFlowTransportShortEdge.lean) $q/(q+2)$ with $q=r-2i$. The [upper-score comparison](Patterns/AxisFlowTransportEarlyRight.lean) on the other side cancels the remaining factor.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts
