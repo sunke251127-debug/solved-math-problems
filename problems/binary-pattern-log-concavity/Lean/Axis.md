@@ -1371,6 +1371,19 @@ $$H(t)\ge p^2\left(u+\frac{15}{8}(1-u)^2\right)\ge\frac{13}{15}p^2.$$
 
 Consequently the [reverse test](Patterns/AxisFlowTransportReverseAll.lean) holds whenever $Ap^2\ge200$ or both $A\ge1$ and $B\ge2000$. In the second case $B Q\ge1000(q+2)^2$ absorbs the linear term by completing a square. For $k\ge16$ this leaves just the forward test under the same edge condition.
 
+<a name="transport-gaps"></a>
+## Gap bounds from pairs of hits
+
+**Draft, pending verification.** For $p\ge15$, $k\ge16$, all nonnegative weights and every length with positive central count, [the large-width estimate](Patterns/AxisFlowTransportLarge.lean) gives
+
+$$G\ge-\frac{200z}{(p-1)^2}.$$
+
+To check the forward direction, take $X=t+1$ and $Y=(s+1)(p-1)$. The [prefix recurrence](Patterns/AxisFlowTransportTail.lean) for the sequence starting at $t$ extracts successive terms with coefficients $\binom{p}{a+2}$. Keep just the first four. Lower bounds on their binomial factors and length growth give
+
+$$\frac{H(t)}{(p-1)^2}\ge\frac12+\frac{31Y}{200X}+\frac{29Y^2}{1000X(X+1)}+\frac{19Y^3}{5000X(X+1)(X+2)}.$$
+
+The [polynomial estimate](Patterns/AxisFlowTransportFourSquare.lean) for $X\ge1$, $Y\ge238$ shows that the right side times $X^2$ is at least $2Y^2/25$. After clearing denominators the proof uses the squares of $10X-Y$ and $2Y-15X-120$, with a nonnegative remainder. The [forward test](Patterns/AxisFlowTransportSufficient.lean) follows for $A=200/(p-1)^2$ and $B=0$. The other direction uses the preceding [reverse test](#transport-ratio).
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

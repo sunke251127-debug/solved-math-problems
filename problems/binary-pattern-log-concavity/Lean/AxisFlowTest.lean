@@ -1127,3 +1127,11 @@ example {A : ℝ} (hp : 5 ≤ c.p) (hk : 16 ≤ c.k) (ha : 0 ≤ A)
     (he : EdgeRate c.p A) (hu : 200 ≤ A*(c.p:ℝ)^2)
     (hf : ForwardCertificate c.p c.k (orderAt c) A 0) : OffHits c A 0 :=
   off_of_forward hp hk ha le_rfl he (Or.inl hu) hf
+
+example {p s : ℕ} (hp : 15 ≤ p) (hs : 16 ≤ s) (q t : ℕ) :
+    2/25*boxScale p s^2*((p:ℝ)-1)^2 ≤ ((t:ℝ)+1)^2*prevRate p s q t :=
+  four_floor hp hs q t
+
+example (hp : 15 ≤ c.p) (hk : 16 ≤ c.k) (hz : 0 ≤ z) (hi : 0 < c.row z c.k) :
+    -(200/((c.p:ℝ)-1)^2*z) ≤ c.gap z :=
+  large_pair_gap hp hk hz hi

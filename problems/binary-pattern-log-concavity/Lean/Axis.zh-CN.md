@@ -1371,6 +1371,19 @@ $$H(t)\ge p^2\left(u+\frac{15}{8}(1-u)^2\right)\ge\frac{13}{15}p^2.$$
 
 因此，当 $Ap^2\ge200$ 或同时有 $A\ge1$、$B\ge2000$ 时，[反向判据](Patterns/AxisFlowTransportReverseAll.lean)成立。后一种情形用 $B Q\ge1000(q+2)^2$ 配方控制一次项。对 $k\ge16$，在同一边缘条件下只剩正向判据。
 
+<a name="transport-gaps"></a>
+## 由命中数配对得到的间隙界
+
+**证明稿，待验证。** 对 $p\ge15$、$k\ge16$，所有非负权重和中心计数为正的任意串长，[大宽度估计](Patterns/AxisFlowTransportLarge.lean)给出
+
+$$G\ge-\frac{200z}{(p-1)^2}.$$
+
+验证正向时，取 $X=t+1$、$Y=(s+1)(p-1)$。对从 $t$ 开始的序列使用[前缀和递推](Patterns/AxisFlowTransportTail.lean)，依次提取系数为 $\binom{p}{a+2}$ 的各项。只保留前四项。对二项式因子及长度增长率分别下估，得到
+
+$$\frac{H(t)}{(p-1)^2}\ge\frac12+\frac{31Y}{200X}+\frac{29Y^2}{1000X(X+1)}+\frac{19Y^3}{5000X(X+1)(X+2)}.$$
+
+当 $X\ge1$、$Y\ge238$ 时，[多项式估计](Patterns/AxisFlowTransportFourSquare.lean)表明右侧乘以 $X^2$ 后至少为 $2Y^2/25$。清去分母后，证明只用到 $10X-Y$ 和 $2Y-15X-120$ 的平方及非负余项。由此得到 $A=200/(p-1)^2$、$B=0$ 的[正向判据](Patterns/AxisFlowTransportSufficient.lean)。另一方向使用前面的[反向判据](#transport-ratio)。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较
