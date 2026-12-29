@@ -42,16 +42,16 @@ theorem wide_one (hp : 1 ≤ P) (hc : c.fits P 1) (hw : 24 ≤ c.p)
   rcases le_or_gt c.k 3 with hk|hk
   · exact low_one hp hc hk hz hi
   have ha := (Ray.rate_pos hp 1).le
-  have hh := scaled_slope hp c.hp he
-  norm_num at hh
+  have hh := scaled_slope (p:=c.p) hp c.hp he
+  rw [show 4*((384:ℕ):ℝ)/3 = 512 by norm_num] at hh
   exact (lift_wide hw hk ha hh).strict hp (by omega) ha le_rfl hz hi
 
 theorem tall_one (hp : 1 ≤ P) (hw : 15 ≤ c.p) (hk : 16 ≤ c.k)
     (he : 150*P^2 ≤ (c.p-1)^2) (hz : 0 ≤ z) (hi : 0 < c.row z c.k) :
     reference P 1 z < c.gap z := by
   have ha := (Ray.rate_pos hp 1).le
-  have hh := scaled_slope hp c.hp he
-  norm_num at hh
+  have hh := scaled_slope (p:=c.p) hp c.hp he
+  rw [show 4*((150:ℕ):ℝ)/3 = 200 by norm_num] at hh
   exact (lift_tall hw hk ha hh).strict hp (by omega) ha le_rfl hz hi
 
 end Patterns.Weighted.AxisFlow
