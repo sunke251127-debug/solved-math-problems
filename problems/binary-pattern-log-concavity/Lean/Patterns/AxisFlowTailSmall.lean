@@ -16,16 +16,16 @@ open Axis AxisBand AxisPressure Joint LocalAxis Switch Low Eventual
 variable {P K J p k n r s i j : ℕ} {c : Center} {x y z t u v w a b d e f g h q m l M V A B D E L R : ℝ}
 
 theorem tail_load_small (hp : 2 ≤ p) (hx : 0 < x) (hy : x < 1) (hz : 0 < z)
-    (hr : (10:ℝ)^40 ≤ R) (ht : z ≤ 60000000000*R) :
-    100000 ≤ R*Density.share p x z ∧ R ≤ 10^13*(R*Density.share p x z)^2 := by
+    (hr : (10:ℝ)^40 ≤ R) (ht : z ≤ 6000000000000*R) :
+    100000 ≤ R*Density.share p x z ∧ R ≤ 10^15*(R*Density.share p x z)^2 := by
   have hh := far_share hp hx hy hz
   have he := mul_le_of_le_one_right (by positivity : 0 ≤ 4*z)
     (pow_le_one₀ hx.le hy.le (n:=p-2))
-  have hf : 4*z*x^(p-2)+1 ≤ 10^13*R := by linarith only [he,ht,hr]
-  have hm : 1 ≤ 10^13*R*Density.share p x z^2 := by
+  have hf : 4*z*x^(p-2)+1 ≤ 10^15*R := by linarith only [he,ht,hr]
+  have hm : 1 ≤ 10^15*R*Density.share p x z^2 := by
     linarith only [hh,mul_le_mul_of_nonneg_right hf (sq_nonneg (Density.share p x z))]
   have hu : 0 ≤ R := by linarith only [hr]
-  have hv : R ≤ 10^13*(R*Density.share p x z)^2 := by
+  have hv : R ≤ 10^15*(R*Density.share p x z)^2 := by
     linarith only [mul_le_mul_of_nonneg_left hm hu]
   refine ⟨?_,hv⟩
   apply le_of_sq_le_sq _ (mul_nonneg hu

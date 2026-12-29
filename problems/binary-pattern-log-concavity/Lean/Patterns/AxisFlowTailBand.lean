@@ -28,12 +28,12 @@ theorem tail_activity (hp : 1 ≤ c.p) (hw : c.p ≤ 54)
   · linarith only [he,hh,mul_le_mul_of_nonneg_right hh (Nat.cast_nonneg c.k)]
   exact he
 
-theorem SaddleAt.tail_pulse (h : SaddleAt c z x) (hp : 6 ≤ c.p) (hw : c.p ≤ 54)
+theorem SaddleAt.tail_pulse (h : SaddleAt c z x) (hp : 4 ≤ c.p) (hw : c.p ≤ 54)
     (hk : 1000000000000000000 ≤ c.k) (hz : 1 < z)
-    (hr : z ≤ 60000000000*(slotsAt c:ℝ)) (hs : ¬LongWord c) (hi : 0 < c.row z c.k)
+    (hr : z ≤ 6000000000000*(slotsAt c:ℝ)) (hs : ¬LongWord c) (hi : 0 < c.row z c.k)
     (hd : spaced c z x 10000000000000 3000000000000)
     (hl : 100000 ≤ (slotsAt c:ℝ)*Density.share c.p x z ∧
-      (slotsAt c:ℝ) ≤ 10^13*((slotsAt c:ℝ)*Density.share c.p x z)^2) : 0 < c.gap z := by
+      (slotsAt c:ℝ) ≤ 10^15*((slotsAt c:ℝ)*Density.share c.p x z)^2) : 0 < c.gap z := by
   by_contra! hg
   have hu := zero_lt_one.trans hz
   have hv := compact_density (show 0 < c.p from c.hp) hw h.1.1 h.1.2 hu
@@ -60,6 +60,8 @@ theorem tail_positive (hp : 18 ≤ c.p) (hw : c.p ≤ 54) (hk : 1000000000000000
   obtain ⟨he,hf⟩ := tail_load hp hw hx.1.1 hx.1.2 hu hn ht'
   have hr' : z ≤ 60000000000*(slotsAt c:ℝ) :=
     hr.trans (mul_le_mul_of_nonneg_left (Nat.cast_le.mpr (slot_range c).1) (by norm_num))
-  exact hg.not_gt (hx.tail_pulse (by omega) hw hk hz hr' hs hi.2.1 hd ⟨he,hf⟩)
+  have hr'' : z ≤ 6000000000000*(slotsAt c:ℝ) := by linarith only [hr',hu]
+  exact hg.not_gt (hx.tail_pulse (by omega) hw hk hz hr'' hs hi.2.1 hd
+    ⟨he,by linarith only [hf,hn]⟩)
 
 end Patterns.Weighted.AxisFlow

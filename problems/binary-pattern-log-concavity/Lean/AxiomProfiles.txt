@@ -9538,3 +9538,10 @@ standard Patterns.Weighted.AxisFlow.quad_rate
 standard Patterns.Weighted.AxisFlow.quad_row
 standard Patterns.Weighted.AxisFlow.quad_gap
 standard Patterns.Weighted.AxisFlow.edge_four_all
+standard Patterns.Weighted.AxisFlow.tail_five
+standard Patterns.Weighted.AxisFlow.SaddleAt.five_edge_length
+standard Patterns.Weighted.AxisFlow.quad_speed
+standard Patterns.Weighted.AxisFlow.SaddleAt.quad_length
+standard Patterns.Weighted.AxisFlow.SaddleAt.tail_four
+standard Patterns.Weighted.AxisFlow.four_positive
+standard Patterns.Weighted.AxisFlow.narrow_linear

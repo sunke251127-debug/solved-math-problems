@@ -1217,6 +1217,8 @@ $$E_j(x,y)=\sum_{i=0}^{\lfloor j/2\rfloor}\frac{x^i y^{j-2i}}{i!(j-2i)!}.$$
 
 The [even and odd subsequences](Patterns/AxisFlowEdgeParity.lean) each satisfy a strengthened log-concavity inequality. To see why the inequality survives convolution, compare a sequence with the coefficients of its derivative. The [product rule](Patterns/AxisFlowEdgeDerivative.lean) adds a multiple of the sequence itself, which cancels in the determinant. For $8\le d$ and $0\le j\le d$ the [resulting bound](Patterns/AxisFlowEdgeMixed.lean) is $(2d+2)E_{j+4}E_j\le(2d-1)E_{j+2}^2$. Taking $d=10^{45}$ leaves room for the [relative error](Patterns/AxisFlowEdgeFourRow.lean) of at most $10^{-60}$ in each row.
 
+For $4\le p\le54$ and $k\ge10^{160}$, the [comparison with the reference](Patterns/AxisFlowTailLinear.lean) holds at every length when $1\le K\le123$ and $0\le z\le6\cdot10^{12}k$. At width four the [saddle speed](Patterns/AxisFlowTailFourEdge.lean) is at most $2+3x+4zx^2$ for $x\le1/4$. Thus a bounded total radius places the word in the preceding length range. At width five a [two-power estimate](Patterns/AxisFlowTailFiveEdge.lean) suffices. For larger radii, the [integral estimate](Patterns/AxisFlowTailNarrow.lean) absorbs the weaker upper bound on the variance.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

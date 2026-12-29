@@ -19,7 +19,7 @@ open scoped Real
 
 theorem FarBand.deviation (h : FarBand c z x b) (hm : m ≤ 164)
     (hw : BroadWindow c z x b m) :
-    waveSD c z x ≤ (slotsAt c:ℝ) ∧ waveSD c z x ≤ 10*((slotsAt c:ℝ)*x) := by
+    waveSD c z x ≤ (slotsAt c:ℝ) ∧ waveSD c z x ≤ 10^10*((slotsAt c:ℝ)*x) := by
   have hr := slots_pos c
   have hx := h.data.center.1.1
   have ht : (m:ℝ) ≤ 164 := by exact_mod_cast hm
@@ -30,7 +30,7 @@ theorem FarBand.deviation (h : FarBand c z x b) (hm : m ≤ 164)
     rw [h.data.center.total_spread h.data.weight,sq (slotsAt c:ℝ)]
     exact mul_le_mul_of_nonneg_left (by linarith only [hv,h.data.size]) hr.le
   have hs := h.space.2.1
-  have hg : Density.spread c.p x (Density.share c.p x z) ≤ 100*((slotsAt c:ℝ)*x)*x := by
+  have hg : Density.spread c.p x (Density.share c.p x z) ≤ 10^20*((slotsAt c:ℝ)*x)*x := by
     rcases le_total x (1/1000000000) with hl|hl
     · exact h.small_spread hl
     linarith only [hv,mul_le_mul hs.le hl (by norm_num) (by positivity)]

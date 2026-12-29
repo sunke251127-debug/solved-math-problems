@@ -914,3 +914,9 @@ example {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) :
 example (hp : c.p=4) (hk : 10^160 ≤ c.k) (hz : 0 ≤ z)
     (hn : c.n ≤ 2*c.k+10^45) : 1 < c.gap z :=
   edge_four_all hp hk hz hn
+
+example (hp : 1 ≤ P) (hk : 1 ≤ K) (hu : K ≤ 123) (hc : c.fits P K)
+    (hl : 4 ≤ c.p) (hw : c.p ≤ 54) (hh : 10^160 ≤ c.k)
+    (hz : 0 ≤ z) (ht : z ≤ 6000000000000*c.k) (hi : 0 < c.row z c.k) :
+    reference P K z < c.gap z :=
+  narrow_linear hp hk hu hc hl hw hh hz ht hi

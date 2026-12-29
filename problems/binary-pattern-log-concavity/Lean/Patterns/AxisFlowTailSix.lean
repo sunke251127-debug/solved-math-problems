@@ -27,8 +27,9 @@ theorem six_positive (hp : 6 ≤ c.p) (hw : c.p ≤ 54) (hk : 10^40 ≤ c.k)
   have hm : (10:ℝ)^40 ≤ slotsAt c := by exact_mod_cast hk.trans (slot_range c).1
   have hr' : z ≤ 60000000000*(slotsAt c:ℝ) :=
     hr.trans (mul_le_mul_of_nonneg_left (Nat.cast_le.mpr (slot_range c).1) (by norm_num))
-  have hl := tail_load_small (by omega : 2 ≤ c.p) hx.1.1 hx.1.2 hu hm hr'
-  exact hg.not_gt (hx.tail_pulse hp hw hh hz hr' hs hi.2.1 hd hl)
+  have hr'' : z ≤ 6000000000000*(slotsAt c:ℝ) := by linarith only [hr',hu]
+  have hl := tail_load_small (by omega : 2 ≤ c.p) hx.1.1 hx.1.2 hu hm hr''
+  exact hg.not_gt (hx.tail_pulse (by omega) hw hh hz hr'' hs hi.2.1 hd hl)
 
 theorem six_all (hp : 1 ≤ P) (hw : P ≤ 54) (hk : 1 ≤ K) (hu : K ≤ 123)
     (hc : c.fits P K) (hl : 6 ≤ c.p) (hh : 10^40 ≤ c.k)

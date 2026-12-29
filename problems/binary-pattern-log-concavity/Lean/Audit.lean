@@ -9547,3 +9547,10 @@ import Patterns
 #print axioms Patterns.Weighted.AxisFlow.quad_row
 #print axioms Patterns.Weighted.AxisFlow.quad_gap
 #print axioms Patterns.Weighted.AxisFlow.edge_four_all
+#print axioms Patterns.Weighted.AxisFlow.tail_five
+#print axioms Patterns.Weighted.AxisFlow.SaddleAt.five_edge_length
+#print axioms Patterns.Weighted.AxisFlow.quad_speed
+#print axioms Patterns.Weighted.AxisFlow.SaddleAt.quad_length
+#print axioms Patterns.Weighted.AxisFlow.SaddleAt.tail_four
+#print axioms Patterns.Weighted.AxisFlow.four_positive
+#print axioms Patterns.Weighted.AxisFlow.narrow_linear

@@ -1217,6 +1217,8 @@ $$E_j(x,y)=\sum_{i=0}^{\lfloor j/2\rfloor}\frac{x^i y^{j-2i}}{i!(j-2i)!}.$$
 
 [偶数项与奇数项](Patterns/AxisFlowEdgeParity.lean)分别满足加强的对数凹不等式。证明卷积保留这个性质时，可以比较一个序列及其生成函数求导后的系数。[乘积求导公式](Patterns/AxisFlowEdgeDerivative.lean)多出的那一项正好是原序列的常数倍，在行列式里相消。若 $8\le d$ 且 $0\le j\le d$，就有[三列比较](Patterns/AxisFlowEdgeMixed.lean) $(2d+2)E_{j+4}E_j\le(2d-1)E_{j+2}^2$。取 $d=10^{45}$ 后，余量足以覆盖每列至多 $10^{-60}$ 的[相对误差](Patterns/AxisFlowEdgeFourRow.lean)。
 
+对 $4\le p\le54$、$k\ge10^{160}$，若 $1\le K\le123$ 且 $0\le z\le6\cdot10^{12}k$，则在每个串长上都能[严格超过参照值](Patterns/AxisFlowTailLinear.lean)。宽度四时，只要 $x\le1/4$，[鞍点速度](Patterns/AxisFlowTailFourEdge.lean)至多为 $2+3x+4zx^2$。因此总半径较小时，串长在上一段给出的范围内。宽度五只需[二次幂估计](Patterns/AxisFlowTailFiveEdge.lean)。总半径较大时，[积分估计](Patterns/AxisFlowTailNarrow.lean)的余量足以容纳放宽后的方差上界。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

@@ -28,7 +28,7 @@ structure FarBand (c : Center) (z x b : ℝ) : Prop where
   space : spaced c z x 10000000000000 3000000000000
   margin : b+1/60 < Density.profile c.p x z
   small_spread : x ≤ 1/1000000000 →
-    Density.spread c.p x (Density.share c.p x z) ≤ 100*((slotsAt c:ℝ)*x)*x
+    Density.spread c.p x (Density.share c.p x z) ≤ 10^20*((slotsAt c:ℝ)*x)*x
   cost : 100000 ≤ (slotsAt c:ℝ)*Density.share c.p x z →
     48*(slotsAt c:ℝ)^2*farDecay ((slotsAt c:ℝ)*Density.share c.p x z) ≤ 1/10^12
 

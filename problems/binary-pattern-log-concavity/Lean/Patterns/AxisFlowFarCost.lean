@@ -18,11 +18,11 @@ variable {P K m p k n j r i s : ℕ} {c : Center} {x y z a b d e t u v w q g l R
 open scoped Real
 
 theorem far_outer_scalar (hv : 0 ≤ v) (hh : 0 ≤ H)
-    (ha : 3000000000000 < a) (hs : v ≤ 10*a) (hr : R ≤ H*v^2) :
+    (ha : 3000000000000 < a) (hs : v ≤ 10^10*a) (hr : R ≤ H*v^2) :
     v*π*(12*R*farDecay (a/1000000)) ≤ H/10^12 := by
   have hp : 0 ≤ farDecay (a/1000000) := (Real.exp_pos _).le
   have hd := far_decay (by linarith only [ha] : 100000 ≤ a/1000000)
-  have hf : v*π*R ≤ 4000*(H*a^3) := by
+  have hf : v*π*R ≤ 4*10^30*(H*a^3) := by
     have hn := mul_le_mul_of_nonneg_left hr hv
     have ht := mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hv hs 3) hh
     have hu := mul_le_mul_of_nonneg_left hn Real.pi_pos.le
