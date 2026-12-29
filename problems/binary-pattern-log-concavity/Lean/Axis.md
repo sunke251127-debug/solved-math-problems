@@ -1851,6 +1851,14 @@ $$
 
 Only indices $j\le r$ contribute. For $p=5$ both [endpoint cases](Patterns/AxisFlowPivotShortEdge.lean) use the constant slope $1/3$. The early forward case starts at residual length one and uses the [exact initial rate](Patterns/AxisFlowPivotShortGate.lean) before iterating the displacement. The interior forward comparison is still open.
 
+There is also an [exact bound for each hit total](Patterns/AxisFlowPivotBalanceFixed.lean). Suppose $f$ is ultra log-concave of order $r$ and $f_N=0$. On the grid $0\le i,j\le N$ put $h=i+j$ and $d=i-j$. For every fixed $h$,
+
+$$
+(2r-1)\sum_{i+j=h}d^2 f_i f_j\le h(2r-h)\sum_{i+j=h} f_i f_j .
+$$
+
+The proof [shifts one index](Patterns/AxisFlowPivotSkew.lean) in a sum of signed minors. It includes groups of total weight zero. For nonnegative $f$ supported through $r<N$, summing the simpler correction $b_h(d^2-h)f_if_j$ gives a nonpositive result for any $b_h\ge0$, also after weighting by $z^h$ for $z\ge0$. The [resulting test](Patterns/AxisFlowPivotBalanceTest.lean) is sufficient for $G>(2-z)/3$ when $k\ge4$. It still requires the coefficient inequalities for a suitable choice of $b_h$.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

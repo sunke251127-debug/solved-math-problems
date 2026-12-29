@@ -1851,6 +1851,14 @@ $$
 
 只需考虑 $j\le r$ 的项。当 $p=5$ 时，[两侧边界](Patterns/AxisFlowPivotShortEdge.lean)的斜率都可取常数 $1/3$。正向边界从剩余长度一出发，先算出[精确初始比率](Patterns/AxisFlowPivotShortGate.lean)，再迭代位移。正向内部比较仍待解决。
 
+还可以[按命中总数给出精确上界](Patterns/AxisFlowPivotBalanceFixed.lean)。设序列 $f$ 的超对数凹阶数为 $r$ 且 $f_N=0$。在 $0\le i,j\le N$ 的方格内记 $h=i+j$、$d=i-j$。对每个固定的 $h$，
+
+$$
+(2r-1)\sum_{i+j=h}d^2 f_i f_j\le h(2r-h)\sum_{i+j=h} f_i f_j .
+$$
+
+证明在带符号的子式和中[移动一个下标](Patterns/AxisFlowPivotSkew.lean)，也覆盖总权重为零的分组。若 $f$ 非负且支撑止于 $r<N$，则对任意 $b_h\ge0$，较简单的修正项 $b_h(d^2-h)f_if_j$ 求和后非正。当 $z\ge0$ 时，乘以 $z^h$ 后求和仍然非正。由此得到的[充分判据](Patterns/AxisFlowPivotBalanceTest.lean)在 $k\ge4$ 时推出 $G>(2-z)/3$。仍需选定合适的 $b_h$ 并证明相应的系数不等式。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

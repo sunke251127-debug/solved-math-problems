@@ -1659,3 +1659,13 @@ example {k s r w i j n a : ℕ} (F : PairFrame 5 k s r w i j)
     (hn : n < sliceStart 5 s r i a) :
     ScoreSlice.Pays k i j (1/3) 0 (rawSlice 5 s n r i a) (rawSlice 5 s n w j a) :=
   F.short_five_edge hl hn
+
+example {N r : ℕ} {f b : ℕ → ℝ} (hc : HitULC r f) (ht : f N=0)
+    (hb : ∀ i, 0 ≤ b i) :
+    hitGrid N (fun i j => b (i+j)*slotSpread r i j*(f i*f j)) ≤ 0 :=
+  hc.spread ht hb
+
+example {b : ℕ → ℝ} (h : SpreadTest c b) (hb : ∀ i, 0 ≤ b i)
+    (hk : 4 ≤ c.k) (hz : 0 ≤ z) (hi : 0 < c.row z c.k) :
+    (2-z)/3 < c.gap z :=
+  h.second hb hk hz hi
