@@ -1006,6 +1006,14 @@ $$
 
 In the compact scan, if $x\le10^{-9}$, the [scaled roots](Patterns/AxisFlowAnglePowers.lean) satisfy $|A|^{r-1}\le\exp(-u^2/13)$ and $|B|^{r-1}\le\exp(-\sigma^2/10)$ throughout $|t|\le\pi$, where $u=\sigma t$ and $A$ is the root closer to one. Verification pending.
 
+For $x\le10^{-9}$ the [pointwise bound](Patterns/AxisFlowCircleWhole.lean) on the compact branch is
+
+$$
+|\Re W(1+10^{-12},u/\sigma)|\le H\big((8u^2+4)e^{-u^2/13}+12\sigma^2e^{-\sigma^2/10}\big).
+$$
+
+The [tail integral](Patterns/AxisFlowCircleBudget.lean) from $16$ to $\pi\sigma$ has absolute value at most $H/50000$. A negative full integral therefore requires the integral on $[0,16]$ to be less than $H/50000$. This last possibility remains to be excluded. Verification pending.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

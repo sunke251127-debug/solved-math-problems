@@ -688,3 +688,7 @@ example {x t : ℝ} {A B : ℂ} (h : CompactScan c z x) (hu : x ≤ 1/1000000000
     ‖B^(slotsAt c-1)‖ ≤ Real.exp (-(waveSD c z x^2/10)) := by
   obtain ⟨ha,hb,_⟩ := h.powers hu ht q
   exact ⟨ha,hb⟩
+
+example {x : ℝ} (h : CompactScan c z x) (hu : x ≤ 1/1000000000) :
+    (∫ u in (0:ℝ)..16, pulseRead c z x (1+1/10^12) u) < Density.profile c.p x z/50000 :=
+  h.tiny_center hu

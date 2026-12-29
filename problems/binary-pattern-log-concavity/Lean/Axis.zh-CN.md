@@ -1006,6 +1006,14 @@ $$
 
 紧区间内若 $x\le10^{-9}$，[归一化后的两个根](Patterns/AxisFlowAnglePowers.lean)满足 $|A|^{r-1}\le\exp(-u^2/13)$ 和 $|B|^{r-1}\le\exp(-\sigma^2/10)$，覆盖整个 $|t|\le\pi$，这里 $u=\sigma t$，离一更近的根记作 $A$。验证待核。
 
+当 $x\le10^{-9}$ 时，紧区间分支的[逐点界](Patterns/AxisFlowCircleWhole.lean)为
+
+$$
+|\Re W(1+10^{-12},u/\sigma)|\le H\big((8u^2+4)e^{-u^2/13}+12\sigma^2e^{-\sigma^2/10}\big).
+$$
+
+从 $16$ 到 $\pi\sigma$ 的[尾积分](Patterns/AxisFlowCircleBudget.lean)绝对值至多为 $H/50000$。因此若全积分为负，$[0,16]$ 上的积分就必须小于 $H/50000$。还需排除这种情况。验证待核。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较
