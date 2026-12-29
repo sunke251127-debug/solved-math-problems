@@ -893,3 +893,12 @@ example (hp : 18 ≤ P) (hw : P ≤ 54) (hk : 1 ≤ K) (hu : K ≤ 123) :
 example (hp : 18 ≤ P) (hk : 1 ≤ K) (hu : K ≤ 89) :
     valid P K = LongPattern.window P K 999999999999999999 :=
   middle_low hp hk hu
+
+example (hp : 6 ≤ P) (hk : 1 ≤ K) (hu : K ≤ 89) :
+    valid P K = LongPattern.window P K (10^40-1) :=
+  (lowRange.low hp hu).window hk (by norm_num)
+
+example (hp : 6 ≤ P) (hw : P ≤ 54) (hk : 1 ≤ K) (hu : K ≤ 123)
+    (hj : P < firstOddAtLeast K) :
+    ∃ J N, ∀ z ∈ cap P K, LongPattern.FullList P K J N z :=
+  lowRange.full_cap (.inl ⟨hp,hw,hu⟩) hk hj

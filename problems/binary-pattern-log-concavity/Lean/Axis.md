@@ -1204,6 +1204,8 @@ This holds at all lengths. In the [all-dimer case](Patterns/AxisFlowLooseFull.le
 
 At $32(j+2)\le k$ and $z/P^2\ge1000(k+1)(j+2)$ the [odd-column upper bound](Patterns/AxisFlowLooseExtreme.lean) then gives $G>D$. Combining this with the integral estimate gives the [same fixed score ceiling](Patterns/AxisFlowLooseCut.lean) at **all weights** for $18\le P\le54$, $1\le K\le123$, and for every $P\ge18$, $1\le K\le89$.
 
+At widths $6\le p\le17$ a [larger score threshold](Patterns/AxisFlowTailEdge.lean) pays for the same near-support estimate. The resulting [global window](Patterns/AxisFlowTailFamilies.lean) $k<10^{40}$ covers both $P\ge6$, $1\le K\le89$ and $6\le P\le54$, $1\le K\le123$. On any bounded part of the first-order cap, [one finite list and the reference](Patterns/AxisFlowTailOptima.lean) also determine the infimum itself. Every minimizer not on the list is a flat equality at the reference. If $P<j$ one list works on the entire cap.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

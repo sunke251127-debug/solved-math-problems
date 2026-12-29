@@ -25,7 +25,7 @@ theorem tail_cost (hr : 0 ≤ R) (hs : 100000 ≤ R*e) (ht : R ≤ 10^13*(R*e)^2
   have hp : 0 ≤ farDecay (R*e) := (Real.exp_pos _).le
   linarith only [hh,mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hr ht 2) hp]
 
-theorem tail_small_spread (hp : 18 ≤ p) (hu : p ≤ 54) (hx : 0 < x) (hy : x < 1)
+theorem tail_small_spread (hp : 6 ≤ p) (hu : p ≤ 54) (hx : 0 < x) (hy : x < 1)
     (hz : 0 < z) (ht : z ≤ 60000000000*R) (hr : 3000000000000 < R*x)
     (hs : x ≤ 1/1000000000) :
     Density.spread p x (Density.share p x z) ≤ 100*(R*x)*x := by

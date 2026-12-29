@@ -1204,6 +1204,8 @@ $$
 
 若 $32(j+2)\le k$ 且 $z/P^2\ge1000(k+1)(j+2)$，[奇数列上界](Patterns/AxisFlowLooseExtreme.lean)即给出 $G>D$。配合积分估计，[同一固定得分上限](Patterns/AxisFlowLooseCut.lean)在**所有权重**下都有效，覆盖 $18\le P\le54$、$1\le K\le123$，以及任意 $P\ge18$、$1\le K\le89$。
 
+当 $6\le p\le17$ 时，[增大得分门槛](Patterns/AxisFlowTailEdge.lean)就能沿用靠近支撑边缘时的估计。由此得到的[全轴窗口](Patterns/AxisFlowTailFamilies.lean) $k<10^{40}$ 覆盖 $P\ge6$、$1\le K\le89$ 和 $6\le P\le54$、$1\le K\le123$ 两组参数。在一次项允许范围的任意有界部分，[一张有限表连同原参照](Patterns/AxisFlowTailOptima.lean)还可确定下确界本身。表外最优中心只能是与参照平坦取等的情形。若 $P<j$，整个允许范围可共用一张表。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较
