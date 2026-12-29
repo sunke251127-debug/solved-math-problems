@@ -1621,3 +1621,7 @@ example : valid 2 1 = Set.Ici 0 ↔
     ∀ z : ℝ, 4 < z → ∀ c : Center, (c.p=5 ∨ c.p=6) → 4 ≤ c.k →
       0 < c.row z c.k → (2-z)/3 ≤ c.gap z :=
   second_pair_ray_iff
+
+example (s q t : ℕ) (hs : 4 ≤ s) (hq : 1 ≤ q) (hr : q+1 ≤ s) :
+    SixMoment.poly ((s:ℝ)+q) t ≤ ((t:ℝ)+1)*(t+2)*(t+3)*(t+4)*prevRate 6 s q t :=
+  SixMoment.floor_bound hs hq hr t

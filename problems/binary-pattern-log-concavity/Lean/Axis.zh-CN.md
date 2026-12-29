@@ -1816,6 +1816,13 @@ $$
 
 这两个宽度的得分和串长仍无上界。
 
+<a name="six-slots"></a>
+## 宽度六的二项式因子
+
+**证明稿，验证待核。** 对 $p=6$、$s\ge4$ 和 $1\le q<s$，前一项系数的估计保留五个二项式项。 [六项不等式](Patterns/AxisFlowPivotSixMean.lean) $\sum_{i=0}^5(1+x)^i\ge40x$ 对所有 $x\ge0$ 成立。它给出单步矩估计中的损失项 $3qt/(20s)$。连续应用四次，每次把自由格数减一。
+
+即使 $s=4$，仍能精确算出长度为零时的[最后一个卷积系数](Patterns/AxisFlowPivotSixWeights.lean)。因此五个权重 $15,20,15,6,1$ 全部可以用于 $(t+1)(t+2)(t+3)(t+4)L$ 的[四次多项式下界](Patterns/AxisFlowPivotSixFloor.lean)。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

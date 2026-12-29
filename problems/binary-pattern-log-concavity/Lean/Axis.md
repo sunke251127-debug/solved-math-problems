@@ -1816,6 +1816,13 @@ $$
 
 at every positive center. The two remaining widths still allow arbitrary scores and word lengths.
 
+<a name="six-slots"></a>
+## Keeping the binomial factors at width six
+
+**Draft, pending verification.** For $p=6$, $s\ge4$ and $1\le q<s$ the bound for the preceding coefficient retains five binomial terms. The [six-term inequality](Patterns/AxisFlowPivotSixMean.lean) $\sum_{i=0}^5(1+x)^i\ge40x$ holds for all $x\ge0$. It gives a loss of $3qt/(20s)$ in a single moment estimate. Apply the estimate four times with the free capacity reduced by one at each step.
+
+The [last convolution coefficient](Patterns/AxisFlowPivotSixWeights.lean) at length zero has an exact value even when $s=4$. Thus all five weights $15,20,15,6,1$ can be used in the [quartic lower bound](Patterns/AxisFlowPivotSixFloor.lean) for $(t+1)(t+2)(t+3)(t+4)L$.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts
