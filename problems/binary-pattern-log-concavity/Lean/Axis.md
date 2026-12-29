@@ -1276,6 +1276,17 @@ $$\sum_{i=0}^d iT_{i-d}=4\binom{d+4}{5}\ge(28/75)p^2d^2.$$
 
 $$(M^2F_s)_t F_s(t)\le\left(1+\frac{5}{3(s-2)}\right)(MF_s)_t^2.$$
 
+<a name="ulc-boundary"></a>
+## Comparing the first boundary terms
+
+**Draft, pending verification.** Write $D_q(t)=[x^t](1-x)^{-s-1}S^q$. For $p\ge1$, define $g_q(t)=D_q(t+1)/D_{q+1}(t)$ at $t\ge0$. The [two estimates](Patterns/AxisFlowUlcOdds.lean) for the same ratio are
+
+$$\max\left(\frac{s+1}{t+1},\frac1p\right)\le g_q(t)
+\le\frac{s+q+1}{s+1}\left(\frac{s+1}{t+1}+\frac1p\right).$$
+
+Consequently $g_q(n)\le4g_w(t)$ whenever $n\ge t$ and $q\le s+1$, with no restriction on $w$. The [cross-product version](Patterns/AxisFlowUlcShare.lean) bounds the drop in the marked share by $1/3$ even at the first length. For $p\ge2$ and $s\ge7$, first apply the [same marker](Patterns/AxisFlowUlcFixed.lean) to all three lengths. Increasing the left marker by a fraction $y\ge0$ and reducing the right by at least that fraction costs [at most](Patterns/AxisFlowUlcRestore.lean) a factor $1+y/3$, provided the left numerator uses at most $s+1$ gates.
+
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

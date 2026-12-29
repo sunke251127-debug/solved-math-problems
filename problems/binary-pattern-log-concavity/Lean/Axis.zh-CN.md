@@ -1276,6 +1276,17 @@ $$\sum_{i=0}^d iT_{i-d}=4\binom{d+4}{5}\ge(28/75)p^2d^2.$$
 
 $$(M^2F_s)_t F_s(t)\le\left(1+\frac{5}{3(s-2)}\right)(MF_s)_t^2.$$
 
+<a name="ulc-boundary"></a>
+## 首边项比较
+
+**证明稿，验证待核。** 记 $D_q(t)=[x^t](1-x)^{-s-1}S^q$。对 $p\ge1$，令 $g_q(t)=D_q(t+1)/D_{q+1}(t)$，其中 $t\ge0$。同一个比值的[上下界](Patterns/AxisFlowUlcOdds.lean)为
+
+$$\max\left(\frac{s+1}{t+1},\frac1p\right)\le g_q(t)
+\le\frac{s+q+1}{s+1}\left(\frac{s+1}{t+1}+\frac1p\right).$$
+
+因此 $g_q(n)\le4g_w(t)$ 对所有 $n\ge t$ 和 $q\le s+1$ 成立，$w$ 不受限制。[交叉相乘](Patterns/AxisFlowUlcShare.lean)后，标记项占比的降幅至多为 $1/3$，起点也成立。对 $p\ge2$ 和 $s\ge7$，先把三个长度都取为[相同标记权重](Patterns/AxisFlowUlcFixed.lean)。若左端权重相对增加 $y\ge0$、右端相对减少至少这么多，则只需[额外乘以](Patterns/AxisFlowUlcRestore.lean) $1+y/3$，条件是左端分子至多有 $s+1$ 个有界因子。
+
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

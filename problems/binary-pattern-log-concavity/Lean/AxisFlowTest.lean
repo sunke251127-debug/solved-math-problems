@@ -994,3 +994,11 @@ example (f : ℕ → ℝ) (h : HitBase f) (s d t : ℕ) (hs : 3 ≤ s) :
 example (d : ℕ) :
     28/75*((d:ℝ)+2)^2*(d:ℝ)^2 ≤ ∑ i ∈ range (d+1), (i:ℝ)*hitWedge d i :=
   wedge_floor d
+
+example {p q s t n : ℕ} (hp : 1 ≤ p) (ht : t ≤ n) (hq : q ≤ s+1) (w : ℕ) :
+    hitOdds p s q n ≤ 4*hitOdds p s w t :=
+  odds_four hp ht hq w
+
+example {A B C D : ℝ} (ha : 0 ≤ A) (hb : 0 ≤ B) (hc : 0 ≤ C) (hd : 0 ≤ D)
+    (he : A*D ≤ 4*B*C) : 3*(A*D-B*C) ≤ (A+B)*(C+D) :=
+  share_third ha hb hc hd he
