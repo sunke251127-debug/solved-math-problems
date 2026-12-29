@@ -1585,3 +1585,9 @@ example (p k s r w i j n a : ℕ) (F : PairFrame p k s r w i j)
     (hp : 6 ≤ p) (hl : (raisedRaw p s n r i a).reverse (raisedRaw p s n w j a)) :
     ScoreSlice.Pays k i j (1/3) 0 (raisedRaw p s n r i a) (raisedRaw p s n w j a) :=
   F.six_reverse_all hp hl
+
+example (p k s r w i j n a : ℕ) (F : PairFrame p k s r w i j)
+    (hp : 6 ≤ p) (hl : (rawSlice p s n r i a).forward (rawSlice p s n w j a))
+    (hn : n < sliceStart p s r i a) :
+    ScoreSlice.Pays k i j (1/3) 0 (rawSlice p s n r i a) (rawSlice p s n w j a) :=
+  F.pivot_edge hp hl hn

@@ -1777,6 +1777,8 @@ $$
 
 当 $2i=r+1$ 时，中间项为零。迭代五次前缀不等式，边界只需对 $x\ge0$ 证明 [$18x(px+1)\le p((1+x)^5-1)$](Patterns/AxisFlowPivotFifth.lean)，这在 $p\ge5$ 时成立。合并两种情形，$p\ge6$ 的[反向比较](Patterns/AxisFlowPivotFifthEdge.lean)全部成立。
 
+在中间项首次为正之前，只有紧挨着的两个长度可能贡献正向边界项。当 $p\ge6$ 时，相应的[二项式系数](Patterns/AxisFlowPivotIncrement.lean)至少按 $(p-2)^2$ 的速度增长。因此在 $p=6$ 展开即可得到这段范围内斜率为 $1/3$ 的[两条边界比较](Patterns/AxisFlowPivotEarly.lean)。中间项为正的正向比较还需另证。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

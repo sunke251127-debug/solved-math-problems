@@ -1777,6 +1777,8 @@ One part of this reduction also holds at smaller widths. In the reverse comparis
 
 When $2i=r+1$, there is no positive middle term. Iterating the prefix inequality five times reduces this boundary to [$18x(px+1)\le p((1+x)^5-1)$](Patterns/AxisFlowPivotFifth.lean) for $x\ge0$. It holds for $p\ge5$. Together the two arguments [cover all reverse comparisons](Patterns/AxisFlowPivotFifthEdge.lean) for $p\ge6$.
 
+Only the two lengths immediately before the middle term becomes positive can yield a forward boundary term. For $p\ge6$ the [binomial factors](Patterns/AxisFlowPivotIncrement.lean) grow at least as fast as $(p-2)^2$. Expanding at $p=6$ therefore gives [both boundary comparisons](Patterns/AxisFlowPivotEarly.lean) throughout this range at slope $1/3$. The forward comparison with positive middle term still requires a bound.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

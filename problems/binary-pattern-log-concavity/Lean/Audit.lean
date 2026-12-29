@@ -11068,3 +11068,9 @@ import Patterns
 #print axioms Patterns.Weighted.AxisFlow.PairFrame.fifth_value
 #print axioms Patterns.Weighted.AxisFlow.PairFrame.fifth_edge
 #print axioms Patterns.Weighted.AxisFlow.PairFrame.six_reverse_all
+#print axioms Patterns.Weighted.AxisFlow.pivot_increment
+#print axioms Patterns.Weighted.AxisFlow.pivot_edge_six
+#print axioms Patterns.Weighted.AxisFlow.pivot_edge_count
+#print axioms Patterns.Weighted.AxisFlow.pivot_edge_boxes
+#print axioms Patterns.Weighted.AxisFlow.pivot_left
+#print axioms Patterns.Weighted.AxisFlow.PairFrame.pivot_edge
