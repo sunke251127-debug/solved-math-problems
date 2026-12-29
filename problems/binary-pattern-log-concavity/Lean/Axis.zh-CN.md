@@ -1842,6 +1842,15 @@ $$
 
 当 $p=5$、$k\ge4$ 时，取一对允许的行，命中次数满足 $i>j$、$2i\le r$。令 $q=r-2i$、$d=i-j$。在反向项起作用时，[反向乘积](Patterns/AxisFlowPivotSingleShift.lean)与中心乘积的比值至多为 $(q+1+2d)/(q+1)$。由此得到斜率为 $(k+2)/(3(k+2-j))$ 的[系数估计](Patterns/AxisFlowPivotSingleBudget.lean)。这一步覆盖系数对的反向比较。
 
+取非负命中序列 $f$，其超对数凹阶数为 $r\le k+1$，且超过 $r$ 的系数为零。记 $f_{-1}=0$。当 $i>j$ 且 $j\le r$ 时，[保留槽数的比较式](Patterns/AxisFlowPivotSlotPrice.lean)为
+
+$$
+\frac{k+2}{3(k+2-j)}\frac{(i-j)^2}i f_{i-1}f_j
+\le \frac{i-j}3(f_{i-1}f_j-f_{j-1}f_i).
+$$
+
+只需考虑 $j\le r$ 的项。当 $p=5$ 时，[两侧边界](Patterns/AxisFlowPivotShortEdge.lean)的斜率都可取常数 $1/3$。正向边界从剩余长度一出发，先算出[精确初始比率](Patterns/AxisFlowPivotShortGate.lean)，再迭代位移。正向内部比较仍待解决。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

@@ -11188,3 +11188,15 @@ import Patterns
 #print axioms Patterns.Weighted.AxisFlow.five_slots
 #print axioms Patterns.Weighted.AxisFlow.five_reverse_budget
 #print axioms Patterns.Weighted.AxisFlow.PairFrame.five_reverse
+#print axioms Patterns.Weighted.AxisFlow.HitULC.enlarge
+#print axioms Patterns.Weighted.AxisFlow.HitULC.slot_price
+#print axioms Patterns.Weighted.AxisFlow.hit_slot_nn
+#print axioms Patterns.Weighted.AxisFlow.first_five_rate
+#print axioms Patterns.Weighted.AxisFlow.short_five_rate
+#print axioms Patterns.Weighted.AxisFlow.short_five_step
+#print axioms Patterns.Weighted.AxisFlow.short_five_count
+#print axioms Patterns.Weighted.AxisFlow.short_five_boxes
+#print axioms Patterns.Weighted.AxisFlow.short_five_left
+#print axioms Patterns.Weighted.AxisFlow.PairFrame.short_five_right
+#print axioms Patterns.Weighted.AxisFlow.PairFrame.short_five_edge
+#print axioms Patterns.Weighted.AxisFlow.PairFrame.five_ends

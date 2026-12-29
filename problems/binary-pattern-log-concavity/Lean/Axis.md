@@ -1842,6 +1842,15 @@ It is required at every positive center with these parameters. Neither the score
 
 For $p=5$, $k\ge4$, take a pair of admissible rows with hit counts $i>j$, $2i\le r$. Write $q=r-2i$ and $d=i-j$. The [reverse product](Patterns/AxisFlowPivotSingleShift.lean) divided by the central product is at most $(q+1+2d)/(q+1)$ whenever the reverse term is active. The resulting [allowance](Patterns/AxisFlowPivotSingleBudget.lean) has slope $(k+2)/(3(k+2-j))$. This is one direction of the comparison for a pair of coefficients.
 
+For a nonnegative hit sequence $f$ that is ultra log-concave of order $r\le k+1$ and vanishes above $r$, write $f_{-1}=0$. The [finite slot comparison](Patterns/AxisFlowPivotSlotPrice.lean) for $i>j$ with $j\le r$ is
+
+$$
+\frac{k+2}{3(k+2-j)}\frac{(i-j)^2}i f_{i-1}f_j
+\le \frac{i-j}3(f_{i-1}f_j-f_{j-1}f_i).
+$$
+
+Only indices $j\le r$ contribute. For $p=5$ both [endpoint cases](Patterns/AxisFlowPivotShortEdge.lean) use the constant slope $1/3$. The early forward case starts at residual length one and uses the [exact initial rate](Patterns/AxisFlowPivotShortGate.lean) before iterating the displacement. The interior forward comparison is still open.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

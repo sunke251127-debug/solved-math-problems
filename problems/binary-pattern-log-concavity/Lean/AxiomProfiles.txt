@@ -11179,3 +11179,15 @@ standard Patterns.Weighted.AxisFlow.five_slots_poly
 standard Patterns.Weighted.AxisFlow.five_slots
 standard Patterns.Weighted.AxisFlow.five_reverse_budget
 standard Patterns.Weighted.AxisFlow.PairFrame.five_reverse
+standard Patterns.Weighted.AxisFlow.HitULC.enlarge
+standard Patterns.Weighted.AxisFlow.HitULC.slot_price
+standard Patterns.Weighted.AxisFlow.hit_slot_nn
+standard Patterns.Weighted.AxisFlow.first_five_rate
+standard Patterns.Weighted.AxisFlow.short_five_rate
+standard Patterns.Weighted.AxisFlow.short_five_step
+standard Patterns.Weighted.AxisFlow.short_five_count
+standard Patterns.Weighted.AxisFlow.short_five_boxes
+standard Patterns.Weighted.AxisFlow.short_five_left
+standard Patterns.Weighted.AxisFlow.PairFrame.short_five_right
+standard Patterns.Weighted.AxisFlow.PairFrame.short_five_edge
+standard Patterns.Weighted.AxisFlow.PairFrame.five_ends

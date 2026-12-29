@@ -1647,3 +1647,15 @@ example {k s r w i j n a : ℕ} (F : PairFrame 5 k s r w i j) (hr : 2*i ≤ r)
     (hl : (raisedRaw 5 s n r i a).reverse (raisedRaw 5 s n w j a)) :
     ScoreSlice.Pays k i j (slotSlope k j) 0 (raisedRaw 5 s n r i a) (raisedRaw 5 s n w j a) :=
   F.five_reverse hr hl
+
+example {r k i j : ℕ} {f : ℕ → ℝ} (hf : HitULC r f) (hr : r ≤ k+1)
+    (hn : ∀ i, 0 ≤ f i) (ht : ∀ i, r < i → f i=0) (hi : j < i) :
+    slotSlope k j*(((i:ℝ)-j)^2/i*(prior f i*f j)) ≤
+      (1/3)*hitCross (prior f) f i j :=
+  hf.slot_price hr hn ht hi
+
+example {k s r w i j n a : ℕ} (F : PairFrame 5 k s r w i j)
+    (hl : (rawSlice 5 s n r i a).forward (rawSlice 5 s n w j a))
+    (hn : n < sliceStart 5 s r i a) :
+    ScoreSlice.Pays k i j (1/3) 0 (rawSlice 5 s n r i a) (rawSlice 5 s n w j a) :=
+  F.short_five_edge hl hn
