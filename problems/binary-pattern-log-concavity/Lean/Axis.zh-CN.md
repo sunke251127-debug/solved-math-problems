@@ -1390,6 +1390,8 @@ $$\frac9{2000}Y^4\le X(X+1)(X+2)(X+3)H(t),\qquad Y\ge456.$$
 
 当 $1\le X\le4$ 时，右侧的四个长度因子的乘积至多为 $57X^2$。当 $X\ge5$ 时乘积至多为 $45X^4/16$，利用 $200X^2-Y^2/25$ 的平方可得 $16Y^2\le X^2(H(t)+40000)$。两种情形均有[间隙界](Patterns/AxisFlowTransportMiddle.lean) $G\ge-(z+10000)$。
 
+**首个截断。** 对 $P=K=1$，[大宽度分支](Patterns/AxisFlowTransportFirstLarge.lean)在 $p\ge15$、$k\ge16$ 时覆盖全部非负权重，且比较严格。若有失败点则必须 $8(p-3)z>p(p-1)$，故 $z>35/16$。此时 $-200z/(p-1)^2$ 已严格大于 $(2-4z)/3$。对 $p\ge7$、$k\ge75$，中等宽度估计在 $z>30002$ 时给出严格比较。[剩余判据](Patterns/AxisFlowTransportFirstWindow.lean)保留了原来的支撑和长串条件。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

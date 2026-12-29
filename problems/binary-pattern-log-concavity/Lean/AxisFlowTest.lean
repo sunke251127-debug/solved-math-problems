@@ -1142,3 +1142,11 @@ example {p k s : ℕ} (hp : 7 ≤ p) (hs : k ≤ s) (hk : 75 ≤ k) :
 
 example (hp : 7 ≤ c.p) (hk : 75 ≤ c.k) (hz : 0 ≤ z) (hi : 0 < c.row z c.k) :
     -(z+10000) ≤ c.gap z := middle_pair_gap hp hk hz hi
+
+example (hp : 15 ≤ c.p) (hk : 16 ≤ c.k) (hz : 0 ≤ z) (hi : 0 < c.row z c.k) :
+    reference 1 1 z < c.gap z :=
+  first_large_strict hp hk hz hi
+
+example (hz : 0 ≤ z) :
+    z ∈ valid 1 1 ↔ ∀ d : Center, FirstCheck d z → reference 1 1 z ≤ d.gap z :=
+  first_check_iff hz

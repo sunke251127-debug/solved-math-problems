@@ -10045,3 +10045,7 @@ import Patterns
 #print axioms Patterns.Weighted.AxisFlow.sixth_forward
 #print axioms Patterns.Weighted.AxisFlow.middle_off_hits
 #print axioms Patterns.Weighted.AxisFlow.middle_pair_gap
+#print axioms Patterns.Weighted.AxisFlow.large_past
+#print axioms Patterns.Weighted.AxisFlow.first_large_strict
+#print axioms Patterns.Weighted.AxisFlow.first_middle_strict
+#print axioms Patterns.Weighted.AxisFlow.first_check_iff

@@ -1390,6 +1390,8 @@ $$\frac9{2000}Y^4\le X(X+1)(X+2)(X+3)H(t),\qquad Y\ge456.$$
 
 For $1\le X\le4$ the product is at most $57X^2$. For $X\ge5$ it is at most $45X^4/16$, so the square of $200X^2-Y^2/25$ yields $16Y^2\le X^2(H(t)+40000)$. In both cases the [gap bound](Patterns/AxisFlowTransportMiddle.lean) is $G\ge-(z+10000)$.
 
+**First cutoff.** With $P=K=1$, the [wide case](Patterns/AxisFlowTransportFirstLarge.lean) is strict at every nonnegative weight when $p\ge15$, $k\ge16$. A failure would require $8(p-3)z>p(p-1)$, whence $z>35/16$. At such weights $-200z/(p-1)^2$ already exceeds $(2-4z)/3$. For $p\ge7$, $k\ge75$ the intermediate estimate gives strictness at $z>30002$. The [remaining tests](Patterns/AxisFlowTransportFirstWindow.lean) retain the earlier support and long-word conditions.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

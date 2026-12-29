@@ -10036,3 +10036,7 @@ standard Patterns.Weighted.AxisFlow.sixth_cost
 standard Patterns.Weighted.AxisFlow.sixth_forward
 standard Patterns.Weighted.AxisFlow.middle_off_hits
 standard Patterns.Weighted.AxisFlow.middle_pair_gap
+standard Patterns.Weighted.AxisFlow.large_past
+standard Patterns.Weighted.AxisFlow.first_large_strict
+standard Patterns.Weighted.AxisFlow.first_middle_strict
+standard Patterns.Weighted.AxisFlow.first_check_iff
