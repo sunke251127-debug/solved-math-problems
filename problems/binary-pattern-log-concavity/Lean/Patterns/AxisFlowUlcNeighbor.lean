@@ -28,7 +28,7 @@ theorem line_local (hp : 2 ≤ p) (hb : b ≤ 1) (hs : 3 ≤ s) (hr : r ≤ s+1)
     omega
   have hl : n=s+r+(p-2)*(i-1)+(p-2+(p-2+t)) := by
     have he : (p-2)*(i-1)+(p-2)=(p-2)*i := by
-      rw [← Nat.mul_succ,Nat.sub_add_cancel hi]
+      rw [← Nat.mul_succ,show (i-1).succ=i by omega]
     omega
   rw [hit_line_count hp hb (by omega : 2*(i-1) ≤ r) hl,
     hit_line_count hp hb (by omega : 2*i ≤ r) hm,hit_line_count hp hb hu ht,

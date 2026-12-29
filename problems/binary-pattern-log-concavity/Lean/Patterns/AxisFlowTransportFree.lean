@@ -38,7 +38,7 @@ theorem boxes_replace_one (hp : 1 ≤ p) (s q : ℕ) :
 theorem boxes_replace (hp : 1 ≤ p) (s q d : ℕ) :
     Precedes (boxes p s (q+d)) (boxes p (s+d) q) := by
   induction d generalizing s with
-  | zero => intro i j _; rw [mul_comm]
+  | zero => intro i j _; simp [mul_comm]
   | succ d ih =>
     rw [show s+d.succ=s+1+d by omega]
     exact precedes_through (boxes_replace_one hp s (q+d)) (ih (s+1))

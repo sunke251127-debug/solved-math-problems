@@ -18,14 +18,14 @@ variable {p k s n a b i j q w u v t d r m l e h M N : ℕ} {c : Center}
 local infixr:67 " ⊛ " => convolve
 
 theorem shift_cost_mul (k q : ℕ) :
-    ((q:ℝ)+1)*(q+2)*((k:ℝ)+1)^2*shiftCost k q =
+    ((q:ℝ)+1)*(q+2)*((k:ℝ)+1)^2*shiftPairCost k q =
       4*((k:ℝ)+1)^2+5*((q:ℝ)+2)*(k+1) := by
-  unfold shiftCost
+  unfold shiftPairCost
   field_simp <;> ring
 
 theorem shift_budget (hp : 5 ≤ p) (hk : 4 ≤ k) (hs : k ≤ s) (ha : 0 ≤ A) (hb : 0 ≤ B)
     (he : 15 ≤ A*(p:ℝ)^2) (hm : k+1+q ≤ 2*(m+1)) (t : ℕ) :
-    ScoreBudget p k s q m t A B (shiftCost k q) := by
+    ScoreBudget p k s q m t A B (shiftPairCost k q) := by
   have hh : 12 ≤ A*prevRate p s q t := by
     linarith only [he,mul_le_mul_of_nonneg_left (shift_previous hp (hk.trans hs) q t) ha]
   have hl : (k:ℝ)+1+q ≤ 2*((m:ℝ)+1) := by exact_mod_cast hm

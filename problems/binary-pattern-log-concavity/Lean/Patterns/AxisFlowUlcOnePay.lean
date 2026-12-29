@@ -26,7 +26,8 @@ def onePay (b s q m t : ℕ) : ℝ :=
 
 theorem one_free_eval (s t : ℕ) :
     oneFree s t = ((s+t).choose t:ℝ) := by
-  rw [oneFree,boxes,Nat.choose_symm_add]
+  change ((s+t).choose s:ℝ) = _
+  rw [Nat.choose_symm_add]
 
 theorem one_free_prior (s t : ℕ) : prior (oneFree s) t = oneFree s t * oneFrac s t := by
   cases t with

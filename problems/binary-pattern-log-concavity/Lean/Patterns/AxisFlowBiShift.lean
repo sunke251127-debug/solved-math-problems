@@ -26,7 +26,7 @@ theorem stable_joint : Stable joint := by
   apply Balanced.stable
   constructor
   · intro i j
-    rw [entry_joint,entry_joint,and_comm]
+    simp only [entry_joint,and_comm]
   · intro i j
     rw [entry_joint]
     split <;> norm_num
@@ -45,7 +45,7 @@ theorem entry_delta (r i j : ℕ) :
 theorem good_delta (r : ℕ) : Good (delta r) := by
   constructor
   · intro i j
-    rw [entry_delta,entry_delta,and_comm (j=0),and_comm (j=r)]
+    simp only [entry_delta,and_comm]
     ring
   intro i j hij
   rw [entry_delta,if_neg (show ¬(i=r ∧ j=0) by omega),sub_zero]

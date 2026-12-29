@@ -25,7 +25,7 @@ theorem wedge_moment (d : ℕ) :
     | zero => simp [Nat.choose_eq_zero_of_lt (by decide : 4 < 5)]
     | succ b ih =>
       rw [sum_range_succ _ (b+1),ih,show b+1+4=b+4+1 by omega,
-        Nat.choose_succ_succ' (b+4) 4,Nat.cast_add,show b+1+3=b+4 by omega,
+        Nat.choose_succ_succ' (b+4) 4,Nat.cast_add ((b+4).choose 4),show b+1+3=b+4 by omega,
         hit_choose_step (b+4) 3]
       push_cast
       ring

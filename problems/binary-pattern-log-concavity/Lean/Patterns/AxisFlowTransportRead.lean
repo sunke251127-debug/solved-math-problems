@@ -43,7 +43,7 @@ theorem raw_prev_at (hp : 2 ≤ p) (hi : 1 ≤ i) (hr : 2*i ≤ r+1)
     (rawSlice p s n r i a).prev =
       ((r-i+1).choose (i-1):ℝ)*boxes p s (r+2-2*i) t := by
   unfold sliceStart at hn
-  have hi' : (p-2)*(i-1)+(p-2)=(p-2)*i := by rw [← Nat.mul_succ,Nat.sub_add_cancel hi]
+  have hi' : (p-2)*(i-1)+(p-2)=(p-2)*i := by rw [← Nat.mul_succ,show (i-1).succ=i by omega]
   have he := hit_core_count (n:=n) (t:=t) (b:=a) (s:=s) hp
     (by omega : 2*(i-1) ≤ r) (by omega)
   rw [show r-(i-1)=r-i+1 by omega,show r-2*(i-1)=r+2-2*i by omega] at he

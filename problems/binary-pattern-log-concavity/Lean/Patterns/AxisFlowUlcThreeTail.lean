@@ -27,7 +27,7 @@ theorem three_ratio (ht : 2 ≤ t) : threePile t ≤ 3*prior threePile t := by
     rw [prior]
     unfold threePile
     apply le_of_mul_le_mul_left _ (show 0 < (t:ℝ)+1 by positivity)
-    linarith only [he,mul_le_mul_of_nonneg_right hh (boxes_nn 1 3 0 t)]
+    linarith only [he,boxes_nn 1 3 0 t,mul_le_mul_of_nonneg_right hh (boxes_nn 1 3 0 t)]
 
 theorem three_long (ht : 2 ≤ t) (d : ℕ) :
     (hitSquare d ⊛ hitSquare d ⊛ threePile) (d+(d+t)) * threePile t ≤

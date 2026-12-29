@@ -20,8 +20,7 @@ theorem reverse_cost_mul (k q : ℕ) :
     ((q:ℝ)+1)*(q+2)*((k:ℝ)+1)^2*reverseCost k q =
       9*((k:ℝ)+1)^2+75*((q:ℝ)+2)*(k+1) := by
   unfold reverseCost
-  field_simp
-  ring
+  field_simp <;> ring
 
 theorem reverse_rate_floor (hp : 5 ≤ p) (hs : 16 ≤ s) (ha : 0 ≤ A)
     (hm : k+1 ≤ 2*(m+1)) (q t : ℕ) :

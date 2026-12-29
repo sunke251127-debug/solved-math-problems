@@ -1,4 +1,5 @@
 import Patterns.AxisFlowTripleRow
+import Patterns.AxisFlowEdgeGap
 
 /-!
 # Strict comparison at width three near the support

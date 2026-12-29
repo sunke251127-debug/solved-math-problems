@@ -51,7 +51,7 @@ theorem raw_prev (hp : 2 ≤ p) (hi : 1 ≤ i) :
       2*i ≤ r+2 ∧ sliceStart p s r i a ≤ n+(p-2) := by
   simp only [rawSlice,raw_positive hp]
   unfold sliceStart
-  have he : (p-2)*(i-1)+(p-2)=(p-2)*i := by rw [← Nat.mul_succ,Nat.sub_add_cancel hi]
+  have he : (p-2)*(i-1)+(p-2)=(p-2)*i := by rw [← Nat.mul_succ,show (i-1).succ=i by omega]
   omega
 
 end Patterns.Weighted.AxisFlow

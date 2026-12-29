@@ -21,7 +21,7 @@ theorem PairFrame.shift_cost (F : PairFrame p k s r w i j) (hr : 2*i ≤ r) :
     let X := ((r-2*i:ℕ):ℝ)+1
     let Y := (shiftTop (r-2*i) (w-2*j):ℝ)
     (upperFactor X Y (4*((k:ℝ)+1))-1)^2 ≤
-      ((i:ℝ)-j)^2*shiftCost k (r-2*i)*upperFactor X Y (4*((k:ℝ)+1)) := by
+      ((i:ℝ)-j)^2*shiftPairCost k (r-2*i)*upperFactor X Y (4*((k:ℝ)+1)) := by
   intro X Y
   have hw := F.right_le
   have hu := F.near'
@@ -39,7 +39,7 @@ theorem PairFrame.shift_cost (F : PairFrame p k s r w i j) (hr : 2*i ≤ r) :
       unfold X Y
       exact_mod_cast (show shiftTop (r-2*i) (w-2*j)+2*j ≤ r-2*i+1+2*i by unfold shiftTop; omega)
     linarith only [h]
-  unfold shiftCost
+  unfold shiftPairCost
   rw [show ((r-2*i:ℕ):ℝ)+2=X+1 by unfold X; ring]
   exact shift_upper_cost hx hy (by positivity) he hd
 
@@ -49,7 +49,7 @@ theorem PairFrame.shift_excess (F : PairFrame p k s r w i j)
     (ht : n=sliceStart p s r i a+(t+2)) :
     let S := rawSlice p s n r i a
     let T := rawSlice p s n w j a
-    S.excess T ≤ (((i:ℝ)-j)^2*shiftCost k (r-2*i))*(S.mid*T.mid) := by
+    S.excess T ≤ (((i:ℝ)-j)^2*shiftPairCost k (r-2*i))*(S.mid*T.mid) := by
   obtain ⟨hS,hT⟩ := F.raw a n
   have hd := (F.distance a).1
   obtain ⟨v,hv⟩ := Nat.exists_eq_add_of_le (show sliceStart p s w j a ≤ n by omega)

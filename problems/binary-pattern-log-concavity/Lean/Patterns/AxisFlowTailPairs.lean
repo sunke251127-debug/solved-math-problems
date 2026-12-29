@@ -1,4 +1,5 @@
 import Patterns.AxisFlowLooseFourAll
+import Patterns.AxisFlowShortSlots
 
 /-!
 # Quadratic decay of the pair penalty

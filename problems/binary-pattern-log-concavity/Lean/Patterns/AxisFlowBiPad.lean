@@ -46,7 +46,7 @@ structure Balanced (S : Series) : Prop where
 
 theorem Balanced.back_swap (hs : Balanced S) (i j a b : ℕ) :
     back S j i a b = back S i j b a := by
-  rw [back,back,and_comm]
+  simp only [back,and_comm]
   split
   · exact hs.symm _ _
   rfl

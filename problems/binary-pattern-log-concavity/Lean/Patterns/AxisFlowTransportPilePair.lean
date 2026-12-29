@@ -32,7 +32,7 @@ theorem lag_pile_step (f : Coeffs) (s t e : ℕ) :
 theorem HitBase.pile_pair (hf : HitBase f) (s t e : ℕ) :
     2*hitPile f (s+2) t ≤ hitPile f (s+2) (t+e)+hitLag e (hitPile f (s+2)) t := by
   induction e with
-  | zero => rw [lag_zero,Nat.add_zero,two_mul]
+  | zero => simp only [lag_zero,Nat.add_zero,two_mul,le_refl]
   | succ e ih =>
     have hh := lag_pile_step f (s+1) t e
     have he := pile_prior f (s+1) (t+e+1)

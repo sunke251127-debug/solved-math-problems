@@ -27,7 +27,7 @@ theorem expand_two (A B F : Series) :
 set_option maxHeartbeats 1200000 in
 theorem cross_poly : crossNum =
     (jump+cubic+restZero)*denom^2+restOne*denom+restTwo := by
-  rw [restOne,add_mul,mul_assoc (3*joint^2) tailThree,tailThree_num]
+  rw [restOne,add_mul _ (3*joint^2*tailThree) denom,mul_assoc (3*joint^2) tailThree,tailThree_num]
   simp only [crossNum,gatePoly,jump,cubic,restZero,restTwo,layer_two,layer_three,
     layer_four,denom,together,joint]
   ring

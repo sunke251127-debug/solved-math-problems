@@ -33,6 +33,7 @@ theorem hit_save_spec (hs : 4 ≤ s) :
   refine ⟨?_,by positivity,?_⟩
   · rw [← mul_div_assoc,lt_div_iff₀ hn]
     linarith
+  rw [div_mul_eq_mul_div,div_eq_iff hk.ne']
   field_simp
   <;> ring
 

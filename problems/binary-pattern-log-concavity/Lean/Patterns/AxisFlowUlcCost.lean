@@ -34,6 +34,7 @@ theorem cost_two (hn : 3 ≤ n) : hitCost 2 n 3 := by
   ring_nf
   positivity
 
+set_option maxHeartbeats 900000 in
 theorem marked_cost (hq : 2 ≤ q) (hm : q+1 ≤ n) (hs : q+1 ≤ s) :
     hitCost q n ((1+markExtra q n/3)*shiftCost s) := by
   by_cases h : q = 2
@@ -53,8 +54,12 @@ theorem marked_cost (hq : 2 ≤ q) (hm : q+1 ≤ n) (hs : q+1 ≤ s) :
   have hd : (0:ℝ) < s-2 := by linarith
   have hw : 0 < 149*(s:ℝ)-224 := by linarith
   rw [shiftCost,if_neg (by omega : s ≠ 3)]
+  have join (x y z : ℝ) (hy : 0 < y) (hz : 0 < z) :
+      1+x/y/z = (y*z+x)/(y*z) := by
+    field_simp <;> ring
   unfold hitCost markExtra sharpCost hitSlope
-  field_simp
+  rw [join _ ((q:ℝ)*(n+1)) 3 (by positivity) (by norm_num),join _ _ _ hw hd,
+    div_mul_div_comm,← mul_div_assoc,div_le_iff₀ (by positivity)]
   obtain ⟨a,ha⟩ := Nat.exists_eq_add_of_le hm
   obtain ⟨b,hb⟩ := Nat.exists_eq_add_of_le hs
   obtain ⟨c,hc⟩ := Nat.exists_eq_add_of_le hq'

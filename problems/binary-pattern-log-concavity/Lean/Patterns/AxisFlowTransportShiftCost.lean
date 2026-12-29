@@ -41,7 +41,7 @@ theorem shift_upper_cost (hx : 0 < X) (hy : X+1 ≤ Y) (hl : 0 < L)
     (sq_nonneg (1+(X+Y)/(4*L)))
   exact he.trans (le_of_eq (by ring))
 
-def shiftCost (k q : ℕ) : ℝ :=
+def shiftPairCost (k q : ℕ) : ℝ :=
   (4+5*((q:ℝ)+2)/(k+1:ℝ))/(((q:ℝ)+1)*(q+2))
 
 end Patterns.Weighted.AxisFlow

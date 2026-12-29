@@ -27,7 +27,7 @@ theorem HitBase.pile_pair_lower (hf : HitBase f) (hi : i ≤ d) (s t : ℕ) :
   have hl : hitLag i Y (d+t) = Y (t+(d-i)) := by
     rw [hitLag,if_pos (by omega : i ≤ d+t),show d+t-i=t+(d-i) by omega]
   have hr : hitLag (2*d-i) Y (d+t) = hitLag (d-i) Y t := by
-    rw [hitLag,hitLag,show 2*d-i ≤ d+t ↔ d-i ≤ t by omega,show d+t-(2*d-i)=t-(d-i) by omega]
+    simp only [hitLag,show 2*d-i ≤ d+t ↔ d-i ≤ t by omega,show d+t-(2*d-i)=t-(d-i) by omega]
   rw [hl,hr,wedge_reflect_lower hi,← mul_add,← mul_add,← two_mul]
   exact mul_le_mul_of_nonneg_left (hf.pile_pair s t (d-i)) (wedge_nn _ _)
 

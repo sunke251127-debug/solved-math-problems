@@ -50,8 +50,9 @@ theorem PairFrame.shift_scale (F : PairFrame p k s r w i j) (hr : 2*i ≤ r) :
     have hq : r-i+1 ≤ shiftTop (r-2*i) (w-2*j)+j := by unfold shiftTop; omega
     have hm := Nat.mul_le_mul_right (w-2*j) hq
     have he := Nat.mul_le_mul_left j hy
-    rw [show w-j=w-2*j+j by omega,Nat.add_mul]
-    rw [Nat.add_mul,Nat.mul_comm (shiftTop _ _) (w-2*j)] at hm
-    omega)
+    apply hm.trans
+    rw [show w-j=w-2*j+j by omega,Nat.add_mul,Nat.add_mul (w-2*j) j,
+      Nat.mul_comm (shiftTop _ _) (w-2*j)]
+    exact Nat.add_le_add le_rfl he)
 
 end Patterns.Weighted.AxisFlow

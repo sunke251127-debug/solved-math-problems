@@ -28,7 +28,7 @@ theorem box_tail_prefix (p s q t : ℕ) :
   | succ n =>
     rw [prior,boxes_sum,prefix_eval,prefix_eval,prefix_eval]
     rw [show t+n.succ+1=t+1+(n+1) by omega,sum_range_add]
-    simp only [reservoir,mul_one]
+    simp only [reservoir,mul_one,boxTail]
 
 theorem tail_expand (p s q t l : ℕ) :
     hitPile (boxTail p (s+1) q t) l =

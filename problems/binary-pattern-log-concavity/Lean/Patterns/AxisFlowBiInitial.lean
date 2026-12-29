@@ -25,12 +25,11 @@ theorem initial_one (v : Model Z) : tiles v 4 0 1=Avoid.edge 4 v.boundary := by
   rw [tiles,identity_right]
 
 theorem initial_two (v : Model Z) : tiles v 4 0 2 =
-    step 4 ⊛ tiles v 4 0 1+v.z • (domino 4 ⊛ tiles v 4 0 0) := by rw [tiles]
+    step 4 ⊛ tiles v 4 0 1+v.z • (domino 4 ⊛ tiles v 4 0 0) := by rfl
 
 theorem good_zero (v : Model Z) : Good (scoreMinor v 0) := by
   rw [scoreMinor,initial_zero,initial_one]
-  exact good_minor ((show Smooth (parts unitPart 0) from Or.inl rfl).extend
-    (edge_kernel _ v.hb).nn)
+  exact good_minor (point_before (edge_kernel 4 v.hb).nn)
 
 theorem score_one (v : Model Z) : scoreMinor v 1 =
     alpha*diagonal (Avoid.edge 4 v.boundary)+

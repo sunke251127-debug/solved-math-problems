@@ -51,8 +51,8 @@ theorem entry_shift_pow (a b m i j : ℕ) :
   by_cases ha : a ≤ i
   · rw [if_pos ha]
     by_cases hb : b ≤ j
-    · rw [if_pos hb,show (i-a+(j-b)=2*m)=(i+j=a+b+2*m) from propext (by omega)]
-      simp only [stride,Nat.zero_le,Nat.sub_zero,ha]
+    · simp only [if_pos hb,show i-a+(j-b)=2*m ↔ i+j=a+b+2*m by omega,
+        stride,Nat.zero_le,Nat.sub_zero,ha,true_and]
     rw [if_neg hb]
     split
     · exact (stride_out (by omega)).symm

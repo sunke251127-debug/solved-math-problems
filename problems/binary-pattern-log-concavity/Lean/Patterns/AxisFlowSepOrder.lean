@@ -29,7 +29,7 @@ theorem apart_of_regular (he : RegularPairs p m.z) : ApartRows m p :=
   fun c i => apart_of_order (tile_order he c i)
 
 theorem Apart.step_peak (hh : Apart F G) (p n : ℕ) :
-    F n*(step p ⊛ G) n ≤ (step p ⊛ F) n*G n := by
+    F n*(Avoid.step p ⊛ G) n ≤ (Avoid.step p ⊛ F) n*G n := by
   simp only [convolve,mul_sum,sum_mul]
   apply sum_le_sum
   intro i hi
@@ -38,9 +38,9 @@ theorem Apart.step_peak (hh : Apart F G) (p n : ℕ) :
   · subst i
     simp only [(step_kernel p).zero,zero_mul,mul_zero,le_refl]
   · subst i
-    have hx : step p 1 = 0 := by simpa using step_value p 0
+    have hx : Avoid.step p 1 = 0 := by simpa using step_value p 0
     simp [hx]
-  rw [mul_left_comm,mul_assoc (step p i)]
+  rw [mul_left_comm,mul_assoc (Avoid.step p i)]
   exact mul_le_mul_of_nonneg_left (hh (n-i) n (by omega)) ((step_kernel p).nn i)
 
 end Patterns.Weighted.AxisFlow

@@ -22,15 +22,15 @@ local infixr:67 " ⊛ " => convolve
 def plainRow (z : ℝ) (i : ℕ) : Series := diagonal (unmarked 4 z i)
 
 theorem preserves_batch (hz : 0 ≤ z) {s : List ℝ} (hs : InRange s) :
-    Preserver (diagonal (batch 4 z s)) := by
+    Preserver (diagonal (Dimer.batch 4 z s)) := by
   induction s with
   | nil =>
-    rw [batch,diagonal_empty]
+    rw [Dimer.batch,diagonal_empty]
     exact Stable.one.preserves
   | cons a s ih =>
     have ha := (hs a (by simp)).1
     have ht : InRange s := fun b hb => hs b (List.mem_cons_of_mem _ hb)
-    rw [batch,diagonal_conv]
+    rw [Dimer.batch,diagonal_conv]
     exact (preserves_pair (mul_nonneg ha hz)).mul (ih ht)
 
 theorem preserves_plain (hz : 0 ≤ z) (j : ℕ) : Preserver (plainRow z j) := by
