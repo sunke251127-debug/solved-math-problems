@@ -30,7 +30,8 @@ theorem SaddlePoint.failed_model (h : SaddlePoint c z x) (hr : h.range)
     intro u hm
     have ht := h.model_slope hr hk .before (u:=u) (E:=1/2500) (by norm_num) (by norm_num) hm
     linarith only [hf,(abs_le.mp ht).1]
-  refine ⟨.after,by intro ho; cases ho,?_⟩
+  refine ⟨.after,⟨?_,?_⟩⟩
+  · simp [slopeSide]
   intro u hm
   have ht := h.model_slope hr hk .after (u:=u) (E:=1/100) (by norm_num) (by norm_num) hm
   linarith only [hf,(abs_le.mp ht).2]

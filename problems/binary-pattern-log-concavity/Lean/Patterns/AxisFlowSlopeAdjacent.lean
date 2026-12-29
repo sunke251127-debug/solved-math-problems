@@ -37,7 +37,7 @@ theorem SaddlePoint.adjacent_le (h : SaddlePoint c z x) (hr : h.range)
     rw [← mul_assoc,← sq,saddle_scale_sq]
     linarith only [ha,mul_le_mul_of_nonneg_right (h.shoulder_width hr hk ht) hu]
   apply (mul_le_mul_of_nonneg_left (focus_unit _ _) hs.le).trans
-  rw [abs_of_nonneg (mul_nonneg h.focus_speed.le hn),mul_add,h.drift_mul]
+  rw [abs_of_nonneg (mul_nonneg h.focus_speed.le hn),mul_add,← h.drift_mul]
   linarith only [hf,hu,mul_le_mul_of_nonneg_right (h.drift_le hr hk) hu]
 
 end Patterns.Weighted.AxisFlow

@@ -34,13 +34,15 @@ theorem SaddlePoint.slope_mode (h : SaddlePoint c z x) (hr : h.range)
   dsimp only
   cases m with
   | count =>
-    rw [WaveMode.level,WaveMode.step,WaveMode.normalizer,div_one,norm_zero,mul_zero]
+    rw [WaveMode.level,WaveMode.step,show WaveMode.count.normalizer c z x=1 by rfl,
+      div_one,norm_zero,mul_zero]
     exact ⟨hb.trans (le_mul_of_one_le_left (by positivity) hm),by positivity⟩
   | move =>
     rw [WaveMode.level,WaveMode.step,WaveMode.normalizer,norm_zero,mul_zero,norm_mul]
     exact ⟨mul_le_mul (h.move_size hn o) hb (norm_nonneg _) (by positivity),by positivity⟩
   | rate =>
-    rw [WaveMode.level,WaveMode.step,WaveMode.normalizer,div_one,norm_mul,← mul_assoc]
+    rw [WaveMode.level,WaveMode.step,show WaveMode.rate.normalizer c z x=1 by rfl,
+      div_one,norm_mul,← mul_assoc]
     exact ⟨(h.amplitude_bound hr ht hh o).trans (mul_le_mul_of_nonneg_right hl (by positivity)),
       mul_le_mul (h.line_size hr hk hn ht hh) hb (norm_nonneg _) hs.le⟩
 

@@ -28,8 +28,12 @@ theorem extended_loss (hj : 1000000000000000000 ≤ j)
   have hs := pow_le_pow_left₀ (by positivity) (remote_power hj) 2
   have hl : (j:ℝ)^4*loss j x ≤ 10 := by
     rw [loss,← mul_div_assoc,div_le_iff₀ (sq_pos_of_pos (pol_pos hx j))]
-    linarith only [mul_le_mul_of_nonneg_left h₂ (show 0 ≤ (j:ℝ)^4 by positivity),
-      mul_le_mul_of_nonneg_right hs (sq_nonneg (pol x j))]
+    apply (mul_le_mul_of_nonneg_left h₂ (show 0 ≤ (j:ℝ)^4 by positivity)).trans
+    calc
+      _ = 10^7*(((j:ℝ)^2*ratioRoot (10^16)^j)^2*pol x j^2) := by ring
+      _ ≤ 10^7*((1/1000:ℝ)^2*pol x j^2) :=
+        mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hs (sq_nonneg _)) (by norm_num)
+      _ = 10*pol x j^2 := by ring
   have ht : (1000:ℝ) ≤ j := by exact_mod_cast (show 1000 ≤ j by omega)
   have hb : 10000*((j:ℝ)+1)^2 ≤ (j:ℝ)^4 := by
     have hm : (0:ℝ) ≤ (j:ℝ)*(j-1000) := mul_nonneg (Nat.cast_nonneg _) (sub_nonneg.mpr ht)

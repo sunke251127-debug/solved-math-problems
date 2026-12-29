@@ -24,7 +24,7 @@ theorem central_move_norm (o : ArcSide) (hu : 0 ≤ u) :
 theorem SaddlePoint.model_bend (h : SaddlePoint c z x) (hr : h.range)
     (hk : 1000000000000000000 ≤ c.k) (o : ArcSide) (u : ℝ) :
     ‖(↑(slopeCurve o c z x*u^2):ℂ)‖ ≤ u^2/8 := by
-  rw [Complex.norm_real,Real.norm_eq_abs,abs_mul,abs_of_nonneg (sq_nonneg _)]
+  rw [Complex.norm_real,Real.norm_eq_abs,abs_mul,abs_of_nonneg (sq_nonneg u)]
   exact (mul_le_mul_of_nonneg_right (h.curve_le hr hk o) (sq_nonneg u)).trans_eq (by ring)
 
 theorem SaddlePoint.model_gain (h : SaddlePoint c z x) (hr : h.range)

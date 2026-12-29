@@ -26,7 +26,8 @@ theorem CentralNear.mixed (h : CentralNear Y Z X u v) :
   · rw [norm_div,norm_mul,Complex.norm_two]
     linarith only [mul_le_mul hs h.actual (norm_nonneg _) (by norm_num)]
   rw [← sub_div,norm_div,Complex.norm_two]
-  linarith only [central_product hs h.err hd h.ideal]
+  rw [div_le_iff₀ (by norm_num : (0:ℝ) < 2)]
+  exact (central_product hs h.err hd h.ideal).trans_eq (by ring)
 
 theorem CentralNear.square (h : CentralNear Y Z X u v) :
     ‖-Z^2/2‖ ≤ 2*u^2 ∧ ‖-Z^2/2- -X^2/2‖ ≤ 12*v*u^2 := by

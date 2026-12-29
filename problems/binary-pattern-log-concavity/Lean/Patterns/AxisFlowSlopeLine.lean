@@ -20,7 +20,7 @@ theorem SaddlePoint.standard_width (h : SaddlePoint c z x) (hr : h.range)
     waveSD c z x*t ≤ ((c.p:ℝ)*t)*saddleScale c := by
   rw [← h.unit_mul]
   linarith only [mul_le_mul_of_nonneg_right ((h.unit_width hr hk).2.trans (by norm_num :
-    (13:ℝ)/25 ≤ 1)) (mul_nonneg (mul_nonneg (Nat.cast_nonneg _) ht) (saddle_scale_pos c).le)]
+    (13:ℝ)/25 ≤ 1)) (mul_nonneg (mul_nonneg (Nat.cast_nonneg c.p) ht) (saddle_scale_pos c).le)]
 
 theorem SaddlePoint.line_fit (h : SaddlePoint c z x) (hr : h.range)
     (hk : 1000000000000000000 ≤ c.k) (hn : 0 ≤ t) (ht : (c.p:ℝ)*|t| ≤ 2)

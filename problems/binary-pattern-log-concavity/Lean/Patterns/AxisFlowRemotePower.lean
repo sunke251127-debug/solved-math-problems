@@ -50,6 +50,9 @@ theorem remote_power (hn : 1000000000000000000 ≤ n) :
   rw [le_div_iff₀ (by norm_num),← Real.log_le_log_iff (by positivity) one_pos,
     Real.log_mul (by positivity) (by norm_num),Real.log_mul (by positivity) (by positivity),
     Real.log_pow,Real.log_pow,Real.log_one,Nat.cast_ofNat]
-  linarith only [remote_log ht,mul_le_mul_of_nonneg_left hl hp.le,hs,ht]
+  apply (add_le_add (add_le_add (mul_le_mul_of_nonneg_left (remote_log ht)
+    (by norm_num : (0:ℝ) ≤ 2)) (mul_le_mul_of_nonneg_left hl hp.le)) hs).trans
+  norm_num at ht ⊢
+  linarith only [ht]
 
 end Patterns.Weighted.AxisFlow

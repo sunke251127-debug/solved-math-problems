@@ -28,7 +28,9 @@ theorem remote_loss (hj : 1000000000000000000 ≤ j) (ho : j%2=1)
   have he := (loss_strict j (by omega) hx hb).trans_le
     (trial_loss_le hr ho hu (by norm_num)
       (by norm_num : 4+1/((10:ℝ)^16*(10^16+1)) ≤ 5*(1-1/100)^2))
-  linarith only [hh,mul_lt_mul_of_pos_left he (by positivity : 0 < ((j:ℝ)+1)^2)]
+  apply (mul_lt_mul_of_pos_left he (by positivity : 0 < ((j:ℝ)+1)^2)).trans_le
+  rw [mul_left_comm _ (5:ℝ)]
+  exact (mul_le_mul_of_nonneg_left hh (by norm_num : (0:ℝ) ≤ 5)).trans (by norm_num)
 
 theorem remote_drop (hp : 1 ≤ P) (hk : 1000000000000000000 ≤ K) (hz : 0 < z)
     (hu : z/(P:ℝ)^2 ≤ 10^32) :

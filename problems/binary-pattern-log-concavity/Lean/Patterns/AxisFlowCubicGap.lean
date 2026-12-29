@@ -40,13 +40,12 @@ theorem cubic_gap_square (hd : D ≠ 0) (hs : B ≠ 0)
     (X/D*Y)^2 = (B/D)^2*(A/B*Y)^2+(1-(B/D)^2)*(Z*Y^2) := by
   simp only [mul_pow,div_pow,he]
   field_simp
-  ring
 
 theorem PhysicalPair.cubic_square (h : PhysicalPair p x z t U V)
     (hp : 0 < p) (hx : 0 < x) (hu : x < 1) (hz : 0 < z) :
     cubicGap p x z t U V ^ 2 =
       (↑(Density.share p x z^2):ℂ)*phaseShort p x t^2+
-      (↑(1-Density.share p x z^2):ℂ)*phaseUnit (2*saddleLoss p x*t) := by
+      (↑(1-Density.share p x z^2:ℝ):ℂ)*phaseUnit (2*saddleLoss p x*t) := by
   have he := cubic_gap_square (Complex.ofReal_ne_zero.mpr (Density.gap_pos hx hz).ne')
     (Complex.ofReal_ne_zero.mpr (Density.words_pos hp hx hu).ne') (h.discriminant hx hz)
     (phaseUnit (-(1+Density.mean p x)*t))
@@ -54,7 +53,7 @@ theorem PhysicalPair.cubic_square (h : PhysicalPair p x z t U V)
     show (p:ℝ)*t+2*(-(1+Density.mean p x)*t)=2*saddleLoss p x*t by
       unfold saddleLoss Density.cost; ring] at he
   change _ = (↑((Density.words p x/Density.gap p z x)^2):ℂ)*phaseShort p x t^2+
-    (↑(1-(Density.words p x/Density.gap p z x)^2):ℂ)*phaseUnit (2*saddleLoss p x*t)
+    (↑(1-(Density.words p x/Density.gap p z x)^2:ℝ):ℂ)*phaseUnit (2*saddleLoss p x*t)
   push_cast
   exact he
 

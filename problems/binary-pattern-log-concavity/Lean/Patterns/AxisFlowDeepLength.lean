@@ -10,7 +10,6 @@ the loss and the word count retain the true width.
 
 noncomputable section
 namespace Patterns.Weighted.AxisFlow
-open Axis Low Switch
 
 variable {Z : ℝ} {m : Model Z} {p R n i j a b c s d : ℕ} {x y z u v : ℝ}
 
