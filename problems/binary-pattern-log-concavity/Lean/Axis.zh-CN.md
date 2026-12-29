@@ -1419,6 +1419,8 @@ $$
 [余项](Patterns/AxisFlowBiCross.lean)是一组稳定乘积之和，其中一个因子是尾和 $\sum_{d\ge3}h_d=(h_3-I h_2)/D$。代入并清分母后，一个[多项式恒等式](Patterns/AxisFlowBiCrossPoly.lean)就覆盖了所有次数。
 
 
+**哪些项能配在一起？** 在 $P H^m$ 中每个二项式系数重复两次，因此这个因子稳定。偶数下标的[向内比较](Patterns/AxisFlowBiEven.lean)说明 $E_{2d}H^m$ 满足符号条件。令 $C=2P h_2$。只要含有 $C$，再乘任意个二次因子得到的乘积就稳定。若初始级数满足任一符号条件，[两项判据](Patterns/AxisFlowBiPass.lean)只要求对所有 $n\ge0$，乘上 $H^{n+1}+(n+1)C H^n$ 后仍满足该条件。[其余各项](Patterns/AxisFlowBiCubic.lean)至少含两个三次层。归纳加入稳定余项，就能得到乘上任意 $F^m$ 后的符号条件，特别适用于[偶次幂差](Patterns/AxisFlowBiRun.lean)。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

@@ -1175,3 +1175,8 @@ example : Bi.Weak (Bi.jump*Bi.delta 1) := Bi.weak_edge
 
 example : Bi.Stable Bi.rest ∧ Bi.mixFactor = Bi.jump+Bi.cubic+Bi.rest :=
   ⟨Bi.stable_rest,Bi.mixFactor_split⟩
+
+example (d m : ℕ) : Bi.Good (Bi.delta (2*d)*Bi.mixFactor^m) := Bi.strong_even d m
+
+example (F : Bi.Series) (h : ∀ m : ℕ, Bi.Weak (F*Bi.jump^m)) :
+    Bi.Run F := Bi.closed_weak.pure h
