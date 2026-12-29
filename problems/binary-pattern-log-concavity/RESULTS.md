@@ -261,6 +261,8 @@ Lean 稿用 [`Patterns.Weighted.FixedRate.limit`](Lean/Patterns/FixedRateScore.l
 
 **[大截断下的反例条件](Lean/Axis.zh-CN.md#remote-weights)。** 对 $P\ge1$、$K\ge10^{18}$，[Lean 稿](Lean/Patterns/AxisFlowRemoteObstacle.lean)把可能反例限制到实际参数 $P\le p\le54$。低权重交点满足 $1<z<1530650$。高权重交点须同时满足 $P\ge18$、$K<\exp(129)$，且有限行间隙比该行鞍点处的密度比低超过 $1/60$。两类交点仍待排除，编译与公理审计待核。
 
+**[长串的低权重比较](Lean/Axis.zh-CN.md#compact-long)。** 记槽数为 $r$、可用长度为 $N$。当 $p\ge4$、$k\ge10^{18}$、$N\ge(3r+4)p$、$1\le z\le1530650$ 时，[代码稿](Lean/Patterns/AxisFlowCompactLong.lean)给出有限行间隙严格大于参考值。高权重长串退出点另须满足 $p=P$、槽数为奇数、$25(r+2)<27(j+2)$，其中 $j$ 是不小于 $K$ 的最小奇数。分文件编译、测试与公理审计待核。
+
 **[固定双格数的逐项比较](Lean/Axis.zh-CN.md#pieces)。** 对任意 $p\ge1$，$s+1$ 个自由部件和 $q$ 个有界部件的相邻余量计数比介于 $1+s/(t+1)$ 和 $1+(s+q)/(t+1)$。当 $q\le s+2$ 且满足链接中的两组条件之一，按双格数分组后的相邻项乘积至多是对应中心项乘积的 $64$ 倍。尚须合并需要移动双格的项。
 
 **[从右邻移走一个双格](Lean/Axis.zh-CN.md#to-left)。** 对 $p\ge55$ 和导读所列两组余量及普通格条件，移到左边的逐项代价至多为 $25$。两边都没有普通格时，若 $p\ge32$、$15(t+p)\le4p(s+2)$、$k\le2(i+1)$，移除一个双格后补回非负权重，逐项代价至多为 $9z/(5(kp)^2)$（$k\ge1$）。

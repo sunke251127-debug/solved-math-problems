@@ -873,6 +873,21 @@ The draft of [`Patterns.Weighted.AxisFlow.small_parameter_alternatives`](Pattern
 At an exit the [trial pattern](Patterns/AxisFlowRemoteTrial.lean) has parameter $330$ and share $19/20$. The [density lower bound](Patterns/AxisFlowCompactFloor.lean) $H\ge2/13$ at the actual saddle then forces $H-G>1/60$. The [index estimate](Patterns/AxisFlowRemoteRange.lean) restricts the cutoff, leaving only entry when $P\le17$ or $K\ge\exp(129)$. The actual score can still exceed the index bound. These necessary conditions are pending verification.
 
 
+<a name="compact-long"></a>
+
+## Long rows at a large score
+
+Let $r$ be the slot count and $N$ the usable length. The draft [`Patterns.Weighted.AxisFlow.compact_long`](Patterns/AxisFlowCompactLong.lean) uses the actual score $k$ and the actual pattern parameter $p$ of the center. For any admissible threshold pair,
+$$
+ p\ge4,\quad k\ge10^{18},\quad N\ge(3r+4)p,\quad 1\le z\le1530650
+ \quad\Longrightarrow\quad G>D_{P,K}(z).
+$$
+
+The [two-step recurrence](Patterns/AxisFlowCompactPolynomial.lean) yields $(r+1)^2\mathrm{loss}_r(x)\le1/1000$ for $r\ge10^{18}$, $0\le x\le1530650$. At odd order the [shift](Patterns/AxisFlowCompactExpense.lean) costs at most $1/(2N)$. At even order the [boundary estimate](Patterns/AxisFlowCompactBoundary.lean) keeps the same offset as the comparison row. This costs at most $128\mathrm{loss}_r(x)\le 1/(r(r+2))$.
+
+In the [crossing alternatives](Patterns/AxisFlowCrossingLength.lean) this leaves a long entry only for $p\le3$. At a long exit the [first coefficient](Patterns/AxisFlowRemoteLong.lean) is positive at the actual slot count, $p=P$, $r$ is odd and $25(r+2)<27(j+2)$. These deductions await the build and axiom audit.
+
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

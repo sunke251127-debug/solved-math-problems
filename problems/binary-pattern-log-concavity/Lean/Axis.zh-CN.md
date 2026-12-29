@@ -873,6 +873,21 @@ $$
 退出时用[试探模式](Patterns/AxisFlowRemoteTrial.lean)的参数 $330$ 和份额 $19/20$。[密度下界](Patterns/AxisFlowCompactFloor.lean) $H\ge2/13$ 在实际鞍点处给出 $H-G>1/60$。[指标估计](Patterns/AxisFlowRemoteRange.lean)限制的是截断值。当 $P\le17$ 或 $K\ge\exp(129)$ 时只剩进入情形。实际得分仍可超过指标上界。以上必要条件待核。
 
 
+<a name="compact-long"></a>
+
+## 大得分下的长串
+
+记 $r$ 为槽数，$N$ 为可用长度。证明稿 [`Patterns.Weighted.AxisFlow.compact_long`](Patterns/AxisFlowCompactLong.lean) 以实际得分 $k$ 和实际模式参数 $p$ 为条件。对任一允许的起点和截断，
+$$
+ p\ge4,\quad k\ge10^{18},\quad N\ge(3r+4)p,\quad 1\le z\le1530650
+ \quad\Longrightarrow\quad G>D_{P,K}(z).
+$$
+
+由[两步递推](Patterns/AxisFlowCompactPolynomial.lean)得 $(r+1)^2\mathrm{loss}_r(x)\le1/1000$，适用于 $r\ge10^{18}$，$0\le x\le1530650$。奇数槽的[位移代价](Patterns/AxisFlowCompactExpense.lean)至多为 $1/(2N)$。偶数槽的[边界估计](Patterns/AxisFlowCompactBoundary.lean)保留与比较行相同的偏移，归一化后至多损失 $128\mathrm{loss}_r(x)\le 1/(r(r+2))$。
+
+在[反例分类](Patterns/AxisFlowCrossingLength.lean)中，长串进入点只可能出现在 $p\le3$。长串退出点的[一次项](Patterns/AxisFlowRemoteLong.lean)在实际槽数处为正，$p=P$，$r$ 为奇数，且 $25(r+2)<27(j+2)$。上述推导待编译和公理审计。
+
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

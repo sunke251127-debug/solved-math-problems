@@ -558,3 +558,20 @@ example {P K : ℕ} (hp : 1 ≤ P) (hk : 1000000000000000000 ≤ K) (hu : P ≤ 
     ∃ c : Center, c.fits P K ∧ c.p ≤ 54 ∧ ∃ z, 1 < z ∧
       0 < firstCoeff P (firstOddAtLeast K) z ∧ compactEntry P K c z :=
   compact_entry_needed hp hk (.inl hu) hn
+
+example {i : ℕ} {x : ℝ} (hi : 1000000000000000000 ≤ i)
+    (hx : 0 ≤ x) (hu : x ≤ 1530650) :
+    ((i:ℝ)+1)^2*Patterns.Weighted.Switch.loss i x ≤ 1/1000 :=
+  compact_loss hi hx hu
+
+example {P K : ℕ} {c : Center} {z : ℝ} (hp : 1 ≤ P) (hk : 1 ≤ K)
+    (hc : c.fits P K) (hw : 4 ≤ c.p) (hs : 1000000000000000000 ≤ c.k)
+    (hl : LongWord c) (hz : 1 ≤ z) (hu : z ≤ 1530650) :
+    reference P K z < c.gap z :=
+  compact_long hp hk hc hw hs hl hz hu
+
+example {P K : ℕ} (hp : 4 ≤ P) (hk : 1000000000000000000 ≤ K)
+    (hu : P ≤ 17) (hn : ¬AtMostTwo (valid P K)) :
+    ∃ c : Center, c.fits P K ∧ c.p ≤ 54 ∧ ¬LongWord c ∧ ∃ z, 1 < z ∧
+      0 < firstCoeff P (firstOddAtLeast K) z ∧ compactEntry P K c z :=
+  short_entry_needed hp hk (.inl hu) hn
