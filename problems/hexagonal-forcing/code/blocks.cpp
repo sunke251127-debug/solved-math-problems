@@ -340,6 +340,7 @@ static void canonical(int h,const unsigned char*in){
     }
 }
 
+#ifndef HEX_BLOCKS_LIBRARY
 int main(int argc,char** argv){
 #ifdef _WIN32
     _setmode(_fileno(stdin),_O_BINARY);
@@ -378,3 +379,4 @@ int main(int argc,char** argv){
         G.clear();
     }
 }
+#endif

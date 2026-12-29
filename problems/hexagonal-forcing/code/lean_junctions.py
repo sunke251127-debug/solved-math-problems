@@ -94,8 +94,11 @@ def match_exit(T):
 
 
 def load_sample(path):
-    rec = json.loads(path.read_text(encoding='utf8'))
-    k, q = rec['k'], rec['q']
+    return from_record(json.loads(path.read_text(encoding='utf8')))
+
+
+def from_record(rec):
+    k, q = rec['k'], rec.get('q')
     cells = set(map(tuple,rec['cells']))
     assert len(cells) == len(rec['cells']) == (35*k-14)//4
     T = shelling(cells)
@@ -207,12 +210,15 @@ def slices(field, n, step=64):
     return '\n'.join(out)
 
 
-def make(k, q, T, sizes, F, bins, dag, rooms, regions, marks, view, j, cutdag):
+def make(k, q, T, sizes, F, bins, dag, rooms, regions, marks, view, j, cutdag,
+         *, family=None):
     h, n, m, d, _ = sizes
-    core, hubs = center_regions(regions, rooms)
-    regular = (k,q) in ((10,2),(14,5)) and any(
-        sum(len(rooms[x])>=4 for x in v)==2 for _,v in hubs)
-    name = f'TrineW{k}x{q}' + ('b' if regular else '')
+    name = family
+    if name is None:
+        _, hubs = center_regions(regions, rooms)
+        regular = (k,q) in ((10,2),(14,5)) and any(
+            sum(len(rooms[x])>=4 for x in v)==2 for _,v in hubs)
+        name = f'TrineW{k}x{q}' + ('b' if regular else '')
     body = mesh_body(name, sizes, F)
     if n > 256:
         body = body.replace('digit ', 'slot9 ').replace('pick ', 'read9 ')
@@ -300,6 +306,9 @@ theorem seed : TrineSeed mesh layout order exitAt {k} := by
         tests = slices('cutRows',len(cutdag)) + tests.replace(
             '  rw [output_label]\n  decide +kernel',
             '  rw [output_label]\n  exact order.floor_assembled (by decide +kernel) cutRows_complete')
+    if family is not None:
+        yield part('Test','Law',tests)
+        return
     for j,x in enumerate(marks):
         tests += f"""
 theorem marked{j} : SixMark order mesh.block layout {x} terminal{j} := by

@@ -88,6 +88,8 @@ At order 10, the [32 weighted incidence trees](notes/59-十阶最优图的三十
 
 For every positive order, the junction profile and lattice stabilizer together give [23 possible signatures](notes/62-联合分类的二十三种标签和精确周期.md) across all orders. With a three-way junction, nontrivial symmetry occurs in exactly [five families](notes/61-三方共用端与对称性的五族例外.md). A [minimum gallery](notes/63-完整图册的最少阶数和最小总面积.md) uses [1,712 cells](data/joint_gallery.svg), and four distinct orders suffice to see every signature.
 
+For order two and above, [seven patterns](data/room_windows.svg) identify every terminal from one ring of neighbours. The [recognition theorem](notes/64-七种端形与一圈邻格识别.md) and [exact arity counts](notes/65-正缺陷区域的端数与三类端的联合分布.md) apply to all optima. At order ten, [six fixed side counts](notes/67-十阶带权树的单侧格数与最少测量.md) recover the weighted tree.
+
 A [single count determines the whole frequency table](formal/twelve/BottomLaw.lean) for joint optima of any fixed positive order. Count just the maximum independent sets with forcing number $k$. The [decoder](code/bottom_counts.py) recovers both the table and, for $k\ge7$, the path reading up to reversal. See [the proof and all extremal readings](notes/35-最低项重构与两个极值.md).
 
 The [sharp spacing theorem](formal/twelve/StepLaw.lean) classifies every closest pair of attainable counts and gives the exact tolerance for integer errors. At order 17 the minimum distance is 128. The [decoder with an error bound](code/bottom_steps.py) recovers one table with a guaranteed error at most 63. See [the formula and equality cases](notes/36-最低项最小间隔与取等对.md).

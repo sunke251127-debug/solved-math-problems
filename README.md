@@ -58,6 +58,8 @@ At order 10, the [32 weighted incidence trees](problems/hexagonal-forcing/notes/
 
 For every positive order, the junction profile and lattice stabilizer together give [23 possible signatures](problems/hexagonal-forcing/notes/62-联合分类的二十三种标签和精确周期.md) across all orders. With a three-way junction, nontrivial symmetry occurs in exactly [five families](problems/hexagonal-forcing/notes/61-三方共用端与对称性的五族例外.md). A [minimum gallery](problems/hexagonal-forcing/notes/63-完整图册的最少阶数和最小总面积.md) uses [1,712 cells](problems/hexagonal-forcing/data/joint_gallery.svg), and four distinct orders suffice to see every signature.
 
+For order two and above, [seven patterns](problems/hexagonal-forcing/data/room_windows.svg) identify every terminal from one ring of neighbours. The [recognition theorem](problems/hexagonal-forcing/notes/64-七种端形与一圈邻格识别.md) and [exact arity counts](problems/hexagonal-forcing/notes/65-正缺陷区域的端数与三类端的联合分布.md) apply to all optima. At order ten, [six fixed side counts](problems/hexagonal-forcing/notes/67-十阶带权树的单侧格数与最少测量.md) recover the weighted tree.
+
 For joint optimizers at fixed $k$, [one count suffices](problems/hexagonal-forcing/formal/twelve/BottomLaw.lean) to recover the entire forcing distribution. The [decoder](problems/hexagonal-forcing/code/bottom_counts.py) takes the number of maximum independent sets with forcing number $k$.
 
 [Exact spacing and equality cases](problems/hexagonal-forcing/notes/36-最低项最小间隔与取等对.md) give the [sharp recovery threshold](problems/hexagonal-forcing/formal/twelve/StepLaw.lean) for a noisy count. At order 17 an error of 63 is safe and an error of 64 can be ambiguous.

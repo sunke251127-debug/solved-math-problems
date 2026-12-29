@@ -295,6 +295,18 @@ jobs:
           python3 -S code/books10.py --blocks "$RUNNER_TEMP/blocks"
           python3 -S code/gallery10.py
           python3 -S code/lean_ten_trees.py
+          python3 -S code/lean_sections.py
+          g++ -std=c++17 -O3 -Wall -Wextra -pedantic code/pendant10.cpp -o "$RUNNER_TEMP/pendant10"
+          python3 -S code/cuts10.py --exe "$RUNNER_TEMP/pendant10"
+
+      - name: Verify terminal shapes, exact local tests and archived counts
+        run: |
+          python3 -S code/room_seeds.py
+          python3 -S code/lean_room_rays.py
+          python3 -S code/lean_room_crests.py
+          python3 -S code/room_gallery.py
+          g++ -std=c++17 -O3 -Wall -Wextra -pedantic code/room_windows.cpp -o "$RUNNER_TEMP/windows"
+          python3 -S code/room_windows.py --exe "$RUNNER_TEMP/windows"
 
       - name: Verify every combination of ternary terminals and lattice stabilizers
         run: |
