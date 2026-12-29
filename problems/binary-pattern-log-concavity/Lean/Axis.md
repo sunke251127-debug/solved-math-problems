@@ -1746,6 +1746,8 @@ alongside log-concavity. Polarize both inequalities in the rows obtained at the 
 | [Three](Patterns/AxisFlowLagThreeHigh.lean) | $[0,8]$ | $12$ |
 | [Four](Patterns/AxisFlowLagFourHigh.lean) | $[0,16]^2$ | $16$ |
 
+For a nondecreasing kernel with $F_1=0$, [chain the adjacent inequalities](Patterns/AxisFlowRowAdjacent.lean) starting at a positive entry. The lag ratio $F_{i-1}/F_i$ is nondecreasing and at most one. Thus the sum of the adjacent bounds implies the two-length condition for all $i\le j$. Initial zeros are checked separately. A [single ordinary tile](Patterns/AxisFlowRowSingle.lean) needs parameter $2$ at any width. For an odd path with $2m+1$ slots the highest coefficient is $m+1\le2^m$. When $m>0$ a [spectral factor of weight at most two](Patterns/AxisFlowRowOddFactors.lean) is available to join the single tile. This explains why the triple uses only half the upper endpoint of each four-slot weight.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

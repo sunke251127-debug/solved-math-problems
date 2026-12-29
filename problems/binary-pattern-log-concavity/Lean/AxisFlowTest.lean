@@ -1511,3 +1511,11 @@ example : LagGrid.Valid 3 6 (Patterns.Grid.two 0 4) := LagGrid.low_triple_valid
 example : LagGrid.Valid 4 8 LagGrid.low_square := LagGrid.low_square_valid
 
 example : LagGrid.Valid 4 16 LagGrid.high_square := LagGrid.high_square_valid
+
+example {p : ℕ} : RowNewton.Condition 2 (Avoid.step p) :=
+  RowNewton.single_condition p
+
+example {n : ℕ} (hn : 0 < n) :
+    ∃ (a : ℝ) (w : List ℝ), 0 ≤ a ∧ a ≤ 2 ∧ PathSpectrum.InRange w ∧
+      w.length+1=n ∧ PathSpectrum.path (2*n+1)=PathSpectrum.series (a::w) :=
+  RowNewton.odd_split hn
