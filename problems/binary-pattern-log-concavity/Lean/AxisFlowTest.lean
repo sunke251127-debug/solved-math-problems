@@ -1159,3 +1159,14 @@ example (hz : 0 ≤ z) (hp : 4 ≤ c.p) (hk : 4 ≤ c.k)
     (h : ApartRows (c.atWeight z hz).model c.p)
     (hi : 0 < c.row z c.k) : -(z/8) ≤ c.gap z :=
   apart_floor hp hk hz h hi
+
+example (f g : Patterns.Length.Coeffs) (j : ℕ) :
+    Bi.entry (Bi.minor f g) i j = f i*g j-f j*g i :=
+  Bi.entry_minor f g i j
+
+example {F G : Bi.Series} (hf : Bi.Good F) (hg : Bi.Balanced G) : Bi.Good (F*G) :=
+  hf.mul hg.stable
+
+example {f g u : Patterns.Length.Coeffs} (h : Bi.Weak (Bi.minor f g))
+    (hu : Smooth u) : Apart (Patterns.Conv.convolve u f) (Patterns.Conv.convolve u g) :=
+  Bi.apart_after h hu

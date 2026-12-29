@@ -1403,6 +1403,10 @@ This is the [separated order](Patterns/AxisFlowSepOrder.lean). It already gives 
 
 An ordinary tile moves the length by at least two. In the crossed comparison add the same double-tile product on both sides. The sum of the ordinary and double kernels is [exactly two free parts](Patterns/AxisFlowSepCombine.lean), so the only length separation needed there is $p$. This implication still requires a proof of the separated order for the rows in question.
 
+**Two length variables.** The [minor series](Patterns/AxisFlowBiMinor.lean) has coefficient $f_i g_j-f_j g_i$ at $x^iy^j$. Call an antisymmetric series good if these entries are nonnegative for $i<j$. A stable factor preserves this condition under multiplication. A [symmetric factor](Patterns/AxisFlowBiBalanced.lean) with nonnegative entries increasing towards the middle of each diagonal is stable. To see this, pair the terms with indices $(a,b)$ and $(b,a)$ in the product. The two differences have matching signs.
+
+The weaker requirement asks for nonnegative entries at $i+2\le j$ after multiplication by any stable factor. It survives [common convolution](Patterns/AxisFlowBiFree.lean) with a log-concave row of interval support on positive lengths, or with the unit for convolution. Thus the separated order for all free legs reduces to this weaker requirement at zero free legs.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts
