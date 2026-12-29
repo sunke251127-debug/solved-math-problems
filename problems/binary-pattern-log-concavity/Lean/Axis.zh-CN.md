@@ -6,6 +6,8 @@
 
 **仍需外部证明。** [双区间定理](../two-run/critical-function/25-axis.md)的全参数结论还要用短串估计、长模式子族分类和严格区间计算。Lean 已从这些局部假设推出第 2 节的交集公式和区间数上界。下文把假设与无条件定理分列。
 
+**新截断结论，验证待核。** 从[两个剩余范围](#cutoff-reduction)可以直接查看全称命题还需证明哪些情形。
+
 **怎样核验新稿。** [大截断证明稿](#large-cutoff)用到[两根的衰减](#root-decay)、[积分误差](#outer-track)和[单格比例下界](#negative-ratio)。请在 [PR #10](https://github.com/sunke251127-debug/solved-math-problems/pull/10/checks) 核对同一提交的编译、示例与公理审计结果。
 
 **只想核对区间数？** [恢复点判据](LocalAxis.zh-CN.md)给出另一条条件归约。给定正确的串长检验表后，每个候选权重只需查该点和左侧的一个有理数。[连续密度与有限列](Bulk.zh-CN.md)解释哪些尾部估计保证存在这样的表。
@@ -1078,6 +1080,26 @@ $$
 $$
 
 验证待核。
+
+<a name="cutoff-reduction"></a>
+### 将全称命题归约到两个截断范围
+
+**证明稿，验证待核。** [直接结论](Patterns/AxisFlowCompactExclude.lean)是原题的区间数上界。若 $P$ 为正整数且 $K\ge10^{18}$，只要满足 $P\le17$、$P\ge55$ 或 $K\ge e^{129}$ 之一即可。特别地，$K\ge2\cdot10^{56}$ 时适用于每个正整数 $P$。
+
+[等价归约](Patterns/AxisFlowCompactReduction.lean)将全称猜想缩至两个范围。
+
+| 起始宽度 | 得分截断 |
+|---|---|
+| $P\ge1$ | $1\le K<10^{18}$ |
+| $18\le P\le54$ | $10^{18}\le K<e^{129}$ |
+
+第二个范围内的反例必须满足[剩余分支](Patterns/AxisFlowCompactExclude.lean)的高权重条件。紧区间分支由同一个积分的两条界排除。在 $0\le u\le10$ 上，主根实部贡献的[逐点误差](Patterns/AxisFlowBroadEstimate.lean)至多为
+
+$$
+(H+1)(m/\sigma)^2(91u^2+143u^4+50u^6+5u^8)e^{-u^2/3}.
+$$
+
+多项式乘高斯函数的[积分](Patterns/AxisFlowBroadIntegral.lean)至多为 $75000$。在 $H\ge2$ 时用统一的尺度界，在 $H<2$ 时用 $r(m/\sigma)^2\le2916H$。得到的[中心积分下界](Patterns/AxisFlowBroadExclude.lean)为 $H/10^8$，与反例所需的严格上界 $H/10^9$ 矛盾。
 
 <a name="pieces"></a>
 

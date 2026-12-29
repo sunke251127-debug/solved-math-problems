@@ -6,6 +6,8 @@
 
 **Separate inputs.** The [all-parameter theorem](../two-run/critical-function/25-axis.md) also uses short-word estimates, a classification for the long extras and interval computations. Given the local hypotheses below, Lean proves the intersection formula and interval count in Section 2 of that argument.
 
+**New cutoff result, pending verification.** Start with the [two remaining ranges](#cutoff-reduction) to see which cases still require a proof of the universal statement.
+
 **Checking the draft.** The [large-cutoff proof](#large-cutoff) uses [root decay](#root-decay), [integral errors](#outer-track) and the [minimum share](#negative-ratio). Check the build, examples and axiom audit for the same commit in [PR #10](https://github.com/sunke251127-debug/solved-math-problems/pull/10/checks).
 
 **Checking just the number of intervals?** The [return criterion](LocalAxis.md) gives a second conditional reduction. With a proven word-length table each candidate needs only a test at the weight itself and one rational probe to its left. [Density and finite columns](Bulk.md) explains which tail estimates ensure such a table exists.
@@ -1078,6 +1080,26 @@ $$
 $$
 
 Verification pending.
+
+<a name="cutoff-reduction"></a>
+### Reduction to two ranges of cutoffs
+
+**Draft, pending verification.** The [direct result](Patterns/AxisFlowCompactExclude.lean) is the original interval count for positive $P$ and $K\ge10^{18}$ whenever $P\le17$, $P\ge55$ or $K\ge e^{129}$. In particular, $K\ge2\cdot10^{56}$ suffices for every positive $P$.
+
+The [equivalence](Patterns/AxisFlowCompactReduction.lean) leaves two ranges for the universal conjecture.
+
+| Starting width | Cutoff |
+|---|---|
+| $P\ge1$ | $1\le K<10^{18}$ |
+| $18\le P\le54$ | $10^{18}\le K<e^{129}$ |
+
+In the second range a counterexample must satisfy the high-weight conditions in [the remaining alternative](Patterns/AxisFlowCompactExclude.lean). The compact branch is excluded by comparing two bounds on the same integral. For $0\le u\le10$ the [pointwise error](Patterns/AxisFlowBroadEstimate.lean) in the leading real contribution is at most
+
+$$
+(H+1)(m/\sigma)^2(91u^2+143u^4+50u^6+5u^8)e^{-u^2/3}.
+$$
+
+The [integral](Patterns/AxisFlowBroadIntegral.lean) of the polynomial times the Gaussian is at most $75000$. For $H\ge2$ use the uniform scale bound. For $H<2$ use $r(m/\sigma)^2\le2916H$. The resulting [central lower bound](Patterns/AxisFlowBroadExclude.lean) is $H/10^8$, which contradicts the required strict upper bound $H/10^9$.
 
 <a name="pieces"></a>
 

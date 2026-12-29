@@ -283,6 +283,8 @@ Lean 稿用 [`Patterns.Weighted.FixedRate.limit`](Lean/Patterns/FixedRateScore.l
 
 **[剩余紧区间的圆弧](Lean/Axis.zh-CN.md#broad-arc)。** 依据半径选 $m=54$ 或 $164$。在 $mt\ge1/20$ 时舍去整段，在另一段仅舍去次根。两者共用的[绝对值上界](Lean/Patterns/AxisFlowBroadDecay.lean)在整段的积分至多为 $10^{-12}$。计入主根后，从 $u=10$ 起的[尾积分](Lean/Patterns/AxisFlowBroadBudget.lean)绝对值至多为 $H/10^9$。当 $0\le u\le10$ 时，主根幂乘振幅后的[实部误差](Lean/Patterns/AxisFlowBroadEnvelope.lean)至多为 $(40+31u^2+5u^4)(mt)^2e^{-u^2/3}$。验证待核。
 
+**[双区间猜想的两个剩余范围](Lean/Axis.zh-CN.md#cutoff-reduction)。** [直接结论](Lean/Patterns/AxisFlowCompactExclude.lean)覆盖所有正整数 $P$ 和 $K\ge2\cdot10^{56}$，以及 $K\ge10^{18}$ 且 $P\le17$ 或 $P\ge55$ 的情形。[全称命题的等价归约](Lean/Patterns/AxisFlowCompactReduction.lean)仍要求证明两部分，其一是任意 $P\ge1$ 与 $1\le K<10^{18}$，其二是 $18\le P\le54$ 与 $10^{18}\le K<e^{129}$，后一部分只剩高权重候选。Lean 证明稿，验证待核。
+
 **[固定双格数的逐项比较](Lean/Axis.zh-CN.md#pieces)。** 对任意 $p\ge1$，$s+1$ 个自由部件和 $q$ 个有界部件的相邻余量计数比介于 $1+s/(t+1)$ 和 $1+(s+q)/(t+1)$。当 $q\le s+2$ 且满足链接中的两组条件之一，按双格数分组后的相邻项乘积至多是对应中心项乘积的 $64$ 倍。尚须合并需要移动双格的项。
 
 **[从右邻移走一个双格](Lean/Axis.zh-CN.md#to-left)。** 对 $p\ge55$ 和导读所列两组余量及普通格条件，移到左边的逐项代价至多为 $25$。两边都没有普通格时，若 $p\ge32$、$15(t+p)\le4p(s+2)$、$k\le2(i+1)$，移除一个双格后补回非负权重，逐项代价至多为 $9z/(5(kp)^2)$（$k\ge1$）。

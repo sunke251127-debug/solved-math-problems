@@ -737,3 +737,18 @@ example {m : ℕ} {x b u : ℝ} {A B : ℂ} (h : BroadWindow c z x b m)
     let E := broadEnvelope c z x (u/waveSD c z x) A B-(bellModel u:ℂ)
     |E.re| ≤ (40+31*u^2+5*u^4)*d^2*bellWeight u :=
   (h.envelope hu (h.central_angle hu hl) hq).2
+
+example {x : ℝ} (h : CompactScan c z x) : False := h.impossible
+
+example (hp : 1 ≤ P) (hl : P ≤ 17) (hk : 1000000000000000000 ≤ K) :
+    AtMostTwo (valid P K) :=
+  compact_cutoff hp hk (.inl hl)
+
+example (hp : 1 ≤ P) (hk : 2*10^56 ≤ K) : AtMostTwo (valid P K) :=
+  global_cutoff hp hk
+
+example : FiniteAxis.Universal ↔
+    (∀ p k : ℕ, 1 ≤ p → 1 ≤ k → k < 1000000000000000000 → AtMostTwo (valid p k)) ∧
+    (∀ p k : ℕ, 18 ≤ p → p ≤ 54 → 1000000000000000000 ≤ k →
+      (k:ℝ) < Real.exp 129 → AtMostTwo (valid p k)) :=
+  universal_cutoffs
