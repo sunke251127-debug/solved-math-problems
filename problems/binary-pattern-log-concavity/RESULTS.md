@@ -39,7 +39,9 @@ $$
 
 **[全参数双区间定理](two-run/critical-function/25-axis.md)**　对任意正整数 $P,K$，四方向全部合法整数参数和串长下，$\Gamma_{P,K}(z)=D_K(z/P^2)$ 的成立集至多由两个闭区间组成，计入孤立点和射线。两段可达。证明把较小起点的约束写成一个闭初段与实际 $p\ge55$ 子族成立集的交。最后的 $p=4$ 短串分别用[双格数递推](two-run/critical-function/25-edge.md)和[半圆积分](two-run/critical-function/25-four.md)处理。无穷次最优值切换恰在有限长串根 $W$ 属于成立集且没有有限中心在该处严格下穿时发生。全参数结论仍依赖解析证明和区间证书。见[Lean 已验证的范围](Lean/Axis.zh-CN.md)。
 
-**[大截断覆盖所有正整数起点](Lean/Axis.zh-CN.md#uniform-cutoff)。** [Lean 证明稿](Lean/Patterns/AxisFlowHighCutoff.lean)在 $P\ge1$、$K\ge10^{18}$ 时直接给出原题的双区间上界。全称命题还需处理 $1\le K<10^{18}$，实际得分、模式宽度和串长仍无上限。编译、示例和公理审计待核。
+**[大截断覆盖所有正整数起点](Lean/Axis.zh-CN.md#uniform-cutoff)。** [Lean 证明稿](Lean/Patterns/AxisFlowHighCutoff.lean)在 $P\ge1$、$K\ge10^{18}$ 时直接给出原题的双区间上界。编译、示例和公理审计待核。
+
+**[第二组参数的整条非负射线](Lean/Axis.zh-CN.md#second-ray)。** 取 $(P,K)=(2,1)$。对所有 $z\ge0$，下确界为 $(2-z)/3$，每个合法有限中心的间隙都严格大于它。验证待核。[剩余命题](Lean/Patterns/AxisFlowPivotSecondRay.lean)的范围为 $1\le K<10^{18}$、$P\ge1$、$P\ge3\ \lor\ K\ge2$。
 
 **从原始计数到双区间归约。** [`Patterns.Weighted.Axis.valid_iff`](Lean/Patterns/AxisWords.lean)与[`Patterns.Weighted.Axis.valid_closed`](Lean/Patterns/AxisClosed.lean)证明逐一比较有限中心的等价性和成立集的闭性。[`Patterns.Weighted.Axis.endpoint`](Lean/Patterns/AxisFailure.lean)证明当首个保留奇数列 $j>P$ 时，所有超过长串根的权重均失效。对剩余 $2\le P\le24$，[`Patterns.Weighted.Axis.Contacts.factor`](Lean/Patterns/AxisRecovery.lean)和[`Patterns.Weighted.Axis.Contacts.two_intervals`](Lean/Patterns/AxisRecovery.lean)在[三组明确的外部输入](Lean/Axis.zh-CN.md#reduction)下给出交集公式和区间数上界。
 
@@ -339,9 +341,9 @@ Lean 稿用 [`Patterns.Weighted.FixedRate.limit`](Lean/Patterns/FixedRateScore.l
 
 **[从宽度七起的统一估计](Lean/Axis.zh-CN.md#window-slope)。** 当 $p\ge7$ 且 $k\ge4$ 时，四项矩估计给出 $G\ge(k+1)/(k+2)-z/3$，对所有 $z\ge0$ 成立。验证待核。
 
-**[第二组参数只剩宽度五](Lean/Axis.zh-CN.md#six-slots)。** 当 $p\ge6$ 且 $z\ge0$ 时，每个正有限中心都有 $G>(2-z)/3$。对于 $(P,K)=(2,1)$，整条非负射线是否都有效只需检验 $p=5$、$k\ge4$、$z>4$。验证待核。
+**[宽度六及以上的比较](Lean/Axis.zh-CN.md#six-slots)。** 当 $p\ge6$ 且 $z\ge0$ 时，每个正有限中心都有 $G>(2-z)/3$。对于 $(P,K)=(2,1)$，整条非负射线是否都有效只需检验 $p=5$、$k\ge4$、$z>4$。验证待核。
 
-**[宽度五的反向比较](Lean/Axis.zh-CN.md#five-slots)。** 对 $p=5$、$k\ge4$，证明 $E(2,1)=[0,\infty)$ 已归结为 $2t+1<5q$ 时的短段不等式。多项式符号比较用十一个锥和三类边界覆盖了该范围。从多项式推出短段不等式的步骤仍待证。验证待核。
+**[宽度五的比较](Lean/Axis.zh-CN.md#five-slots)。** 对 $p=5$、$k\ge4$，命中次数的配对比较给出所有 $z\ge0$ 上的 $G>(2-z)/3$。多项式证明用到十一个锥和三类边界。验证待核。
 
 **[固定双格数的逐项比较](Lean/Axis.zh-CN.md#pieces)。** 对任意 $p\ge1$，$s+1$ 个自由部件和 $q$ 个有界部件的相邻余量计数比介于 $1+s/(t+1)$ 和 $1+(s+q)/(t+1)$。当 $q\le s+2$ 且满足链接中的两组条件之一，按双格数分组后的相邻项乘积至多是对应中心项乘积的 $64$ 倍。尚须合并需要移动双格的项。
 

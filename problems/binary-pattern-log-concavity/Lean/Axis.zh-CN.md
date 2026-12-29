@@ -6,7 +6,7 @@
 
 **仍需外部证明。** [双区间定理](../two-run/critical-function/25-axis.md)的全参数结论还要用短串估计、长模式子族分类和严格区间计算。Lean 已从这些局部假设推出第 2 节的交集公式和区间数上界。下文把假设与无条件定理分列。
 
-**Lean 证明稿，验证待核。** 新稿覆盖 $K\ge10^{18}$ 的[所有起点](#uniform-cutoff)，以及 $P=K=1$ 的[整条非负射线](#first-ray)。剩余命题的范围为 $1\le K<10^{18}$、$P\ge1$、$P+K\ge3$。
+**Lean 证明稿，验证待核。** 证明覆盖 $K\ge10^{18}$ 的[所有起点](#uniform-cutoff)，以及 [$(1,1)$](#first-ray) 和 [$(2,1)$](#second-ray) 的整条非负射线。剩余范围为 $1\le K<10^{18}$、$P\ge1$、$P\ge3\ \lor\ K\ge2$。
 
 **怎样核验新稿。** [大截断证明稿](#large-cutoff)用到[两根的衰减](#root-decay)、[积分误差](#outer-track)和[单格比例下界](#negative-ratio)。请在 [PR #10](https://github.com/sunke251127-debug/solved-math-problems/pull/10/checks) 核对同一提交的编译、示例与公理审计结果。
 
@@ -1600,7 +1600,7 @@ $$
 * 当 $1\le t\le X-3$ 时，[三次多项式展开](Patterns/AxisFlowTransportFiveMiddle.lean)分别代入 $(X,t)=(5+u+4v,1+v),(5+4u+v,1+u+v),(5+u,2+u)$，其中 $u,v\ge0$。前两种覆盖 $X\ge t+4$，第三种覆盖 $X=t+3$。
 * 当 $t\ge X-2$ 时，[常数下界](Patterns/AxisFlowTransportFiveLong.lean) $H\ge125/6$ 已经足够。
 
-由此对 $p=5$、$k\ge4$ 得到 [$G\ge-4z/5$](Patterns/AxisFlowTransportFiveBudget.lean)。汇总所有宽度的严格比较，再结合[大截断定理](Patterns/AxisFlowHighCutoff.lean)，等价的剩余命题只需考虑 $1\le K<10^{18}$、$P\ge1$、$P+K\ge3$。
+由此对 $p=5$、$k\ge4$ 得到 [$G\ge-4z/5$](Patterns/AxisFlowTransportFiveBudget.lean)。汇总所有宽度的严格比较，再结合[大截断定理](Patterns/AxisFlowHighCutoff.lean)，得到中间范围 $1\le K<10^{18}$、$P\ge1$、$P+K\ge3$。下文再用[第二组参数的全轴定理](#second-ray)缩小这一范围。
 
 <a name="diagonal-gain"></a>
 ## 固定命中次数时比较相邻得分
@@ -1891,7 +1891,7 @@ $$
 d^2\left(A+\frac{\max(0,7/(L+16)-2/(k+1))}{i+j}\right).
 $$
 
-目前已证该条件[推出](Patterns/AxisFlowPivotMeanRay.lean) $E(2,1)=[0,\infty)$，条件本身仍待证。正向乘积的初步上界 $Y$ 用到了[最后一个长度步](Patterns/AxisFlowPivotPaceAhead.lean)。四种边界选取共用同一[剩余长度均值上界](Patterns/AxisFlowPivotMeanPosition.lean)。
+这个条件[推出](Patterns/AxisFlowPivotMeanRay.lean) $E(2,1)=[0,\infty)$。正向乘积的初步上界 $Y$ 用到了[最后一个长度步](Patterns/AxisFlowPivotPaceAhead.lean)。四种边界选取共用同一[剩余长度均值上界](Patterns/AxisFlowPivotMeanPosition.lean)。
 
 当 $s\ge4$、$1\le q<s$ 时，三个矩不等式给出 $R$ 的[三次多项式下界](Patterns/AxisFlowPivotFivePoly.lean)。令 $X=s+q$、$a=X-t/5$、$b=X-1-(t+1)/5$、$c=X-2-3(t+2)/10$，则
 
@@ -1911,13 +1911,29 @@ $$
 
 [相邻的两个层级](Patterns/AxisFlowPivotFiveBoost.lean)各自至少增加 $3/2$，足以抵消限制每一项大小时[最后一个因子可能出现的损失](Patterns/AxisFlowPivotFiveProduct.lean)。
 
-对前 $l\le d$ 步，只要 $2(t+3l)\le s$，[迭代估计](Patterns/AxisFlowPivotFiveRepeat.lean)就给出至少 $1+7l/(5s)$ 倍的增长。条件允许时取 $l=d-1$，得到[上界 $Y'$](Patterns/AxisFlowPivotScaledAhead.lean)。因此只需证明 $2t+1<5q$ 时的[短段判据](Patterns/AxisFlowPivotScaledTest.lean)。该判据能推出 $(2,1)$ 的整条射线，判据本身仍待证。
+对前 $l\le d$ 步，只要 $2(t+3l)\le s$，[迭代估计](Patterns/AxisFlowPivotFiveRepeat.lean)就给出至少 $1+7l/(5s)$ 倍的增长。条件允许时取 $l=d-1$，得到[上界 $Y'$](Patterns/AxisFlowPivotScaledAhead.lean)。因此只需证明 $2t+1<5q$ 时的[短段判据](Patterns/AxisFlowPivotScaledTest.lean)。该判据能推出 $(2,1)$ 的整条射线，判据本身由下文的[多项式证明](#second-ray)给出。
 
 ### 核验多项式的符号
 
 [整数比较](Patterns/AxisFlowPackSign.lean)现在也适用于有符号系数。对四元多项式，先将[四个指数按混合进位制编码](Patterns/AxisFlowPackIndex.lean)。若系数绝对值之和严格小于 $2^k$，就以 $2^{k+1}$ 为底，给每个系数加上 $2^k$。所得数位的最高位为一，当且仅当原系数非负。[可靠性定理](Patterns/AxisFlowPackTerm.lean)证明了检验通过的多项式在四个变量均非负时取非负值。系数界和位掩码都由 Lean 内核核验。
 
 记 $x=q-1$、$y=j$、$u=d-1$、$e=s+1-q-2i$。[多项式判据](Patterns/AxisFlowPackFiveForm.lean)按是否使用增长估计划分为两种。对 $0\le e\le3$ 且 $2t\le5x+3$ 的情形，[覆盖定理](Patterns/AxisFlowPackFiveCover.lean)证明，或者原多项式非负，或者 $2t+4u\le x+2y$ 且改进后的多项式非负。证明将 $2t\le5x$ 的区域分成[十一个锥](Patterns/AxisFlowPackFiveJoinRight.lean)，其余三个可能的差值按[奇偶性](Patterns/AxisFlowPackFiveEdges.lean)处理。四个变量均没有搜索上限。
+
+<a name="second-ray"></a>
+
+## $(P,K)=(2,1)$ 时的整条非负射线
+
+对每个 $z\ge0$，[第二组参数的全轴定理](Patterns/AxisFlowPivotSecondRay.lean)给出
+
+$$
+E(2,1)=[0,\infty),\qquad \Gamma_{2,1}(z)=\frac{2-z}{3}.
+$$
+
+中心权重为正时，任何有限串都取不到这个下确界。结论覆盖全部四种方向、所有实际宽度 $p\ge2$ 和所有得分 $k\ge1$。
+
+最后一步是[短段比较](Patterns/AxisFlowPackFiveShort.lean)。[多项式归约](Patterns/AxisFlowPackFiveClear.lean)用到的分母均为正。[前一命中项的贡献](Patterns/AxisFlowPackFiveCost.lean)用三次多项式下界估计，取 $L$ 所在区间的两个端点分别控制[误差和方差修正](Patterns/AxisFlowPackFiveCredit.lean)。[单对命中数的比较](Patterns/AxisFlowPackFivePay.lean)随后给出含 $Y'$ 的目标不等式。
+
+原全称命题等价于只在 $1\le K<10^{18}$、$P\ge1$ 且 $P\ge3\ \lor\ K\ge2$ 的范围内证明区间数上界。见 [Lean 定理与归约](Patterns/AxisFlowPivotSecondRay.lean)。
 
 <a name="pieces"></a>
 

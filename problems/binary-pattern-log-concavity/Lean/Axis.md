@@ -6,7 +6,7 @@
 
 **Separate inputs.** The [all-parameter theorem](../two-run/critical-function/25-axis.md) also uses short-word estimates, a classification for the long extras and interval computations. Given the local hypotheses below, Lean proves the intersection formula and interval count in Section 2 of that argument.
 
-**Lean draft, pending verification.** The new proofs cover [all starting widths](#uniform-cutoff) for $K\ge10^{18}$ and the [whole ray](#first-ray) at $P=K=1$. The remaining assertion has $1\le K<10^{18}$, $P\ge1$ and $P+K\ge3$.
+**Lean draft, pending verification.** The proof covers [all starting widths](#uniform-cutoff) for $K\ge10^{18}$ and the entire nonnegative ray for [$(1,1)$](#first-ray) and [$(2,1)$](#second-ray). The remaining range is $1\le K<10^{18}$, $P\ge1$, $P\ge3\ \lor\ K\ge2$.
 
 **Checking the draft.** The [large-cutoff proof](#large-cutoff) uses [root decay](#root-decay), [integral errors](#outer-track) and the [minimum share](#negative-ratio). Check the build, examples and axiom audit for the same commit in [PR #10](https://github.com/sunke251127-debug/solved-math-problems/pull/10/checks).
 
@@ -1600,7 +1600,7 @@ $$
 * For $1\le t\le X-3$ the [three polynomial expansions](Patterns/AxisFlowTransportFiveMiddle.lean) use $(X,t)=(5+u+4v,1+v),(5+4u+v,1+u+v),(5+u,2+u)$ with $u,v\ge0$. The first two cover $X\ge t+4$ and the third covers $X=t+3$.
 * For $t\ge X-2$ the [constant bound](Patterns/AxisFlowTransportFiveLong.lean) $H\ge125/6$ suffices.
 
-This gives [$G\ge-4z/5$](Patterns/AxisFlowTransportFiveBudget.lean) for $p=5$ and $k\ge4$. Combining the strict comparisons at every width with the [large cutoff theorem](Patterns/AxisFlowHighCutoff.lean) leaves exactly $1\le K<10^{18}$, $P\ge1$, $P+K\ge3$ in the equivalent remaining assertion.
+This gives [$G\ge-4z/5$](Patterns/AxisFlowTransportFiveBudget.lean) for $p=5$ and $k\ge4$. Combining the strict comparisons at every width with the [large cutoff theorem](Patterns/AxisFlowHighCutoff.lean) gives the intermediate range $1\le K<10^{18}$, $P\ge1$, $P+K\ge3$ before applying the [second ray theorem](#second-ray).
 
 <a name="diagonal-gain"></a>
 ## Comparing scores at a fixed hit count
@@ -1891,7 +1891,7 @@ $$
 d^2\left(A+\frac{\max(0,7/(L+16)-2/(k+1))}{i+j}\right).
 $$
 
-[The implication](Patterns/AxisFlowPivotMeanRay.lean) from this test to $E(2,1)=[0,\infty)$ is conditional. The initial bound $Y$ for the forward product uses the [last length step](Patterns/AxisFlowPivotPaceAhead.lean). The [mean length](Patterns/AxisFlowPivotMeanPosition.lean) is shared by all four boundary choices.
+This test [implies](Patterns/AxisFlowPivotMeanRay.lean) $E(2,1)=[0,\infty)$. The initial bound $Y$ for the forward product uses the [last length step](Patterns/AxisFlowPivotPaceAhead.lean). The [mean length](Patterns/AxisFlowPivotMeanPosition.lean) is shared by all four boundary choices.
 
 For $s\ge4$ and $1\le q<s$, three moment inequalities replace $R$ by a [cubic lower bound](Patterns/AxisFlowPivotFivePoly.lean). With $X=s+q$, $a=X-t/5$, $b=X-1-(t+1)/5$ and $c=X-2-3(t+2)/10$,
 
@@ -1911,13 +1911,29 @@ $$
 
 Each of the [two adjacent levels](Patterns/AxisFlowPivotFiveBoost.lean) gains at least $3/2$. This compensates for the possible [loss in the last factor](Patterns/AxisFlowPivotFiveProduct.lean) when the upper limit on each part is imposed.
 
-The [iterated step](Patterns/AxisFlowPivotFiveRepeat.lean) gains a factor of at least $1+7l/(5s)$ over any initial $l\le d$ steps with $2(t+3l)\le s$. Using $l=d-1$ when available gives the [bound $Y'$](Patterns/AxisFlowPivotScaledAhead.lean). Thus it suffices to prove the [shorter test](Patterns/AxisFlowPivotScaledTest.lean) for $2t+1<5q$. Its implication for the full ray at $(2,1)$ is proved. The test remains open.
+The [iterated step](Patterns/AxisFlowPivotFiveRepeat.lean) gains a factor of at least $1+7l/(5s)$ over any initial $l\le d$ steps with $2(t+3l)\le s$. Using $l=d-1$ when available gives the [bound $Y'$](Patterns/AxisFlowPivotScaledAhead.lean). Thus it suffices to prove the [shorter test](Patterns/AxisFlowPivotScaledTest.lean) for $2t+1<5q$. Its implication for the full ray at $(2,1)$ is proved. The [polynomial argument](#second-ray) below proves the test.
 
 ### Checking a polynomial sign
 
 The [integer comparison](Patterns/AxisFlowPackSign.lean) now allows signed coefficients. To evaluate a polynomial in four variables, [encode each exponent tuple](Patterns/AxisFlowPackIndex.lean) in mixed radix. For a strict bound $2^k$ on the total absolute coefficient mass, use base $2^{k+1}$ and add $2^k$ to each coefficient. Its high bit is one exactly when the original coefficient is nonnegative. [The soundness theorem](Patterns/AxisFlowPackTerm.lean) proves that a successful mask check gives nonnegativity on the nonnegative orthant. The kernel checks the mass bound and the mask.
 
 Write $x=q-1$, $y=j$, $u=d-1$ and $e=s+1-q-2i$. The [polynomial test](Patterns/AxisFlowPackFiveForm.lean) has two versions, according to the use of the growth estimate. For $0\le e\le3$ and $2t\le5x+3$, [the coverage theorem](Patterns/AxisFlowPackFiveCover.lean) proves that the original polynomial is nonnegative, or that $2t+4u\le x+2y$ and the improved polynomial is nonnegative. The proof treats $2t\le5x$ by [eleven cones](Patterns/AxisFlowPackFiveJoinRight.lean) and the three possible remaining differences by [parity](Patterns/AxisFlowPackFiveEdges.lean). No search bound is imposed on the four variables.
+
+<a name="second-ray"></a>
+
+## The full ray for $(P,K)=(2,1)$
+
+For every $z\ge0$, [the second ray theorem](Patterns/AxisFlowPivotSecondRay.lean) gives
+
+$$
+E(2,1)=[0,\infty),\qquad \Gamma_{2,1}(z)=\frac{2-z}{3}.
+$$
+
+No finite word with positive central weight attains this infimum. The statement includes all four orientations, every actual width $p\ge2$ and every score $k\ge1$.
+
+The final step is [the short comparison](Patterns/AxisFlowPackFiveShort.lean). All denominators in the [polynomial reduction](Patterns/AxisFlowPackFiveClear.lean) are positive. The [previous-hit contribution](Patterns/AxisFlowPackFiveCost.lean) uses the cubic bound, and the two endpoints of the interval for $L$ give the [fee and credit estimates](Patterns/AxisFlowPackFiveCredit.lean). The [comparison for one pair](Patterns/AxisFlowPackFivePay.lean) then yields the required inequality with $Y'$.
+
+The remaining universal statement is equivalent to the interval bound for $1\le K<10^{18}$, $P\ge1$, and $P\ge3\ \lor\ K\ge2$. See [the Lean theorem and the reduction](Patterns/AxisFlowPivotSecondRay.lean).
 
 <a name="pieces"></a>
 

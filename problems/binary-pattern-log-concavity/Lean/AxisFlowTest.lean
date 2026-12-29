@@ -1727,3 +1727,19 @@ example (a b c d : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hd : 0 ≤
 example {x t e : ℕ} {y d : ℝ} (he : e ≤ 3) (hy : 0 ≤ y) (hd : 0 ≤ d)
     (ht : 2*t ≤ 5*x+3) : FiveCheck.covers e x y d t :=
   FiveCheck.covered he hy hd ht
+
+example : FiveShort := FiveCheck.short_test
+
+example (hz : 0 ≤ z) (hc : c.fits 2 1) (hi : 0 < c.row z c.k) :
+    reference 2 1 z < c.gap z := second_strict hz hc hi
+
+example (hz : 0 ≤ z) :
+    IsGLB (values 2 1 z) ((2-z)/3) ∧ (2-z)/3 ∉ values 2 1 z := second_formula hz
+
+example : valid 2 1 = Set.Ici 0 := second_ray
+
+example : AtMostTwo (valid 2 1) := second_shape
+
+example : FiniteAxis.Universal ↔
+    ∀ P K : ℕ, 1 ≤ P → 1 ≤ K → K < 1000000000000000000 →
+      (3 ≤ P ∨ 2 ≤ K) → AtMostTwo (valid P K) := universal_after_second
