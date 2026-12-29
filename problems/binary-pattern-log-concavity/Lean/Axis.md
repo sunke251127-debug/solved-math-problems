@@ -1767,6 +1767,8 @@ $$
 
 Keep the [first four contributions](Patterns/AxisFlowPivotMomentWeights.lean) to the shifted convolution. After division by $(p-2)^2$ their weights are at least $1/2,51/16,191/16,267/8$. Three moment inequalities then give a polynomial in $X=s+q$ and $t$. For $X\ge6$ use $4s(q+1)\le(X+1)^2$. For $X=5$ use $s(q+1)=8$. In both cases [subtracting explicit squares](Patterns/AxisFlowPivotMomentScalar.lean) leaves nonnegative coefficients.
 
+For the [forward comparison](Patterns/AxisFlowPivotExactForward.lean), compare the lower and upper entries directly. This saves two positions and bounds the delay by $(p-2)(i-j)-1$ for hit counts $i>j$. Raising the free order covers the factor $(s+1)/s$ in the lower entry. Keep the same factor on the [preceding coefficient](Patterns/AxisFlowPivotExact.lean). The displayed bound now pays for the forward comparison with slope $1/3$ whenever the middle entry is positive.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

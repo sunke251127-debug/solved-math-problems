@@ -1767,6 +1767,8 @@ $$
 
 保留移位卷积的[前四项](Patterns/AxisFlowPivotMomentWeights.lean)，各自的权重除以 $(p-2)^2$ 后至少为 $1/2,51/16,191/16,267/8$。三步矩估计给出关于 $X=s+q$ 和 $t$ 的多项式。当 $X\ge6$ 时用 $4s(q+1)\le(X+1)^2$，当 $X=5$ 时用 $s(q+1)=8$。两种情况下，[扣除明确的平方项](Patterns/AxisFlowPivotMomentScalar.lean)后各项系数都非负。
 
+在[正向比较](Patterns/AxisFlowPivotExactForward.lean)中直接配对低一分与高一分的项。这样省下两个位置，在命中次数 $i>j$ 时，延迟至多为 $(p-2)(i-j)-1$。提高自由阶数就能吸收低一分项的因子 $(s+1)/s$。[前一项](Patterns/AxisFlowPivotExact.lean)上也保留这一因子。于是当中央项为正时，上述估计给出的正向比较可取斜率 $1/3$。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

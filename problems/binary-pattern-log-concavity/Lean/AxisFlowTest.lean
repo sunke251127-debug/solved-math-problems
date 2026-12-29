@@ -1552,3 +1552,8 @@ example (hz : z ∈ Set.Icc (0:ℝ) 4) :
 example (p s q t : ℕ) (hp : 18 ≤ p) (hs : 4 ≤ s) (hq : 1 ≤ q) (hr : q+1 ≤ s) :
     48*((p:ℝ)-2)^2*s*(q+1) ≤ ((t:ℝ)+1)^2*prevRate p s q t :=
   WideMoment.rate_lower hp hs hq hr t
+
+example (p k s q t i : ℕ) (hp : 18 ≤ p) (hs : 4 ≤ s) (hk : k ≤ s)
+    (hi : 1 ≤ i) (hq : 1 ≤ q) (hr : q+1 ≤ s) :
+    ScoreBudget p k s q (q+i) t (scoreLift s*(1/3)) 0 (16*((p:ℝ)-2)^2/((t:ℝ)+1)^2) :=
+  WideMoment.forward hp hs hk hi hq hr t

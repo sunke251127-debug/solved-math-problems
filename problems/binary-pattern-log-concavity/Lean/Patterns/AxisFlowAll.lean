@@ -14,6 +14,6 @@ import Patterns.AxisFlowRowFourSecond
 import Patterns.AxisFlowLagFourHigh
 import Patterns.AxisFlowRowRateActual
 import Patterns.AxisFlowRowSecondInitial
-import Patterns.AxisFlowPivotMomentRate
+import Patterns.AxisFlowPivotExactForward
 
 /-! Weight derivatives of finite rows by shortening a marked occurrence. -/

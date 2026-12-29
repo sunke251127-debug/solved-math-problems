@@ -11029,3 +11029,12 @@ import Patterns
 #print axioms Patterns.Weighted.AxisFlow.WideMoment.small
 #print axioms Patterns.Weighted.AxisFlow.WideMoment.slots
 #print axioms Patterns.Weighted.AxisFlow.WideMoment.rate_lower
+#print axioms Patterns.Weighted.AxisFlow.score_lift_rate
+#print axioms Patterns.Weighted.AxisFlow.PairFrame.raised_transfer
+#print axioms Patterns.Weighted.AxisFlow.PairFrame.raised_middle
+#print axioms Patterns.Weighted.AxisFlow.PairFrame.raised_direct_distortion
+#print axioms Patterns.Weighted.AxisFlow.exact_raised_allowance
+#print axioms Patterns.Weighted.AxisFlow.exact_length_budget
+#print axioms Patterns.Weighted.AxisFlow.WideMoment.forward
+#print axioms Patterns.Weighted.AxisFlow.PairFrame.raised_length
+#print axioms Patterns.Weighted.AxisFlow.PairFrame.wide_forward

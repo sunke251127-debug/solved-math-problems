@@ -11020,3 +11020,12 @@ standard Patterns.Weighted.AxisFlow.WideMoment.large
 standard Patterns.Weighted.AxisFlow.WideMoment.small
 standard Patterns.Weighted.AxisFlow.WideMoment.slots
 standard Patterns.Weighted.AxisFlow.WideMoment.rate_lower
+standard Patterns.Weighted.AxisFlow.score_lift_rate
+standard Patterns.Weighted.AxisFlow.PairFrame.raised_transfer
+standard Patterns.Weighted.AxisFlow.PairFrame.raised_middle
+standard Patterns.Weighted.AxisFlow.PairFrame.raised_direct_distortion
+standard Patterns.Weighted.AxisFlow.exact_raised_allowance
+standard Patterns.Weighted.AxisFlow.exact_length_budget
+standard Patterns.Weighted.AxisFlow.WideMoment.forward
+standard Patterns.Weighted.AxisFlow.PairFrame.raised_length
+standard Patterns.Weighted.AxisFlow.PairFrame.wide_forward
