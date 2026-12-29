@@ -1256,6 +1256,18 @@ $$s(u_s(t+1)-u)\le(1-u)^2,\qquad (s-2)(u_{s-2}(t+d)-u)\le2u(1-u)+d(1-u)^2.$$
 
 For $s\ge7$ the [remaining mass](Patterns/AxisFlowUlcFloor.lean) satisfies $F_{s-2}(t)\ge(6/7)(1-u)^2 F_s(t)$.
 
+<a name="ulc-shift"></a>
+## Two length shifts
+
+**Draft, pending verification.** Use $F_s$ from [the ratio estimates](#hit-pairs), with negative indices set to zero. Put $d=p-2\ge0$, $S=1+x+\cdots+x^{p-1}$, $M=x^{-d}S^2$ and $T_a=\binom{p+1-|a|}{3}$ on $[-d,d]$, zero elsewhere. Lean stores $x^d T$ as [a nonnegative array](Patterns/AxisFlowUlcCubic.lean). [Expanding both bounded factors](Patterns/AxisFlowUlcSplit.lean) gives
+
+$$M F_s=p^2xF_s+T F_{s-2}\quad(s\ge2).$$
+
+For $i\le j$, write $A\preceq B$ when $A_i B_j\ge A_j B_i$ for every such pair. The decreasing half of the correction gives [the comparison](Patterns/AxisFlowUlcWedge.lean) $MF_s\preceq xF_s$. When $s\ge4$, put $Y=TF_{s-2}$. The [two pure terms](Patterns/AxisFlowUlcCross.lean) after a second shift are bounded by squares. [The remaining term](Patterns/AxisFlowUlcTwice.lean) satisfies
+
+$$(M^2 F_s)_t F_s(t)-(M F_s)_t^2\le2p^2(Y_{t-1} F_s(t)-Y_t F_s(t-1)).$$
+
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

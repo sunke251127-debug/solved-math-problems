@@ -975,3 +975,11 @@ example {f : ℕ → ℝ} (h : HitBase f) (s t d : ℕ) :
       2*pileRatio f (s+4) t*(1-pileRatio f (s+4) t)+
         (d:ℝ)*(1-pileRatio f (s+4) t)^2 :=
   h.peel_block s t d
+
+example (d s : ℕ) (f : ℕ → ℝ) (h : HitBase f) :
+    Patterns.Length.Precedes (Patterns.Conv.convolve (hitSquare d) (hitPile f (s+2)))
+      (hitLag (d+1) (hitPile f (s+2))) := h.square_order d s
+
+example (d n : ℕ) :
+    boxes (d+2) 1 2 n =
+      ((d:ℝ)+2)^2*hitLag (d+1) hitRamp n + hitWedge d n := wedge_split d n

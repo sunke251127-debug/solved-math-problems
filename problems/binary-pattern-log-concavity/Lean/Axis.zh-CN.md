@@ -1256,6 +1256,18 @@ $$s(u_s(t+1)-u)\le(1-u)^2,\qquad (s-2)(u_{s-2}(t+d)-u)\le2u(1-u)+d(1-u)^2.$$
 
 若 $s\ge7$，[剩余系数](Patterns/AxisFlowUlcFloor.lean)还满足 $F_{s-2}(t)\ge(6/7)(1-u)^2 F_s(t)$。
 
+<a name="ulc-shift"></a>
+## 两次长度平移
+
+**证明稿，验证待核。** 沿用[相邻比值估计](#hit-pairs)中的 $F_s$，负下标补零。令 $d=p-2\ge0$、$S=1+x+\cdots+x^{p-1}$、$M=x^{-d}S^2$，在 $[-d,d]$ 上令 $T_a=\binom{p+1-|a|}{3}$，区间外置零。Lean 用[非负下标数组](Patterns/AxisFlowUlcCubic.lean)表示 $x^d T$。[展开两个有界因子](Patterns/AxisFlowUlcSplit.lean)得到
+
+$$M F_s=p^2xF_s+T F_{s-2}\quad(s\ge2).$$
+
+对 $i\le j$，记 $A\preceq B$ 表示所有这样的下标对都满足 $A_i B_j\ge A_j B_i$。利用修正项递减的半边可得[序关系](Patterns/AxisFlowUlcWedge.lean) $MF_s\preceq xF_s$。当 $s\ge4$ 时，令 $Y=TF_{s-2}$。第二次平移后，[两个纯项](Patterns/AxisFlowUlcCross.lean)分别由平方控制。[余下的交叉项](Patterns/AxisFlowUlcTwice.lean)满足
+
+$$(M^2 F_s)_t F_s(t)-(M F_s)_t^2\le2p^2(Y_{t-1} F_s(t)-Y_t F_s(t-1)).$$
+
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较
