@@ -1872,6 +1872,8 @@ $$
 -\max\left(0,\frac7{L+16}-\frac2{k+1}\right).
 $$
 
+Put $b_h=(k+1)\max(0,7/(L+16)-2/(k+1))/h$ for $h>0$ and $b_0=0$, with one common $L$ for each hit total. For $p=5$, $k\ge4$ and positive central products, [the reverse estimate](Patterns/AxisFlowPivotTurnApply.lean) still holds after including this signed term whenever the forward product does not exceed the larger of the reverse and central products. For [equal hit counts](Patterns/AxisFlowPivotSamePay.lean) the two mixed products are averaged before subtracting the correction, including when the slot counts differ by one.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

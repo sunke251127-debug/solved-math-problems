@@ -1872,6 +1872,8 @@ $$
 -\max\left(0,\frac7{L+16}-\frac2{k+1}\right).
 $$
 
+当 $h>0$ 时取 $b_h=(k+1)\max(0,7/(L+16)-2/(k+1))/h$，另取 $b_0=0$。同一命中总数使用相同的 $L$。当 $p=5$、$k\ge4$ 且中心乘积为正时，只要正向乘积不超过反向和中心乘积中的较大者，加入带符号的修正项后[反向估计](Patterns/AxisFlowPivotTurnApply.lean)仍然成立。对[相同命中次数](Patterns/AxisFlowPivotSamePay.lean)，先把两个混合乘积平均，再扣除修正项。这也覆盖槽数相差一的情形。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

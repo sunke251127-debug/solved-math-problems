@@ -1680,3 +1680,20 @@ example {k s : ℕ} {L : ℝ} (hk : k ≤ s) (hl : 0 ≤ L) (hc : 0 < fiveCredit
     (Y-1)^2-(8/(L+8)-3/(2*((s:ℝ)+1))) ≤
       (1+fiveFee L)*(Y-1)^2-fiveCredit k L*Y :=
   five_credit_pay hk hl hc Y
+
+example {k s r w i j n a t v : ℕ} {L : ℝ} (F : PairFrame 5 k s r w i j)
+    (hr : 2*i ≤ r) (ht : n=sliceStart 5 s r i a+t) (hv : n=sliceStart 5 s w j a+v)
+    (hm : (t:ℝ)+v ≤ 2*L) :
+    let S := raisedRaw 5 s n r i a
+    let T := raisedRaw 5 s n w j a
+    (S.lo*T.hi ≤ S.mid*T.mid ∨ S.lo*T.hi ≤ S.hi*T.lo) →
+    S.Balanced k i j L T :=
+  F.five_pay_turn hr ht hv hm
+
+example {k s r w i n a : ℕ} {L : ℝ}
+    (hk : k ≤ s) (hs : 1 ≤ s) (hr : 1 ≤ r) (hw₀ : 1 ≤ w)
+    (hw : r ≤ w+1) (hw' : w ≤ r+1) (hb : r ≤ s+1) (he : w ≤ s+1)
+    (hm : ∀ t v, n=sliceStart 5 s r i a+t → n=sliceStart 5 s w i a+v →
+      (t:ℝ)+v ≤ 2*L) :
+    (raisedRaw 5 s n r i a).Balanced k i i L (raisedRaw 5 s n w i a) :=
+  five_same_pay hk hs hr hw₀ hw hw' hb he hm
