@@ -1636,6 +1636,19 @@ The [original three tests](Patterns/AxisFlowPivotCertificates.lean) imply the sc
 
 For $P=2$, [the remaining comparison](Patterns/AxisFlowPivotSecond.lean) has $2\le p\le40$ and $k\ge4$, with $k\le15$ when $p\ge26$. These tests still range over all supported lengths.
 
+<a name="width-two-newton"></a>
+## A Newton inequality at actual width two
+
+**Draft, pending verification.** A [fixed-degree comparison](Patterns/AxisFlowFibreMinor.lean) applies whenever the two-slot length kernels are log-concave for the whole range of pair weights. This holds at $p=2,3$ for every $z\ge0$. The proof takes out the optional first edge, compares the unmarked rows one and two slots apart, and then restores that edge.
+
+At $p=2$, write $B_{r,s}$ for the weighted row of $r$ slots at binomial degree $s$, with length $n$ measured after the boundary offset. Let $e=0,1$ indicate the first edge. The [root calculation](Patterns/FourRecurrence.lean) and its [Newton bound](Patterns/AxisFlowFibreNewton.lean) use only nonnegativity of the weight. Put $t=n-2r+\lfloor3(r+e)/2\rfloor-s$. If $1\le r\le s+1$, $2r\le n$, $s,t\ge1$ and $B_{r,s}>0$, the [two comparisons](Patterns/AxisFlowFibreRectangle.lean) give
+
+$$
+(s+1)(t+1)B_{r-1,s-1}B_{r+1,s+1}\le stB_{r-1,s}B_{r+1,s}.
+$$
+
+The remaining comparison concerns three rows at **the same degree**.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

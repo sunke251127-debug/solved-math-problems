@@ -8,7 +8,7 @@ namespace Patterns.Four
 open Finset Conv Polynomial
 
 namespace Law
-variable (w : Law)
+variable {Z : ℝ} (w : Law Z)
 
 def G : ℕ → ℝ[X]
   | 0 => 1

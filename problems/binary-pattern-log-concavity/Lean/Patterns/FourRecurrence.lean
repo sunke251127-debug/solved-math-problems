@@ -10,14 +10,16 @@ open Finset Conv Polynomial
 
 open scoped ComplexConjugate
 
-structure Law where
+/-- The default upper bound retains the unit-activity law.
+The root and Newton arguments work with any upper bound. -/
+structure Law (Z : ℝ := 1) where
   e : Bool
   z : ℝ
   hz : 0 ≤ z
-  hz' : z ≤ 1
+  hz' : z ≤ Z
 
 namespace Law
-variable (w : Law)
+variable {Z : ℝ} (w : Law Z)
 
 /-- For r ≥ 1 the cost polynomial is x^(r−e) P_r(1+x). -/
 def P : ℕ → ℂ[X]

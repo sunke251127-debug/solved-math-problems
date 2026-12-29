@@ -1636,6 +1636,19 @@ $$
 
 取 $P=2$ 时，[剩余比较](Patterns/AxisFlowPivotSecond.lean)只涉及 $2\le p\le40$ 且 $k\ge4$ 的中心，若 $p\ge26$ 则另有 $k\le15$。这里仍需考察所有满足正性条件的长度。
 
+<a name="width-two-newton"></a>
+## 实际宽度二的牛顿不等式
+
+**证明稿，待验证。** 只要所有配对权重下的双格长度序列都对数凹，就有[固定次数的比较](Patterns/AxisFlowFibreMinor.lean)。在 $p=2,3$ 时，这对一切 $z\ge0$ 成立。证明先分离可选的首边，比较相差一格和两格的无标记行，再把首边合回去。
+
+取 $p=2$。用 $B_{r,s}$ 表示 $r$ 格、二项式次数为 $s$ 的加权计数，长度 $n$ 已扣除边界偏移。首边标记为 $e=0,1$。[根的位置](Patterns/FourRecurrence.lean)和相应的[牛顿不等式](Patterns/AxisFlowFibreNewton.lean)只需权重非负。令 $t=n-2r+\lfloor3(r+e)/2\rfloor-s$。若 $1\le r\le s+1$、$2r\le n$、$s,t\ge1$ 且 $B_{r,s}>0$，[两次比较](Patterns/AxisFlowFibreRectangle.lean)给出
+
+$$
+(s+1)(t+1)B_{r-1,s-1}B_{r+1,s+1}\le stB_{r-1,s}B_{r+1,s}.
+$$
+
+余下的问题是比较**二项式次数相同**的三行。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

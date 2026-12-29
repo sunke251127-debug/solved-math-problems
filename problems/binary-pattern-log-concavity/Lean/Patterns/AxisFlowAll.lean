@@ -6,5 +6,6 @@ import Patterns.AxisFlowShort
 import Patterns.AxisFlowStairShort
 import Patterns.AxisFlowEntryAlternatives
 import Patterns.AxisFlowPivotSecond
+import Patterns.AxisFlowFibreRectangle
 
 /-! Weight derivatives of finite rows by shortening a marked occurrence. -/

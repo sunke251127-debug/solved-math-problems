@@ -1386,3 +1386,15 @@ example (hz : 0 ≤ z) : z ∈ valid 2 1 ↔
     ∀ c : Center, 2 ≤ c.p → c.p ≤ 40 → 4 ≤ c.k → (26 ≤ c.p → c.k ≤ 15) →
       0 < c.row z c.k → reference 2 1 z ≤ c.gap z :=
   second_widths_iff hz
+
+example {Z : ℝ} (m : Model Z) {p s r : ℕ} (hp : p=2 ∨ p=3) (hr : r ≤ s+1) :
+    Patterns.Length.Precedes (Avoid.track m p r s) (Avoid.track m p (r+1) s) :=
+  Fibre.track_order (regular_pairs hp m.hz) hr
+
+example {Z : ℝ} (m : Model Z) {e : Bool} {n r s t : ℕ}
+    (he : m.boundary=(e.toNat:ℝ)) (hr : 1 ≤ r) (hr' : r ≤ s+1) (hn : 2*r ≤ n)
+    (hcap : n-2*r+3*(r+e.toNat)/2=s+t) (hs : 1 ≤ s) (ht : 1 ≤ t)
+    (hu : 0 < Fibre.fixed m n r s) :
+    ((s:ℝ)+1)*((t:ℝ)+1)*(Fibre.fixed m n (r-1) (s-1)*Fibre.fixed m n (r+1) (s+1)) ≤
+      (s:ℝ)*t*(Fibre.fixed m n (r-1) s*Fibre.fixed m n (r+1) s) :=
+  Fibre.rectangle he hr' hr hn hcap hs ht hu

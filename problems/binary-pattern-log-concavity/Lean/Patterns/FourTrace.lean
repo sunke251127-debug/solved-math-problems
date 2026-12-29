@@ -8,7 +8,7 @@ open Finset Conv Polynomial
 
 open scoped ComplexConjugate
 namespace Law
-variable (w : Law)
+variable {Z : ℝ} (w : Law Z)
 
 theorem monic_degree (r : ℕ) : (w.P r).Monic ∧ (w.P r).natDegree=w.depth r := by
   induction r using Nat.strong_induction_on with
