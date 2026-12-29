@@ -1917,6 +1917,8 @@ $$
 
 [整数比较](Patterns/AxisFlowPackSign.lean)现在也适用于有符号系数。对四元多项式，先将[四个指数按混合进位制编码](Patterns/AxisFlowPackIndex.lean)。若系数绝对值之和严格小于 $2^k$，就以 $2^{k+1}$ 为底，给每个系数加上 $2^k$。所得数位的最高位为一，当且仅当原系数非负。[可靠性定理](Patterns/AxisFlowPackTerm.lean)证明了检验通过的多项式在四个变量均非负时取非负值。系数界和位掩码都由 Lean 内核核验。
 
+记 $x=q-1$、$y=j$、$u=d-1$、$e=s+1-q-2i$。[多项式判据](Patterns/AxisFlowPackFiveForm.lean)按是否使用增长估计划分为两种。对 $0\le e\le3$ 且 $2t\le5x+3$ 的情形，[覆盖定理](Patterns/AxisFlowPackFiveCover.lean)证明，或者原多项式非负，或者 $2t+4u\le x+2y$ 且改进后的多项式非负。证明将 $2t\le5x$ 的区域分成[十一个锥](Patterns/AxisFlowPackFiveJoinRight.lean)，其余三个可能的差值按[奇偶性](Patterns/AxisFlowPackFiveEdges.lean)处理。四个变量均没有搜索上限。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

@@ -1917,6 +1917,8 @@ The [iterated step](Patterns/AxisFlowPivotFiveRepeat.lean) gains a factor of at 
 
 The [integer comparison](Patterns/AxisFlowPackSign.lean) now allows signed coefficients. To evaluate a polynomial in four variables, [encode each exponent tuple](Patterns/AxisFlowPackIndex.lean) in mixed radix. For a strict bound $2^k$ on the total absolute coefficient mass, use base $2^{k+1}$ and add $2^k$ to each coefficient. Its high bit is one exactly when the original coefficient is nonnegative. [The soundness theorem](Patterns/AxisFlowPackTerm.lean) proves that a successful mask check gives nonnegativity on the nonnegative orthant. The kernel checks the mass bound and the mask.
 
+Write $x=q-1$, $y=j$, $u=d-1$ and $e=s+1-q-2i$. The [polynomial test](Patterns/AxisFlowPackFiveForm.lean) has two versions, according to the use of the growth estimate. For $0\le e\le3$ and $2t\le5x+3$, [the coverage theorem](Patterns/AxisFlowPackFiveCover.lean) proves that the original polynomial is nonnegative, or that $2t+4u\le x+2y$ and the improved polynomial is nonnegative. The proof treats $2t\le5x$ by [eleven cones](Patterns/AxisFlowPackFiveJoinRight.lean) and the three possible remaining differences by [parity](Patterns/AxisFlowPackFiveEdges.lean). No search bound is imposed on the four variables.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

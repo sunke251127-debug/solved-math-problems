@@ -1723,3 +1723,7 @@ example (a b c d : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hd : 0 ≤
     0 ≤ (a+2*b)*(a+b)-a*b+c*d+1 := by
   exact Term.nonneg ((varA+2*varB)*(varA+varB)-varA*varB+varC*varD+1)
     (k:=10) (by decide +kernel) (x:=(a,b,c,d)) ⟨ha,hb,hc,hd⟩
+
+example {x t e : ℕ} {y d : ℝ} (he : e ≤ 3) (hy : 0 ≤ y) (hd : 0 ≤ d)
+    (ht : 2*t ≤ 5*x+3) : FiveCheck.covers e x y d t :=
+  FiveCheck.covered he hy hd ht
