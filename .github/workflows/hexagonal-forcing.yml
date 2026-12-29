@@ -138,7 +138,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [11, 16, 17, 18, 19, 20, 21, 12, 13, 14, 15, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+        part: [11, 16, 17, 18, 19, 20, 21, 22, 12, 13, 14, 15, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     defaults:
@@ -246,6 +246,9 @@ jobs:
           python3 -S code/lean_threefold.py
           python3 -S code/nine_id.py --test
           python3 -S code/threefold.py --test
+          python3 -S code/lean_mirror_stop.py
+          python3 -S code/lean_mirror_six.py
+          python3 -S code/dihedral.py --test
 
       - name: Compare the original coordinate archives and the independent moment tests
         run: |

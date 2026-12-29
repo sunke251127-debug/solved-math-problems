@@ -44,6 +44,8 @@ $n>0$ 时，Lean 已给出 [$J(4n+3)$ 的精确值](problems/hexagonal-forcing/f
 
 当 $k\ge 3$ 时，[具有三重旋转对称的最优图](problems/hexagonal-forcing/notes/44-三重旋转对称的精确参数谱.md)存在[当且仅当](problems/hexagonal-forcing/formal/twelve/SpinSpectrum.lean) $k\equiv 3,6\pmod {12}$。这些阶数的最优图都没有六重旋转对称。见[任意阶坐标生成器](problems/hexagonal-forcing/code/threefold.py)。
 
+其中[有镜轴](problems/hexagonal-forcing/formal/twelve/DihedralSpectrum.lean)的三重旋转最优图恰在 $k=3$ 或 $k\equiv6\pmod{24}$ 存在。除 $k=3$ 外，其余允许三重旋转的阶数都能实现[无镜轴的例子](problems/hexagonal-forcing/formal/twelve/RotatingOnly.lean)。参见[证明](problems/hexagonal-forcing/notes/45-三重旋转最优图的镜轴与手性.md)与[两类构造](problems/hexagonal-forcing/code/dihedral.py)。
+
 固定阶数后，联合最优图的[最低项系数即可恢复整张频数表](problems/hexagonal-forcing/formal/twelve/BottomLaw.lean)。[解码方法与极值取等条件](problems/hexagonal-forcing/notes/35-最低项重构与两个极值.md)覆盖任意正整数阶。
 
 [最低项最小间隔与取等对](problems/hexagonal-forcing/notes/36-最低项最小间隔与取等对.md)给出[带误差重构的准确阈值](problems/hexagonal-forcing/formal/twelve/StepLaw.lean)。例如十七阶的最小正差为 128，误差 63 内保证唯一，误差 64 时已有歧义。

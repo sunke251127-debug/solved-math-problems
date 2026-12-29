@@ -49,6 +49,7 @@ $$
 - 对任意 $k\ge1$，有负权关联的最优图[没有非恒等的六角格对称](formal/twelve/DuoChiral.lean)。负权所在的枢纽及其一处接触格唯一确定。[十阶负权子类](notes/42-负权最优图的不对称性与十阶完整分类.md)有 [1,950 个全等类](formal/twelve/DuoResult.lean)，禁止镜像后有 [3,900 个定向类](formal/twelve/SignedCount.lean)。两项计数均由 Lean 证明，另有[原始档案行号](data/negative_join.csv)可逐图核对。
 - [九阶全部 75 格最优图](notes/43-九阶最优形状的完整分类与三十二位判别.md)共有 [82,017 个全等类](formal/twelve/NineResults.lean)。154 类有镜轴，156 类有半转，81,707 类只有恒等对称。只允许平移和旋转时有 163,880 类。[32 位判据](code/nine_id.py)用格心矩区分这些定向全等类。
 - 当 $k\ge 3$ 时，[具有三重旋转对称的最优图](notes/44-三重旋转对称的精确参数谱.md)存在[当且仅当](formal/twelve/SpinSpectrum.lean) $k\equiv 3,6\pmod {12}$。这些阶数的最优图都没有六重旋转对称。见[任意阶坐标生成器](code/threefold.py)。
+- 其中[有镜轴](formal/twelve/DihedralSpectrum.lean)的三重旋转最优图恰在 $k=3$ 或 $k\equiv6\pmod{24}$ 存在。除 $k=3$ 外，其余允许三重旋转的阶数都能实现[无镜轴的例子](formal/twelve/RotatingOnly.lean)。参见[证明](notes/45-三重旋转最优图的镜轴与手性.md)与[两类构造](code/dihedral.py)。
 
 - [单项重构](formal/twelve/BottomLaw.lean)将联合最优图所需的信息降为一个整数。固定 $k$ 后，强迫数恰为 $k$ 的最大独立集数量完全决定整张频数表。[最低项的两个极值](notes/35-最低项重构与两个极值.md)和全部取等序列有明确公式。[整数解码器](code/bottom_counts.py)能直接给出完整系数。
 
@@ -59,7 +60,7 @@ $$
 - [八阶全部 2,101 类最优形状](notes/29-八阶全部最优形状的分类.md)有 1,188 类含枢纽，913 类由三个六端区组成。[Lean 的双向分类](formal/Complete8.lean)还证明六个组的划分与所选完美匹配无关。[索引](data/assembly8.csv)将每个拼接参数对应到原坐标表。
 - [六阶最优图](notes/31-六阶的完整分类与多区域下界.md)的 [Lean 完整分类](formal/twelve/Complete6.lean)给出 4,309 类，其中 128 类为单区域、1,048 类为双区域、3,133 类为三区域。$J(6)=512$，恰有 11 类取等且同谱。多区域的最小值 2,080 有 125 类取等。另有[任意区域数的严格乘积界](formal/TreeMass.lean)。至此已形式化一至九阶全部最优图、联合最优图及联合最优谱的计数。
 - [所有余类的次级极值](notes/32-所有余类的次级极值与十九种截短格形.md)给出 $k=4n+3+r\ge4$，$0\le r\le3$ 时的 $J(k)=2^r a_n$。[Lean](formal/twelve/GeneralJoint.lean) 证明 $k\ge7$ 时用[十九种截短图](notes/tiles19.svg)、共享端类型和 13 格区数即可判定联合取等。对于 $k\ge3$ 的最优图，任一分解中出现正几何缺陷都会使 $I(G)>649J(k)/362$。
-- [形式化验证说明](notes/06-形式化验证说明.md)按模块列出范围。[运行方法](formal/README.md)涵盖 8,707 个模块的空目录重建、3,907 条声明的公理核对及同一 Lean 内核的重放。
+- [形式化验证说明](notes/06-形式化验证说明.md)按模块列出范围。[运行方法](formal/README.md)涵盖 8,749 个模块的空目录重建、4,030 条声明的公理核对及同一 Lean 内核的重放。
 
 ## 补充研究与计算证据
 

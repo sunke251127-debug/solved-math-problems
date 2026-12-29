@@ -44,6 +44,8 @@ At $k=9$, [all 75-cell minimizers](problems/hexagonal-forcing/notes/43-九阶最
 
 For $k\ge 3$, [a minimizer with a $120^\circ$ rotation exists](problems/hexagonal-forcing/formal/twelve/SpinSpectrum.lean) exactly when $k\equiv 3,6\pmod{12}$. No minimizer in this range has a $60^\circ$ rotation. See [the proof for all orders](problems/hexagonal-forcing/notes/44-三重旋转对称的精确参数谱.md) and [coordinate generator](problems/hexagonal-forcing/code/threefold.py).
 
+[A threefold minimizer with a reflection](problems/hexagonal-forcing/formal/twelve/DihedralSpectrum.lean) exists exactly at $k=3$ or $k\equiv6\pmod{24}$ in this range. [A chiral one](problems/hexagonal-forcing/formal/twelve/RotatingOnly.lean) exists at all the threefold orders except $3$. See [both proofs](problems/hexagonal-forcing/notes/45-三重旋转最优图的镜轴与手性.md) and [construct either type](problems/hexagonal-forcing/code/dihedral.py).
+
 For joint optimizers at fixed $k$, [one count suffices](problems/hexagonal-forcing/formal/twelve/BottomLaw.lean) to recover the entire forcing distribution. The [decoder](problems/hexagonal-forcing/code/bottom_counts.py) takes the number of maximum independent sets with forcing number $k$.
 
 [Exact spacing and equality cases](problems/hexagonal-forcing/notes/36-最低项最小间隔与取等对.md) give the [sharp recovery threshold](problems/hexagonal-forcing/formal/twelve/StepLaw.lean) for a noisy count. At order 17 an error of 63 is safe and an error of 64 can be ambiguous.

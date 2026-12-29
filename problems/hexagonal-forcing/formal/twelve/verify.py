@@ -1,8 +1,8 @@
 """Kernel replay for the contact and extremal tables, with optional distribution.
 
 Use 'plan' to check the dependency partition. A core build runs check.py
-with --replay --export DIR. Build each part (0 through 21) with 'piece'.
-The final 'join' requires all 23 same-source bundles. 'local' builds
+with --replay --export DIR. Build each part (0 through 22) with 'piece'.
+The final 'join' requires all 24 same-source bundles. 'local' builds
 everything in one empty directory and uses a single --fresh replay.
 All compilation modes need Lean and mathlib 4.28.0, never a network.
 """
@@ -23,7 +23,7 @@ BASE = PAGE.parent
 PROJECT = runpy.run_path(str(BASE/"check.py"))
 ROOT = set(PROJECT["NAMES"])
 PAGES = 11
-PARTS = PAGES+11
+PARTS = PAGES+12
 SIZE = {10: 60, 11: 157, 12: 411, 13: 1097}
 TABLES = [f"Table{n}" for n in SIZE]
 GLUE = TABLES + ["Complete6", "ChartJoin", "GeneralJoint", "MomentLaw", "JointWings", "BottomLaw", "StepLaw",
@@ -1142,7 +1142,130 @@ Hex.Honey.ThreeCredit.fork
 Hex.Honey.QuotientData.Socket.charge
 Hex.Honey.QuotientData.CenterTable.discount
 Hex.Honey.QuotientData.CenterTable.optimal_floor
-Hex.Honey.QuotientData.CenterTable.three""".split())
+Hex.Honey.QuotientData.CenterTable.three
+Hex.Honey.World.clip_centered
+Hex.Honey.World.ThirdTurn.six_center
+Hex.Honey.Chart.pull_pair
+Hex.Honey.World.read_roster
+Hex.Honey.World.roster_branch
+Hex.Honey.dihedral_order
+Hex.Honey.dihedral_optima
+Hex.Honey.OnRay.move
+Hex.Honey.OnRay.chart
+Hex.Honey.OnRay.orbit
+Hex.Honey.Triangular.bary_zero
+Hex.Honey.bary_fixed
+Hex.Honey.Pose.involutive_mirror
+Hex.Honey.Pose.involutive_chart
+Hex.Honey.Grow.MirrorSix.separate
+Hex.Honey.Grow.MirrorSix.sheet
+Hex.Honey.Grow.MirrorSix.center
+Hex.Honey.Grow.MirrorSix.checkdue000
+Hex.Honey.Grow.MirrorSix.checkdue001
+Hex.Honey.Grow.MirrorSix.checkdue010
+Hex.Honey.Grow.MirrorSix.checkdue011
+Hex.Honey.Grow.MirrorSix.checkdue100
+Hex.Honey.Grow.MirrorSix.checkdue101
+Hex.Honey.Grow.MirrorSix.checkdue110
+Hex.Honey.Grow.MirrorSix.checkdue111
+Hex.Honey.Grow.MirrorSix.payment
+Hex.Honey.World.Mirror.large_center
+Hex.Honey.World.ThirdTurn.next
+Hex.Honey.World.Mirror.next
+Hex.Honey.World.ThirdTurn.some_light
+Hex.Honey.World.Mirror.unique_area
+Hex.Honey.World.Mirror.area_of_cell
+Hex.Honey.World.Mirror.no_fixed_room
+Hex.Honey.World.ThirdTurn.reflection
+Hex.Honey.Grow.MirrorSix.shell
+Hex.Honey.Grow.MirrorSix.table
+Hex.Honey.Grow.MirrorSix.socket0
+Hex.Honey.Grow.MirrorSix.socket1
+Hex.Honey.Grow.MirrorSix.socket2
+Hex.Honey.Grow.MirrorSix.socket3
+Hex.Honey.Grow.MirrorSix.socket4
+Hex.Honey.Grow.MirrorSix.socket5
+Hex.Honey.Grow.MirrorSix.sharp
+Hex.Honey.Grow.MirrorSix.rotation
+Hex.Honey.Grow.MirrorSix.mirror
+Hex.Honey.Congruent.take_mirror
+Hex.Honey.mirror_at_three
+Hex.Honey.mirror_from_turn
+Hex.Honey.World.Mirror.fixed_here
+Hex.Honey.World.ThirdTurn.rays
+Hex.Honey.World.ThirdTurn.wing_misses
+Hex.Honey.World.ThirdTurn.no_small_center
+Hex.Honey.World.ThirdTurn.order_bound
+Hex.Honey.mirror_axis_colour
+Hex.Honey.World.Mirror.area
+Hex.Honey.World.Mirror.port
+Hex.Honey.World.Mirror.room
+Hex.Honey.World.Mirror.area_action
+Hex.Honey.World.Mirror.gate_action
+Hex.Honey.World.Mirror.port_size
+Hex.Honey.World.Mirror.free_terminals
+Hex.Honey.paired_card
+Hex.Honey.QuotientData.Socket.bill
+Hex.Honey.QuotientData.CenterTable.mixed
+Hex.Honey.QuotientData.three_pairs
+Hex.Honey.mem_port_rim
+Hex.Honey.MultiCredit.attach
+Hex.Honey.MultiCredit.close
+Hex.Honey.Apart.lift_sdiff
+Hex.Honey.Grow.rayBlock_of_review
+Hex.Honey.World.ray_neighbour
+Hex.Honey.World.ray_wing
+Hex.Honey.Grow.roster0
+Hex.Honey.Grow.rayPoses0
+Hex.Honey.Grow.roster1
+Hex.Honey.Grow.rayPoses1
+Hex.Honey.Grow.roster2
+Hex.Honey.Grow.rayPoses2
+Hex.Honey.Grow.roster3
+Hex.Honey.Grow.rayPoses3
+Hex.Honey.Grow.roster4
+Hex.Honey.Grow.rayPoses4
+Hex.Honey.Grow.roster5
+Hex.Honey.Grow.rayPoses5
+Hex.Honey.Grow.obstruction0
+Hex.Honey.Grow.obstruction1
+Hex.Honey.Grow.obstruction2
+Hex.Honey.Grow.obstruction3
+Hex.Honey.Grow.obstruction4
+Hex.Honey.Grow.obstruction5
+Hex.Honey.Grow.all_obstructions
+Hex.Honey.Grow.addRay_checked
+Hex.Honey.only_three_optima
+Hex.Honey.two_rotation_types
+Hex.Honey.ThreeArms.lifted_arm
+Hex.Honey.ThreeArms.Block.raised_arms
+Hex.Honey.ThreeArms.MirrorCentre.realize
+Hex.Honey.ThreeArms.reflect_map
+Hex.Honey.ThreeArms.lift_map
+Hex.Honey.ThreeArms.reflect_card
+Hex.Honey.ThreeArms.reflect_union
+Hex.Honey.ThreeArms.reflect_twice
+Hex.Honey.ThreeArms.reflect_turn
+Hex.Honey.ThreeArms.orbit_turn
+Hex.Honey.ThreeArms.orbit_reflect
+Hex.Honey.ThreeArms.dihedral_symmetry
+Hex.Honey.ThreeArms.reflect_apart
+Hex.Honey.ThreeArms.inside.sep
+Hex.Honey.ThreeArms.inside.mirror_sep
+Hex.Honey.ThreeArms.inside.cross
+Hex.Honey.ThreeArms.rotate_credit
+Hex.Honey.ThreeArms.turn_strip
+Hex.Honey.ThreeArms.grow_three
+Hex.Honey.ThreeArms.MirrorCentre.join
+Hex.Honey.QuotientData.PortSheet.nil
+Hex.Honey.QuotientData.CenterTable.enter
+Hex.Honey.QuotientData.CenterTable.settle
+Hex.Honey.ThreeArms.Block.branches_with
+Hex.Honey.ThreeArms.Centre.unreflected
+Hex.Honey.ThreeArms.chiral_step
+Hex.Honey.ThreeArms.chiral_six
+Hex.Net.level_map
+Hex.Net.tree_fixed_unique""".split())
 
 
 def require(test, msg):
@@ -1897,6 +2020,17 @@ SpinEnd86 SpinHub SpinSix SpinSpectrum SpinStep98 SpursV
 ThirdAreas ThirdCore ThirdCycle ThirdOrder ThirdPlace ThreeSocket
 TollFloor TollWhole TripleFloor
 """.split())
+    tag = PART_NAMES[22]
+    groups[tag].extend(["RotatingOnly"])
+    owners[tag].update("""
+CentralZero ClearSeats DihedralSpectrum GridAxis MirrorAxis MirrorBase
+MirrorBills MirrorBudget MirrorFixed MirrorMesh MirrorMove MirrorRays
+MirrorStop MirrorTint MirrorWorld PairParity PairedFloor PortQueue
+RayBodies RayCheck RayNeighbour RaySeats0 RaySeats1 RaySeats2
+RaySeats3 RaySeats4 RaySeats5 RayStop0 RayStop1 RayStop2
+RayStop3 RayStop4 RayStop5 RayStops RayWings RotatingOnly
+SixArms SixGeometry SixJoin SocketList SpinAlone TreeFixed
+""".split())
     return owners, groups
 
 
@@ -2024,7 +2158,7 @@ def run():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("mode",choices=["plan", "piece", "join", "local"])
     p.add_argument("--part",type=int,choices=range(PARTS))
-    p.add_argument("--bundles",type=Path,help="Parent of core, part0, ..., part21")
+    p.add_argument("--bundles",type=Path,help="Parent of core, part0, ..., part22")
     p.add_argument("--mathlib",type=Path,default=PROJECT["LOCAL"]/"mathlib4-v4.28.0")
     tool = PROJECT["DEFAULT_LEAN"]
     p.add_argument("--lean",default=str(tool) if tool.is_file() else shutil.which("lean"))

@@ -70,6 +70,8 @@ At $k=9$, [all 75-cell minimizers](notes/43-九阶最优形状的完整分类与
 
 For $k\ge 3$, [a minimizer with a $120^\circ$ rotation exists](formal/twelve/SpinSpectrum.lean) exactly when $k\equiv 3,6\pmod{12}$. No minimizer in this range has a $60^\circ$ rotation. See [the proof for all orders](notes/44-三重旋转对称的精确参数谱.md) and [coordinate generator](code/threefold.py).
 
+[A threefold minimizer with a reflection](formal/twelve/DihedralSpectrum.lean) exists exactly at $k=3$ or $k\equiv6\pmod{24}$ in this range. [A chiral one](formal/twelve/RotatingOnly.lean) exists at all the threefold orders except $3$. See [both proofs](notes/45-三重旋转最优图的镜轴与手性.md) and [construct either type](code/dihedral.py).
+
 A [single count determines the whole frequency table](formal/twelve/BottomLaw.lean) for joint optima of any fixed positive order. Count just the maximum independent sets with forcing number $k$. The [decoder](code/bottom_counts.py) recovers both the table and, for $k\ge7$, the path reading up to reversal. See [the proof and all extremal readings](notes/35-最低项重构与两个极值.md).
 
 The [sharp spacing theorem](formal/twelve/StepLaw.lean) classifies every closest pair of attainable counts and gives the exact tolerance for integer errors. At order 17 the minimum distance is 128. The [decoder with an error bound](code/bottom_steps.py) recovers one table with a guaranteed error at most 63. See [the formula and equality cases](notes/36-最低项最小间隔与取等对.md).
