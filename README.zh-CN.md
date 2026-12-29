@@ -36,6 +36,8 @@ $n>0$ 时，Lean 已给出 [$J(4n+3)$ 的精确值](problems/hexagonal-forcing/f
 
 [所有阶数的三方共用端分类](problems/hexagonal-forcing/notes/40-最优形状中三方共用端的完整参数表.md)给出最优形状中三方共用端数、负权关联数和中心端数的[精确参数表](problems/hexagonal-forcing/formal/twelve/TrineResult.lean)。三方共用端最多两个，首次出现于九阶，首次成对出现于十四阶。负权只在 $k\ge10$ 且 $k\equiv2\pmod4$ 时可能出现，至多一处。参数表从十五阶起以 4 为最小周期。
 
+在 $k=9$、75 格的面积最优图中，[含三方共用端的形状](problems/hexagonal-forcing/notes/41-九阶最优形状中三方共用端的全部全等类.md)恰有 [5,561 个全等类](problems/hexagonal-forcing/formal/twelve/NonaResult.lean)。Lean 证明四组代表的大小分别为 1,022、1,694、1,809、1,036，并证明任一合格图与其中唯一一个代表全等。
+
 固定阶数后，联合最优图的[最低项系数即可恢复整张频数表](problems/hexagonal-forcing/formal/twelve/BottomLaw.lean)。[解码方法与极值取等条件](problems/hexagonal-forcing/notes/35-最低项重构与两个极值.md)覆盖任意正整数阶。
 
 [最低项最小间隔与取等对](problems/hexagonal-forcing/notes/36-最低项最小间隔与取等对.md)给出[带误差重构的准确阈值](problems/hexagonal-forcing/formal/twelve/StepLaw.lean)。例如十七阶的最小正差为 128，误差 63 内保证唯一，误差 64 时已有歧义。

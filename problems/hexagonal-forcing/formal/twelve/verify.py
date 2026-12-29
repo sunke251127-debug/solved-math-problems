@@ -679,7 +679,89 @@ Hex.Honey.World.fork_limit
 Hex.Honey.World.two_forks_min
 Hex.Honey.World.six_no_triples
 Hex.Honey.World.fork_min
-Hex.Honey.World.loss_min""".split())
+Hex.Honey.World.loss_min
+Hex.Honey.PivotAt.need
+Hex.Honey.pivot_start
+Hex.Honey.OverlapAt.keep_pivot
+Hex.Honey.OverlapAt.grow_at
+Hex.Honey.OverlapAt.grow_pivot
+Hex.Honey.Permits.keeps
+Hex.Honey.Chart.permits_map
+Hex.Honey.Chart.held_at_map
+Hex.Honey.Chart.base_map
+Hex.Honey.LockedArm.map
+Hex.Honey.World.uniform_block
+Hex.Honey.World.pivot_end
+Hex.Honey.World.pivot_triple
+Hex.Honey.SupportedPivot.add
+Hex.Honey.SupportedPivot.triple
+Hex.Honey.SupportedPivot.join_two
+Hex.Honey.QuotientData.CenterTable.pivot
+Hex.Honey.QuotientData.CenterTable.arm
+Hex.Honey.LockedArm.turn
+Hex.Honey.Grow.PivotBoard.far
+Hex.Honey.Grow.PivotBoard.free
+Hex.Honey.Grow.PivotBoard.len
+Hex.Honey.Grow.PivotPins.add
+Hex.Honey.Grow.PivotPins.nil
+Hex.Honey.Grow.PivotBoard.append
+Hex.Honey.Grow.TripleStock.sound
+Hex.Honey.Grow.sound_pivot
+Hex.Honey.Grow.Booklet.pivot
+Hex.Honey.Grow.PivotBook.add
+Hex.Honey.World.place_inverse
+Hex.Honey.World.place_vertex
+Hex.Honey.World.place_state
+Hex.Honey.World.place_step
+Hex.Honey.World.place_same
+Hex.Honey.World.place_lab
+Hex.Honey.World.place_restore
+Hex.Honey.World.place_recover
+Hex.Honey.World.place_order
+Hex.Honey.World.place_end
+Hex.Honey.World.place_room
+Hex.Honey.World.place_count
+Hex.Honey.World.place_fork_bound
+Hex.Honey.World.place_forks
+Hex.Honey.Congruent.keeps_triple
+Hex.Honey.Grow.CountsClasses.unique
+Hex.Honey.Grow.Tagged.classified
+Hex.Honey.Grow.PivotBook.catalogue
+Hex.Honey.Grow.CountsClasses.lower
+Hex.Honey.World.nine_star
+Hex.Honey.World.NineStar.mem
+Hex.Honey.World.NineStar.arity
+Hex.Honey.World.NineStar.linked
+Hex.Honey.World.NineStar.find_arm
+Hex.Honey.World.NineArm.short
+Hex.Honey.World.NineArm.post_ne
+Hex.Honey.World.NineArm.off_room
+Hex.Honey.World.NineArm.off_parent
+Hex.Honey.World.NineArm.far
+Hex.Honey.World.NineArm.back
+Hex.Honey.World.NineArm.outside
+Hex.Honey.World.NineArm.separate
+Hex.Honey.World.NineArm.at_hub
+Hex.Honey.Grow.rear_nbr
+Hex.Honey.World.show_at_triple
+Hex.Honey.World.NineStar.small_crown
+Hex.Honey.World.SmallCrown.center_cell
+Hex.Honey.World.SmallCrown.rear
+Hex.Honey.World.SmallCrown.crown_size
+Hex.Honey.World.SmallCrown.gets_crown
+Hex.Honey.World.NineArm.across
+Hex.Honey.World.NineArm.clear
+Hex.Honey.World.NineArm.placed
+Hex.Honey.World.NineStar.all_cells
+Hex.Honey.World.NineStar.covered
+Hex.Honey.cover_ternary_nine
+Hex.Honey.Grow.PivotList.all_rows
+Hex.Honey.Grow.PivotList.all_layouts
+Hex.Honey.Grow.PivotList.coverage
+Hex.Honey.Grow.PivotList.complete
+Hex.Honey.Grow.PivotList.count
+Hex.Honey.Grow.PivotList.count_iff
+Hex.Honey.Grow.all_locks_nine""".split())
 
 
 def require(test, msg):
@@ -951,6 +1033,58 @@ TrineW18x4Mode TrineW18x4Test TrineW5x2 TrineW5x2Fit TrineW5x2Law TrineW5x2Mode
 TrineW5x2Test TrineW6x2 TrineW6x2Fit TrineW6x2Law TrineW6x2Mode TrineW6x2Test
 TrineW9x2 TrineW9x2Fit TrineW9x2Law TrineW9x2Mode TrineW9x2Test TripodCount
 """.split())
+    # The k=9 classification uses the three-way terminal bounds
+    # and the geometry certificates directly.
+    tag = PART_NAMES[PAGES]
+    groups[tag].extend(["LocksNine","NonaResult"])
+    owners[tag].update("""
+NonaBond NonaTransport NonaBlock NonaSplice NonaAnchor NonaBoard
+NonaSymmetry NonaMap NonaCount NonaGate NonaBody NonaCrown
+NonaCover Crown9c0 Crown9c1 Crown9c2 Crown9c3 Crown9c4
+Crown9c5 Lock9x0 Lock9x1 Lock9x10 Lock9x11 Lock9x12
+Lock9x13 Lock9x14 Lock9x15 Lock9x16 Lock9x17 Lock9x18
+Lock9x19 Lock9x2 Lock9x20 Lock9x21 Lock9x22 Lock9x23
+Lock9x24 Lock9x25 Lock9x26 Lock9x27 Lock9x28 Lock9x29
+Lock9x3 Lock9x30 Lock9x31 Lock9x32 Lock9x33 Lock9x34
+Lock9x35 Lock9x36 Lock9x37 Lock9x38 Lock9x39 Lock9x4
+Lock9x40 Lock9x41 Lock9x42 Lock9x43 Lock9x44 Lock9x45
+Lock9x46 Lock9x47 Lock9x48 Lock9x49 Lock9x5 Lock9x50
+Lock9x51 Lock9x6 Lock9x7 Lock9x8 Lock9x9 Tray9c1p0
+Tray9c1p0x0 Tray9c1p0x12 Tray9c1p0x15 Tray9c1p0x18 Tray9c1p0x21 Tray9c1p0x24
+Tray9c1p0x27 Tray9c1p0x3 Tray9c1p0x30 Tray9c1p0x33 Tray9c1p0x36 Tray9c1p0x39
+Tray9c1p0x42 Tray9c1p0x45 Tray9c1p0x6 Tray9c1p0x9 Tray9c1p1 Tray9c1p1x0
+Tray9c1p1x12 Tray9c1p1x15 Tray9c1p1x18 Tray9c1p1x21 Tray9c1p1x24 Tray9c1p1x27
+Tray9c1p1x3 Tray9c1p1x30 Tray9c1p1x33 Tray9c1p1x36 Tray9c1p1x39 Tray9c1p1x42
+Tray9c1p1x45 Tray9c1p1x6 Tray9c1p1x9 Tray9c2p0 Tray9c2p0x0 Tray9c2p0x12
+Tray9c2p0x15 Tray9c2p0x18 Tray9c2p0x21 Tray9c2p0x24 Tray9c2p0x27 Tray9c2p0x3
+Tray9c2p0x30 Tray9c2p0x33 Tray9c2p0x36 Tray9c2p0x39 Tray9c2p0x42 Tray9c2p0x45
+Tray9c2p0x6 Tray9c2p0x9 Tray9c2p1 Tray9c2p1x0 Tray9c2p1x12 Tray9c2p1x15
+Tray9c2p1x18 Tray9c2p1x21 Tray9c2p1x24 Tray9c2p1x27 Tray9c2p1x3 Tray9c2p1x30
+Tray9c2p1x33 Tray9c2p1x36 Tray9c2p1x39 Tray9c2p1x42 Tray9c2p1x45 Tray9c2p1x6
+Tray9c2p1x9 Tray9c3p0 Tray9c3p0x0 Tray9c3p0x12 Tray9c3p0x15 Tray9c3p0x18
+Tray9c3p0x21 Tray9c3p0x24 Tray9c3p0x27 Tray9c3p0x3 Tray9c3p0x30 Tray9c3p0x33
+Tray9c3p0x36 Tray9c3p0x39 Tray9c3p0x42 Tray9c3p0x45 Tray9c3p0x6 Tray9c3p0x9
+Tray9c3p1 Tray9c3p1x0 Tray9c3p1x12 Tray9c3p1x15 Tray9c3p1x18 Tray9c3p1x21
+Tray9c3p1x24 Tray9c3p1x27 Tray9c3p1x3 Tray9c3p1x30 Tray9c3p1x33 Tray9c3p1x36
+Tray9c3p1x39 Tray9c3p1x42 Tray9c3p1x45 Tray9c3p1x6 Tray9c3p1x9 Tray9c4p0
+Tray9c4p0x0 Tray9c4p0x12 Tray9c4p0x15 Tray9c4p0x18 Tray9c4p0x21 Tray9c4p0x24
+Tray9c4p0x27 Tray9c4p0x3 Tray9c4p0x30 Tray9c4p0x33 Tray9c4p0x36 Tray9c4p0x39
+Tray9c4p0x42 Tray9c4p0x45 Tray9c4p0x48 Tray9c4p0x6 Tray9c4p0x9 Tray9c4p1
+Tray9c4p1x0 Tray9c4p1x12 Tray9c4p1x15 Tray9c4p1x18 Tray9c4p1x21 Tray9c4p1x3
+Tray9c4p1x6 Tray9c4p1x9 Block9c1p01x0 Block9c1p01x1 Block9c1p01x10 Block9c1p01x11
+Block9c1p01x12 Block9c1p01x13 Block9c1p01x14 Block9c1p01x15 Block9c1p01x2 Block9c1p01x3
+Block9c1p01x4 Block9c1p01x5 Block9c1p01x6 Block9c1p01x7 Block9c1p01x8 Block9c1p01x9
+Block9c2p01x0 Block9c2p01x1 Block9c2p01x10 Block9c2p01x11 Block9c2p01x12 Block9c2p01x13
+Block9c2p01x14 Block9c2p01x15 Block9c2p01x2 Block9c2p01x3 Block9c2p01x4 Block9c2p01x5
+Block9c2p01x6 Block9c2p01x7 Block9c2p01x8 Block9c2p01x9 Block9c3p01x0 Block9c3p01x1
+Block9c3p01x10 Block9c3p01x11 Block9c3p01x12 Block9c3p01x13 Block9c3p01x14 Block9c3p01x15
+Block9c3p01x2 Block9c3p01x3 Block9c3p01x4 Block9c3p01x5 Block9c3p01x6 Block9c3p01x7
+Block9c3p01x8 Block9c3p01x9 Block9c4p01x0 Block9c4p01x1 Block9c4p01x10 Block9c4p01x11
+Block9c4p01x12 Block9c4p01x13 Block9c4p01x14 Block9c4p01x15 Block9c4p01x16 Block9c4p01x2
+Block9c4p01x3 Block9c4p01x4 Block9c4p01x5 Block9c4p01x6 Block9c4p01x7 Block9c4p01x8
+Block9c4p01x9 Cards9c1p01 Cards9c2p01 Cards9c3p01 Cards9c4p01 Collected9
+Distinct9 Empty9c0 Empty9c5 NonaResult LocksNine
+""".split())
     return owners, groups
 
 
@@ -1121,7 +1255,8 @@ def run():
                 return 5100
             if n=="FullKeys":
                 return 6400
-            if n.startswith(("TrineW","TrinePair","TrineRow","Ray11x","Grid11c","Strip11c","Plate11c","FullGrid")):
+            if n.startswith(("Crown9c","Lock9x","Tray9c","Block9c","Empty9c","Cards9c","Distinct9",
+                             "TrineW","TrinePair","TrineRow","Ray11x","Grid11c","Strip11c","Plate11c","FullGrid")):
                 return 5000
             if n in GLUE:
                 return 6400

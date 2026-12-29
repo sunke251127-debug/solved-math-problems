@@ -36,6 +36,8 @@ For $k=4n+3+r\ge4$ and $0\le r<4$, [Lean proves the secondary minimum](problems/
 
 [Three-way terminals in area minimizers](problems/hexagonal-forcing/notes/40-最优形状中三方共用端的完整参数表.md) first occur at order nine. Two can occur together from order fourteen in residue class 2 modulo 4, and three can never occur. A negative incidence is possible exactly when $k\ge10$ and $k\equiv2\pmod4$. The [Lean classification](problems/hexagonal-forcing/formal/twelve/TrineResult.lean) gives the complete set of triples of counts and central valency, with least period four starting at order fifteen.
 
+At $k=9$ and 75 cells, [minimizers with a three-way terminal](problems/hexagonal-forcing/notes/41-九阶最优形状中三方共用端的全部全等类.md) form [exactly 5,561 congruence classes](problems/hexagonal-forcing/formal/twelve/NonaResult.lean). Lean verifies four families of sizes 1,022, 1,694, 1,809 and 1,036 and proves that every such shape has exactly one representative.
+
 For joint optimizers at fixed $k$, [one count suffices](problems/hexagonal-forcing/formal/twelve/BottomLaw.lean) to recover the entire forcing distribution. The [decoder](problems/hexagonal-forcing/code/bottom_counts.py) takes the number of maximum independent sets with forcing number $k$.
 
 [Exact spacing and equality cases](problems/hexagonal-forcing/notes/36-最低项最小间隔与取等对.md) give the [sharp recovery threshold](problems/hexagonal-forcing/formal/twelve/StepLaw.lean) for a noisy count. At order 17 an error of 63 is safe and an error of 64 can be ambiguous.
