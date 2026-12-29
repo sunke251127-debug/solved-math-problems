@@ -1757,3 +1757,15 @@ example (hp : 2 ≤ c.p) (hk : 4 ≤ c.k) (hz : 1 < z) (hi : 0 < c.row z c.k) :
 example (hl : 2 ≤ K) (hu : K ≤ 3) (hz : z ∈ cap 1 K)
     (hc : c.fits 1 K) (hi : 0 < c.row z c.k) (hs : c.gap z ≤ reference 1 K z) :
     c.p=1 ∧ 4 ≤ c.k ∧ 1 < z := Third.only_one hl hu hz hc hi hs
+
+example (hz : 0 ≤ z) (e : Bool) (r : ℕ) :
+    Patterns.Four.Good ((r+e.toNat)/2) (Stem.factor z e r) :=
+  Stem.factor_good hz e r
+
+example {Z : ℝ} {m : Model Z} {e : Bool} {r s n t : ℕ}
+    (he : m.boundary=(e.toNat:ℝ)) (hr : r ≤ s+1) (hr' : 1 ≤ r) (hn : r ≤ n)
+    (hu : n-r+(r+e.toNat)/2=s+t) (hs : 1 ≤ s) (ht : 1 ≤ t)
+    (hi : 0 < Stem.fixed m n r s) :
+    ((s:ℝ)+1)*((t:ℝ)+1)*(Stem.fixed m n (r-1) (s-1)*Stem.fixed m n (r+1) (s+1)) ≤
+      (s:ℝ)*t*(Stem.fixed m n (r-1) s*Stem.fixed m n (r+1) s) :=
+  Stem.rectangle he hr hr' hn hu hs ht hi

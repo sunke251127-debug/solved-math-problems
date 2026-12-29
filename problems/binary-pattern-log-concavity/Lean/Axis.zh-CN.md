@@ -1949,6 +1949,22 @@ $$
 
 当 $p=4,5$ 且边界项非零时，次数必为 $k$，因此 [Newton 比较](Patterns/AxisFlowTipBudget.lean)中的对角参数可减一。这就给出了[偶数行情形的界](Patterns/AxisFlowTipEvens.lean)，其中 $p=5$、$k=4$ 的系数估计恰好取等。当 $z>1$ 时，[参照函数严格低于直线](Patterns/AxisFlowTipPrice.lean)，补足了最后所需的严格性。合并各宽度后，在必要区间内，任何低于或等于参照值的中心都必须满足 $p=1$、$k\ge4$ 和 $z>1$。见[归约定理](Patterns/AxisFlowTipOuter.lean)。
 
+### 宽度一与任意非负权重
+
+记 $r$ 为槽数，$s$ 为二项式次数，$n$ 为扣除边界偏移后的长度，$e\in\{0,1\}$ 为边界指示量。定义
+
+$$
+F_0=1,\quad F_1=1+e(1+X),\quad F_{r+2}=F_{r+1}+z(1+X)F_r.
+$$
+
+当 $z\ge0$ 时，[虚部符号的递推](Patterns/AxisFlowStemSide.lean)证明了[所有根均为实根](Patterns/AxisFlowStemFactor.lean)。多项式在非负轴上为正，因此每个根都为负。[逐次分离一次因子](Patterns/AxisFlowStemSplit.lean)给出阶数为 $\lfloor(r+e)/2\rfloor$ 的 Newton 不等式。当 $r\le n$ 时，[次数生成函数](Patterns/AxisFlowStemSeries.lean)的系数是 $B_{r,s}=[X^s](1+X)^{n-r}F_r$。令 $t=n-r+\lfloor(r+e)/2\rfloor-s$。在 $1\le r\le s+1$、$s,t\ge1$ 且 $B_{r,s}>0$ 时，可得[对角比较](Patterns/AxisFlowStemRectangle.lean)
+
+$$
+(s+1)(t+1)B_{r-1,s-1}B_{r+1,s+1}\le stB_{r-1,s}B_{r+1,s}.
+$$
+
+上邻项为正时，[长度条件自动满足](Patterns/AxisFlowStemSupport.lean)。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

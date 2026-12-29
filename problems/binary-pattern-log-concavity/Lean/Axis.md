@@ -1949,6 +1949,22 @@ $$
 
 For $p=4,5$, a nonzero boundary forces the degree to equal $k$. The [Newton comparison](Patterns/AxisFlowTipBudget.lean) can then use one less unit in the diagonal parameter. This gives the [even-row bound](Patterns/AxisFlowTipEvens.lean), including equality in the scalar estimate at $p=5$, $k=4$. For $z>1$ the [strict comparison with the line](Patterns/AxisFlowTipPrice.lean) supplies the remaining strictness. Combining all widths shows that any center meeting or beating the reference inside the necessary cap must have $p=1$, $k\ge4$ and $z>1$. See [the reduction](Patterns/AxisFlowTipOuter.lean).
 
+### Width one at arbitrary nonnegative weight
+
+Write $r$ for the number of slots, $s$ for the binomial degree, $n$ for the length after the boundary shift and $e\in\{0,1\}$ for the boundary indicator. Define
+
+$$
+F_0=1,\quad F_1=1+e(1+X),\quad F_{r+2}=F_{r+1}+z(1+X)F_r.
+$$
+
+For $z\ge0$, [the imaginary part argument](Patterns/AxisFlowStemSide.lean) shows that [every root is real](Patterns/AxisFlowStemFactor.lean), and positivity on the nonnegative axis makes each root negative. [Splitting off linear factors](Patterns/AxisFlowStemSplit.lean) gives a Newton inequality of order $\lfloor(r+e)/2\rfloor$. For $r\le n$, the [degree series](Patterns/AxisFlowStemSeries.lean) has coefficients $B_{r,s}=[X^s](1+X)^{n-r}F_r$. Set $t=n-r+\lfloor(r+e)/2\rfloor-s$. For $1\le r\le s+1$, $s,t\ge1$ and $B_{r,s}>0$, the [diagonal estimate](Patterns/AxisFlowStemRectangle.lean) is
+
+$$
+(s+1)(t+1)B_{r-1,s-1}B_{r+1,s+1}\le stB_{r-1,s}B_{r+1,s}.
+$$
+
+A positive upper neighbor [guarantees the needed room](Patterns/AxisFlowStemSupport.lean).
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts
