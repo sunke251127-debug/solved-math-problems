@@ -1048,3 +1048,11 @@ example (j : ℕ) (hj : 1 ≤ j) :
     ((j:ℝ)+1)*((slotsAt c:ℝ)-j+1)*(hitCoeff c c.k (j-1)*hitCoeff c c.k (j+1)) ≤
       (j:ℝ)*((slotsAt c:ℝ)-j)*hitCoeff c c.k j^2 :=
   all_hit_adjacent c hj
+
+example (j : ℕ) :
+    hitCoeff c (c.k-1) j * hitCoeff c (c.k+1) j ≤ hitCoeff c c.k j ^ 2 :=
+  hit_diagonal c j
+
+example {A B : ℝ} (h : OffHits c A B) (ha : 0 ≤ A) (hb : 0 ≤ B)
+    (hz : 0 ≤ z) (hi : 0 < c.row z c.k) : -(A*z+B/4) ≤ c.gap z :=
+  h.gap ha hb hz hi

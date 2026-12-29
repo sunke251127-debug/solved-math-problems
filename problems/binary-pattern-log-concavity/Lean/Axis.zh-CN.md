@@ -1315,6 +1315,16 @@ $$\frac{t}{s+t}+\frac{r-2i}{r-i},$$
 
 分母为零时该分式置零。沿下标递增，[两项都是凹函数](Patterns/AxisFlowUlcConcave.lean)。[统一定理](Patterns/AxisFlowUlcAll.lean)合并两类宽度，对任意得分和串长都给出 **HitULC**，无需得分下限或行和为正的假设。
 
+<a name="transport"></a>
+## 相邻三个得分的比较
+
+**证明稿，验证待核。** 记 $a_i,b_i,c_i$ 为相邻三个得分下有 $i$ 次额外命中的串数。增加一个得分，在长度级数上相当于各加一个自由部件和一个有界部件。即使第二行起初的有界部件更多，[两个长度序列的序关系](Patterns/AxisFlowTransportWalk.lean)仍保持。[二项式因子](Patterns/AxisFlowTransportCore.lean)满足同向比较。合并两种首边后得到[相同下标的不等式](Patterns/AxisFlowTransportDiagonal.lean)
+
+$$a_i c_i\le b_i^2.$$
+
+这覆盖所有宽度、串长和中心得分，包括零项。[配对判据](#hit-pairs)只剩 $i>j$ 待证。[OffHits](Patterns/AxisFlowTransportOff.lean)恰好表示这个剩余条件。加上 $A,B\ge0$ 即可推出 $G\ge-Az-B/4$，适用于 $z\ge0$ 且中行有正支撑的情形。
+
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

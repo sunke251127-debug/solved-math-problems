@@ -1315,6 +1315,16 @@ $$\frac{t}{s+t}+\frac{r-2i}{r-i},$$
 
 with a zero quotient when the denominator vanishes. [Both terms are concave](Patterns/AxisFlowUlcConcave.lean) along the index progression. The [uniform theorem](Patterns/AxisFlowUlcAll.lean) combines both widths and gives **HitULC** at every score and length, with neither a minimum score nor a sign assumption on the row sum.
 
+<a name="transport"></a>
+## Across three scores
+
+**Draft, pending verification.** Let $a_i,b_i,c_i$ count words with $i$ extra hits at three consecutive scores. Adding a score adds a free component and a bounded component to the length series. The [order of the two length arrays](Patterns/AxisFlowTransportWalk.lean) is preserved even if the second array starts with more bounded components. The [binomial factors](Patterns/AxisFlowTransportCore.lean) have the same comparison. Combining both first boundaries gives the [equal-index inequality](Patterns/AxisFlowTransportDiagonal.lean)
+
+$$a_i c_i\le b_i^2.$$
+
+This covers every width, length and central score, including zeros. In the [paired criterion](#hit-pairs), only $i>j$ remains. [OffHits](Patterns/AxisFlowTransportOff.lean) states exactly this remaining condition. Together with $A,B\ge0$ it implies $G\ge-Az-B/4$ on the positive support for $z\ge0$.
+
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts
