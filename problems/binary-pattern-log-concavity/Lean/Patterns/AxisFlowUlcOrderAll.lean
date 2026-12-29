@@ -43,7 +43,7 @@ theorem ulc_of_local (hf : ∀ i, 0 ≤ f i) (hr : ∀ i, 0 < f i → i ≤ r) (
     linarith only [mul_le_mul_of_nonneg_right hh hl.le,
       mul_le_mul_of_nonneg_right ih (hn (j+1))]
 
-theorem line_ulc (hp : 2 ≤ p) (hb : b ≤ 1) (hs : 7 ≤ s) (hr : r ≤ s+1) (n : ℕ) :
+theorem line_ulc (hp : 2 ≤ p) (hb : b ≤ 1) (hr : r ≤ s+1) (n : ℕ) :
     HitULC r (hitLine p b s n r) := by
   apply ulc_of_local (line_nn p b s n r)
   · intro i hi
@@ -52,6 +52,7 @@ theorem line_ulc (hp : 2 ≤ p) (hb : b ≤ 1) (hs : 7 ≤ s) (hr : r ≤ s+1) (
   · intro i j k _ hj _ hk
     exact line_down hp hb hk hj
   intro i hi hz
-  exact line_local hp hb hs hr hi hz
+  have he := ((line_support hp hb).mp hz).1
+  exact line_local hp hb (by omega) hr hi hz
 
 end Patterns.Weighted.AxisFlow

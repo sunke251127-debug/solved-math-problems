@@ -49,7 +49,7 @@ theorem mark_extra (hq : 2 ≤ q) (hm : q+1 ≤ n) :
     nlinarith only [hz,mul_nonneg hh.le hz]
 
 theorem mark_last (hn : 3 ≤ n) :
-    1 ≤ lastExtra n ∧ markRate 4 (n+1) = lastExtra n*markRate 2 n := by
+    3/2 ≤ lastExtra n ∧ markRate 4 (n+1) = lastExtra n*markRate 2 n := by
   have he : (3:ℝ) ≤ n := by exact_mod_cast hn
   have hp : (0:ℝ) < n := by linarith
   unfold markRate lastExtra

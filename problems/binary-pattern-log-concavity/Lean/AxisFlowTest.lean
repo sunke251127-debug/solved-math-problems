@@ -1013,16 +1013,25 @@ example {q m j : ℕ} {A B C x : ℝ} (hj : 1 ≤ j) (hq : 2 ≤ q) (hm : m = q+
       (((m-1).choose (j+1):ℝ)*C) :=
   hit_combine hj hq hm hc hh
 
-example {p b s r : ℕ} (hp : 2 ≤ p) (hb : b ≤ 1) (hs : 7 ≤ s) (hr : r ≤ s+1)
+example {p b s r : ℕ} (hp : 2 ≤ p) (hb : b ≤ 1) (hr : r ≤ s+1)
     (n : ℕ) : HitULC r (hitLine p b s n r) :=
-  line_ulc hp hb hs hr n
+  line_ulc hp hb hr n
 
-example (hp : 2 ≤ c.p) (hs : 7 ≤ orderAt c) :
+example (hp : 2 ≤ c.p) :
     HitULC (slotsAt c) (hitCoeff c c.k) :=
-  hit_ulc hp hs
+  hit_ulc hp
 
-example {A B : ℝ} (hp : 2 ≤ c.p) (hk : 7 ≤ c.k)
+example {A B : ℝ} (hp : 2 ≤ c.p)
     (h : HitPairs c.k A B (hitCoeff c (c.k-1)) (hitCoeff c c.k) (hitCoeff c (c.k+1)))
     (ha : 0 ≤ A) (hb : 0 ≤ B) (hz : 0 ≤ z) (hi : 0 < c.row z c.k) :
     -(A*z+B/4) ≤ c.gap z :=
-  hit_pair_gap hp hk h ha hb hz hi
+  hit_pair_gap hp h ha hb hz hi
+
+example {p : ℕ} (hp : 2 ≤ p) (t : ℕ) :
+    boxes p 3 4 (p-2+(p-2+t)) * boxes p 3 0 t ≤ 2*boxes p 3 2 (p-2+t)^2 :=
+  three_boxes hp t
+
+example (hp : 2 ≤ c.p) (j : ℕ) (hj : 1 ≤ j) :
+    ((j:ℝ)+1)*((slotsAt c:ℝ)-j+1)*(hitCoeff c c.k (j-1)*hitCoeff c c.k (j+1)) ≤
+      (j:ℝ)*((slotsAt c:ℝ)-j)*hitCoeff c c.k j^2 :=
+  hit_adjacent (hit_ulc hp) hj

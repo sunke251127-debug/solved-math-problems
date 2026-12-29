@@ -28,7 +28,7 @@ theorem blend_restore (hp : 1 ≤ p) (ht : t ≤ n) (hq : q ≤ s+1) (w : ℕ)
   · rw [← mul_assoc]
     exact mul_le_mul_of_nonneg_right hr (boxes_nn _ _ _ _)
 
-theorem blend_shifts (hp : 2 ≤ p) (hs : 7 ≤ s) (hq : q+4 ≤ s+1)
+theorem blend_shifts (hp : 2 ≤ p) (hs : 4 ≤ s) (hq : q+4 ≤ s+1)
     (hx : 0 < x) (hu : x ≤ 1) (hy : 0 ≤ y) (hl : L = (1+y)*x)
     (hr : R ≤ (1-y)*x) (t : ℕ) :
     hitBlend p s (q+4) L (p-2+(p-2+t)) * hitBlend p s q R t ≤

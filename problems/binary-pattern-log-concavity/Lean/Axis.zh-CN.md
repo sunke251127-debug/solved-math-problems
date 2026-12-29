@@ -1284,24 +1284,30 @@ $$(M^2F_s)_t F_s(t)\le\left(1+\frac{5}{3(s-2)}\right)(MF_s)_t^2.$$
 $$\max\left(\frac{s+1}{t+1},\frac1p\right)\le g_q(t)
 \le\frac{s+q+1}{s+1}\left(\frac{s+1}{t+1}+\frac1p\right).$$
 
-因此 $g_q(n)\le4g_w(t)$ 对所有 $n\ge t$ 和 $q\le s+1$ 成立，$w$ 不受限制。[交叉相乘](Patterns/AxisFlowUlcShare.lean)后，标记项占比的降幅至多为 $1/3$，起点也成立。对 $p\ge2$ 和 $s\ge7$，先把三个长度都取为[相同标记权重](Patterns/AxisFlowUlcFixed.lean)。若左端权重相对增加 $y\ge0$、右端相对减少至少这么多，则只需[额外乘以](Patterns/AxisFlowUlcRestore.lean) $1+y/3$，条件是左端分子至多有 $s+1$ 个有界因子。
+因此 $g_q(n)\le4g_w(t)$ 对所有 $n\ge t$ 和 $q\le s+1$ 成立，$w$ 不受限制。[交叉相乘](Patterns/AxisFlowUlcShare.lean)后，标记项占比的降幅至多为 $1/3$，起点也成立。对 $p\ge2$ 和 $s\ge4$，先把三个长度都取为[相同标记权重](Patterns/AxisFlowUlcFixed.lean)。若左端权重相对增加 $y\ge0$、右端相对减少至少这么多，则只需[额外乘以](Patterns/AxisFlowUlcRestore.lean) $1+y/3$，条件是左端分子至多有 $s+1$ 个有界因子。
 
 
 对中心命中数 $i\ge1$，令 $q=r-2i\ge2$、$m=q+i$。[二项式恒等式](Patterns/AxisFlowUlcChoose.lean)给出如下判据。设三个计数为 $\binom{m+1}{i-1}A,\binom mi B,\binom{m-1}{i+1}C$。若 $AC\le xB^2$，则只要满足下式就能得到[局部不等式](Patterns/AxisFlowUlcCombine.lean)：
 
 $$q(q-1)(m+1)^2x\le(q+2)(q+1)m^2.$$
 
-当 $s\ge7$ 且 $q+1\le s$ 时，平移因子乘以 $1+(2m-q)/(3q(m+1))$ [满足判据](Patterns/AxisFlowUlcCost.lean)。当 $q=2$ 时，右端标记项消失。此时 $g_3(n)\le3g_1(t)$ 对 $n\ge t$ 成立，可在平移因子上[改乘](Patterns/AxisFlowUlcLast.lean) $3m/(m+1)$，仍满足判据。
+当 $s\ge3$ 且 $q+1\le s$ 时，平移因子乘以 $1+(2m-q)/(3q(m+1))$ [满足判据](Patterns/AxisFlowUlcCost.lean)。当 $q=2$ 时，右端标记项消失。此时 $g_3(n)\le(7/2)g_1(t)$ 对 $n\ge t$ 成立，可在平移因子上[改乘](Patterns/AxisFlowUlcLast.lean) $9m/(4(m+1))$，仍满足判据。
 
 <a name="ulc-rows"></a>
 ## 固定得分的超对数凹性
 
-**证明稿，验证待核。** 固定 $p\ge2$、$s\ge7$、$r\le s+1$ 和任一首边 $b\in\{0,1\}$。对任意串长，令 $w_i$ 为有 $i$ 次额外命中的[实际计数](Patterns/AxisFlowUlcCounts.lean)。[分项公式](Patterns/AxisFlowUlcRead.lean)先合并两项贡献，再应用[相邻比较](Patterns/AxisFlowUlcNeighbor.lean)：
+**证明稿，验证待核。** 固定 $p\ge2$、$s\ge0$、$r\le s+1$ 和任一首边 $b\in\{0,1\}$。对任意串长，令 $w_i$ 为有 $i$ 次额外命中的[实际计数](Patterns/AxisFlowUlcCounts.lean)。[分项公式](Patterns/AxisFlowUlcRead.lean)先合并两项贡献，再应用[相邻比较](Patterns/AxisFlowUlcNeighbor.lean)：
 
 $$i(r-i)w_i^2\ge(i+1)(r-i+1)w_{i-1}w_{i+1}\qquad(1\le i<r).$$
 
-正支撑为空或从零起连续。[对下标距离归纳](Patterns/AxisFlowUlcOrderAll.lean)得到 **HitULC** 定义所要求的全部交叉乘积不等式，包括零行。[代回四个方向](Patterns/AxisFlowUlcRows.lean)时取 $r=k+\rho$ 和 $s=k+d$。因此 $k\ge7$ 时，[配对证明](#hit-pairs)只需再给出 **HitPairs** 就能推出 $G\ge-Az-B/4$。跨得分的配对不等式还需另证。
+正支撑为空或从零起连续。[对下标距离归纳](Patterns/AxisFlowUlcOrderAll.lean)得到 **HitULC** 定义所要求的全部交叉乘积不等式，包括零行。[代回四个方向](Patterns/AxisFlowUlcRows.lean)时取 $r=k+\rho$ 和 $s=k+d$。因此对每个 $k\ge1$，[配对证明](#hit-pairs)只需再给出 **HitPairs** 就能推出 $G\ge-Az-B/4$。跨得分的配对不等式还需另证。
 
+
+**为什么可以去掉最低得分限制。** 若 $s\ge4$，保留[完整的一阶矩扣减](Patterns/AxisFlowUlcRetain.lean) $c=28(s-1)/(75s)$，平移因子可取
+
+$$1+\frac{8c}{(8c-1)(s-2)}=1+\frac{224(s-1)}{(149s-224)(s-2)}.$$
+
+[二次式估计](Patterns/AxisFlowUlcQuadratic.lean)用到平方 $(A-(4c-1)B)^2$。当 $s=3$ 时，唯一需要比较内点的情形是 $r=4$。此时输入为 $(1-x)^{-4}$。从长度 $t=2$ 起，前一项与当前项之比至少为 $1/3$。在 $t=0,1$ 处，[两项比较](Patterns/AxisFlowUlcThreeFirst.lean)用二项式系数完成。[平移因子至多为二](Patterns/AxisFlowUlcThree.lean)。当 $s<3$ 时，至多有两个命中数取值，无需比较内点。[首个截断的判据](Patterns/AxisFlowUlcThrough.lean)只剩跨得分配对这一项额外假设。
 
 <a name="pieces"></a>
 

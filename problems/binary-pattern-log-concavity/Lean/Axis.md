@@ -1284,24 +1284,30 @@ $$(M^2F_s)_t F_s(t)\le\left(1+\frac{5}{3(s-2)}\right)(MF_s)_t^2.$$
 $$\max\left(\frac{s+1}{t+1},\frac1p\right)\le g_q(t)
 \le\frac{s+q+1}{s+1}\left(\frac{s+1}{t+1}+\frac1p\right).$$
 
-Consequently $g_q(n)\le4g_w(t)$ whenever $n\ge t$ and $q\le s+1$, with no restriction on $w$. The [cross-product version](Patterns/AxisFlowUlcShare.lean) bounds the drop in the marked share by $1/3$ even at the first length. For $p\ge2$ and $s\ge7$, first apply the [same marker](Patterns/AxisFlowUlcFixed.lean) to all three lengths. Increasing the left marker by a fraction $y\ge0$ and reducing the right by at least that fraction costs [at most](Patterns/AxisFlowUlcRestore.lean) a factor $1+y/3$, provided the left numerator uses at most $s+1$ gates.
+Consequently $g_q(n)\le4g_w(t)$ whenever $n\ge t$ and $q\le s+1$, with no restriction on $w$. The [cross-product version](Patterns/AxisFlowUlcShare.lean) bounds the drop in the marked share by $1/3$ even at the first length. For $p\ge2$ and $s\ge4$, first apply the [same marker](Patterns/AxisFlowUlcFixed.lean) to all three lengths. Increasing the left marker by a fraction $y\ge0$ and reducing the right by at least that fraction costs [at most](Patterns/AxisFlowUlcRestore.lean) a factor $1+y/3$, provided the left numerator uses at most $s+1$ gates.
 
 
 For the central count $i\ge1$, put $q=r-2i\ge2$ and $m=q+i$. The [binomial identities](Patterns/AxisFlowUlcChoose.lean) give the following test. Suppose the three counts are $\binom{m+1}{i-1}A,\binom mi B,\binom{m-1}{i+1}C$. Then $AC\le xB^2$ suffices for the [local inequality](Patterns/AxisFlowUlcCombine.lean) provided
 
 $$q(q-1)(m+1)^2x\le(q+2)(q+1)m^2.$$
 
-When $s\ge7$ and $q+1\le s$, the [test holds](Patterns/AxisFlowUlcCost.lean) for the shift factor multiplied by $1+(2m-q)/(3q(m+1))$. For $q=2$ the right marker disappears. Here $g_3(n)\le3g_1(t)$ for $n\ge t$ gives an [alternative factor](Patterns/AxisFlowUlcLast.lean) of $3m/(m+1)$ multiplying the shift factor, also within the bound.
+When $s\ge3$ and $q+1\le s$, the [test holds](Patterns/AxisFlowUlcCost.lean) for the shift factor multiplied by $1+(2m-q)/(3q(m+1))$. For $q=2$ the right marker disappears. Here $g_3(n)\le(7/2)g_1(t)$ for $n\ge t$ gives an [alternative factor](Patterns/AxisFlowUlcLast.lean) of $9m/(4(m+1))$ multiplying the shift factor, also within the bound.
 
 <a name="ulc-rows"></a>
 ## Ultra-log-concavity at a fixed score
 
-**Draft, pending verification.** Fix $p\ge2$, $s\ge7$, $r\le s+1$ and either boundary $b\in\{0,1\}$. For any length, let $w_i$ denote the [literal count](Patterns/AxisFlowUlcCounts.lean) with $i$ extra hits. The [piece formula](Patterns/AxisFlowUlcRead.lean) includes the two contributions before applying [the adjacent comparison](Patterns/AxisFlowUlcNeighbor.lean):
+**Draft, pending verification.** Fix $p\ge2$, $s\ge0$, $r\le s+1$ and either boundary $b\in\{0,1\}$. For any length, let $w_i$ denote the [literal count](Patterns/AxisFlowUlcCounts.lean) with $i$ extra hits. The [piece formula](Patterns/AxisFlowUlcRead.lean) includes the two contributions before applying [the adjacent comparison](Patterns/AxisFlowUlcNeighbor.lean):
 
 $$i(r-i)w_i^2\ge(i+1)(r-i+1)w_{i-1}w_{i+1}\qquad(1\le i<r).$$
 
-The positive support is empty or starts at zero. [Induction on the index distance](Patterns/AxisFlowUlcOrderAll.lean) yields the full cross-product order defining **HitULC**, including the zero row. The [application to all four directions](Patterns/AxisFlowUlcRows.lean) takes $r=k+\rho$ and $s=k+d$. Thus for $k\ge7$, the [paired comparison](#hit-pairs) only needs **HitPairs** to conclude $G\ge-Az-B/4$. This does not establish the cross-score inequalities themselves.
+The positive support is empty or starts at zero. [Induction on the index distance](Patterns/AxisFlowUlcOrderAll.lean) yields the full cross-product order defining **HitULC**, including the zero row. The [application to all four directions](Patterns/AxisFlowUlcRows.lean) takes $r=k+\rho$ and $s=k+d$. Thus for every $k\ge1$, the [paired comparison](#hit-pairs) only needs **HitPairs** to conclude $G\ge-Az-B/4$. This does not establish the cross-score inequalities themselves.
 
+
+**Why no score cutoff remains.** For $s\ge4$, keeping the [full first-moment saving](Patterns/AxisFlowUlcRetain.lean) $c=28(s-1)/(75s)$ replaces the shift multiplier by
+
+$$1+\frac{8c}{(8c-1)(s-2)}=1+\frac{224(s-1)}{(149s-224)(s-2)}.$$
+
+The [quadratic estimate](Patterns/AxisFlowUlcQuadratic.lean) uses the square $(A-(4c-1)B)^2$. When $s=3$, the only interior case has $r=4$. Here the input is $(1-x)^{-4}$. From length $t=2$ onward its successive ratio is at least $1/3$, and at $t=0,1$ the [first two comparisons](Patterns/AxisFlowUlcThreeFirst.lean) use binomial coefficients. The [shift factor is at most two](Patterns/AxisFlowUlcThree.lean). For $s<3$ there are at most two hit counts, so an interior comparison is impossible. The [first cutoff criterion](Patterns/AxisFlowUlcThrough.lean) now has only the paired comparison as an extra hypothesis.
 
 <a name="pieces"></a>
 

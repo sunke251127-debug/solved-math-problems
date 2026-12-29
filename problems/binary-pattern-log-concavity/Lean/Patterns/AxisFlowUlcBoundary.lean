@@ -21,9 +21,9 @@ theorem piece_mark (hq : 1 ≤ q) (p s n t : ℕ) :
     hitPiece p 1 s q n t = hitBlend p s (q-1) (markRate q n) t := by
   simp [hitPiece,show q ≠ 0 by omega]
 
-theorem piece_last (hp : 2 ≤ p) (hs : 7 ≤ s) (hm : 3 ≤ n) (t : ℕ) :
+theorem piece_last (hp : 2 ≤ p) (hs : 3 ≤ s) (hm : 3 ≤ n) (t : ℕ) :
     hitPiece p 1 s 4 (n+1) (p-2+(p-2+t)) * hitPiece p 1 s 0 (n-1) t ≤
-      3/2*lastExtra n*shiftCost s * hitPiece p 1 s 2 n (p-2+t)^2 := by
+      9/8*lastExtra n*shiftCost s * hitPiece p 1 s 2 n (p-2+t)^2 := by
   obtain ⟨hy,hl⟩ := mark_last hm
   have hx := (mark_rate (q:=2) le_rfl hm).1.le
   cases t with
@@ -38,13 +38,13 @@ theorem piece_last (hp : 2 ≤ p) (hs : 7 ≤ s) (hm : 3 ≤ n) (t : ℕ) :
     rw [he,piece_mark (by decide : 1 ≤ 4),piece_mark (by decide : 1 ≤ 2)]
     exact blend_last hp hs hx hy hl t
 
-theorem piece_inside (hp : 2 ≤ p) (hs : 7 ≤ s) (hq : 3 ≤ q) (hu : q+1 ≤ s)
+theorem piece_inside (hp : 2 ≤ p) (hs : 3 ≤ s) (hq : 3 ≤ q) (hu : q+1 ≤ s)
     (hm : q+1 ≤ n) (t : ℕ) :
     hitPiece p 1 s (q+2) (n+1) (p-2+(p-2+t)) * hitPiece p 1 s (q-2) (n-1) t ≤
       (1+markExtra q n/3)*shiftCost s * hitPiece p 1 s q n (p-2+t)^2 := by
   obtain ⟨hx,h1⟩ := mark_rate (by omega : 2 ≤ q) hm
   obtain ⟨hy,hl,hr⟩ := mark_extra (by omega : 2 ≤ q) hm
-  have he := blend_shifts hp hs (by omega : q-3+4 ≤ s+1) hx h1 hy hl hr t
+  have he := blend_shifts hp (by omega : 4 ≤ s) (by omega : q-3+4 ≤ s+1) hx h1 hy hl hr t
   rw [show q-3+4=q+2-1 by omega,show q-3+2=q-1 by omega] at he
   rw [piece_mark (by omega : 1 ≤ q+2),piece_mark (by omega : 1 ≤ q-2),
     piece_mark (by omega : 1 ≤ q),show q-2-1=q-3 by omega]

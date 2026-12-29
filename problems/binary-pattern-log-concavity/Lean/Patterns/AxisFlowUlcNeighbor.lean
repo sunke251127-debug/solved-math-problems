@@ -17,7 +17,7 @@ variable {p k s n a b i j q w u v t d r M N : ℕ}
 
 local infixr:67 " ⊛ " => convolve
 
-theorem line_local (hp : 2 ≤ p) (hb : b ≤ 1) (hs : 7 ≤ s) (hr : r ≤ s+1)
+theorem line_local (hp : 2 ≤ p) (hb : b ≤ 1) (hs : 3 ≤ s) (hr : r ≤ s+1)
     (hi : 1 ≤ i) (hz : 0 < hitLine p b s n r (i+1)) :
     hitLocal i (r-i)
       (hitLine p b s n r (i-1)) (hitLine p b s n r i) (hitLine p b s n r (i+1)) := by
