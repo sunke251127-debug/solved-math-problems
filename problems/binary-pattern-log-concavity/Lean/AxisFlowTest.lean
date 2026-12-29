@@ -769,3 +769,14 @@ example {x b : ℝ} (h : FarCandidate P K c z x b) (hs : ¬LongWord c) :
     4*(slotsAt c:ℝ)*Real.exp (-(2*((slotsAt c:ℝ)-1)*Density.share c.p x z)) ≤
       farLoad P K z+8/25 :=
   h.prefactor hs
+
+example {x b : ℝ} (h : FarCandidate P K c z x b) (hs : ¬LongWord c) :
+    143/100 ≤ Density.profile c.p x z :=
+  (show FarShort P K c z x b from ⟨h,hs⟩).profile_floor
+
+example {x b u : ℝ} {A B : ℂ} (h : FarShort P K c z x b)
+    (hu : 0 ≤ u) (hl : u ≤ 10)
+    (hq : PhasePair c.p x (Density.share c.p x z) (u/waveSD c z x) A B) :
+    ‖pulseBranch c z x (farLevel P K z+1/10^12) (u/waveSD c z x) B A‖ ≤
+      (farLoad P K z+17/50)*bellModel u :=
+  h.second_center hu hl hq

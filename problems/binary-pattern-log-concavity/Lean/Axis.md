@@ -1119,7 +1119,9 @@ $$
 4r\exp(-2(r-1)\eta)\le L+8/25.
 $$
 
-This controls the coefficient before integrating the second branch. The angle dependence still needs a separate estimate.
+This controls the coefficient before integrating the second branch.
+
+For the angle estimate, the [variance comparison](Patterns/AxisFlowFarVariance.lean) gives $H\ge1.43$. The [root product](Patterns/AxisFlowFarProduct.lean) retains both geometric factors. With the signed level above, [the second branch](Patterns/AxisFlowFarBranch.lean) has magnitude at most $(L+17/50)\exp(-u^2/2)$ on $0\le u\le10$. On the full inner arc the bound is $4\exp(-u^2/3)$.
 
 <a name="pieces"></a>
 

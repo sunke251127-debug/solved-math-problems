@@ -1119,7 +1119,9 @@ $$
 4r\exp(-2(r-1)\eta)\le L+8/25.
 $$
 
-这一步控制次根积分前的系数，角度变化还需单独估计。
+这一步控制次根积分前的系数。
+
+对角度变化，[方差比较](Patterns/AxisFlowFarVariance.lean)给出 $H\ge1.43$。[两根乘积](Patterns/AxisFlowFarProduct.lean)保留了两个几何因子。取上述有符号比较值时，[次根分支](Patterns/AxisFlowFarBranch.lean)的模至多为 $(L+17/50)\exp(-u^2/2)$，适用范围为 $0\le u\le10$。在整个内弧上可用 $4\exp(-u^2/3)$ 控制。
 
 <a name="pieces"></a>
 
