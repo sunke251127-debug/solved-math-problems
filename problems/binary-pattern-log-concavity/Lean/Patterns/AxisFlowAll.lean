@@ -5,6 +5,6 @@ import Patterns.AxisFlowRegularFloor
 import Patterns.AxisFlowShort
 import Patterns.AxisFlowStairShort
 import Patterns.AxisFlowEntryAlternatives
-import Patterns.AxisFlowHighCassini
+import Patterns.AxisFlowHighContact
 
 /-! Weight derivatives of finite rows by shortening a marked occurrence. -/

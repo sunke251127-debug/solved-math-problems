@@ -1147,6 +1147,16 @@ $$
 原题两侧的行分别为 $s-1$ 和 $s+1$ 阶，恢复原阶数还需要额外估计。
 
 
+[高权重候选行](Patterns/AxisFlowHighModel.lean)在无标记模型中的单格数均值至多为 $1.33p$。[切线不等式](Patterns/AxisFlowHighTangent.lean)在该均值处控制权重变化，[一阶系数](Patterns/AxisFlowHighLoss.lean)限制变化产生的损失。
+
+对两侧的阶数，记 $U$ 为右行在 $s$ 阶的剩余长度均值，$V$ 为左行在 $s-1$ 阶的剩余长度均值，$B$ 为未按二项式加权的耗时均值差加一。[两个充分条件](Patterns/AxisFlowHighCriterion.lean)为
+
+$$
+U\le n-0.49ps,\qquad V-U\ge B-0.05pt.
+$$
+
+[反例的必要条件](Patterns/AxisFlowHighContact.lean)表明，若 $K\ge10^{18}$ 时原命题失败，必有一行违反上述条件中的至少一条。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

@@ -798,3 +798,12 @@ example {Z : ℝ} (m : Model Z) {p n r s : ℕ} (h : HighRange p n r s) (ho : r%
     tier m p n (r-1) 0 s*tier m p n (r+1) 0 s ≤
       (1+Switch.loss r (m.z/highWidth p n s^2))*tier m p n r 0 s^2 :=
   h.common m ho
+
+example {Z : ℝ} {m : Model Z} {p n r s : ℕ} (h : HighRow m p n r s) :
+    1+Switch.loss r (m.z/highWidth p n s^2) ≤
+      (1+Switch.loss r (m.z/(p:ℝ)^2))*(1+highMargin m p n r s) :=
+  h.loss_paid
+
+example (hp : 1 ≤ P) (hk : 1000000000000000000 ≤ K) (hn : ¬AtMostTwo (valid P K)) :
+    ∃ (Z : ℝ) (m : Model Z) (p n r s : ℕ), HighRow m p n r s ∧ ¬highMean m p n r s :=
+  high_obstruction hp hk hn

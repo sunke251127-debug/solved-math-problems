@@ -1147,6 +1147,16 @@ $$
 The original neighboring rows have orders $s-1$ and $s+1$. Restoring them requires an additional estimate.
 
 
+The [actual high-weight row](Patterns/AxisFlowHighModel.lean) has an unmarked mean monomer count of at most $1.33p$. A [tangent inequality](Patterns/AxisFlowHighTangent.lean) bounds the activity change at that mean, and the [first coefficient](Patterns/AxisFlowHighLoss.lean) limits its cost.
+
+For the two neighboring orders write $U$ for the free mean of the right row at order $s$, $V$ for that of the left row at order $s-1$, and $B$ for the unweighted difference in mean consumption plus one. [Two sufficient inequalities](Patterns/AxisFlowHighCriterion.lean) are
+
+$$
+U\le n-0.49ps,\qquad V-U\ge B-0.05pt.
+$$
+
+The [obstruction theorem](Patterns/AxisFlowHighContact.lean) produces a row failing at least one of them from any violation at $K\ge10^{18}$.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts
