@@ -1769,6 +1769,8 @@ $$
 
 在[正向比较](Patterns/AxisFlowPivotExactForward.lean)中直接配对低一分与高一分的项。这样省下两个位置，在命中次数 $i>j$ 时，延迟至多为 $(p-2)(i-j)-1$。提高自由阶数就能吸收低一分项的因子 $(s+1)/s$。[前一项](Patterns/AxisFlowPivotExact.lean)上也保留这一因子。于是当中央项为正时，上述估计给出的正向比较可取斜率 $1/3$。
 
+在[反向比较](Patterns/AxisFlowPivotExactReverse.lean)中，令 $m=r-i$、$q=r-2i$，保留 $2(m+1)\ge k+1+q$。因 $p\ge18$ 时 $L\ge5p^2/6\ge270$，可用同一斜率。对 $k\ge4$ 和 $z\ge0$，[合并后的不等式](Patterns/AxisFlowPivotWider.lean)为 $G\ge(k+1)/(s+1)-z/3$。再加上低分数情形，对所有 $p\ge18$ 的正有限中心都有 $G>(2-z)/3$。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

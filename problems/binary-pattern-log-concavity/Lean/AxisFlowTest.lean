@@ -1557,3 +1557,10 @@ example (p k s q t i : ℕ) (hp : 18 ≤ p) (hs : 4 ≤ s) (hk : k ≤ s)
     (hi : 1 ≤ i) (hq : 1 ≤ q) (hr : q+1 ≤ s) :
     ScoreBudget p k s q (q+i) t (scoreLift s*(1/3)) 0 (16*((p:ℝ)-2)^2/((t:ℝ)+1)^2) :=
   WideMoment.forward hp hs hk hi hq hr t
+
+example (hp : 18 ≤ c.p) (hk : 4 ≤ c.k) : LiftPairs c (1/3) 0 :=
+  lift_eighteen hp hk
+
+example (hp : 18 ≤ c.p) (hz : 0 ≤ z) (hi : 0 < c.row z c.k) :
+    reference 2 1 z < c.gap z :=
+  second_eighteen hp hz hi

@@ -11038,3 +11038,9 @@ import Patterns
 #print axioms Patterns.Weighted.AxisFlow.WideMoment.forward
 #print axioms Patterns.Weighted.AxisFlow.PairFrame.raised_length
 #print axioms Patterns.Weighted.AxisFlow.PairFrame.wide_forward
+#print axioms Patterns.Weighted.AxisFlow.WideMoment.reverse_slots
+#print axioms Patterns.Weighted.AxisFlow.WideMoment.reverse_budget
+#print axioms Patterns.Weighted.AxisFlow.PairFrame.wide_reverse
+#print axioms Patterns.Weighted.AxisFlow.lift_eighteen
+#print axioms Patterns.Weighted.AxisFlow.eighteen_gap
+#print axioms Patterns.Weighted.AxisFlow.second_eighteen

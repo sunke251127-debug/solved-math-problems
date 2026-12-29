@@ -11029,3 +11029,9 @@ standard Patterns.Weighted.AxisFlow.exact_length_budget
 standard Patterns.Weighted.AxisFlow.WideMoment.forward
 standard Patterns.Weighted.AxisFlow.PairFrame.raised_length
 standard Patterns.Weighted.AxisFlow.PairFrame.wide_forward
+standard Patterns.Weighted.AxisFlow.WideMoment.reverse_slots
+standard Patterns.Weighted.AxisFlow.WideMoment.reverse_budget
+standard Patterns.Weighted.AxisFlow.PairFrame.wide_reverse
+standard Patterns.Weighted.AxisFlow.lift_eighteen
+standard Patterns.Weighted.AxisFlow.eighteen_gap
+standard Patterns.Weighted.AxisFlow.second_eighteen

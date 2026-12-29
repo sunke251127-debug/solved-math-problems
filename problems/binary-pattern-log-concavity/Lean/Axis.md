@@ -1769,6 +1769,8 @@ Keep the [first four contributions](Patterns/AxisFlowPivotMomentWeights.lean) to
 
 For the [forward comparison](Patterns/AxisFlowPivotExactForward.lean), compare the lower and upper entries directly. This saves two positions and bounds the delay by $(p-2)(i-j)-1$ for hit counts $i>j$. Raising the free order covers the factor $(s+1)/s$ in the lower entry. Keep the same factor on the [preceding coefficient](Patterns/AxisFlowPivotExact.lean). The displayed bound now pays for the forward comparison with slope $1/3$ whenever the middle entry is positive.
 
+In the [reverse direction](Patterns/AxisFlowPivotExactReverse.lean), keep $2(m+1)\ge k+1+q$ for $m=r-i$ and $q=r-2i$. As $p\ge18$ implies $L\ge5p^2/6\ge270$, the same slope works. The [combined inequality](Patterns/AxisFlowPivotWider.lean) is $G\ge(k+1)/(s+1)-z/3$ for $k\ge4$ and $z\ge0$. Including the low scores gives $G>(2-z)/3$ at every positive finite center with $p\ge18$.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts
