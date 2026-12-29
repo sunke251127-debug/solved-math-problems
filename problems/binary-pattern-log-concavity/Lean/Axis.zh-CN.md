@@ -1823,6 +1823,8 @@ $$
 
 即使 $s=4$，仍能精确算出长度为零时的[最后一个卷积系数](Patterns/AxisFlowPivotSixWeights.lean)。因此五个权重 $15,20,15,6,1$ 全部可以用于 $(t+1)(t+2)(t+3)(t+4)L$ 的[四次多项式下界](Patterns/AxisFlowPivotSixFloor.lean)。
 
+[多项式证明](Patterns/AxisFlowPivotSixScalar.lean)以 $9t=4(s+q-5)$ 为分界。在两侧分别用非负的差作新变量，所有系数随即非负。所得[长度比较](Patterns/AxisFlowPivotSixRate.lean)右侧带有因子 $(19q+7t+12)/(20q)$。要得到斜率 $1/3$，还需在配对比较中处理这个因子。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

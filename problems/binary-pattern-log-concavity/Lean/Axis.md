@@ -1823,6 +1823,8 @@ at every positive center. The two remaining widths still allow arbitrary scores 
 
 The [last convolution coefficient](Patterns/AxisFlowPivotSixWeights.lean) at length zero has an exact value even when $s=4$. Thus all five weights $15,20,15,6,1$ can be used in the [quartic lower bound](Patterns/AxisFlowPivotSixFloor.lean) for $(t+1)(t+2)(t+3)(t+4)L$.
 
+The [polynomial proof](Patterns/AxisFlowPivotSixScalar.lean) splits at $9t=4(s+q-5)$. In either region the nonnegative difference is a new variable. All coefficients are then nonnegative. This gives the [length comparison](Patterns/AxisFlowPivotSixRate.lean) with multiplier $(19q+7t+12)/(20q)$ on the right. To reach slope $1/3$, the same factor must still be accounted for in the comparison of paired terms.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

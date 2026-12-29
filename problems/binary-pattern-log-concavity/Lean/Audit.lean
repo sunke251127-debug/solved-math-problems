@@ -11147,3 +11147,10 @@ import Patterns
 #print axioms Patterns.Weighted.AxisFlow.SixMoment.inner_nn
 #print axioms Patterns.Weighted.AxisFlow.SixMoment.combine
 #print axioms Patterns.Weighted.AxisFlow.SixMoment.floor_bound
+#print axioms Patterns.Weighted.AxisFlow.SixMoment.short
+#print axioms Patterns.Weighted.AxisFlow.SixMoment.long
+#print axioms Patterns.Weighted.AxisFlow.SixMoment.scalar
+#print axioms Patterns.Weighted.AxisFlow.SixMoment.mult_pos
+#print axioms Patterns.Weighted.AxisFlow.SixMoment.full
+#print axioms Patterns.Weighted.AxisFlow.SixMoment.slots
+#print axioms Patterns.Weighted.AxisFlow.SixMoment.rate

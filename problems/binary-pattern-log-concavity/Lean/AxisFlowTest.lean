@@ -1625,3 +1625,7 @@ example : valid 2 1 = Set.Ici 0 ↔
 example (s q t : ℕ) (hs : 4 ≤ s) (hq : 1 ≤ q) (hr : q+1 ≤ s) :
     SixMoment.poly ((s:ℝ)+q) t ≤ ((t:ℝ)+1)*(t+2)*(t+3)*(t+4)*prevRate 6 s q t :=
   SixMoment.floor_bound hs hq hr t
+
+example (s q t : ℕ) (hs : 4 ≤ s) (hq : 1 ≤ q) (hr : q+1 ≤ s) :
+    scaledMove 6 s q t (1/3*SixMoment.multiplier q t) :=
+  SixMoment.rate hs hq hr t

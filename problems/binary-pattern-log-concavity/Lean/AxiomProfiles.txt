@@ -11138,3 +11138,10 @@ standard Patterns.Weighted.AxisFlow.SixMoment.lower_nn
 standard Patterns.Weighted.AxisFlow.SixMoment.inner_nn
 standard Patterns.Weighted.AxisFlow.SixMoment.combine
 standard Patterns.Weighted.AxisFlow.SixMoment.floor_bound
+standard Patterns.Weighted.AxisFlow.SixMoment.short
+standard Patterns.Weighted.AxisFlow.SixMoment.long
+standard Patterns.Weighted.AxisFlow.SixMoment.scalar
+standard Patterns.Weighted.AxisFlow.SixMoment.mult_pos
+standard Patterns.Weighted.AxisFlow.SixMoment.full
+standard Patterns.Weighted.AxisFlow.SixMoment.slots
+standard Patterns.Weighted.AxisFlow.SixMoment.rate
