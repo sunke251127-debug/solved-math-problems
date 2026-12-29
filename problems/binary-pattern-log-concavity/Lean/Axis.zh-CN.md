@@ -1421,6 +1421,10 @@ $$
 
 **哪些项能配在一起？** 在 $P H^m$ 中每个二项式系数重复两次，因此这个因子稳定。偶数下标的[向内比较](Patterns/AxisFlowBiEven.lean)说明 $E_{2d}H^m$ 满足符号条件。令 $C=2P h_2$。只要含有 $C$，再乘任意个二次因子得到的乘积就稳定。若初始级数满足任一符号条件，[两项判据](Patterns/AxisFlowBiPass.lean)只要求对所有 $n\ge0$，乘上 $H^{n+1}+(n+1)C H^n$ 后仍满足该条件。[其余各项](Patterns/AxisFlowBiCubic.lean)至少含两个三次层。归纳加入稳定余项，就能得到乘上任意 $F^m$ 后的符号条件，特别适用于[偶次幂差](Patterns/AxisFlowBiRun.lean)。
 
+**两个例外。** 记 $J_5=2E_5+I E_3-I^2 E_1$、$Q_7=E_7+I^3 E_1$。两者各乘 $H^m$ 后，最靠近对角线的系数可能为负，但它和前一项的和非负。减去 $I^a H E_1$ 的非负倍数即可[修正这两项](Patterns/AxisFlowBiCorrection.lean)。[五次层](Patterns/AxisFlowBiFive.lean)的相邻和把偏移量 $(0,6)$ 和 $(1,5)$ 分别配对，[七次层](Patterns/AxisFlowBiSeven.lean)的配对为 $(0,8),(1,7),(3,5)$。各对中较小偏移量对应的二项式系数更大或相等。
+
+[第二个标记核](Patterns/AxisFlowBiSecond.lean)为 $Q=E_4(x^3S(y)+y^3S(x))/D^4$。其分子为 $Q_7+I E_6+I^3 E_2+P I^2 E_4+2 I^3 E_4$。因此 $QF^m$ 对所有 $m\ge0$ 满足较弱的条件。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

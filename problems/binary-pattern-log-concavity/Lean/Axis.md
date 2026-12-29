@@ -1421,6 +1421,10 @@ The [remainder](Patterns/AxisFlowBiCross.lean) is a sum of stable products. One 
 
 **Which terms can be used together?** In $P H^m$ each binomial coefficient occurs twice. Consequently this factor is stable, and $E_{2d}H^m$ is good by [inward comparison](Patterns/AxisFlowBiEven.lean) at even indices. Write $C=2P h_2$. Every product containing $C$ and any number of quadratic factors is stable. For a seed satisfying either sign condition, the [two-term test](Patterns/AxisFlowBiPass.lean) asks for that same condition after multiplication by $H^{n+1}+(n+1)C H^n$ for every $n\ge0$. The [other terms](Patterns/AxisFlowBiCubic.lean) contain at least two cubic layers. Adding the stable remainder by induction gives the condition after every $F^m$, in particular for [even differences](Patterns/AxisFlowBiRun.lean).
 
+**Two exceptions.** Write $J_5=2E_5+I E_3-I^2 E_1$ and $Q_7=E_7+I^3 E_1$. After multiplying either one by $H^m$, the entry nearest the diagonal can be negative. Its sum with the preceding entry is nonnegative. Subtract a nonnegative multiple of $I^a H E_1$ to [correct that pair](Patterns/AxisFlowBiCorrection.lean). For [degree five](Patterns/AxisFlowBiFive.lean) the adjacent sum pairs offsets $(0,6)$ and $(1,5)$. For [degree seven](Patterns/AxisFlowBiSeven.lean) it pairs $(0,8),(1,7),(3,5)$. In each pair the smaller offset gives the larger binomial coefficient.
+
+The [second marked kernel](Patterns/AxisFlowBiSecond.lean) is $Q=E_4(x^3S(y)+y^3S(x))/D^4$. Its numerator is $Q_7+I E_6+I^3 E_2+P I^2 E_4+2 I^3 E_4$. Hence $QF^m$ satisfies the weak condition for all $m\ge0$.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

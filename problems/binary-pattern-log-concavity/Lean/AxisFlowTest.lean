@@ -1180,3 +1180,7 @@ example (d m : ℕ) : Bi.Good (Bi.delta (2*d)*Bi.mixFactor^m) := Bi.strong_even 
 
 example (F : Bi.Series) (h : ∀ m : ℕ, Bi.Weak (F*Bi.jump^m)) :
     Bi.Run F := Bi.closed_weak.pure h
+
+example (m : ℕ) : Bi.Weak (Bi.secondMark*Bi.mixFactor^m) := Bi.run_second m
+
+example : Bi.Run Bi.five ∧ Bi.Run Bi.seven := ⟨Bi.run_five,Bi.run_seven⟩
