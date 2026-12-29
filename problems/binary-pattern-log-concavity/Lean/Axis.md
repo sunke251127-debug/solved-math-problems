@@ -1325,6 +1325,10 @@ $$a_i c_i\le b_i^2.$$
 This covers every width, length and central score, including zeros. In the [paired criterion](#hit-pairs), only $i>j$ remains. [OffHits](Patterns/AxisFlowTransportOff.lean) states exactly this remaining condition. Together with $A,B\ge0$ it implies $G\ge-Az-B/4$ on the positive support for $z\ge0$.
 
 
+For $p,k\ge4$, [separate the boundaries](Patterns/AxisFlowTransportMerge.lean) before comparing two indices. Write $r,w$ for the respective remaining slot counts, $s$ for the free index and $a$ for the common offset. The central counts first become available at lengths $L_i=a+s+r+(p-2)i$ and $L_j=a+s+w+(p-2)j$. The [difference](Patterns/AxisFlowTransportDistance.lean) satisfies $0<L_i-L_j\le(p-1)(i-j)$. For a strict excess, [two denominators](Patterns/AxisFlowTransportActive.lean) are positive: the central counts at $i-1$ on the first side and at $j$ on the second.
+
+The [four cases](Patterns/AxisFlowTransportCases.lean) consist of two interior directions and two support edges. In the interior the [relative excess](Patterns/AxisFlowTransportRatio.lean) is at most $(U-V)^2/(UV)$, where $U,V$ are cross-products of the outer and central counts, ordered by $U>V>0$. At the forward edge $L_i=n+1$ or $L_i=n+2$. At the reverse edge $2i=r+1$.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

@@ -1056,3 +1056,18 @@ example (j : ℕ) :
 example {A B : ℝ} (h : OffHits c A B) (ha : 0 ≤ A) (hb : 0 ≤ B)
     (hz : 0 ≤ z) (hi : 0 < c.row z c.k) : -(A*z+B/4) ≤ c.gap z :=
   h.gap ha hb hz hi
+
+example {p k s r w u v : ℕ} (h : PairFrame p k s r w u v) (a : ℕ) :
+    sliceStart p s w v a < sliceStart p s r u a ∧
+      sliceStart p s r u a ≤ sliceStart p s w v a + (p-1)*(u-v) :=
+  h.distance a
+
+example {x y U V : ℝ} (hv : 0 < V) (hv' : V ≤ U) (hu : U ≤ y*V)
+    (hy : (y-1)^2 ≤ x*y) : (U-V)^2 ≤ x*(U*V) :=
+  ratio_majorant hv hv' hu hy
+
+example {A B : ℝ} (hp : 4 ≤ c.p) (hk : 4 ≤ c.k)
+    (h : ∀ r w u v, PairFrame c.p c.k (orderAt c) r w u v →
+      ScoreSlice.Pays c.k u v A B (rawSlice c.p (orderAt c) c.n r u (Patterns.Weighted.Joint.offset c))
+        (rawSlice c.p (orderAt c) c.n w v (Patterns.Weighted.Joint.offset c))) :
+    OffHits c A B := off_of_frame hp hk h

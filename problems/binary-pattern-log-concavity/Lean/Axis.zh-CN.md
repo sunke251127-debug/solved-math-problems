@@ -1325,6 +1325,10 @@ $$a_i c_i\le b_i^2.$$
 这覆盖所有宽度、串长和中心得分，包括零项。[配对判据](#hit-pairs)只剩 $i>j$ 待证。[OffHits](Patterns/AxisFlowTransportOff.lean)恰好表示这个剩余条件。加上 $A,B\ge0$ 即可推出 $G\ge-Az-B/4$，适用于 $z\ge0$ 且中行有正支撑的情形。
 
 
+对 $p,k\ge4$，先[分开两侧首边](Patterns/AxisFlowTransportMerge.lean)再比较两个下标。记两侧剩余槽数为 $r,w$，自由指标为 $s$，共同偏移为 $a$。两侧中间项的起始长度分别为 $L_i=a+s+r+(p-2)i$ 和 $L_j=a+s+w+(p-2)j$。[长度差](Patterns/AxisFlowTransportDistance.lean)满足 $0<L_i-L_j\le(p-1)(i-j)$。若存在严格超出，则[两个分母](Patterns/AxisFlowTransportActive.lean)为正，即第一侧下标 $i-1$ 和第二侧下标 $j$ 的中间计数。
+
+[四种情形](Patterns/AxisFlowTransportCases.lean)包括两个内部方向和两个支撑边缘。内部的[相对超出量](Patterns/AxisFlowTransportRatio.lean)至多为 $(U-V)^2/(UV)$，其中 $U,V$ 是外侧与中间计数的交叉乘积，取 $U>V>0$。正向边缘有 $L_i=n+1$ 或 $L_i=n+2$。反向边缘有 $2i=r+1$。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

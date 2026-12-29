@@ -307,7 +307,7 @@ Lean 稿用 [`Patterns.Weighted.FixedRate.limit`](Lean/Patterns/FixedRateScore.l
 
 **[固定得分的超对数凹性](Lean/Axis.zh-CN.md#ulc-rows)。** 对 $p\ge1$、$s\ge0$、$r\le s+1$，首边合并后的整行满足 $r$ 阶超对数凹性。四个方向在所有 $k\ge1$ 下，间隙下界仍需证明跨得分配对。验证待核。
 
-**[相邻三个得分](Lean/Axis.zh-CN.md#transport)。** 固定任意命中次数 $i$，三个得分下的计数满足 $a_i c_i\le b_i^2$，包括零项。配对判据只剩 $i>j$。验证待核。
+**[相邻三个得分](Lean/Axis.zh-CN.md#transport)。** 固定任意命中次数 $i$，三个得分下的计数满足 $a_i c_i\le b_i^2$，包括零项。配对判据只剩 $i>j$。对 $p,k\ge4$，分为两个内部方向和两个支撑边缘。验证待核。
 
 **[固定双格数的逐项比较](Lean/Axis.zh-CN.md#pieces)。** 对任意 $p\ge1$，$s+1$ 个自由部件和 $q$ 个有界部件的相邻余量计数比介于 $1+s/(t+1)$ 和 $1+(s+q)/(t+1)$。当 $q\le s+2$ 且满足链接中的两组条件之一，按双格数分组后的相邻项乘积至多是对应中心项乘积的 $64$ 倍。尚须合并需要移动双格的项。
 
