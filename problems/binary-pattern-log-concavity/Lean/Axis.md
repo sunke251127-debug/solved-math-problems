@@ -1392,6 +1392,17 @@ For $1\le X\le4$ the product is at most $57X^2$. For $X\ge5$ it is at most $45X^
 
 **First cutoff.** With $P=K=1$, the [wide case](Patterns/AxisFlowTransportFirstLarge.lean) is strict at every nonnegative weight when $p\ge15$, $k\ge16$. A failure would require $8(p-3)z>p(p-1)$, whence $z>35/16$. At such weights $-200z/(p-1)^2$ already exceeds $(2-4z)/3$. For $p\ge7$, $k\ge75$ the intermediate estimate gives strictness at $z>30002$. The [remaining tests](Patterns/AxisFlowTransportFirstWindow.lean) retain the earlier support and long-word conditions.
 
+<a name="separated"></a>
+## Comparing lengths separated by at least two
+
+**Draft, pending verification.** For every number of free parts and each pair $F,G$ of consecutive score rows in the tiling model, require
+
+$$F(v)G(u)\le F(u)G(v)\quad(u+2\le v).$$
+
+This is the [separated order](Patterns/AxisFlowSepOrder.lean). It already gives the [gap estimate](Patterns/AxisFlowSepGap.lean) $k^2(6p-14)G_{n,k}\ge-4(k+1)z$ for $p\ge3$ at positive central count. In particular a center with this order is [strict at the first cutoff](Patterns/AxisFlowSepFirst.lean).
+
+An ordinary tile moves the length by at least two. In the crossed comparison add the same double-tile product on both sides. The sum of the ordinary and double kernels is [exactly two free parts](Patterns/AxisFlowSepCombine.lean), so the only length separation needed there is $p$. This implication still requires a proof of the separated order for the rows in question.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

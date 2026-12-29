@@ -1392,6 +1392,17 @@ $$\frac9{2000}Y^4\le X(X+1)(X+2)(X+3)H(t),\qquad Y\ge456.$$
 
 **首个截断。** 对 $P=K=1$，[大宽度分支](Patterns/AxisFlowTransportFirstLarge.lean)在 $p\ge15$、$k\ge16$ 时覆盖全部非负权重，且比较严格。若有失败点则必须 $8(p-3)z>p(p-1)$，故 $z>35/16$。此时 $-200z/(p-1)^2$ 已严格大于 $(2-4z)/3$。对 $p\ge7$、$k\ge75$，中等宽度估计在 $z>30002$ 时给出严格比较。[剩余判据](Patterns/AxisFlowTransportFirstWindow.lean)保留了原来的支撑和长串条件。
 
+<a name="separated"></a>
+## 比较相隔至少两位的长度
+
+**证明稿，待验证。** 在铺砖模型中，对任意自由部件数及任意相邻得分的两行 $F,G$，要求
+
+$$F(v)G(u)\le F(u)G(v)\quad(u+2\le v).$$
+
+这个[间距条件](Patterns/AxisFlowSepOrder.lean)已足以在 $p\ge3$、中心计数为正时推出[间隙界](Patterns/AxisFlowSepGap.lean) $k^2(6p-14)G_{n,k}\ge-4(k+1)z$。特别地，满足条件的中心在[首个截断处严格安全](Patterns/AxisFlowSepFirst.lean)。
+
+普通砖至少移动两位。处理交叉比较时，在两侧加上同一个双格砖乘积。普通核与双格核之和[恰好是两个自由部件](Patterns/AxisFlowSepCombine.lean)，因此这里只需比较相隔 $p$ 位的长度。要应用这一推论，仍需证明所考察各行满足间距条件。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

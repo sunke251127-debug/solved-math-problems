@@ -1150,3 +1150,12 @@ example (hp : 15 ≤ c.p) (hk : 16 ≤ c.k) (hz : 0 ≤ z) (hi : 0 < c.row z c.k
 example (hz : 0 ≤ z) :
     z ∈ valid 1 1 ↔ ∀ d : Center, FirstCheck d z → reference 1 1 z ≤ d.gap z :=
   first_check_iff hz
+
+example (hz : 0 ≤ z) (h : ApartRows (c.atWeight z hz).model c.p)
+    (hi : 0 < c.row z c.k) : reference 1 1 z < c.gap z :=
+  first_apart_strict hz h hi
+
+example (hz : 0 ≤ z) (hp : 4 ≤ c.p) (hk : 4 ≤ c.k)
+    (h : ApartRows (c.atWeight z hz).model c.p)
+    (hi : 0 < c.row z c.k) : -(z/8) ≤ c.gap z :=
+  apart_floor hp hk hz h hi

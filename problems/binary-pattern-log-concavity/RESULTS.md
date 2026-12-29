@@ -313,6 +313,8 @@ Lean 稿用 [`Patterns.Weighted.FixedRate.limit`](Lean/Patterns/FixedRateScore.l
 
 **[命中数配对界](Lean/Axis.zh-CN.md#transport-gaps)。** 对 $p\ge15$、$k\ge16$、$z\ge0$，中心计数为正时有 $G\ge-200z/(p-1)^2$。当 $p\ge7$、$k\ge75$ 时还有 $G\ge-(z+10000)$。对 $P=K=1$，当 $p\ge15$ 时只剩 $k\le15$。验证待核。
 
+**[长度间距判据](Lean/Axis.zh-CN.md#separated)。** 若任意自由部件数下相邻得分行在长度间距至少 2 时保序，则 $p\ge3$ 且中心计数为正时有 $k^2(6p-14)G\ge-4(k+1)z$。验证待核。
+
 **[固定双格数的逐项比较](Lean/Axis.zh-CN.md#pieces)。** 对任意 $p\ge1$，$s+1$ 个自由部件和 $q$ 个有界部件的相邻余量计数比介于 $1+s/(t+1)$ 和 $1+(s+q)/(t+1)$。当 $q\le s+2$ 且满足链接中的两组条件之一，按双格数分组后的相邻项乘积至多是对应中心项乘积的 $64$ 倍。尚须合并需要移动双格的项。
 
 **[从右邻移走一个双格](Lean/Axis.zh-CN.md#to-left)。** 对 $p\ge55$ 和导读所列两组余量及普通格条件，移到左边的逐项代价至多为 $25$。两边都没有普通格时，若 $p\ge32$、$15(t+p)\le4p(s+2)$、$k\le2(i+1)$，移除一个双格后补回非负权重，逐项代价至多为 $9z/(5(kp)^2)$（$k\ge1$）。
