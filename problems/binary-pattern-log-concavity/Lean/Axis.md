@@ -1967,6 +1967,14 @@ A positive upper neighbor [guarantees the needed room](Patterns/AxisFlowStemSupp
 
 The [horizontal error](Patterns/AxisFlowStemLoss.lean) depends on parity. If $e=0$ and $r$ is even, there is no loss. If $e=1$ and $r=2i+1$, the leading terms give the [comparison with a line of slope $-1/2$](Patterns/AxisFlowStemMarked.lean) when $s=k$. In the other two cases write $X=\binom{n-i}{s}$ and $Y=\binom{n-i-1}{s}$. The absolute loss is at most $z^{2i+1}XY$ for $z\ge1$. For $e=0$, $r=2i+1$ and $i\ge2$, the [two-term bound](Patterns/AxisFlowStemTwoTerms.lean) keeps the coefficient $4$ from the four placements of a single pair in five slots.
 
+For $e=0$ and $r=2i+1$ with $i\ge2$, the [two adjacent binomial identities](Patterns/AxisFlowFibreAdjacent.lean) give
+
+$$
+z(s+t)B_{r,s}\ge z^iY\big((i+1)z(s+t)+4t\big).
+$$
+
+For $e=1$ and $r=2i+2$, the corresponding bound is $B_{r,s}\ge z^iY(z+i+1)$. The [cleared polynomial](Patterns/AxisFlowStemTest.lean) has [five coefficient checks](Patterns/AxisFlowStemSigns.lean). The odd row at the higher degree uses separate checks for $t=1$ and $t\ge2$. The change of variables on $1\le z\le9/2$ includes both endpoints. The results give the [odd comparison](Patterns/AxisFlowStemOdd.lean) and the [even comparison](Patterns/AxisFlowStemEven.lean).
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

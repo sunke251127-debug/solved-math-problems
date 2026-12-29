@@ -1967,6 +1967,14 @@ $$
 
 [同次比较的误差](Patterns/AxisFlowStemLoss.lean)随奇偶性而变。当 $e=0$ 且 $r$ 为偶数时没有损失。当 $e=1$ 且 $r=2i+1$ 时，利用首项可在 $s=k$ 下得到[斜率为 $-1/2$ 的直线比较](Patterns/AxisFlowStemMarked.lean)。对另外两种情形，记 $X=\binom{n-i}{s}$、$Y=\binom{n-i-1}{s}$。当 $z\ge1$ 时，损失至多为 $z^{2i+1}XY$。在 $e=0$、$r=2i+1$ 且 $i\ge2$ 时，[两项下界](Patterns/AxisFlowStemTwoTerms.lean)保留了五个槽中放置一对相邻槽的 $4$ 种方式带来的贡献。
 
+对 $e=0$、$r=2i+1$ 且 $i\ge2$，[两个相邻二项式恒等式](Patterns/AxisFlowFibreAdjacent.lean)给出
+
+$$
+z(s+t)B_{r,s}\ge z^iY\big((i+1)z(s+t)+4t\big).
+$$
+
+对 $e=1$、$r=2i+2$，相应下界为 $B_{r,s}\ge z^iY(z+i+1)$。[消去分母后的多项式](Patterns/AxisFlowStemTest.lean)需要[五组系数检查](Patterns/AxisFlowStemSigns.lean)。奇数行取较大次数时，分别检查 $t=1$ 和 $t\ge2$。区间 $1\le z\le9/2$ 的变量替换包括两个端点。这给出了[奇数行比较](Patterns/AxisFlowStemOdd.lean)与[偶数行比较](Patterns/AxisFlowStemEven.lean)。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

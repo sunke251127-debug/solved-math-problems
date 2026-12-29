@@ -11436,3 +11436,17 @@ import Patterns
 #print axioms Patterns.Weighted.AxisFlow.Stem.marked_gain
 #print axioms Patterns.Weighted.AxisFlow.Stem.marked_error
 #print axioms Patterns.Weighted.AxisFlow.Stem.marked
+#print axioms Patterns.Weighted.AxisFlow.Stem.even_first
+#print axioms Patterns.Weighted.AxisFlow.Stem.even_second
+#print axioms Patterns.Weighted.AxisFlow.Stem.odd_short
+#print axioms Patterns.Weighted.AxisFlow.Stem.odd_edge
+#print axioms Patterns.Weighted.AxisFlow.Stem.odd_long
+#print axioms Patterns.Weighted.AxisFlow.Stem.even_valid
+#print axioms Patterns.Weighted.AxisFlow.Stem.odd_valid
+#print axioms Patterns.Weighted.AxisFlow.Stem.reserve_bound
+#print axioms Patterns.Weighted.AxisFlow.Stem.reserve_gain
+#print axioms Patterns.Weighted.AxisFlow.Stem.absorb
+#print axioms Patterns.Weighted.AxisFlow.Stem.endpoint_gain
+#print axioms Patterns.Weighted.AxisFlow.Stem.odd_center
+#print axioms Patterns.Weighted.AxisFlow.Stem.odd
+#print axioms Patterns.Weighted.AxisFlow.Stem.even

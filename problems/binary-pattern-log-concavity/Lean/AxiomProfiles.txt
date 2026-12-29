@@ -11427,3 +11427,17 @@ standard Patterns.Weighted.AxisFlow.Stem.free_gain
 standard Patterns.Weighted.AxisFlow.Stem.marked_gain
 standard Patterns.Weighted.AxisFlow.Stem.marked_error
 standard Patterns.Weighted.AxisFlow.Stem.marked
+standard Patterns.Weighted.AxisFlow.Stem.even_first
+standard Patterns.Weighted.AxisFlow.Stem.even_second
+standard Patterns.Weighted.AxisFlow.Stem.odd_short
+standard Patterns.Weighted.AxisFlow.Stem.odd_edge
+standard Patterns.Weighted.AxisFlow.Stem.odd_long
+standard Patterns.Weighted.AxisFlow.Stem.even_valid
+standard Patterns.Weighted.AxisFlow.Stem.odd_valid
+standard Patterns.Weighted.AxisFlow.Stem.reserve_bound
+standard Patterns.Weighted.AxisFlow.Stem.reserve_gain
+standard Patterns.Weighted.AxisFlow.Stem.absorb
+standard Patterns.Weighted.AxisFlow.Stem.endpoint_gain
+standard Patterns.Weighted.AxisFlow.Stem.odd_center
+standard Patterns.Weighted.AxisFlow.Stem.odd
+standard Patterns.Weighted.AxisFlow.Stem.even

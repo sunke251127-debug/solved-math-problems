@@ -1778,3 +1778,12 @@ example {Z : ℝ} {m : Model Z} {n k : ℕ} (he : m.boundary=1) (hz : 1 ≤ m.z)
       2*(k:ℝ)*(Stem.fixed m n (2*i+1) k^2-
         Stem.fixed m n (2*i) k*Stem.fixed m n (2*i+2) k) :=
   Stem.marked_error he hz hk hi n
+
+example {s t : ℕ} (hi : 2 ≤ i) (hs : s=2*i+1 ∨ s=2*i+2) (ht : 1 ≤ t)
+    (hz : 1 ≤ z) (hw : z ≤ 9/2) :
+    0 ≤ Stem.oddTest (i:ℝ) s t z 1 :=
+  Stem.odd_valid hi hs ht hz hw
+
+example {t k : ℕ} (hi : 1 ≤ i) (hk : k=2*i+1 ∨ k=2*i+2)
+    (ht : 1 ≤ t) (hz : 1 ≤ z) : 0 ≤ Stem.evenTest (i:ℝ) k t z :=
+  Stem.even_valid hi hk ht hz
