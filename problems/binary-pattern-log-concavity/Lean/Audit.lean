@@ -10542,3 +10542,15 @@ import Patterns
 #print axioms Patterns.Weighted.AxisFlow.window_change
 #print axioms Patterns.Weighted.AxisFlow.window_span
 #print axioms Patterns.Weighted.AxisFlow.window_peel_bound
+#print axioms Patterns.Weighted.AxisFlow.window_cost_pos
+#print axioms Patterns.Weighted.AxisFlow.box_ratio_power
+#print axioms Patterns.Weighted.AxisFlow.window_geometric
+#print axioms Patterns.Weighted.AxisFlow.window_five
+#print axioms Patterns.Weighted.AxisFlow.window_six
+#print axioms Patterns.Weighted.AxisFlow.window_seven
+#print axioms Patterns.Weighted.AxisFlow.window_eight
+#print axioms Patterns.Weighted.AxisFlow.window_geom_bound
+#print axioms Patterns.Weighted.AxisFlow.window_ramp_bound
+#print axioms Patterns.Weighted.AxisFlow.window_one
+#print axioms Patterns.Weighted.AxisFlow.window_block
+#print axioms Patterns.Weighted.AxisFlow.window_delay

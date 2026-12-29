@@ -1528,6 +1528,20 @@ s(a_t-a_{t+1})D(t)\le p(p-1)(1-r_t)B_{s,q}(t-p+2)
 $$
 whenever $t+2\ge p$. At earlier steps the share stays at one.
 
+### A block at widths five through eight
+
+For $p=5,6,7,8$ respectively take $c_p=13/10,7/5,3/2,3/2$. The [geometric bound](Patterns/AxisFlowTransportWindowBound.lean) uses the last ratio in the window, which dominates all the earlier ones. The only scalar estimate needed is
+$$
+p(p-1)(p-2)(1-x)x^{p-2}\le c_p\sum_{i=0}^{p-2}(i+1)x^i\qquad(x\ge0).
+$$
+The split points are $61/100,2/3,5/7,3/4$. Above each point translate the origin there. Below it substitute the split point divided by $1+u$ with $u\ge0$, handling zero separately. Both expansions have nonnegative coefficients.
+
+This pays for a [block of steps](Patterns/AxisFlowTransportWindowDelay.lean) at any length,
+$$
+s(a_t-a_{t+p-2})\le c_p a_t .
+$$
+The later window may also have more bounded parts.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

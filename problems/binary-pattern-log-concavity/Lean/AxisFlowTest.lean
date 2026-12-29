@@ -1298,3 +1298,9 @@ example {p s q t d : ℕ} (hp : 1 ≤ p) (hs : 2 ≤ s) :
     (s:ℝ)*(boxRatio p s q (t+d)-boxRatio p s q t) ≤
       (d:ℝ)*(1-boxRatio p s q t)*(1-boxRatio p s q (t+d)) :=
   box_ratio_span hp hs q t d
+
+example {p s q u t : ℕ} (hp : 5 ≤ p) (hu : p ≤ 8) (hs : 1 ≤ s)
+    (hq : q ≤ u) :
+    (s:ℝ)*(windowShare p (s+1) q t-windowShare p (s+1) u (t+(p-2))) ≤
+      windowCost p*windowShare p (s+1) q t :=
+  window_delay hp hu hs hq t

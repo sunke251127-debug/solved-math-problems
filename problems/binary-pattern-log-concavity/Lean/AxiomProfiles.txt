@@ -10533,3 +10533,15 @@ standard Patterns.Weighted.AxisFlow.window_ramp_le
 standard Patterns.Weighted.AxisFlow.window_change
 standard Patterns.Weighted.AxisFlow.window_span
 standard Patterns.Weighted.AxisFlow.window_peel_bound
+standard Patterns.Weighted.AxisFlow.window_cost_pos
+standard Patterns.Weighted.AxisFlow.box_ratio_power
+standard Patterns.Weighted.AxisFlow.window_geometric
+standard Patterns.Weighted.AxisFlow.window_five
+standard Patterns.Weighted.AxisFlow.window_six
+standard Patterns.Weighted.AxisFlow.window_seven
+standard Patterns.Weighted.AxisFlow.window_eight
+standard Patterns.Weighted.AxisFlow.window_geom_bound
+standard Patterns.Weighted.AxisFlow.window_ramp_bound
+standard Patterns.Weighted.AxisFlow.window_one
+standard Patterns.Weighted.AxisFlow.window_block
+standard Patterns.Weighted.AxisFlow.window_delay
