@@ -1574,3 +1574,9 @@ example : valid 2 1 = Set.Ici 0 ↔
     ∀ z : ℝ, 4 < z → ∀ c : Center, 5 ≤ c.p → c.p ≤ 17 → 4 ≤ c.k →
       0 < c.row z c.k → (2-z)/3 ≤ c.gap z :=
   second_ray_iff
+
+example (p k s r w i j n a : ℕ) (F : PairFrame p k s r w i j)
+    (hp : 6 ≤ p) (hr : 2*i ≤ r)
+    (hl : (raisedRaw p s n r i a).reverse (raisedRaw p s n w j a)) :
+    ScoreSlice.Pays k i j (1/3) 0 (raisedRaw p s n r i a) (raisedRaw p s n w j a) :=
+  F.six_reverse hp hr hl

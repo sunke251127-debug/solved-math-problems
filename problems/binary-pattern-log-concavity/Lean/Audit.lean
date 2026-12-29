@@ -11047,3 +11047,16 @@ import Patterns
 #print axioms Patterns.Weighted.AxisFlow.second_reference
 #print axioms Patterns.Weighted.AxisFlow.second_thirteen_iff
 #print axioms Patterns.Weighted.AxisFlow.second_ray_iff
+#print axioms Patterns.Weighted.AxisFlow.spare_twice
+#print axioms Patterns.Weighted.AxisFlow.PairFrame.spare_slots
+#print axioms Patterns.Weighted.AxisFlow.spare_rate
+#print axioms Patterns.Weighted.AxisFlow.spare_fraction
+#print axioms Patterns.Weighted.AxisFlow.spare_factor
+#print axioms Patterns.Weighted.AxisFlow.spare_cross
+#print axioms Patterns.Weighted.AxisFlow.raised_lo_rate
+#print axioms Patterns.Weighted.AxisFlow.PairFrame.scaled_shift
+#print axioms Patterns.Weighted.AxisFlow.PairFrame.scaled_shift_excess
+#print axioms Patterns.Weighted.AxisFlow.scaled_shift_slots
+#print axioms Patterns.Weighted.AxisFlow.scaled_shift_budget
+#print axioms Patterns.Weighted.AxisFlow.PairFrame.scaled_reverse
+#print axioms Patterns.Weighted.AxisFlow.PairFrame.six_reverse

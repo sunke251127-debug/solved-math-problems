@@ -1773,6 +1773,8 @@ In the [reverse direction](Patterns/AxisFlowPivotExactReverse.lean), keep $2(m+1
 
 Consequently the [whole-ray question](Patterns/AxisFlowPivotRemaining.lean) for $(P,K)=(2,1)$ is equivalent to testing $G\ge(2-z)/3$ just for $z>4$, $5\le p\le17$ and $k\ge4$. The thirteen widths still require an argument uniform in score and word length.
 
+One part of this reduction also holds at smaller widths. In the reverse comparison, set $d=i-j$, $u=w-2j$ and $a=\max(0,u-1-q-2\lfloor(3d+1)/4\rfloor)$. When $a>0$ the [binomial denominator](Patterns/AxisFlowPivotDelay.lean) has at least $a$ spare positions. Use one factor $1+a/(k+1)$ there and bound the other by a square. This [reverse comparison](Patterns/AxisFlowPivotDelayBudget.lean) at slope $1/3$ only needs $L\ge30$, hence works whenever $p\ge6$ and $2i\le r$. The forward and zero-entry comparisons are separate.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

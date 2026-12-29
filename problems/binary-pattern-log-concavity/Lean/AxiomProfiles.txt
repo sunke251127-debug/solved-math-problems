@@ -11038,3 +11038,16 @@ standard Patterns.Weighted.AxisFlow.second_eighteen
 standard Patterns.Weighted.AxisFlow.second_reference
 standard Patterns.Weighted.AxisFlow.second_thirteen_iff
 standard Patterns.Weighted.AxisFlow.second_ray_iff
+standard Patterns.Weighted.AxisFlow.spare_twice
+standard Patterns.Weighted.AxisFlow.PairFrame.spare_slots
+standard Patterns.Weighted.AxisFlow.spare_rate
+standard Patterns.Weighted.AxisFlow.spare_fraction
+standard Patterns.Weighted.AxisFlow.spare_factor
+standard Patterns.Weighted.AxisFlow.spare_cross
+standard Patterns.Weighted.AxisFlow.raised_lo_rate
+standard Patterns.Weighted.AxisFlow.PairFrame.scaled_shift
+standard Patterns.Weighted.AxisFlow.PairFrame.scaled_shift_excess
+standard Patterns.Weighted.AxisFlow.scaled_shift_slots
+standard Patterns.Weighted.AxisFlow.scaled_shift_budget
+standard Patterns.Weighted.AxisFlow.PairFrame.scaled_reverse
+standard Patterns.Weighted.AxisFlow.PairFrame.six_reverse

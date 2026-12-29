@@ -1773,6 +1773,8 @@ $$
 
 因此对 $(P,K)=(2,1)$，[整条非负射线都有效](Patterns/AxisFlowPivotRemaining.lean)这一命题等价于只在 $z>4$、$5\le p\le17$、$k\ge4$ 时验证 $G\ge(2-z)/3$。这十三个宽度还需要对分数和词长都适用的论证。
 
+其中一部分可以推广到更小的宽度。在反向比较中设 $d=i-j$、$u=w-2j$、$a=\max(0,u-1-q-2\lfloor(3d+1)/4\rfloor)$。当 $a>0$ 时，[二项式系数的分母](Patterns/AxisFlowPivotDelay.lean)至少多出 $a$ 个位置，可以吸收一个因子 $1+a/(k+1)$，另一个因子用平方估计。这样斜率 $1/3$ 的[反向比较](Patterns/AxisFlowPivotDelayBudget.lean)只要求 $L\ge30$，故在 $p\ge6$ 且 $2i\le r$ 时成立。正向比较和零项边界需另证。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较
