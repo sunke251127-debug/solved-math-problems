@@ -12,6 +12,8 @@
 
 [十一阶与十二阶的 Lean 完整联合分类](../hexagonal-forcing/formal/twelve/LongResult.lean)给出十一阶 651 类且同谱。十二阶 5,592 类中，额外费用在端部的有 3,694 类，在中央的有 1,898 类。两组的最低项系数分别为 38,112、37,888。见[拼接计数与逐图索引](../hexagonal-forcing/notes/37-十一阶与十二阶的联合最优格形.md)。
 
+[十一阶的全部 35,561 类面积最优图](../hexagonal-forcing/notes/38-十一阶的全部最优形状与中央接口.md)分成 16 组。中央两处同为源或同为汇的有 13,881 类，异色的有 21,680 类。[Lean 交叉分类](../hexagonal-forcing/formal/twelve/SharedResult.lean)把联合最优图定位到异色中的两组，分别有 274、377 类。[区域、投影和有符号权重](../hexagonal-forcing/notes/39-匹配无关的区域与接口权重.md)在所有阶数上都与完美匹配的选择无关。
+
 固定阶数后，联合最优图的[最低项系数即可恢复整张频数表](../hexagonal-forcing/formal/twelve/BottomLaw.lean)。[解码方法与极值取等条件](../hexagonal-forcing/notes/35-最低项重构与两个极值.md)覆盖任意正整数阶。
 
 [最低项最小间隔与取等对](../hexagonal-forcing/notes/36-最低项最小间隔与取等对.md)给出[带误差重构的准确阈值](../hexagonal-forcing/formal/twelve/StepLaw.lean)。例如十七阶的最小正差为 128，误差 63 内保证唯一，误差 64 时已有歧义。

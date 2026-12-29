@@ -12,7 +12,7 @@ $$
 H(1)=1,\qquad H(2)=13,\qquad H(k)=\left\lceil\frac{35k-17}{4}\right\rceil\quad(k\ge3).
 $$
 
-每个更大的整数规模都可实现。**首次小于 $9k-5$ 是 $k=7$ 时的 57 面图**。Lean 验证了精确阈值、极限 $35/4$ 以及附加源汇差条件的极值。[Lean 完整分类](problems/hexagonal-forcing/formal/SmallResult.lean)给出 $k=1,2,3,4$ 时分别有 **1、1、4、8 种最优形状**。[首对同谱形状](problems/hexagonal-forcing/notes/17-最优形状与强迫谱的形式化.md)出现在 $k=4$。$9\le k\le12$ 的完整目录另有[有限计算](problems/hexagonal-forcing/notes/12-最优形状的树上分类.md)。
+每个更大的整数规模都可实现。**首次小于 $9k-5$ 是 $k=7$ 时的 57 面图**。Lean 验证了精确阈值、极限 $35/4$ 以及附加源汇差条件的极值。[Lean 完整分类](problems/hexagonal-forcing/formal/SmallResult.lean)给出 $k=1,2,3,4$ 时分别有 **1、1、4、8 种最优形状**。[首对同谱形状](problems/hexagonal-forcing/notes/17-最优形状与强迫谱的形式化.md)出现在 $k=4$。$k=9,10,12$ 的全部面积最优目录依赖[有限计算](problems/hexagonal-forcing/notes/12-最优形状的树上分类.md)。
 
 [Lean 还证明了树宽的精确分类](problems/hexagonal-forcing/formal/TightWidth.lean)。最优规模下，单格的树宽为 2，其余均为 3。多用一格且 $k\ge2$ 时，树宽 3 总能达到，树宽 4 当且仅当 $k\ge9$ 才能达到。[联合分类](problems/hexagonal-forcing/notes/18-外层取等与树宽的联合分类.md)覆盖所有外层格数最少的规模。
 
@@ -31,6 +31,8 @@ $n>0$ 时，Lean 已给出 [$J(4n+3)$ 的精确值](problems/hexagonal-forcing/f
 [联合最优形状的 Lean 分类](problems/hexagonal-forcing/formal/twelve/JointWings.lean)给出以下计数。九阶 364 类按两种频数表分为 234、130 类，十阶 1,428 类分为 732、696 类。见[几何证书和计数表](problems/hexagonal-forcing/notes/34-九阶与十阶的联合最优格形.md)。
 
 [十一阶与十二阶的 Lean 完整联合分类](problems/hexagonal-forcing/formal/twelve/LongResult.lean)给出十一阶 651 类且同谱。十二阶 5,592 类中，额外费用在端部的有 3,694 类，在中央的有 1,898 类。两组的最低项系数分别为 38,112、37,888。见[拼接计数与逐图索引](problems/hexagonal-forcing/notes/37-十一阶与十二阶的联合最优格形.md)。
+
+[十一阶的全部 35,561 类面积最优图](problems/hexagonal-forcing/notes/38-十一阶的全部最优形状与中央接口.md)分成 16 组。中央两处同为源或同为汇的有 13,881 类，异色的有 21,680 类。[Lean 交叉分类](problems/hexagonal-forcing/formal/twelve/SharedResult.lean)把联合最优图定位到异色中的两组，分别有 274、377 类。[区域、投影和有符号权重](problems/hexagonal-forcing/notes/39-匹配无关的区域与接口权重.md)在所有阶数上都与完美匹配的选择无关。
 
 固定阶数后，联合最优图的[最低项系数即可恢复整张频数表](problems/hexagonal-forcing/formal/twelve/BottomLaw.lean)。[解码方法与极值取等条件](problems/hexagonal-forcing/notes/35-最低项重构与两个极值.md)覆盖任意正整数阶。
 

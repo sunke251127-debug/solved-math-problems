@@ -1,4 +1,4 @@
-import LongResult
+import SharedResult
 
 /-! Dependency audit for the table aggregation and its consequences. -/
 #print axioms Hex.Honey.Grow.table10
@@ -151,3 +151,35 @@ import LongResult
 #print axioms Hex.Honey.World.bottom12
 #print axioms Hex.Honey.jointN_eleven_twelve
 #print axioms Hex.Honey.jointN_to_twelve
+#print axioms Hex.Honey.Grow.WideList.all_rows
+#print axioms Hex.Honey.Grow.WideList.unique
+#print axioms Hex.Honey.Grow.wide_coverage
+#print axioms Hex.Honey.Grow.complete11
+#print axioms Hex.Honey.Grow.N_eleven
+#print axioms Hex.Honey.Grow.class11c0p01_ok
+#print axioms Hex.Honey.Grow.class11c0p02_ok
+#print axioms Hex.Honey.Grow.class11c0p03_ok
+#print axioms Hex.Honey.Grow.class11c1p01_ok
+#print axioms Hex.Honey.Grow.class11c1p02_ok
+#print axioms Hex.Honey.Grow.class11c1p03_ok
+#print axioms Hex.Honey.Grow.class11c1p04_ok
+#print axioms Hex.Honey.Grow.class11c1p05_ok
+#print axioms Hex.Honey.Grow.class11c1p12_ok
+#print axioms Hex.Honey.Grow.class11c1p13_ok
+#print axioms Hex.Honey.Grow.class11c1p14_ok
+#print axioms Hex.Honey.Grow.class11c1p24_ok
+#print axioms Hex.Honey.Grow.class11c3p01_ok
+#print axioms Hex.Honey.Grow.class11c3p03_ok
+#print axioms Hex.Honey.Grow.class11c3p04_ok
+#print axioms Hex.Honey.Grow.class11c3p05_ok
+#print axioms Hex.Honey.Grow.case_table11
+#print axioms Hex.Honey.Grow.central_case11
+#print axioms Hex.Honey.Grow.central_iff11
+#print axioms Hex.Honey.Grow.central_counts11
+#print axioms Hex.Honey.Grow.central_numbers11
+#print axioms Hex.Honey.Grow.shared_centers11
+#print axioms Hex.Honey.Grow.joint_only11
+#print axioms Hex.Honey.Grow.shared_counts11
+#print axioms Hex.Honey.Grow.by_hue11
+#print axioms Hex.Honey.Grow.joint_diff11
+#print axioms Hex.Honey.Grow.by_base11

@@ -10,7 +10,10 @@ set_option autoImplicit false
 variable (D : World) {i j h r : D.Area} {t u v : D.Gate} {k d e p : ℕ}
 set_option maxHeartbeats 1800000
 
-structure Leg (j : D.Area) (t : D.Gate) (d : ℕ) where
+-- The last parameter records exactly which outer tips are allowed.
+-- All geometry uses the size and the exclusion from the hubs.
+structure Leg (j : D.Area) (t : D.Gate) (d : ℕ)
+    (P : D.Area → Prop := fun i => D.LeafFee i d) where
   hub : D.Area
   tip : D.Area
   post : D.Gate
@@ -18,7 +21,9 @@ structure Leg (j : D.Area) (t : D.Gate) (d : ℕ) where
   inner : t ∈ D.joint hub
   small : hub ∈ D.hubs
   edge : D.JoinAt hub tip post
-  leaf : D.LeafFee tip d
+  leaf : P tip
+  outside : tip ∉ D.hubs
+  area : (D.clip tip).card=22+9*d
   apart : tip ≠ j
   diff : hub ≠ j
   color : D.hue t.val ≠ D.hue post.val
@@ -64,7 +69,8 @@ theorem leg_front {L : List D.Area} (hk : 7≤k) (a : Optimal D.A k)
   have e : i ∉ D.hubs := of_decide_eq_false b
   have u₀ := (y.opposite o iw n.symm).mpr e
   have h₀ := D.consecutive_hues y.binary (q _).unique x o p iw m.symm n r.symm
-  refine ⟨⟨t,⟨h,i,u,p,x,u₀,⟨n,w,o,D.binary_joint y.binary o⟩,⟨q i,e,f⟩,r,m,h₀,
+  refine ⟨⟨t,⟨h,i,u,p,x,u₀,⟨n,w,o,D.binary_joint y.binary o⟩,⟨q i,e,f⟩,e,
+    (D.leaf_rates (by omega) a (i:=i) (d:=d) ⟨q i,e,f⟩).1,r,m,h₀,
     D.both_hues_at (q h).unique x o h₀,D.binary_joint y.binary x⟩,rfl⟩,
     (y.opposite x p m).mp u₀⟩
 

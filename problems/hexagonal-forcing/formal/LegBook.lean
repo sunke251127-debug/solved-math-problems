@@ -25,7 +25,7 @@ theorem leg_rule (v : FeeRule d W) (u : TailList W T)
     (b : ∀ s : Seat, s=postB ∨ s=postC → SpurList S T s) (a : TailList S P) :
     LegRule d P := by
   intro D k j t h o g x c F s f
-  exact x.in_frame g (D.trim_optimal h o t) f (x.represents h o v u b) a
+  exact x.in_frame g (D.trim_optimal h o t) f (x.represents h o (v D h o x.leaf (by simp [x.edge.own])) u b) a
 
 theorem short_leg : LegRule 0 addL3 := leg_rule short_side addJ6_checked spur3 addL3_checked
 theorem next_leg : LegRule 1 addL4 := leg_rule next_side addJ8_checked spur4 addL4_checked
@@ -49,7 +49,7 @@ theorem legs_fit (hk : 3≤k) (a : Optimal D.A k) (w : k=11+d+p+e) (g : d+p+e≤
   have both := x.separate y b ne
   rw [z,h] at both
   obtain ⟨C,m,t⟩ := m _ ix dx _ iy dy (Apart.back F both)
-  exact ⟨C,m,t.trans ⟨c,F,by rw [x.all y hk a w g v b ne,E,z,h,image_union,image_union]⟩⟩
+  exact ⟨C,m,t.trans ⟨c,F,by rw [x.all y hk a w g (D.leaf_rates hk a v).1 b ne,E,z,h,image_union,image_union]⟩⟩
 
 theorem seats_fit (hk : 3≤k) (a : Optimal D.A k) (w : k=11+d+p+e) (g : d+p+e≤3)
     (b : D.Binary) (x : D.Leg j t d) (y : D.Leg j u e)

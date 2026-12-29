@@ -12,7 +12,7 @@ $$
 H(1)=1,\qquad H(2)=13,\qquad H(k)=\left\lceil\frac{35k-17}{4}\right\rceil\quad (k\ge3).
 $$
 
-All larger sizes occur. The first improvement on $9k-5$ is **57 hexagons at $k=7$**. Lean verifies the threshold, the limit $35/4$ and the sharper minimum with a prescribed source/sink gap. [Lean also classifies all optimal shapes](problems/hexagonal-forcing/formal/SmallResult.lean) for $k=1,2,3,4$ with **1, 1, 4, 8 classes**. The [first pair with the same forcing polynomial](problems/hexagonal-forcing/formal/Collision.lean) occurs at $k=4$. The catalogues for $9\le k\le12$ use separate [finite computations](problems/hexagonal-forcing/notes/12-最优形状的树上分类.md).
+All larger sizes occur. The first improvement on $9k-5$ is **57 hexagons at $k=7$**. Lean verifies the threshold, the limit $35/4$ and the sharper minimum with a prescribed source/sink gap. [Lean also classifies all optimal shapes](problems/hexagonal-forcing/formal/SmallResult.lean) for $k=1,2,3,4$ with **1, 1, 4, 8 classes**. The [first pair with the same forcing polynomial](problems/hexagonal-forcing/formal/Collision.lean) occurs at $k=4$. The full area catalogues for $k=9,10,12$ use separate [finite computations](problems/hexagonal-forcing/notes/12-最优形状的树上分类.md).
 
 [Lean also determines the treewidth](problems/hexagonal-forcing/formal/TightWidth.lean). It is 2 for the single hexagon and 3 at every other minimum size. With one extra hexagon and $k\ge2$, width 3 is always attainable and width 4 is attainable exactly when $k\ge9$. The [joint classification](problems/hexagonal-forcing/notes/18-外层取等与树宽的联合分类.md) covers every size with the minimum number of exterior hexagons.
 
@@ -31,6 +31,8 @@ For $k=4n+3+r\ge4$ and $0\le r<4$, [Lean proves the secondary minimum](problems/
 [Lean classifies the joint optima at orders nine and ten](problems/hexagonal-forcing/formal/twelve/JointWings.lean). The 364 classes at order nine split into groups of 234 and 130 with different forcing distributions. At ten the counts are 732 and 696. See [geometric certificates and tables](problems/hexagonal-forcing/notes/34-九阶与十阶的联合最优格形.md).
 
 [The classification through order twelve](problems/hexagonal-forcing/formal/twelve/LongResult.lean) gives 651 joint optima at eleven, all with the same distribution. At twelve, the position of the extra unit splits the 5,592 classes into 3,694 with the unit at an end and 1,898 with it in the middle. [Proof and assembly counts](problems/hexagonal-forcing/notes/37-十一阶与十二阶的联合最优格形.md) give both directions of the classification.
+
+[All 35,561 area minimizers at eleven](problems/hexagonal-forcing/notes/38-十一阶的全部最优形状与中央接口.md) split into 16 central configurations. Exactly 13,881 have two sources or two sinks at the center. The remaining 21,680 have opposite types, including all 651 joint minimizers. [Lean counts their two groups of 274 and 377](problems/hexagonal-forcing/formal/twelve/SharedResult.lean). [The regions and weights](problems/hexagonal-forcing/notes/39-匹配无关的区域与接口权重.md) are independent of the chosen perfect matching at every order.
 
 For joint optimizers at fixed $k$, [one count suffices](problems/hexagonal-forcing/formal/twelve/BottomLaw.lean) to recover the entire forcing distribution. The [decoder](problems/hexagonal-forcing/code/bottom_counts.py) takes the number of maximum independent sets with forcing number $k$.
 

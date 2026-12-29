@@ -1,8 +1,8 @@
 """Kernel replay for the contact and extremal tables, with optional distribution.
 
 Use 'plan' to check the dependency partition. A core build runs check.py
-with --replay --export DIR. Build each part (0 through 15) with 'piece'.
-The final 'join' requires all 17 same-source bundles. 'local' builds
+with --replay --export DIR. Build each part (0 through 16) with 'piece'.
+The final 'join' requires all 18 same-source bundles. 'local' builds
 everything in one empty directory and uses a single --fresh replay.
 All compilation modes need Lean and mathlib 4.28.0, never a network.
 """
@@ -23,11 +23,11 @@ BASE = PAGE.parent
 PROJECT = runpy.run_path(str(BASE/"check.py"))
 ROOT = set(PROJECT["NAMES"])
 PAGES = 11
-PARTS = PAGES+5
+PARTS = PAGES+6
 SIZE = {10: 60, 11: 157, 12: 411, 13: 1097}
 TABLES = [f"Table{n}" for n in SIZE]
 GLUE = TABLES + ["Complete6", "ChartJoin", "GeneralJoint", "MomentLaw", "JointWings", "BottomLaw", "StepLaw",
-                 "Line000", "Line010", "Line100", "DeepKeys", "LongResult", "LastAudit"]
+                 "Line000", "Line010", "Line100", "DeepKeys", "LongResult", "WideResult", "SharedResult", "LastAudit"]
 PART_NAMES = [f"part{i}" for i in range(PARTS)]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 CLAIMS = set("""Hex.Honey.Grow.table10
@@ -179,7 +179,39 @@ Hex.Honey.World.assembly11
 Hex.Honey.World.assembly12
 Hex.Honey.World.bottom12
 Hex.Honey.jointN_eleven_twelve
-Hex.Honey.jointN_to_twelve""".split())
+Hex.Honey.jointN_to_twelve
+Hex.Honey.Grow.WideList.all_rows
+Hex.Honey.Grow.WideList.unique
+Hex.Honey.Grow.wide_coverage
+Hex.Honey.Grow.complete11
+Hex.Honey.Grow.N_eleven
+Hex.Honey.Grow.class11c0p01_ok
+Hex.Honey.Grow.class11c0p02_ok
+Hex.Honey.Grow.class11c0p03_ok
+Hex.Honey.Grow.class11c1p01_ok
+Hex.Honey.Grow.class11c1p02_ok
+Hex.Honey.Grow.class11c1p03_ok
+Hex.Honey.Grow.class11c1p04_ok
+Hex.Honey.Grow.class11c1p05_ok
+Hex.Honey.Grow.class11c1p12_ok
+Hex.Honey.Grow.class11c1p13_ok
+Hex.Honey.Grow.class11c1p14_ok
+Hex.Honey.Grow.class11c1p24_ok
+Hex.Honey.Grow.class11c3p01_ok
+Hex.Honey.Grow.class11c3p03_ok
+Hex.Honey.Grow.class11c3p04_ok
+Hex.Honey.Grow.class11c3p05_ok
+Hex.Honey.Grow.case_table11
+Hex.Honey.Grow.central_case11
+Hex.Honey.Grow.central_iff11
+Hex.Honey.Grow.central_counts11
+Hex.Honey.Grow.central_numbers11
+Hex.Honey.Grow.shared_centers11
+Hex.Honey.Grow.joint_only11
+Hex.Honey.Grow.shared_counts11
+Hex.Honey.Grow.by_hue11
+Hex.Honey.Grow.joint_diff11
+Hex.Honey.Grow.by_base11""".split())
 
 
 def require(test, msg):
@@ -307,6 +339,123 @@ Reaches4x90 Reaches4x91 Reaches4x92 Reaches4x93 Reaches4x94 Reaches4x95 Reaches4
 Reaches4x97 Reaches4x98 Reaches4x99 Span3002x3 Span3002x4 Span3003x3 Span3003x4
 Span4002x3 Span4003x3 Span4202x3 Span4203x3 Span4212x3
 """.split())
+    tag = PART_NAMES[PAGES+5]
+    groups[tag].append("FullKeys")
+    owners[tag].update("""
+FullGrid FullKeys Grid11c0p01 Grid11c0p02 Grid11c0p03 Grid11c1p01 Grid11c1p02
+Grid11c1p03 Grid11c1p04 Grid11c1p05 Grid11c1p12 Grid11c1p13 Grid11c1p14 Grid11c1p24
+Grid11c3p01 Grid11c3p03 Grid11c3p04 Grid11c3p05 Plate11c0p0 Plate11c0p0x0 Plate11c0p0x12
+Plate11c0p0x15 Plate11c0p0x18 Plate11c0p0x21 Plate11c0p0x24 Plate11c0p0x27 Plate11c0p0x3 Plate11c0p0x30
+Plate11c0p0x33 Plate11c0p0x36 Plate11c0p0x39 Plate11c0p0x42 Plate11c0p0x45 Plate11c0p0x48 Plate11c0p0x51
+Plate11c0p0x54 Plate11c0p0x57 Plate11c0p0x6 Plate11c0p0x60 Plate11c0p0x63 Plate11c0p0x66 Plate11c0p0x69
+Plate11c0p0x72 Plate11c0p0x75 Plate11c0p0x78 Plate11c0p0x81 Plate11c0p0x84 Plate11c0p0x87 Plate11c0p0x9
+Plate11c0p1 Plate11c0p1x0 Plate11c0p1x12 Plate11c0p1x15 Plate11c0p1x18 Plate11c0p1x21 Plate11c0p1x24
+Plate11c0p1x27 Plate11c0p1x3 Plate11c0p1x30 Plate11c0p1x33 Plate11c0p1x36 Plate11c0p1x39 Plate11c0p1x42
+Plate11c0p1x45 Plate11c0p1x48 Plate11c0p1x51 Plate11c0p1x54 Plate11c0p1x57 Plate11c0p1x6 Plate11c0p1x60
+Plate11c0p1x63 Plate11c0p1x66 Plate11c0p1x69 Plate11c0p1x72 Plate11c0p1x75 Plate11c0p1x78 Plate11c0p1x81
+Plate11c0p1x84 Plate11c0p1x87 Plate11c0p1x9 Plate11c0p2 Plate11c0p2x0 Plate11c0p2x12 Plate11c0p2x15
+Plate11c0p2x18 Plate11c0p2x21 Plate11c0p2x24 Plate11c0p2x27 Plate11c0p2x3 Plate11c0p2x30 Plate11c0p2x33
+Plate11c0p2x36 Plate11c0p2x39 Plate11c0p2x42 Plate11c0p2x45 Plate11c0p2x48 Plate11c0p2x51 Plate11c0p2x54
+Plate11c0p2x57 Plate11c0p2x6 Plate11c0p2x60 Plate11c0p2x63 Plate11c0p2x66 Plate11c0p2x69 Plate11c0p2x72
+Plate11c0p2x75 Plate11c0p2x78 Plate11c0p2x81 Plate11c0p2x84 Plate11c0p2x87 Plate11c0p2x9 Plate11c0p3
+Plate11c0p3x0 Plate11c0p3x12 Plate11c0p3x15 Plate11c0p3x18 Plate11c0p3x21 Plate11c0p3x24 Plate11c0p3x27
+Plate11c0p3x3 Plate11c0p3x30 Plate11c0p3x33 Plate11c0p3x36 Plate11c0p3x39 Plate11c0p3x42 Plate11c0p3x45
+Plate11c0p3x48 Plate11c0p3x51 Plate11c0p3x54 Plate11c0p3x57 Plate11c0p3x6 Plate11c0p3x60 Plate11c0p3x63
+Plate11c0p3x66 Plate11c0p3x69 Plate11c0p3x72 Plate11c0p3x75 Plate11c0p3x78 Plate11c0p3x81 Plate11c0p3x84
+Plate11c0p3x87 Plate11c0p3x9 Plate11c1p0 Plate11c1p0x0 Plate11c1p0x12 Plate11c1p0x15 Plate11c1p0x18
+Plate11c1p0x21 Plate11c1p0x24 Plate11c1p0x27 Plate11c1p0x3 Plate11c1p0x30 Plate11c1p0x33 Plate11c1p0x36
+Plate11c1p0x39 Plate11c1p0x42 Plate11c1p0x45 Plate11c1p0x48 Plate11c1p0x6 Plate11c1p0x9 Plate11c1p1
+Plate11c1p1x0 Plate11c1p1x12 Plate11c1p1x15 Plate11c1p1x18 Plate11c1p1x21 Plate11c1p1x3 Plate11c1p1x6
+Plate11c1p1x9 Plate11c1p2 Plate11c1p2x0 Plate11c1p2x12 Plate11c1p2x15 Plate11c1p2x18 Plate11c1p2x21
+Plate11c1p2x24 Plate11c1p2x27 Plate11c1p2x3 Plate11c1p2x30 Plate11c1p2x33 Plate11c1p2x36 Plate11c1p2x39
+Plate11c1p2x42 Plate11c1p2x45 Plate11c1p2x48 Plate11c1p2x51 Plate11c1p2x54 Plate11c1p2x57 Plate11c1p2x6
+Plate11c1p2x60 Plate11c1p2x63 Plate11c1p2x66 Plate11c1p2x69 Plate11c1p2x72 Plate11c1p2x75 Plate11c1p2x78
+Plate11c1p2x81 Plate11c1p2x84 Plate11c1p2x87 Plate11c1p2x9 Plate11c1p2x90 Plate11c1p2x93 Plate11c1p3
+Plate11c1p3x0 Plate11c1p3x12 Plate11c1p3x15 Plate11c1p3x18 Plate11c1p3x21 Plate11c1p3x3 Plate11c1p3x6
+Plate11c1p3x9 Plate11c1p4 Plate11c1p4x0 Plate11c1p4x12 Plate11c1p4x15 Plate11c1p4x18 Plate11c1p4x21
+Plate11c1p4x24 Plate11c1p4x27 Plate11c1p4x3 Plate11c1p4x30 Plate11c1p4x33 Plate11c1p4x36 Plate11c1p4x39
+Plate11c1p4x42 Plate11c1p4x45 Plate11c1p4x48 Plate11c1p4x51 Plate11c1p4x54 Plate11c1p4x57 Plate11c1p4x6
+Plate11c1p4x60 Plate11c1p4x63 Plate11c1p4x66 Plate11c1p4x69 Plate11c1p4x72 Plate11c1p4x75 Plate11c1p4x78
+Plate11c1p4x81 Plate11c1p4x84 Plate11c1p4x87 Plate11c1p4x9 Plate11c1p4x90 Plate11c1p4x93 Plate11c1p5
+Plate11c1p5x0 Plate11c1p5x12 Plate11c1p5x15 Plate11c1p5x18 Plate11c1p5x21 Plate11c1p5x24 Plate11c1p5x27
+Plate11c1p5x3 Plate11c1p5x30 Plate11c1p5x33 Plate11c1p5x36 Plate11c1p5x39 Plate11c1p5x42 Plate11c1p5x45
+Plate11c1p5x48 Plate11c1p5x6 Plate11c1p5x9 Plate11c3p0 Plate11c3p0x0 Plate11c3p0x12 Plate11c3p0x15
+Plate11c3p0x18 Plate11c3p0x21 Plate11c3p0x24 Plate11c3p0x27 Plate11c3p0x3 Plate11c3p0x30 Plate11c3p0x33
+Plate11c3p0x36 Plate11c3p0x39 Plate11c3p0x42 Plate11c3p0x45 Plate11c3p0x48 Plate11c3p0x6 Plate11c3p0x9
+Plate11c3p1 Plate11c3p1x0 Plate11c3p1x12 Plate11c3p1x15 Plate11c3p1x18 Plate11c3p1x21 Plate11c3p1x24
+Plate11c3p1x27 Plate11c3p1x3 Plate11c3p1x30 Plate11c3p1x33 Plate11c3p1x36 Plate11c3p1x39 Plate11c3p1x42
+Plate11c3p1x45 Plate11c3p1x48 Plate11c3p1x6 Plate11c3p1x9 Plate11c3p3 Plate11c3p3x0 Plate11c3p3x12
+Plate11c3p3x15 Plate11c3p3x18 Plate11c3p3x21 Plate11c3p3x24 Plate11c3p3x27 Plate11c3p3x3 Plate11c3p3x30
+Plate11c3p3x33 Plate11c3p3x36 Plate11c3p3x39 Plate11c3p3x42 Plate11c3p3x45 Plate11c3p3x48 Plate11c3p3x6
+Plate11c3p3x9 Plate11c3p4 Plate11c3p4x0 Plate11c3p4x12 Plate11c3p4x15 Plate11c3p4x18 Plate11c3p4x21
+Plate11c3p4x24 Plate11c3p4x27 Plate11c3p4x3 Plate11c3p4x30 Plate11c3p4x33 Plate11c3p4x36 Plate11c3p4x39
+Plate11c3p4x42 Plate11c3p4x45 Plate11c3p4x48 Plate11c3p4x6 Plate11c3p4x9 Plate11c3p5 Plate11c3p5x0
+Plate11c3p5x12 Plate11c3p5x15 Plate11c3p5x18 Plate11c3p5x21 Plate11c3p5x24 Plate11c3p5x27 Plate11c3p5x3
+Plate11c3p5x30 Plate11c3p5x33 Plate11c3p5x36 Plate11c3p5x39 Plate11c3p5x42 Plate11c3p5x45 Plate11c3p5x48
+Plate11c3p5x6 Plate11c3p5x9 Ray11x100 Ray11x101 Ray11x102 Ray11x103 Ray11x104
+Ray11x105 Ray11x106 Ray11x107 Ray11x108 Ray11x109 Ray11x110 Ray11x111
+Ray11x112 Ray11x113 Ray11x114 Ray11x115 Ray11x116 Ray11x117 Ray11x118
+Ray11x119 Ray11x120 Ray11x121 Ray11x122 Ray11x123 Ray11x124 Ray11x125
+Ray11x126 Ray11x127 Ray11x128 Ray11x129 Ray11x130 Ray11x131 Ray11x132
+Ray11x133 Ray11x134 Ray11x135 Ray11x136 Ray11x138 Ray11x140 Ray11x142
+Ray11x143 Ray11x144 Ray11x145 Ray11x146 Ray11x147 Ray11x148 Ray11x149
+Ray11x150 Ray11x151 Ray11x152 Ray11x153 Ray11x154 Ray11x155 Ray11x156
+Ray11x157 Ray11x158 Ray11x159 Ray11x160 Ray11x161 Ray11x162 Ray11x163
+Ray11x164 Ray11x165 Ray11x166 Ray11x167 Ray11x169 Ray11x171 Ray11x172
+Ray11x173 Ray11x246 Ray11x247 Ray11x248 Ray11x249 Ray11x251 Ray11x253
+Ray11x254 Ray11x255 Ray11x256 Ray11x257 Ray11x258 Ray11x259 Ray11x266
+Ray11x267 Ray11x268 Ray11x270 Ray11x271 Ray11x272 Ray11x273 Ray11x274
+Ray11x275 Ray11x276 Ray11x277 Ray11x278 Ray11x279 Ray11x280 Ray11x281
+Ray11x282 Ray11x283 Ray11x284 Ray11x285 Ray11x286 Ray11x287 Ray11x288
+Ray11x289 Ray11x290 Ray11x291 Ray11x292 Ray11x293 Ray11x294 Ray11x295
+Ray11x70 Ray11x72 Ray11x76 Ray11x77 Ray11x78 Ray11x79 Ray11x80
+Ray11x81 Ray11x82 Ray11x83 Ray11x84 Ray11x85 Ray11x86 Ray11x87
+Ray11x88 Ray11x89 Ray11x90 Ray11x91 Ray11x92 Ray11x93 Ray11x94
+Ray11x95 Ray11x96 Ray11x97 Ray11x98 Ray11x99 Strip11c0p01x0 Strip11c0p01x1
+Strip11c0p01x10 Strip11c0p01x11 Strip11c0p01x12 Strip11c0p01x13 Strip11c0p01x14 Strip11c0p01x15 Strip11c0p01x16
+Strip11c0p01x17 Strip11c0p01x18 Strip11c0p01x19 Strip11c0p01x2 Strip11c0p01x20 Strip11c0p01x21 Strip11c0p01x22
+Strip11c0p01x23 Strip11c0p01x24 Strip11c0p01x25 Strip11c0p01x26 Strip11c0p01x27 Strip11c0p01x28 Strip11c0p01x29
+Strip11c0p01x3 Strip11c0p01x4 Strip11c0p01x5 Strip11c0p01x6 Strip11c0p01x7 Strip11c0p01x8 Strip11c0p01x9
+Strip11c0p02x0 Strip11c0p02x1 Strip11c0p02x10 Strip11c0p02x11 Strip11c0p02x12 Strip11c0p02x13 Strip11c0p02x14
+Strip11c0p02x15 Strip11c0p02x16 Strip11c0p02x17 Strip11c0p02x18 Strip11c0p02x19 Strip11c0p02x2 Strip11c0p02x20
+Strip11c0p02x21 Strip11c0p02x22 Strip11c0p02x23 Strip11c0p02x24 Strip11c0p02x25 Strip11c0p02x26 Strip11c0p02x27
+Strip11c0p02x28 Strip11c0p02x29 Strip11c0p02x3 Strip11c0p02x4 Strip11c0p02x5 Strip11c0p02x6 Strip11c0p02x7
+Strip11c0p02x8 Strip11c0p02x9 Strip11c0p03x0 Strip11c0p03x1 Strip11c0p03x10 Strip11c0p03x11 Strip11c0p03x12
+Strip11c0p03x13 Strip11c0p03x14 Strip11c0p03x15 Strip11c0p03x16 Strip11c0p03x17 Strip11c0p03x18 Strip11c0p03x19
+Strip11c0p03x2 Strip11c0p03x20 Strip11c0p03x21 Strip11c0p03x22 Strip11c0p03x23 Strip11c0p03x24 Strip11c0p03x25
+Strip11c0p03x26 Strip11c0p03x27 Strip11c0p03x28 Strip11c0p03x29 Strip11c0p03x3 Strip11c0p03x4 Strip11c0p03x5
+Strip11c0p03x6 Strip11c0p03x7 Strip11c0p03x8 Strip11c0p03x9 Strip11c1p01x0 Strip11c1p01x1 Strip11c1p01x10
+Strip11c1p01x11 Strip11c1p01x12 Strip11c1p01x13 Strip11c1p01x14 Strip11c1p01x15 Strip11c1p01x16 Strip11c1p01x2
+Strip11c1p01x3 Strip11c1p01x4 Strip11c1p01x5 Strip11c1p01x6 Strip11c1p01x7 Strip11c1p01x8 Strip11c1p01x9
+Strip11c1p02x0 Strip11c1p02x1 Strip11c1p02x10 Strip11c1p02x11 Strip11c1p02x12 Strip11c1p02x13 Strip11c1p02x14
+Strip11c1p02x15 Strip11c1p02x16 Strip11c1p02x2 Strip11c1p02x3 Strip11c1p02x4 Strip11c1p02x5 Strip11c1p02x6
+Strip11c1p02x7 Strip11c1p02x8 Strip11c1p02x9 Strip11c1p03x0 Strip11c1p03x1 Strip11c1p03x10 Strip11c1p03x11
+Strip11c1p03x12 Strip11c1p03x13 Strip11c1p03x14 Strip11c1p03x15 Strip11c1p03x16 Strip11c1p03x2 Strip11c1p03x3
+Strip11c1p03x4 Strip11c1p03x5 Strip11c1p03x6 Strip11c1p03x7 Strip11c1p03x8 Strip11c1p03x9 Strip11c1p04x0
+Strip11c1p04x1 Strip11c1p04x10 Strip11c1p04x11 Strip11c1p04x12 Strip11c1p04x13 Strip11c1p04x14 Strip11c1p04x15
+Strip11c1p04x16 Strip11c1p04x2 Strip11c1p04x3 Strip11c1p04x4 Strip11c1p04x5 Strip11c1p04x6 Strip11c1p04x7
+Strip11c1p04x8 Strip11c1p04x9 Strip11c1p05x0 Strip11c1p05x1 Strip11c1p05x10 Strip11c1p05x11 Strip11c1p05x12
+Strip11c1p05x13 Strip11c1p05x14 Strip11c1p05x15 Strip11c1p05x16 Strip11c1p05x2 Strip11c1p05x3 Strip11c1p05x4
+Strip11c1p05x5 Strip11c1p05x6 Strip11c1p05x7 Strip11c1p05x8 Strip11c1p05x9 Strip11c1p12x0 Strip11c1p12x1
+Strip11c1p12x2 Strip11c1p12x3 Strip11c1p12x4 Strip11c1p12x5 Strip11c1p12x6 Strip11c1p12x7 Strip11c1p13x0
+Strip11c1p13x1 Strip11c1p13x2 Strip11c1p13x3 Strip11c1p13x4 Strip11c1p13x5 Strip11c1p13x6 Strip11c1p13x7
+Strip11c1p14x0 Strip11c1p14x1 Strip11c1p14x2 Strip11c1p14x3 Strip11c1p14x4 Strip11c1p14x5 Strip11c1p14x6
+Strip11c1p14x7 Strip11c1p24x0 Strip11c1p24x1 Strip11c1p24x10 Strip11c1p24x11 Strip11c1p24x12 Strip11c1p24x13
+Strip11c1p24x14 Strip11c1p24x15 Strip11c1p24x16 Strip11c1p24x17 Strip11c1p24x18 Strip11c1p24x19 Strip11c1p24x2
+Strip11c1p24x20 Strip11c1p24x21 Strip11c1p24x22 Strip11c1p24x23 Strip11c1p24x24 Strip11c1p24x25 Strip11c1p24x26
+Strip11c1p24x27 Strip11c1p24x28 Strip11c1p24x29 Strip11c1p24x3 Strip11c1p24x30 Strip11c1p24x31 Strip11c1p24x4
+Strip11c1p24x5 Strip11c1p24x6 Strip11c1p24x7 Strip11c1p24x8 Strip11c1p24x9 Strip11c3p01x0 Strip11c3p01x1
+Strip11c3p01x10 Strip11c3p01x11 Strip11c3p01x12 Strip11c3p01x13 Strip11c3p01x14 Strip11c3p01x15 Strip11c3p01x16
+Strip11c3p01x2 Strip11c3p01x3 Strip11c3p01x4 Strip11c3p01x5 Strip11c3p01x6 Strip11c3p01x7 Strip11c3p01x8
+Strip11c3p01x9 Strip11c3p03x0 Strip11c3p03x1 Strip11c3p03x10 Strip11c3p03x11 Strip11c3p03x12 Strip11c3p03x13
+Strip11c3p03x14 Strip11c3p03x15 Strip11c3p03x16 Strip11c3p03x2 Strip11c3p03x3 Strip11c3p03x4 Strip11c3p03x5
+Strip11c3p03x6 Strip11c3p03x7 Strip11c3p03x8 Strip11c3p03x9 Strip11c3p04x0 Strip11c3p04x1 Strip11c3p04x10
+Strip11c3p04x11 Strip11c3p04x12 Strip11c3p04x13 Strip11c3p04x14 Strip11c3p04x15 Strip11c3p04x16 Strip11c3p04x2
+Strip11c3p04x3 Strip11c3p04x4 Strip11c3p04x5 Strip11c3p04x6 Strip11c3p04x7 Strip11c3p04x8 Strip11c3p04x9
+Strip11c3p05x0 Strip11c3p05x1 Strip11c3p05x10 Strip11c3p05x11 Strip11c3p05x12 Strip11c3p05x13 Strip11c3p05x14
+Strip11c3p05x15 Strip11c3p05x16 Strip11c3p05x2 Strip11c3p05x3 Strip11c3p05x4 Strip11c3p05x5 Strip11c3p05x6
+Strip11c3p05x7 Strip11c3p05x8 Strip11c3p05x9
+""".split())
     return owners, groups
 
 
@@ -428,7 +577,7 @@ def run():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("mode",choices=["plan", "piece", "join", "local"])
     p.add_argument("--part",type=int,choices=range(PARTS))
-    p.add_argument("--bundles",type=Path,help="Parent of core, part0, ..., part15")
+    p.add_argument("--bundles",type=Path,help="Parent of core, part0, ..., part16")
     p.add_argument("--mathlib",type=Path,default=PROJECT["LOCAL"]/"mathlib4-v4.28.0")
     tool = PROJECT["DEFAULT_LEAN"]
     p.add_argument("--lean",default=str(tool) if tool.is_file() else shutil.which("lean"))
@@ -475,6 +624,10 @@ def run():
                 return 3950
             if n.startswith(("Bench", "Span", "Imprint", "Reaches")):
                 return 5100
+            if n=="FullKeys":
+                return 6400
+            if n.startswith(("Ray11x","Grid11c","Strip11c","Plate11c","FullGrid")):
+                return 5000
             if n in GLUE:
                 return 6400
             return PROJECT["memory"](n)

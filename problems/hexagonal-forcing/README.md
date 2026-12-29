@@ -54,9 +54,11 @@ For $n\ge1$, the [first path theorem](formal/MinimumPath.lean) specializes this 
 
 [Every joint minimizer at $k=4n+3$ for $n>0$ shares the entire distribution](formal/AllJoint.lean). For all positive orders, [two moments determine the entire distribution](formal/twelve/MomentLaw.lean) among joint minimizers. For $k\ge7$ two readings give the same distribution exactly when they agree up to reversal. The [sharp count and separation formulas](notes/33-联合最优谱的重构与二阶矩最小间隔.md) give the number of distributions with each mean and the smallest possible difference between second factorial moments at a common mean. The [order-17 pair](formal/Pair17.lean) attains this gap of 262,144.
 
-[Classifying the joint minima at orders 9 and 10](formal/twelve/JointWings.lean) gives 364 and 1,428 congruence classes. The two spectra at each order account for 234 and 130 classes at nine, then 732 and 696 at ten. The [proof and tables](notes/34-九阶与十阶的联合最优格形.md) include a [coordinate crosswalk](data/wing_join.csv). The full area-only classification in Lean runs through order 8.
+[Classifying the joint minima at orders 9 and 10](formal/twelve/JointWings.lean) gives 364 and 1,428 congruence classes. The two spectra at each order account for 234 and 130 classes at nine, then 732 and 696 at ten. The [proof and tables](notes/34-九阶与十阶的联合最优格形.md) include a [coordinate crosswalk](data/wing_join.csv).
 
 [At orders 11 and 12](formal/twelve/LongResult.lean) there are 651 and 5,592 joint minima. All 651 share a spectrum. At twelve the end and middle positions give 3,694 and 1,898 classes respectively. See the [local inequalities and counts](notes/37-十一阶与十二阶的联合最优格形.md) and [archive index](data/long_join.csv).
+
+[The full area catalogue at eleven](notes/38-十一阶的全部最优形状与中央接口.md) has [35,561 classes](formal/twelve/WideResult.lean), partitioned by the central shape and the two contacts into 16 groups. Of these shapes 13,881 have equal central source/sink types and 21,680 have opposite types. The [joint minimizers](formal/twelve/SharedResult.lean) occupy just two groups in the latter set, with 274 and 377 classes respectively. The [regions, projections and weights](notes/39-匹配无关的区域与接口权重.md) do not depend on which perfect matching is used. Full area catalogues in Lean now cover orders 1–8 and 11.
 
 A [single count determines the whole frequency table](formal/twelve/BottomLaw.lean) for joint optima of any fixed positive order. Count just the maximum independent sets with forcing number $k$. The [decoder](code/bottom_counts.py) recovers both the table and, for $k\ge7$, the path reading up to reversal. See [the proof and all extremal readings](notes/35-最低项重构与两个极值.md).
 
@@ -86,10 +88,10 @@ Even without a perfect matching, [the treewidth is at most $3+c$](formal/Cluster
 
 ## Verification
 
-- [`Hex.Honey.answer`](formal/Direct.lean) starts from finite cell sets and maximum independent sets. [`main_result`](formal/Exact.lean) and [`limit`](formal/Asymptotic.lean) give the period and limit. [Run the 5,050-module Lean check and fresh kernel replay](formal/README.md).
+- [`Hex.Honey.answer`](formal/Direct.lean) starts from finite cell sets and maximum independent sets. [`main_result`](formal/Exact.lean) and [`limit`](formal/Asymptotic.lean) give the period and limit. [Run the 5,870-module Lean check and fresh kernel replay](formal/README.md).
 - With Python 3.10+ and the standard library, `python3 code/chain.py 7 --spectrum` reconstructs the example and its histogram. [The direct vertex-level checker](code/independent.py) also verifies it without contracting matching edges.
 - [A memoized algorithm](code/frontier.py) computes the full forcing histogram from coordinates. Try `python3 code/frontier.py --chain 100` or `python3 code/frontier.py --offset 10 8`. [Lean verifies the recurrence](formal/FrontRecur.lean) and [checks finite certificates from coordinates](formal/SpectrumCheck.lean). The [Python and C++ comparisons](notes/16-强迫谱的状态压缩算法.md) provide additional tests.
-- The complete catalogue through $k=12$ contains 3,127,437 optimal shapes up to translation, rotation and reflection. For $9\le k\le12$ its completeness uses separate structural reductions and finite computations. [Scope and method](notes/12-最优形状的树上分类.md) · [Offline viewer, download the raw HTML](图册.html) · [Reproduction commands](RESULTS.md)
+- The complete catalogue through $k=12$ contains 3,127,437 optimal shapes up to translation, rotation and reflection. For $k=9,10,12$ its completeness uses separate structural reductions and finite computations. [Scope and method](notes/12-最优形状的树上分类.md) · [Offline viewer, download the raw HTML](图册.html) · [Reproduction commands](RESULTS.md)
 - The general minimum number of maximum independent sets uses a separate [computer-assisted proof](notes/11-最优规模下的最大独立集最少数.md). It is independent of the proof of $H(k)$.
 
 ## Background

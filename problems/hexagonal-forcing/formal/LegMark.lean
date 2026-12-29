@@ -11,18 +11,18 @@ variable (D : World) {i j h r : D.Area} {t u v : D.Gate} {k d e p : ℕ}
 set_option maxHeartbeats 480000
 
 namespace Leg
-variable {D} (x : D.Leg j t d) {B C S : Stock}
+variable {D} {P : D.Area → Prop} (x : D.Leg j t d P) {B C S : Stock}
 
 def Represents (S : Stock) :=
   ∀ F, D.Dock x.hub t F → ∃ X ∈ S, x.body=X.toFinset.image F.f
 
 theorem represents (hk : 3≤k) (a : Optimal D.A k)
-    (r : FeeRule d B) (s : TailList B C)
+    (r : D.BranchList x.tip x.post B) (s : TailList B C)
     (w : ∀ p : Seat, p=postB ∨ p=postC → SpurList S C p) :
     x.Represents S := by
   obtain ⟨p,c,F,l,z,m,n⟩ := D.hub_form hk a x.small x.inside x.edge.parent x.color
   have h := D.trim_optimal hk a x.post
-  obtain ⟨L,b,y⟩ := D.wing_in_frame h x.edge n (r D hk a x.leaf (by simp [x.edge.own])) s
+  obtain ⟨L,b,y⟩ := D.wing_in_frame h x.edge n r s
   have q : Apart (hubCells.toFinset \ (Seat.cap p).toFinset) (turned p L).toFinset := by
     apply Apart.back F
     rw [image_sdiff _ _ F.inj,← z,← n.2,← y]

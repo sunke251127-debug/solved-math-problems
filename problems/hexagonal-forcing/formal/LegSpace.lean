@@ -20,7 +20,7 @@ theorem common_joint {b : D.Block} (n : i ≠ r) (m : b ∈ D.sites i) (a : b �
   exact ⟨⟨b,x⟩,(D.near_shared m).mpr z,(D.near_shared a).mpr y,rfl⟩
 
 namespace Leg
-variable {D} (x : D.Leg j t d) {b : D.Block}
+variable {D} {P : D.Area → Prop} (x : D.Leg j t d P) {b : D.Block}
 
 noncomputable def tail := D.wing x.hub x.tip x.post
 noncomputable def body := D.branchBody x.hub t ∪ x.tail
@@ -80,13 +80,13 @@ theorem labels {p : Pt} {v : V} (g : p ∈ x.cells) (l : v ∈ corners p) :
   (mem_union.mp g).imp (fun m => D.wing_label x.inside m l)
     (fun m => D.wing_label x.edge.near m l)
 
-theorem separate (y : D.Leg j u e) (a : D.Binary) (ne : t ≠ u) :
+theorem separate {Q : D.Area → Prop} (y : D.Leg j u e Q) (a : D.Binary) (ne : t ≠ u) :
     Apart x.cells y.cells := by
   have dist : x.hub ≠ y.hub := by
     intro z
     exact ne (D.shared_gate y.diff y.inside y.parent (z ▸ x.inside) x.parent)
-  have t₀ : x.tip ≠ y.hub := fun z => x.leaf.away (z.symm ▸ y.small)
-  have t₁ : y.tip ≠ x.hub := fun z => y.leaf.away (z.symm ▸ x.small)
+  have t₀ : x.tip ≠ y.hub := fun z => x.outside (z.symm ▸ y.small)
+  have t₁ : y.tip ≠ x.hub := fun z => y.outside (z.symm ▸ x.small)
   have t₂ : y.tip ≠ x.tip := by
     intro z
     have v : y.post ∈ D.joint x.tip := z ▸ (show y.post ∈ D.joint y.tip by simp [y.edge.own])

@@ -6,6 +6,13 @@ import OuterEstimate
 import WeightedRare
 import RootGain
 import Offset
+import CenterHue
+import CrossCases
+import StaticNumbers
+import CaseCover
+import WideCenter0
+import WideCenter1
+import WideCenter3
 import LongBlocks
 import SpanDivision
 import ArmRows
@@ -2681,3 +2688,162 @@ import WingDivision
 #print axioms Hex.Honey.Grow.eleven_only
 #print axioms Hex.Honey.Grow.divide_eleven
 #print axioms Hex.Honey.Grow.divide_twelve
+
+#print axioms Hex.Honey.Grow.Fixed3B.identified
+#print axioms Hex.Honey.Grow.Fixed3B.placed
+#print axioms Hex.Honey.Grow.Fixed3C.identified
+#print axioms Hex.Honey.Grow.Fixed3C.placed
+#print axioms Hex.Honey.Grow.Fixed3D.identified
+#print axioms Hex.Honey.Grow.Fixed3D.placed
+#print axioms Hex.Honey.QuotientData.credit_four
+#print axioms Hex.Honey.QuotientData.CenterTable.four
+#print axioms Hex.Honey.World.eleven_center
+#print axioms Hex.Honey.Grow.Buck.combine
+#print axioms Hex.Honey.Grow.Buck.add
+#print axioms Hex.Honey.Grow.Buck.check
+#print axioms Hex.Honey.Grow.Buck.fork
+#print axioms Hex.Honey.Grow.Buck.finish
+#print axioms Hex.Honey.Angular.phase_turn
+#print axioms Hex.Honey.Angular.phase_mirror
+#print axioms Hex.Honey.Angular.phase_shift
+#print axioms Hex.Honey.Congruent.combined
+#print axioms Hex.Honey.Grow.combined_exact
+#print axioms Hex.Honey.Grow.SeatPairs.use
+#print axioms Hex.Honey.World.displayed_ne
+#print axioms Hex.Honey.Grow.addW_checked
+#print axioms Hex.Honey.Grow.spurWB
+#print axioms Hex.Honey.Grow.spurWC
+#print axioms Hex.Honey.Grow.spurW
+#print axioms Hex.Honey.Congruent.short
+#print axioms Hex.Honey.Grow.short_exact
+#print axioms Hex.Honey.Grow.Tagged.add
+#print axioms Hex.Honey.Grow.Tagged.complete
+#print axioms Hex.Honey.Grow.TagChunks.first
+#print axioms Hex.Honey.Grow.TagChunks.next
+#print axioms Hex.Honey.Grow.TagChunks.done
+#print axioms Hex.Honey.Grow.TagPanel.add
+#print axioms Hex.Honey.Grow.TagPanel.make
+#print axioms Hex.Honey.Grow.WideCenter0.geometry
+#print axioms Hex.Honey.Grow.WideCenter0.socket0
+#print axioms Hex.Honey.Grow.WideCenter0.socket1
+#print axioms Hex.Honey.Grow.WideCenter0.socket10
+#print axioms Hex.Honey.Grow.WideCenter0.socket12
+#print axioms Hex.Honey.Grow.WideCenter0.center01
+#print axioms Hex.Honey.Grow.WideCenter0.center02
+#print axioms Hex.Honey.Grow.WideCenter0.center03
+#print axioms Hex.Honey.Grow.WideCenter1.geometry
+#print axioms Hex.Honey.Grow.WideCenter1.socket0
+#print axioms Hex.Honey.Grow.WideCenter1.socket1
+#print axioms Hex.Honey.Grow.WideCenter1.socket5
+#print axioms Hex.Honey.Grow.WideCenter1.socket15
+#print axioms Hex.Honey.Grow.WideCenter1.socket16
+#print axioms Hex.Honey.Grow.WideCenter1.socket17
+#print axioms Hex.Honey.Grow.WideCenter1.center01
+#print axioms Hex.Honey.Grow.WideCenter1.center02
+#print axioms Hex.Honey.Grow.WideCenter1.center03
+#print axioms Hex.Honey.Grow.WideCenter1.center04
+#print axioms Hex.Honey.Grow.WideCenter1.center05
+#print axioms Hex.Honey.Grow.WideCenter1.center12
+#print axioms Hex.Honey.Grow.WideCenter1.center13
+#print axioms Hex.Honey.Grow.WideCenter1.center14
+#print axioms Hex.Honey.Grow.WideCenter1.center24
+#print axioms Hex.Honey.Grow.WideCenter3.geometry
+#print axioms Hex.Honey.Grow.WideCenter3.socket0
+#print axioms Hex.Honey.Grow.WideCenter3.socket1
+#print axioms Hex.Honey.Grow.WideCenter3.socket2
+#print axioms Hex.Honey.Grow.WideCenter3.socket13
+#print axioms Hex.Honey.Grow.WideCenter3.socket14
+#print axioms Hex.Honey.Grow.WideCenter3.socket15
+#print axioms Hex.Honey.Grow.WideCenter3.center01
+#print axioms Hex.Honey.Grow.WideCenter3.center03
+#print axioms Hex.Honey.Grow.WideCenter3.center04
+#print axioms Hex.Honey.Grow.WideCenter3.center05
+#print axioms Hex.Honey.Grow.widePairs0
+#print axioms Hex.Honey.Grow.widePairs1
+#print axioms Hex.Honey.Grow.widePairs2
+#print axioms Hex.Honey.Grow.widePairs3
+#print axioms Hex.Honey.Grow.review_append
+#print axioms Hex.Honey.Grow.Booklet.add
+#print axioms Hex.Honey.Grow.Booklet.cover
+#print axioms Hex.Honey.Grow.Booklet.book
+#print axioms Hex.Honey.Grow.LabelBook.add
+#print axioms Hex.Honey.Grow.LabelBook.complete
+#print axioms Hex.Honey.World.six_area
+#print axioms Hex.Honey.World.middle_arm
+#print axioms Hex.Honey.World.wide_side
+#print axioms Hex.Honey.World.wide_layout
+#print axioms Hex.Honey.World.wide_seats
+#print axioms Hex.Honey.World.cover_wide
+#print axioms Hex.Honey.Grow.CenterCase.of_book
+#print axioms Hex.Honey.World.recognize_within
+#print axioms Hex.Honey.Grow.CenterCase.Test.key
+#print axioms Hex.Honey.Grow.unique_case
+#print axioms Hex.Honey.Grow.CaseTable.recover
+#print axioms Hex.Honey.Grow.CaseTable.unique
+#print axioms Hex.Honey.Grow.CaseTable.membership
+#print axioms Hex.Honey.Grow.CaseTable.counted
+#print axioms Hex.Honey.World.match_case
+#print axioms Hex.Honey.World.show_case
+#print axioms Hex.Honey.World.case_cover
+
+#print axioms Hex.Honey.World.span_middle
+#print axioms Hex.Honey.World.central_group
+#print axioms Hex.Honey.World.recover_span
+#print axioms Hex.Honey.World.truth_back
+#print axioms Hex.Honey.World.reach_iff
+#print axioms Hex.Honey.World.reach_same
+#print axioms Hex.Honey.World.part_same
+#print axioms Hex.Honey.World.blocks_same
+#print axioms Hex.Honey.World.label_same
+#print axioms Hex.Honey.Grow.IdentifiesList.rep_sublist
+#print axioms Hex.Honey.Grow.CaseTable.distinct
+#print axioms Hex.Honey.Grow.intersection_counts
+#print axioms Hex.Honey.World.block_fixed
+#print axioms Hex.Honey.World.lab_equiv
+#print axioms Hex.Honey.World.intrinsic_order
+#print axioms Hex.Honey.World.minimal_transfer
+#print axioms Hex.Honey.World.first_equiv
+#print axioms Hex.Honey.World.last_equiv
+#print axioms Hex.Honey.World.tops_equiv
+#print axioms Hex.Honey.World.intrinsic_hue
+#print axioms Hex.Honey.World.gate_fixed
+#print axioms Hex.Honey.World.room_same
+#print axioms Hex.Honey.World.intrinsic_rooms
+#print axioms Hex.Honey.World.rest_same
+#print axioms Hex.Honey.World.area_fixed
+#print axioms Hex.Honey.World.starts_equiv
+#print axioms Hex.Honey.World.sites_equiv
+#print axioms Hex.Honey.World.ports_equiv
+#print axioms Hex.Honey.World.incidence_iff
+#print axioms Hex.Honey.World.adjacent_iff
+#print axioms Hex.Honey.World.region_number
+#print axioms Hex.Honey.World.joint_equiv
+#print axioms Hex.Honey.World.near_equiv
+#print axioms Hex.Honey.World.sight_raw
+#print axioms Hex.Honey.World.same_sight
+#print axioms Hex.Honey.World.same_eyes
+#print axioms Hex.Honey.World.clip_same
+#print axioms Hex.Honey.World.variation_transfer
+#print axioms Hex.Honey.World.intrinsic_route
+#print axioms Hex.Honey.World.routed_count
+#print axioms Hex.Honey.World.intrinsic_flux
+#print axioms Hex.Honey.World.intrinsic_weight
+#print axioms Hex.Honey.World.intrinsic_target
+#print axioms Hex.Honey.World.tag_raw
+#print axioms Hex.Honey.World.intrinsic_tags
+#print axioms Hex.Honey.World.inside_raw
+#print axioms Hex.Honey.World.intrinsic_layer
+#print axioms Hex.Honey.World.intrinsic_q
+#print axioms Hex.Honey.World.intrinsic_figures
+#print axioms Hex.Honey.World.intrinsic_hubs
+#print axioms Hex.Honey.World.intrinsic_gap
+#print axioms Hex.Honey.World.intrinsic_fee
+
+#print axioms Hex.Honey.Grow.Tagged.rep_sublist
+#print axioms Hex.Honey.Grow.valid_cases
+#print axioms Hex.Honey.Grow.CaseTable.group
+#print axioms Hex.Honey.World.unique_mid
+#print axioms Hex.Honey.World.equal_center
+#print axioms Hex.Honey.World.case_hue
+#print axioms Hex.Honey.Grow.CaseTable.hue
+#print axioms Hex.Honey.Grow.CaseTable.hue_count
