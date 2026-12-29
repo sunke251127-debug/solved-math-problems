@@ -1,4 +1,5 @@
 import Patterns.AxisFlowTailCube
+import Patterns.AxisBandGain
 
 /-!
 # All starting widths at low cutoffs
