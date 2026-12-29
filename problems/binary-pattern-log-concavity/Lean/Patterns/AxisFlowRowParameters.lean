@@ -55,12 +55,12 @@ theorem Certified.track (h : Certified p m.z) (hk : 2 ≤ k) (hi : i ≤ s)
   exact hv
 
 /-- One parameter controls every track needed at degree `s`. -/
-structure Budget (m : Model Z) (p k s t : ℕ) : Prop where
+structure TrackBudget (m : Model Z) (p k s t : ℕ) : Prop where
   smooth : Fibre.SmoothPath p m.z
   track : ∀ {i : ℕ}, i ≤ s → i ≤ k → 1 ≤ s → s ≤ k+1 →
     Condition t (Avoid.track (Weighted.bare m) p i (s-1))
 
-theorem Certified.budget (h : Certified p m.z) (hk : 2 ≤ k) : Budget m p k s (2*k) :=
+theorem Certified.budget (h : Certified p m.z) (hk : 2 ≤ k) : TrackBudget m p k s (2*k) :=
   ⟨h.smooth,fun {_} hi => h.track hk hi⟩
 
 theorem ordered (h : Fibre.SmoothPath p m.z) (hi : i ≤ s) (hij : i ≤ j) (hj : j ≤ i+2) :

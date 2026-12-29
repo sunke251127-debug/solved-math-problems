@@ -25,7 +25,7 @@ theorem expand_row (m : Model Z) (p n s : ℕ) (hr : 1 ≤ r) :
     entryAt m p n r s=plain m p r n s+m.boundary*plain m p (r-1) n s := by
   rw [entryAt,row_decomp,if_neg (by omega)]
 
-theorem Budget.left (h : Budget m p k s t) (hp : 1 ≤ p)
+theorem TrackBudget.left (h : TrackBudget m p k s t) (hp : 1 ≤ p)
     (hsk : s ≤ k+1) (hrk : r ≤ k+1) (hs : 1 ≤ s) (hr : 2 ≤ r)
     (hl : r ≤ s+1) (hn : r-1+s ≤ n) :
     ((t:ℝ)+1)*entryAt m p n (r-1) (s-1)*entryAt m p n r (s+1) ≤
@@ -49,7 +49,7 @@ theorem Certified.left (h : Certified p m.z) (hp : 1 ≤ p) (hk : 2 ≤ k)
       2*(k:ℝ)*entryAt m p n (r-1) s*entryAt m p n r s := by
   simpa only [Nat.cast_mul,Nat.cast_ofNat] using (h.budget (s:=s) hk).left hp hsk hrk hs hr hl hn
 
-theorem Budget.diagonal (h : Budget m p k s t) (hp : 1 ≤ p)
+theorem TrackBudget.diagonal (h : TrackBudget m p k s t) (hp : 1 ≤ p)
     (hsk : s ≤ k+1) (hrk : r ≤ k+1) (hs : 1 ≤ s) (hr : 2 ≤ r)
     (hl : r ≤ s+1) (hn : r-1+s ≤ n) (hb : 0 < entryAt m p n r s) :
     ((t:ℝ)+1)*(entryAt m p n (r-1) (s-1)*entryAt m p n (r+1) (s+1)) ≤

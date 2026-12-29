@@ -1528,7 +1528,7 @@ example {p : ℕ} (hp : 5 ≤ p) (hz : 0 ≤ z) (hu : z ≤ 4) :
 
 example {Z : ℝ} (m : Model Z) (p k s b : ℕ)
     (h : RowNewton.AtRate b p m.z) (hb : 1 ≤ b) :
-    RowNewton.Budget m p k s (b*k+1) :=
+    RowNewton.TrackBudget m p k s (b*k+1) :=
   h.budget hb
 
 example (k : ℕ) {u A B M : ℝ} (hz : 2 ≤ z) (hb : 0 < B)

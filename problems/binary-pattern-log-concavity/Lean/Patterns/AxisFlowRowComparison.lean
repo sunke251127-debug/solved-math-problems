@@ -39,7 +39,7 @@ theorem positive (m : Model Z) (hp : 1 ≤ p) (hn : a+i+s ≤ n) :
       rw [Fibre.advance]
       exact add_pos_of_pos_of_nonneg ht (mul_nonneg m.hz (Fibre.row_nn _ _ _ _ _ _))
 
-theorem Budget.compare (h : Budget m p k s t) (hp : 1 ≤ p)
+theorem TrackBudget.compare (h : TrackBudget m p k s t) (hp : 1 ≤ p)
     (hs : 1 ≤ s) (hsk : s ≤ k+1) (hik : i ≤ k) (hi : i ≤ s)
     (hij : i ≤ j) (hj : j ≤ i+2) (hn : i+s ≤ n) :
     ((t:ℝ)+1)*plain m p i n (s-1)*plain m p j n (s+1) ≤

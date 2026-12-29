@@ -31,7 +31,7 @@ theorem AtRate.tiles (h : AtRate b p m.z) (c i : ℕ) :
     exact prepend unit_kernel free_condition (Fibre.bare_smooth h.smooth _ _) ih
 
 theorem AtRate.budget (h : AtRate b p m.z) (hb : 1 ≤ b) :
-    Budget m p k s (b*k+1) := by
+    TrackBudget m p k s (b*k+1) := by
   refine ⟨h.smooth,?_⟩
   intro i hi hik hs hsk
   have ht := h.tiles (s-i) i
