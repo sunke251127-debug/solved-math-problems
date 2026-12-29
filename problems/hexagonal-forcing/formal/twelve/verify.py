@@ -1,8 +1,8 @@
 """Kernel replay for the contact and extremal tables, with optional distribution.
 
 Use 'plan' to check the dependency partition. A core build runs check.py
-with --replay --export DIR. Build each part (0 through 23) with 'piece'.
-The final 'join' requires all 25 same-source bundles. 'local' builds
+with --replay --export DIR. Build each part (0 through 25) with 'piece'.
+The final 'join' requires all 27 same-source bundles. 'local' builds
 everything in one empty directory and uses a single --fresh replay.
 All compilation modes need Lean and mathlib 4.28.0, never a network.
 """
@@ -23,13 +23,13 @@ BASE = PAGE.parent
 PROJECT = runpy.run_path(str(BASE/"check.py"))
 ROOT = set(PROJECT["NAMES"])
 PAGES = 11
-PARTS = PAGES+13
+PARTS = PAGES+15
 SIZE = {10: 60, 11: 157, 12: 411, 13: 1097}
 TABLES = [f"Table{n}" for n in SIZE]
 GLUE = TABLES + ["Complete6", "ChartJoin", "GeneralJoint", "MomentLaw", "JointWings", "BottomLaw", "StepLaw",
                  "Line000", "Line010", "Line100", "DeepKeys", "LongResult", "WideResult", "SharedResult",
                  "NineCollection"] + ["Test9p"+format(i, "05b").translate(str.maketrans("01","12")) for i in range(32)] + [
-                 "NineKeys", "NineCoverage", "NineResults", "LastAudit"]
+                 "NineKeys", "NineCoverage", "NineResults", "Middle12Data", "TwelveReport", "LastAudit"]
 PART_NAMES = [f"part{i}" for i in range(PARTS)]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 CLAIMS = set("""Hex.Honey.Grow.table10
@@ -1885,7 +1885,1229 @@ Hex.Honey.RangeProof.Ends.opposed
 Hex.Honey.RangeProof.Ends.paired
 Hex.Honey.RangeProof.Bounds.center
 Hex.Honey.RangeProof.Bounds.equal_pair
-Hex.Honey.RangeProof.Bounds.equal_three""".split())
+Hex.Honey.RangeProof.Bounds.equal_three
+Hex.Honey.Anchor8.classify
+Hex.Honey.Anchor8.move
+Hex.Honey.World.anchor
+Hex.Honey.World.other_joint
+Hex.Honey.World.other_unique
+Hex.Honey.World.other_inj
+Hex.Honey.World.zeroPorts_sub_joint
+Hex.Honey.World.downstream_card
+Hex.Honey.World.joint_degree
+Hex.Honey.World.at_downstream
+Hex.Honey.World.at_upstream
+Hex.Honey.Grow.relocate_actual
+Hex.Honey.Grow.NoSlot.reject
+Hex.Honey.Grow.NoSlot.outside
+Hex.Honey.Grow.Saddle.Badge.flip
+Hex.Honey.Grow.Saddle.Badge.match_left
+Hex.Honey.Grow.Saddle.Badge.pair
+Hex.Honey.Grow.Saddle.Badge.reroot
+Hex.Honey.Grow.Saddle.Badge.carry
+Hex.Honey.Grow.CountsClasses.rewrite
+Hex.Honey.Grow.Saddle.no_entries
+Hex.Honey.Grow.Saddle.unite
+Hex.Honey.Grow.Saddle.direct_union
+Hex.Honey.Grow.Saddle.same_hands
+Hex.Honey.Grow.Saddle.count_hands
+Hex.Honey.Grow.Saddle.middle_stable
+Hex.Honey.Grow.Saddle.Complete.count
+Hex.Honey.Grow.Saddle.Complete.subset
+Hex.Honey.Grow.Saddle.Complete.rest
+Hex.Honey.Grow.Saddle.Complete.half
+Hex.Honey.Grow.Saddle.Complete.keep
+Hex.Honey.Grow.Saddle.Complete.swap
+Hex.Honey.Grow.Saddle.Complete.mirror
+Hex.Honey.Grow.Saddle.Complete.symmetric
+Hex.Honey.Grow.Saddle.Complete.rigid
+Hex.Honey.Grow.Saddle.Complete.direct
+Hex.Honey.World.cover_centre12
+Hex.Honey.Grow.Central12c0.geometry
+Hex.Honey.Grow.Central12c0.socket0
+Hex.Honey.Grow.Central12c0.solid0
+Hex.Honey.Grow.Central12c0.socket1
+Hex.Honey.Grow.Central12c0.solid1
+Hex.Honey.Grow.Central12c0.socket11
+Hex.Honey.Grow.Central12c0.solid2
+Hex.Honey.Grow.Central12c0.socket14
+Hex.Honey.Grow.Central12c0.solid3
+Hex.Honey.Grow.Central12c0.minimum
+Hex.Honey.Grow.Central12c0.center01
+Hex.Honey.Grow.Central12c0.center02
+Hex.Honey.Grow.Central12c0.center03
+Hex.Honey.Grow.Central12c1.geometry
+Hex.Honey.Grow.Central12c1.socket8
+Hex.Honey.Grow.Central12c1.solid0
+Hex.Honey.Grow.Central12c1.socket17
+Hex.Honey.Grow.Central12c1.solid1
+Hex.Honey.Grow.Central12c1.socket19
+Hex.Honey.Grow.Central12c1.solid2
+Hex.Honey.Grow.Central12c1.minimum
+Hex.Honey.Grow.Central12c1.center01
+Hex.Honey.Grow.Central12c1.center02
+Hex.Honey.Grow.Central12c1.center12
+Hex.Honey.Grow.Central12c2.geometry
+Hex.Honey.Grow.Central12c2.socket0
+Hex.Honey.Grow.Central12c2.solid0
+Hex.Honey.Grow.Central12c2.socket1
+Hex.Honey.Grow.Central12c2.solid1
+Hex.Honey.Grow.Central12c2.socket12
+Hex.Honey.Grow.Central12c2.solid2
+Hex.Honey.Grow.Central12c2.socket14
+Hex.Honey.Grow.Central12c2.solid3
+Hex.Honey.Grow.Central12c2.minimum
+Hex.Honey.Grow.Central12c2.center01
+Hex.Honey.Grow.Central12c2.center02
+Hex.Honey.Grow.Central12c2.center03
+Hex.Honey.Grow.Central12c2.center12
+Hex.Honey.Grow.Central12c4.geometry
+Hex.Honey.Grow.Central12c4.socket0
+Hex.Honey.Grow.Central12c4.solid0
+Hex.Honey.Grow.Central12c4.socket1
+Hex.Honey.Grow.Central12c4.solid1
+Hex.Honey.Grow.Central12c4.socket7
+Hex.Honey.Grow.Central12c4.solid2
+Hex.Honey.Grow.Central12c4.socket22
+Hex.Honey.Grow.Central12c4.solid3
+Hex.Honey.Grow.Central12c4.socket25
+Hex.Honey.Grow.Central12c4.solid4
+Hex.Honey.Grow.Central12c4.minimum
+Hex.Honey.Grow.Central12c4.center01
+Hex.Honey.Grow.Central12c4.center02
+Hex.Honey.Grow.Central12c4.center03
+Hex.Honey.Grow.Central12c4.center04
+Hex.Honey.Grow.Central12c4.center12
+Hex.Honey.Grow.Central12c4.center13
+Hex.Honey.Grow.Central12c4.center14
+Hex.Honey.Grow.Central12c4.center23
+Hex.Honey.Grow.Central12c4.center24
+Hex.Honey.Grow.Central12c4.center34
+Hex.Honey.Grow.Central12c5.geometry
+Hex.Honey.Grow.Central12c5.socket0
+Hex.Honey.Grow.Central12c5.solid0
+Hex.Honey.Grow.Central12c5.socket1
+Hex.Honey.Grow.Central12c5.solid1
+Hex.Honey.Grow.Central12c5.socket11
+Hex.Honey.Grow.Central12c5.solid2
+Hex.Honey.Grow.Central12c5.socket22
+Hex.Honey.Grow.Central12c5.solid3
+Hex.Honey.Grow.Central12c5.socket23
+Hex.Honey.Grow.Central12c5.solid4
+Hex.Honey.Grow.Central12c5.socket24
+Hex.Honey.Grow.Central12c5.solid5
+Hex.Honey.Grow.Central12c5.minimum
+Hex.Honey.Grow.Central12c5.center01
+Hex.Honey.Grow.Central12c5.center02
+Hex.Honey.Grow.Central12c5.center03
+Hex.Honey.Grow.Central12c5.center04
+Hex.Honey.Grow.Central12c5.center05
+Hex.Honey.Grow.Central12c5.center12
+Hex.Honey.Grow.Central12c5.center13
+Hex.Honey.Grow.Central12c5.center14
+Hex.Honey.Grow.Central12c5.center24
+Hex.Honey.Grow.Central12c6.geometry
+Hex.Honey.Grow.Central12c6.socket0
+Hex.Honey.Grow.Central12c6.solid0
+Hex.Honey.Grow.Central12c6.socket1
+Hex.Honey.Grow.Central12c6.solid1
+Hex.Honey.Grow.Central12c6.socket2
+Hex.Honey.Grow.Central12c6.solid2
+Hex.Honey.Grow.Central12c6.socket15
+Hex.Honey.Grow.Central12c6.solid3
+Hex.Honey.Grow.Central12c6.socket16
+Hex.Honey.Grow.Central12c6.solid4
+Hex.Honey.Grow.Central12c6.socket17
+Hex.Honey.Grow.Central12c6.solid5
+Hex.Honey.Grow.Central12c6.minimum
+Hex.Honey.Grow.Central12c6.center01
+Hex.Honey.Grow.Central12c6.center02
+Hex.Honey.Grow.Central12c6.center03
+Hex.Honey.Grow.Central12c6.center04
+Hex.Honey.Grow.Central12c6.center05
+Hex.Honey.Grow.Central12c6.center12
+Hex.Honey.Grow.Central12c6.center13
+Hex.Honey.Grow.Central12c6.center15
+Hex.Honey.Grow.Central12c6.center23
+Hex.Honey.Grow.Central12c7.geometry
+Hex.Honey.Grow.Central12c7.socket6
+Hex.Honey.Grow.Central12c7.solid0
+Hex.Honey.Grow.Central12c7.socket22
+Hex.Honey.Grow.Central12c7.solid1
+Hex.Honey.Grow.Central12c7.minimum
+Hex.Honey.Grow.Central12c7.center01
+Hex.Honey.World.middle_size12
+Hex.Honey.World.centre_side12
+Hex.Honey.World.centre_layout12
+Hex.Honey.World.centre_seats12
+Hex.Honey.World.middle_sink
+Hex.Honey.World.central_leg
+Hex.Honey.BalancedClip.move
+Hex.Honey.BalancedClip.recognize
+Hex.Honey.Grow.centrePairs12c0
+Hex.Honey.Grow.centrePairs12c1
+Hex.Honey.Grow.centrePairs12c2
+Hex.Honey.Grow.centrePairs12c3
+Hex.Honey.Grow.centrePairs12c4
+Hex.Honey.Grow.centrePairs12c5
+Hex.Honey.Grow.centrePairs12c6
+Hex.Honey.Grow.centrePairs12c7
+Hex.Honey.Grow.Saddle.Charted.within
+Hex.Honey.Grow.Saddle.Charted.join
+Hex.Honey.Grow.Saddle.Charted.measure
+Hex.Honey.Grow.Check12c0p01.matrix
+Hex.Honey.Grow.Check12c0p01x0.matrix
+Hex.Honey.Grow.Check12c0p01x3.matrix
+Hex.Honey.Grow.Check12c0p01x6.matrix
+Hex.Honey.Grow.Check12c0p02.matrix
+Hex.Honey.Grow.Check12c0p02x0.matrix
+Hex.Honey.Grow.Check12c0p02x3.matrix
+Hex.Honey.Grow.Check12c0p02x6.matrix
+Hex.Honey.Grow.Check12c0p03.matrix
+Hex.Honey.Grow.Check12c0p03x0.matrix
+Hex.Honey.Grow.Check12c0p03x3.matrix
+Hex.Honey.Grow.Check12c0p03x6.matrix
+Hex.Honey.Grow.Check12c1p01.matrix
+Hex.Honey.Grow.Check12c1p01x0.matrix
+Hex.Honey.Grow.Check12c1p01x3.matrix
+Hex.Honey.Grow.Check12c1p01x6.matrix
+Hex.Honey.Grow.Check12c1p02.matrix
+Hex.Honey.Grow.Check12c1p02x0.matrix
+Hex.Honey.Grow.Check12c1p02x3.matrix
+Hex.Honey.Grow.Check12c1p02x6.matrix
+Hex.Honey.Grow.Check12c1p12.matrix
+Hex.Honey.Grow.Check12c1p12x0.matrix
+Hex.Honey.Grow.Check12c1p12x3.matrix
+Hex.Honey.Grow.Check12c2p01.matrix
+Hex.Honey.Grow.Check12c2p01x0.matrix
+Hex.Honey.Grow.Check12c2p01x3.matrix
+Hex.Honey.Grow.Check12c2p01x6.matrix
+Hex.Honey.Grow.Check12c2p02.matrix
+Hex.Honey.Grow.Check12c2p02x0.matrix
+Hex.Honey.Grow.Check12c2p02x3.matrix
+Hex.Honey.Grow.Check12c2p02x6.matrix
+Hex.Honey.Grow.Check12c2p03.matrix
+Hex.Honey.Grow.Check12c2p03x0.matrix
+Hex.Honey.Grow.Check12c2p03x3.matrix
+Hex.Honey.Grow.Check12c2p03x6.matrix
+Hex.Honey.Grow.Check12c2p12.matrix
+Hex.Honey.Grow.Check12c2p12x0.matrix
+Hex.Honey.Grow.Check12c2p12x3.matrix
+Hex.Honey.Grow.Check12c2p12x6.matrix
+Hex.Honey.Grow.Check12c4p01.matrix
+Hex.Honey.Grow.Check12c4p01x0.matrix
+Hex.Honey.Grow.Check12c4p02.matrix
+Hex.Honey.Grow.Check12c4p02x0.matrix
+Hex.Honey.Grow.Check12c4p03.matrix
+Hex.Honey.Grow.Check12c4p03x0.matrix
+Hex.Honey.Grow.Check12c4p04.matrix
+Hex.Honey.Grow.Check12c4p04x0.matrix
+Hex.Honey.Grow.Check12c4p12.matrix
+Hex.Honey.Grow.Check12c4p12x0.matrix
+Hex.Honey.Grow.Check12c4p13.matrix
+Hex.Honey.Grow.Check12c4p13x0.matrix
+Hex.Honey.Grow.Check12c4p14.matrix
+Hex.Honey.Grow.Check12c4p14x0.matrix
+Hex.Honey.Grow.Check12c4p23.matrix
+Hex.Honey.Grow.Check12c4p23x0.matrix
+Hex.Honey.Grow.Check12c4p23x3.matrix
+Hex.Honey.Grow.Check12c4p23x6.matrix
+Hex.Honey.Grow.Check12c4p24.matrix
+Hex.Honey.Grow.Check12c4p24x0.matrix
+Hex.Honey.Grow.Check12c4p24x3.matrix
+Hex.Honey.Grow.Check12c4p24x6.matrix
+Hex.Honey.Grow.Check12c4p34.matrix
+Hex.Honey.Grow.Check12c4p34x0.matrix
+Hex.Honey.Grow.Check12c5p01.matrix
+Hex.Honey.Grow.Check12c5p01x0.matrix
+Hex.Honey.Grow.Check12c5p01x3.matrix
+Hex.Honey.Grow.Check12c5p02.matrix
+Hex.Honey.Grow.Check12c5p02x0.matrix
+Hex.Honey.Grow.Check12c5p02x3.matrix
+Hex.Honey.Grow.Check12c5p03.matrix
+Hex.Honey.Grow.Check12c5p03x0.matrix
+Hex.Honey.Grow.Check12c5p03x3.matrix
+Hex.Honey.Grow.Check12c5p04.matrix
+Hex.Honey.Grow.Check12c5p04x0.matrix
+Hex.Honey.Grow.Check12c5p04x3.matrix
+Hex.Honey.Grow.Check12c5p05.matrix
+Hex.Honey.Grow.Check12c5p05x0.matrix
+Hex.Honey.Grow.Check12c5p05x3.matrix
+Hex.Honey.Grow.Check12c5p12.matrix
+Hex.Honey.Grow.Check12c5p12x0.matrix
+Hex.Honey.Grow.Check12c5p12x3.matrix
+Hex.Honey.Grow.Check12c5p13.matrix
+Hex.Honey.Grow.Check12c5p13x0.matrix
+Hex.Honey.Grow.Check12c5p13x3.matrix
+Hex.Honey.Grow.Check12c5p14.matrix
+Hex.Honey.Grow.Check12c5p14x0.matrix
+Hex.Honey.Grow.Check12c5p14x3.matrix
+Hex.Honey.Grow.Check12c5p24.matrix
+Hex.Honey.Grow.Check12c5p24x0.matrix
+Hex.Honey.Grow.Check12c5p24x3.matrix
+Hex.Honey.Grow.Check12c5p24x6.matrix
+Hex.Honey.Grow.Check12c6p01.matrix
+Hex.Honey.Grow.Check12c6p01x0.matrix
+Hex.Honey.Grow.Check12c6p01x3.matrix
+Hex.Honey.Grow.Check12c6p01x6.matrix
+Hex.Honey.Grow.Check12c6p02.matrix
+Hex.Honey.Grow.Check12c6p02x0.matrix
+Hex.Honey.Grow.Check12c6p02x3.matrix
+Hex.Honey.Grow.Check12c6p02x6.matrix
+Hex.Honey.Grow.Check12c6p03.matrix
+Hex.Honey.Grow.Check12c6p03x0.matrix
+Hex.Honey.Grow.Check12c6p03x3.matrix
+Hex.Honey.Grow.Check12c6p03x6.matrix
+Hex.Honey.Grow.Check12c6p04.matrix
+Hex.Honey.Grow.Check12c6p04x0.matrix
+Hex.Honey.Grow.Check12c6p04x3.matrix
+Hex.Honey.Grow.Check12c6p04x6.matrix
+Hex.Honey.Grow.Check12c6p05.matrix
+Hex.Honey.Grow.Check12c6p05x0.matrix
+Hex.Honey.Grow.Check12c6p05x3.matrix
+Hex.Honey.Grow.Check12c6p05x6.matrix
+Hex.Honey.Grow.Check12c6p12.matrix
+Hex.Honey.Grow.Check12c6p12x0.matrix
+Hex.Honey.Grow.Check12c6p12x3.matrix
+Hex.Honey.Grow.Check12c6p13.matrix
+Hex.Honey.Grow.Check12c6p13x0.matrix
+Hex.Honey.Grow.Check12c6p13x3.matrix
+Hex.Honey.Grow.Check12c6p15.matrix
+Hex.Honey.Grow.Check12c6p15x0.matrix
+Hex.Honey.Grow.Check12c6p15x3.matrix
+Hex.Honey.Grow.Check12c6p23.matrix
+Hex.Honey.Grow.Check12c6p23x0.matrix
+Hex.Honey.Grow.Check12c6p23x3.matrix
+Hex.Honey.Grow.Check12c7p01.matrix
+Hex.Honey.Grow.Check12c7p01x0.matrix
+Hex.Honey.Grow.Check12c7p01x3.matrix
+Hex.Honey.Grow.Check12c7p01x6.matrix
+Hex.Honey.Grow.Saddle.Exchange.restore
+Hex.Honey.Grow.Saddle.MotionRule.fixed
+Hex.Honey.Grow.Saddle.MotionRule.satisfies
+Hex.Honey.Grow.Saddle.side_of_pair
+Hex.Honey.Grow.Saddle.Side.hits
+Hex.Honey.Grow.Saddle.Side.map
+Hex.Honey.Pendants.Bundle.hit
+Hex.Honey.Pendants.Bundle.home
+Hex.Honey.Pendants.Bundle.onto
+Hex.Honey.Pendants.Bundle.within
+Hex.Honey.Pendants.Bundle.with_leg
+Hex.Honey.Pendants.Bundle.bare
+Hex.Honey.Pendants.Recognized.avoid
+Hex.Honey.Pendants.Recognized.recover
+Hex.Honey.Pendants.Recognized.rigid
+Hex.Honey.Pendants.short12
+Hex.Honey.Pendants.Pendant.compare
+Hex.Honey.Pendants.Pendant.equal
+Hex.Honey.Pendants.Pendant.pin
+Hex.Honey.Pendants.stem_sub
+Hex.Honey.Pendants.stem_forward
+Hex.Honey.Pendants.stem_map
+Hex.Honey.Pendants.Spread.anchor
+Hex.Honey.Pendants.Spread.project
+Hex.Honey.Pendants.Bundle.fold
+Hex.Honey.Pendants.Ready.rigid
+Hex.Honey.Pendants.Bundle.read
+Hex.Honey.Pendants.Ready.matches
+Hex.Honey.Pendants.frame_map
+Hex.Honey.Pendants.Ready.frames
+Hex.Honey.Pendants.Ready.pins
+Hex.Honey.Pendants.Ready.at_pin
+Hex.Honey.Pendants.Ready.cardinal
+Hex.Honey.Pendants.in_fibre
+Hex.Honey.Pendants.Spread.own
+Hex.Honey.Pendants.Spread.fixed
+Hex.Honey.Pendants.Spread.includes
+Hex.Honey.Pendants.Spread.volume
+Hex.Honey.Grow.Saddle.half_twelve
+Hex.Honey.Grow.Saddle.keep_twelve
+Hex.Honey.Grow.Saddle.exchange_twelve
+Hex.Honey.Grow.Saddle.mirrors_twelve
+Hex.Honey.Grow.Saddle.symmetries_twelve
+Hex.Honey.Grow.Saddle.two_cases
+Hex.Honey.Grow.Saddle.two_direct
+Hex.Honey.Grow.no_slot0in0
+Hex.Honey.Grow.no_slot0in1
+Hex.Honey.Grow.no_slot0in2
+Hex.Honey.Grow.no_slot0in3
+Hex.Honey.Grow.no_slot0in4
+Hex.Honey.Grow.no_slot0in5
+Hex.Honey.Grow.no_slot0in6
+Hex.Honey.Grow.no_slot0in7
+Hex.Honey.Grow.no_slot1in0
+Hex.Honey.Grow.no_slot1in1
+Hex.Honey.Grow.no_slot1in2
+Hex.Honey.Grow.no_slot1in3
+Hex.Honey.Grow.no_slot1in4
+Hex.Honey.Grow.no_slot1in5
+Hex.Honey.Grow.no_slot1in6
+Hex.Honey.Grow.no_slot1in7
+Hex.Honey.Grow.no_slot2in0
+Hex.Honey.Grow.no_slot2in1
+Hex.Honey.Grow.no_slot2in2
+Hex.Honey.Grow.no_slot2in3
+Hex.Honey.Grow.no_slot2in4
+Hex.Honey.Grow.no_slot2in5
+Hex.Honey.Grow.no_slot2in6
+Hex.Honey.Grow.no_slot2in7
+Hex.Honey.Grow.no_slot3in0
+Hex.Honey.Grow.no_slot3in1
+Hex.Honey.Grow.no_slot3in2
+Hex.Honey.Grow.no_slot3in3
+Hex.Honey.Grow.no_slot3in4
+Hex.Honey.Grow.no_slot3in5
+Hex.Honey.Grow.no_slot3in6
+Hex.Honey.Grow.no_slot3in7
+Hex.Honey.World.over_three
+Hex.Honey.World.exact_three
+Hex.Honey.Congruent.class12
+Hex.Honey.Class12.read
+Hex.Honey.partition12
+Hex.Honey.Grow.follows_of_move
+Hex.Honey.Grow.Follows.apart
+Hex.Honey.Grow.keeps_of_aligned
+Hex.Honey.Grow.Quad12.follow
+Hex.Honey.Grow.star_orders
+Hex.Honey.World.four_by_phase
+Hex.Honey.World.full_hub
+Hex.Honey.Grow.StarBoard.add
+Hex.Honey.Grow.StarPanel.far
+Hex.Honey.Grow.StarPanel.free
+Hex.Honey.Grow.StarPanel.size
+Hex.Honey.Grow.left_more
+Hex.Honey.QuotientData.CenterTable.start_site
+Hex.Honey.QuotientData.CenterTable.seed
+Hex.Honey.World.side_of_four
+Hex.Honey.StarStage.join4
+Hex.Honey.union_sizes4
+Hex.Honey.fresh4
+Hex.Honey.Grow.Saddle.certify_board
+Hex.Honey.Grow.Saddle.empty_stats
+Hex.Honey.Grow.Saddle.total_stats
+Hex.Honey.Grow.Saddle.separated_parts
+Hex.Honey.Grow.Saddle.pair_cover
+Hex.Honey.Buffered.map
+Hex.Honey.buffered_of_sides
+Hex.Honey.World.off_other_clip
+Hex.Honey.World.balanced_unique
+Hex.Honey.Grow.Middle12.verified
+Hex.Honey.Grow.Middle12.covered
+Hex.Honey.Grow.Middle12.report
+Hex.Honey.no_nest
+Hex.Honey.World.three_is_clip
+Hex.Honey.SolidOn.obtain
+Hex.Honey.Credit.open_pair
+Hex.Honey.World.in_hubSet
+Hex.Honey.World.in_sinkSet
+Hex.Honey.World.union_areas
+Hex.Honey.World.Rooted.ordinary_side
+Hex.Honey.World.Rooted.pair_flow
+Hex.Honey.World.Rooted.reverse_flow
+Hex.Honey.World.Rooted.on_arrow
+Hex.Honey.World.Rooted.sink_out
+Hex.Honey.World.Rooted.hub_out
+Hex.Honey.Grow.Saddle.good_page
+Hex.Honey.Grow.Saddle.best4_fixed
+Hex.Honey.Grow.Saddle.Good.rigid
+Hex.Honey.Grow.Saddle.all_separate
+Hex.Honey.Grow.Saddle.extend_page
+Hex.Honey.Grow.Page12c0.review
+Hex.Honey.Grow.Page12c0.markers
+Hex.Honey.Grow.Page12c0.ready
+Hex.Honey.Grow.Page12c0.cover
+Hex.Honey.Grow.Page12c1.review
+Hex.Honey.Grow.Page12c1.markers
+Hex.Honey.Grow.Page12c1.ready
+Hex.Honey.Grow.Page12c1.cover
+Hex.Honey.Grow.Page12c2.review
+Hex.Honey.Grow.Page12c2.markers
+Hex.Honey.Grow.Page12c2.ready
+Hex.Honey.Grow.Page12c2.cover
+Hex.Honey.Grow.Page12c3.review
+Hex.Honey.Grow.Page12c3.markers
+Hex.Honey.Grow.Page12c3.ready
+Hex.Honey.Grow.Page12c3.cover
+Hex.Honey.Grow.Page12c4.review
+Hex.Honey.Grow.Page12c4.markers
+Hex.Honey.Grow.Page12c4.ready
+Hex.Honey.Grow.Page12c4.cover
+Hex.Honey.Grow.Page12c5.review
+Hex.Honey.Grow.Page12c5.markers
+Hex.Honey.Grow.Page12c5.ready
+Hex.Honey.Grow.Page12c5.cover
+Hex.Honey.Grow.Page12c6.review
+Hex.Honey.Grow.Page12c6.markers
+Hex.Honey.Grow.Page12c6.ready
+Hex.Honey.Grow.Page12c6.cover
+Hex.Honey.Grow.Page12c7.review
+Hex.Honey.Grow.Page12c7.markers
+Hex.Honey.Grow.Page12c7.ready
+Hex.Honey.Grow.Page12c7.cover
+Hex.Honey.Grow.Pair12c0p01.rule
+Hex.Honey.Grow.Pair12c0p01.closed
+Hex.Honey.Grow.Pair12c0p02.rule
+Hex.Honey.Grow.Pair12c0p02.closed
+Hex.Honey.Grow.Pair12c0p03.rule
+Hex.Honey.Grow.Pair12c0p03.closed
+Hex.Honey.Grow.Pair12c1p01.rule
+Hex.Honey.Grow.Pair12c1p01.closed
+Hex.Honey.Grow.Pair12c1p02.rule
+Hex.Honey.Grow.Pair12c1p02.closed
+Hex.Honey.Grow.Pair12c1p12.rule
+Hex.Honey.Grow.Pair12c1p12.closed
+Hex.Honey.Grow.Pair12c2p01.rule
+Hex.Honey.Grow.Pair12c2p01.closed
+Hex.Honey.Grow.Pair12c2p02.rule
+Hex.Honey.Grow.Pair12c2p02.closed
+Hex.Honey.Grow.Pair12c2p03.rule
+Hex.Honey.Grow.Pair12c2p03.closed
+Hex.Honey.Grow.Pair12c2p12.rule
+Hex.Honey.Grow.Pair12c2p12.closed
+Hex.Honey.Grow.Pair12c4p01.rule
+Hex.Honey.Grow.Pair12c4p01.closed
+Hex.Honey.Grow.Pair12c4p02.rule
+Hex.Honey.Grow.Pair12c4p02.closed
+Hex.Honey.Grow.Pair12c4p03.rule
+Hex.Honey.Grow.Pair12c4p03.closed
+Hex.Honey.Grow.Pair12c4p04.rule
+Hex.Honey.Grow.Pair12c4p04.closed
+Hex.Honey.Grow.Pair12c4p12.rule
+Hex.Honey.Grow.Pair12c4p12.closed
+Hex.Honey.Grow.Pair12c4p13.rule
+Hex.Honey.Grow.Pair12c4p13.closed
+Hex.Honey.Grow.Pair12c4p14.rule
+Hex.Honey.Grow.Pair12c4p14.closed
+Hex.Honey.Grow.Pair12c4p23.rule
+Hex.Honey.Grow.Pair12c4p23.closed
+Hex.Honey.Grow.Pair12c4p24.rule
+Hex.Honey.Grow.Pair12c4p24.closed
+Hex.Honey.Grow.Pair12c4p34.rule
+Hex.Honey.Grow.Pair12c4p34.closed
+Hex.Honey.Grow.Pair12c5p01.rule
+Hex.Honey.Grow.Pair12c5p01.closed
+Hex.Honey.Grow.Pair12c5p02.rule
+Hex.Honey.Grow.Pair12c5p02.closed
+Hex.Honey.Grow.Pair12c5p03.rule
+Hex.Honey.Grow.Pair12c5p03.closed
+Hex.Honey.Grow.Pair12c5p04.rule
+Hex.Honey.Grow.Pair12c5p04.closed
+Hex.Honey.Grow.Pair12c5p05.rule
+Hex.Honey.Grow.Pair12c5p05.closed
+Hex.Honey.Grow.Pair12c5p12.rule
+Hex.Honey.Grow.Pair12c5p12.closed
+Hex.Honey.Grow.Pair12c5p13.rule
+Hex.Honey.Grow.Pair12c5p13.closed
+Hex.Honey.Grow.Pair12c5p14.rule
+Hex.Honey.Grow.Pair12c5p14.closed
+Hex.Honey.Grow.Pair12c5p24.rule
+Hex.Honey.Grow.Pair12c5p24.closed
+Hex.Honey.Grow.Pair12c6p01.rule
+Hex.Honey.Grow.Pair12c6p01.closed
+Hex.Honey.Grow.Pair12c6p02.rule
+Hex.Honey.Grow.Pair12c6p02.closed
+Hex.Honey.Grow.Pair12c6p03.rule
+Hex.Honey.Grow.Pair12c6p03.closed
+Hex.Honey.Grow.Pair12c6p04.rule
+Hex.Honey.Grow.Pair12c6p04.closed
+Hex.Honey.Grow.Pair12c6p05.rule
+Hex.Honey.Grow.Pair12c6p05.closed
+Hex.Honey.Grow.Pair12c6p12.rule
+Hex.Honey.Grow.Pair12c6p12.closed
+Hex.Honey.Grow.Pair12c6p13.rule
+Hex.Honey.Grow.Pair12c6p13.closed
+Hex.Honey.Grow.Pair12c6p15.rule
+Hex.Honey.Grow.Pair12c6p15.closed
+Hex.Honey.Grow.Pair12c6p23.rule
+Hex.Honey.Grow.Pair12c6p23.closed
+Hex.Honey.Grow.Pair12c7p01.rule
+Hex.Honey.Grow.Pair12c7p01.closed
+Hex.Honey.Pendants.chart_back
+Hex.Honey.Pendants.image_connected
+Hex.Honey.Pendants.EndAt.map
+Hex.Honey.Pendants.Mouth.map
+Hex.Honey.Pendants.Pendant.map
+Hex.Honey.Pendants.Pendant.enter
+Hex.Honey.Grow.listed12A
+Hex.Honey.Grow.positive12A
+Hex.Honey.Grow.listed12B
+Hex.Honey.Grow.positive12B
+Hex.Honey.Grow.listed12C
+Hex.Honey.Grow.positive12C
+Hex.Honey.Grow.listed12D
+Hex.Honey.Grow.positive12D
+Hex.Honey.World.placed_gate_inj
+Hex.Honey.World.image_area_ne
+Hex.Honey.World.place_joint
+Hex.Honey.World.place_degrees_le
+Hex.Honey.World.place_degrees
+Hex.Honey.Grow.side6D_pass
+Hex.Honey.Grow.Rack12c0p0.screen
+Hex.Honey.Grow.Rack12c0p0.board
+Hex.Honey.Grow.Rack12c0p0.shelf
+Hex.Honey.Grow.Rack12c0p0x0.limb
+Hex.Honey.Grow.Rack12c0p0x0.board
+Hex.Honey.Grow.Rack12c0p0x12.limb
+Hex.Honey.Grow.Rack12c0p0x12.board
+Hex.Honey.Grow.Rack12c0p0x24.limb
+Hex.Honey.Grow.Rack12c0p0x24.board
+Hex.Honey.Grow.Rack12c0p0x36.limb
+Hex.Honey.Grow.Rack12c0p0x36.board
+Hex.Honey.Grow.Rack12c0p0x48.limb
+Hex.Honey.Grow.Rack12c0p0x48.board
+Hex.Honey.Grow.Rack12c0p0x60.limb
+Hex.Honey.Grow.Rack12c0p0x60.board
+Hex.Honey.Grow.Rack12c0p0x72.limb
+Hex.Honey.Grow.Rack12c0p0x72.board
+Hex.Honey.Grow.Rack12c0p0x84.limb
+Hex.Honey.Grow.Rack12c0p0x84.board
+Hex.Honey.Grow.Rack12c0p1.screen
+Hex.Honey.Grow.Rack12c0p1.board
+Hex.Honey.Grow.Rack12c0p1.shelf
+Hex.Honey.Grow.Rack12c0p1x0.limb
+Hex.Honey.Grow.Rack12c0p1x0.board
+Hex.Honey.Grow.Rack12c0p1x12.limb
+Hex.Honey.Grow.Rack12c0p1x12.board
+Hex.Honey.Grow.Rack12c0p1x24.limb
+Hex.Honey.Grow.Rack12c0p1x24.board
+Hex.Honey.Grow.Rack12c0p1x36.limb
+Hex.Honey.Grow.Rack12c0p1x36.board
+Hex.Honey.Grow.Rack12c0p1x48.limb
+Hex.Honey.Grow.Rack12c0p1x48.board
+Hex.Honey.Grow.Rack12c0p1x60.limb
+Hex.Honey.Grow.Rack12c0p1x60.board
+Hex.Honey.Grow.Rack12c0p1x72.limb
+Hex.Honey.Grow.Rack12c0p1x72.board
+Hex.Honey.Grow.Rack12c0p1x84.limb
+Hex.Honey.Grow.Rack12c0p1x84.board
+Hex.Honey.Grow.Rack12c0p2.screen
+Hex.Honey.Grow.Rack12c0p2.board
+Hex.Honey.Grow.Rack12c0p2.shelf
+Hex.Honey.Grow.Rack12c0p2x0.limb
+Hex.Honey.Grow.Rack12c0p2x0.board
+Hex.Honey.Grow.Rack12c0p2x12.limb
+Hex.Honey.Grow.Rack12c0p2x12.board
+Hex.Honey.Grow.Rack12c0p2x24.limb
+Hex.Honey.Grow.Rack12c0p2x24.board
+Hex.Honey.Grow.Rack12c0p2x36.limb
+Hex.Honey.Grow.Rack12c0p2x36.board
+Hex.Honey.Grow.Rack12c0p2x48.limb
+Hex.Honey.Grow.Rack12c0p2x48.board
+Hex.Honey.Grow.Rack12c0p2x60.limb
+Hex.Honey.Grow.Rack12c0p2x60.board
+Hex.Honey.Grow.Rack12c0p2x72.limb
+Hex.Honey.Grow.Rack12c0p2x72.board
+Hex.Honey.Grow.Rack12c0p2x84.limb
+Hex.Honey.Grow.Rack12c0p2x84.board
+Hex.Honey.Grow.Rack12c0p3.screen
+Hex.Honey.Grow.Rack12c0p3.board
+Hex.Honey.Grow.Rack12c0p3.shelf
+Hex.Honey.Grow.Rack12c0p3x0.limb
+Hex.Honey.Grow.Rack12c0p3x0.board
+Hex.Honey.Grow.Rack12c0p3x12.limb
+Hex.Honey.Grow.Rack12c0p3x12.board
+Hex.Honey.Grow.Rack12c0p3x24.limb
+Hex.Honey.Grow.Rack12c0p3x24.board
+Hex.Honey.Grow.Rack12c0p3x36.limb
+Hex.Honey.Grow.Rack12c0p3x36.board
+Hex.Honey.Grow.Rack12c0p3x48.limb
+Hex.Honey.Grow.Rack12c0p3x48.board
+Hex.Honey.Grow.Rack12c0p3x60.limb
+Hex.Honey.Grow.Rack12c0p3x60.board
+Hex.Honey.Grow.Rack12c0p3x72.limb
+Hex.Honey.Grow.Rack12c0p3x72.board
+Hex.Honey.Grow.Rack12c0p3x84.limb
+Hex.Honey.Grow.Rack12c0p3x84.board
+Hex.Honey.Grow.Rack12c1p0.screen
+Hex.Honey.Grow.Rack12c1p0.board
+Hex.Honey.Grow.Rack12c1p0.shelf
+Hex.Honey.Grow.Rack12c1p0x0.limb
+Hex.Honey.Grow.Rack12c1p0x0.board
+Hex.Honey.Grow.Rack12c1p0x12.limb
+Hex.Honey.Grow.Rack12c1p0x12.board
+Hex.Honey.Grow.Rack12c1p0x24.limb
+Hex.Honey.Grow.Rack12c1p0x24.board
+Hex.Honey.Grow.Rack12c1p0x36.limb
+Hex.Honey.Grow.Rack12c1p0x36.board
+Hex.Honey.Grow.Rack12c1p0x48.limb
+Hex.Honey.Grow.Rack12c1p0x48.board
+Hex.Honey.Grow.Rack12c1p0x60.limb
+Hex.Honey.Grow.Rack12c1p0x60.board
+Hex.Honey.Grow.Rack12c1p0x72.limb
+Hex.Honey.Grow.Rack12c1p0x72.board
+Hex.Honey.Grow.Rack12c1p0x84.limb
+Hex.Honey.Grow.Rack12c1p0x84.board
+Hex.Honey.Grow.Rack12c1p1.screen
+Hex.Honey.Grow.Rack12c1p1.board
+Hex.Honey.Grow.Rack12c1p1.shelf
+Hex.Honey.Grow.Rack12c1p1x0.limb
+Hex.Honey.Grow.Rack12c1p1x0.board
+Hex.Honey.Grow.Rack12c1p1x12.limb
+Hex.Honey.Grow.Rack12c1p1x12.board
+Hex.Honey.Grow.Rack12c1p1x24.limb
+Hex.Honey.Grow.Rack12c1p1x24.board
+Hex.Honey.Grow.Rack12c1p1x36.limb
+Hex.Honey.Grow.Rack12c1p1x36.board
+Hex.Honey.Grow.Rack12c1p2.screen
+Hex.Honey.Grow.Rack12c1p2.board
+Hex.Honey.Grow.Rack12c1p2.shelf
+Hex.Honey.Grow.Rack12c1p2x0.limb
+Hex.Honey.Grow.Rack12c1p2x0.board
+Hex.Honey.Grow.Rack12c1p2x12.limb
+Hex.Honey.Grow.Rack12c1p2x12.board
+Hex.Honey.Grow.Rack12c1p2x24.limb
+Hex.Honey.Grow.Rack12c1p2x24.board
+Hex.Honey.Grow.Rack12c1p2x36.limb
+Hex.Honey.Grow.Rack12c1p2x36.board
+Hex.Honey.Grow.Rack12c1p2x48.limb
+Hex.Honey.Grow.Rack12c1p2x48.board
+Hex.Honey.Grow.Rack12c1p2x60.limb
+Hex.Honey.Grow.Rack12c1p2x60.board
+Hex.Honey.Grow.Rack12c1p2x72.limb
+Hex.Honey.Grow.Rack12c1p2x72.board
+Hex.Honey.Grow.Rack12c1p2x84.limb
+Hex.Honey.Grow.Rack12c1p2x84.board
+Hex.Honey.Grow.Rack12c2p0.screen
+Hex.Honey.Grow.Rack12c2p0.board
+Hex.Honey.Grow.Rack12c2p0.shelf
+Hex.Honey.Grow.Rack12c2p0x0.limb
+Hex.Honey.Grow.Rack12c2p0x0.board
+Hex.Honey.Grow.Rack12c2p0x12.limb
+Hex.Honey.Grow.Rack12c2p0x12.board
+Hex.Honey.Grow.Rack12c2p0x24.limb
+Hex.Honey.Grow.Rack12c2p0x24.board
+Hex.Honey.Grow.Rack12c2p0x36.limb
+Hex.Honey.Grow.Rack12c2p0x36.board
+Hex.Honey.Grow.Rack12c2p0x48.limb
+Hex.Honey.Grow.Rack12c2p0x48.board
+Hex.Honey.Grow.Rack12c2p0x60.limb
+Hex.Honey.Grow.Rack12c2p0x60.board
+Hex.Honey.Grow.Rack12c2p0x72.limb
+Hex.Honey.Grow.Rack12c2p0x72.board
+Hex.Honey.Grow.Rack12c2p0x84.limb
+Hex.Honey.Grow.Rack12c2p0x84.board
+Hex.Honey.Grow.Rack12c2p1.screen
+Hex.Honey.Grow.Rack12c2p1.board
+Hex.Honey.Grow.Rack12c2p1.shelf
+Hex.Honey.Grow.Rack12c2p1x0.limb
+Hex.Honey.Grow.Rack12c2p1x0.board
+Hex.Honey.Grow.Rack12c2p1x12.limb
+Hex.Honey.Grow.Rack12c2p1x12.board
+Hex.Honey.Grow.Rack12c2p1x24.limb
+Hex.Honey.Grow.Rack12c2p1x24.board
+Hex.Honey.Grow.Rack12c2p1x36.limb
+Hex.Honey.Grow.Rack12c2p1x36.board
+Hex.Honey.Grow.Rack12c2p1x48.limb
+Hex.Honey.Grow.Rack12c2p1x48.board
+Hex.Honey.Grow.Rack12c2p1x60.limb
+Hex.Honey.Grow.Rack12c2p1x60.board
+Hex.Honey.Grow.Rack12c2p1x72.limb
+Hex.Honey.Grow.Rack12c2p1x72.board
+Hex.Honey.Grow.Rack12c2p1x84.limb
+Hex.Honey.Grow.Rack12c2p1x84.board
+Hex.Honey.Grow.Rack12c2p2.screen
+Hex.Honey.Grow.Rack12c2p2.board
+Hex.Honey.Grow.Rack12c2p2.shelf
+Hex.Honey.Grow.Rack12c2p2x0.limb
+Hex.Honey.Grow.Rack12c2p2x0.board
+Hex.Honey.Grow.Rack12c2p2x12.limb
+Hex.Honey.Grow.Rack12c2p2x12.board
+Hex.Honey.Grow.Rack12c2p2x24.limb
+Hex.Honey.Grow.Rack12c2p2x24.board
+Hex.Honey.Grow.Rack12c2p2x36.limb
+Hex.Honey.Grow.Rack12c2p2x36.board
+Hex.Honey.Grow.Rack12c2p2x48.limb
+Hex.Honey.Grow.Rack12c2p2x48.board
+Hex.Honey.Grow.Rack12c2p2x60.limb
+Hex.Honey.Grow.Rack12c2p2x60.board
+Hex.Honey.Grow.Rack12c2p2x72.limb
+Hex.Honey.Grow.Rack12c2p2x72.board
+Hex.Honey.Grow.Rack12c2p2x84.limb
+Hex.Honey.Grow.Rack12c2p2x84.board
+Hex.Honey.Grow.Rack12c2p3.screen
+Hex.Honey.Grow.Rack12c2p3.board
+Hex.Honey.Grow.Rack12c2p3.shelf
+Hex.Honey.Grow.Rack12c2p3x0.limb
+Hex.Honey.Grow.Rack12c2p3x0.board
+Hex.Honey.Grow.Rack12c2p3x12.limb
+Hex.Honey.Grow.Rack12c2p3x12.board
+Hex.Honey.Grow.Rack12c2p3x24.limb
+Hex.Honey.Grow.Rack12c2p3x24.board
+Hex.Honey.Grow.Rack12c2p3x36.limb
+Hex.Honey.Grow.Rack12c2p3x36.board
+Hex.Honey.Grow.Rack12c2p3x48.limb
+Hex.Honey.Grow.Rack12c2p3x48.board
+Hex.Honey.Grow.Rack12c2p3x60.limb
+Hex.Honey.Grow.Rack12c2p3x60.board
+Hex.Honey.Grow.Rack12c2p3x72.limb
+Hex.Honey.Grow.Rack12c2p3x72.board
+Hex.Honey.Grow.Rack12c2p3x84.limb
+Hex.Honey.Grow.Rack12c2p3x84.board
+Hex.Honey.Grow.Rack12c4p0.screen
+Hex.Honey.Grow.Rack12c4p0.board
+Hex.Honey.Grow.Rack12c4p0.shelf
+Hex.Honey.Grow.Rack12c4p0x0.limb
+Hex.Honey.Grow.Rack12c4p0x0.board
+Hex.Honey.Grow.Rack12c4p0x12.limb
+Hex.Honey.Grow.Rack12c4p0x12.board
+Hex.Honey.Grow.Rack12c4p1.screen
+Hex.Honey.Grow.Rack12c4p1.board
+Hex.Honey.Grow.Rack12c4p1.shelf
+Hex.Honey.Grow.Rack12c4p1x0.limb
+Hex.Honey.Grow.Rack12c4p1x0.board
+Hex.Honey.Grow.Rack12c4p1x12.limb
+Hex.Honey.Grow.Rack12c4p1x12.board
+Hex.Honey.Grow.Rack12c4p2.screen
+Hex.Honey.Grow.Rack12c4p2.board
+Hex.Honey.Grow.Rack12c4p2.shelf
+Hex.Honey.Grow.Rack12c4p2x0.limb
+Hex.Honey.Grow.Rack12c4p2x0.board
+Hex.Honey.Grow.Rack12c4p2x12.limb
+Hex.Honey.Grow.Rack12c4p2x12.board
+Hex.Honey.Grow.Rack12c4p2x24.limb
+Hex.Honey.Grow.Rack12c4p2x24.board
+Hex.Honey.Grow.Rack12c4p2x36.limb
+Hex.Honey.Grow.Rack12c4p2x36.board
+Hex.Honey.Grow.Rack12c4p2x48.limb
+Hex.Honey.Grow.Rack12c4p2x48.board
+Hex.Honey.Grow.Rack12c4p2x60.limb
+Hex.Honey.Grow.Rack12c4p2x60.board
+Hex.Honey.Grow.Rack12c4p2x72.limb
+Hex.Honey.Grow.Rack12c4p2x72.board
+Hex.Honey.Grow.Rack12c4p2x84.limb
+Hex.Honey.Grow.Rack12c4p2x84.board
+Hex.Honey.Grow.Rack12c4p3.screen
+Hex.Honey.Grow.Rack12c4p3.board
+Hex.Honey.Grow.Rack12c4p3.shelf
+Hex.Honey.Grow.Rack12c4p3x0.limb
+Hex.Honey.Grow.Rack12c4p3x0.board
+Hex.Honey.Grow.Rack12c4p3x12.limb
+Hex.Honey.Grow.Rack12c4p3x12.board
+Hex.Honey.Grow.Rack12c4p4.screen
+Hex.Honey.Grow.Rack12c4p4.board
+Hex.Honey.Grow.Rack12c4p4.shelf
+Hex.Honey.Grow.Rack12c4p4x0.limb
+Hex.Honey.Grow.Rack12c4p4x0.board
+Hex.Honey.Grow.Rack12c4p4x12.limb
+Hex.Honey.Grow.Rack12c4p4x12.board
+Hex.Honey.Grow.Rack12c4p4x24.limb
+Hex.Honey.Grow.Rack12c4p4x24.board
+Hex.Honey.Grow.Rack12c4p4x36.limb
+Hex.Honey.Grow.Rack12c4p4x36.board
+Hex.Honey.Grow.Rack12c4p4x48.limb
+Hex.Honey.Grow.Rack12c4p4x48.board
+Hex.Honey.Grow.Rack12c5p0.screen
+Hex.Honey.Grow.Rack12c5p0.board
+Hex.Honey.Grow.Rack12c5p0.shelf
+Hex.Honey.Grow.Rack12c5p0x0.limb
+Hex.Honey.Grow.Rack12c5p0x0.board
+Hex.Honey.Grow.Rack12c5p0x12.limb
+Hex.Honey.Grow.Rack12c5p0x12.board
+Hex.Honey.Grow.Rack12c5p0x24.limb
+Hex.Honey.Grow.Rack12c5p0x24.board
+Hex.Honey.Grow.Rack12c5p0x36.limb
+Hex.Honey.Grow.Rack12c5p0x36.board
+Hex.Honey.Grow.Rack12c5p0x48.limb
+Hex.Honey.Grow.Rack12c5p0x48.board
+Hex.Honey.Grow.Rack12c5p1.screen
+Hex.Honey.Grow.Rack12c5p1.board
+Hex.Honey.Grow.Rack12c5p1.shelf
+Hex.Honey.Grow.Rack12c5p1x0.limb
+Hex.Honey.Grow.Rack12c5p1x0.board
+Hex.Honey.Grow.Rack12c5p1x12.limb
+Hex.Honey.Grow.Rack12c5p1x12.board
+Hex.Honey.Grow.Rack12c5p1x24.limb
+Hex.Honey.Grow.Rack12c5p1x24.board
+Hex.Honey.Grow.Rack12c5p1x36.limb
+Hex.Honey.Grow.Rack12c5p1x36.board
+Hex.Honey.Grow.Rack12c5p1x48.limb
+Hex.Honey.Grow.Rack12c5p1x48.board
+Hex.Honey.Grow.Rack12c5p1x60.limb
+Hex.Honey.Grow.Rack12c5p1x60.board
+Hex.Honey.Grow.Rack12c5p2.screen
+Hex.Honey.Grow.Rack12c5p2.board
+Hex.Honey.Grow.Rack12c5p2.shelf
+Hex.Honey.Grow.Rack12c5p2x0.limb
+Hex.Honey.Grow.Rack12c5p2x0.board
+Hex.Honey.Grow.Rack12c5p2x12.limb
+Hex.Honey.Grow.Rack12c5p2x12.board
+Hex.Honey.Grow.Rack12c5p2x24.limb
+Hex.Honey.Grow.Rack12c5p2x24.board
+Hex.Honey.Grow.Rack12c5p2x36.limb
+Hex.Honey.Grow.Rack12c5p2x36.board
+Hex.Honey.Grow.Rack12c5p2x48.limb
+Hex.Honey.Grow.Rack12c5p2x48.board
+Hex.Honey.Grow.Rack12c5p2x60.limb
+Hex.Honey.Grow.Rack12c5p2x60.board
+Hex.Honey.Grow.Rack12c5p2x72.limb
+Hex.Honey.Grow.Rack12c5p2x72.board
+Hex.Honey.Grow.Rack12c5p2x84.limb
+Hex.Honey.Grow.Rack12c5p2x84.board
+Hex.Honey.Grow.Rack12c5p3.screen
+Hex.Honey.Grow.Rack12c5p3.board
+Hex.Honey.Grow.Rack12c5p3.shelf
+Hex.Honey.Grow.Rack12c5p3x0.limb
+Hex.Honey.Grow.Rack12c5p3x0.board
+Hex.Honey.Grow.Rack12c5p3x12.limb
+Hex.Honey.Grow.Rack12c5p3x12.board
+Hex.Honey.Grow.Rack12c5p3x24.limb
+Hex.Honey.Grow.Rack12c5p3x24.board
+Hex.Honey.Grow.Rack12c5p3x36.limb
+Hex.Honey.Grow.Rack12c5p3x36.board
+Hex.Honey.Grow.Rack12c5p3x48.limb
+Hex.Honey.Grow.Rack12c5p3x48.board
+Hex.Honey.Grow.Rack12c5p3x60.limb
+Hex.Honey.Grow.Rack12c5p3x60.board
+Hex.Honey.Grow.Rack12c5p4.screen
+Hex.Honey.Grow.Rack12c5p4.board
+Hex.Honey.Grow.Rack12c5p4.shelf
+Hex.Honey.Grow.Rack12c5p4x0.limb
+Hex.Honey.Grow.Rack12c5p4x0.board
+Hex.Honey.Grow.Rack12c5p4x12.limb
+Hex.Honey.Grow.Rack12c5p4x12.board
+Hex.Honey.Grow.Rack12c5p4x24.limb
+Hex.Honey.Grow.Rack12c5p4x24.board
+Hex.Honey.Grow.Rack12c5p4x36.limb
+Hex.Honey.Grow.Rack12c5p4x36.board
+Hex.Honey.Grow.Rack12c5p4x48.limb
+Hex.Honey.Grow.Rack12c5p4x48.board
+Hex.Honey.Grow.Rack12c5p4x60.limb
+Hex.Honey.Grow.Rack12c5p4x60.board
+Hex.Honey.Grow.Rack12c5p4x72.limb
+Hex.Honey.Grow.Rack12c5p4x72.board
+Hex.Honey.Grow.Rack12c5p4x84.limb
+Hex.Honey.Grow.Rack12c5p4x84.board
+Hex.Honey.Grow.Rack12c5p5.screen
+Hex.Honey.Grow.Rack12c5p5.board
+Hex.Honey.Grow.Rack12c5p5.shelf
+Hex.Honey.Grow.Rack12c5p5x0.limb
+Hex.Honey.Grow.Rack12c5p5x0.board
+Hex.Honey.Grow.Rack12c5p5x12.limb
+Hex.Honey.Grow.Rack12c5p5x12.board
+Hex.Honey.Grow.Rack12c5p5x24.limb
+Hex.Honey.Grow.Rack12c5p5x24.board
+Hex.Honey.Grow.Rack12c5p5x36.limb
+Hex.Honey.Grow.Rack12c5p5x36.board
+Hex.Honey.Grow.Rack12c5p5x48.limb
+Hex.Honey.Grow.Rack12c5p5x48.board
+Hex.Honey.Grow.Rack12c6p0.screen
+Hex.Honey.Grow.Rack12c6p0.board
+Hex.Honey.Grow.Rack12c6p0.shelf
+Hex.Honey.Grow.Rack12c6p0x0.limb
+Hex.Honey.Grow.Rack12c6p0x0.board
+Hex.Honey.Grow.Rack12c6p0x12.limb
+Hex.Honey.Grow.Rack12c6p0x12.board
+Hex.Honey.Grow.Rack12c6p0x24.limb
+Hex.Honey.Grow.Rack12c6p0x24.board
+Hex.Honey.Grow.Rack12c6p0x36.limb
+Hex.Honey.Grow.Rack12c6p0x36.board
+Hex.Honey.Grow.Rack12c6p0x48.limb
+Hex.Honey.Grow.Rack12c6p0x48.board
+Hex.Honey.Grow.Rack12c6p0x60.limb
+Hex.Honey.Grow.Rack12c6p0x60.board
+Hex.Honey.Grow.Rack12c6p0x72.limb
+Hex.Honey.Grow.Rack12c6p0x72.board
+Hex.Honey.Grow.Rack12c6p0x84.limb
+Hex.Honey.Grow.Rack12c6p0x84.board
+Hex.Honey.Grow.Rack12c6p1.screen
+Hex.Honey.Grow.Rack12c6p1.board
+Hex.Honey.Grow.Rack12c6p1.shelf
+Hex.Honey.Grow.Rack12c6p1x0.limb
+Hex.Honey.Grow.Rack12c6p1x0.board
+Hex.Honey.Grow.Rack12c6p1x12.limb
+Hex.Honey.Grow.Rack12c6p1x12.board
+Hex.Honey.Grow.Rack12c6p1x24.limb
+Hex.Honey.Grow.Rack12c6p1x24.board
+Hex.Honey.Grow.Rack12c6p1x36.limb
+Hex.Honey.Grow.Rack12c6p1x36.board
+Hex.Honey.Grow.Rack12c6p1x48.limb
+Hex.Honey.Grow.Rack12c6p1x48.board
+Hex.Honey.Grow.Rack12c6p2.screen
+Hex.Honey.Grow.Rack12c6p2.board
+Hex.Honey.Grow.Rack12c6p2.shelf
+Hex.Honey.Grow.Rack12c6p2x0.limb
+Hex.Honey.Grow.Rack12c6p2x0.board
+Hex.Honey.Grow.Rack12c6p2x12.limb
+Hex.Honey.Grow.Rack12c6p2x12.board
+Hex.Honey.Grow.Rack12c6p2x24.limb
+Hex.Honey.Grow.Rack12c6p2x24.board
+Hex.Honey.Grow.Rack12c6p2x36.limb
+Hex.Honey.Grow.Rack12c6p2x36.board
+Hex.Honey.Grow.Rack12c6p2x48.limb
+Hex.Honey.Grow.Rack12c6p2x48.board
+Hex.Honey.Grow.Rack12c6p3.screen
+Hex.Honey.Grow.Rack12c6p3.board
+Hex.Honey.Grow.Rack12c6p3.shelf
+Hex.Honey.Grow.Rack12c6p3x0.limb
+Hex.Honey.Grow.Rack12c6p3x0.board
+Hex.Honey.Grow.Rack12c6p3x12.limb
+Hex.Honey.Grow.Rack12c6p3x12.board
+Hex.Honey.Grow.Rack12c6p3x24.limb
+Hex.Honey.Grow.Rack12c6p3x24.board
+Hex.Honey.Grow.Rack12c6p3x36.limb
+Hex.Honey.Grow.Rack12c6p3x36.board
+Hex.Honey.Grow.Rack12c6p3x48.limb
+Hex.Honey.Grow.Rack12c6p3x48.board
+Hex.Honey.Grow.Rack12c6p4.screen
+Hex.Honey.Grow.Rack12c6p4.board
+Hex.Honey.Grow.Rack12c6p4.shelf
+Hex.Honey.Grow.Rack12c6p4x0.limb
+Hex.Honey.Grow.Rack12c6p4x0.board
+Hex.Honey.Grow.Rack12c6p4x12.limb
+Hex.Honey.Grow.Rack12c6p4x12.board
+Hex.Honey.Grow.Rack12c6p4x24.limb
+Hex.Honey.Grow.Rack12c6p4x24.board
+Hex.Honey.Grow.Rack12c6p4x36.limb
+Hex.Honey.Grow.Rack12c6p4x36.board
+Hex.Honey.Grow.Rack12c6p4x48.limb
+Hex.Honey.Grow.Rack12c6p4x48.board
+Hex.Honey.Grow.Rack12c6p4x60.limb
+Hex.Honey.Grow.Rack12c6p4x60.board
+Hex.Honey.Grow.Rack12c6p4x72.limb
+Hex.Honey.Grow.Rack12c6p4x72.board
+Hex.Honey.Grow.Rack12c6p4x84.limb
+Hex.Honey.Grow.Rack12c6p4x84.board
+Hex.Honey.Grow.Rack12c6p5.screen
+Hex.Honey.Grow.Rack12c6p5.board
+Hex.Honey.Grow.Rack12c6p5.shelf
+Hex.Honey.Grow.Rack12c6p5x0.limb
+Hex.Honey.Grow.Rack12c6p5x0.board
+Hex.Honey.Grow.Rack12c6p5x12.limb
+Hex.Honey.Grow.Rack12c6p5x12.board
+Hex.Honey.Grow.Rack12c6p5x24.limb
+Hex.Honey.Grow.Rack12c6p5x24.board
+Hex.Honey.Grow.Rack12c6p5x36.limb
+Hex.Honey.Grow.Rack12c6p5x36.board
+Hex.Honey.Grow.Rack12c6p5x48.limb
+Hex.Honey.Grow.Rack12c6p5x48.board
+Hex.Honey.Grow.Rack12c7p0.screen
+Hex.Honey.Grow.Rack12c7p0.board
+Hex.Honey.Grow.Rack12c7p0.shelf
+Hex.Honey.Grow.Rack12c7p0x0.limb
+Hex.Honey.Grow.Rack12c7p0x0.board
+Hex.Honey.Grow.Rack12c7p0x12.limb
+Hex.Honey.Grow.Rack12c7p0x12.board
+Hex.Honey.Grow.Rack12c7p0x24.limb
+Hex.Honey.Grow.Rack12c7p0x24.board
+Hex.Honey.Grow.Rack12c7p0x36.limb
+Hex.Honey.Grow.Rack12c7p0x36.board
+Hex.Honey.Grow.Rack12c7p0x48.limb
+Hex.Honey.Grow.Rack12c7p0x48.board
+Hex.Honey.Grow.Rack12c7p0x60.limb
+Hex.Honey.Grow.Rack12c7p0x60.board
+Hex.Honey.Grow.Rack12c7p0x72.limb
+Hex.Honey.Grow.Rack12c7p0x72.board
+Hex.Honey.Grow.Rack12c7p0x84.limb
+Hex.Honey.Grow.Rack12c7p0x84.board
+Hex.Honey.Grow.Rack12c7p1.screen
+Hex.Honey.Grow.Rack12c7p1.board
+Hex.Honey.Grow.Rack12c7p1.shelf
+Hex.Honey.Grow.Rack12c7p1x0.limb
+Hex.Honey.Grow.Rack12c7p1x0.board
+Hex.Honey.Grow.Rack12c7p1x12.limb
+Hex.Honey.Grow.Rack12c7p1x12.board
+Hex.Honey.Grow.Rack12c7p1x24.limb
+Hex.Honey.Grow.Rack12c7p1x24.board
+Hex.Honey.Grow.Rack12c7p1x36.limb
+Hex.Honey.Grow.Rack12c7p1x36.board
+Hex.Honey.Grow.Rack12c7p1x48.limb
+Hex.Honey.Grow.Rack12c7p1x48.board
+Hex.Honey.Grow.Rack12c7p1x60.limb
+Hex.Honey.Grow.Rack12c7p1x60.board
+Hex.Honey.Grow.Rack12c7p1x72.limb
+Hex.Honey.Grow.Rack12c7p1x72.board
+Hex.Honey.Grow.Rack12c7p1x84.limb
+Hex.Honey.Grow.Rack12c7p1x84.board
+Hex.Honey.Grow.Saddle.identify
+Hex.Honey.Grow.Saddle.Shelf.number
+Hex.Honey.Grow.Saddle.Shelf.transfer
+Hex.Honey.Grow.Saddle.Test.half_iff
+Hex.Honey.Grow.Saddle.Test.keep_iff
+Hex.Honey.Grow.Saddle.Test.swap_iff
+Hex.Honey.Grow.Saddle.Test.mirror_iff
+Hex.Honey.Grow.Saddle.Test.moved_iff
+Hex.Honey.Grow.Saddle.Test.stable
+Hex.Honey.Grow.Saddle.Test.symmetry
+Hex.Honey.Grow.Saddle.Test.old_half
+Hex.Honey.Grow.directly_measured
+Hex.Honey.Grow.measured_analysis
+Hex.Honey.World.Rooted.root_out
+Hex.Honey.World.Rooted.root_in
+Hex.Honey.World.Rooted.from_hub
+Hex.Honey.World.Rooted.feeder
+Hex.Honey.World.Rooted.arrows_to_root
+Hex.Honey.World.root_degrees
+Hex.Honey.World.arrow_adj
+Hex.Honey.World.adj_arrows
+Hex.Honey.World.Rooted.six_next
+Hex.Honey.World.Rooted.ordinary_no_test
+Hex.Honey.World.gap_test
+Hex.Honey.Grow.Saddle.Roster.catalogue
+Hex.Honey.Grow.Saddle.Roster.number
+Hex.Honey.Grow.Saddle.Roster.select
+Hex.Honey.Grow.Saddle.complete12
+Hex.Honey.Grow.Saddle.Charted.add
+Hex.Honey.Grow.Saddle.Charted.checked
+Hex.Honey.Grow.Saddle.rows_length
+Hex.Honey.Grow.Saddle.number_chosen
+Hex.Honey.Grow.Saddle.Badge.left_eq
+Hex.Honey.Grow.Saddle.Badge.right_eq
+Hex.Honey.Grow.Saddle.same_badge
+Hex.Honey.Grow.Saddle.cross_badge
+Hex.Honey.Grow.turns12c0
+Hex.Honey.Grow.turns12c1
+Hex.Honey.Grow.turns12c2
+Hex.Honey.Grow.turns12c3
+Hex.Honey.Grow.turns12c4
+Hex.Honey.Grow.turns12c5
+Hex.Honey.Grow.turns12c6
+Hex.Honey.Grow.turns12c7
+Hex.Honey.QuotientData.CenterTable.solid_on
+Hex.Honey.Credit.anchor8
+Hex.Honey.Grow.Seed12.initial
+Hex.Honey.Grow.Saddle.allowed
+Hex.Honey.Grow.Saddle.Sheet.moves
+Hex.Honey.Grow.Saddle.Sheet.unique
+Hex.Honey.Grow.Saddle.Sheet.separated
+Hex.Honey.guard_cover
+Hex.Honey.guard
+Hex.Honey.side_meets
+Hex.Honey.Grow.Arm6x10.sleeve
+Hex.Honey.Grow.Arm6x13.sleeve
+Hex.Honey.Grow.Arm6x20.sleeve
+Hex.Honey.Grow.Arm6x21.sleeve
+Hex.Honey.Grow.Arm6x22.sleeve
+Hex.Honey.Grow.Arm6x23.sleeve
+Hex.Honey.Grow.Arm6x24.sleeve
+Hex.Honey.Grow.Arm6x25.sleeve
+Hex.Honey.Grow.Arm6x27.sleeve
+Hex.Honey.Grow.Arm6x28.sleeve
+Hex.Honey.Grow.Arm6x29.sleeve
+Hex.Honey.Grow.Arm6x32.sleeve
+Hex.Honey.Grow.Arm6x38.sleeve
+Hex.Honey.Grow.Arm6x50.sleeve
+Hex.Honey.Grow.Arm6x51.sleeve
+Hex.Honey.Grow.Arm6x52.sleeve
+Hex.Honey.Grow.Arm6x53.sleeve
+Hex.Honey.Grow.Arm6x54.sleeve
+Hex.Honey.Grow.Arm6x55.sleeve
+Hex.Honey.Grow.Arm6x56.sleeve
+Hex.Honey.Grow.Arm6x58.sleeve
+Hex.Honey.Grow.Arm6x59.sleeve
+Hex.Honey.Grow.Saddle.MarkedAt.rigid
+Hex.Honey.Grow.Saddle.Center.draw
+Hex.Honey.Grow.Saddle.Center.marks
+Hex.Honey.QuotientData.CenterTable.socket_end
+Hex.Honey.QuotientData.CenterTable.sleeve
+Hex.Honey.Grow.Star12.complete
+Hex.Honey.Grow.Star12.count
+Hex.Honey.Grow.Star12.count_iff
+Hex.Honey.Grow.Star12.analysis
+Hex.Honey.Grow.Star12.breakdown
+Hex.Honey.World.whole_star
+Hex.Honey.cover_star12
+Hex.Honey.World.star_prop
+Hex.Honey.World.star_apart
+Hex.Honey.Grow.Desk12.Approved.keeper
+Hex.Honey.Grow.Desk12.catalogue
+Hex.Honey.World.star12_of_degree
+Hex.Honey.World.star12_iff
+Hex.Honey.World.Tree12.four_ports
+Hex.Honey.World.trace_degree
+Hex.Honey.StarStage.finish
+Hex.Honey.Grow.Star12.boards
+Hex.Honey.Grow.Star12.stocks
+Hex.Honey.Grow.Star12.all_pairs
+Hex.Honey.Grow.Star12.normalized
+Hex.Honey.Grow.Star12.exact_keys
+Hex.Honey.Grow.Star12.distinct
+Hex.Honey.Grow.Star12.count_labeled
+Hex.Honey.World.Tree12.star_leaf
+Hex.Honey.Grow.Desk12.Normalizes.complete
+Hex.Honey.Grow.Desk12.Normalizes.cover
+Hex.Honey.Grow.Star12.signs
+Hex.Honey.Grow.Star12.unique_values
+Hex.Honey.Grow.Desk12.ByHalf.lower
+Hex.Honey.Grow.Desk12.BySwap.lower
+Hex.Honey.Grow.Desk12.ByCross.lower
+Hex.Honey.Grow.mem_sidePairs
+Hex.Honey.Grow.Desk12.certified_exact
+Hex.Honey.Grow.Desk12.Exhaustive.mem
+Hex.Honey.Grow.Desk12.Approved.located
+Hex.Honey.Grow.Saddle.StarSigns.no_mirror
+Hex.Honey.Grow.Saddle.StarSigns.count_axis
+Hex.Honey.Grow.Saddle.StarSigns.count_half
+Hex.Honey.Grow.Saddle.StarSigns.symmetric
+Hex.Honey.Grow.Saddle.star_apart
+Hex.Honey.Grow.Saddle.combine_symmetric
+Hex.Honey.Grow.start_four
+Hex.Honey.Grow.star_optimal
+Hex.Honey.Grow.Desk12.Approved.sound
+Hex.Honey.PortSet.live
+Hex.Honey.PortSet.dis
+Hex.Honey.PortSet.lives
+Hex.Honey.UnusedPort.next
+Hex.Honey.StateWindow.trans
+Hex.Honey.OverlapAt.window
+Hex.Honey.World.edge_of_states
+Hex.Honey.World.window_sub
+Hex.Honey.World.window_live
+Hex.Honey.World.window_order
+Hex.Honey.World.window_block
+Hex.Honey.World.Wheel.trunk
+Hex.Honey.World.even_ports
+Hex.Honey.World.no_thirds
+Hex.Honey.World.wheel_of_motion
+Hex.Honey.World.Wheel.fixed_root
+Hex.Honey.World.Wheel.outside_root
+Hex.Honey.Class12.symmetric
+Hex.Honey.Class12.rigid
+Hex.Honey.Grow.Saddle.Test.off
+Hex.Honey.Grow.Saddle.Test.of_tally
+Hex.Honey.Grow.Saddle.Test.plus
+Hex.Honey.Grow.Saddle.Measured.add
+Hex.Honey.Grow.Saddle.definite
+Hex.Honey.Grow.Saddle.all_turns
+Hex.Honey.Grow.Saddle.UniqueTurns.of_test
+Hex.Honey.AttachedPort.next
+Hex.Honey.StarTrace.glue
+Hex.Honey.StarStage.attach
+Hex.Honey.World.place_adj_area
+Hex.Honey.World.place_root_test
+Hex.Honey.World.place_gap_one
+Hex.Honey.World.place_tree12
+Hex.Honey.World.tree12_intrinsic
+Hex.Honey.World.tree_of_twelve
+Hex.Honey.World.unique_tree_twelve
+Hex.Honey.World.pull_root
+Hex.Honey.World.Rooted.dual_cover
+Hex.Honey.World.Rooted.eight_options
+Hex.Honey.Grow.Middle12.count
+Hex.Honey.Grow.Middle12.count_iff
+Hex.Honey.Grow.Middle12.breakdown
+Hex.Honey.Grow.exact_symmetries12
+Hex.Honey.Grow.two_classes12
+Hex.Honey.World.Kind12.separates
+Hex.Honey.World.Tree12.unique
+Hex.Honey.World.second_of_pair
+Hex.Honey.World.paired_cover
+Hex.Honey.World.Rooted.sole_cover
+Hex.Honey.World.Rooted.six_options
+Hex.Honey.WitnessSocket.carry
+Hex.Honey.wide_turn
+Hex.Honey.OverlapAt.incoming
+Hex.Honey.World.window_end
+Hex.Honey.World.window_rest
+Hex.Honey.World.window_area
+Hex.Honey.World.near_in_clip
+Hex.Honey.World.before_clip
+Hex.Honey.World.window_clip
+Hex.Honey.World.sub_optimum
+Hex.Honey.World.clip_exit
+Hex.Honey.World.one_side_exit
+Hex.Honey.World.two_exits
+Hex.Honey.World.large_clip
+Hex.Honey.World.window_root""".split())
 
 
 def require(test, msg):
@@ -2677,6 +3899,109 @@ TwinBase4 TwinBase5 TwinBase6 TwinExtra2 TwinExtra3 TwinExtra4
 TwinExtra5 TwinHub TwinOther TwinSide2 TwinSide5 TwinSpectrum
 TypePeriod TypeSpectrum UnequalArms WheelLaw WheelWorld WidthLaw
 """.split())
+    tag = PART_NAMES[24]
+    groups[tag].extend(["CentreCode", "CutRim", "NoNest", "SideBuffer", "CenterMenu12", "End12"])
+    owners[tag].update("""
+AnchorEight AreaFlow AvoidSlot Badge BookParts BookTwins
+Calculate12 CenterMenu12 CentralCover CentralLeg CentreCode ChartedCover
+CheckSym CompareSides CutBundle CutCore CutOrder CutProjection
+CutRecover CutRim CutSpread End12 Fit3s0v0 Fit3s0v2
+Fit3s0v4 Fit3s0v6 Fit3s1v0 Fit3s1v2 Fit3s1v4 Fit3s1v6
+Fit3s2v0 Fit3s2v2 Fit3s2v4 Fit3s2v6 Fit3s3v0 Fit3s3v2
+Fit3s3v4 Fit3s3v6 FitWindow FiveClasses FourMoves FourPosts
+FourReady FourStart FullTerminal JoinFour Ledger12 MedianPatch
+MedianUnique NoNest OpenCenter OrdinaryFlow Page12 Pendant
+Pieces12A Pieces12B Pieces12C Pieces12D PortDegrees Post6D
+Ranks12 Rates12 RawAnalysis RootFlow RootTest Roster12
+RowStats SaddleFlip SeatsReady Seed12 Sheet SideBuffer
+Sleeve12g0 Sleeve12g1 Sleeve12g2 Sleeve12g3 SplitSeats SpokeTable
+Star12 StarAssembly StarBranch StarCatalogue StarCriterion StarFinish
+StarGrid StarIsometries StarKeys StarLeaves StarMinimum StarMoments
+StarMoves StarPairs StarSigns StarSound StarTrace StateWindow
+SymPorts SymRoot SymTwelve Tally12 TileTurns TraceAttach
+TreeIntrinsic TreeTwelve TwelveEight TwelveRows TwelveSix WideSocket
+WindowArea WindowClip WindowExit WindowRoot
+""".split())
+    tag = PART_NAMES[25]
+    groups[tag].extend(["Page12c0", "Page12c1", "Page12c2", "Page12c3", "Page12c4", "Page12c5", "Page12c6", "Page12c7"])
+    owners[tag].update("""
+Central12c0 Central12c0p01 Central12c0p02 Central12c0p03 Central12c1 Central12c1p01
+Central12c1p02 Central12c1p12 Central12c2 Central12c2p01 Central12c2p02 Central12c2p03
+Central12c2p12 Central12c4 Central12c4p01 Central12c4p02 Central12c4p03 Central12c4p04
+Central12c4p12 Central12c4p13 Central12c4p14 Central12c4p23 Central12c4p24 Central12c4p34
+Central12c5 Central12c5p01 Central12c5p02 Central12c5p03 Central12c5p04 Central12c5p05
+Central12c5p12 Central12c5p13 Central12c5p14 Central12c5p24 Central12c6 Central12c6p01
+Central12c6p02 Central12c6p03 Central12c6p04 Central12c6p05 Central12c6p12 Central12c6p13
+Central12c6p15 Central12c6p23 Central12c7 Central12c7p01 CentreMoves12 Check12c0p01
+Check12c0p01x0 Check12c0p01x3 Check12c0p01x6 Check12c0p02 Check12c0p02x0 Check12c0p02x3
+Check12c0p02x6 Check12c0p03 Check12c0p03x0 Check12c0p03x3 Check12c0p03x6 Check12c1p01
+Check12c1p01x0 Check12c1p01x3 Check12c1p01x6 Check12c1p02 Check12c1p02x0 Check12c1p02x3
+Check12c1p02x6 Check12c1p12 Check12c1p12x0 Check12c1p12x3 Check12c2p01 Check12c2p01x0
+Check12c2p01x3 Check12c2p01x6 Check12c2p02 Check12c2p02x0 Check12c2p02x3 Check12c2p02x6
+Check12c2p03 Check12c2p03x0 Check12c2p03x3 Check12c2p03x6 Check12c2p12 Check12c2p12x0
+Check12c2p12x3 Check12c2p12x6 Check12c4p01 Check12c4p01x0 Check12c4p02 Check12c4p02x0
+Check12c4p03 Check12c4p03x0 Check12c4p04 Check12c4p04x0 Check12c4p12 Check12c4p12x0
+Check12c4p13 Check12c4p13x0 Check12c4p14 Check12c4p14x0 Check12c4p23 Check12c4p23x0
+Check12c4p23x3 Check12c4p23x6 Check12c4p24 Check12c4p24x0 Check12c4p24x3 Check12c4p24x6
+Check12c4p34 Check12c4p34x0 Check12c5p01 Check12c5p01x0 Check12c5p01x3 Check12c5p02
+Check12c5p02x0 Check12c5p02x3 Check12c5p03 Check12c5p03x0 Check12c5p03x3 Check12c5p04
+Check12c5p04x0 Check12c5p04x3 Check12c5p05 Check12c5p05x0 Check12c5p05x3 Check12c5p12
+Check12c5p12x0 Check12c5p12x3 Check12c5p13 Check12c5p13x0 Check12c5p13x3 Check12c5p14
+Check12c5p14x0 Check12c5p14x3 Check12c5p24 Check12c5p24x0 Check12c5p24x3 Check12c5p24x6
+Check12c6p01 Check12c6p01x0 Check12c6p01x3 Check12c6p01x6 Check12c6p02 Check12c6p02x0
+Check12c6p02x3 Check12c6p02x6 Check12c6p03 Check12c6p03x0 Check12c6p03x3 Check12c6p03x6
+Check12c6p04 Check12c6p04x0 Check12c6p04x3 Check12c6p04x6 Check12c6p05 Check12c6p05x0
+Check12c6p05x3 Check12c6p05x6 Check12c6p12 Check12c6p12x0 Check12c6p12x3 Check12c6p13
+Check12c6p13x0 Check12c6p13x3 Check12c6p15 Check12c6p15x0 Check12c6p15x3 Check12c6p23
+Check12c6p23x0 Check12c6p23x3 Check12c7p01 Check12c7p01x0 Check12c7p01x3 Check12c7p01x6
+Page12c0 Page12c1 Page12c2 Page12c3 Page12c4 Page12c5
+Page12c6 Page12c7 Pair12c0p01 Pair12c0p02 Pair12c0p03 Pair12c1p01
+Pair12c1p02 Pair12c1p12 Pair12c2p01 Pair12c2p02 Pair12c2p03 Pair12c2p12
+Pair12c4p01 Pair12c4p02 Pair12c4p03 Pair12c4p04 Pair12c4p12 Pair12c4p13
+Pair12c4p14 Pair12c4p23 Pair12c4p24 Pair12c4p34 Pair12c5p01 Pair12c5p02
+Pair12c5p03 Pair12c5p04 Pair12c5p05 Pair12c5p12 Pair12c5p13 Pair12c5p14
+Pair12c5p24 Pair12c6p01 Pair12c6p02 Pair12c6p03 Pair12c6p04 Pair12c6p05
+Pair12c6p12 Pair12c6p13 Pair12c6p15 Pair12c6p23 Pair12c7p01 Rack12c0p0
+Rack12c0p0x0 Rack12c0p0x12 Rack12c0p0x24 Rack12c0p0x36 Rack12c0p0x48 Rack12c0p0x60
+Rack12c0p0x72 Rack12c0p0x84 Rack12c0p1 Rack12c0p1x0 Rack12c0p1x12 Rack12c0p1x24
+Rack12c0p1x36 Rack12c0p1x48 Rack12c0p1x60 Rack12c0p1x72 Rack12c0p1x84 Rack12c0p2
+Rack12c0p2x0 Rack12c0p2x12 Rack12c0p2x24 Rack12c0p2x36 Rack12c0p2x48 Rack12c0p2x60
+Rack12c0p2x72 Rack12c0p2x84 Rack12c0p3 Rack12c0p3x0 Rack12c0p3x12 Rack12c0p3x24
+Rack12c0p3x36 Rack12c0p3x48 Rack12c0p3x60 Rack12c0p3x72 Rack12c0p3x84 Rack12c1p0
+Rack12c1p0x0 Rack12c1p0x12 Rack12c1p0x24 Rack12c1p0x36 Rack12c1p0x48 Rack12c1p0x60
+Rack12c1p0x72 Rack12c1p0x84 Rack12c1p1 Rack12c1p1x0 Rack12c1p1x12 Rack12c1p1x24
+Rack12c1p1x36 Rack12c1p2 Rack12c1p2x0 Rack12c1p2x12 Rack12c1p2x24 Rack12c1p2x36
+Rack12c1p2x48 Rack12c1p2x60 Rack12c1p2x72 Rack12c1p2x84 Rack12c2p0 Rack12c2p0x0
+Rack12c2p0x12 Rack12c2p0x24 Rack12c2p0x36 Rack12c2p0x48 Rack12c2p0x60 Rack12c2p0x72
+Rack12c2p0x84 Rack12c2p1 Rack12c2p1x0 Rack12c2p1x12 Rack12c2p1x24 Rack12c2p1x36
+Rack12c2p1x48 Rack12c2p1x60 Rack12c2p1x72 Rack12c2p1x84 Rack12c2p2 Rack12c2p2x0
+Rack12c2p2x12 Rack12c2p2x24 Rack12c2p2x36 Rack12c2p2x48 Rack12c2p2x60 Rack12c2p2x72
+Rack12c2p2x84 Rack12c2p3 Rack12c2p3x0 Rack12c2p3x12 Rack12c2p3x24 Rack12c2p3x36
+Rack12c2p3x48 Rack12c2p3x60 Rack12c2p3x72 Rack12c2p3x84 Rack12c4p0 Rack12c4p0x0
+Rack12c4p0x12 Rack12c4p1 Rack12c4p1x0 Rack12c4p1x12 Rack12c4p2 Rack12c4p2x0
+Rack12c4p2x12 Rack12c4p2x24 Rack12c4p2x36 Rack12c4p2x48 Rack12c4p2x60 Rack12c4p2x72
+Rack12c4p2x84 Rack12c4p3 Rack12c4p3x0 Rack12c4p3x12 Rack12c4p4 Rack12c4p4x0
+Rack12c4p4x12 Rack12c4p4x24 Rack12c4p4x36 Rack12c4p4x48 Rack12c5p0 Rack12c5p0x0
+Rack12c5p0x12 Rack12c5p0x24 Rack12c5p0x36 Rack12c5p0x48 Rack12c5p1 Rack12c5p1x0
+Rack12c5p1x12 Rack12c5p1x24 Rack12c5p1x36 Rack12c5p1x48 Rack12c5p1x60 Rack12c5p2
+Rack12c5p2x0 Rack12c5p2x12 Rack12c5p2x24 Rack12c5p2x36 Rack12c5p2x48 Rack12c5p2x60
+Rack12c5p2x72 Rack12c5p2x84 Rack12c5p3 Rack12c5p3x0 Rack12c5p3x12 Rack12c5p3x24
+Rack12c5p3x36 Rack12c5p3x48 Rack12c5p3x60 Rack12c5p4 Rack12c5p4x0 Rack12c5p4x12
+Rack12c5p4x24 Rack12c5p4x36 Rack12c5p4x48 Rack12c5p4x60 Rack12c5p4x72 Rack12c5p4x84
+Rack12c5p5 Rack12c5p5x0 Rack12c5p5x12 Rack12c5p5x24 Rack12c5p5x36 Rack12c5p5x48
+Rack12c6p0 Rack12c6p0x0 Rack12c6p0x12 Rack12c6p0x24 Rack12c6p0x36 Rack12c6p0x48
+Rack12c6p0x60 Rack12c6p0x72 Rack12c6p0x84 Rack12c6p1 Rack12c6p1x0 Rack12c6p1x12
+Rack12c6p1x24 Rack12c6p1x36 Rack12c6p1x48 Rack12c6p2 Rack12c6p2x0 Rack12c6p2x12
+Rack12c6p2x24 Rack12c6p2x36 Rack12c6p2x48 Rack12c6p3 Rack12c6p3x0 Rack12c6p3x12
+Rack12c6p3x24 Rack12c6p3x36 Rack12c6p3x48 Rack12c6p4 Rack12c6p4x0 Rack12c6p4x12
+Rack12c6p4x24 Rack12c6p4x36 Rack12c6p4x48 Rack12c6p4x60 Rack12c6p4x72 Rack12c6p4x84
+Rack12c6p5 Rack12c6p5x0 Rack12c6p5x12 Rack12c6p5x24 Rack12c6p5x36 Rack12c6p5x48
+Rack12c7p0 Rack12c7p0x0 Rack12c7p0x12 Rack12c7p0x24 Rack12c7p0x36 Rack12c7p0x48
+Rack12c7p0x60 Rack12c7p0x72 Rack12c7p0x84 Rack12c7p1 Rack12c7p1x0 Rack12c7p1x12
+Rack12c7p1x24 Rack12c7p1x36 Rack12c7p1x48 Rack12c7p1x60 Rack12c7p1x72 Rack12c7p1x84
+Scan12c0 Scan12c1 Scan12c2 Scan12c3 Scan12c4 Scan12c5
+Scan12c6 Scan12c7
+""".split())
     return owners, groups
 
 
@@ -2804,7 +4129,7 @@ def run():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("mode",choices=["plan", "piece", "join", "local"])
     p.add_argument("--part",type=int,choices=range(PARTS))
-    p.add_argument("--bundles",type=Path,help="Parent of core, part0, ..., part23")
+    p.add_argument("--bundles",type=Path,help="Parent of core, part0, ..., part25")
     p.add_argument("--mathlib",type=Path,default=PROJECT["LOCAL"]/"mathlib4-v4.28.0")
     tool = PROJECT["DEFAULT_LEAN"]
     p.add_argument("--lean",default=str(tool) if tool.is_file() else shutil.which("lean"))
@@ -2845,7 +4170,9 @@ def run():
         def memory(n):
             if n.startswith(("TenReview","TenRows","TenMark","NineBase","ReviewP10",
                              "Ring9","Band9","Pane9","Rows9","Map9","NineArm","Spin",
-                             "SameSeed","SameStep","BoxBase","TwinBase","Mini","SignedCounts","ClassFrequencies")):
+                             "SameSeed","SameStep","BoxBase","TwinBase","Mini","SignedCounts","ClassFrequencies",
+                             "Rack12","Check12","Pair12","Central12","Page12c","Fit3s","StarKeys",
+                             "StarMoments","Pieces12","Sleeve12","Post6D","StarMinimum")):
                 return 5350
             if n.startswith("Case13x"):
                 return 5600

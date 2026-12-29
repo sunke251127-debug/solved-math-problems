@@ -112,8 +112,9 @@ def pair_table(tag,j,write):
     out=start('NinthRoute',module,'NinthFloors' if low==1 else 'FourFloors')
     out+=['open Charge','',mesh_body(name,sizes,fields)]
     out+=intro(H)
+    var='x' if ports else '_x'
     out+=[tag_list(tags),port_list(m,ports),
-          f'def place (x : Fin {m}) : Seat := '+
+          f'def place ({var} : Fin {m}) : Seat := '+
           ''.join(f'if x.val={i} then {seat(s)} else ' for (i,d),s in zip(ports,S))+'((0,0),0)',
           'def choices : List (Seat × Seat) := '+arr('('+seat(S[u])+','+seat(S[v])+')' for u,v in pairs),
           'def moves : List Pose := '+arr(map(pose,transforms(C,set(C)))),'',

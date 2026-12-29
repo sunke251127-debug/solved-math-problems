@@ -84,7 +84,7 @@ def tags : List Tag := [
 
 def posts : List (Fin 16 × Bool) := []
 
-def place (x : Fin 16) : Seat := ((0,0),0)
+def place (_x : Fin 16) : Seat := ((0,0),0)
 def choices : List (Seat × Seat) := []
 def moves : List Pose := [⟨(0,0),0,false⟩,⟨(8,11),3,false⟩]
 

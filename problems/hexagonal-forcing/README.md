@@ -76,6 +76,10 @@ For $k\ge 3$, [a minimizer with a $120^\circ$ rotation exists](formal/twelve/Spi
 
 [Distinguishing the two kinds of reflection](notes/48-保色镜轴和换色镜轴的精确分类.md) moves the first periodic order from four to five. Two optimal systems, even at different orders, have [conjugate stabilizers](formal/twelve/GridEquivalence.lean) exactly when all four entries of their label agree. See the [earliest examples](data/stabilizers.svg), [coordinate generator](code/lattice_types.py) and [census](data/grid_types.json). The census finds 3,340 nontrivial stabilizers among 3,127,437 shapes. The per-type frequencies are computational.
 
+At order 12, [five area trees](notes/50-十二阶的五类有向区域树.md) reduce the symmetry problem to two families. Lean proves that [exactly 820 classes have a nonidentity symmetry](formal/twelve/TwelveReport.lean). There are 489 half-turns, 73 colour-preserving reflections and 258 colour-exchanging reflections. The [four-arm atlas](data/stars12.svg) shows all 55 stars.
+
+The [four-arm family](notes/51-四臂星形的五十五个全等类.md) and the [eight-port middle family](notes/52-十二阶的全部对称形状.md) contain 55 and 114,144 classes, respectively. Together they give 228,067 classes when reflections are excluded. An [independent cut test](notes/53-截短图的识别与断点核查.md) compares the exact coordinates against both archives. Its [five numerical profiles](data/cuts12.json) are computational.
+
 A [single count determines the whole frequency table](formal/twelve/BottomLaw.lean) for joint optima of any fixed positive order. Count just the maximum independent sets with forcing number $k$. The [decoder](code/bottom_counts.py) recovers both the table and, for $k\ge7$, the path reading up to reversal. See [the proof and all extremal readings](notes/35-最低项重构与两个极值.md).
 
 The [sharp spacing theorem](formal/twelve/StepLaw.lean) classifies every closest pair of attainable counts and gives the exact tolerance for integer errors. At order 17 the minimum distance is 128. The [decoder with an error bound](code/bottom_steps.py) recovers one table with a guaranteed error at most 63. See [the formula and equality cases](notes/36-最低项最小间隔与取等对.md).

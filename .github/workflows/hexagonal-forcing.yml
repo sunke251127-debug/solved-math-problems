@@ -138,7 +138,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [11, 16, 17, 18, 19, 20, 21, 22, 23, 12, 13, 14, 15, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+        part: [24, 25, 11, 16, 17, 18, 19, 20, 21, 22, 23, 12, 13, 14, 15, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     defaults:
@@ -222,7 +222,7 @@ jobs:
           python3 -B -S -u code/frontier.py --wide "$RUNNER_TEMP/wide" --catalogue
 
   coordinates:
-    name: Regenerate order-nine certificates and verify the symmetry families
+    name: Regenerate order-nine and order-twelve certificates and check symmetry
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     defaults:
@@ -258,6 +258,17 @@ jobs:
           python3 -S code/lattice_types.py --test
           python3 -S code/grid_gallery.py
           python3 -S code/lattice_types.py --census
+
+      - name: Regenerate the central tables and compare exact order-twelve coordinates
+        run: |
+          python3 -S code/lean_star12.py
+          python3 -S code/lean_centre12.py
+          python3 -S code/lean_racks12.py
+          python3 -S code/lean_matrix12.py
+          python3 -S code/lean_pages12.py
+          g++ -std=c++17 -O3 -Wall -Wextra -pedantic code/pendant12.cpp -o "$RUNNER_TEMP/pendant12"
+          python3 -S code/cuts12.py --exe "$RUNNER_TEMP/pendant12"
+          python3 -S code/stars12.py
 
       - name: Compare the original coordinate archives and the independent moment tests
         run: |
