@@ -1206,6 +1206,17 @@ $$
 
 当 $6\le p\le17$ 时，[增大得分门槛](Patterns/AxisFlowTailEdge.lean)就能沿用靠近支撑边缘时的估计。由此得到的[全轴窗口](Patterns/AxisFlowTailFamilies.lean) $k<10^{40}$ 覆盖 $P\ge6$、$1\le K\le89$ 和 $6\le P\le54$、$1\le K\le123$ 两组参数。在一次项允许范围的任意有界部分，[一张有限表连同原参照](Patterns/AxisFlowTailOptima.lean)还可确定下确界本身。表外最优中心只能是与参照平坦取等的情形。若 $P<j$，整个允许范围可共用一张表。
 
+<a name="small-edge"></a>
+## 宽度四的短串
+
+**证明稿，验证待核。** 若 $p=4$、$k\ge10^{160}$ 且 $n\le2k+10^{45}$，则对任意 $z\ge0$ 都有[间隙大于一](Patterns/AxisFlowEdgeFourGap.lean)。这个估计与起始宽度、得分截断无关。
+
+每个配对消耗两个单位的额外长度，所以用以下级数作比较。
+
+$$E_j(x,y)=\sum_{i=0}^{\lfloor j/2\rfloor}\frac{x^i y^{j-2i}}{i!(j-2i)!}.$$
+
+[偶数项与奇数项](Patterns/AxisFlowEdgeParity.lean)分别满足加强的对数凹不等式。证明卷积保留这个性质时，可以比较一个序列及其生成函数求导后的系数。[乘积求导公式](Patterns/AxisFlowEdgeDerivative.lean)多出的那一项正好是原序列的常数倍，在行列式里相消。若 $8\le d$ 且 $0\le j\le d$，就有[三列比较](Patterns/AxisFlowEdgeMixed.lean) $(2d+2)E_{j+4}E_j\le(2d-1)E_{j+2}^2$。取 $d=10^{45}$ 后，余量足以覆盖每列至多 $10^{-60}$ 的[相对误差](Patterns/AxisFlowEdgeFourRow.lean)。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

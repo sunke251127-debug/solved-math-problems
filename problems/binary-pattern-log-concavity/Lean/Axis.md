@@ -1206,6 +1206,17 @@ At $32(j+2)\le k$ and $z/P^2\ge1000(k+1)(j+2)$ the [odd-column upper bound](Patt
 
 At widths $6\le p\le17$ a [larger score threshold](Patterns/AxisFlowTailEdge.lean) pays for the same near-support estimate. The resulting [global window](Patterns/AxisFlowTailFamilies.lean) $k<10^{40}$ covers both $P\ge6$, $1\le K\le89$ and $6\le P\le54$, $1\le K\le123$. On any bounded part of the first-order cap, [one finite list and the reference](Patterns/AxisFlowTailOptima.lean) also determine the infimum itself. Every minimizer not on the list is a flat equality at the reference. If $P<j$ one list works on the entire cap.
 
+<a name="small-edge"></a>
+## Short words at width four
+
+**Draft, pending verification.** For $p=4$, $k\ge10^{160}$ and $n\le2k+10^{45}$, the [gap exceeds one](Patterns/AxisFlowEdgeFourGap.lean) for every $z\ge0$. This estimate is independent of the starting width and the score cutoff.
+
+A pair uses two units of excess length. The comparison series is therefore
+
+$$E_j(x,y)=\sum_{i=0}^{\lfloor j/2\rfloor}\frac{x^i y^{j-2i}}{i!(j-2i)!}.$$
+
+The [even and odd subsequences](Patterns/AxisFlowEdgeParity.lean) each satisfy a strengthened log-concavity inequality. To see why the inequality survives convolution, compare a sequence with the coefficients of its derivative. The [product rule](Patterns/AxisFlowEdgeDerivative.lean) adds a multiple of the sequence itself, which cancels in the determinant. For $8\le d$ and $0\le j\le d$ the [resulting bound](Patterns/AxisFlowEdgeMixed.lean) is $(2d+2)E_{j+4}E_j\le(2d-1)E_{j+2}^2$. Taking $d=10^{45}$ leaves room for the [relative error](Patterns/AxisFlowEdgeFourRow.lean) of at most $10^{-60}$ in each row.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

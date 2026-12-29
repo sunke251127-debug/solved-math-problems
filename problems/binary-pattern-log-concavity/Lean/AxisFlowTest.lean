@@ -902,3 +902,15 @@ example (hp : 6 ≤ P) (hw : P ≤ 54) (hk : 1 ≤ K) (hu : K ≤ 123)
     (hj : P < firstOddAtLeast K) :
     ∃ J N, ∀ z ∈ cap P K, LongPattern.FullList P K J N z :=
   lowRange.full_cap (.inl ⟨hp,hw,hu⟩) hk hj
+
+example {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) :
+    (2*(8:ℝ)+2)*(edgeMixed x y (i+4)*edgeMixed x y i) ≤
+      (2*(8:ℝ)-1)*edgeMixed x y (i+2)^2 ∨ 8 < i := by
+  rcases le_or_gt i 8 with h|h
+  · left
+    simpa using mixed_minor hx hy (le_refl 8) h
+  exact Or.inr h
+
+example (hp : c.p=4) (hk : 10^160 ≤ c.k) (hz : 0 ≤ z)
+    (hn : c.n ≤ 2*c.k+10^45) : 1 < c.gap z :=
+  edge_four_all hp hk hz hn
