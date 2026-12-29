@@ -1,6 +1,7 @@
 import Patterns.AxisFlowContactBounds
 import Patterns.AxisFlowLargeTrial
 import Patterns.AxisFlowNearExit
+import Patterns.AxisFlowPreciseEntrance
 
 /-!
 # One restricted contact for a third component
@@ -23,10 +24,10 @@ def Tight (P K : ℕ) (z : ℝ) (c : Center) : Prop :=
      (Point P K .right z c ∧ Back c z ∧ 756*((max P 55:ℕ):ℝ)^2 < z ∧
        (10^28 ≤ z/(P:ℝ)^2 → c.gap z < 1/5)))
 
-theorem tight (hp : 1 ≤ P) (hh : High P K) (hn : ¬AtMostTwo (valid P K)) :
+theorem tight_detail (hp : 1 ≤ P) (hh : High P K) (hn : ¬AtMostTwo (valid P K)) :
     ∃ d ∈ valid P K, ∃ z < d, 0 < firstCoeff P (firstOddAtLeast K) z ∧
       ∃ c : Center, (c.p < 55 ∧ (Point P K .left z c ∨ Point P K .right z c)) ∨
-        Tight P K z c := by
+        (Tight P K z c ∧ (90000 ≤ K → fall c.gap z < 1/10^12 ∨ 1/4 < fall c.gap z)) := by
   have hk := hh.1
   have hk' : 1 ≤ K := by omega
   obtain ⟨b,hb,hb',d,hd,he⟩ := near_exit hp hk' hn
@@ -44,13 +45,24 @@ theorem tight (hp : 1 ≤ P) (hh : High P K) (hn : ¬AtMostTwo (valid P K)) :
     · exact .inl ⟨hw,.inl h⟩
     have hf := front_test hp hk hj hw hi hu hu' hs
     have hr := point_bounds hp hk hw h
-    exact .inr ⟨hr,.inl ⟨h,hf,fun ha => hf.1.not_ge (hr.2.2.2.2.2 ha).2.2.1.le⟩⟩
+    refine .inr ⟨⟨hr,.inl ⟨h,hf,fun ha => hf.1.not_ge (hr.2.2.2.2.2 ha).2.2.1.le⟩⟩,?_⟩
+    intro ht'
+    exact .inl ((hi.before hp hk' hu).1.trans_lt (precise_drop hp ht' hb' hu'.le))
   have h := hl.point hp hk' hj
   refine ⟨v,hvd,hpos v h.1.1 hvd,l,?_⟩
   rcases lt_or_ge l.p 55 with hw|hw
   · exact .inl ⟨hw,.inr h⟩
-  exact .inr ⟨point_bounds hp hk hw h,.inr ⟨h,back_test hp hk h hb hb' hv hu' hs,
-    hu'.trans_le hv,fun hx => h.2.2.1.2.2.le.trans_lt (large_value hp hb hv ht.le hx)⟩⟩
+  have ht' := back_test hp hk h hb hb' hv hu' hs
+  exact .inr ⟨⟨point_bounds hp hk hw h,.inr ⟨h,ht',
+    hu'.trans_le hv,fun hx => h.2.2.1.2.2.le.trans_lt (large_value hp hb hv ht.le hx)⟩⟩,
+    fun _ => .inr ht'.2.1⟩
+
+theorem tight (hp : 1 ≤ P) (hh : High P K) (hn : ¬AtMostTwo (valid P K)) :
+    ∃ d ∈ valid P K, ∃ z < d, 0 < firstCoeff P (firstOddAtLeast K) z ∧
+      ∃ c : Center, (c.p < 55 ∧ (Point P K .left z c ∨ Point P K .right z c)) ∨
+        Tight P K z c := by
+  obtain ⟨d,hd,z,hz,hf,c,hc⟩ := tight_detail hp hh hn
+  exact ⟨d,hd,z,hz,hf,c,hc.imp id (fun e => e.1)⟩
 
 theorem tight_wide (hp : 55 ≤ P) (hk : 278 ≤ K) (hn : ¬AtMostTwo (valid P K)) :
     ∃ z, 0 < firstCoeff P (firstOddAtLeast K) z ∧ ∃ c : Center, Tight P K z c := by

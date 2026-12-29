@@ -471,3 +471,31 @@ example {x : ℝ} (h : SaddlePoint c z x) (hr : h.range)
     saddlePrediction c z x < 33/200 ∧
       (z/(c.p:ℝ)^2 < 506 → 29/10000 < saddlePrediction c z x) :=
   h.slope_prediction hr hk
+
+example {P K : ℕ} (hp : 1 ≤ P) (hk : 90000 ≤ K) (hz : 0 < z)
+    (hu : z ≤ 506*((max P 55:ℕ):ℝ)^2) :
+    AxisBand.drop P (Patterns.firstOddAtLeast K) z < 1/10^12 :=
+  precise_drop hp hk hz hu
+
+example {P K : ℕ} (hp : 55 ≤ P) (hk : 1000000000000000000 ≤ K)
+    (hn : ¬AtMostTwo (valid P K)) :
+    ∃ c : Center, c.fits P K ∧ ∃ z x, ∃ h : SaddlePoint c z x, h.range ∧ h.discrepancy :=
+  precise_wide hp hk hn
+
+example {x : ℝ} (h : SaddlePoint c z x) (hr : h.range) (o : ArcSide) :
+    coreQuartic c.k (saddleScale c) (o.orient*slopeWeight c z x)
+      (h.normalized o .count) (h.normalized o .move) (h.normalized o .rate) =
+        coreMass c z x^4*h.signedBound o :=
+  h.normal_slope hr o
+
+example {x : ℝ} (h : SaddlePoint c z x) (hr : h.range)
+    (hk : 1000000000000000000 ≤ c.k) (o : ArcSide) :
+    saddlePrediction c z x = 2*(focusDrift c z x*slopeGain c z x-
+      focusDrift c z x^2*slopeCurve o c z x)-o.orient*slopeWeight c z x*focusDrift c z x^2 :=
+  h.oriented_prediction hr hk o
+
+example {x : ℝ} (h : SaddlePoint c z x) (hr : h.range)
+    (hk : 1000000000000000000 ≤ c.k) :
+    (c.p:ℝ)/waveSD c z x ≤ 1/4000000 ∧
+      (z/(c.p:ℝ)^2 < 506 → (c.p:ℝ)/waveSD c z x ≤ 1/100000000) :=
+  h.frequency hr hk

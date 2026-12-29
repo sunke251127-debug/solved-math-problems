@@ -773,7 +773,7 @@ The build and axiom audit are pending. The remaining shares still require a slop
 
 ## Width and the leading expression for the slope
 
-Assume the [saddle range](Patterns/AxisFlowSaddleRange.lean) with $p\ge55$ and $k\ge10^{18}$. Write $a=1/[p(1-x)]$, $b=1/p$, $q=x^p/(1-x^p)$ and $d=1/2-a+q$. The normalized speed and variance are
+Assume the [saddle range](Patterns/AxisFlowSaddleRange.lean) with $p\ge55$ and $k\ge10^{18}$. Write $a=1/[p(1-x)]$, $b=1/p$, $q=x^p/(1-x^p)$ and $d=1/2-a+q$. Divide the speed by $p$ and the variance by $p^2$ to get
 $$
  v=a(a-b),\quad s=v-q(1+q),\quad A=v+es,\quad f=e(1-e^2),
  \qquad m=a+1/2-ed,\quad V_0=A+fd^2 .
@@ -789,7 +789,27 @@ $$
  B=\frac{(1+e)(2a-b)v-eq(1+q)(1+2q)-2fds}{2d},
  \qquad T=\frac{HA}{dm}-\frac{HB}{V_0}.
 $$
-The [proposed slope bound](Patterns/AxisFlowRadialLower.lean) gives $T<0.165$ throughout this range and $T>0.0029$ if $z/p^2<506$. These inequalities concern the algebraic expression $T$. Comparing $T$ to the finite row slope still requires a uniform error estimate. The Lean build and axiom audit are pending.
+The [proposed slope bound](Patterns/AxisFlowRadialLower.lean) gives $T<0.165$ throughout this range and $T>0.0029$ if $z/p^2<506$. These inequalities concern the algebraic expression $T$. Comparing it to the finite row slope still requires a uniform error estimate. The Lean build and axiom audit are pending.
+
+<a name="slope-errors"></a>
+
+## How large must the signed errors be?
+
+For $P\ge1$, $K\ge90000$ and $0<z\le506\max(P,55)^2$, the [reference drop](Patterns/AxisFlowPreciseEntrance.lean) at the first retained odd index is below $10^{-12}$. Split the index plus one in half. Both powers now fall within the range of the [quadratic power bound](Patterns/AxisFlowPreciseDrop.lean).
+
+For $K\ge10^{18}$, [`Patterns.Weighted.AxisFlow.precise_witness`](Patterns/AxisFlowPreciseWitness.lean) reduces a third component to a contact with $p<55$ or a saddle satisfying one of the following tests. Here $L$ and $R$ denote the two finite-row bounds in [the definition of the discrepancy](Patterns/AxisFlowPreciseContact.lean).
+$$
+ \begin{aligned}
+ z/p^2<506,\quad L<10^{-12},\quad T-L&>0.0028,\\
+ G<0.944,\quad R>1/4,\quad R-T&>0.085 .
+ \end{aligned}
+$$
+When $P\ge55$, [`Patterns.Weighted.AxisFlow.precise_wide`](Patterns/AxisFlowPreciseWitness.lean) removes the small-length alternative. This reduction is pending compilation. Ruling out both errors remains open.
+
+**Normalization.** Multiplying just the move readings by $\sqrt V/p$ changes the quartic coefficient to $\pm\beta/V$. The [finite-row slope](Patterns/AxisFlowSlopeScale.lean) remains unchanged. For the same candidates the [frequency bounds](Patterns/AxisFlowSlopeFrequency.lean) are
+$$
+ p/\sigma\le1/4000000,\qquad z/p^2<506\ \Longrightarrow\ p/\sigma\le1/100000000 .
+$$
 
 <a name="pieces"></a>
 

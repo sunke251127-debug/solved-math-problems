@@ -18,8 +18,8 @@ theorem radial_square {A H : ℝ} (hd : 0 < d) (hm : 0 < m)
     (hA : 0 ≤ A) (hb : 0 < b) (ha : A ≤ 2*a*b) :
     H*A/(d*m)-H*(b*A/d)*(H/m^2) ≤ a/(2*d) := by
   have hh := mul_nonneg hA (sq_nonneg (m-2*H*b))
-  apply le_of_mul_le_mul_left _ (show 0 < 4*d*b*m^2 by positivity)
   field_simp
+  apply le_of_mul_le_mul_left _ hb
   linarith only [hh,mul_le_mul_of_nonneg_right ha (sq_nonneg m)]
 
 theorem RadialData.stationary (h : RadialData a b q d e) :

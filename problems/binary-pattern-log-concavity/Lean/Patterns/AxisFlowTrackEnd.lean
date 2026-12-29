@@ -1,5 +1,6 @@
 import Mathlib.Analysis.Real.Pi.Bounds
 import Patterns.AxisFlowTrackRadius
+import Patterns.AxisFlowCoreBox
 
 /-!
 # The retained interval contains the central window

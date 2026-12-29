@@ -791,6 +791,26 @@ $$
 $$
 [主项的界](Patterns/AxisFlowRadialLower.lean)为 $T<0.165$，若 $z/p^2<506$，还有 $T>0.0029$。这里估计的是代数式 $T$。要将它用于有限行的斜率，还需一致控制两者之间的误差。Lean 编译与公理审计待核。
 
+<a name="slope-errors"></a>
+
+## 反例要求多大的单侧误差？
+
+对 $P\ge1$、$K\ge90000$ 及 $0<z\le506\max(P,55)^2$，首个保留奇数列的[参照下降率](Patterns/AxisFlowPreciseEntrance.lean)小于 $10^{-12}$。将奇数列标加一后分成两半，两次幂均落在[带二次因子的幂估计](Patterns/AxisFlowPreciseDrop.lean)范围内。
+
+当 $K\ge10^{18}$ 时，[`Patterns.Weighted.AxisFlow.precise_witness`](Patterns/AxisFlowPreciseWitness.lean) 把第三个分支归约到两类情形。要么存在实际参数 $p<55$ 的接触，要么有一个鞍点满足以下两行之一。这里 $L$ 和 $R$ 是[误差定义](Patterns/AxisFlowPreciseContact.lean)中有限行给出的两个斜率界。
+$$
+ \begin{aligned}
+ z/p^2<506,\quad L<10^{-12},\quad T-L&>0.0028,\\
+ G<0.944,\quad R>1/4,\quad R-T&>0.085 .
+ \end{aligned}
+$$
+若 $P\ge55$，[`Patterns.Weighted.AxisFlow.precise_wide`](Patterns/AxisFlowPreciseWitness.lean) 排除了小参数接触。归约仍待编译，尚需排除两种误差。
+
+**归一化。** 只把移动项乘以 $\sqrt V/p$，四次式的系数相应改为 $\pm\beta/V$，[有限行斜率](Patterns/AxisFlowSlopeScale.lean)保持不变。对同一范围的候选，[频率界](Patterns/AxisFlowSlopeFrequency.lean)为
+$$
+ p/\sigma\le1/4000000,\qquad z/p^2<506\ \Longrightarrow\ p/\sigma\le1/100000000 .
+$$
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较
