@@ -1,8 +1,8 @@
 """Kernel replay for the contact and extremal tables, with optional distribution.
 
 Use 'plan' to check the dependency partition. A core build runs check.py
-with --replay --export DIR. Build each part (0 through 14) with 'piece'.
-The final 'join' requires all 16 same-source bundles. 'local' builds
+with --replay --export DIR. Build each part (0 through 15) with 'piece'.
+The final 'join' requires all 17 same-source bundles. 'local' builds
 everything in one empty directory and uses a single --fresh replay.
 All compilation modes need Lean and mathlib 4.28.0, never a network.
 """
@@ -23,10 +23,11 @@ BASE = PAGE.parent
 PROJECT = runpy.run_path(str(BASE/"check.py"))
 ROOT = set(PROJECT["NAMES"])
 PAGES = 11
-PARTS = PAGES+4
+PARTS = PAGES+5
 SIZE = {10: 60, 11: 157, 12: 411, 13: 1097}
 TABLES = [f"Table{n}" for n in SIZE]
-GLUE = TABLES + ["Complete6", "ChartJoin", "GeneralJoint", "MomentLaw", "JointWings", "BottomLaw", "StepLaw", "LastAudit"]
+GLUE = TABLES + ["Complete6", "ChartJoin", "GeneralJoint", "MomentLaw", "JointWings", "BottomLaw", "StepLaw",
+                 "Line000", "Line010", "Line100", "DeepKeys", "LongResult", "LastAudit"]
 PART_NAMES = [f"part{i}" for i in range(PARTS)]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 CLAIMS = set("""Hex.Honey.Grow.table10
@@ -160,7 +161,25 @@ Hex.Honey.joint_closest
 Hex.Honey.joint_robust
 Hex.Honey.joint_approximate
 Hex.Honey.gap17_sharp
-Hex.Honey.closest18""".split())
+Hex.Honey.closest18
+Hex.Honey.Grow.book000
+Hex.Honey.Grow.book100
+Hex.Honey.Grow.book010
+Hex.Honey.Grow.unique_long11
+Hex.Honey.Grow.unique_long12
+Hex.Honey.Grow.eleven_band
+Hex.Honey.Grow.twelve_bands
+Hex.Honey.Grow.complete_joint11
+Hex.Honey.Grow.complete_joint12
+Hex.Honey.Grow.multiplicities11
+Hex.Honey.Grow.multiplicities12
+Hex.Honey.Grow.spectra11
+Hex.Honey.Grow.spectra12
+Hex.Honey.World.assembly11
+Hex.Honey.World.assembly12
+Hex.Honey.World.bottom12
+Hex.Honey.jointN_eleven_twelve
+Hex.Honey.jointN_to_twelve""".split())
 
 
 def require(test, msg):
@@ -236,6 +255,57 @@ Plate4Ax10 Plate4B Plate4Bx0 Plate4Bx10 Plate4C Plate4Cx0 Plate4Cx10 Plate5A Pla
 Plate5Ax16 Plate5Ax24 Plate5Ax32 Plate5Ax8 Plate6A Plate6Ax0 Plate6Ax104 Plate6Ax112 Plate6Ax16
 Plate6Ax24 Plate6Ax32 Plate6Ax40 Plate6Ax48 Plate6Ax56 Plate6Ax64 Plate6Ax72 Plate6Ax8
 Plate6Ax80 Plate6Ax88 Plate6Ax96 WingGroups9 WingGroups10
+""".split())
+    tag = PART_NAMES[PAGES+4]
+    # The tables stop at individual pairs of sockets. The coverage theorems
+    # also import the global classification from the core, so join them later.
+    groups[tag].extend(["Span3002x3", "Span3002x4", "Span3003x3", "Span3003x4", "Span4002x3", "Span4003x3", "Span4202x3", "Span4203x3", "Span4212x3"])
+    owners[tag].update("""
+Bench30p0k3 Bench30p0k3x0 Bench30p0k3x12 Bench30p0k3x16 Bench30p0k3x20 Bench30p0k3x24 Bench30p0k3x4
+Bench30p0k3x8 Bench30p0k4 Bench30p0k4x0 Bench30p0k4x12 Bench30p0k4x16 Bench30p0k4x20 Bench30p0k4x24
+Bench30p0k4x28 Bench30p0k4x32 Bench30p0k4x36 Bench30p0k4x4 Bench30p0k4x40 Bench30p0k4x44 Bench30p0k4x48
+Bench30p0k4x52 Bench30p0k4x56 Bench30p0k4x60 Bench30p0k4x64 Bench30p0k4x68 Bench30p0k4x72 Bench30p0k4x76
+Bench30p0k4x8 Bench30p2k3 Bench30p2k3x0 Bench30p2k3x10 Bench30p2k3x15 Bench30p2k3x20 Bench30p2k3x25
+Bench30p2k3x5 Bench30p3k3 Bench30p3k3x0 Bench30p3k3x10 Bench30p3k3x15 Bench30p3k3x20 Bench30p3k3x25
+Bench30p3k3x5 Bench40p0k3 Bench40p0k3x0 Bench40p0k3x12 Bench40p0k3x16 Bench40p0k3x20 Bench40p0k3x24
+Bench40p0k3x4 Bench40p0k3x8 Bench40p2k3 Bench40p2k3x0 Bench40p2k3x10 Bench40p2k3x15 Bench40p2k3x20
+Bench40p2k3x25 Bench40p2k3x5 Bench40p3k3 Bench40p3k3x0 Bench40p3k3x10 Bench40p3k3x15 Bench40p3k3x20
+Bench40p3k3x25 Bench40p3k3x5 Bench42p0k3 Bench42p0k3x0 Bench42p0k3x12 Bench42p0k3x16 Bench42p0k3x20
+Bench42p0k3x24 Bench42p0k3x4 Bench42p0k3x8 Bench42p1k3 Bench42p1k3x0 Bench42p1k3x12 Bench42p1k3x16
+Bench42p1k3x20 Bench42p1k3x24 Bench42p1k3x4 Bench42p1k3x8 Bench42p2k3 Bench42p2k3x0 Bench42p2k3x10
+Bench42p2k3x15 Bench42p2k3x20 Bench42p2k3x25 Bench42p2k3x5 Bench42p3k3 Bench42p3k3x0 Bench42p3k3x10
+Bench42p3k3x15 Bench42p3k3x20 Bench42p3k3x5 Imprint3002x3x0 Imprint3002x3x1 Imprint3002x3x2 Imprint3002x3x3
+Imprint3002x3x4 Imprint3002x3x5 Imprint3002x3x6 Imprint3002x4x0 Imprint3002x4x1 Imprint3002x4x10 Imprint3002x4x11
+Imprint3002x4x12 Imprint3002x4x13 Imprint3002x4x14 Imprint3002x4x15 Imprint3002x4x16 Imprint3002x4x17 Imprint3002x4x18
+Imprint3002x4x19 Imprint3002x4x2 Imprint3002x4x3 Imprint3002x4x4 Imprint3002x4x5 Imprint3002x4x6 Imprint3002x4x7
+Imprint3002x4x8 Imprint3002x4x9 Imprint3003x3x0 Imprint3003x3x1 Imprint3003x3x2 Imprint3003x3x3 Imprint3003x3x4
+Imprint3003x3x5 Imprint3003x3x6 Imprint3003x4x0 Imprint3003x4x1 Imprint3003x4x10 Imprint3003x4x11 Imprint3003x4x12
+Imprint3003x4x13 Imprint3003x4x14 Imprint3003x4x15 Imprint3003x4x16 Imprint3003x4x17 Imprint3003x4x18 Imprint3003x4x19
+Imprint3003x4x2 Imprint3003x4x3 Imprint3003x4x4 Imprint3003x4x5 Imprint3003x4x6 Imprint3003x4x7 Imprint3003x4x8
+Imprint3003x4x9 Imprint4002x3x0 Imprint4002x3x1 Imprint4002x3x2 Imprint4002x3x3 Imprint4002x3x4 Imprint4002x3x5
+Imprint4002x3x6 Imprint4003x3x0 Imprint4003x3x1 Imprint4003x3x2 Imprint4003x3x3 Imprint4003x3x4 Imprint4003x3x5
+Imprint4003x3x6 Imprint4202x3x0 Imprint4202x3x1 Imprint4202x3x2 Imprint4202x3x3 Imprint4202x3x4 Imprint4202x3x5
+Imprint4202x3x6 Imprint4203x3x0 Imprint4203x3x1 Imprint4203x3x2 Imprint4203x3x3 Imprint4203x3x4 Imprint4203x3x5
+Imprint4203x3x6 Imprint4212x3x0 Imprint4212x3x1 Imprint4212x3x2 Imprint4212x3x3 Imprint4212x3x4 Imprint4212x3x5
+Imprint4212x3x6 Reaches3x21 Reaches3x23 Reaches3x24 Reaches3x25 Reaches3x26 Reaches3x27
+Reaches3x28 Reaches3x29 Reaches3x30 Reaches3x31 Reaches3x32 Reaches3x33 Reaches3x34
+Reaches3x35 Reaches3x36 Reaches3x37 Reaches3x38 Reaches3x39 Reaches3x40 Reaches3x42
+Reaches3x43 Reaches3x44 Reaches3x45 Reaches3x46 Reaches3x47 Reaches3x48 Reaches3x49
+Reaches3x51 Reaches3x73 Reaches3x74 Reaches3x76 Reaches3x77 Reaches3x79 Reaches3x80
+Reaches3x81 Reaches3x82 Reaches3x83 Reaches3x84 Reaches3x85 Reaches3x86 Reaches3x87
+Reaches4x100 Reaches4x101 Reaches4x102 Reaches4x103 Reaches4x104 Reaches4x105 Reaches4x106
+Reaches4x107 Reaches4x108 Reaches4x109 Reaches4x110 Reaches4x112 Reaches4x113 Reaches4x114
+Reaches4x115 Reaches4x116 Reaches4x117 Reaches4x118 Reaches4x119 Reaches4x120 Reaches4x125
+Reaches4x126 Reaches4x130 Reaches4x131 Reaches4x132 Reaches4x133 Reaches4x134 Reaches4x135
+Reaches4x136 Reaches4x137 Reaches4x138 Reaches4x139 Reaches4x140 Reaches4x141 Reaches4x142
+Reaches4x144 Reaches4x146 Reaches4x147 Reaches4x148 Reaches4x149 Reaches4x151 Reaches4x152
+Reaches4x153 Reaches4x229 Reaches4x231 Reaches4x236 Reaches4x240 Reaches4x241 Reaches4x242
+Reaches4x243 Reaches4x244 Reaches4x245 Reaches4x246 Reaches4x247 Reaches4x248 Reaches4x249
+Reaches4x250 Reaches4x251 Reaches4x252 Reaches4x253 Reaches4x254 Reaches4x255 Reaches4x256
+Reaches4x257 Reaches4x258 Reaches4x259 Reaches4x86 Reaches4x87 Reaches4x88 Reaches4x89
+Reaches4x90 Reaches4x91 Reaches4x92 Reaches4x93 Reaches4x94 Reaches4x95 Reaches4x96
+Reaches4x97 Reaches4x98 Reaches4x99 Span3002x3 Span3002x4 Span3003x3 Span3003x4
+Span4002x3 Span4003x3 Span4202x3 Span4203x3 Span4212x3
 """.split())
     return owners, groups
 
@@ -358,7 +428,7 @@ def run():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("mode",choices=["plan", "piece", "join", "local"])
     p.add_argument("--part",type=int,choices=range(PARTS))
-    p.add_argument("--bundles",type=Path,help="Parent of core, part0, ..., part14")
+    p.add_argument("--bundles",type=Path,help="Parent of core, part0, ..., part15")
     p.add_argument("--mathlib",type=Path,default=PROJECT["LOCAL"]/"mathlib4-v4.28.0")
     tool = PROJECT["DEFAULT_LEAN"]
     p.add_argument("--lean",default=str(tool) if tool.is_file() else shutil.which("lean"))
@@ -403,6 +473,8 @@ def run():
                 return 4000
             if n.startswith(("RimCase","LooseRim","ColdChart","PeakChart","GridRun")):
                 return 3950
+            if n.startswith(("Bench", "Span", "Imprint", "Reaches")):
+                return 5100
             if n in GLUE:
                 return 6400
             return PROJECT["memory"](n)

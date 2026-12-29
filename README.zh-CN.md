@@ -28,7 +28,9 @@ $n>0$ 时，Lean 已给出 [$J(4n+3)$ 的精确值](problems/hexagonal-forcing/f
 
 [两阶矩重构定理](problems/hexagonal-forcing/formal/twelve/MomentLaw.lean)适用于所有正整数阶的联合最优图。一个均值对应的不同谱数只能为 1、2、4。首次出现两种是在 $k=17$，首次出现四种是在 $k=26$。另有[各重数的精确计数和二阶矩最小间隔](problems/hexagonal-forcing/notes/33-联合最优谱的重构与二阶矩最小间隔.md)。
 
-[联合最优形状的 Lean 分类](problems/hexagonal-forcing/formal/twelve/JointWings.lean)推进到十阶。九阶 364 类按两种频数表分为 234、130 类，十阶 1,428 类分为 732、696 类。见[几何证书和计数表](problems/hexagonal-forcing/notes/34-九阶与十阶的联合最优格形.md)。
+[联合最优形状的 Lean 分类](problems/hexagonal-forcing/formal/twelve/JointWings.lean)给出以下计数。九阶 364 类按两种频数表分为 234、130 类，十阶 1,428 类分为 732、696 类。见[几何证书和计数表](problems/hexagonal-forcing/notes/34-九阶与十阶的联合最优格形.md)。
+
+[十一阶与十二阶的 Lean 完整联合分类](problems/hexagonal-forcing/formal/twelve/LongResult.lean)给出十一阶 651 类且同谱。十二阶 5,592 类中，额外费用在端部的有 3,694 类，在中央的有 1,898 类。两组的最低项系数分别为 38,112、37,888。见[拼接计数与逐图索引](problems/hexagonal-forcing/notes/37-十一阶与十二阶的联合最优格形.md)。
 
 固定阶数后，联合最优图的[最低项系数即可恢复整张频数表](problems/hexagonal-forcing/formal/twelve/BottomLaw.lean)。[解码方法与极值取等条件](problems/hexagonal-forcing/notes/35-最低项重构与两个极值.md)覆盖任意正整数阶。
 

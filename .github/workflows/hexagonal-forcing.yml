@@ -69,6 +69,10 @@ jobs:
           python3 -S code/bottom_steps.py
           python3 -S code/lean_wing_caps.py
           python3 -S code/lean_joint_frames.py
+          python3 -S code/lean_long_caps.py
+          python3 -S code/lean_long_centers.py
+          python3 -S code/lean_long_frames.py
+          python3 -S code/lean_long_groups.py
           python3 -S formal/twelve/verify.py plan
           python3 code/lean_strings.py --search
           python3 code/check_strings.py
@@ -119,7 +123,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     defaults:
@@ -178,7 +182,7 @@ jobs:
           path: ${{ runner.temp }}/hex
           merge-multiple: false
 
-      - name: Verify membership and digests, compile and replay the last twelve modules
+      - name: Verify membership and digests, compile and replay the last 17 modules
         run: |
           bin="$(lean --print-prefix)/bin"
           python3 -u twelve/verify.py join --bundles "$RUNNER_TEMP/hex" \

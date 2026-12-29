@@ -8,7 +8,9 @@
 
 [频数表重构与二阶矩最小间隔](../hexagonal-forcing/notes/33-联合最优谱的重构与二阶矩最小间隔.md)给出联合最优图两阶矩判据、各阶不同谱数和均值重数。$k=26$ 时的 28 张谱分成 19 个均值组，大小为 1、2、4 的分别有 12、6、1 组。[一般公式和实例](../hexagonal-forcing/formal/twelve/MomentLaw.lean)均有 Lean 证明。
 
-[联合最优形状的 Lean 分类](../hexagonal-forcing/formal/twelve/JointWings.lean)推进到十阶。九阶 364 类按两种频数表分为 234、130 类，十阶 1,428 类分为 732、696 类。见[几何证书和计数表](../hexagonal-forcing/notes/34-九阶与十阶的联合最优格形.md)。
+[联合最优形状的 Lean 分类](../hexagonal-forcing/formal/twelve/JointWings.lean)给出以下计数。九阶 364 类按两种频数表分为 234、130 类，十阶 1,428 类分为 732、696 类。见[几何证书和计数表](../hexagonal-forcing/notes/34-九阶与十阶的联合最优格形.md)。
+
+[十一阶与十二阶的 Lean 完整联合分类](../hexagonal-forcing/formal/twelve/LongResult.lean)给出十一阶 651 类且同谱。十二阶 5,592 类中，额外费用在端部的有 3,694 类，在中央的有 1,898 类。两组的最低项系数分别为 38,112、37,888。见[拼接计数与逐图索引](../hexagonal-forcing/notes/37-十一阶与十二阶的联合最优格形.md)。
 
 固定阶数后，联合最优图的[最低项系数即可恢复整张频数表](../hexagonal-forcing/formal/twelve/BottomLaw.lean)。[解码方法与极值取等条件](../hexagonal-forcing/notes/35-最低项重构与两个极值.md)覆盖任意正整数阶。
 

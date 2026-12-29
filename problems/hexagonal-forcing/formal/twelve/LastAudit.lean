@@ -1,4 +1,4 @@
-import StepLaw
+import LongResult
 
 /-! Dependency audit for the table aggregation and its consequences. -/
 #print axioms Hex.Honey.Grow.table10
@@ -133,3 +133,21 @@ import StepLaw
 #print axioms Hex.Honey.joint_approximate
 #print axioms Hex.Honey.gap17_sharp
 #print axioms Hex.Honey.closest18
+#print axioms Hex.Honey.Grow.book000
+#print axioms Hex.Honey.Grow.book100
+#print axioms Hex.Honey.Grow.book010
+#print axioms Hex.Honey.Grow.unique_long11
+#print axioms Hex.Honey.Grow.unique_long12
+#print axioms Hex.Honey.Grow.eleven_band
+#print axioms Hex.Honey.Grow.twelve_bands
+#print axioms Hex.Honey.Grow.complete_joint11
+#print axioms Hex.Honey.Grow.complete_joint12
+#print axioms Hex.Honey.Grow.multiplicities11
+#print axioms Hex.Honey.Grow.multiplicities12
+#print axioms Hex.Honey.Grow.spectra11
+#print axioms Hex.Honey.Grow.spectra12
+#print axioms Hex.Honey.World.assembly11
+#print axioms Hex.Honey.World.assembly12
+#print axioms Hex.Honey.World.bottom12
+#print axioms Hex.Honey.jointN_eleven_twelve
+#print axioms Hex.Honey.jointN_to_twelve

@@ -28,7 +28,9 @@ For $k=4n+3+r\ge4$ and $0\le r<4$, [Lean proves the secondary minimum](problems/
 
 [Lean proves the two-moment reconstruction theorem](problems/hexagonal-forcing/formal/twelve/MomentLaw.lean) for all positive orders. Among joint minimizers, one mean can correspond to 1, 2 or 4 different distributions. The first ambiguity occurs at $k=17$ and the first four-way example at $k=26$. The [counts and sharp second-moment gap](problems/hexagonal-forcing/notes/33-联合最优谱的重构与二阶矩最小间隔.md) hold at every applicable order.
 
-[Lean classifies all joint optima through order ten](problems/hexagonal-forcing/formal/twelve/JointWings.lean). The 364 classes at order nine split into groups of 234 and 130 with different forcing distributions. At ten the counts are 732 and 696. See [geometric certificates and tables](problems/hexagonal-forcing/notes/34-九阶与十阶的联合最优格形.md).
+[Lean classifies the joint optima at orders nine and ten](problems/hexagonal-forcing/formal/twelve/JointWings.lean). The 364 classes at order nine split into groups of 234 and 130 with different forcing distributions. At ten the counts are 732 and 696. See [geometric certificates and tables](problems/hexagonal-forcing/notes/34-九阶与十阶的联合最优格形.md).
+
+[The classification through order twelve](problems/hexagonal-forcing/formal/twelve/LongResult.lean) gives 651 joint optima at eleven, all with the same distribution. At twelve, the position of the extra unit splits the 5,592 classes into 3,694 with the unit at an end and 1,898 with it in the middle. [Proof and assembly counts](problems/hexagonal-forcing/notes/37-十一阶与十二阶的联合最优格形.md) give both directions of the classification.
 
 For joint optimizers at fixed $k$, [one count suffices](problems/hexagonal-forcing/formal/twelve/BottomLaw.lean) to recover the entire forcing distribution. The [decoder](problems/hexagonal-forcing/code/bottom_counts.py) takes the number of maximum independent sets with forcing number $k$.
 
