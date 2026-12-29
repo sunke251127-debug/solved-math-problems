@@ -1862,3 +1862,16 @@ example : valid 3 1 = Set.Ici 0 ↔
     ∀ w : ℝ, 1 < w → ∀ d : Center, 4 ≤ d.p → d.p ≤ 6 → 4 ≤ d.k →
       0 < d.row w d.k → 2/3-4*w/27 ≤ d.gap w :=
   Seven.three_widths_iff
+
+example {p k s r w a b n j : ℕ} (F : PairFrame p k s r w a j)
+    (hp : 6 ≤ p) (hr : 2*a ≤ r)
+    (hl : (raisedRaw p s n r a b).reverse (raisedRaw p s n w j b)) :
+    ScoreSlice.Pays k a j (SlotDelay.charge k j) 0
+      (raisedRaw p s n r a b) (raisedRaw p s n w j b) :=
+  ReverseBound.reverse F hp hr hl
+
+example {k s r w a b n j : ℕ} (F : PairFrame 6 k s r w a j)
+    (hl : (rawSlice 6 s n r a b).reverse (rawSlice 6 s n w j b)) (he : 2*a=r+1) :
+    ScoreSlice.Pays k a j (SlotDelay.charge k j) 0
+      (rawSlice 6 s n r a b) (rawSlice 6 s n w j b) :=
+  (SixEdge.ends F n b).2 hl he

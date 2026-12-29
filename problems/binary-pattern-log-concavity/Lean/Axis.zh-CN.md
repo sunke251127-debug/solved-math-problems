@@ -2022,6 +2022,10 @@ $$
 
 当 $p=7$ 时，[保留六个系数](Patterns/AxisFlowSevenRate.lean)，权重依次为 $6,5,4,3,2,1$。相邻下标可以[节省一个位置](Patterns/AxisFlowSevenUnit.lean)，将移动步数从五步降到四步。下标间距更大时，在 $t+5d\le s+q$ 的范围内利用[连续移动带来的增量](Patterns/AxisFlowSevenRepeat.lean)加强比较。[七个多项式检查](Patterns/AxisFlowSevenChecks.lean)及其[覆盖证明](Patterns/AxisFlowSevenSigns.lean)给出全部范围内的[正向不等式](Patterns/AxisFlowSevenPay.lean)。
 
+当 $p=6$ 时，[两个支撑边界](Patterns/AxisFlowSixEdgeEnds.lean)都已处理。反向边界用到的[六步估计](Patterns/AxisFlowSixEdgeGain.lean)在前五步使用倒数第二个位置，保留了 $k=4$ 时需要的一项。
+
+对于内部反向比较，当 $p\ge5$ 时，[位置数不等式](Patterns/AxisFlowReverseBoundPlaces.lean)能消去两个比值因子。当 $p\ge6$ 时，得到的[反向估计](Patterns/AxisFlowReverseBoundPay.lean)还留有 $25/24$ 的因子。宽度六的内部正向比较仍待证明。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

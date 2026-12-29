@@ -2022,6 +2022,10 @@ For $p\ge5$, [one bounded slot](Patterns/AxisFlowDelayOrder.lean) requires a len
 
 For $p=7$, the [six retained coefficients](Patterns/AxisFlowSevenRate.lean) have weights $6,5,4,3,2,1$. At separation one the [saved position](Patterns/AxisFlowSevenUnit.lean) reduces the delay from five to four. For larger separations, [growth over successive delays](Patterns/AxisFlowSevenRepeat.lean) strengthens the comparison when $t+5d\le s+q$. The [seven polynomial checks](Patterns/AxisFlowSevenChecks.lean) and their [coverage](Patterns/AxisFlowSevenSigns.lean) prove the [forward inequality](Patterns/AxisFlowSevenPay.lean) in all ranges.
 
+At $p=6$, the two [support boundaries](Patterns/AxisFlowSixEdgeEnds.lean) are settled. On the reverse boundary the [six-step estimate](Patterns/AxisFlowSixEdgeGain.lean) uses the penultimate position for its first five steps. This retains a term needed at $k=4$.
+
+In the interior reverse comparison the [placement inequality](Patterns/AxisFlowReverseBoundPlaces.lean) absorbs both rate factors for $p\ge5$. At $p\ge6$ the resulting [reverse bound](Patterns/AxisFlowReverseBoundPay.lean) leaves a factor of $25/24$ in the budget. The interior forward comparison at width six is still open.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts
