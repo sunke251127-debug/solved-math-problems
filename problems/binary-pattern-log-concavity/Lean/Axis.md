@@ -1800,6 +1800,14 @@ $$
 
 This also holds at $t=0$ by the vanishing of the last term.
 
+Apply the reversed-window estimate three times. At $p\ge7$, $s\ge4$ and $1\le q<s$ it gives the [coefficient bound](Patterns/AxisFlowPivotSevenLength.lean)
+
+$$
+3s(q+1)(p-2)^2(2t+p+1)^2\le L(t+1)(t+2)(t+p-1)(t+p).
+$$
+
+Here $L$ is the ratio defined in the [moment estimate](#wide-moments). The [four binomial weights](Patterns/AxisFlowPivotSevenWeights.lean) divided by $(p-2)^2$ are bounded below by $1/2,7/5,7/5,21/25$. The final [polynomial comparison](Patterns/AxisFlowPivotSevenSquare.lean) subtracts five nonnegative multiples of squares after shifting $s+q$ by five.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

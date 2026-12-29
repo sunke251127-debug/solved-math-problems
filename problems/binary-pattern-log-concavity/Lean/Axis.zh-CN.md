@@ -1800,6 +1800,14 @@ $$
 
 当 $t=0$ 时，最后一项为零，结论也成立。
 
+将倒序窗口估计连用三次。当 $p\ge7$、$s\ge4$ 且 $1\le q<s$ 时，得到[系数估计](Patterns/AxisFlowPivotSevenLength.lean)
+
+$$
+3s(q+1)(p-2)^2(2t+p+1)^2\le L(t+1)(t+2)(t+p-1)(t+p).
+$$
+
+这里 $L$ 是[矩估计](#wide-moments)中定义的比值。[四个二项式权重](Patterns/AxisFlowPivotSevenWeights.lean)除以 $(p-2)^2$ 后，分别至少为 $1/2,7/5,7/5,21/25$。最后的[多项式比较](Patterns/AxisFlowPivotSevenSquare.lean)把 $s+q$ 平移五个单位，再减去五个带非负因子的平方项。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

@@ -1606,3 +1606,8 @@ example (p s q d t : ℕ) (hp : 5 ≤ p) (hs : 4 ≤ s) (hq : q+2*d ≤ s) :
 example (p s q t : ℕ) (hp : 7 ≤ p) :
     8*(s:ℝ)*(p*hitLag (p-1) (boxes p s q) t) ≤ (t:ℝ)*boxes p s (q+1) t :=
   SevenMoment.endpoint hp s q t
+
+example (p s q t : ℕ) (hp : 7 ≤ p) (hs : 4 ≤ s) (hq : 1 ≤ q) (hr : q+1 ≤ s) :
+    (s:ℝ)*(q+1)*((p:ℝ)-2)^2*(2*(t:ℝ)+p+1)^2 ≤
+      1/3*prevRate p s q t*((t:ℝ)+1)*(t+2)*(t+p-1)*(t+p) :=
+  SevenMoment.rate hp hs hq hr t
