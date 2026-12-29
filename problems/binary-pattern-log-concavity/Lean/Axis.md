@@ -1365,6 +1365,12 @@ $$QK^2 x\le AK(m+1)H(t)+BQ.$$
 
 With both tests, $G\ge-(Az+B/4)$ for all nonnegative weights with positive central count. These are sufficient conditions on the first column alone.
 
+**The reverse test.** For $p\ge5$, $s\ge16$, [reflection of the cubic correction](Patterns/AxisFlowTransportPileReflect.lean) gives a lower bound that includes $t=0$. Its total mass is $p^2(p^2-1)/12$. Each reflected pair is bounded below by twice its central value, with negative indices extended by zero. Writing $u=D_{s,q}(t-1)/D_{s,q}(t)$, the [two-step estimate](Patterns/AxisFlowTransportRateFloor.lean) now yields
+
+$$H(t)\ge p^2\left(u+\frac{15}{8}(1-u)^2\right)\ge\frac{13}{15}p^2.$$
+
+Consequently the [reverse test](Patterns/AxisFlowTransportReverseAll.lean) holds whenever $Ap^2\ge200$ or both $A\ge1$ and $B\ge2000$. In the second case $B Q\ge1000(q+2)^2$ absorbs the linear term by completing a square. For $k\ge16$ this leaves just the forward test under the same edge condition.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

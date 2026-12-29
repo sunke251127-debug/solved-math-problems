@@ -1365,6 +1365,12 @@ $$QK^2 x\le AK(m+1)H(t)+BQ.$$
 
 两个判据都成立时，所有非负权重下，只要中间计数为正，就有 $G\ge-(Az+B/4)$。这两个充分条件都只涉及第一列。
 
+**反向判据。** 对 $p\ge5$、$s\ge16$，[反射三次修正项](Patterns/AxisFlowTransportPileReflect.lean)可得到包含 $t=0$ 的下界。修正项的总质量为 $p^2(p^2-1)/12$。把负下标处的值延拓为零后，每对对称位置之和至少为中心值的两倍。记 $u=D_{s,q}(t-1)/D_{s,q}(t)$，[两步估计](Patterns/AxisFlowTransportRateFloor.lean)给出
+
+$$H(t)\ge p^2\left(u+\frac{15}{8}(1-u)^2\right)\ge\frac{13}{15}p^2.$$
+
+因此，当 $Ap^2\ge200$ 或同时有 $A\ge1$、$B\ge2000$ 时，[反向判据](Patterns/AxisFlowTransportReverseAll.lean)成立。后一种情形用 $B Q\ge1000(q+2)^2$ 配方控制一次项。对 $k\ge16$，在同一边缘条件下只剩正向判据。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

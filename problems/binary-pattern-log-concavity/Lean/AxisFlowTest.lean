@@ -1115,3 +1115,15 @@ example {A B : ℝ} (hp : 5 ≤ c.p) (hk : 11 ≤ c.k) (ha : 0 ≤ A) (hb : 0 �
     (hr : ReverseCertificate c.p c.k (orderAt c) A B)
     (hz : 0 ≤ z) (hi : 0 < c.row z c.k) : -(A*z+B/4) ≤ c.gap z :=
   (off_of_certificates hp hk ha hb he hf hr).gap ha hb hz hi
+
+example {p s : ℕ} (hp : 5 ≤ p) (hs : 16 ≤ s) (q t : ℕ) :
+    13/15*(p:ℝ)^2 ≤ prevRate p s q t := prev_rate_floor hp hs q t
+
+example {p s : ℕ} (hp : 5 ≤ p) (hs : 16 ≤ s) (k : ℕ) :
+    ReverseCertificate p k s 1 2000 :=
+  reverse_certificate hp hs (by norm_num) (by norm_num) (Or.inr ⟨le_rfl,le_rfl⟩) k
+
+example {A : ℝ} (hp : 5 ≤ c.p) (hk : 16 ≤ c.k) (ha : 0 ≤ A)
+    (he : EdgeRate c.p A) (hu : 200 ≤ A*(c.p:ℝ)^2)
+    (hf : ForwardCertificate c.p c.k (orderAt c) A 0) : OffHits c A 0 :=
+  off_of_forward hp hk ha le_rfl he (Or.inl hu) hf
