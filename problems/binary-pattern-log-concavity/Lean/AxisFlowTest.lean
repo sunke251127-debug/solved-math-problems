@@ -544,3 +544,17 @@ example {P K : ℕ} (hp : 55 ≤ P) (hk : 1000000000000000000 ≤ K) :
 
 example : AtMostTwo (valid 55 1000000000000000000) :=
   large_cutoff (by decide) le_rfl
+
+example {p : ℕ} {x z : ℝ} (hp : 0 < p) (hu : p ≤ 54)
+    (hx : 0 < x) (ht : x < 1) (hz : 0 < z) :
+    2/13 ≤ Patterns.Density.profile p x z :=
+  compact_density hp hu hx ht hz
+
+example {P K : ℕ} {z : ℝ} (h : remoteRegion P K z) : (K:ℝ) < Real.exp 129 :=
+  remote_cutoff h
+
+example {P K : ℕ} (hp : 1 ≤ P) (hk : 1000000000000000000 ≤ K) (hu : P ≤ 17)
+    (hn : ¬AtMostTwo (valid P K)) :
+    ∃ c : Center, c.fits P K ∧ c.p ≤ 54 ∧ ∃ z, 1 < z ∧
+      0 < firstCoeff P (firstOddAtLeast K) z ∧ compactEntry P K c z :=
+  compact_entry_needed hp hk (.inl hu) hn

@@ -861,6 +861,18 @@ $$
 $$
 取相应一侧的容差 $E$，有 $p/\sigma\le E/40000$。因此 $|\pi A/M-a|\le E$ 对九个坐标同时成立，与[反例条件](#slope-tolerance)矛盾。
 
+<a name="remote-weights"></a>
+
+## 大截断下的反例条件
+
+证明稿 [`Patterns.Weighted.AxisFlow.small_parameter_alternatives`](Patterns/AxisFlowRemoteObstacle.lean) 假设 $P\ge1$，$K\ge10^{18}$ 且双区间性质失效。则存在交点 $z>1$，其实际长度参数满足 $P\le p\le54$。记 $G$ 为有限行间隙，$j$ 为不小于 $K$ 的最小奇数，取 $t=z/P^2$。两种情形的定义见 [`AxisFlowRemoteContact.lean`](Patterns/AxisFlowRemoteContact.lean)。
+
+* **进入。** $z<1530650$，$G>1-2/10^{12}$，$\mathrm{fall}(G,z)<10^{-12}$。
+* **退出。** $18\le P$，$j<\exp(129)$，$10^{32}<t$，$(j+1)^2\le129^2t$，$1600t<j^2$，$G<137/1000$，$\mathrm{fall}(G,z)>1/4$。
+
+退出时用[试探模式](Patterns/AxisFlowRemoteTrial.lean)的参数 $330$ 和份额 $19/20$。[密度下界](Patterns/AxisFlowCompactFloor.lean) $H\ge2/13$ 在实际鞍点处给出 $H-G>1/60$。[指标估计](Patterns/AxisFlowRemoteRange.lean)限制的是截断值。当 $P\le17$ 或 $K\ge\exp(129)$ 时只剩进入情形。实际得分仍可超过指标上界。以上必要条件待核。
+
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

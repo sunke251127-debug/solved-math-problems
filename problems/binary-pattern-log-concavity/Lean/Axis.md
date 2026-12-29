@@ -861,6 +861,18 @@ $$
 $$
 With the relevant tolerance $E$, the frequency satisfies $p/\sigma\le E/40000$. Thus $|\pi A/M-a|\le E$ on all nine coordinates, contradicting the [obstruction](#slope-tolerance).
 
+<a name="remote-weights"></a>
+
+## Where a counterexample with a large cutoff would have to occur
+
+The draft of [`Patterns.Weighted.AxisFlow.small_parameter_alternatives`](Patterns/AxisFlowRemoteObstacle.lean) takes $P\ge1$, $K\ge10^{18}$ and a failure of the two-interval property. It gives a crossing at $z>1$ with actual length parameter $P\le p\le54$. Write $G$ for the finite-row gap, $j$ for the least odd integer at least $K$ and $t=z/P^2$. The two cases are defined in [`AxisFlowRemoteContact.lean`](Patterns/AxisFlowRemoteContact.lean).
+
+* **Entry.** $z<1530650$, $G>1-2/10^{12}$, $\mathrm{fall}(G,z)<10^{-12}$.
+* **Exit.** $18\le P$, $j<\exp(129)$, $10^{32}<t$, $(j+1)^2\le129^2t$, $1600t<j^2$, $G<137/1000$, $\mathrm{fall}(G,z)>1/4$.
+
+At an exit the [trial pattern](Patterns/AxisFlowRemoteTrial.lean) has parameter $330$ and share $19/20$. The [density lower bound](Patterns/AxisFlowCompactFloor.lean) $H\ge2/13$ at the actual saddle then forces $H-G>1/60$. The [index estimate](Patterns/AxisFlowRemoteRange.lean) restricts the cutoff, leaving only entry when $P\le17$ or $K\ge\exp(129)$. The actual score can still exceed the index bound. These necessary conditions are pending verification.
+
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts
