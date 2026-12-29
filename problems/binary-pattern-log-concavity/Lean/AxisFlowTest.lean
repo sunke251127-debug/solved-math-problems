@@ -629,3 +629,16 @@ example {x : ℝ} (hx : 0 < x) (hu : x < 1) :
       Patterns.Density.slope 54 x (Patterns.Density.share 54 x 1187800)^2 -
         Patterns.Density.spread 54 x (Patterns.Density.share 54 x 1187800) :=
   compact_margin (by decide) (by decide) hx hu (by norm_num) le_rfl
+
+example (hz : 0 < z) (h : AxisBand.Supported c z) :
+    ∃! x, SaddleAt c z x := full_radius hz h
+
+example {x : ℝ} (h : SaddleAt c z x) (hz : 0 < z) (hw : c.p ≤ 54)
+    (hn : c.n < 163*c.k) (ht : z ≤ 1187800) :
+    1+3/5000000 < Patterns.Density.profile c.p x z :=
+  h.profile_excess hz hw hn ht
+
+example {K : ℕ} (hk : 1000000000000000000 ≤ K)
+    (hn : ¬AtMostTwo (valid 1 K)) :
+    ∃ c : Center, c.fits 1 K ∧ ∃ z x, boundedEntry 1 K c z ∧ CompactScan c z x :=
+  scan_needed le_rfl hk (.inl (by decide)) hn

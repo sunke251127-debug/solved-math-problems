@@ -939,6 +939,24 @@ $$
 3. 将每个带符号多项式拆成两个自然数系数多项式，再[逐项比较](Patterns/AxisFlowPackProof.lean)。在 $1$ 处的值控制每一位，在 $2^{w+1}$ 处的值控制次数。每一位的额外标志位记录差值的符号。
 
 
+<a name="single-test"></a>
+
+## 三个有限计数共用一个积分
+
+正权重下，若相邻三行都有支撑，[积分半径](Patterns/AxisFlowFullRadius.lean)在每个宽度 $p\ge1$ 下都存在且唯一，满足 $r\mu=N+1$。其中 $r$ 是槽数，$N$ 是可用长度。速度的左端极限为 $3/2$（当 $p=1$）或 $2$（其余宽度）。
+
+记相邻三行计数为 $L,M,R$。设 $k\ge10^{18}$、$G\le b\le1$、$0\le b$。则对任意尺度 $a>0$，[检验积分](Patterns/AxisFlowTestWave.lean)的实部为
+$$
+ x^n\big((2r-b-10^{-12})M-r(aL+R/a)\big)<0.
+$$
+用[算术平均估计](Patterns/AxisFlowAverageScore.lean)的损失至多为 $1/r$。在鞍点处，用正根确定尺度。
+
+* 对满足 $1\le p\le54$、$1<z<1187800$、$n<163k$ 的[低权重进入点](Patterns/AxisFlowCompactScan.lean)，可取 $b=1$。此时 $x\le163/164$ 且 $\mu^2/V>1+3/5000000$。
+* 在[高权重退出点](Patterns/AxisFlowScanAlternatives.lean)处取 $b=\max(D,0)$。此时 $\mu^2/V>b+1/60$。
+
+设 $K\ge10^{18}$。若 $P\le17$ 或 $K\ge\exp(129)$，反例必须有低权重进入点。这些都是必要条件，尚需排除负积分并核验 Lean 稿。
+
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

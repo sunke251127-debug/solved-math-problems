@@ -939,6 +939,24 @@ Here $K$ is a coefficient. Put $L=W^2+tK$ and $M=A+tF$. The [share identity](Pat
 3. For each signed polynomial, [compare](Patterns/AxisFlowPackProof.lean) two natural polynomials. Evaluation at $1$ bounds every digit. Evaluation at $2^{w+1}$ bounds the degree. One guard bit per digit records the sign of each difference.
 
 
+<a name="single-test"></a>
+
+## One integral for the three finite counts
+
+For positive weight and three supported rows, [the radius](Patterns/AxisFlowFullRadius.lean) exists and is unique for every $p\ge1$ and satisfies $r\mu=N+1$. Here $r$ counts the slots and $N$ is the usable length. The speed starts at $3/2$ for $p=1$ and at $2$ otherwise.
+
+Write the adjacent counts as $L,M,R$. Suppose $k\ge10^{18}$, $G\le b\le1$, $0\le b$. For any scale $a>0$ the [test integral](Patterns/AxisFlowTestWave.lean) has real part
+$$
+ x^n\big((2r-b-10^{-12})M-r(aL+R/a)\big)<0.
+$$
+The [arithmetic mean estimate](Patterns/AxisFlowAverageScore.lean) costs at most $1/r$. At the saddle choose the scale from the positive root.
+
+* For a [compact entry](Patterns/AxisFlowCompactScan.lean) with $1\le p\le54$, $1<z<1187800$, $n<163k$ we can take $b=1$. At this radius $x\le163/164$ and $\mu^2/V>1+3/5000000$.
+* For a [remote exit](Patterns/AxisFlowScanAlternatives.lean) take $b=\max(D,0)$. Here $\mu^2/V>b+1/60$.
+
+Fix $K\ge10^{18}$. If $P\le17$ or $K\ge\exp(129)$, every counterexample requires the compact case. These are necessary conditions. Ruling out negative integrals and checking the Lean draft are still pending.
+
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

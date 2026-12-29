@@ -269,6 +269,8 @@ Lean 稿用 [`Patterns.Weighted.FixedRate.limit`](Lean/Patterns/FixedRateScore.l
 
 **[小宽度下的方差上界](Lean/Axis.zh-CN.md#packed)。** 对 $1\le p\le54$、$0<x<1$、$0<z\le1187800$，[证明稿](Lean/Patterns/AxisFlowCompactMargin.lean)给出 $\mu^2-V\ge(1+e)(1+g)/2048$。宽度 1 单独计算，另 53 个宽度由 119 段整数证书覆盖。编译和公理审计待核，有限串的误差仍需另证。
 
+**[三个计数共用一个积分](Lean/Axis.zh-CN.md#single-test)。** 对正权重、宽度 $p\ge1$ 和相邻三行均有支撑的情形，[半径唯一](Lean/Patterns/AxisFlowFullRadius.lean)。当 $K\ge10^{18}$ 时，反例将要求某个三行积分为负。若 $P\le17$ 或 $K\ge\exp(129)$，积分必须来自 $1<z<1187800$，且该点的密度比大于 $1+3/5000000$。[证明稿](Lean/Patterns/AxisFlowScanAlternatives.lean)待核。
+
 **[固定双格数的逐项比较](Lean/Axis.zh-CN.md#pieces)。** 对任意 $p\ge1$，$s+1$ 个自由部件和 $q$ 个有界部件的相邻余量计数比介于 $1+s/(t+1)$ 和 $1+(s+q)/(t+1)$。当 $q\le s+2$ 且满足链接中的两组条件之一，按双格数分组后的相邻项乘积至多是对应中心项乘积的 $64$ 倍。尚须合并需要移动双格的项。
 
 **[从右邻移走一个双格](Lean/Axis.zh-CN.md#to-left)。** 对 $p\ge55$ 和导读所列两组余量及普通格条件，移到左边的逐项代价至多为 $25$。两边都没有普通格时，若 $p\ge32$、$15(t+p)\le4p(s+2)$、$k\le2(i+1)$，移除一个双格后补回非负权重，逐项代价至多为 $9z/(5(kp)^2)$（$k\ge1$）。
