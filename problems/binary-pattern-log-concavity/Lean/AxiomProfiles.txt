@@ -10788,3 +10788,10 @@ standard Patterns.Weighted.AxisFlow.Fibre.pay_defect
 standard Patterns.Weighted.AxisFlow.Fibre.marked_square
 standard Patterns.Weighted.AxisFlow.Fibre.even_bound
 standard Patterns.Weighted.AxisFlow.Fibre.fixed_error
+standard Patterns.Weighted.AxisFlow.Fibre.score_gain
+standard Patterns.Weighted.AxisFlow.Fibre.gain
+standard Patterns.Weighted.AxisFlow.Fibre.literal
+standard Patterns.Weighted.AxisFlow.Fibre.room
+standard Patterns.Weighted.AxisFlow.Fibre.literal_gain
+standard Patterns.Weighted.AxisFlow.second_two
+standard Patterns.Weighted.AxisFlow.second_three_up_iff

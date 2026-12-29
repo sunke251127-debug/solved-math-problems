@@ -1409,3 +1409,16 @@ example {Z : ℝ} (m : Model Z) {e : Bool} {k r s n : ℕ}
     -m.z*Fibre.fixed m n r s^2 ≤ 3*((k:ℝ)+1)*
       (Fibre.fixed m n r s^2-Fibre.fixed m n (r-1) s*Fibre.fixed m n (r+1) s) :=
   Fibre.fixed_error hz he hk hr hl hs hn
+
+example (hp : c.p=2) (hk : 4 ≤ c.k) (hz : 1 ≤ z) (hi : 0 < c.row z c.k) :
+    (2-z)/3 < c.gap z :=
+  Fibre.literal_gain hp hk hz hi
+
+example (hp : c.p=2) (hz : 0 ≤ z) (hi : 0 < c.row z c.k) :
+    reference 2 1 z < c.gap z :=
+  second_two hp hz hi
+
+example (hz : 0 ≤ z) : z ∈ valid 2 1 ↔
+    ∀ c : Center, 3 ≤ c.p → c.p ≤ 40 → 4 ≤ c.k → (26 ≤ c.p → c.k ≤ 15) →
+      0 < c.row z c.k → reference 2 1 z ≤ c.gap z :=
+  second_three_up_iff hz

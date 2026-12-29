@@ -1634,7 +1634,7 @@ For $k\ge2$ the intercept exceeds $2/3$. With $B=0$ and $A\le4/(3P^2)$ this impl
 
 The [original three tests](Patterns/AxisFlowPivotCertificates.lean) imply the scaled pair inequalities. At the two support boundaries the middle count vanishes. In the interior, scaling preserves the ratio of lower counts and increases the previous count. For $K=1$, the comparison is strict at every finite supported center with $p\ge24$ and $(p-1)^2\ge384P^2$. If $k\ge16$, it suffices that $p\ge15$ and $(p-1)^2\ge150P^2$.
 
-For $P=2$, [the remaining comparison](Patterns/AxisFlowPivotSecond.lean) has $2\le p\le40$ and $k\ge4$, with $k\le15$ when $p\ge26$. These tests still range over all supported lengths.
+For $P=2$, [the first reduction](Patterns/AxisFlowPivotSecond.lean) has $2\le p\le40$ and $k\ge4$, with $k\le15$ when $p\ge26$. These tests still range over all supported lengths.
 
 <a name="width-two-newton"></a>
 ## A Newton inequality at actual width two
@@ -1661,6 +1661,14 @@ Write $h=n-(2i+1)-s$ and $D=s+h$. The two [binomial ratios](Patterns/AxisFlowFib
 $$
 3(k+1)(B_{r-1,s}B_{r+1,s}-B_{r,s}^2)\le zB_{r,s}^2.
 $$
+
+Return to the actual score and write $G$ for the normalized gap. When $k\ge4$ and $z\ge1$, a positive upper neighbor guarantees $n\ge r+s+1$. With $s\le k+1$, the Newton factor and the relative error imply
+
+$$
+G\ge\frac{k+1}{s+1}-\frac{s}{s+1}\frac z3>\frac{2-z}{3}.
+$$
+
+A zero upper neighbor gives $G=k+1$. The [four orientations](Patterns/AxisFlowFibreWords.lean) therefore satisfy this comparison. Together with the unit interval and the first three scores, this [excludes actual width two](Patterns/AxisFlowFibreSecond.lean) for every $z\ge0$ at $(P,K)=(2,1)$. The remaining widths are $3\le p\le40$ with $k\ge4$, restricted to $k\le15$ for $p\ge26$.
 
 <a name="pieces"></a>
 

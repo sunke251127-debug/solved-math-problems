@@ -10797,3 +10797,10 @@ import Patterns
 #print axioms Patterns.Weighted.AxisFlow.Fibre.marked_square
 #print axioms Patterns.Weighted.AxisFlow.Fibre.even_bound
 #print axioms Patterns.Weighted.AxisFlow.Fibre.fixed_error
+#print axioms Patterns.Weighted.AxisFlow.Fibre.score_gain
+#print axioms Patterns.Weighted.AxisFlow.Fibre.gain
+#print axioms Patterns.Weighted.AxisFlow.Fibre.literal
+#print axioms Patterns.Weighted.AxisFlow.Fibre.room
+#print axioms Patterns.Weighted.AxisFlow.Fibre.literal_gain
+#print axioms Patterns.Weighted.AxisFlow.second_two
+#print axioms Patterns.Weighted.AxisFlow.second_three_up_iff

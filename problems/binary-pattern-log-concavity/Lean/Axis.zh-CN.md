@@ -1634,7 +1634,7 @@ $$
 
 [原来的三个判据](Patterns/AxisFlowPivotCertificates.lean)足以推出缩放后的配对不等式。在两个支持边界上，中间项为零。在内部，缩放保留低一分的两项之比，并增大前一命中次数的系数。对 $K=1$，所有满足 $p\ge24$ 且 $(p-1)^2\ge384P^2$ 的有限正中心都严格超过参考值。若 $k\ge16$，只需 $p\ge15$ 且 $(p-1)^2\ge150P^2$。
 
-取 $P=2$ 时，[剩余比较](Patterns/AxisFlowPivotSecond.lean)只涉及 $2\le p\le40$ 且 $k\ge4$ 的中心，若 $p\ge26$ 则另有 $k\le15$。这里仍需考察所有满足正性条件的长度。
+取 $P=2$ 时，[第一步归约](Patterns/AxisFlowPivotSecond.lean)只涉及 $2\le p\le40$ 且 $k\ge4$ 的中心，若 $p\ge26$ 则另有 $k\le15$。这里仍需考察所有满足正性条件的长度。
 
 <a name="width-two-newton"></a>
 ## 实际宽度二的牛顿不等式
@@ -1661,6 +1661,14 @@ $$
 $$
 3(k+1)(B_{r-1,s}B_{r+1,s}-B_{r,s}^2)\le zB_{r,s}^2.
 $$
+
+回到实际得分，用 $G$ 表示归一化间隙。在 $k\ge4$ 且 $z\ge1$ 时，右邻行计数为正保证 $n\ge r+s+1$。利用 $s\le k+1$，结合牛顿因子和相对误差得
+
+$$
+G\ge\frac{k+1}{s+1}-\frac{s}{s+1}\frac z3>\frac{2-z}{3}.
+$$
+
+右邻行计数为零时，$G=k+1$，所以[四种方向](Patterns/AxisFlowFibreWords.lean)都满足此比较。结合单位区间和前三个得分的结论，对 $(P,K)=(2,1)$ 在所有 $z\ge0$ 上都能[排除实际宽度二](Patterns/AxisFlowFibreSecond.lean)。余下范围为 $3\le p\le40$、$k\ge4$，且 $p\ge26$ 时可限于 $k\le15$。
 
 <a name="pieces"></a>
 
