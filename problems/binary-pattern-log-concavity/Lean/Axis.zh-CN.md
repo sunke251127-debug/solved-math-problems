@@ -1071,6 +1071,14 @@ $$
 
 第一式给出 $|A^{r-1}|\le e^{-u^2/3}$。从 $10$ 到 $\pi\sigma$ 的[尾积分](Patterns/AxisFlowBroadBudget.lean)绝对值至多为 $H/10^9$。因此紧区间反例要求 $[0,10]$ 上的积分小于 $H/10^9$。验证待核。
 
+记 $M$ 为分离最后的相位后的振幅，$E=A^{r-1}M-e^{-u^2/2}$，$W=e^{-u^2/3}$。在 $0\le u\le10$ 上，[幂差的二阶估计](Patterns/AxisFlowBroadTaylor.lean)和[边界估计](Patterns/AxisFlowBroadAmplitude.lean)给出[两条误差界](Patterns/AxisFlowBroadEnvelope.lean)
+
+$$
+|E|\le(8+3u^2)dW,\qquad |\Re E|\le(40+31u^2+5u^4)d^2 W.
+$$
+
+验证待核。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

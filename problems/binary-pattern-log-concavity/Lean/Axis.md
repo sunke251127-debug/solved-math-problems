@@ -1071,6 +1071,14 @@ $$
 
 The first estimate gives $|A^{r-1}|\le e^{-u^2/3}$. The absolute value of the [tail integral](Patterns/AxisFlowBroadBudget.lean) from $10$ to $\pi\sigma$ is at most $H/10^9$. A compact counterexample would force the integral on $[0,10]$ below $H/10^9$. Verification pending.
 
+Write $M$ for the amplitude with the last rotation removed, $E=A^{r-1}M-e^{-u^2/2}$ and $W=e^{-u^2/3}$. On $0\le u\le10$ the [second order power estimate](Patterns/AxisFlowBroadTaylor.lean) and the [boundary estimate](Patterns/AxisFlowBroadAmplitude.lean) give the [two bounds](Patterns/AxisFlowBroadEnvelope.lean)
+
+$$
+|E|\le(8+3u^2)dW,\qquad |\Re E|\le(40+31u^2+5u^4)d^2 W.
+$$
+
+Verification pending.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

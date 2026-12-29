@@ -729,3 +729,11 @@ example {m : ℕ} {x : ℝ} (h : CompactBand c z x m) :
 example {x : ℝ} (h : CompactScan c z x) :
     (∫ u in (0:ℝ)..10, pulseRead c z x (1+1/10^12) u) < Density.profile c.p x z/10^9 :=
   h.center_budget
+
+example {m : ℕ} {x b u : ℝ} {A B : ℂ} (h : BroadWindow c z x b m)
+    (hu : 0 ≤ u) (hl : u ≤ 10)
+    (hq : PhasePair c.p x (Density.share c.p x z) (u/waveSD c z x) A B) :
+    let d := (m:ℝ)*(u/waveSD c z x)
+    let E := broadEnvelope c z x (u/waveSD c z x) A B-(bellModel u:ℂ)
+    |E.re| ≤ (40+31*u^2+5*u^4)*d^2*bellWeight u :=
+  (h.envelope hu (h.central_angle hu hl) hq).2
