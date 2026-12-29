@@ -1997,13 +1997,13 @@ $$
 
 ### 最低得分为一时的宽度三估计
 
-取 $P=3,K=1$，目前得到的[三个宽度的判据](Patterns/AxisFlowSevenThree.lean)表明，$E(3,1)=[0,\infty)$ 当且仅当以下范围的每个正支撑中心都满足
+取 $P=3,K=1$，目前得到的[两个宽度的判据](Patterns/AxisFlowSixSpreadGap.lean)表明，$E(3,1)=[0,\infty)$ 当且仅当以下范围的每个正支撑中心都满足
 
 $$
-G\ge 2/3-4z/27\qquad(4\le p\le6,\ k\ge4,\ z>1).
+G\ge 2/3-4z/27\qquad(4\le p\le5,\ k\ge4,\ z>1).
 $$
 
-长度和得分都没有上界。Lean 证明还需覆盖这三个宽度。
+长度和得分都没有上界。Lean 证明还需覆盖这两个宽度。
 
 在实际宽度 $p=3$ 时，计入偶数行的[两个额外位置](Patterns/AxisFlowTrioFirst.lean)后，三个连续项的重数为 $1,2,3$。由[平方估计](Patterns/AxisFlowTrioSquares.lean)得到
 
@@ -2024,7 +2024,11 @@ $$
 
 当 $p=6$ 时，[两个支撑边界](Patterns/AxisFlowSixEdgeEnds.lean)都已处理。反向边界用到的[六步估计](Patterns/AxisFlowSixEdgeGain.lean)在前五步使用倒数第二个位置，保留了 $k=4$ 时需要的一项。
 
-对于内部反向比较，当 $p\ge5$ 时，[位置数不等式](Patterns/AxisFlowReverseBoundPlaces.lean)能消去两个比值因子。当 $p\ge6$ 时，得到的[反向估计](Patterns/AxisFlowReverseBoundPay.lean)还留有 $25/24$ 的因子。宽度六的内部正向比较仍待证明。
+对于内部反向比较，当 $p\ge5$ 时，[位置数不等式](Patterns/AxisFlowReverseBoundPlaces.lean)能消去两个比值因子。当 $p\ge6$ 时，得到的[反向估计](Patterns/AxisFlowReverseBoundPay.lean)还留有 $25/24$ 的因子。
+
+在 $p=6$ 的[正向比较](Patterns/AxisFlowSixSpreadForward.lean)中，保留[五个系数](Patterns/AxisFlowSixWindowChain.lean)，权重依次为 $5,4,3,2,1$。当 $t<3q$ 时，由[整数范围覆盖](Patterns/AxisFlowPackSixCover.lean)选取两个估计中的一个。当 $t\ge3q$ 时，[长区间不等式](Patterns/AxisFlowPackSixLong.lean)允许直接使用反向比值。
+
+对一对命中次数 $i,j$，剩下的修正项是 $(i-j)^2-(i+j)$ 的倍数。[平均位置](Patterns/AxisFlowSixSpreadMean.lean)只依赖于总数 $i+j$，所以总数给定后，每对下标的乘数相同。超对数凹性保证加权和非正。由此得到[从宽度六开始的严格界](Patterns/AxisFlowSixSpreadGap.lean)，从[原判据](Patterns/AxisFlowSevenThree.lean)中排除了 $p=6$。
 
 <a name="pieces"></a>
 

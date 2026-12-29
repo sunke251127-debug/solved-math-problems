@@ -1997,13 +1997,13 @@ $$
 
 ### The width-three estimate at minimum score one
 
-The [three-width criterion](Patterns/AxisFlowSevenThree.lean) is the current reduction for $P=3,K=1$. It gives $E(3,1)=[0,\infty)$ if and only if every supported center satisfies
+The [two-width criterion](Patterns/AxisFlowSixSpreadGap.lean) is the current reduction for $P=3,K=1$. It gives $E(3,1)=[0,\infty)$ if and only if every supported center satisfies
 
 $$
-G\ge 2/3-4z/27\qquad(4\le p\le6,\ k\ge4,\ z>1).
+G\ge 2/3-4z/27\qquad(4\le p\le5,\ k\ge4,\ z>1).
 $$
 
-Length and score have no upper bound. These three widths remain open in Lean.
+Length and score have no upper bound. These two widths remain open in Lean.
 
 At actual width $p=3$, the [two extra positions](Patterns/AxisFlowTrioFirst.lean) in an even row give multiplicities $1,2,3$ for three consecutive terms. Their [square estimate](Patterns/AxisFlowTrioSquares.lean) leads to
 
@@ -2024,7 +2024,11 @@ For $p=7$, the [six retained coefficients](Patterns/AxisFlowSevenRate.lean) have
 
 At $p=6$, the two [support boundaries](Patterns/AxisFlowSixEdgeEnds.lean) are settled. On the reverse boundary the [six-step estimate](Patterns/AxisFlowSixEdgeGain.lean) uses the penultimate position for its first five steps. This retains a term needed at $k=4$.
 
-In the interior reverse comparison the [placement inequality](Patterns/AxisFlowReverseBoundPlaces.lean) absorbs both rate factors for $p\ge5$. At $p\ge6$ the resulting [reverse bound](Patterns/AxisFlowReverseBoundPay.lean) leaves a factor of $25/24$ in the budget. The interior forward comparison at width six is still open.
+In the interior reverse comparison the [placement inequality](Patterns/AxisFlowReverseBoundPlaces.lean) absorbs both rate factors for $p\ge5$. At $p\ge6$ the resulting [reverse bound](Patterns/AxisFlowReverseBoundPay.lean) leaves a factor of $25/24$ in the budget.
+
+The [forward comparison](Patterns/AxisFlowSixSpreadForward.lean) for $p=6$ retains [five coefficients](Patterns/AxisFlowSixWindowChain.lean) with weights $5,4,3,2,1$. For $t<3q$ the [integer cover](Patterns/AxisFlowPackSixCover.lean) selects one of two bounds. For $t\ge3q$ the [long-range inequality](Patterns/AxisFlowPackSixLong.lean) permits the reverse ratio.
+
+For a pair of hit counts $i,j$, the remaining correction is a multiple of $(i-j)^2-(i+j)$. The [mean position](Patterns/AxisFlowSixSpreadMean.lean) fixes this multiplier for each total $i+j$. Ultra log-concavity makes the weighted sum nonpositive. This proves the [strict bound from width six onward](Patterns/AxisFlowSixSpreadGap.lean) and removes $p=6$ from the [previous criterion](Patterns/AxisFlowSevenThree.lean).
 
 <a name="pieces"></a>
 

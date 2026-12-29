@@ -1875,3 +1875,16 @@ example {k s r w a b n j : ℕ} (F : PairFrame 6 k s r w a j)
     ScoreSlice.Pays k a j (SlotDelay.charge k j) 0
       (rawSlice 6 s n r a b) (rawSlice 6 s n w j b) :=
   (SixEdge.ends F n b).2 hl he
+
+example (hp : c.p = 6) (hk : 4 ≤ c.k) (hz : 0 ≤ z) (hi : 0 < c.row z c.k) :
+    ((c.k:ℝ)+1)/((orderAt c:ℝ)+1)-4*z/27 ≤ c.gap z :=
+  SixSpread.gap hp hk hz hi
+
+example (hp : 6 ≤ c.p) (hk : 4 ≤ c.k) (hz : 0 ≤ z) (hi : 0 < c.row z c.k) :
+    2/3-4*z/27 < c.gap z :=
+  SixSpread.six_strict hp hk hz hi
+
+example : valid 3 1 = Set.Ici 0 ↔
+    ∀ z : ℝ, 1 < z → ∀ c : Center, 4 ≤ c.p → c.p ≤ 5 → 4 ≤ c.k →
+      0 < c.row z c.k → 2/3-4*z/27 ≤ c.gap z :=
+  SixSpread.two_widths_iff
