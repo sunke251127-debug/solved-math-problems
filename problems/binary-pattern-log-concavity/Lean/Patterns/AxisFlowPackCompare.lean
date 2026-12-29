@@ -42,6 +42,7 @@ theorem compare_digits (hf : ∀ j < n, f j < 2^w) (hg : ∀ j < n, g j < 2^w)
     omega
   rw [check,beq_iff_eq,biased hg] at ht
   have hh := above_guard (f:=fun j => f j+2^w-g j) he ht hi
+  change 2^w ≤ f i+2^w-g i at hh
   have := hg i hi
   omega
 
