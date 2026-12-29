@@ -39,6 +39,8 @@ $$
 
 **[全参数双区间定理](two-run/critical-function/25-axis.md)**　对任意正整数 $P,K$，四方向全部合法整数参数和串长下，$\Gamma_{P,K}(z)=D_K(z/P^2)$ 的成立集至多由两个闭区间组成，计入孤立点和射线。两段可达。证明把较小起点的约束写成一个闭初段与实际 $p\ge55$ 子族成立集的交。最后的 $p=4$ 短串分别用[双格数递推](two-run/critical-function/25-edge.md)和[半圆积分](two-run/critical-function/25-four.md)处理。无穷次最优值切换恰在有限长串根 $W$ 属于成立集且没有有限中心在该处严格下穿时发生。全参数结论仍依赖解析证明和区间证书。见[Lean 已验证的范围](Lean/Axis.zh-CN.md)。
 
+**[大截断覆盖所有正整数起点](Lean/Axis.zh-CN.md#uniform-cutoff)。** [Lean 证明稿](Lean/Patterns/AxisFlowHighCutoff.lean)在 $P\ge1$、$K\ge10^{18}$ 时直接给出原题的双区间上界。全称命题还需处理 $1\le K<10^{18}$，实际得分、模式宽度和串长仍无上限。编译、示例和公理审计待核。
+
 **从原始计数到双区间归约。** [`Patterns.Weighted.Axis.valid_iff`](Lean/Patterns/AxisWords.lean)与[`Patterns.Weighted.Axis.valid_closed`](Lean/Patterns/AxisClosed.lean)证明逐一比较有限中心的等价性和成立集的闭性。[`Patterns.Weighted.Axis.endpoint`](Lean/Patterns/AxisFailure.lean)证明当首个保留奇数列 $j>P$ 时，所有超过长串根的权重均失效。对剩余 $2\le P\le24$，[`Patterns.Weighted.Axis.Contacts.factor`](Lean/Patterns/AxisRecovery.lean)和[`Patterns.Weighted.Axis.Contacts.two_intervals`](Lean/Patterns/AxisRecovery.lean)在[三组明确的外部输入](Lean/Axis.zh-CN.md#reduction)下给出交集公式和区间数上界。
 
 **[只截得分，保留所有模式长度和串长](Lean/Axis.zh-CN.md#band)。** 任意正整数 $P,K$ 下，若有第三段，则存在两个固定的全局有效权重 $b,d$，对每个足够大的 $J$ 都有 $u\le b\le v<w\le d$。在 $K\le k\le J$ 内，$u,w$ 从左恢复，$v$ 向右失效。每处都能选择一个在该点及紧邻失效侧最小化整段得分的有限中心，见 [`Patterns.Weighted.AxisBand.minimizing`](Lean/Patterns/AxisBandEdge.lean)。[`Patterns.Weighted.AxisBand.persist`](Lean/Patterns/AxisBandTriple.lean) 给出上述必要条件。[`Patterns.Weighted.AxisBand.criterion`](Lean/Patterns/AxisBandUniversal.lean) 表明只要有一个这样的 $J\ge j$ 就足以推翻区间数上界。这一等价式仍需配合排除三处接触的论证。
@@ -283,7 +285,7 @@ Lean 稿用 [`Patterns.Weighted.FixedRate.limit`](Lean/Patterns/FixedRateScore.l
 
 **[剩余紧区间的圆弧](Lean/Axis.zh-CN.md#broad-arc)。** 依据半径选 $m=54$ 或 $164$。在 $mt\ge1/20$ 时舍去整段，在另一段仅舍去次根。两者共用的[绝对值上界](Lean/Patterns/AxisFlowBroadDecay.lean)在整段的积分至多为 $10^{-12}$。计入主根后，从 $u=10$ 起的[尾积分](Lean/Patterns/AxisFlowBroadBudget.lean)绝对值至多为 $H/10^9$。当 $0\le u\le10$ 时，主根幂乘振幅后的[实部误差](Lean/Patterns/AxisFlowBroadEnvelope.lean)至多为 $(40+31u^2+5u^4)(mt)^2e^{-u^2/3}$。验证待核。
 
-**[双区间猜想的两个剩余范围](Lean/Axis.zh-CN.md#cutoff-reduction)。** [直接结论](Lean/Patterns/AxisFlowCompactExclude.lean)覆盖所有正整数 $P$ 和 $K\ge2\cdot10^{56}$，以及 $K\ge10^{18}$ 且 $P\le17$ 或 $P\ge55$ 的情形。[全称命题的等价归约](Lean/Patterns/AxisFlowCompactReduction.lean)仍要求证明两部分，其一是任意 $P\ge1$ 与 $1\le K<10^{18}$，其二是 $18\le P\le54$ 与 $10^{18}\le K<e^{129}$，后一部分只剩高权重候选。Lean 证明稿，验证待核。
+**[截断的中间归约](Lean/Axis.zh-CN.md#cutoff-reduction)。** [紧区间估计](Lean/Patterns/AxisFlowCompactExclude.lean)直接覆盖任意正整数 $P$ 与 $K\ge2\cdot10^{56}$。在 $K\ge10^{18}$ 下，只有 $18\le P\le54$ 且 $K<e^{129}$ 时还要用[高权重论证](Lean/Axis.zh-CN.md#uniform-cutoff)。验证待核。
 
 **[高权重候选](Lean/Axis.zh-CN.md#high-share)。** [短串排除稿](Lean/Patterns/AxisFlowFarExclude.lean)用有符号比较值消去两根估计中相同的损失项。对 $K\ge10^{18}$，潜在反例必须有宽度 $p=P$ 的长串。设 $j$ 是不小于 $K$ 的首个奇数，列数 $r$ 必为奇数且 $j\le r$、$25(r+2)<27(j+2)$。验证待核。
 

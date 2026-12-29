@@ -834,3 +834,11 @@ example {Z : ℝ} {m : Model Z} {p n r s : ℕ} (H : HighRow m p n r s) (hi : i 
 example {Z : ℝ} {m : Model Z} {p n r s : ℕ} (H : HighRow m p n r s) :
     highMean m p n r s :=
   H.estimate
+
+example (hp : 1 ≤ P) (hk : 1000000000000000000 ≤ K) :
+    AtMostTwo (valid P K) :=
+  all_widths_cutoff hp hk
+
+example : FiniteAxis.Universal ↔
+    ∀ P K : ℕ, 1 ≤ P → 1 ≤ K → K < 1000000000000000000 → AtMostTwo (valid P K) :=
+  universal_below

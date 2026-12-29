@@ -9408,3 +9408,5 @@ standard Patterns.Weighted.AxisFlow.high_pair
 standard Patterns.Weighted.AxisFlow.HighRow.advance
 standard Patterns.Weighted.AxisFlow.HighRow.left_gap
 standard Patterns.Weighted.AxisFlow.HighRow.estimate
+standard Patterns.Weighted.AxisFlow.all_widths_cutoff
+standard Patterns.Weighted.AxisFlow.universal_below

@@ -6,7 +6,7 @@
 
 **Separate inputs.** The [all-parameter theorem](../two-run/critical-function/25-axis.md) also uses short-word estimates, a classification for the long extras and interval computations. Given the local hypotheses below, Lean proves the intersection formula and interval count in Section 2 of that argument.
 
-**New cutoff result, pending verification.** Start with the [two remaining ranges](#cutoff-reduction) to see which cases still require a proof of the universal statement.
+**Lean draft, pending verification.** [All starting widths](#uniform-cutoff) are covered when $K\ge10^{18}$. The open part of the formalization is $1\le K<10^{18}$ with $P\ge1$.
 
 **Checking the draft.** The [large-cutoff proof](#large-cutoff) uses [root decay](#root-decay), [integral errors](#outer-track) and the [minimum share](#negative-ratio). Check the build, examples and axiom audit for the same commit in [PR #10](https://github.com/sunke251127-debug/solved-math-problems/pull/10/checks).
 
@@ -1086,7 +1086,7 @@ Verification pending.
 
 **Draft, pending verification.** The [direct result](Patterns/AxisFlowCompactExclude.lean) is the original interval count for positive $P$ and $K\ge10^{18}$ whenever $P\le17$, $P\ge55$ or $K\ge e^{129}$. In particular, $K\ge2\cdot10^{56}$ suffices for every positive $P$.
 
-The [equivalence](Patterns/AxisFlowCompactReduction.lean) leaves two ranges for the universal conjecture.
+The [intermediate equivalence](Patterns/AxisFlowCompactReduction.lean) splits the remaining proof into two ranges. [The high-weight argument below](#uniform-cutoff) handles the second.
 
 | Starting width | Cutoff |
 |---|---|
@@ -1162,6 +1162,17 @@ The [first mean inequality](Patterns/AxisFlowHighVariance.lean) follows from a [
 The same variance controls [a change of order](Patterns/AxisFlowHighOrder.lean) and [an offset](Patterns/AxisFlowHighShift.lean). Moving $d\le p$ sites lowers the free mean by between $(1-10^{-7}t)d$ and $d$, with $t=ps/n$. If $q$ is the conditional single-step probability and $q_0$ its zero-order value, [the difference](Patterns/AxisFlowHighDistance.lean) satisfies $\lvert q-q_0\rvert\le6tq$. The factor $q$ is needed at the final even row.
 
 Let $e_i$ be the difference between the conditional and zero-order mean decrements at slot $i$. The [recurrence](Patterns/AxisFlowHighError.lean) cancels a fraction $1-q$ of the previous error. Its [inductive bound](Patterns/AxisFlowHighAccumulation.lean) is $\lvert e_i\rvert\le(6+10^{-7}i)pt$. At $i=r-1$, the factor $q\le10^5/r$ gives $e_i+e_{i+1}\ge-pt/50$. [Restoring the order](Patterns/AxisFlowHighMeans.lean) costs at most another $10^{-7}pt$. This proves both mean inequalities in the draft.
+
+<a name="uniform-cutoff"></a>
+## The original interval bound at every starting width for large cutoffs
+
+**Draft, pending verification.** [Patterns.Weighted.AxisFlow.all_widths_cutoff](Patterns/AxisFlowHighCutoff.lean) has just two hypotheses, $P\ge1$ and $K\ge10^{18}$. The conclusion is the [original closed-interval condition](Patterns/AxisShape.lean) for [all supported centers](Patterns/AxisWords.lean). It allows an isolated second point and an unbounded last interval.
+
+1. [The large-width argument](#large-cutoff) and [the compact estimate](#cutoff-reduction) confine any counterexample to the high-weight branch.
+2. [Short words at high weight](#high-share) are excluded by a signed integral.
+3. For a long word, [the obstruction](Patterns/AxisFlowHighContact.lean) requires a failure of one of the two mean inequalities. [The two bounds](Patterns/AxisFlowHighMeans.lean) rule this out.
+
+[Patterns.Weighted.AxisFlow.universal_below](Patterns/AxisFlowHighCutoff.lean) reduces the full conjecture to $P\ge1$ and $1\le K<10^{18}$. This bounds only the cutoff. The actual score $k\ge K$, width and length still have no upper bound.
 
 <a name="pieces"></a>
 

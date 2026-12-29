@@ -9417,3 +9417,5 @@ import Patterns
 #print axioms Patterns.Weighted.AxisFlow.HighRow.advance
 #print axioms Patterns.Weighted.AxisFlow.HighRow.left_gap
 #print axioms Patterns.Weighted.AxisFlow.HighRow.estimate
+#print axioms Patterns.Weighted.AxisFlow.all_widths_cutoff
+#print axioms Patterns.Weighted.AxisFlow.universal_below

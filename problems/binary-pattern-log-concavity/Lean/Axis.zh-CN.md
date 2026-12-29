@@ -6,7 +6,7 @@
 
 **仍需外部证明。** [双区间定理](../two-run/critical-function/25-axis.md)的全参数结论还要用短串估计、长模式子族分类和严格区间计算。Lean 已从这些局部假设推出第 2 节的交集公式和区间数上界。下文把假设与无条件定理分列。
 
-**新截断结论，验证待核。** 从[两个剩余范围](#cutoff-reduction)可以直接查看全称命题还需证明哪些情形。
+**Lean 证明稿，验证待核。** 当 $K\ge10^{18}$ 时，证明稿已覆盖[所有起点](#uniform-cutoff)。形式化仍需处理 $1\le K<10^{18}$ 且 $P\ge1$ 的情形。
 
 **怎样核验新稿。** [大截断证明稿](#large-cutoff)用到[两根的衰减](#root-decay)、[积分误差](#outer-track)和[单格比例下界](#negative-ratio)。请在 [PR #10](https://github.com/sunke251127-debug/solved-math-problems/pull/10/checks) 核对同一提交的编译、示例与公理审计结果。
 
@@ -1086,7 +1086,7 @@ $$
 
 **证明稿，验证待核。** [直接结论](Patterns/AxisFlowCompactExclude.lean)是原题的区间数上界。若 $P$ 为正整数且 $K\ge10^{18}$，只要满足 $P\le17$、$P\ge55$ 或 $K\ge e^{129}$ 之一即可。特别地，$K\ge2\cdot10^{56}$ 时适用于每个正整数 $P$。
 
-[等价归约](Patterns/AxisFlowCompactReduction.lean)将全称猜想缩至两个范围。
+这一步的[等价归约](Patterns/AxisFlowCompactReduction.lean)将全称猜想缩至两个范围。下文的[高权重论证](#uniform-cutoff)处理第二个范围。
 
 | 起始宽度 | 得分截断 |
 |---|---|
@@ -1162,6 +1162,17 @@ $$
 同一个方差上界还能控制[变换阶数](Patterns/AxisFlowHighOrder.lean)和[移动位置](Patterns/AxisFlowHighShift.lean)的代价。偏移 $d\le p$ 格时，自由均值的下降量介于 $(1-10^{-7}t)d$ 与 $d$ 之间，其中 $t=ps/n$。记单格条件概率为 $q$，零阶时为 $q_0$，则[概率之差](Patterns/AxisFlowHighDistance.lean)满足 $\lvert q-q_0\rvert\le6tq$。保留因子 $q$ 才能在最后一个偶数列用到单格占比的上界。
 
 记条件均值的单步降幅与零阶降幅之差为 $e_i$，其中 $i$ 为列索引。[递推式](Patterns/AxisFlowHighError.lean)抵消前一步误差的 $1-q$ 倍，[归纳上界](Patterns/AxisFlowHighAccumulation.lean)为 $\lvert e_i\rvert\le(6+10^{-7}i)pt$。到 $i=r-1$ 时，由 $q\le10^5/r$ 得 $e_i+e_{i+1}\ge-pt/50$。[还原阶数](Patterns/AxisFlowHighMeans.lean)再多耗至多 $10^{-7}pt$。至此两个均值不等式都有了证明稿。
+
+<a name="uniform-cutoff"></a>
+## 大截断下所有起点的原题结论
+
+**证明稿，验证待核。** [Patterns.Weighted.AxisFlow.all_widths_cutoff](Patterns/AxisFlowHighCutoff.lean) 只要求 $P\ge1$ 和 $K\ge10^{18}$。结论针对[全部正中心](Patterns/AxisWords.lean)，采用[原题的闭区间定义](Patterns/AxisShape.lean)，允许第二段为孤立点，末段也可以无界。
+
+1. [大起点论证](#large-cutoff)与[紧区间估计](#cutoff-reduction)把反例限制到高权重分支。
+2. [高权重短串](#high-share)由带符号积分排除。
+3. 长串若产生反例，[必要条件](Patterns/AxisFlowHighContact.lean)要求两个均值不等式至少有一个失效。[两条均值界](Patterns/AxisFlowHighMeans.lean)排除了这种情况。
+
+[Patterns.Weighted.AxisFlow.universal_below](Patterns/AxisFlowHighCutoff.lean) 将全称命题归约到 $P\ge1$ 且 $1\le K<10^{18}$。这个上界只约束截断，实际得分 $k\ge K$、模式宽度和串长都仍然没有上界。
 
 <a name="pieces"></a>
 
