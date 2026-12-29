@@ -1715,3 +1715,5 @@ example {s q t : ℕ} (hs : 4 ≤ s) (hq : q+2 ≤ s) (ht : 2*(t+3) ≤ s) :
     (5*(s:ℝ)+7)*(((t:ℝ)+1)*(t+2)*scoreRate 5 s q t) ≤
       5*(s:ℝ)*((((t+3:ℕ):ℝ)+1)*(((t+3:ℕ):ℝ)+2)*scoreRate 5 s (q+2) (t+3)) :=
   FiveMoment.early_step hs hq ht
+
+example (H : FiveShort) : valid 2 1 = Set.Ici 0 := H.ray

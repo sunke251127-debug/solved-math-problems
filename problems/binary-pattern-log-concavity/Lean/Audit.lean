@@ -11313,3 +11313,9 @@ import Patterns
 #print axioms Patterns.Weighted.AxisFlow.FiveMoment.early_price
 #print axioms Patterns.Weighted.AxisFlow.FiveMoment.early_product
 #print axioms Patterns.Weighted.AxisFlow.FiveMoment.early_step
+#print axioms Patterns.Weighted.AxisFlow.FiveMoment.early_repeat
+#print axioms Patterns.Weighted.AxisFlow.FiveMoment.early_lead
+#print axioms Patterns.Weighted.AxisFlow.five_scaled_le
+#print axioms Patterns.Weighted.AxisFlow.PairFrame.five_scaled
+#print axioms Patterns.Weighted.AxisFlow.FiveShort.forward
+#print axioms Patterns.Weighted.AxisFlow.FiveShort.ray

@@ -1884,14 +1884,14 @@ Y=\frac q{q+d}\frac{3s+6}{3s+5}
 A=\frac{(s+1)(k+2)(q+i+1)R}{3s(k+2-j)(k+1)(q+1)(q+2)}.
 $$
 
-The [remaining test](Patterns/AxisFlowPivotForwardTest.lean) asks for the following inequality when $Y\ge1$,
+Put $Y'=Y\cdot5s/(5s+7(d-1))$ if $2(t+3(d-1))\le s$, and $Y'=Y$ otherwise. The [forward test](Patterns/AxisFlowPivotForwardTest.lean) asks for the following inequality when $Y'\ge1$,
 
 $$
-\left(1+\frac{49}{4(L+72)}\right)\frac{(Y-1)^2}Y\le
+\left(1+\frac{49}{4(L+72)}\right)\frac{(Y'-1)^2}{Y'}\le
 d^2\left(A+\frac{\max(0,7/(L+16)-2/(k+1))}{i+j}\right).
 $$
 
-[The implication](Patterns/AxisFlowPivotMeanRay.lean) from this test to $E(2,1)=[0,\infty)$ is conditional. The upper bound $Y$ for the forward product uses the [last length step](Patterns/AxisFlowPivotPaceAhead.lean). The [mean length](Patterns/AxisFlowPivotMeanPosition.lean) is shared by all four boundary choices.
+[The implication](Patterns/AxisFlowPivotMeanRay.lean) from this test to $E(2,1)=[0,\infty)$ is conditional. The initial bound $Y$ for the forward product uses the [last length step](Patterns/AxisFlowPivotPaceAhead.lean). The [mean length](Patterns/AxisFlowPivotMeanPosition.lean) is shared by all four boundary choices.
 
 For $s\ge4$ and $1\le q<s$, three moment inequalities replace $R$ by a [cubic lower bound](Patterns/AxisFlowPivotFivePoly.lean). With $X=s+q$, $a=X-t/5$, $b=X-1-(t+1)/5$ and $c=X-2-3(t+2)/10$,
 
@@ -1901,7 +1901,7 @@ $$
 
 The [five-power estimate](Patterns/AxisFlowPivotFiveMean.lean) bounds the loss from a part reaching the upper limit. The cubic holds for every residual length.
 
-When $5q\le2t+1$, the [forward factor](Patterns/AxisFlowPivotFiveLong.lean) satisfies $Y\le(q+1+2d)/(q+1)$. As $(Y-1)^2/Y$ increases for $Y\ge1$, the reverse estimate gives [the required inequality](Patterns/AxisFlowPivotFiveLongPay.lean) on this range. The shorter lengths still need a forward estimate.
+When $5q\le2t+1$, the [forward factor](Patterns/AxisFlowPivotFiveLong.lean) satisfies $Y\le(q+1+2d)/(q+1)$. As $(Y-1)^2/Y$ increases for $Y\ge1$, the reverse estimate gives [the required inequality](Patterns/AxisFlowPivotFiveLongPay.lean) on this range. The same comparison applies to $Y'\le Y$ whenever $Y'\ge1$.
 
 There is a stronger estimate for a short residual length. Put $C_s(q,t)=(t+1)(t+2)\operatorname{scoreRate}(5,s,q,t)$. For $s\ge4$, $q+2\le s$ and $2(t+3)\le s$, the [quantitative step](Patterns/AxisFlowPivotFiveStep.lean) gives
 
@@ -1910,6 +1910,8 @@ C_s(q+2,t+3)\ge\left(1+\frac7{5s}\right)C_s(q,t).
 $$
 
 Each of the [two adjacent levels](Patterns/AxisFlowPivotFiveBoost.lean) gains at least $3/2$. This compensates for the possible [loss in the last factor](Patterns/AxisFlowPivotFiveProduct.lean) when the upper limit on each part is imposed.
+
+The [iterated step](Patterns/AxisFlowPivotFiveRepeat.lean) gains a factor of at least $1+7l/(5s)$ over any initial $l\le d$ steps with $2(t+3l)\le s$. Using $l=d-1$ when available gives the [bound $Y'$](Patterns/AxisFlowPivotScaledAhead.lean). Thus it suffices to prove the [shorter test](Patterns/AxisFlowPivotScaledTest.lean) for $2t+1<5q$. Its implication for the full ray at $(2,1)$ is proved. The test remains open.
 
 <a name="pieces"></a>
 

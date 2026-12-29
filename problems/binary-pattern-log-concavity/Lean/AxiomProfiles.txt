@@ -11304,3 +11304,9 @@ standard Patterns.Weighted.AxisFlow.FiveMoment.early_level
 standard Patterns.Weighted.AxisFlow.FiveMoment.early_price
 standard Patterns.Weighted.AxisFlow.FiveMoment.early_product
 standard Patterns.Weighted.AxisFlow.FiveMoment.early_step
+standard Patterns.Weighted.AxisFlow.FiveMoment.early_repeat
+standard Patterns.Weighted.AxisFlow.FiveMoment.early_lead
+standard Patterns.Weighted.AxisFlow.five_scaled_le
+standard Patterns.Weighted.AxisFlow.PairFrame.five_scaled
+standard Patterns.Weighted.AxisFlow.FiveShort.forward
+standard Patterns.Weighted.AxisFlow.FiveShort.ray

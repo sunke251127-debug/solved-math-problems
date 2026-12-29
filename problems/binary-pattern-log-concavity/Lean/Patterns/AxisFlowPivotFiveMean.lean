@@ -1,4 +1,4 @@
-import Patterns.AxisFlowPivotMeanRay
+import Patterns.AxisFlowPivotPaceAhead
 
 /-!
 # A lower bound for the five powers

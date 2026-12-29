@@ -1884,14 +1884,14 @@ Y=\frac q{q+d}\frac{3s+6}{3s+5}
 A=\frac{(s+1)(k+2)(q+i+1)R}{3s(k+2-j)(k+1)(q+1)(q+2)}.
 $$
 
-[剩余判据](Patterns/AxisFlowPivotForwardTest.lean)要求在 $Y\ge1$ 时满足
+当 $2(t+3(d-1))\le s$ 时取 $Y'=Y\cdot5s/(5s+7(d-1))$，否则取 $Y'=Y$。考虑[正向判据](Patterns/AxisFlowPivotForwardTest.lean)，它要求在 $Y'\ge1$ 时满足
 
 $$
-\left(1+\frac{49}{4(L+72)}\right)\frac{(Y-1)^2}Y\le
+\left(1+\frac{49}{4(L+72)}\right)\frac{(Y'-1)^2}{Y'}\le
 d^2\left(A+\frac{\max(0,7/(L+16)-2/(k+1))}{i+j}\right).
 $$
 
-目前已证该条件[推出](Patterns/AxisFlowPivotMeanRay.lean) $E(2,1)=[0,\infty)$，条件本身仍待证。正向乘积的上界 $Y$ 用到了[最后一个长度步](Patterns/AxisFlowPivotPaceAhead.lean)。四种边界选取共用同一[剩余长度均值上界](Patterns/AxisFlowPivotMeanPosition.lean)。
+目前已证该条件[推出](Patterns/AxisFlowPivotMeanRay.lean) $E(2,1)=[0,\infty)$，条件本身仍待证。正向乘积的初步上界 $Y$ 用到了[最后一个长度步](Patterns/AxisFlowPivotPaceAhead.lean)。四种边界选取共用同一[剩余长度均值上界](Patterns/AxisFlowPivotMeanPosition.lean)。
 
 当 $s\ge4$、$1\le q<s$ 时，三个矩不等式给出 $R$ 的[三次多项式下界](Patterns/AxisFlowPivotFivePoly.lean)。令 $X=s+q$、$a=X-t/5$、$b=X-1-(t+1)/5$、$c=X-2-3(t+2)/10$，则
 
@@ -1901,7 +1901,7 @@ $$
 
 [五项幂和估计](Patterns/AxisFlowPivotFiveMean.lean)控制有界变量达到上限带来的损失。三次多项式下界对所有剩余长度成立。
 
-当 $5q\le2t+1$ 时，[正向因子](Patterns/AxisFlowPivotFiveLong.lean)满足 $Y\le(q+1+2d)/(q+1)$。由于 $(Y-1)^2/Y$ 在 $Y\ge1$ 上递增，反向估计就能推出这一段的[目标不等式](Patterns/AxisFlowPivotFiveLongPay.lean)。更短的剩余长度还需要估计正向因子。
+当 $5q\le2t+1$ 时，[正向因子](Patterns/AxisFlowPivotFiveLong.lean)满足 $Y\le(q+1+2d)/(q+1)$。由于 $(Y-1)^2/Y$ 在 $Y\ge1$ 上递增，反向估计就能推出这一段的[目标不等式](Patterns/AxisFlowPivotFiveLongPay.lean)。当 $Y'\ge1$ 时，同样的比较也适用于 $Y'\le Y$。
 
 在较短的剩余长度上还有一个更强的估计。记 $C_s(q,t)=(t+1)(t+2)\operatorname{scoreRate}(5,s,q,t)$。当 $s\ge4$、$q+2\le s$、$2(t+3)\le s$ 时，[单步增长估计](Patterns/AxisFlowPivotFiveStep.lean)给出
 
@@ -1910,6 +1910,8 @@ C_s(q+2,t+3)\ge\left(1+\frac7{5s}\right)C_s(q,t).
 $$
 
 [相邻的两个层级](Patterns/AxisFlowPivotFiveBoost.lean)各自至少增加 $3/2$，足以抵消限制每一项大小时[最后一个因子可能出现的损失](Patterns/AxisFlowPivotFiveProduct.lean)。
+
+对前 $l\le d$ 步，只要 $2(t+3l)\le s$，[迭代估计](Patterns/AxisFlowPivotFiveRepeat.lean)就给出至少 $1+7l/(5s)$ 倍的增长。条件允许时取 $l=d-1$，得到[上界 $Y'$](Patterns/AxisFlowPivotScaledAhead.lean)。因此只需证明 $2t+1<5q$ 时的[短段判据](Patterns/AxisFlowPivotScaledTest.lean)。该判据能推出 $(2,1)$ 的整条射线，判据本身仍待证。
 
 <a name="pieces"></a>
 
