@@ -980,6 +980,20 @@ At $p=1$ use the doubled length. Under $0\le z\le1187800$ and $2n\le3k+6000$ the
 
 **All widths in the compact scan.** With $1<z<1187800$, the [common lower bound](Patterns/AxisFlowCompactTotal.lean) on the remaining candidates is $rV>1199$. Here $r$ is the central slot count. Proving nonnegativity of the finite integral on the remaining range is still open in Lean. Verification pending.
 
+<a name="scaled-test"></a>
+
+## One normalized integral for both weight ranges
+
+Write $\sigma=\sqrt{rV}$, $t=u/\sigma$ and let $b$ be the comparison threshold. The [exact identity](Patterns/AxisFlowPulseIntegral.lean) is
+
+$$
+\sigma\pi\,\mathrm{testAt}(b)=M\int_0^{\pi\sigma}\Re W(b+10^{-12},u/\sigma)\,du,\qquad M>0.
+$$
+
+The [polynomial form](Patterns/AxisFlowPulseValue.lean) of $W$ works even at a double root. Its [global bound](Patterns/AxisFlowPulseGlobal.lean) for thresholds in $[0,2]$ is $8r((1-x)/|1-xe^{it}|)^s$, where $s$ is the central binomial order. If the two scaled roots $A,B$ are distinct, the [split expression](Patterns/AxisFlowPulseBranch.lean) uses the factor $-r(Y-1)^2-(b+10^{-12})Y$ for $Y=Ae^{i\mu t}$ and its counterpart for $B$.
+
+For $K\ge10^{18}$ a [third component](Patterns/AxisFlowPulseCases.lean) would force a negative integral with $\sigma>34$ and $H>b+3/5000000$. The compact branch uses $b=1$. The remote branch uses $b=\max(D,0)$. On $|u|\le100$ the [nearer root](Patterns/AxisFlowPulseCentral.lean) satisfies $|A-1|\le2u^2/(3r)$ and $|A-B|\ge1/2$. The sign of the full integral is still needed. Verification pending.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

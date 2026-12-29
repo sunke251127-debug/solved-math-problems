@@ -980,6 +980,20 @@ $$
 
 **紧区间内所有宽度。** 在 $1<z<1187800$ 时，剩余候选满足[统一下界](Patterns/AxisFlowCompactTotal.lean) $rV>1199$，其中 $r$ 表示中心行的槽位数。还需在 Lean 中证明剩余范围的有限积分非负。上述代码验证待核。
 
+<a name="scaled-test"></a>
+
+## 两种权重范围共用的归一化积分
+
+记 $\sigma=\sqrt{rV}$、$t=u/\sigma$，用 $b$ 表示比较阈值。[精确恒等式](Patterns/AxisFlowPulseIntegral.lean)为
+
+$$
+\sigma\pi\,\mathrm{testAt}(b)=M\int_0^{\pi\sigma}\Re W(b+10^{-12},u/\sigma)\,du,\qquad M>0.
+$$
+
+即使出现重根，$W$ 的[多项式写法](Patterns/AxisFlowPulseValue.lean)依然成立。对 $[0,2]$ 内的阈值，[整体模长界](Patterns/AxisFlowPulseGlobal.lean)为 $8r((1-x)/|1-xe^{it}|)^s$，其中 $s$ 是中心行的二项式阶数。若归一化的两个根 $A,B$ 不同，[分根表达式](Patterns/AxisFlowPulseBranch.lean)使用因子 $-r(Y-1)^2-(b+10^{-12})Y$，其中 $Y=Ae^{i\mu t}$，对 $B$ 同理。
+
+在 $K\ge10^{18}$ 时，若有[第三段](Patterns/AxisFlowPulseCases.lean)，必有负积分且满足 $\sigma>34$ 和 $H>b+3/5000000$。紧区间取 $b=1$，高权重分支取 $b=\max(D,0)$。在 $|u|\le100$ 内，[离一更近的根](Patterns/AxisFlowPulseCentral.lean)满足 $|A-1|\le2u^2/(3r)$ 和 $|A-B|\ge1/2$。还需证明整个积分的符号。验证待核。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较
