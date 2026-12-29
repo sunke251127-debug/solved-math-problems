@@ -1238,6 +1238,18 @@ $$E_j(x,y)=\sum_{i=0}^{\lfloor j/2\rfloor}\frac{x^i y^{j-2i}}{i!(j-2i)!}.$$
 
 对表中三组参数，在一次项允许范围的任意有界部分，[一张有限中心表连同参照值](Patterns/AxisFlowTailAllMinima.lean)可确定下确界。若 $P<j$，则整个允许范围共用一张表，有效集只有有限多段，端点都是代数数。仅凭得分窗口还不能断定至多两段。
 
+<a name="hit-pairs"></a>
+## 首个截断的系数配对判据
+
+**条件结论，验证待核。** 设 $a_i,b_i,c_i$ 分别为相邻三列中恰好额外命中 $i$ 次的串数。四个方向都保留首边项。设 $r$ 为中列的格数，$L=k+1$。[间隙估计](Patterns/AxisFlowHitRows.lean)需要两项前提。
+
+1. 中列系数满足[有限阶超对数凹性](Patterns/AxisFlowHitVariance.lean)。Lean 用似然比序表示，即 $i b_i$ 先于 $(r+1-i)b_{i-1}$，其中 $b_{-1}=0$。
+2. 存在 $A,B\ge0$ 满足[对角及配对不等式](Patterns/AxisFlowHitMinor.lean)。对角上要求 $a_i c_i\le b_i^2$。若 $i>j$，则要求
+
+$$L(a_i c_j+a_j c_i-2b_i b_j)\le A\frac{(i-j)^2}{i}b_{i-1}b_j+\frac{B}{L}(i-j)^2 b_i b_j.$$
+
+两项前提合起来，推出所有非负权重下的正支撑中心都有 $G\ge-Az-B/4$。[平移后的和](Patterns/AxisFlowHitOrder.lean)逐项相消，剩下一项用方差上界 $r/4$ 和 $r\le L$ 控制。[首个截断的判据](Patterns/AxisFlowHitFirst.lean)只要求指定范围内的中心满足 $Az+B/4\le(4z-2)/3$。仍需对所有相关中心证明前述两项前提。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

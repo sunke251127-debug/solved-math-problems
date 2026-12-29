@@ -948,3 +948,19 @@ example (hp : 1 ≤ P) (hw : P ≤ 54) (hk : 1 ≤ K) (hu : K ≤ 123)
 example (hp : 1 ≤ P) (hk : 1 ≤ K) (hu : K ≤ 89) (hj : P < firstOddAtLeast K) :
     ∃ J N, ∀ z ∈ cap P K, LongPattern.FullList P K J N z :=
   (initialRange.low hp hu).full_cap hk hj
+
+example {N r : ℕ} {f : ℕ → ℝ} (h : HitULC r f) (ht : f N=0) :
+    (r:ℝ)*(hitSecond N f*hitTotal N f-hitFirst N f^2) ≤
+    hitFirst N f*(r*hitTotal N f-hitFirst N f) :=
+  h.variance ht
+
+example {A B : ℝ} (h : HitPairs c.k A B (hitCoeff c (c.k-1)) (hitCoeff c c.k)
+    (hitCoeff c (c.k+1))) (hu : HitULC (slotsAt c) (hitCoeff c c.k))
+    (ha : 0 ≤ A) (hb : 0 ≤ B) (hz : 0 ≤ z) (hi : 0 < c.row z c.k) :
+    -(A*z+B/4) ≤ c.gap z :=
+  hit_gap h hu ha hb hz hi
+
+example (h : HitPairs c.k (4/5) 0 (hitCoeff c (c.k-1)) (hitCoeff c c.k)
+    (hitCoeff c (c.k+1))) (hu : HitULC (slotsAt c) (hitCoeff c c.k))
+    (hz : 0 ≤ z) (hi : 0 < c.row z c.k) : reference 1 1 z < c.gap z :=
+  hit_first h hu hz hi

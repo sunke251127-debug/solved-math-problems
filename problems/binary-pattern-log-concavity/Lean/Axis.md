@@ -1238,6 +1238,18 @@ The [cubic test](Patterns/AxisFlowTailCap.lean) gives a smaller window $k<10^{18
 
 In the three ranges of the table, one [finite list of centers plus the reference](Patterns/AxisFlowTailAllMinima.lean) determines the infimum on each bounded part of the first-order cap. When $P<j$ one list suffices on the whole cap and the validity set has finitely many pieces with algebraic endpoints. The score window alone leaves the number of components open.
 
+<a name="hit-pairs"></a>
+## A paired coefficient test for the first cutoff
+
+**Conditional result, pending verification.** Let $a_i,b_i,c_i$ count words with exactly $i$ extra hits in the three consecutive score rows. Include the boundary term in all four orientations. Set $r$ to the number of slots in the central row and $L=k+1$. The [gap estimate](Patterns/AxisFlowHitRows.lean) requires two hypotheses.
+
+1. The central coefficients satisfy [finite-order ultra-log-concavity](Patterns/AxisFlowHitVariance.lean). In the Lean formulation the sequence $i b_i$ precedes $(r+1-i)b_{i-1}$ in likelihood-ratio order, with $b_{-1}=0$.
+2. There are $A,B\ge0$ satisfying the [diagonal and paired inequalities](Patterns/AxisFlowHitMinor.lean). The diagonal requires $a_i c_i\le b_i^2$. For $i>j$ the condition is
+
+$$L(a_i c_j+a_j c_i-2b_i b_j)\le A\frac{(i-j)^2}{i}b_{i-1}b_j+\frac{B}{L}(i-j)^2 b_i b_j.$$
+
+Together they imply $G\ge-Az-B/4$ at every nonnegative activity with a positive central row. The [shifted sum](Patterns/AxisFlowHitOrder.lean) telescopes. The remaining sum uses the variance bound $r/4$ and $r\le L$. The [first-cutoff test](Patterns/AxisFlowHitFirst.lean) only needs $Az+B/4\le(4z-2)/3$ at the indicated centers. Proving the two hypotheses for every required center remains open here.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts
