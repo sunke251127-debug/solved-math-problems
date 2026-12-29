@@ -1025,6 +1025,14 @@ $$
 
 The [third absolute moment](Patterns/AxisFlowTinyMoment.lean) separates the length-two tile from the remaining lengths. The [drift estimate](Patterns/AxisFlowTinyPrice.lean) keeps the original weights, so the error stays uniform through width $54$. Verification pending.
 
+For $0\le u\le8$ the [leading power](Patterns/AxisFlowTinyWindow.lean) satisfies
+
+$$
+|A^{r-1}-e^{-u^2/2}|\le (u/68+1/1000)u^2 e^{-u^2/3}.
+$$
+
+The same argument gives $|A^{r-1}|\le e^{-u^2/4}$ through $u=16$. Verification pending.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

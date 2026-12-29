@@ -8988,3 +8988,16 @@ standard Patterns.Weighted.AxisFlow.tiny_price
 standard Patterns.Weighted.AxisFlow.CompactScan.tiny_price
 standard Patterns.Weighted.AxisFlow.tiny_blend
 standard Patterns.Weighted.AxisFlow.CompactScan.tiny_average
+standard Patterns.Weighted.AxisFlow.tiny_linear
+standard Patterns.Weighted.AxisFlow.PhasePair.tiny_other
+standard Patterns.Weighted.AxisFlow.tiny_remove
+standard Patterns.Weighted.AxisFlow.CompactScan.tiny_root
+standard Patterns.Weighted.AxisFlow.tiny_damping
+standard Patterns.Weighted.AxisFlow.tiny_decay
+standard Patterns.Weighted.AxisFlow.tiny_damped_power
+standard Patterns.Weighted.AxisFlow.tiny_total
+standard Patterns.Weighted.AxisFlow.tiny_power
+standard Patterns.Weighted.AxisFlow.PulseData.central_scale
+standard Patterns.Weighted.AxisFlow.CompactScan.tiny_approx
+standard Patterns.Weighted.AxisFlow.CompactScan.tiny_window
+standard Patterns.Weighted.AxisFlow.CompactScan.tiny_outer

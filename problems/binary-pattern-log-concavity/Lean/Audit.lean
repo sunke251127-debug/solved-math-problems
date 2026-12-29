@@ -8997,3 +8997,16 @@ import Patterns
 #print axioms Patterns.Weighted.AxisFlow.CompactScan.tiny_price
 #print axioms Patterns.Weighted.AxisFlow.tiny_blend
 #print axioms Patterns.Weighted.AxisFlow.CompactScan.tiny_average
+#print axioms Patterns.Weighted.AxisFlow.tiny_linear
+#print axioms Patterns.Weighted.AxisFlow.PhasePair.tiny_other
+#print axioms Patterns.Weighted.AxisFlow.tiny_remove
+#print axioms Patterns.Weighted.AxisFlow.CompactScan.tiny_root
+#print axioms Patterns.Weighted.AxisFlow.tiny_damping
+#print axioms Patterns.Weighted.AxisFlow.tiny_decay
+#print axioms Patterns.Weighted.AxisFlow.tiny_damped_power
+#print axioms Patterns.Weighted.AxisFlow.tiny_total
+#print axioms Patterns.Weighted.AxisFlow.tiny_power
+#print axioms Patterns.Weighted.AxisFlow.PulseData.central_scale
+#print axioms Patterns.Weighted.AxisFlow.CompactScan.tiny_approx
+#print axioms Patterns.Weighted.AxisFlow.CompactScan.tiny_window
+#print axioms Patterns.Weighted.AxisFlow.CompactScan.tiny_outer

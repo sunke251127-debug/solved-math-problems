@@ -1025,6 +1025,14 @@ $$
 
 估计[三阶绝对矩](Patterns/AxisFlowTinyMoment.lean)时单独处理长度为二的砖。[位移估计](Patterns/AxisFlowTinyPrice.lean)保留原来的权重，因此直到宽度 $54$ 都能使用同一误差常数。验证待核。
 
+在 $0\le u\le8$ 上，[主根的幂](Patterns/AxisFlowTinyWindow.lean)满足
+
+$$
+|A^{r-1}-e^{-u^2/2}|\le (u/68+1/1000)u^2 e^{-u^2/3}.
+$$
+
+同一论证给出 $|A^{r-1}|\le e^{-u^2/4}$，适用范围一直到 $u=16$。验证待核。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

@@ -699,3 +699,10 @@ example {x t : ℝ} (h : CompactScan c z x) (hu : x ≤ 1/1000000000)
     let v := (1+waveRatio e)*(t^2*Density.spread c.p x e)
     ‖phaseLinear c.p x e t+phaseConstant c.p x e t-1+↑(v/2:ℝ)‖ ≤ t/2*v :=
   h.tiny_average hu ht hl
+
+example {x u : ℝ} {A B : ℂ} (h : CompactScan c z x) (hx : x ≤ 1/1000000000)
+    (hu : 0 ≤ u) (hl : u ≤ 8)
+    (hh : PhasePair c.p x (Density.share c.p x z) (u/waveSD c z x) A B)
+    (ha : ‖A-1‖ ≤ 2*(u^2/(slotsAt c:ℝ))/3) :
+    ‖A^(slotsAt c-1)-(bellModel u:ℂ)‖ ≤ (u/68+1/1000)*u^2*bellWeight u :=
+  (h.tiny_window hx hu hl hh ha).2

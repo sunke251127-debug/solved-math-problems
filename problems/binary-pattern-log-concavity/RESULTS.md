@@ -277,7 +277,7 @@ Lean 稿用 [`Patterns.Weighted.FixedRate.limit`](Lean/Patterns/FixedRateScore.l
 
 **[两个根在半圆上的衰减](Lean/Axis.zh-CN.md#root-decay)。** 在紧区间的剩余候选中，若 $x\le10^{-9}$，则所有 $|t|\le\pi$ 上有 $|A|^{r-1}\le\exp(-u^2/13)$ 与 $|B|^{r-1}\le\exp(-\sigma^2/10)$，这里 $u=\sigma t$。[分开估计两个根](Lean/Patterns/AxisFlowAnglePowers.lean)之前先保留双格砖和两个最短单格砖之间的相位差。从 $16$ 至 $\pi\sigma$ 的[尾积分](Lean/Patterns/AxisFlowCircleBudget.lean)绝对值至多为 $H/50000$。验证待核。
 
-**[小半径时的三阶余项](Lean/Axis.zh-CN.md#tiny-expansion)。** 紧区间候选满足 $x\le10^{-9}$ 时，令 $v=(1+q)t^2V$。在 $0\le t\le1$ 上，[中心化方程](Lean/Patterns/AxisFlowTinyAverage.lean)的余项至多为 $tv/2$，没有随宽度增长的因子。验证待核。
+**[小半径时的三阶余项](Lean/Axis.zh-CN.md#tiny-expansion)。** 紧区间候选满足 $x\le10^{-9}$ 时，令 $v=(1+q)t^2V$。在 $0\le t\le1$ 上，[中心化方程](Lean/Patterns/AxisFlowTinyAverage.lean)的余项至多为 $tv/2$，没有随宽度增长的因子。在 $0\le u\le8$ 上，[主根的幂](Lean/Patterns/AxisFlowTinyWindow.lean)与 $e^{-u^2/2}$ 的误差至多为 $(u/68+1/1000)u^2e^{-u^2/3}$。验证待核。
 
 **[固定双格数的逐项比较](Lean/Axis.zh-CN.md#pieces)。** 对任意 $p\ge1$，$s+1$ 个自由部件和 $q$ 个有界部件的相邻余量计数比介于 $1+s/(t+1)$ 和 $1+(s+q)/(t+1)$。当 $q\le s+2$ 且满足链接中的两组条件之一，按双格数分组后的相邻项乘积至多是对应中心项乘积的 $64$ 倍。尚须合并需要移动双格的项。
 
