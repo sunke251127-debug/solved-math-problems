@@ -1331,3 +1331,7 @@ example {z : ℝ} (hp : 6 ≤ c.p) (hu : c.p ≤ 8) (hk : 4 ≤ c.k)
 example {z : ℝ} (hz : 0 ≤ z) : z ∈ valid 1 1 ↔
     ∀ c : Center, c.p=5 → FirstCheck c z → reference 1 1 z ≤ c.gap z :=
   first_width_five_iff hz
+
+example {s q t : ℕ} (hs : 4 ≤ s) (hq : 1 ≤ q) (hr : q+1 ≤ s) :
+    fivePoly ((s:ℝ)+q) t ≤ ((s:ℝ)+q)*(t+1)*(t+2)*(t+3)*prevRate 5 s q t :=
+  five_floor hs hq hr t

@@ -1583,6 +1583,8 @@ Divide the four binomial weights by $(p-2)^2$ and retain $7/9,5/4,15/16,3/8$. Th
 
 For $6\le p\le8$ and $k\ge4$ this gives [$G\ge-4z/5$](Patterns/AxisFlowTransportSixFirst.lean). At $P=K=1$ smaller scores are already strict. For $z\le5/4$ use the initial window, and for $z>5/4$ the new bound lies above the reference. The [remaining test](Patterns/AxisFlowTransportSixFirst.lean) is restricted to $p=5$.
 
+At width five use $X=s+q$, $D_j=B_{5,s-j,q}(t+j)$ and $H=B_{5,s,q+2}(t+3)/D_0$. The five terms in the bounded sum give a [quadratic bound](Patterns/AxisFlowTransportFiveEndpoint.lean) on the contribution from its endpoint. For $s\ge4$ and $1\le q<s$, write $w_j=9(t+j)^2/25+L_j(t+j)$ with $(L_0,L_1,L_2)=(0,1/2,13/4)$. The [three steps](Patterns/AxisFlowTransportFiveSteps.lean) satisfy $[X(X-j)-w_j]D_j\le X(t+j+1)D_{j+1}$. Combining them with weights $10,10,5,1$ gives the [polynomial bound](Patterns/AxisFlowTransportFiveFloor.lean) $F(X,t)\le X(t+1)(t+2)(t+3)H$.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

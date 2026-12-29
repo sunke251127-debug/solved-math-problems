@@ -1583,6 +1583,8 @@ $$
 
 对 $6\le p\le8$、$k\ge4$，由此得到 [$G\ge-4z/5$](Patterns/AxisFlowTransportSixFirst.lean)。当 $P=K=1$ 时，较小得分已经严格。若 $z\le5/4$，用初始窗口。若 $z>5/4$，新下界严格高于参考值。[剩余判据](Patterns/AxisFlowTransportSixFirst.lean)只涉及 $p=5$。
 
+宽度五时令 $X=s+q$、$D_j=B_{5,s-j,q}(t+j)$、$H=B_{5,s,q+2}(t+3)/D_0$。用受限和中的五项给出末项贡献的[二次上界](Patterns/AxisFlowTransportFiveEndpoint.lean)。当 $s\ge4$、$1\le q<s$ 时，记 $w_j=9(t+j)^2/25+L_j(t+j)$，其中 $(L_0,L_1,L_2)=(0,1/2,13/4)$。[三次平移](Patterns/AxisFlowTransportFiveSteps.lean)满足 $[X(X-j)-w_j]D_j\le X(t+j+1)D_{j+1}$。按权重 $10,10,5,1$ 合并得到[多项式下界](Patterns/AxisFlowTransportFiveFloor.lean) $F(X,t)\le X(t+1)(t+2)(t+3)H$。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较
