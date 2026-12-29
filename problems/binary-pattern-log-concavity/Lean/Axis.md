@@ -1710,6 +1710,8 @@ $$
 (2k+1)B_{r-1,s-1}B_{r+1,s+1}\le 2k B_{r-1,s} B_{r+1,s}.
 $$
 
+At $p=4$, the [integer test](Patterns/AxisFlowRowGridCheck.lean) checks the kernel inequality and the mixed terms of the prefix sum inequality at every pair of lengths. For a block of $h$ slots, take $c=4h+1$. Inspect the triangle $i\le j<c$, use forward differences in $j$ for $i<c\le j$, and use the variables $i-c,j-i$ for $c\le i\le j$. The [degree bound](Patterns/AxisFlowRowGridDegree.lean) of $4h+1$ in each variable makes the last two checks finite. The [two- and three-slot lists](Patterns/AxisFlowRowGridSmall.lean) have endpoints $0,4$ and $0,13$. The [four-slot list](Patterns/AxisFlowRowGridFour.lean) uses two parameters in $\{0,13\}$ and identifies swapped pairs. The three prefix sum parameters are $3,5,7$.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

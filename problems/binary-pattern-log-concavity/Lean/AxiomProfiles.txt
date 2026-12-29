@@ -10866,3 +10866,16 @@ standard Patterns.Weighted.AxisFlow.RowNewton.Certified.compare
 standard Patterns.Weighted.AxisFlow.RowNewton.expand_row
 standard Patterns.Weighted.AxisFlow.RowNewton.Certified.left
 standard Patterns.Weighted.AxisFlow.RowNewton.Certified.diagonal
+without_choice Patterns.Weighted.AxisFlow.RowGrid.curve_symm
+without_choice Patterns.Weighted.AxisFlow.RowGrid.constant_line
+without_choice Patterns.Weighted.AxisFlow.RowGrid.final_line
+standard Patterns.Weighted.AxisFlow.RowGrid.curve_degree
+standard Patterns.Weighted.AxisFlow.RowGrid.final_degree
+without_choice Patterns.Weighted.AxisFlow.RowGrid.one_ok
+standard Patterns.Weighted.AxisFlow.RowGrid.curve_ok
+standard Patterns.Weighted.AxisFlow.RowGrid.verify_ok
+without_choice Patterns.Weighted.AxisFlow.RowGrid.Pass.symm
+standard Patterns.Weighted.AxisFlow.RowGrid.checks_valid
+standard Patterns.Weighted.AxisFlow.RowGrid.short_valid
+standard Patterns.Weighted.AxisFlow.RowGrid.triple_valid
+standard Patterns.Weighted.AxisFlow.RowGrid.square_valid

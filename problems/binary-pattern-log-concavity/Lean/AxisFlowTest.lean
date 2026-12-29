@@ -1464,3 +1464,9 @@ example {Z : ℝ} (m : Model Z) {p k s r n : ℕ}
     (2*(k:ℝ)+1)*(RowNewton.entryAt m p n (r-1) (s-1)*RowNewton.entryAt m p n (r+1) (s+1)) ≤
       2*(k:ℝ)*(RowNewton.entryAt m p n (r-1) s*RowNewton.entryAt m p n (r+1) s) :=
   h.diagonal hp hk hsk hrk hs hr hl hn hb
+
+example : RowGrid.Valid 4 2 3 RowGrid.short := RowGrid.short_valid
+
+example : RowGrid.Valid 4 3 5 RowGrid.triple := RowGrid.triple_valid
+
+example : RowGrid.Valid 4 4 7 RowGrid.square := RowGrid.square_valid

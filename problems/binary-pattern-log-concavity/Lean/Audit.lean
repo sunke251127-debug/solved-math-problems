@@ -10875,3 +10875,16 @@ import Patterns
 #print axioms Patterns.Weighted.AxisFlow.RowNewton.expand_row
 #print axioms Patterns.Weighted.AxisFlow.RowNewton.Certified.left
 #print axioms Patterns.Weighted.AxisFlow.RowNewton.Certified.diagonal
+#print axioms Patterns.Weighted.AxisFlow.RowGrid.curve_symm
+#print axioms Patterns.Weighted.AxisFlow.RowGrid.constant_line
+#print axioms Patterns.Weighted.AxisFlow.RowGrid.final_line
+#print axioms Patterns.Weighted.AxisFlow.RowGrid.curve_degree
+#print axioms Patterns.Weighted.AxisFlow.RowGrid.final_degree
+#print axioms Patterns.Weighted.AxisFlow.RowGrid.one_ok
+#print axioms Patterns.Weighted.AxisFlow.RowGrid.curve_ok
+#print axioms Patterns.Weighted.AxisFlow.RowGrid.verify_ok
+#print axioms Patterns.Weighted.AxisFlow.RowGrid.Pass.symm
+#print axioms Patterns.Weighted.AxisFlow.RowGrid.checks_valid
+#print axioms Patterns.Weighted.AxisFlow.RowGrid.short_valid
+#print axioms Patterns.Weighted.AxisFlow.RowGrid.triple_valid
+#print axioms Patterns.Weighted.AxisFlow.RowGrid.square_valid

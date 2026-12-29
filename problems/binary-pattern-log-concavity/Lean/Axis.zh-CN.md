@@ -1710,6 +1710,8 @@ $$
 (2k+1)B_{r-1,s-1}B_{r+1,s+1}\le 2k B_{r-1,s} B_{r+1,s}.
 $$
 
+当 $p=4$ 时，[整数检验](Patterns/AxisFlowRowGridCheck.lean)同时检查核不等式和前缀和不等式的混合项，覆盖所有长度对。对 $h$ 格的块取 $c=4h+1$。在三角形 $i\le j<c$ 内逐点检查，在 $i<c\le j$ 时沿 $j$ 作向前差分，在 $c\le i\le j$ 时改用变量 $i-c,j-i$。各变量的[次数上界](Patterns/AxisFlowRowGridDegree.lean)为 $4h+1$，因此后两项也只需有限次检查。[二格与三格](Patterns/AxisFlowRowGridSmall.lean)的端点分别为 $0,4$ 和 $0,13$。[四格](Patterns/AxisFlowRowGridFour.lean)的两个参数都取自 $\{0,13\}$，交换顺序的两组端点只需计算一次。这三种块的前缀和参数依次为 $3,5,7$。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较
