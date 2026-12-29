@@ -1014,6 +1014,17 @@ $$
 
 从 $16$ 到 $\pi\sigma$ 的[尾积分](Patterns/AxisFlowCircleBudget.lean)绝对值至多为 $H/50000$。因此若全积分为负，$[0,16]$ 上的积分就必须小于 $H/50000$。还需排除这种情况。验证待核。
 
+<a name="tiny-expansion"></a>
+### 小半径时的三阶余项
+
+在紧区间分支上假设 $x\le10^{-9}$ 且 $0\le t\le1$。记 $S=A+B$、$Z=-AB$、$v=(1+q)t^2 V$，则[中心化方程](Patterns/AxisFlowTinyAverage.lean)满足
+
+$$
+|S+Z-1+v/2|\le tv/2.
+$$
+
+估计[三阶绝对矩](Patterns/AxisFlowTinyMoment.lean)时单独处理长度为二的砖。[位移估计](Patterns/AxisFlowTinyPrice.lean)保留原来的权重，因此直到宽度 $54$ 都能使用同一误差常数。验证待核。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

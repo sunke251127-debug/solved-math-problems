@@ -1014,6 +1014,17 @@ $$
 
 The [tail integral](Patterns/AxisFlowCircleBudget.lean) from $16$ to $\pi\sigma$ has absolute value at most $H/50000$. A negative full integral therefore requires the integral on $[0,16]$ to be less than $H/50000$. This last possibility remains to be excluded. Verification pending.
 
+<a name="tiny-expansion"></a>
+### Cubic error at small radii
+
+Suppose $x\le10^{-9}$ on the compact branch and $0\le t\le1$. Write $S=A+B$, $Z=-AB$ and $v=(1+q)t^2 V$. The [centered equation](Patterns/AxisFlowTinyAverage.lean) satisfies
+
+$$
+|S+Z-1+v/2|\le tv/2.
+$$
+
+The [third absolute moment](Patterns/AxisFlowTinyMoment.lean) separates the length-two tile from the remaining lengths. The [drift estimate](Patterns/AxisFlowTinyPrice.lean) keeps the original weights, so the error stays uniform through width $54$. Verification pending.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

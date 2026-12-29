@@ -692,3 +692,10 @@ example {x t : ℝ} {A B : ℂ} (h : CompactScan c z x) (hu : x ≤ 1/1000000000
 example {x : ℝ} (h : CompactScan c z x) (hu : x ≤ 1/1000000000) :
     (∫ u in (0:ℝ)..16, pulseRead c z x (1+1/10^12) u) < Density.profile c.p x z/50000 :=
   h.tiny_center hu
+
+example {x t : ℝ} (h : CompactScan c z x) (hu : x ≤ 1/1000000000)
+    (ht : 0 ≤ t) (hl : t ≤ 1) :
+    let e := Density.share c.p x z
+    let v := (1+waveRatio e)*(t^2*Density.spread c.p x e)
+    ‖phaseLinear c.p x e t+phaseConstant c.p x e t-1+↑(v/2:ℝ)‖ ≤ t/2*v :=
+  h.tiny_average hu ht hl
