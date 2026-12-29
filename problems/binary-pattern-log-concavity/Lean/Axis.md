@@ -1903,6 +1903,14 @@ The [five-power estimate](Patterns/AxisFlowPivotFiveMean.lean) bounds the loss f
 
 When $5q\le2t+1$, the [forward factor](Patterns/AxisFlowPivotFiveLong.lean) satisfies $Y\le(q+1+2d)/(q+1)$. As $(Y-1)^2/Y$ increases for $Y\ge1$, the reverse estimate gives [the required inequality](Patterns/AxisFlowPivotFiveLongPay.lean) on this range. The shorter lengths still need a forward estimate.
 
+There is a stronger estimate for a short residual length. Put $C_s(q,t)=(t+1)(t+2)\operatorname{scoreRate}(5,s,q,t)$. For $s\ge4$, $q+2\le s$ and $2(t+3)\le s$, the [quantitative step](Patterns/AxisFlowPivotFiveStep.lean) gives
+
+$$
+C_s(q+2,t+3)\ge\left(1+\frac7{5s}\right)C_s(q,t).
+$$
+
+Each of the [two adjacent levels](Patterns/AxisFlowPivotFiveBoost.lean) gains at least $3/2$. This compensates for the possible [loss in the last factor](Patterns/AxisFlowPivotFiveProduct.lean) when the upper limit on each part is imposed.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

@@ -11293,3 +11293,14 @@ standard Patterns.Weighted.AxisFlow.FiveMoment.endpoint_long
 standard Patterns.Weighted.AxisFlow.FiveMoment.long_ratio
 standard Patterns.Weighted.AxisFlow.FiveMoment.ratio_transfer
 standard Patterns.Weighted.AxisFlow.FiveMoment.long_test
+standard Patterns.Weighted.AxisFlow.FiveMoment.early_share
+standard Patterns.Weighted.AxisFlow.FiveMoment.early_ratio
+standard Patterns.Weighted.AxisFlow.FiveMoment.early_geom
+standard Patterns.Weighted.AxisFlow.FiveMoment.early_weight
+standard Patterns.Weighted.AxisFlow.FiveMoment.early_ramp
+standard Patterns.Weighted.AxisFlow.FiveMoment.early_drop
+standard Patterns.Weighted.AxisFlow.FiveMoment.edge_share
+standard Patterns.Weighted.AxisFlow.FiveMoment.early_level
+standard Patterns.Weighted.AxisFlow.FiveMoment.early_price
+standard Patterns.Weighted.AxisFlow.FiveMoment.early_product
+standard Patterns.Weighted.AxisFlow.FiveMoment.early_step

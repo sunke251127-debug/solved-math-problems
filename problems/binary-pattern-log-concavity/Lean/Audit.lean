@@ -11302,3 +11302,14 @@ import Patterns
 #print axioms Patterns.Weighted.AxisFlow.FiveMoment.long_ratio
 #print axioms Patterns.Weighted.AxisFlow.FiveMoment.ratio_transfer
 #print axioms Patterns.Weighted.AxisFlow.FiveMoment.long_test
+#print axioms Patterns.Weighted.AxisFlow.FiveMoment.early_share
+#print axioms Patterns.Weighted.AxisFlow.FiveMoment.early_ratio
+#print axioms Patterns.Weighted.AxisFlow.FiveMoment.early_geom
+#print axioms Patterns.Weighted.AxisFlow.FiveMoment.early_weight
+#print axioms Patterns.Weighted.AxisFlow.FiveMoment.early_ramp
+#print axioms Patterns.Weighted.AxisFlow.FiveMoment.early_drop
+#print axioms Patterns.Weighted.AxisFlow.FiveMoment.edge_share
+#print axioms Patterns.Weighted.AxisFlow.FiveMoment.early_level
+#print axioms Patterns.Weighted.AxisFlow.FiveMoment.early_price
+#print axioms Patterns.Weighted.AxisFlow.FiveMoment.early_product
+#print axioms Patterns.Weighted.AxisFlow.FiveMoment.early_step

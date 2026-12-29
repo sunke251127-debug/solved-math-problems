@@ -1903,6 +1903,14 @@ $$
 
 当 $5q\le2t+1$ 时，[正向因子](Patterns/AxisFlowPivotFiveLong.lean)满足 $Y\le(q+1+2d)/(q+1)$。由于 $(Y-1)^2/Y$ 在 $Y\ge1$ 上递增，反向估计就能推出这一段的[目标不等式](Patterns/AxisFlowPivotFiveLongPay.lean)。更短的剩余长度还需要估计正向因子。
 
+在较短的剩余长度上还有一个更强的估计。记 $C_s(q,t)=(t+1)(t+2)\operatorname{scoreRate}(5,s,q,t)$。当 $s\ge4$、$q+2\le s$、$2(t+3)\le s$ 时，[单步增长估计](Patterns/AxisFlowPivotFiveStep.lean)给出
+
+$$
+C_s(q+2,t+3)\ge\left(1+\frac7{5s}\right)C_s(q,t).
+$$
+
+[相邻的两个层级](Patterns/AxisFlowPivotFiveBoost.lean)各自至少增加 $3/2$，足以抵消限制每一项大小时[最后一个因子可能出现的损失](Patterns/AxisFlowPivotFiveProduct.lean)。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较
