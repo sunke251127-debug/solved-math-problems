@@ -1341,6 +1341,21 @@ $$2T^2D_{s,1}(T)\ge(p-1)(s+1)(p(s+1)+T)W(t).$$
 
 The [estimate on the other side](Patterns/AxisFlowTransportReverseBoxes.lean) contains the same factor $p(s+1)+T$. It cancels before the multiplicities are compared. For $p\ge5$, $k\ge4$, the forward rate covers this edge too. The [two remaining cases](Patterns/AxisFlowTransportInterior.lean) have positive central counts on both sides.
 
+<a name="transport-ratio"></a>
+## Ratios inside the support
+
+**Draft, pending verification.** Compare the same word length at two adjacent scores with the same hit count. After removing the multiplicities, the ratio is
+
+$$g_{s,q}(t)=D_{s,q}(t+2)/D_{s+1,q+1}(t).$$
+
+For $p\ge1$ it [decreases weakly in length](Patterns/AxisFlowTransportRate.lean). Replacing each extra bounded part by a free part gives, for $t\le v$,
+
+$$g_{s,q+h}(v)\le\frac{(s+h+1)(s+h+2)}{(s+1)(s+2)}g_{s,q}(t).$$
+
+In the other direction assume $s\ge1$, $q+2i\le s+1$ and $t\le v\le t+pi$. Put $\delta=(v-t)/(t+1)$. For $\delta\le1$ use the [fourth power](Patterns/AxisFlowTransportFourth.lean) $(1+\delta)^4$ to bound $g_{s,q}(t)/g_{s,q+h}(v)$. For $\delta\ge1$ the length satisfies $t\le pi$ and the [quadratic bound](Patterns/AxisFlowTransportLong.lean) $4(1+\delta)^2$ suffices. Hence for any $1\le U/V\le g_{s,q}(t)/g_{s,q+h}(v)$ with $V>0$,
+
+$$(U-V)^2\le16\delta^2 UV.$$
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

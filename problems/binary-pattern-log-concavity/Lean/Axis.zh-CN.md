@@ -1341,6 +1341,21 @@ $$2T^2D_{s,1}(T)\ge(p-1)(s+1)(p(s+1)+T)W(t).$$
 
 [另一侧的估计](Patterns/AxisFlowTransportReverseBoxes.lean)含有相同的因子 $p(s+1)+T$，在比较选择数之前就能消掉。对 $p\ge5$、$k\ge4$，正向边缘的系数条件也能覆盖反向边缘。[剩下两种情形](Patterns/AxisFlowTransportInterior.lean)的两侧中间计数都为正。
 
+<a name="transport-ratio"></a>
+## 支撑内部的比值
+
+**证明稿，待验证。** 比较同一串长、同一命中次数下两个相邻得分的计数，去掉选择数后，比值为
+
+$$g_{s,q}(t)=D_{s,q}(t+2)/D_{s+1,q+1}(t).$$
+
+当 $p\ge1$ 时，它[随长度不增](Patterns/AxisFlowTransportRate.lean)。逐个把新增的受限部件放宽为自由部件，对 $t\le v$ 有
+
+$$g_{s,q+h}(v)\le\frac{(s+h+1)(s+h+2)}{(s+1)(s+2)}g_{s,q}(t).$$
+
+反向比较时，设 $s\ge1$、$q+2i\le s+1$、$t\le v\le t+pi$，记 $\delta=(v-t)/(t+1)$。当 $\delta\le1$ 时，用[四次方界](Patterns/AxisFlowTransportFourth.lean) $(1+\delta)^4$ 控制 $g_{s,q}(t)/g_{s,q+h}(v)$。当 $\delta\ge1$ 时，长度满足 $t\le pi$，可用[平方界](Patterns/AxisFlowTransportLong.lean) $4(1+\delta)^2$。所以对满足 $1\le U/V\le g_{s,q}(t)/g_{s,q+h}(v)$ 和 $V>0$ 的任意两数，都有
+
+$$(U-V)^2\le16\delta^2 UV.$$
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

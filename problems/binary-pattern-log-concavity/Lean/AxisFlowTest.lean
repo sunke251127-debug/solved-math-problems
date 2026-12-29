@@ -1090,3 +1090,15 @@ example {p k s r w u v a n : ℕ} {A B : ℝ} (h : PairFrame p k s r w u v)
     (hi : 2*u=r+1) :
     ScoreSlice.Pays k u v A B (rawSlice p s n r u a) (rawSlice p s n w v a) :=
   h.reverse_edge ha hl hi
+
+example {p s q t v : ℕ} (hp : 1 ≤ p) (ht : t ≤ v) (d : ℕ) :
+    ((s:ℝ)+1)*(s+2)*scoreRate p s (q+d) v ≤
+      ((s:ℝ)+d+1)*((s:ℝ)+d+2)*scoreRate p s q t :=
+  score_rate_move hp ht s q d
+
+example {p s q t v u : ℕ} {U V : ℝ} (hp : 1 ≤ p) (hs : 1 ≤ s) (hq : q+2*i ≤ s+1)
+    (ht : t ≤ v) (hw : v ≤ t+p*i) (hu : q ≤ u)
+    (hV : (0:ℝ) < V) (hU : V ≤ U)
+    (h : ∀ y : ℝ, 0 ≤ y → scoreRate p s q t ≤ y*scoreRate p s u v → U ≤ y*V) :
+    (U-V)^2 ≤ 16*(((v:ℝ)-t)/(t+1:ℝ))^2*(U*V) :=
+  score_rate_distortion hp hs hq ht hw hu hV hU h
