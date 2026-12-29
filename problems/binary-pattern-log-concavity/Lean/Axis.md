@@ -1668,7 +1668,7 @@ $$
 G\ge\frac{k+1}{s+1}-\frac{s}{s+1}\frac z3>\frac{2-z}{3}.
 $$
 
-A zero upper neighbor gives $G=k+1$. The [four orientations](Patterns/AxisFlowFibreWords.lean) therefore satisfy this comparison. Together with the unit interval and the first three scores, this [excludes actual width two](Patterns/AxisFlowFibreSecond.lean) for every $z\ge0$ at $(P,K)=(2,1)$. The remaining widths are $3\le p\le40$ with $k\ge4$, restricted to $k\le15$ for $p\ge26$.
+A zero upper neighbor gives $G=k+1$. The [four orientations](Patterns/AxisFlowFibreWords.lean) therefore satisfy this comparison. Together with the unit interval and the first three scores, this [excludes actual width two](Patterns/AxisFlowFibreSecond.lean) for every $z\ge0$ at $(P,K)=(2,1)$. This step leaves $3\le p\le40$ with $k\ge4$, restricted to $k\le15$ for $p\ge26$.
 
 <a name="row-newton"></a>
 ## A factorial inequality for prefix sums
@@ -1692,6 +1692,14 @@ At $p=3$ the [free and ordinary factors](Patterns/AxisFlowRowFree.lean) satisfy 
 $$
 (s+1)B_{r-1,s-1}B_{r+1,s+1}\le sB_{r-1,s}B_{r+1,s}.
 $$
+
+For the [width-three error](Patterns/AxisFlowRowThreeError.lean) write $r=2i+1$ or $r=2i+2$ and put $x,y,u$ equal to the three binomial tests with delays $3i+1,3i+2,3i+3$. Log-concavity in the upper argument bounds the odd loss by $z^{2i+1}xy$. The marked even loss for $z\ge1$ is at most $z^{2i+1}(xy+xu+yu)$. Even the first even case has an [exact square decomposition](Patterns/AxisFlowRowThreeSquare.lean)
+
+$$
+(2x+2y+3u)^2-15(xy+xu+yu)=\tfrac{15}4(x-y)^2+\tfrac14(x+y-6u)^2.
+$$
+
+For $k\ge4$ this proves the same relative bound as at width two. [All four word orientations](Patterns/AxisFlowRowThreeWords.lean) then give $G>(2-z)/3$ at $p=3$ and $z\ge1$. Including smaller scores and weights, the [remaining comparison](Patterns/AxisFlowRowThreeSecond.lean) for $(P,K)=(2,1)$ has $4\le p\le40$, $k\ge4$ and $k\le15$ when $p\ge26$.
 
 <a name="pieces"></a>
 

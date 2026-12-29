@@ -1668,7 +1668,7 @@ $$
 G\ge\frac{k+1}{s+1}-\frac{s}{s+1}\frac z3>\frac{2-z}{3}.
 $$
 
-右邻行计数为零时，$G=k+1$，所以[四种方向](Patterns/AxisFlowFibreWords.lean)都满足此比较。结合单位区间和前三个得分的结论，对 $(P,K)=(2,1)$ 在所有 $z\ge0$ 上都能[排除实际宽度二](Patterns/AxisFlowFibreSecond.lean)。余下范围为 $3\le p\le40$、$k\ge4$，且 $p\ge26$ 时可限于 $k\le15$。
+右邻行计数为零时，$G=k+1$，所以[四种方向](Patterns/AxisFlowFibreWords.lean)都满足此比较。结合单位区间和前三个得分的结论，对 $(P,K)=(2,1)$ 在所有 $z\ge0$ 上都能[排除实际宽度二](Patterns/AxisFlowFibreSecond.lean)。这一步把范围缩至 $3\le p\le40$、$k\ge4$，且 $p\ge26$ 时可限于 $k\le15$。
 
 <a name="row-newton"></a>
 ## 前缀和的阶乘加权不等式
@@ -1692,6 +1692,14 @@ $$
 $$
 (s+1)B_{r-1,s-1}B_{r+1,s+1}\le sB_{r-1,s}B_{r+1,s}.
 $$
+
+估计[宽度三的误差](Patterns/AxisFlowRowThreeError.lean)时，写成 $r=2i+1$ 或 $r=2i+2$，取 $x,y,u$ 为延迟 $3i+1,3i+2,3i+3$ 处的三个二项式。由二项式关于上标的对数凹性，奇数格的损失至多为 $z^{2i+1}xy$。当 $z\ge1$ 时，有首边标记的偶数格损失至多为 $z^{2i+1}(xy+xu+yu)$。最小的偶数情形也有[精确的平方分解](Patterns/AxisFlowRowThreeSquare.lean)
+
+$$
+(2x+2y+3u)^2-15(xy+xu+yu)=\tfrac{15}4(x-y)^2+\tfrac14(x+y-6u)^2.
+$$
+
+当 $k\ge4$ 时，得到与宽度二相同的相对误差界。在 $p=3$、$z\ge1$ 时，[四种方向](Patterns/AxisFlowRowThreeWords.lean)均有 $G>(2-z)/3$。计入更小的得分和权重后，$(P,K)=(2,1)$ 的[剩余比较](Patterns/AxisFlowRowThreeSecond.lean)只涉及 $4\le p\le40$、$k\ge4$，且 $p\ge26$ 时有 $k\le15$。
 
 <a name="pieces"></a>
 

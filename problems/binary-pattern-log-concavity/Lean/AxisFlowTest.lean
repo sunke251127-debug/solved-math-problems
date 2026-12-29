@@ -1443,3 +1443,16 @@ example {Z : ℝ} (m : Model Z) {r s n : ℕ} (hs : 1 ≤ s) (hr : 2 ≤ r)
     ((s:ℝ)+1)*(RowNewton.value m n (r-1) (s-1)*RowNewton.value m n (r+1) (s+1)) ≤
       (s:ℝ)*(RowNewton.value m n (r-1) s*RowNewton.value m n (r+1) s) :=
   RowNewton.diagonal hs hr hl hn hb
+
+example (hp : c.p=3) (hk : 4 ≤ c.k) (hz : 1 ≤ z) (hi : 0 < c.row z c.k) :
+    (2-z)/3 < c.gap z :=
+  RowNewton.literal_gain hp hk hz hi
+
+example (hp : c.p=3) (hz : 0 ≤ z) (hi : 0 < c.row z c.k) :
+    reference 2 1 z < c.gap z :=
+  second_three hp hz hi
+
+example (hz : 0 ≤ z) : z ∈ valid 2 1 ↔
+    ∀ c : Center, 4 ≤ c.p → c.p ≤ 40 → 4 ≤ c.k → (26 ≤ c.p → c.k ≤ 15) →
+      0 < c.row z c.k → reference 2 1 z ≤ c.gap z :=
+  second_four_up_iff hz
