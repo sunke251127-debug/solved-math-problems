@@ -41,6 +41,15 @@ def expected(path):
     return result
 
 
+def reports(output):
+    """Join only Lean's line breaks within a complete, known axiom list."""
+    for suffix in PROFILES.values():
+        if ", " in suffix:
+            wrapped = suffix.replace(", ", ",\n ")
+            output = output.replace(wrapped + "\n", suffix + "\n")
+    return output.splitlines(keepends=True)
+
+
 def compare(left, right, source):
     if left != right:
         diff = difflib.unified_diff(left, right, fromfile="AxiomProfiles.txt", tofile=source, n=2)
@@ -62,7 +71,7 @@ def groups(source, jobs):
 
 
 def check_group(lines, entries):
-    """Run Lean's original commands and compare every output line, in order."""
+    """Run Lean's original commands and compare every report, in order."""
     code = "import Patterns\n" + "".join(f"{line}\n" for line in lines)
     run = subprocess.run(["lake", "env", "lean", "--stdin"], cwd=HERE, input=code,
                          stdout=subprocess.PIPE, encoding="utf-8")
@@ -70,7 +79,7 @@ def check_group(lines, entries):
         sys.stderr.write(run.stdout)
         raise ValueError(f"Lean failed in group beginning with {lines[0]}")
     wanted = [entries[line.removeprefix("#print axioms ")] for line in lines]
-    compare(wanted, run.stdout.splitlines(keepends=True), f"Lean output for {lines[0]} ...")
+    compare(wanted, reports(run.stdout), f"Lean output for {lines[0]} ...")
     return len(lines)
 
 
@@ -119,7 +128,7 @@ def main():
             sys.stderr.write(run.stdout)
             raise SystemExit(run.returncode)
         output = run.stdout
-    compare(list(entries.values()), output.splitlines(keepends=True), "Lean output")
+    compare(list(entries.values()), reports(output), "Lean output")
     print(f"Exact axiom dependencies verified for {len(entries)} declarations.")
 
 
