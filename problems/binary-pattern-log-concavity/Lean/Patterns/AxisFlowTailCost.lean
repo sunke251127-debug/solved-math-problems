@@ -38,7 +38,8 @@ theorem tail_small_spread (hp : 4 ≤ p) (hu : p ≤ 54) (hx : 0 < x) (hy : x < 
     linarith only [power_share (by omega : 2 ≤ p) hx hy hz,hm]
   have hb : Density.share p x z*(1-Density.share p x z^2) ≤ 48000000000000*(R*x)*x := by
     linarith only [ha,sq_nonneg (1-Density.share p x z),
-      mul_le_of_le_one_left (sub_nonneg.mpr (pow_le_one₀ he.le hf.le)) hf.le]
+      mul_le_of_le_one_left
+        (sub_nonneg.mpr (show Density.share p x z^2 ≤ 1 from pow_le_one₀ he.le hf.le)) hf.le]
   have hd := pow_le_pow_left₀ (abs_nonneg _) (broad_loss hh hx hy hu) 2
   rw [sq_abs,Nat.cast_ofNat] at hd
   have hg := angle_spread hh hx hy hz

@@ -40,7 +40,7 @@ theorem walk_increments (h : n=a+s+r+j) :
       rw [Nat.choose_zero_right] at hl
       exact hl.trans (le_add_of_nonneg_right (Space.walk_nn _ _ _ _ _))
     | succ j =>
-      rw [← Nat.add_assoc s r 1,Nat.choose_succ_succ,Nat.cast_add,add_comm (α:=ℝ)]
+      rw [← Nat.add_assoc s r 1,Nat.choose_succ_succ,Nat.cast_add,add_comm ((s+r).choose j:ℝ)]
       exact add_le_add (ih (a:=a+1) (j:=j+1) (by omega)) (ih (a:=a+2) (j:=j) (by omega))
 
 end Patterns.Weighted.AxisFlow

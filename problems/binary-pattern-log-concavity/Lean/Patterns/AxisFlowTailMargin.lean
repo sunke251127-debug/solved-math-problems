@@ -21,8 +21,8 @@ theorem tail_reference (hp : 1 ≤ P) (hk : 1 ≤ K) (hu : K ≤ 11990)
     reference P K z < (1-1/12000)*bulk P z*scale 1 k := by
   have hi : (Density.Barrier.level K:ℝ) ≤ 11991 := by
     exact_mod_cast (show Density.Barrier.level K ≤ 11991 by unfold Density.Barrier.level; omega)
-  have hl : (1:ℝ)/11993 ≤ room (Density.Barrier.level K) := by
-    unfold room
+  have hl : (1:ℝ)/11993 ≤ LocalAxis.room (Density.Barrier.level K) := by
+    unfold LocalAxis.room
     exact one_div_le_one_div_of_le (by positivity) (by linarith only [hi])
   apply (Density.Barrier.margin hp hk hz ha).trans_le
   rw [mul_right_comm (1-1/12000)]

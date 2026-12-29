@@ -23,7 +23,7 @@ theorem far_share (hp : 2 ≤ p) (hx : 0 < x) (hu : x < 1) (hz : 0 < z) :
   obtain ⟨he,hf⟩ := Density.share_bounds (by omega : 0 < p) hx hu hz
   apply le_of_mul_le_mul_right _ (sq_pos_of_pos hx)
   apply (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hx.le hw 2)
-    (sub_nonneg.mpr (show Density.share c.p x z^2 ≤ 1 from pow_le_one₀ he.le hf.le))).trans_eq
+    (sub_nonneg.mpr (show Density.share p x z^2 ≤ 1 from pow_le_one₀ he.le hf.le))).trans_eq
   rw [← thin_identity p hx hz,show x^p = x^(p-2)*x^2 by rw [← pow_add,Nat.sub_add_cancel hp]]
   ring
 
@@ -54,7 +54,8 @@ theorem FarCandidate.small_spread (h : FarCandidate P K c z x b) (hu : x ≤ 1/1
       mul_le_mul h.weight ht (by positivity) (by positivity),mul_le_mul_of_nonneg_right hm hx.le,hx]
   have hb : Density.share c.p x z*(1-Density.share c.p x z^2) ≤ x/5000 := by
     linarith only [ha,sq_nonneg (1-Density.share c.p x z),
-      mul_le_of_le_one_left (sub_nonneg.mpr (pow_le_one₀ he.le hf.le)) hf.le]
+      mul_le_of_le_one_left
+        (sub_nonneg.mpr (show Density.share c.p x z^2 ≤ 1 from pow_le_one₀ he.le hf.le)) hf.le]
   have hd := pow_le_pow_left₀ (abs_nonneg _) (broad_loss hp hx hh h.data.small) 2
   rw [sq_abs,Nat.cast_ofNat] at hd
   have hg := angle_spread hp hx hh hz
