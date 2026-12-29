@@ -10997,3 +10997,13 @@ import Patterns
 #print axioms Patterns.Weighted.AxisFlow.RowNewton.AtRate.tiles
 #print axioms Patterns.Weighted.AxisFlow.RowNewton.AtRate.budget
 #print axioms Patterns.Weighted.AxisFlow.RowNewton.AtRate.diagonal
+#print axioms Patterns.Weighted.AxisFlow.WideRow.at_width
+#print axioms Patterns.Weighted.AxisFlow.WideRow.scaled_le
+#print axioms Patterns.Weighted.AxisFlow.WideRow.inside_twice
+#print axioms Patterns.Weighted.AxisFlow.WideRow.scaled_odd
+#print axioms Patterns.Weighted.AxisFlow.WideRow.scaled_square
+#print axioms Patterns.Weighted.AxisFlow.WideRow.scaled_even
+#print axioms Patterns.Weighted.AxisFlow.WideRow.scaled_error
+#print axioms Patterns.Weighted.AxisFlow.WideRow.lift_strict
+#print axioms Patterns.Weighted.AxisFlow.WideRow.high_gain
+#print axioms Patterns.Weighted.AxisFlow.WideRow.rate_gain

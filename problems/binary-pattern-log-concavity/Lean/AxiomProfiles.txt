@@ -10988,3 +10988,13 @@ standard Patterns.Weighted.AxisFlow.RowNewton.Budget.diagonal
 standard Patterns.Weighted.AxisFlow.RowNewton.AtRate.tiles
 standard Patterns.Weighted.AxisFlow.RowNewton.AtRate.budget
 standard Patterns.Weighted.AxisFlow.RowNewton.AtRate.diagonal
+standard Patterns.Weighted.AxisFlow.WideRow.at_width
+standard Patterns.Weighted.AxisFlow.WideRow.scaled_le
+standard Patterns.Weighted.AxisFlow.WideRow.inside_twice
+standard Patterns.Weighted.AxisFlow.WideRow.scaled_odd
+standard Patterns.Weighted.AxisFlow.WideRow.scaled_square
+standard Patterns.Weighted.AxisFlow.WideRow.scaled_even
+standard Patterns.Weighted.AxisFlow.WideRow.scaled_error
+standard Patterns.Weighted.AxisFlow.WideRow.lift_strict
+standard Patterns.Weighted.AxisFlow.WideRow.high_gain
+standard Patterns.Weighted.AxisFlow.WideRow.rate_gain

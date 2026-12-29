@@ -1752,6 +1752,8 @@ For $b\in\{2,4\}$ and $0\le z\le b$, pair the spectral factors except for a poss
 
 To pass from a path to the diagonal product, add $s-i$ free factors. For $1\le b$, $i\le k$ and $s\le k+1$ the total cost satisfies $s-i+bi\le bk+1$. A [common estimate](Patterns/AxisFlowRowScaled.lean) for any admissible cost $t$ gives $(t+1)A\le tH$, where $A$ is the diagonal product and $H$ uses the same two outer rows at the central degree. The [linear choice](Patterns/AxisFlowRowLinear.lean) gives $t=bk+1$.
 
+In the fixed-degree estimate the factor $8$ in the bound for the interior sum can be replaced by $2p$ since $2p\le(p-1)^2$ for $p\ge4$. This also bounds the cross term in the even square. As $4(2i+3)\le5(i+1)^2$ for $i\ge1$, the resulting [error estimate](Patterns/AxisFlowRowWideError.lean) is $d(k+1)(H-B^2)\le zB^2$ for $0\le d\le8p/5$, under the same smoothness, degree and boundary assumptions as above. At $p\ge5$ take $d=8$. Then $24(k+1)-16(t+1)+(5t+8)z>0$ for $0\le t\le4k+1$ and $z\ge2$, giving the [strict comparison](Patterns/AxisFlowRowWideLinear.lean) with $(2-z)/3$.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

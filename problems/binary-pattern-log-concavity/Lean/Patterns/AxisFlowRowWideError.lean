@@ -5,8 +5,8 @@ import Patterns.AxisFlowFibreOddBound
 # A uniform relative error at fixed degree
 
 For every width from four on, smooth unmarked paths
-suffice. The factor six uses the additional ordinary
-tile retained in the even case.
+suffice. The coefficient may be as large as eight fifths
+of the width, including six at width four and eight at width five.
 -/
 
 noncomputable section
@@ -20,19 +20,20 @@ local infixr:67 " ⊛ " => convolve
 
 namespace WideRow
 
-theorem fixed_error {e : Bool} (hh : Fibre.SmoothPath p m.z) (hp : 4 ≤ p)
-    (hz : 1 ≤ m.z) (he : m.boundary=(e.toNat:ℝ)) (hk : 4 ≤ k)
+theorem scaled_error {e : Bool} (hh : Fibre.SmoothPath p m.z) (hp : 4 ≤ p)
+    (hA : 0 ≤ A) (ha : 5*A ≤ 8*(p:ℝ)) (hz : 1 ≤ m.z) (he : m.boundary=(e.toNat:ℝ)) (hk : 4 ≤ k)
     (hr : k ≤ r) (hl : r ≤ s+1) :
     -m.z*entryAt m p n r s^2 ≤
-      6*((k:ℝ)+1)*(entryAt m p n r s^2-entryAt m p n (r-1) s*entryAt m p n (r+1) s) := by
+      A*((k:ℝ)+1)*(entryAt m p n r s^2-entryAt m p n (r-1) s*entryAt m p n (r+1) s) := by
   by_cases ho : r%2=1
   · obtain ⟨i,rfl⟩ : ∃ i, r=2*i+1 := ⟨r/2,by omega⟩
     have hu := loss_odd m hh (by omega : 2*i ≤ s+1) n
-    have hb := odd_cost m hh hp (by omega : 1 ≤ i) s n
+    have hb := scaled_odd m hh hp hA ha (by omega : 1 ≤ i) s n
     have h : (k:ℝ) ≤ 2*i+1 := by exact_mod_cast hr
     rw [Nat.add_sub_cancel]
     exact Fibre.pay_defect m.hz (by positivity)
-      (by linarith : 6*((k:ℝ)+1) ≤ 6*((2*(i:ℝ)+1)+1))
+      (by linarith only [mul_le_mul_of_nonneg_left h hA] : A*((k:ℝ)+1) ≤
+          A*((2*(i:ℝ)+1)+1))
       (mul_nonneg (Fibre.shift_nn _ _ _) (Fibre.shift_nn _ _ _)) hu (sq_nonneg _) hb
   obtain ⟨i,rfl⟩ : ∃ i, r=2*i+2 := ⟨r/2-1,by omega⟩
   rw [show 2*i+2-1=2*i+1 by omega]
@@ -42,11 +43,19 @@ theorem fixed_error {e : Bool} (hh : Fibre.SmoothPath p m.z) (hp : 4 ≤ p)
       (mul_nonneg (by positivity) h₁)
   · have he' : m.boundary=1 := by simpa using he
     have hu := loss_even m hh (by omega) hz he' (by omega : 2*i+1 ≤ s+1) n
-    have hb := even_cost hh hp he' (by omega : 1 ≤ i) s n
+    have hb := scaled_even hh hp ha he' (by omega : 1 ≤ i) s n
     have h : (k:ℝ) ≤ 2*i+2 := by exact_mod_cast hr
-    exact Fibre.pay_defect m.hz (by positivity) (by linarith : 6*((k:ℝ)+1) ≤ 6*(2*(i:ℝ)+3))
+    exact Fibre.pay_defect m.hz (by positivity)
+      (by linarith only [mul_le_mul_of_nonneg_left h hA] : A*((k:ℝ)+1) ≤ A*(2*(i:ℝ)+3))
       (mul_nonneg (Fibre.shift_nn _ _ _) (add_nonneg (Fibre.shift_nn _ _ _) (inside_nn _ _ _ _)))
       hu (sq_nonneg _) hb
+
+theorem fixed_error {e : Bool} (hh : Fibre.SmoothPath p m.z) (hp : 4 ≤ p)
+    (hz : 1 ≤ m.z) (he : m.boundary=(e.toNat:ℝ)) (hk : 4 ≤ k)
+    (hr : k ≤ r) (hl : r ≤ s+1) :
+    -m.z*entryAt m p n r s^2 ≤
+      6*((k:ℝ)+1)*(entryAt m p n r s^2-entryAt m p n (r-1) s*entryAt m p n (r+1) s) :=
+  scaled_error hh hp (by norm_num) (at_width hp) hz he hk hr hl
 
 end WideRow
 

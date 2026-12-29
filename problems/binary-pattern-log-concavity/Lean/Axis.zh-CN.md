@@ -1752,6 +1752,8 @@ $$
 
 从路径到对角乘积要再添 $s-i$ 个自由因子。当 $1\le b$、$i\le k$、$s\le k+1$ 时，总参数满足 $s-i+bi\le bk+1$。对任一可用的参数 $t$，[统一估计](Patterns/AxisFlowRowScaled.lean)给出 $(t+1)A\le tH$，其中 $A$ 是对角乘积，$H$ 则在同样的两个外侧行取中央次数。[线性选取](Patterns/AxisFlowRowLinear.lean)给出 $t=bk+1$。
 
+在固定次数估计中，因 $p\ge4$ 时 $2p\le(p-1)^2$，内部和估计中的因子 $8$ 可换为 $2p$，偶数行平方的交叉项也能用它控制。再用 $i\ge1$ 时的 $4(2i+3)\le5(i+1)^2$，在上面同样的光滑性、次数和边界条件下得到[误差界](Patterns/AxisFlowRowWideError.lean) $d(k+1)(H-B^2)\le zB^2$，其中 $0\le d\le8p/5$。当 $p\ge5$ 时取 $d=8$。在 $0\le t\le4k+1$ 和 $z\ge2$ 时有 $24(k+1)-16(t+1)+(5t+8)z>0$，从而可与 $(2-z)/3$ 作[严格比较](Patterns/AxisFlowRowWideLinear.lean)。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

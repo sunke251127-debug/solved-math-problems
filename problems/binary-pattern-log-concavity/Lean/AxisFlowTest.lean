@@ -1530,3 +1530,9 @@ example {Z : ℝ} (m : Model Z) (p k s b : ℕ)
     (h : RowNewton.AtRate b p m.z) (hb : 1 ≤ b) :
     RowNewton.Budget m p k s (b*k+1) :=
   h.budget hb
+
+example (k : ℕ) {u A B M : ℝ} (hz : 2 ≤ z) (hb : 0 < B)
+    (hu : 0 ≤ u) (ht : u ≤ 4*(k:ℝ)+1) (hc : (u+1)*A ≤ u*M)
+    (hf : -z*B^2 ≤ 8*((k:ℝ)+1)*(B^2-M)) :
+    (2-z)/3 < ((k:ℝ)+1)*(1-A/B^2) :=
+  WideRow.high_gain hz hb hu ht hc hf
