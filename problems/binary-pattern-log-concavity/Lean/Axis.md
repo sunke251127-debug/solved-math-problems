@@ -1714,6 +1714,8 @@ At $p=4$, the [integer test](Patterns/AxisFlowRowGridCheck.lean) checks the kern
 
 The resulting [bilinear inequalities](Patterns/AxisFlowRowGridPolar.lean) pass to nonnegative sums of the corner rows. By [linear interpolation in each variable](Patterns/AxisFlowRowGridInterpolate.lean), a pair with weight in $[0,4]$, a single tile times a pair with weight in $[0,13]$, and two pairs with weights in $[0,13]$ satisfy both [block conditions](Patterns/AxisFlowRowGridBlocks.lean).
 
+For $0\le z\le16/5$ all spectral weights after scaling are at most $64/5<13$. Group the factors in pairs. One leftover factor on an odd path goes with its single tile. On a positive even path, the leading coefficient is $1$ because the perfect matching is unique. Hence one can put a [factor of weight at most one](Patterns/AxisFlowRowSmallFactor.lean) first, so its scaled weight is at most $16/5<4$. These choices prove the [unmarked path conditions at every length](Patterns/AxisFlowRowFourAssembly.lean) for $p=4$.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

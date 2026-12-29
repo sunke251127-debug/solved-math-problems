@@ -1478,3 +1478,11 @@ example {x : ℝ} (hx : 0 ≤ x) (hu : x ≤ 4) :
 example {x y : ℝ} (hx : 0 ≤ x) (hu : x ≤ 13) (hy : 0 ≤ y) (hv : y ≤ 13) :
     RowNewton.Block 7 (Patterns.Conv.convolve (Dimer.pair 4 x) (Dimer.pair 4 y)) :=
   RowNewton.square_block hx hu hy hv
+
+example {n : ℕ} (hn : 0 < n) :
+    ∃ (a : ℝ) (w : List ℝ), 0 ≤ a ∧ a ≤ 1 ∧ PathSpectrum.InRange w ∧
+      w.length+1=n ∧ PathSpectrum.path (2*n)=PathSpectrum.series (a::w) :=
+  RowNewton.even_split hn
+
+example (hz : 0 ≤ z) (hu : z ≤ 16/5) : RowNewton.Certified 4 z :=
+  RowNewton.four_certified hz hu

@@ -1714,6 +1714,8 @@ $$
 
 由[双线性](Patterns/AxisFlowRowGridPolar.lean)可把端点不等式推广到角点行的非负线性组合。对参数[分别作线性插值](Patterns/AxisFlowRowGridInterpolate.lean)可知，权重在 $[0,4]$ 的双格、单格与权重在 $[0,13]$ 的双格的卷积，以及两个权重均在 $[0,13]$ 的双格的卷积，都满足[两项分块条件](Patterns/AxisFlowRowGridBlocks.lean)。
 
+当 $0\le z\le16/5$ 时，缩放后的谱权重均不超过 $64/5<13$。把因子两两分组，若奇数路径剩下一个因子，就把它与单格合并。在正偶数路径上，完美匹配唯一，故最高项系数为 $1$，可以把[权重不超过一的因子](Patterns/AxisFlowRowSmallFactor.lean)放在最前面。缩放后这个因子的权重至多为 $16/5<4$。这样在 $p=4$ 时可证[任意长度的无标记路径都满足条件](Patterns/AxisFlowRowFourAssembly.lean)。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

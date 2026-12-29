@@ -10900,3 +10900,16 @@ import Patterns
 #print axioms Patterns.Weighted.AxisFlow.RowNewton.short_block
 #print axioms Patterns.Weighted.AxisFlow.RowNewton.triple_block
 #print axioms Patterns.Weighted.AxisFlow.RowNewton.square_block
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.top_even
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.top_series
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.small_head
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.even_split
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.four_flat
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.four_sum
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.four_condition
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.Block.attach
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.scaled_weight
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.even_batch
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.even_path
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.odd_batch
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.four_certified

@@ -9,6 +9,6 @@ import Patterns.AxisFlowPivotSecond
 import Patterns.AxisFlowFibreSecond
 import Patterns.AxisFlowRowThreeSecond
 import Patterns.AxisFlowRowScaled
-import Patterns.AxisFlowRowGridBlocks
+import Patterns.AxisFlowRowFourAssembly
 
 /-! Weight derivatives of finite rows by shortening a marked occurrence. -/

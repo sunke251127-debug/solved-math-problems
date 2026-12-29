@@ -10891,3 +10891,16 @@ standard Patterns.Weighted.AxisFlow.RowNewton.cone_block
 standard Patterns.Weighted.AxisFlow.RowNewton.short_block
 standard Patterns.Weighted.AxisFlow.RowNewton.triple_block
 standard Patterns.Weighted.AxisFlow.RowNewton.square_block
+standard Patterns.Weighted.AxisFlow.RowNewton.top_even
+standard Patterns.Weighted.AxisFlow.RowNewton.top_series
+standard Patterns.Weighted.AxisFlow.RowNewton.small_head
+standard Patterns.Weighted.AxisFlow.RowNewton.even_split
+standard Patterns.Weighted.AxisFlow.RowNewton.four_flat
+standard Patterns.Weighted.AxisFlow.RowNewton.four_sum
+standard Patterns.Weighted.AxisFlow.RowNewton.four_condition
+standard Patterns.Weighted.AxisFlow.RowNewton.Block.attach
+standard Patterns.Weighted.AxisFlow.RowNewton.scaled_weight
+standard Patterns.Weighted.AxisFlow.RowNewton.even_batch
+standard Patterns.Weighted.AxisFlow.RowNewton.even_path
+standard Patterns.Weighted.AxisFlow.RowNewton.odd_batch
+standard Patterns.Weighted.AxisFlow.RowNewton.four_certified
