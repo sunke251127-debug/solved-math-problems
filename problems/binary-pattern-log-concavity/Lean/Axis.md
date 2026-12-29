@@ -1577,6 +1577,12 @@ d^2\frac{h^2(2t+h+3)^2}{(t+1)(t+2)(t+h+1)(t+h+2)}.
 $$
 The [resulting test](Patterns/AxisFlowTransportMoveTest.lean) has no dependence on $d$. It applies to interior forward pairs and leaves the boundary and reverse comparisons separate.
 
+### Widths six through eight
+
+Divide the four binomial weights by $(p-2)^2$ and retain $7/9,5/4,15/16,3/8$. The [same cubic](Patterns/AxisFlowTransportSixPoly.lean) works throughout $6\le p\le8$. After the split at $s+q=t+5$, both [polynomial expansions](Patterns/AxisFlowTransportSixSquare.lean) have nonnegative coefficients. Since the cost per squared step decreases with displacement, it suffices to use the four-step cost. For the two earliest lengths the [direct binomial bounds](Patterns/AxisFlowTransportMoveEarly.lean) cover all four widths, including five.
+
+For $6\le p\le8$ and $k\ge4$ this gives [$G\ge-4z/5$](Patterns/AxisFlowTransportSixFirst.lean). At $P=K=1$ smaller scores are already strict. For $z\le5/4$ use the initial window, and for $z>5/4$ the new bound lies above the reference. The [remaining test](Patterns/AxisFlowTransportSixFirst.lean) is restricted to $p=5$.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

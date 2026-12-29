@@ -321,7 +321,7 @@ Lean 稿用 [`Patterns.Weighted.FixedRate.limit`](Lean/Patterns/FixedRateScore.l
 
 **[受限部件的贡献](Lean/Axis.zh-CN.md#bounded-parts)。** 当 $k\ge4$ 时，$G$ 的下界为 $-15z/16$（$p\ge11$）、$-11z/12$（$p=10$）和 $-8z/9$（$p=9$）。当 $P=K=1$ 时等价判据仅余 $5\le p\le8$。验证待核。
 
-**[受限窗口末项的变化](Lean/Axis.zh-CN.md#window-change)。** 当 $5\le p\le8$、$s\ge4$ 且 $q+2\le s$ 时，增加两个受限部件后归一化比率满足 $Q_q(t)\le Q_{q+2}(t+p-2)$。一个标量判据即可处理全部内部正向位移。验证待核。
+**[受限窗口末项的变化](Lean/Axis.zh-CN.md#window-change)。** 对 $6\le p\le8$、$k\ge4$ 有 $G\ge-4z/5$。当 $P=K=1$ 时，剩余判据只涉及 $p=5$。验证待核。
 
 **[固定双格数的逐项比较](Lean/Axis.zh-CN.md#pieces)。** 对任意 $p\ge1$，$s+1$ 个自由部件和 $q$ 个有界部件的相邻余量计数比介于 $1+s/(t+1)$ 和 $1+(s+q)/(t+1)$。当 $q\le s+2$ 且满足链接中的两组条件之一，按双格数分组后的相邻项乘积至多是对应中心项乘积的 $64$ 倍。尚须合并需要移动双格的项。
 

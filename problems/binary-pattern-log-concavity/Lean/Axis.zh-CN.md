@@ -1577,6 +1577,12 @@ d^2\frac{h^2(2t+h+3)^2}{(t+1)(t+2)(t+h+1)(t+h+2)}.
 $$
 [所得判据](Patterns/AxisFlowTransportMoveTest.lean)与 $d$ 无关，适用于内部正向配对，边界与反向比较仍需单独处理。
 
+### 宽度六至八
+
+把四个二项式权重除以 $(p-2)^2$ 后分别保留 $7/9,5/4,15/16,3/8$。[同一个三次式](Patterns/AxisFlowTransportSixPoly.lean)适用于 $6\le p\le8$。在 $s+q=t+5$ 处划分，两侧的[多项式展开](Patterns/AxisFlowTransportSixSquare.lean)系数都非负。代价除以位移的平方后单调递减，故只需用四步代价。对最早的两个长度，[直接二项式比较](Patterns/AxisFlowTransportMoveEarly.lean)覆盖包括五在内的四个宽度。
+
+对 $6\le p\le8$、$k\ge4$，由此得到 [$G\ge-4z/5$](Patterns/AxisFlowTransportSixFirst.lean)。当 $P=K=1$ 时，较小得分已经严格。若 $z\le5/4$，用初始窗口。若 $z>5/4$，新下界严格高于参考值。[剩余判据](Patterns/AxisFlowTransportSixFirst.lean)只涉及 $p=5$。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

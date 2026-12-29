@@ -1323,3 +1323,11 @@ example {p k s r w i j n a t : ℕ} (F : PairFrame p k s r w i j)
     let T := rawSlice p s n w j a
     S.excess T ≤ (((i:ℝ)-j)^2*moveCost t ((p:ℝ)-2))*(S.mid*T.mid) :=
   F.move_excess hp hu hl ht
+
+example {z : ℝ} (hp : 6 ≤ c.p) (hu : c.p ≤ 8) (hk : 4 ≤ c.k)
+    (hz : 0 ≤ z) (hi : 0 < c.row z c.k) : -(4/5*z) ≤ c.gap z :=
+  six_gap hp hu hk hz hi
+
+example {z : ℝ} (hz : 0 ≤ z) : z ∈ valid 1 1 ↔
+    ∀ c : Center, c.p=5 → FirstCheck c z → reference 1 1 z ≤ c.gap z :=
+  first_width_five_iff hz
