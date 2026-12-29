@@ -1309,3 +1309,8 @@ example {p s q t : ℕ} (hp : 2 ≤ p) (hs : 1 ≤ s) :
     ((s:ℝ)+1)*(windowPrice p s q t-windowPrice p s (q+2) (t+(p-2))) ≤
       windowPrice p s q t*windowLast p s (q-1) t :=
   window_price_delay hp hs q t
+
+example {p s q t : ℕ} (hp : 5 ≤ p) (hu : p ≤ 8) (hs : 4 ≤ s) (hq : q+2 ≤ s) :
+    ((t:ℝ)+1)*(t+2)*scoreRate p (s-1) q t ≤
+      (((t+(p-2):ℕ):ℝ)+1)*(((t+(p-2):ℕ):ℝ)+2)*scoreRate p (s-1) (q+2) (t+(p-2)) :=
+  score_rate_pair_move hp hu hs hq t

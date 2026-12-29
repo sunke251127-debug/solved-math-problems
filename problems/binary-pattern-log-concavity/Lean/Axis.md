@@ -1551,6 +1551,24 @@ E=\frac{p B_{s,l}(t-p+1)}{B_{s+1,l+1}(t)},\quad l=\max(q-1,0).
 $$
 Both [triangular estimates](Patterns/AxisFlowTransportWindowLastScale.lean) will be used, $(p-1)E\le2a_t$ and $(p+1)E\le2$, with the share taken at index $l$.
 
+### Two more bounded parts
+
+For $5\le p\le8$, $s\ge4$ and $q+2\le s$, write
+$$
+Q_q(t)=(t+1)(t+2)\frac{B_{s-1,q}(t+2)}{B_{s,q}(t)}.
+$$
+The [normalized comparison](Patterns/AxisFlowTransportWindowMove.lean) is
+$$
+Q_q(t)\le Q_{q+2}(t+p-2).
+$$
+The [factorization](Patterns/AxisFlowTransportWindowFactor.lean) has two consecutive moment factors and $W_q(t)$. Write the moment factors as $s+qa_1$ and $s+1+qa_2$. The shares use $l=\max(q-1,0)$ at lengths $t+1,t$ and free orders $s,s+1$. The [adjacent comparison](Patterns/AxisFlowTransportWindowAdjacent.lean) gives $a_2\le2a_1$. Since the first moment is at most twice the second, one quarter of the first gain can be used in the second factor.
+
+The [combined gain](Patterns/AxisFlowTransportWindowMarginLower.lean) pays for both terms of the price estimate,
+$$
+2-c_p+\frac14\left(2-\frac{c_p s}{s-1}\right)
+\ge \frac2{p-1}+\frac{2(s-1)}{(s+1)(p+1)}.
+$$
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

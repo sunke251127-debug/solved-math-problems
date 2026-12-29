@@ -1551,6 +1551,24 @@ E=\frac{p B_{s,l}(t-p+1)}{B_{s+1,l+1}(t)},\quad l=\max(q-1,0).
 $$
 后面会用到[两条三角估计](Patterns/AxisFlowTransportWindowLastScale.lean)，即 $(p-1)E\le2a_t$ 和 $(p+1)E\le2$，其中剩余比例取下标 $l$。
 
+### 增加两个受限部件
+
+取 $5\le p\le8$、$s\ge4$ 和 $q+2\le s$，记
+$$
+Q_q(t)=(t+1)(t+2)\frac{B_{s-1,q}(t+2)}{B_{s,q}(t)}.
+$$
+[归一化后的比较](Patterns/AxisFlowTransportWindowMove.lean)是
+$$
+Q_q(t)\le Q_{q+2}(t+p-2).
+$$
+[因式分解](Patterns/AxisFlowTransportWindowFactor.lean)给出两个相邻的矩因子和 $W_q(t)$。把两项矩因子写成 $s+qa_1$ 和 $s+1+qa_2$。这里的比例取 $l=\max(q-1,0)$，对应长度 $t+1,t$ 和自由阶数 $s,s+1$。[相邻比较](Patterns/AxisFlowTransportWindowAdjacent.lean)给出 $a_2\le2a_1$。由于第一个矩因子至多是第二个的两倍，可以把第一项增量的四分之一计入第二项。
+
+[合并后的增量](Patterns/AxisFlowTransportWindowMarginLower.lean)足以支付分母修正中的两项，
+$$
+2-c_p+\frac14\left(2-\frac{c_p s}{s-1}\right)
+\ge \frac2{p-1}+\frac{2(s-1)}{(s+1)(p+1)}.
+$$
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较
