@@ -1471,6 +1471,17 @@ $$\frac{4+5(q+2)/(k+1)}{(q+1)(q+2)}.$$
 $$16(p-2)^2(k+1)(q+1)\le (t+1)^2 A H.$$
 使用前面的四项可得[更强的界](Patterns/AxisFlowTransportDirectWide.lean) $G\ge-200(p-2)^2z/(p-1)^4$，适用于 $p\ge15$、$k\ge16$。
 
+<a name="bounded-parts"></a>
+## 长度估计中保留受限部件
+
+**证明稿，验证待核。** 记 $B_{s,q}(t)$ 为 $s+1$ 个自由部件与 $q$ 个取值在 $0,\ldots,p-1$ 的部件组成长度的方案数，负长度按零计。当 $p,s,q\ge1$ 时有[一阶矩恒等式](Patterns/AxisFlowTransportMoment.lean)
+$$(t+1)B_{s-1,q}(t+1)=(s+q)B_{s,q}(t)-pq B_{s,q-1}(t+1-p).$$
+将窗口内的项反向配对，再取[切线界](Patterns/AxisFlowTransportTangentLoss.lean)，所得下界乘子为 $s+15q/16-at$，条件是 $8a(p-1)s\ge9q$ 且 $p\ge2$。
+
+当 $p\ge11$、$s\ge4$、$1\le q<s$ 时，令 $X=s+q$。依次取 $a=1/8,1/8,3/16$ 可得[三次多项式](Patterns/AxisFlowTransportMomentPoly.lean) $F(X,t)$。[比率估计](Patterns/AxisFlowTransportMomentFloor.lean)为
+$$(p-2)^2 F(X,t)\le(t+1)(t+2)(t+3)H.$$
+两组平方分解分别处理[短长度](Patterns/AxisFlowTransportMomentShort.lean) $0\le t\le13$ 与[长长度](Patterns/AxisFlowTransportMomentLong.lean) $t\ge14$，用于正向比较。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

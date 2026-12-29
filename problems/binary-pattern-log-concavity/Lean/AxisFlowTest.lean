@@ -1237,3 +1237,15 @@ example (hp : 5 ≤ c.p) (hk : 4 ≤ c.k) (hz : 0 ≤ z)
 example (hp : 15 ≤ c.p) (hk : 16 ≤ c.k) (hz : 0 ≤ z) (hi : 0 < c.row z c.k) :
     -(200*((c.p:ℝ)-2)^2/((c.p:ℝ)-1)^4*z) ≤ c.gap z :=
   direct_wide_gap hp hk hz hi
+
+example {p s q t : ℕ} (hp : 11 ≤ p) (hs : 4 ≤ s) (hq : 1 ≤ q) (hr : q+1 ≤ s) :
+    ((p:ℝ)-2)^2*momentPoly ((s:ℝ)+q) t ≤ ((t:ℝ)+1)*(t+2)*(t+3)*prevRate p s q t :=
+  moment_floor hp hs hq hr t
+
+example {X Y : ℝ} (hx : 5 ≤ X) (hy : 14 ≤ Y) :
+    64*(X+1)*(X+3)*(Y+2)*(Y+3) ≤ 15*(Y+1)*momentPoly X Y :=
+  moment_long hx hy
+
+example {X Y : ℝ} (hx : 5 ≤ X) (hy : 0 ≤ Y) (ht : Y ≤ 13) :
+    25*(X+1)*X*(X-1)*(Y+3) ≤ 3*(X+5)*momentPoly X Y :=
+  moment_short hx hy ht

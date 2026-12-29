@@ -1471,6 +1471,17 @@ For $B=0$, write $H$ for the previous-entry ratio. A [sufficient condition](Patt
 $$16(p-2)^2(k+1)(q+1)\le (t+1)^2 A H.$$
 The earlier four terms now give the [stronger bound](Patterns/AxisFlowTransportDirectWide.lean) $G\ge-200(p-2)^2z/(p-1)^4$ for $p\ge15$, $k\ge16$.
 
+<a name="bounded-parts"></a>
+## Retaining bounded parts in the length estimate
+
+**Draft, pending verification.** Let $B_{s,q}(t)$ count lengths with $s+1$ free parts and $q$ parts in the range $0,\ldots,p-1$, extending the count by zero at negative lengths. The [first moment](Patterns/AxisFlowTransportMoment.lean) for $p,s,q\ge1$ is
+$$(t+1)B_{s-1,q}(t+1)=(s+q)B_{s,q}(t)-pq B_{s,q-1}(t+1-p).$$
+Reflecting the window and using [a tangent bound](Patterns/AxisFlowTransportTangentLoss.lean) gives a lower multiplier $s+15q/16-at$ whenever $8a(p-1)s\ge9q$ and $p\ge2$.
+
+For $p\ge11$, $s\ge4$ and $1\le q<s$, put $X=s+q$. Three applications with $a=1/8,1/8,3/16$ give a [cubic polynomial](Patterns/AxisFlowTransportMomentPoly.lean) $F(X,t)$. The [ratio estimate](Patterns/AxisFlowTransportMomentFloor.lean) is
+$$(p-2)^2 F(X,t)\le(t+1)(t+2)(t+3)H.$$
+The two square decompositions use [short lengths](Patterns/AxisFlowTransportMomentShort.lean) $0\le t\le13$ and [long lengths](Patterns/AxisFlowTransportMomentLong.lean) $t\ge14$. The estimates concern the forward comparison.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts
