@@ -1591,3 +1591,8 @@ example (p k s r w i j n a : ℕ) (F : PairFrame p k s r w i j)
     (hn : n < sliceStart p s r i a) :
     ScoreSlice.Pays k i j (1/3) 0 (rawSlice p s n r i a) (rawSlice p s n w j a) :=
   F.pivot_edge hp hl hn
+
+example (p : ℕ) (x : ℝ) (hp : 7 ≤ p) (hx : 0 ≤ x) :
+    (p:ℝ)*(p-1:ℝ)*(p-2:ℝ)*(1-x)*x^(p-2) ≤
+      (2-4/(p:ℝ))*windowGeometric (p-1) x :=
+  WindowSlope.geometric hp hx

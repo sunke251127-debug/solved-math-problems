@@ -11074,3 +11074,14 @@ import Patterns
 #print axioms Patterns.Weighted.AxisFlow.pivot_edge_boxes
 #print axioms Patterns.Weighted.AxisFlow.pivot_left
 #print axioms Patterns.Weighted.AxisFlow.PairFrame.pivot_edge
+#print axioms Patterns.Weighted.AxisFlow.WindowSlope.support
+#print axioms Patterns.Weighted.AxisFlow.WindowSlope.term
+#print axioms Patterns.Weighted.AxisFlow.WindowSlope.tangent
+#print axioms Patterns.Weighted.AxisFlow.WindowSlope.tilt_partial
+#print axioms Patterns.Weighted.AxisFlow.WindowSlope.tilt_exact
+#print axioms Patterns.Weighted.AxisFlow.WindowSlope.geometric_closed
+#print axioms Patterns.Weighted.AxisFlow.WindowSlope.first_six
+#print axioms Patterns.Weighted.AxisFlow.WindowSlope.intercept
+#print axioms Patterns.Weighted.AxisFlow.WindowSlope.contact
+#print axioms Patterns.Weighted.AxisFlow.WindowSlope.line
+#print axioms Patterns.Weighted.AxisFlow.WindowSlope.geometric

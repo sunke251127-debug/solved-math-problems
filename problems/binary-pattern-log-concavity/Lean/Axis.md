@@ -1779,6 +1779,17 @@ When $2i=r+1$, there is no positive middle term. Iterating the prefix inequality
 
 Only the two lengths immediately before the middle term becomes positive can yield a forward boundary term. For $p\ge6$ the [binomial factors](Patterns/AxisFlowPivotIncrement.lean) grow at least as fast as $(p-2)^2$. Expanding at $p=6$ therefore gives [both boundary comparisons](Patterns/AxisFlowPivotEarly.lean) throughout this range at slope $1/3$. The forward comparison with positive middle term still requires a bound.
 
+<a name="window-slope"></a>
+## A uniform bound for the geometric sum
+
+**Draft, pending verification.** For $p\ge7$, $m=p-2$ and $x\ge0$ the [uniform inequality](Patterns/AxisFlowPivotGeometric.lean) is
+
+$$
+ p(p-1)(p-2)(1-x)x^m\le (2-4/p)\sum_{i=0}^m(i+1)x^i.
+$$
+
+Divide the sum by $x^m$ for $x>0$ and take its [tangent](Patterns/AxisFlowPivotTangent.lean) at $a=m/(m+2)$. The [slope](Patterns/AxisFlowPivotSlope.lean) follows by telescoping. The [value at contact](Patterns/AxisFlowPivotContact.lean) follows by keeping six terms of $(1+2/m)^m$. The homogeneous proof also covers $x=0$. The comparison of positive middle terms still needs a separate coefficient bound.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

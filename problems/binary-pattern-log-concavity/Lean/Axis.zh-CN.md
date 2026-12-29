@@ -1779,6 +1779,17 @@ $$
 
 在中间项首次为正之前，只有紧挨着的两个长度可能贡献正向边界项。当 $p\ge6$ 时，相应的[二项式系数](Patterns/AxisFlowPivotIncrement.lean)至少按 $(p-2)^2$ 的速度增长。因此在 $p=6$ 展开即可得到这段范围内斜率为 $1/3$ 的[两条边界比较](Patterns/AxisFlowPivotEarly.lean)。中间项为正的正向比较还需另证。
 
+<a name="window-slope"></a>
+## 几何和的统一估计
+
+**证明稿，验证待核。** 对 $p\ge7$、$m=p-2$ 和 $x\ge0$，[统一不等式](Patterns/AxisFlowPivotGeometric.lean)为
+
+$$
+ p(p-1)(p-2)(1-x)x^m\le (2-4/p)\sum_{i=0}^m(i+1)x^i.
+$$
+
+把右侧的和除以 $x^m$，在 $x>0$ 时取 $a=m/(m+2)$ 处的[切线](Patterns/AxisFlowPivotTangent.lean)。逐项相消可得[斜率](Patterns/AxisFlowPivotSlope.lean)，保留 $(1+2/m)^m$ 的前六项可得[切点处的函数值下界](Patterns/AxisFlowPivotContact.lean)。齐次形式的证明还覆盖 $x=0$。中间项为正时的比较还需要另一个系数估计。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较
