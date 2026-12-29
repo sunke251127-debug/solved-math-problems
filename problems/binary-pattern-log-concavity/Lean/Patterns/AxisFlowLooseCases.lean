@@ -1,4 +1,4 @@
-import Patterns.AxisFlowLooseSlack
+import Patterns.AxisFlowLooseFlatShift
 
 /-!
 # The five choices cover every pair of dimer counts
@@ -55,13 +55,16 @@ theorem loose_left (h : LooseStrip p k s a b)
   have hf : u+(i-j)*(p-2) ≤ v+5 := by omega
   obtain _|i := i
   · omega
+  rcases hp.eq_or_lt with h₀|h₀
+  · subst p
+    exact loose_flat (w:=w-3) (j:=j) (v:=v) h ha (by omega) hu (by omega) (by omega) (by omega)
   rcases le_or_gt (i+1-j) 3 with hd|hd
-  · obtain ⟨ht,hy⟩ := loose_near hp hd he' (by omega)
-    exact loose_delete (j:=j) (w:=w-1) (v:=v) h ha (by omega) hu (by omega)
+  · obtain ⟨ht,hy⟩ := loose_near h₀ hd he' (by omega)
+    exact loose_delete (j:=j) (w:=w-1) (v:=v) h h₀ ha (by omega) hu (by omega)
       (by omega) ht hy
-  obtain ⟨hv',ht,hy⟩ := loose_far (s:=s) hp (by omega : 4 ≤ i+1-j) (by omega)
+  obtain ⟨hv',ht,hy⟩ := loose_far (s:=s) h₀ (by omega : 4 ≤ i+1-j) (by omega)
     he' hf (by omega)
-  exact loose_upper (j:=j) (w:=w-3) (v:=v-(p-4)) h ha (by omega) hu (by omega)
+  exact loose_upper (j:=j) (w:=w-3) (v:=v-(p-4)) h h₀ ha (by omega) hu (by omega)
     (by omega) ht hy
 
 theorem LooseStrip.related (h : LooseStrip p k s a b) (n i j : ℕ) : LooseRelated p k n s a b i j := by

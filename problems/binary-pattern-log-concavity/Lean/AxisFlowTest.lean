@@ -920,3 +920,13 @@ example (hp : 1 ≤ P) (hk : 1 ≤ K) (hu : K ≤ 123) (hc : c.fits P K)
     (hz : 0 ≤ z) (ht : z ≤ 6000000000000*c.k) (hi : 0 < c.row z c.k) :
     reference P K z < c.gap z :=
   narrow_linear hp hk hu hc hl hw hh hz ht hi
+
+example (hp : 1 ≤ P) (hw : P ≤ c.p)
+    (hl : 4 ≤ c.p) (hk : 1000000000 ≤ c.k) (hz : 0 ≤ z) :
+    c.row z (c.k-1)*c.row z (c.k+1)/c.row z c.k^2 ≤
+      stripCost c.p*(174+19/10*(z/(P:ℝ)^2/(c.k:ℝ)^2)) :=
+  strip_ratio hp hw hl hk hz
+
+example (hk : 1 ≤ K) (hu : K ≤ 123) :
+    valid 4 K = LongPattern.window 4 K (10^160-1) :=
+  four_window le_rfl (by decide) hk hu (by norm_num)

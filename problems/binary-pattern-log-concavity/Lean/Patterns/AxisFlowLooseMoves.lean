@@ -1,12 +1,11 @@
-import Patterns.AxisFlowLooseReturn
+import Patterns.AxisFlowLooseFlat
 
 /-!
 # A comparison without a length condition
 
-The five possible shifts are unchanged. A factor
-of sixteen on the right allows all lengths and
-all widths at least six once the actual score
-is sufficiently large.
+The five shifts work from width four. The cost is
+sixteen except at width five, where deleting a pair
+recovers only one power of the number of slots.
 -/
 
 noncomputable section
@@ -15,8 +14,17 @@ open Axis Joint Finset
 
 variable {P K J p k s n a b i j q w u v t d r M : ℕ} {c : Center} {z x y A B L S X T R : ℝ}
 
+def stripCost (p : ℕ) : ℝ := if p=5 then 10000000 else 16
+
+theorem strip_min (p : ℕ) : (16:ℝ) ≤ stripCost p := by
+  unfold stripCost
+  split <;> norm_num
+
+theorem strip_div (p : ℕ) {X : ℝ} (hx : 0 ≤ X) : X/stripCost p ≤ X/16 :=
+  div_le_div_of_nonneg_left hx (by norm_num) (strip_min p)
+
 structure LooseStrip (p k s a b : ℕ) : Prop where
-  width : 6 ≤ p
+  width : 4 ≤ p
   score : 1000000000 ≤ k
   order : k ≤ s+1
   lo : k ≤ a+2
@@ -26,7 +34,7 @@ structure LooseStrip (p k s a b : ℕ) : Prop where
   separate : b ≤ a+2
 
 def LooseRelated (p k n s a b i j : ℕ) : Prop :=
-  Moves p k i j (part p n s a i*part p n (s+2) (b+1) j/16)
+  Moves p k i j (part p n s a i*part p n (s+2) (b+1) j/stripCost p)
     (part p n (s+1) (a+1)) (part p n (s+1) b)
 
 theorem loose_zero (h : part p n s a i = 0 ∨ part p n (s+2) (b+1) j = 0) (k : ℕ) :
@@ -48,7 +56,7 @@ theorem loose_same (h : LooseStrip p k s a b)
     part_piece (q:=w) (t:=v+2) (by omega : b=w+2*j) (by omega : n=j*p+(s+1)+w+(v+2))]
   rcases h with ⟨hp,hk,hs,hl,hh,he,h₁,h₂⟩
   have hm := mul_nonneg (piece_nn p s q i (t+2)) (piece_nn p (s+2) (w+1) j v)
-  apply le_trans (div_le_self hm (by norm_num : (1:ℝ) ≤ 16))
+  apply le_trans (div_le_self hm ((by norm_num : (1:ℝ) ≤ 16).trans (strip_min p)))
   apply unchanged (by omega) (by omega)
   rcases hc with ⟨hi,hw,ht⟩|hc
   · exact .inl ⟨hw,by omega,by omega,ht⟩
@@ -65,6 +73,8 @@ theorem loose_full (h : LooseStrip p k s a b)
     part_piece (by omega : a+1=1+2*i) h₁,part_piece (by omega : b=1+2*i) h₁]
   have hh := h.lo
   have hp := h.width
+  have hn := mul_nonneg (piece_nn p s 0 i (v+p+2)) (piece_nn p (s+2) 0 (i+1) v)
+  apply le_trans (mul_le_mul_of_nonneg_left (strip_div p hn) (by positivity))
   linarith only [loose_full_piece (s:=s) (t:=v) (i:=i) (by omega : 2 ≤ p) (by omega : k ≤ 2*(i+1))]
 
 end Patterns.Weighted.AxisFlow

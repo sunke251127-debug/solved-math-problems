@@ -36,19 +36,19 @@ theorem loose_drop (hp : 6 ≤ p) (hk : 1000000000 ≤ k) (hs : k ≤ s+1)
   unfold piece at hn ⊢
   linarith! only [h₁,h₂,h₃,hn]
 
-theorem loose_keep (hp : 6 ≤ p) :
-    1/100*(p:ℝ)^4 ≤ ∑ i ∈ range (p-4+1), boxes p 0 3 i := by
-  have hh : (6:ℝ) ≤ p := by exact_mod_cast hp
-  refine le_trans ?_ (four_keep (a:=3/6) (b:=4/6) (c:=5/6) (d:=1)
+theorem loose_keep (hp : 5 ≤ p) :
+    1/125*(p:ℝ)^4 ≤ ∑ i ∈ range (p-4+1), boxes p 0 3 i := by
+  have hh : (5:ℝ) ≤ p := by exact_mod_cast hp
+  refine le_trans ?_ (four_keep (a:=2/5) (b:=3/5) (c:=4/5) (d:=1)
     (by omega : p-4 < p) ?_ ?_ ?_ ?_ (by norm_num) (by norm_num) (by norm_num) (by norm_num))
   · exact mul_le_mul_of_nonneg_right (by norm_num) (by positivity)
   all_goals rw [Nat.cast_sub (by omega : 4 ≤ p),Nat.cast_ofNat]; linarith only [hh]
 
-theorem loose_four (hp : 6 ≤ p) (q : ℕ)
+theorem loose_four (hp : 5 ≤ p) (q : ℕ)
     (hs : 25*(r+w) ≤ 51*s) (hv : 51*t+26*(p-4) ≤ 25*v)
     (ht : 25*(v+r+1) ≤ 18*p*(r+1)) :
     boxes p s q t * boxes p (r+1) (w+3) (v+(p-4)) ≤
-    73*(boxes p (s+1) (q+3) (t+(p-4))*boxes p r w v) := by
+    91*(boxes p (s+1) (q+3) (t+(p-4))*boxes p r w v) := by
   have ha := boxes_nn p s q t
   have hb := boxes_nn p r w v
   have hc := boxes_nn p (s+1) (q+3) (t+(p-4))
@@ -59,7 +59,7 @@ theorem loose_four (hp : 6 ≤ p) (q : ℕ)
   have hr := mul_le_mul_of_nonneg_right (four_reserve p r w v ht) ha
   linarith! only [hu,he,hr,mul_le_mul_of_nonneg_right hl hb,mul_nonneg hc hb]
 
-theorem loose_return (hp : 6 ≤ p) (hk : 278 ≤ k) (hi : j ≤ i) (hq : q+2 ≤ w)
+theorem loose_return (hp : 5 ≤ p) (hk : 278 ≤ k) (hi : j ≤ i) (hq : q+2 ≤ w)
     (hl : k ≤ 2*(q+i+2)) (hr : w+j+3 ≤ k+2)
     (hs : 25*(s+1+w) ≤ 51*s) (hv : 51*t+26*(p-4) ≤ 25*v)
     (ht : 25*(v+(s+1)+1) ≤ 18*p*(s+1+1)) :

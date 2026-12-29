@@ -1219,6 +1219,8 @@ The [even and odd subsequences](Patterns/AxisFlowEdgeParity.lean) each satisfy a
 
 For $4\le p\le54$ and $k\ge10^{160}$, the [comparison with the reference](Patterns/AxisFlowTailLinear.lean) holds at every length when $1\le K\le123$ and $0\le z\le6\cdot10^{12}k$. At width four the [saddle speed](Patterns/AxisFlowTailFourEdge.lean) is at most $2+3x+4zx^2$ for $x\le1/4$. Thus a bounded total radius places the word in the preceding length range. At width five a [two-power estimate](Patterns/AxisFlowTailFiveEdge.lean) suffices. For larger radii, the [integral estimate](Patterns/AxisFlowTailNarrow.lean) absorbs the weaker upper bound on the variance.
 
+For arbitrary $n$, $p\ge4$ and $k\ge10^9$ the [row ratio](Patterns/AxisFlowLooseAllRatios.lean) is bounded by $C_p(174+1.9z/(P^2k^2))$. The constant is $16$ except at width five, where it is $10^7$. [Returning a pair at width four](Patterns/AxisFlowLooseFlat.lean) preserves both excess lengths. [Deleting a pair at width five](Patterns/AxisFlowLooseFive.lean) gains one power of the score. For $P\le5$ and $1\le K\le123$, [testing score 123](Patterns/AxisFlowLooseFiveExtreme.lean) covers $z\ge6\cdot10^{12}k$. Thus for $4\le P\le54$ and $1\le K\le123$ a [single window](Patterns/AxisFlowLooseFourAll.lean) $k<10^{160}$ works on the whole nonnegative axis.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

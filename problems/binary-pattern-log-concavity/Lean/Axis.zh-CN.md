@@ -1219,6 +1219,8 @@ $$E_j(x,y)=\sum_{i=0}^{\lfloor j/2\rfloor}\frac{x^i y^{j-2i}}{i!(j-2i)!}.$$
 
 对 $4\le p\le54$、$k\ge10^{160}$，若 $1\le K\le123$ 且 $0\le z\le6\cdot10^{12}k$，则在每个串长上都能[严格超过参照值](Patterns/AxisFlowTailLinear.lean)。宽度四时，只要 $x\le1/4$，[鞍点速度](Patterns/AxisFlowTailFourEdge.lean)至多为 $2+3x+4zx^2$。因此总半径较小时，串长在上一段给出的范围内。宽度五只需[二次幂估计](Patterns/AxisFlowTailFiveEdge.lean)。总半径较大时，[积分估计](Patterns/AxisFlowTailNarrow.lean)的余量足以容纳放宽后的方差上界。
 
+对任意 $n$、$p\ge4$、$k\ge10^9$，[三列之比](Patterns/AxisFlowLooseAllRatios.lean)至多为 $C_p(174+1.9z/(P^2k^2))$。除宽度五外，常数都为 $16$。宽度五取 $10^7$。[宽度四移回一对](Patterns/AxisFlowLooseFlat.lean)时，两边的额外长度都不变。[宽度五删去一对](Patterns/AxisFlowLooseFive.lean)时，计数增加一个得分因子。当 $P\le5$ 且 $1\le K\le123$ 时，[试取得分 123](Patterns/AxisFlowLooseFiveExtreme.lean)可覆盖 $z\ge6\cdot10^{12}k$。所以 $4\le P\le54$、$1\le K\le123$ 时，[同一个窗口](Patterns/AxisFlowLooseFourAll.lean) $k<10^{160}$ 对整个非负轴都适用。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较
