@@ -1101,6 +1101,18 @@ $$
 
 The [integral](Patterns/AxisFlowBroadIntegral.lean) of the polynomial times the Gaussian is at most $75000$. For $H\ge2$ use the uniform scale bound. For $H<2$ use $r(m/\sigma)^2\le2916H$. The resulting [central lower bound](Patterns/AxisFlowBroadExclude.lean) is $H/10^8$, which contradicts the required strict upper bound $H/10^9$.
 
+<a name="high-share"></a>
+### High weights and the two root contributions
+
+**Draft, pending verification.** For $K\ge10^{18}$, [the reduction](Patterns/AxisFlowFarShort.lean) assigns any violation to a [candidate](Patterns/AxisFlowFarCandidate.lean) with a long or short word. Write $r$ for the slot count, $x$ for the saddle radius and $\eta$ for the monomer share. In the short case the draft forces
+
+$$
+r\eta<10^5,\quad x>1/10,\quad \eta\le10^{-13},\quad r\le10^{63}.
+$$
+
+If the product were larger or equal, the [secondary root and exterior arc](Patterns/AxisFlowFarCost.lean) would cost at most $(H+1)10^{-12}$ in total, where $H$ is the profile. The [central lower bound](Patterns/AxisFlowFarLower.lean) would then exceed the [tail budget](Patterns/AxisFlowFarTail.lean). The small product and long word cases remain open.
+
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

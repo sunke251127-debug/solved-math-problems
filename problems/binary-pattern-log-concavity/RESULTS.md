@@ -285,6 +285,8 @@ Lean 稿用 [`Patterns.Weighted.FixedRate.limit`](Lean/Patterns/FixedRateScore.l
 
 **[双区间猜想的两个剩余范围](Lean/Axis.zh-CN.md#cutoff-reduction)。** [直接结论](Lean/Patterns/AxisFlowCompactExclude.lean)覆盖所有正整数 $P$ 和 $K\ge2\cdot10^{56}$，以及 $K\ge10^{18}$ 且 $P\le17$ 或 $P\ge55$ 的情形。[全称命题的等价归约](Lean/Patterns/AxisFlowCompactReduction.lean)仍要求证明两部分，其一是任意 $P\ge1$ 与 $1\le K<10^{18}$，其二是 $18\le P\le54$ 与 $10^{18}\le K<e^{129}$，后一部分只剩高权重候选。Lean 证明稿，验证待核。
 
+**[高权重候选](Lean/Axis.zh-CN.md#high-share)。** 当 $K\ge10^{18}$ 时，短串反例必须有 $r\eta<10^5$、$x>1/10$、$\eta\le10^{-13}$、$r\le10^{63}$。这里 $r$ 是列数，$\eta$ 是单格比例，$x$ 是鞍点半径。长串另行处理。验证待核。
+
 **[固定双格数的逐项比较](Lean/Axis.zh-CN.md#pieces)。** 对任意 $p\ge1$，$s+1$ 个自由部件和 $q$ 个有界部件的相邻余量计数比介于 $1+s/(t+1)$ 和 $1+(s+q)/(t+1)$。当 $q\le s+2$ 且满足链接中的两组条件之一，按双格数分组后的相邻项乘积至多是对应中心项乘积的 $64$ 倍。尚须合并需要移动双格的项。
 
 **[从右邻移走一个双格](Lean/Axis.zh-CN.md#to-left)。** 对 $p\ge55$ 和导读所列两组余量及普通格条件，移到左边的逐项代价至多为 $25$。两边都没有普通格时，若 $p\ge32$、$15(t+p)\le4p(s+2)$、$k\le2(i+1)$，移除一个双格后补回非负权重，逐项代价至多为 $9z/(5(kp)^2)$（$k\ge1$）。

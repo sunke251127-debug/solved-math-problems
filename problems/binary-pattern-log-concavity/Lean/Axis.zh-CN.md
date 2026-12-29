@@ -1101,6 +1101,18 @@ $$
 
 多项式乘高斯函数的[积分](Patterns/AxisFlowBroadIntegral.lean)至多为 $75000$。在 $H\ge2$ 时用统一的尺度界，在 $H<2$ 时用 $r(m/\sigma)^2\le2916H$。得到的[中心积分下界](Patterns/AxisFlowBroadExclude.lean)为 $H/10^8$，与反例所需的严格上界 $H/10^9$ 矛盾。
 
+<a name="high-share"></a>
+### 高权重下两根的贡献
+
+**证明稿，验证待核。** 当 $K\ge10^{18}$ 时，[归约](Patterns/AxisFlowFarShort.lean)把潜在反例分为长串和短串两类[候选](Patterns/AxisFlowFarCandidate.lean)。记列数为 $r$，鞍点半径为 $x$，单格比例为 $\eta$。短串必须满足
+
+$$
+r\eta<10^5,\quad x>1/10,\quad \eta\le10^{-13},\quad r\le10^{63}.
+$$
+
+若乘积达到或超过上述界限，[次根和外弧](Patterns/AxisFlowFarCost.lean)合计的积分误差至多为 $(H+1)10^{-12}$，其中 $H$ 是剖面值。这时[中心积分下界](Patterns/AxisFlowFarLower.lean)超过[尾积分容许值](Patterns/AxisFlowFarTail.lean)。小乘积和长串两种情形仍待处理。
+
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

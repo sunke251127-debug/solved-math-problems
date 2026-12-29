@@ -752,3 +752,11 @@ example : FiniteAxis.Universal ↔
     (∀ p k : ℕ, 18 ≤ p → p ≤ 54 → 1000000000000000000 ≤ k →
       (k:ℝ) < Real.exp 129 → AtMostTwo (valid p k)) :=
   universal_cutoffs
+
+example {x b : ℝ} (h : FarCandidate P K c z x b) (hs : ¬LongWord c) :
+    (slotsAt c:ℝ)*Density.share c.p x z < 100000 ∧ 1/10 < x :=
+  h.short_small_share hs
+
+example {x b : ℝ} (h : FarCandidate P K c z x b) (hs : ¬LongWord c) :
+    1/10 < x ∧ Density.share c.p x z ≤ 1/10^13 ∧ (slotsAt c:ℝ) ≤ 10^63 :=
+  h.short_needed hs
