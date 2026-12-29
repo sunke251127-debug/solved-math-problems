@@ -4,6 +4,6 @@ import Patterns.AxisFlowOnlyShortRows
 import Patterns.AxisFlowRegularFloor
 import Patterns.AxisFlowShort
 import Patterns.AxisFlowStairShort
-import Patterns.AxisFlowSlopeFrequency
+import Patterns.AxisFlowCubicGeometric
 
 /-! Weight derivatives of finite rows by shortening a marked occurrence. -/

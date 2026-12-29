@@ -47,7 +47,7 @@ theorem SaddlePoint.normal_slope (h : SaddlePoint c z x) (hr : h.range) (o : Arc
   have hs := h.spread_pos
   have he : o.orient*slopeWeight c z x*(slopeSpread c z x/(c.p:ℝ)^2) =
       o.orient*slopeBeta c z x/(c.p:ℝ)^2 := by
-    rw [slopeWeight,← mul_div_assoc,div_mul_div_cancel₀ hs.ne']
+    rw [slopeWeight,mul_assoc,div_mul_div_cancel₀ hs.ne',← mul_div_assoc]
   rw [he]
   exact h.core_slope hr o
 

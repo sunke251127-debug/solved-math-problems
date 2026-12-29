@@ -811,6 +811,27 @@ $$
  p/\sigma\le1/4000000,\qquad z/p^2<506\ \Longrightarrow\ p/\sigma\le1/100000000 .
 $$
 
+<a name="slope-tolerance"></a>
+
+## Nine integral targets suffice
+
+Write $g=\mu/\sqrt V$, $h=\beta/\sqrt V$, $o=\pm1$ and $D=(p^2B-o\beta)/(2V)$. In the table the three rows denote count, normalized move and rate. A single real multiplier is used on all nine readings.
+
+$$
+ \begin{array}{c|ccc}
+  &\mathrm{mid}&\mathrm{curv}&\mathrm{skew}\\\hline
+  F&1&g^2/2&0\\
+  G&0&0&-og\\
+  H&D&3g^2D/2-gh&0
+ \end{array}
+$$
+
+For $10^{-10}\le E\le1/100$, if the nine absolute errors are at most $E$, the [signed slope error](Patterns/AxisFlowSlopeStability.lean) is at most $7E$. Factoring the [two quartic differences](Patterns/AxisFlowSlopeBlocks.lean) preserves the cancellation of the shared mass before estimating the error. The count in the central column is at least $0.99$, which controls the fourth power in the denominator.
+
+For $P\ge55$, $K\ge10^{18}$, the [obstruction](Patterns/AxisFlowSlopeObstruction.lean) requires a coordinate error greater than $1/2500$ on the first side or greater than $1/100$ on the second. The integral estimates needed to rule this out are still open. Build and axiom checks are pending.
+
+The [outer integral bound](Patterns/AxisFlowSlopeCentral.lean) reduces each normalized reading to $0\le u\le10$ with absolute error at most $1/5000000$ before the common multiplier. For the retained root, $\sqrt r\lvert Y-1\rvert\le8u$ on the intermediate arc. This bound removes the dependence on $p/\sqrt V$ from the tail budget.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

@@ -499,3 +499,25 @@ example {x : ℝ} (h : SaddlePoint c z x) (hr : h.range)
     (c.p:ℝ)/waveSD c z x ≤ 1/4000000 ∧
       (z/(c.p:ℝ)^2 < 506 → (c.p:ℝ)/waveSD c z x ≤ 1/100000000) :=
   h.frequency hr hk
+
+example {x : ℝ} (h : SaddlePoint c z x) (hr : h.range)
+    (hk : 1000000000000000000 ≤ c.k) (o : ArcSide) {u E : ℝ}
+    (hl : 1/10^10 ≤ E) (he : E ≤ 1/100) (hm : h.modelError o u E) :
+    |h.signedBound o-saddlePrediction c z x| ≤ 7*E :=
+  h.model_slope hr hk o hl he hm
+
+example {P K : ℕ} (hp : 55 ≤ P) (hk : 1000000000000000000 ≤ K)
+    (hn : ¬AtMostTwo (valid P K)) :
+    ∃ c : Center, c.fits P K ∧ ∃ z x, ∃ h : SaddlePoint c z x, h.range ∧
+      ∃ o : ArcSide, slopeSide o c z ∧ ∀ u : ℝ, ∃ m : WaveMode, ∃ w : WavePart,
+        slopeTolerance o < |u*w.read (h.normalized o m)-w.read (slopeModel o c z x m)| :=
+  slope_obstruction hp hk hn
+
+example {x : ℝ} (h : SaddlePoint c z x) (hr : h.range)
+    (hk : 1000000000000000000 ≤ c.k) (o : ArcSide) (m : WaveMode) (w : WavePart) :
+    |w.read (h.normalized o m)-m.normalizer c z x*h.centralTrack o m w| ≤ 1/5000000 :=
+  h.central_normalized hr hk o m w
+
+example {p : ℕ} {x : ℝ} (hp : 0 < p) (hx : 0 < x) (hu : x < 1) :
+    (∑ j ∈ range p, phaseLength p x j^3*x^(j+1)) = cubicTile p x*Patterns.Density.words p x :=
+  cubic_sum hp hx hu

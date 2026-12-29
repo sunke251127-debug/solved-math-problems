@@ -811,6 +811,27 @@ $$
  p/\sigma\le1/4000000,\qquad z/p^2<506\ \Longrightarrow\ p/\sigma\le1/100000000 .
 $$
 
+<a name="slope-tolerance"></a>
+
+## 九个积分量需要多高的精度？
+
+记 $g=\mu/\sqrt V$、$h=\beta/\sqrt V$、$o=\pm1$ 及 $D=(p^2B-o\beta)/(2V)$。表中三行依次表示计数、归一化的移动项和微分项。九个读数共用同一个实数倍数。
+
+$$
+ \begin{array}{c|ccc}
+  &\mathrm{mid}&\mathrm{curv}&\mathrm{skew}\\\hline
+  F&1&g^2/2&0\\
+  G&0&0&-og\\
+  H&D&3g^2D/2-gh&0
+ \end{array}
+$$
+
+当 $10^{-10}\le E\le1/100$ 时，若九个读数的绝对误差都不超过 $E$，则[斜率误差](Patterns/AxisFlowSlopeStability.lean)不超过 $7E$。先将[四次式中的两个差值](Patterns/AxisFlowSlopeBlocks.lean)分解，消去共同的质量项，再估计误差。中心计数至少为 $0.99$，因而可以控制分母的四次幂。
+
+对 $P\ge55$、$K\ge10^{18}$，[反例条件](Patterns/AxisFlowSlopeObstruction.lean)要求至少一个坐标误差在前段超过 $1/2500$，或在后段超过 $1/100$。仍需用积分估计排除这两种情形。编译与公理审计待核。
+
+[外圈积分估计](Patterns/AxisFlowSlopeCentral.lean)把每个归一化读数截到 $0\le u\le10$，在乘以共同倍数之前，绝对误差至多 $1/5000000$。对中间圆弧上的保留根，有 $\sqrt r\lvert Y-1\rvert\le8u$。这样尾项估计就不依赖于 $p/\sqrt V$。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

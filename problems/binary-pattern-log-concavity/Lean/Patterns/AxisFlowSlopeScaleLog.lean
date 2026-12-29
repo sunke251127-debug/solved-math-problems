@@ -24,7 +24,7 @@ theorem slope_log_bound (hl : 10^9 ≤ l) : Real.log (2*l) ≤ 22*l/10^9 := by
     linarith only [ht]
   have hu := Real.log_le_sub_one_of_pos (show 0 < 2*l/(2*10^9) by positivity)
   rw [Real.log_div (by positivity) (by positivity)] at hu
-  linarith only [he,hu,hl]
+  linear_combination he + hu + (21/1000000000)*hl
 
 theorem slope_scale_lower (hk : 1000000000000000000 ≤ c.k) : 10^9 ≤ saddleScale c := by
   have ht : (1000000000000000000:ℝ) ≤ slotsAt c := by exact_mod_cast hk.trans (slot_range c).1
