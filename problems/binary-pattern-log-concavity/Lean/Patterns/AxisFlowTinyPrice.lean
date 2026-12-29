@@ -26,7 +26,7 @@ theorem tiny_price (hg : 0 ≤ g) (hd : 0 ≤ d)
   have h₀ : 0 ≤ 1+q := by positivity
   unfold tinyPrice
   linarith only [hn,mul_le_mul_of_nonneg_left hm hg,mul_le_mul_of_nonneg_left hv h₀,
-    mul_nonneg h₀ hd,mul_nonneg h₀ hg]
+    mul_nonneg h₀ hd,mul_nonneg h₀ hg,mul_nonneg hq hg]
 
 theorem CompactScan.tiny_price (h : CompactScan c z x) (hu : x ≤ 1/1000000000) :
     let e := Density.share c.p x z

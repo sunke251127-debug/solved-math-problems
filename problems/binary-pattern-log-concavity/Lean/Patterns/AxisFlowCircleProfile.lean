@@ -20,8 +20,8 @@ open scoped Real
 theorem PulseData.speed_lower (h : PulseData c z x b) : 1 ≤ speed c.p z x := by
   have hh := AxisFlow.speed_lower (show 0 < c.p from c.hp) h.center.1.1 h.center.1.2 h.weight
   have hg := Density.geom_pos h.center.1.1 h.center.1.2
-  unfold initialSpeed at hh
-  split at hh <;> linarith only [hh,hg]
+  have h0 : 1 ≤ initialSpeed c.p := by unfold initialSpeed; split <;> norm_num
+  exact h0.trans (by linarith! only [hh,hg])
 
 theorem PulseData.profile_eq (h : PulseData c z x b) :
     Density.profile c.p x z*waveSD c z x^2 = (slotsAt c:ℝ)*speed c.p z x^2 := by

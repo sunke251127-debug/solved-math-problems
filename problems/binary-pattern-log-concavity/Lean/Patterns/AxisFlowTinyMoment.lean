@@ -35,7 +35,7 @@ theorem tiny_cube (hp : 0 < p) (hw : p ≤ 54)
     rw [sum_eq_zero]
     · exact sq_nonneg x
     intro j hj
-    exact if_neg (fun he => h (he ▸ hj))
+    exact if_neg (fun he : j = 1 => h (he ▸ hj))
   have h₁ : (p:ℝ) ≤ 54 := by exact_mod_cast hw
   have h₂ := mul_le_mul hg hm hx.le (hx.le.trans hg)
   linarith only [ha,hb,h₂,sq_nonneg x,mul_le_mul_of_nonneg_right hu (sq_nonneg x),

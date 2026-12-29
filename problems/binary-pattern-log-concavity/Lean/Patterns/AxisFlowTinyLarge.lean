@@ -46,8 +46,8 @@ theorem tiny_large (hp : 4 ≤ p) (hw : p ≤ 54) (hx : 0 < x) (hu : x ≤ 1/100
   obtain ⟨he,hf⟩ := Density.share_bounds h₀ hx hh hz
   have hd := power_share (show 2 ≤ p by omega) hx hh hz
   have hy : Density.share p x z*(1-Density.share p x z^2) ≤ 8*1187800*x^(p-2) := by
-    have hq := mul_le_of_le_one_left
-      (sub_nonneg.mpr (pow_le_one₀ he.le hf.le)) hf.le
+    have hq : Density.share p x z*(1-Density.share p x z^2) ≤ 1-Density.share p x z^2 :=
+      mul_le_of_le_one_left (sub_nonneg.mpr (pow_le_one₀ he.le hf.le)) hf.le
     linarith only [hq,hd,sq_nonneg (1-Density.share p x z),
       mul_le_mul_of_nonneg_right ht (pow_nonneg hx.le (p-2))]
   rw [angleExtra]

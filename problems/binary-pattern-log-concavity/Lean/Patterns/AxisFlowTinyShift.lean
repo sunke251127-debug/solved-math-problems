@@ -37,6 +37,6 @@ theorem tiny_shift (hg : 0 ≤ g) (ht : 0 ≤ t) (hy : 0 ≤ y) (hu : y ≤ g)
   have hm := bell_unit (d*t)
   rw [abs_mul,abs_of_nonneg ht] at hh hm
   linarith only [ha,hm,mul_le_mul_of_nonneg_left hh (show 0 ≤ t^2*(g+y) by positivity),
-    mul_le_mul_of_nonneg_right hu (show 0 ≤ |d|*t^3 by positivity)]
+    mul_le_mul_of_nonneg_right hu (show 0 ≤ |d| * t^3 by positivity)]
 
 end Patterns.Weighted.AxisFlow

@@ -26,7 +26,8 @@ theorem angle_scale (p : ℕ) (hx : 0 < x) (hz : 0 < z) :
   have hg : 0 < Density.gap p z x := Density.gap_pos hx hz
   calc
     _ = Density.words p x^2*((Density.gap p z x^2-Density.words p x^2)/4) := by
-      unfold Density.share Density.root
+      have he : Density.share p x z = Density.words p x / Density.gap p z x := rfl
+      rw [he,Density.root]
       field_simp <;> ring
     _ = _ := by rw [saddle_identity p hx hz]; ring
 
@@ -34,7 +35,7 @@ theorem angle_short (hp : 0 < p) (hx : 0 < x) (hu : x < 1) :
     Density.words p x*(1-x) ≤ x := by
   have hh : Density.words p x*(1-x)=x*(1-x^p) := by
     have hn := sub_pos.mpr hu
-    unfold Density.words Density.geom
+    unfold Density.words
     field_simp <;> ring
   rw [hh]
   linarith only [mul_nonneg hx.le (pow_nonneg hx.le p)]
@@ -43,7 +44,7 @@ theorem angle_pay (hp : 0 < p) (hx : 0 < x) (hu : x < 1) (hz : 0 < z) (t : ℝ) 
     2*Density.gap p z x^2*Density.words p x*Density.root p z x*
       angleLoss p x (Density.share p x z) t ≤ x^2*(z*x^p)*angleCost p t := by
   have hm := Density.words_pos hp hx hu
-  have hh := pow_le_pow_left₀ (mul_nonneg hm.le (sub_nonneg.mpr hu)) (angle_short hp hx hu) 2
+  have hh := pow_le_pow_left₀ (mul_nonneg hm.le (sub_nonneg.mpr hu.le)) (angle_short hp hx hu) 2
   rw [mul_pow] at hh
   rw [angleLoss,← mul_assoc,← mul_assoc,angle_scale p hx hz]
   linarith only [mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hh
