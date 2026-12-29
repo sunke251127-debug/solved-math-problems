@@ -1159,6 +1159,8 @@ The [obstruction theorem](Patterns/AxisFlowHighContact.lean) produces a row fail
 
 The [first mean inequality](Patterns/AxisFlowHighVariance.lean) follows from a [second-moment induction](Patterns/AxisFlowHighInduction.lean). At each intermediate even row the [single-step fraction](Patterns/AxisFlowHighRare.lean) is at most $10^5/r$. A dimer leaves the centered consumption unchanged. This gives variance at most $4\cdot10^{10}p^2$ and a mean displacement of at most $2\cdot10^5p$ from the center, independently of the slot count.
 
+The same variance controls [a change of order](Patterns/AxisFlowHighOrder.lean) and [an offset](Patterns/AxisFlowHighShift.lean). Moving $d\le p$ sites lowers the free mean by between $(1-10^{-7}t)d$ and $d$, with $t=ps/n$. If $q$ is the conditional single-step probability and $q_0$ its zero-order value, [the difference](Patterns/AxisFlowHighDistance.lean) satisfies $\lvert q-q_0\rvert\le6tq$. The factor $q$ is needed at the final even row.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

@@ -1159,6 +1159,8 @@ $$
 
 [第一个均值不等式](Patterns/AxisFlowHighVariance.lean)来自[二阶矩归纳](Patterns/AxisFlowHighInduction.lean)。对递推中每个偶数列，[首步走单格的占比](Patterns/AxisFlowHighRare.lean)至多为 $10^5/r$，双格则不改变中心化耗时。因此方差至多为 $4\cdot10^{10}p^2$，均值离中心至多为 $2\cdot10^5p$，两者均与列数无关。
 
+同一个方差上界还能控制[变换阶数](Patterns/AxisFlowHighOrder.lean)和[移动位置](Patterns/AxisFlowHighShift.lean)的代价。偏移 $d\le p$ 格时，自由均值的下降量介于 $(1-10^{-7}t)d$ 与 $d$ 之间，其中 $t=ps/n$。记单格条件概率为 $q$，零阶时为 $q_0$，则[概率之差](Patterns/AxisFlowHighDistance.lean)满足 $\lvert q-q_0\rvert\le6tq$。保留因子 $q$ 才能在最后一个偶数列用到单格占比的上界。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

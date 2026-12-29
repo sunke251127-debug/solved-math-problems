@@ -816,3 +816,13 @@ example {Z : ℝ} {m : Model Z} {p n r s a h : ℕ} (H : HighRow m p n r s)
 example {Z : ℝ} {m : Model Z} {p n r s : ℕ} (H : HighRow m p n r s) :
     freeMean (tier m p n (r+1) 0) s ≤ (n:ℝ)-49/100*((p:ℝ)*s) :=
   H.right_mean
+
+example {Z : ℝ} {m : Model Z} {p n r s d : ℕ} (H : HighRow m p n r s)
+    (hi : i ≤ r) (hd : d ≤ p) :
+    (1-loadFactor p n s/10000000)*d ≤
+      freeMean (tier m p n i 0) s-freeMean (tier m p n i d) s :=
+  (H.shift hi hd).1
+
+example {Z : ℝ} {m : Model Z} {p n r s : ℕ} (H : HighRow m p n r s) (hi : i ≤ r) :
+    |conditional m p n i s-lead m i| ≤ 6*loadFactor p n s*conditional m p n i s :=
+  H.fraction hi
