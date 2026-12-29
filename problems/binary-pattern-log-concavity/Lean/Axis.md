@@ -1113,6 +1113,14 @@ $$
 If the product were larger or equal, the [secondary root and exterior arc](Patterns/AxisFlowFarCost.lean) would cost at most $(H+1)10^{-12}$ in total, where $H$ is the profile. The [central lower bound](Patterns/AxisFlowFarLower.lean) would then exceed the [tail budget](Patterns/AxisFlowFarTail.lean). The small product and long word cases remain open.
 
 
+The [short-word prefactor](Patterns/AxisFlowFarExponential.lean) also has an additive bound. Put $j=\min\{i\ge K:i\text{ odd}\}$ and $L=j\,\mathrm{loss}(j,z/P^2)$. The [signed comparison level](Patterns/AxisFlowFarLevel.lean) is $1001/1000-L$. The [word sum](Patterns/AxisFlowFarWords.lean) keeps the final power after pairing the other terms, giving $2\sqrt z\,\eta\ge P-3/25$. In combination with the first odd index this yields
+
+$$
+4r\exp(-2(r-1)\eta)\le L+8/25.
+$$
+
+This controls the coefficient before integrating the second branch. The angle dependence still needs a separate estimate.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

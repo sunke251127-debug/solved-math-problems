@@ -1113,6 +1113,14 @@ $$
 若乘积达到或超过上述界限，[次根和外弧](Patterns/AxisFlowFarCost.lean)合计的积分误差至多为 $(H+1)10^{-12}$，其中 $H$ 是剖面值。这时[中心积分下界](Patterns/AxisFlowFarLower.lean)超过[尾积分容许值](Patterns/AxisFlowFarTail.lean)。小乘积和长串两种情形仍待处理。
 
 
+[短串的次根系数](Patterns/AxisFlowFarExponential.lean)还有一个加法上界。取 $j=\min\{i\ge K:i\text{ odd}\}$ 和 $L=j\,\mathrm{loss}(j,z/P^2)$。[有符号比较值](Patterns/AxisFlowFarLevel.lean)为 $1001/1000-L$。[幂和估计](Patterns/AxisFlowFarWords.lean)将前面的项配对后保留末项，得到 $2\sqrt z\,\eta\ge P-3/25$。结合首个奇数位置的估计可得
+
+$$
+4r\exp(-2(r-1)\eta)\le L+8/25.
+$$
+
+这一步控制次根积分前的系数，角度变化还需单独估计。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

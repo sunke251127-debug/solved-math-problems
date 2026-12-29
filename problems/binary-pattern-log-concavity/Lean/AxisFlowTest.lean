@@ -760,3 +760,12 @@ example {x b : ℝ} (h : FarCandidate P K c z x b) (hs : ¬LongWord c) :
 example {x b : ℝ} (h : FarCandidate P K c z x b) (hs : ¬LongWord c) :
     1/10 < x ∧ Density.share c.p x z ≤ 1/10^13 ∧ (slotsAt c:ℝ) ≤ 10^63 :=
   h.short_needed hs
+
+example {x b : ℝ} (h : FarCandidate P K c z x b) :
+    -2 ≤ farLevel P K z ∧ farLevel P K z ≤ 1 ∧ c.gap z ≤ farLevel P K z :=
+  h.level
+
+example {x b : ℝ} (h : FarCandidate P K c z x b) (hs : ¬LongWord c) :
+    4*(slotsAt c:ℝ)*Real.exp (-(2*((slotsAt c:ℝ)-1)*Density.share c.p x z)) ≤
+      farLoad P K z+8/25 :=
+  h.prefactor hs
