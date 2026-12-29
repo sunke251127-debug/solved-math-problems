@@ -974,6 +974,8 @@ The [complementary index](Patterns/AxisFlowEdgeReverse.lean) replaces the index 
 
 At $p=3$, a dimer consumes one unit of excess. The [binomial sum](Patterns/AxisFlowTripleSeries.lean) puts the same factor $z+2$ in the three rows. It cancels in their comparison. The [width-three draft](Patterns/AxisFlowTripleGap.lean) gives $G>1$ for $z\ge0$ and $n\le2k+10^5$. At a contact with $G\le1$ and $0<z\le1187800$, [total variance](Patterns/AxisFlowEdgeTotal.lean) satisfies $rV>49000$. Verification pending.
 
+At $p=2$ the shortest two singles have the same length as a dimer. Write $t=(1+\sqrt{1+4z})/2$, $e=1/(2t-1)$. Multiplying the coefficient at excess $j$ by $j!$ gives an [exact recurrence](Patterns/AxisFlowDoubleRecurrence.lean). For $s\ge10^6$, $r\ge50000$, $0\le j\le100004$ and $0\le z\le1187800$, the [moment bounds](Patterns/AxisFlowDoubleBound.lean) use bases $s+er\pm(10^5+2j)$ and a common scale $et^{r+1}$ with relative error at most $10^{-9}$ in the scale. The [comparison](Patterns/AxisFlowDoubleGap.lean) gives $G>1$ for $n\le2k+10^5$. At a positive-weight contact with $G\le1$ this forces $rV>49000$ in the saddle notation. Verification pending.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts
