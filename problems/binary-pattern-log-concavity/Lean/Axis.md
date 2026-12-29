@@ -1490,6 +1490,12 @@ For $t\ge14$, use $4(k+1)(q+1)\le(X+1)(X+3)$. For $t\le13$, the numerator of the
 
 At $P=K=1$ any competing center of width at least eleven would require $z>55/32$. The linear bound then strictly exceeds the reference. The [remaining test](Patterns/AxisFlowTransportElevenFirst.lean) is equivalent to validity and ranges over $5\le p\le10$. Each width still includes varying scores, lengths and weights.
 
+### Width ten
+
+The four binomial weights are exactly $45,120,210,252$. With $d$ the hit difference, the [two length estimates](Patterns/AxisFlowTransportTenSquares.lean) have respective thresholds $t\ge9$ for $d=1$ and $t\ge16$ for any $d\ge1$. Otherwise $t\le15$ and $t\le8d$, so the [whole product](Patterns/AxisFlowTransportTenHead.lean) uses length factors at most $16d$ and $17d$.
+
+This gives [$G\ge-11z/12$](Patterns/AxisFlowTransportTen.lean) for $p=10$, $k\ge4$. A tie at $P=K=1$ would require $z>45/28$, where this bound is strict against the reference. The [remaining test](Patterns/AxisFlowTransportTenFirst.lean) now uses $5\le p\le9$.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

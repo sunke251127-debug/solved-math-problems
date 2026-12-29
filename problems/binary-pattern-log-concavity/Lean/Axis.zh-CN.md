@@ -1490,6 +1490,12 @@ $$G\ge-15z/16.$$
 
 当 $P=K=1$ 时，宽度至少为十一的竞争中心必须满足 $z>55/32$，这时所得线性下界严格高于参考值。与有效性等价的[剩余判据](Patterns/AxisFlowTransportElevenFirst.lean)仅涉及 $5\le p\le10$。每个宽度仍涉及不同的得分、长度和权重。
 
+### 宽度十
+
+四个二项式权重恰为 $45,120,210,252$。记命中次数差为 $d$。[两段长度估计](Patterns/AxisFlowTransportTenSquares.lean)分别从 $t\ge9$ 开始处理 $d=1$，从 $t\ge16$ 开始处理任意 $d\ge1$。其余情形有 $t\le15$ 且 $t\le8d$，故[整个乘积](Patterns/AxisFlowTransportTenHead.lean)中的两个长度因子分别至多为 $16d$ 和 $17d$。
+
+由此得到 [$G\ge-11z/12$](Patterns/AxisFlowTransportTen.lean)，条件是 $p=10$、$k\ge4$。当 $P=K=1$ 时，若出现等号则 $z>45/28$，在此范围所得下界严格高于参考值。[剩余判据](Patterns/AxisFlowTransportTenFirst.lean)仅涉及 $5\le p\le9$。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

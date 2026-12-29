@@ -1259,3 +1259,13 @@ example (hp : 11 ≤ c.p) (hz : 0 ≤ z) (hi : 0 < c.row z c.k) :
 example (hz : 0 ≤ z) : z ∈ valid 1 1 ↔
     ∀ c : Center, 5 ≤ c.p → c.p ≤ 10 → FirstCheck c z → reference 1 1 z ≤ c.gap z :=
   first_six_widths_iff hz
+
+example (hp : c.p=10) (hk : 4 ≤ c.k) (hz : 0 ≤ z) (hi : 0 < c.row z c.k) :
+    -(11/12*z) ≤ c.gap z := ten_gap hp hk hz hi
+
+example (hp : c.p=10) (hz : 0 ≤ z) (hi : 0 < c.row z c.k) :
+    reference 1 1 z < c.gap z := first_ten_strict hp hz hi
+
+example (hz : 0 ≤ z) : z ∈ valid 1 1 ↔
+    ∀ c : Center, 5 ≤ c.p → c.p ≤ 9 → FirstCheck c z → reference 1 1 z ≤ c.gap z :=
+  first_five_widths_iff hz
