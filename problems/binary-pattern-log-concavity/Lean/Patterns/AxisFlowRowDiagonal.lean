@@ -46,7 +46,7 @@ theorem diagonal (hs : 1 ≤ s) (hr : 2 ≤ r)
     ((s:ℝ)+1)*(value m n (r-1) (s-1)*value m n (r+1) (s+1)) ≤
       (s:ℝ)*(value m n (r-1) s*value m n (r+1) s) := by
   have hx := lower_compare m hs hr hl hn
-  have hy := Fibre.forward (regular_pairs (Or.inr (show 3=3 by rfl)) m.hz) hl n
+  have hy := Fibre.forward (Fibre.short_path (Or.inr (show 3=3 by rfl)) m.hz) hl n
   apply le_of_mul_le_mul_right _ hb
   unfold value at *
   linarith only [mul_le_mul_of_nonneg_right hx (Fibre.row_nn m 3 s n (r+1) 0),

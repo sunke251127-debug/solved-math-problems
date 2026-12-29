@@ -29,7 +29,7 @@ theorem bare_track (m : Model Z) (hi : i ≤ s) (hs : 1 ≤ s) :
 
 theorem upper_order (m : Model Z) (hi : i ≤ s) (hij : i ≤ j) (hj : j ≤ i+2) :
     Precedes (track (Weighted.bare m) 3 i s) (track (Weighted.bare m) 3 j s) := by
-  have hr : RegularPairs 3 m.z := regular_pairs (Or.inr rfl) m.hz
+  have hr : Fibre.SmoothPath 3 m.z := Fibre.short_path (Or.inr rfl) m.hz
   rcases (show j=i ∨ j=i+1 ∨ j=i+2 by omega) with rfl|rfl|rfl
   · exact fun _ _ _ => le_of_eq (mul_comm _ _)
   · exact (Fibre.bare_pair hr (by omega : i ≤ s+1)).1

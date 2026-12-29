@@ -1389,7 +1389,7 @@ example (hz : 0 ≤ z) : z ∈ valid 2 1 ↔
 
 example {Z : ℝ} (m : Model Z) {p s r : ℕ} (hp : p=2 ∨ p=3) (hr : r ≤ s+1) :
     Patterns.Length.Precedes (Avoid.track m p r s) (Avoid.track m p (r+1) s) :=
-  Fibre.track_order (regular_pairs hp m.hz) hr
+  Fibre.track_order (Fibre.short_path hp m.hz) hr
 
 example {Z : ℝ} (m : Model Z) {e : Bool} {n r s t : ℕ}
     (he : m.boundary=(e.toNat:ℝ)) (hr : 1 ≤ r) (hr' : r ≤ s+1) (hn : 2*r ≤ n)
@@ -1456,3 +1456,11 @@ example (hz : 0 ≤ z) : z ∈ valid 2 1 ↔
     ∀ c : Center, 4 ≤ c.p → c.p ≤ 40 → 4 ≤ c.k → (26 ≤ c.p → c.k ≤ 15) →
       0 < c.row z c.k → reference 2 1 z ≤ c.gap z :=
   second_four_up_iff hz
+
+example {Z : ℝ} (m : Model Z) {p k s r n : ℕ}
+    (h : RowNewton.Certified p m.z) (hp : 1 ≤ p) (hk : 2 ≤ k)
+    (hsk : s ≤ k+1) (hrk : r ≤ k+1) (hs : 1 ≤ s) (hr : 2 ≤ r)
+    (hl : r ≤ s+1) (hn : r-1+s ≤ n) (hb : 0 < RowNewton.entryAt m p n r s) :
+    (2*(k:ℝ)+1)*(RowNewton.entryAt m p n (r-1) (s-1)*RowNewton.entryAt m p n (r+1) (s+1)) ≤
+      2*(k:ℝ)*(RowNewton.entryAt m p n (r-1) s*RowNewton.entryAt m p n (r+1) s) :=
+  h.diagonal hp hk hsk hrk hs hr hl hn hb

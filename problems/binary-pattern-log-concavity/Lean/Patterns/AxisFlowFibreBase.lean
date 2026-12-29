@@ -5,8 +5,9 @@ import Patterns.StripOrder
 # Length kernels at a fixed binomial degree
 
 An unmarked row with i slots and fixed binomial degree s has
-s+1−i extra free factors. Regularity of the pairs suffices.
-This includes widths two and three at every activity.
+s+1−i extra free factors. Only the full unmarked row must
+have a log-concave kernel. Regularity of the individual
+pairs at widths two and three implies this at all weights.
 -/
 
 noncomputable section
@@ -20,17 +21,23 @@ local infixr:67 " ⊛ " => convolve
 
 namespace Fibre
 
-theorem bare_smooth (h : RegularPairs p m.z) (c i : ℕ) :
+def SmoothPath (p : ℕ) (z : ℝ) : Prop :=
+  ∀ i, Smooth (unmarked p z i)
+
+theorem short_path (hp : p=2 ∨ p=3) (hz : 0 ≤ z) : SmoothPath p z :=
+  plain_smooth (regular_pairs hp hz)
+
+theorem bare_smooth (h : SmoothPath p m.z) (c i : ℕ) :
     Smooth (tiles (Weighted.bare m) p c i) := by
   induction c with
   | zero =>
     rw [tiled_bare]
-    exact plain_smooth h i
+    exact h i
   | succ c ih =>
     rw [← Dimer.extra]
     exact Or.inr (ih.right unit_kernel)
 
-theorem bare_kernel (h : RegularPairs p m.z) (hi : i ≤ s+1) :
+theorem bare_kernel (h : SmoothPath p m.z) (hi : i ≤ s+1) :
     Kernel (track (Weighted.bare m) p i s) := by
   have hh := bare_smooth h (s+1-i) i
   rw [expansion,Nat.sub_add_cancel hi,tiled_track] at hh

@@ -18,7 +18,7 @@ local infixr:67 " ⊛ " => convolve
 
 namespace Fibre
 
-variable (m p s n) (hr : RegularPairs p m.z)
+variable (m p s n) (hr : SmoothPath p m.z)
 include hr
 
 theorem defect_even (i a : ℕ) (hi : 2*i ≤ s+1) :

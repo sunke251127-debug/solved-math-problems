@@ -19,7 +19,7 @@ local infixr:67 " ⊛ " => convolve
 
 namespace Fibre
 
-theorem track_order (h : RegularPairs p m.z) (hi : i ≤ s+1) :
+theorem track_order (h : SmoothPath p m.z) (hi : i ≤ s+1) :
     Precedes (track m p i s) (track m p (i+1) s) := by
   cases i with
   | zero =>
@@ -39,7 +39,7 @@ theorem raise (m : Model Z) (p s i : ℕ) :
   rw [← tiled_track,← tiled_track,Length.swap]
   rfl
 
-theorem forward (h : RegularPairs p m.z) (hi : i ≤ s+1) (n : ℕ) :
+theorem forward (h : SmoothPath p m.z) (hi : i ≤ s+1) (n : ℕ) :
     row m p s n i 0 * row m p (s+1) n (i+1) 0 ≤
       row m p s n (i+1) 0 * row m p (s+1) n i 0 := by
   change track m p i s (n+1)*track m p (i+1) (s+1) (n+1) ≤
@@ -47,7 +47,7 @@ theorem forward (h : RegularPairs p m.z) (hi : i ≤ s+1) (n : ℕ) :
   rw [← raise,← raise,mul_comm (track m p (i+1) s (n+1))]
   exact peak (track_order h hi) unit_kernel.nn (n+1)
 
-theorem minor (h : RegularPairs p m.z) (hi : i ≤ s+1) (hab : a ≤ b) :
+theorem minor (h : SmoothPath p m.z) (hi : i ≤ s+1) (hab : a ≤ b) :
     row m p s n i a*row m p s n (i+1) b ≤
       row m p s n i b*row m p s n (i+1) a := by
   simp only [← track_at]

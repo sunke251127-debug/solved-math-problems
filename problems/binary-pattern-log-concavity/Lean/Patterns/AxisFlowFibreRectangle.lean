@@ -23,7 +23,7 @@ theorem rectangle (he : m.boundary=(e.toNat:ℝ)) (hroom : r ≤ s+1) (hr : 1 �
     (hu : 0 < fixed m n r s) :
     ((s:ℝ)+1)*((t:ℝ)+1)*(fixed m n (r-1) (s-1)*fixed m n (r+1) (s+1)) ≤
       (s:ℝ)*t*(fixed m n (r-1) s*fixed m n (r+1) s) := by
-  have hx := regular_pairs (Or.inl (show 2=2 by rfl)) m.hz
+  have hx := Fibre.short_path (Or.inl (show 2=2 by rfl)) m.hz
   have hl := forward hx (by omega : r-1 ≤ s-1+1) n
   rw [Nat.sub_add_cancel hr,Nat.sub_add_cancel hs] at hl
   have hr' := forward hx hroom n

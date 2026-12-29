@@ -21,7 +21,7 @@ namespace RowNewton
 
 theorem outer_product (m : Model Z) (n s a : ℕ) :
     shifted n s a*shifted n s (a+3) ≤ shifted n s (a+1)*shifted n s (a+2) := by
-  have hf := Fibre.bare_kernel (regular_pairs (Or.inr (show 3=3 by rfl)) m.hz)
+  have hf := Fibre.bare_kernel (Fibre.short_path (Or.inr (show 3=3 by rfl)) m.hz)
     (show 0 ≤ s+1 by omega)
   have h := hf.translate (show a ≤ a+2 by omega) (show n ≤ n+1 by omega)
   rw [show n-(a+2)=n+1-(a+3) by omega,show n-a=n+1-(a+1) by omega] at h

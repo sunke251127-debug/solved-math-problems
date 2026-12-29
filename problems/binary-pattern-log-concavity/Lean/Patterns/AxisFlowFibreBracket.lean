@@ -33,7 +33,7 @@ theorem track_first :
 
 variable {m p s}
 
-theorem bare_pair (h : RegularPairs p m.z) (hi : i ≤ s+1) :
+theorem bare_pair (h : SmoothPath p m.z) (hi : i ≤ s+1) :
     Strip.Bracket p (track (Weighted.bare m) p i s) (track (Weighted.bare m) p (i+1) s) := by
   induction i with
   | zero =>
@@ -43,7 +43,7 @@ theorem bare_pair (h : RegularPairs p m.z) (hi : i ≤ s+1) :
     rw [track_top]
     exact (ih (by omega)).next (bare_kernel h hi) (Weighted.bare m).hz
 
-theorem bare_skip (h : RegularPairs p m.z) (hi : i ≤ s) :
+theorem bare_skip (h : SmoothPath p m.z) (hi : i ≤ s) :
     Precedes (track (Weighted.bare m) p i s) (track (Weighted.bare m) p (i+2) s) := by
   rw [track_top]
   have hf := bare_kernel h (by omega : i ≤ s+1)

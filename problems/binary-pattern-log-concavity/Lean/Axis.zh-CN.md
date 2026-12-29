@@ -1701,6 +1701,15 @@ $$
 
 当 $k\ge4$ 时，得到与宽度二相同的相对误差界。在 $p=3$、$z\ge1$ 时，[四种方向](Patterns/AxisFlowRowThreeWords.lean)均有 $G>(2-z)/3$。计入更小的得分和权重后，$(P,K)=(2,1)$ 的[剩余比较](Patterns/AxisFlowRowThreeSecond.lean)只涉及 $4\le p\le40$、$k\ge4$，且 $p\ge26$ 时有 $k\le15$。
 
+<a name="row-blocks"></a>
+## 先合并因子再比较长度
+
+**证明稿，待验证。** 固定次数的比较只要求[整条无标记行对数凹](Patterns/AxisFlowFibreBase.lean)，可以在合并因子后验证。对于含 $i$ 格的因子组或整行，[前缀和条件](#row-newton)的参数在 $i=0$ 时取 $0$，在 $i=1$ 时取 $2$，在 $i\ge2$ 时取 $2i-1$。每个额外自由因子使参数增加一。若中心满足 $2\le k$、$1\le s\le k+1$、$2\le r\le\min(k+1,s+1)$，则低一分的计数行可把[总参数](Patterns/AxisFlowRowParameters.lean)提高到 $2k$。当 $p\ge1$、$n\ge r-1+s$ 且 $B_{r,s}>0$ 时，得到[有条件的乘积界](Patterns/AxisFlowRowScaled.lean)
+
+$$
+(2k+1)B_{r-1,s-1}B_{r+1,s+1}\le 2k B_{r-1,s} B_{r+1,s}.
+$$
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

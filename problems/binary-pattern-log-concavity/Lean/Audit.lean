@@ -10864,3 +10864,14 @@ import Patterns
 #print axioms Patterns.Weighted.AxisFlow.RowNewton.literal_gain
 #print axioms Patterns.Weighted.AxisFlow.second_three
 #print axioms Patterns.Weighted.AxisFlow.second_four_up_iff
+#print axioms Patterns.Weighted.AxisFlow.Fibre.short_path
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.Condition.increase
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.Certified.smooth
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.Certified.tiles
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.Certified.track
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.Certified.order
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.positive
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.Certified.compare
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.expand_row
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.Certified.left
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.Certified.diagonal

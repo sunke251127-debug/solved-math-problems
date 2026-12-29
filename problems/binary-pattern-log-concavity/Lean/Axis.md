@@ -1701,6 +1701,15 @@ $$
 
 For $k\ge4$ this proves the same relative bound as at width two. [All four word orientations](Patterns/AxisFlowRowThreeWords.lean) then give $G>(2-z)/3$ at $p=3$ and $z\ge1$. Including smaller scores and weights, the [remaining comparison](Patterns/AxisFlowRowThreeSecond.lean) for $(P,K)=(2,1)$ has $4\le p\le40$, $k\ge4$ and $k\le15$ when $p\ge26$.
 
+<a name="row-blocks"></a>
+## Grouping factors before the length test
+
+**Draft, pending verification.** The fixed-degree comparison needs [log-concavity of entire unmarked rows](Patterns/AxisFlowFibreBase.lean). It suffices to verify this after grouping factors. For a group or row of $i$ slots, use the [prefix sum condition](#row-newton) with parameter $0$ for $i=0$, $2$ for $i=1$ and $2i-1$ for $i\ge2$. Each extra free factor adds one. In a row one score below a center with $2\le k$, $1\le s\le k+1$, $2\le r\le\min(k+1,s+1)$, the [total parameter](Patterns/AxisFlowRowParameters.lean) can be raised to $2k$. For $p\ge1$, $n\ge r-1+s$ and $B_{r,s}>0$, this gives the [conditional product bound](Patterns/AxisFlowRowScaled.lean)
+
+$$
+(2k+1)B_{r-1,s-1}B_{r+1,s+1}\le 2k B_{r-1,s} B_{r+1,s}.
+$$
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

@@ -53,7 +53,7 @@ theorem unmarked_compare (m : Model Z) (hs : 1 ≤ s) (hi : i ≤ s)
     (hij : i ≤ j) (hj : j ≤ i+2) (hn : i+s ≤ n) :
     ((s:ℝ)+1)*plain m 3 i n (s-1)*plain m 3 j n (s+1) ≤
       (s:ℝ)*plain m 3 i n s*plain m 3 j n s := by
-  have hf := Fibre.bare_kernel (regular_pairs (Or.inr (show 3=3 by rfl)) m.hz)
+  have hf := Fibre.bare_kernel (Fibre.short_path (Or.inr (show 3=3 by rfl)) m.hz)
     (show i ≤ s-1+1 by omega)
   have ho := upper_order m hi hij hj
   have h : 0 < track (Weighted.bare m) 3 i s (n+1) :=

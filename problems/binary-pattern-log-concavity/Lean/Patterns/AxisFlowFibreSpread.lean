@@ -23,14 +23,14 @@ variable (m p s n)
 
 def spread (i a : ℕ) := ∑ q ∈ range p, row m p s n i (a+q+1)
 
-theorem spread_left (h : RegularPairs p m.z)
+theorem spread_left (h : SmoothPath p m.z)
     {i : ℕ} (hi : i ≤ s+1) (a : ℕ) :
     row m p s n i a*spread m p s n (i+1) a ≤
     spread m p s n i a*row m p s n (i+1) a := by
   rw [spread,spread,mul_sum,sum_mul]
   exact sum_le_sum fun _ _ => minor h hi (by omega)
 
-theorem spread_right (h : RegularPairs p m.z)
+theorem spread_right (h : SmoothPath p m.z)
     {i : ℕ} (hi : i ≤ s+1) (a : ℕ) :
     spread m p s n i a*row m p s n (i+1) (a+p) ≤
     row m p s n i (a+p)*spread m p s n (i+1) a := by

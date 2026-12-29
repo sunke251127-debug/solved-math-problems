@@ -26,7 +26,7 @@ def defect (i a : ℕ) :=
 def endpoint (a : ℕ) :=
   m.boundary*row m p s n 1 a-m.z*row m p s n 0 (a+p)
 
-variable (hr : RegularPairs p m.z)
+variable (hr : SmoothPath p m.z)
 include hr
 
 theorem defect_zero (a : ℕ) :

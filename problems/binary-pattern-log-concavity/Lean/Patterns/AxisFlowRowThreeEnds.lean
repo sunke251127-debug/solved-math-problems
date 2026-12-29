@@ -39,7 +39,7 @@ theorem even_bound (hz : 1 ≤ m.z) (he : m.boundary=1) (hi : 1 ≤ i) (s n : �
 theorem loss_odd (m : Model Z) (hi : 2*i ≤ s+1) (n : ℕ) :
     -m.z*(m.z^i)^2*(shifted n s (3*i)*shifted n s (3*i+3)) ≤
       Fibre.defect m 3 s n (2*i) 0 := by
-  have h := Fibre.defect_even m 3 s n (regular_pairs (.inr rfl) m.hz) i 0 hi
+  have h := Fibre.defect_even m 3 s n (Fibre.short_path (.inr rfl) m.hz) i 0 hi
   simp only [zero_add,Fibre.endpoint,show ∀ a, row m 3 s n 0 a=shifted n s a from fun _ => rfl] at h
   rw [show m.z^(2*i)=(m.z^i)^2 by rw [Nat.mul_comm 2 i,pow_mul]] at h
   linarith only [h,mul_nonneg (mul_nonneg (sq_nonneg (m.z^i)) (Fibre.shift_nn n s (3*i)))

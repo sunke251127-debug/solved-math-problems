@@ -10855,3 +10855,14 @@ standard Patterns.Weighted.AxisFlow.RowNewton.room
 standard Patterns.Weighted.AxisFlow.RowNewton.literal_gain
 standard Patterns.Weighted.AxisFlow.second_three
 standard Patterns.Weighted.AxisFlow.second_four_up_iff
+standard Patterns.Weighted.AxisFlow.Fibre.short_path
+standard Patterns.Weighted.AxisFlow.RowNewton.Condition.increase
+standard Patterns.Weighted.AxisFlow.RowNewton.Certified.smooth
+standard Patterns.Weighted.AxisFlow.RowNewton.Certified.tiles
+standard Patterns.Weighted.AxisFlow.RowNewton.Certified.track
+standard Patterns.Weighted.AxisFlow.RowNewton.Certified.order
+standard Patterns.Weighted.AxisFlow.RowNewton.positive
+standard Patterns.Weighted.AxisFlow.RowNewton.Certified.compare
+standard Patterns.Weighted.AxisFlow.RowNewton.expand_row
+standard Patterns.Weighted.AxisFlow.RowNewton.Certified.left
+standard Patterns.Weighted.AxisFlow.RowNewton.Certified.diagonal

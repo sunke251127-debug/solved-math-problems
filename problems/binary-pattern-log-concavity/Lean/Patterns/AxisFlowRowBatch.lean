@@ -41,13 +41,13 @@ theorem prepend (hf : Kernel F) (ht : Condition s F) (hg : Smooth G)
   exact ht.product hf he hu
 
 theorem batch_condition (hz : 0 ≤ z) {v : List ℝ} (hv : InRange v) :
-    Condition (2*v.length) (batch 3 z v) := by
+    Condition (2*v.length) (Dimer.batch 3 z v) := by
   induction v with
   | nil => exact empty_condition
   | cons a v ih =>
     have ha := mul_nonneg (hv a (by simp)).1 hz
     have ht : InRange v := fun b hb => hv b (List.mem_cons_of_mem _ hb)
-    rw [List.length_cons,Nat.mul_succ,add_comm,batch]
+    rw [List.length_cons,Nat.mul_succ,add_comm,Dimer.batch]
     exact prepend (short_kernel (Or.inr rfl) ha) (pair_condition ha)
       (batch_smooth (regular_pairs (Or.inr rfl) hz) ht) (ih ht)
 
@@ -74,7 +74,7 @@ theorem bare_tiles (m : Model Z) (c i : ℕ) :
   | succ c ih =>
     rw [← Dimer.extra,show c+1+i=1+(c+i) by omega]
     exact prepend unit_kernel free_condition
-      (Fibre.bare_smooth (regular_pairs (Or.inr rfl) m.hz) _ _) ih
+      (Fibre.bare_smooth (Fibre.short_path (Or.inr rfl) m.hz) _ _) ih
 
 end RowNewton
 

@@ -34,7 +34,7 @@ theorem row_one (m : Model Z) (s n a : ℕ) :
 theorem loss_odd (m : Model Z) (hi : 2*i ≤ s+1) (n : ℕ) :
     -m.z*(m.z^i)^2*(shifted n s (2*i)*shifted n s (2*i+2)) ≤
       defect m 2 s n (2*i) 0 := by
-  have h := defect_even m 2 s n (regular_pairs (.inl rfl) m.hz) i 0 hi
+  have h := defect_even m 2 s n (Fibre.short_path (.inl rfl) m.hz) i 0 hi
   simp only [zero_add,endpoint,row_zero] at h
   rw [show m.z^(2*i)=(m.z^i)^2 by rw [Nat.mul_comm 2 i,pow_mul]] at h
   linarith only [h,mul_nonneg (mul_nonneg (sq_nonneg (m.z^i)) (shift_nn n s (2*i)))
@@ -42,7 +42,7 @@ theorem loss_odd (m : Model Z) (hi : 2*i ≤ s+1) (n : ℕ) :
 
 theorem plain_even (m : Model Z) (he : m.boundary=0) (hi : 2*i+1 ≤ s+1) (n : ℕ) :
     0 ≤ defect m 2 s n (2*i+1) 0 := by
-  apply le_trans _ (defect_odd m 2 s n (regular_pairs (.inl rfl) m.hz) i 0 hi)
+  apply le_trans _ (defect_odd m 2 s n (Fibre.short_path (.inl rfl) m.hz) i 0 hi)
   rw [zero_add,endpoint,he,zero_mul,zero_sub,neg_mul,neg_mul_neg]
   exact mul_nonneg (mul_nonneg (pow_nonneg m.hz _) (row_nn _ _ _ _ _ _))
     (mul_nonneg m.hz (row_nn _ _ _ _ _ _))
@@ -51,7 +51,7 @@ theorem loss_even (m : Model Z) (hz : 1 ≤ m.z) (he : m.boundary=1)
     (hi : 2*i+1 ≤ s+1) (n : ℕ) :
     -m.z*(m.z^i)^2*(shifted n s (2*i+2)*(shifted n s (2*i)+shifted n s (2*i+1))) ≤
       defect m 2 s n (2*i+1) 0 := by
-  have h := defect_odd m 2 s n (regular_pairs (.inl rfl) m.hz) i 0 hi
+  have h := defect_odd m 2 s n (Fibre.short_path (.inl rfl) m.hz) i 0 hi
   simp only [zero_add,endpoint,row_one,he,one_mul,row_zero] at h
   rw [pow_succ,show m.z^(2*i)=(m.z^i)^2 by rw [Nat.mul_comm 2 i,pow_mul]] at h
   linarith only [h,mul_le_mul_of_nonneg_right hz
