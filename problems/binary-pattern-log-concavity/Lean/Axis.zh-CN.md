@@ -1127,6 +1127,26 @@ $$
 
 [最终归约](Patterns/AxisFlowFarExclude.lean)要求 $K\ge10^{18}$ 时的任何潜在反例都给出一个[长串](Patterns/AxisFlowRemoteLong.lean)，其宽度为 $p=P$，列数为奇数，满足 $j\le r$ 和 $25(r+2)<27(j+2)$。
 
+<a name="high-long"></a>
+### 高权重长串
+
+**证明稿，验证待核。** 记列数为 $r$、二项式阶数为 $s$、可用长度为 $n$。[适用范围](Patterns/AxisFlowHighRange.lean)为 $p\ge18$、$r,s\ge10^{18}$、$|r-s|\le1$、$n\ge(3r+4)p$。取 $t=ps/n$，令
+
+$$
+b=\frac{s}{2n}\left(1-\frac{11}{25}t\right),\qquad p'=p(1-b).
+$$
+
+用三个连续余项的符号证明二项式系数的[三次下界](Patterns/AxisFlowHighDifferences.lean)。[对单格耗时取平均](Patterns/AxisFlowHighMidpoint.lean)时保留二阶差分，并计入奇数宽度的半格偏移。[各偏移处的统一下界](Patterns/AxisFlowHighSingle.lean)使整个递推可以采用同一修正宽度。
+
+设 $C_i^s$ 表示列数为 $i$、阶数为 $s$ 的行。当 $r$ 为奇数时，[同阶比较](Patterns/AxisFlowHighCassini.lean)为
+
+$$
+C_{r-1}^s C_{r+1}^s\le (1+\mathrm{loss}(r,z/(p')^2))(C_r^s)^2.
+$$
+
+原题两侧的行分别为 $s-1$ 和 $s+1$ 阶，恢复原阶数还需要额外估计。
+
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

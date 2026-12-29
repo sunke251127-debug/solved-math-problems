@@ -1127,6 +1127,26 @@ The [signed test](Patterns/AxisFlowFarSigned.lean) forces the area to be negativ
 
 The [resulting reduction](Patterns/AxisFlowFarExclude.lean) requires every remaining violation for $K\ge10^{18}$ to supply a [long word](Patterns/AxisFlowRemoteLong.lean) of width $p=P$ with an odd slot count satisfying $j\le r$ and $25(r+2)<27(j+2)$.
 
+<a name="high-long"></a>
+### Long words at high weight
+
+**Draft, pending verification.** Let $r$ be the slot count, $s$ the binomial order and $n$ the usable length. The [range](Patterns/AxisFlowHighRange.lean) is $p\ge18$, $r,s\ge10^{18}$, $|r-s|\le1$ and $n\ge(3r+4)p$. Put $t=ps/n$ and
+
+$$
+b=\frac{s}{2n}\left(1-\frac{11}{25}t\right),\qquad p'=p(1-b).
+$$
+
+A [cubic lower bound](Patterns/AxisFlowHighDifferences.lean) for a binomial coefficient follows from the signs of three successive remainders. [Averaging over a single step](Patterns/AxisFlowHighMidpoint.lean) keeps its second difference and accounts for the half-step at odd width. The [same bound at every offset](Patterns/AxisFlowHighSingle.lean) allows the recursion to use one corrected width.
+
+Write $C_i^s$ for the row with $i$ slots and fixed order $s$. For odd $r$ the [common-order comparison](Patterns/AxisFlowHighCassini.lean) is
+
+$$
+C_{r-1}^s C_{r+1}^s\le (1+\mathrm{loss}(r,z/(p')^2))(C_r^s)^2.
+$$
+
+The original neighboring rows have orders $s-1$ and $s+1$. Restoring them requires an additional estimate.
+
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

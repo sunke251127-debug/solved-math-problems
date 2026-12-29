@@ -788,3 +788,13 @@ example (hp : 1 ≤ P) (hk : 1000000000000000000 ≤ K) (hn : ¬AtMostTwo (valid
     ∃ (c : Center) (z x b : ℝ), FarCandidate P K c z x b ∧ LongWord c ∧
       remoteLong P K c z ∧ pulseArea c z x (farLevel P K z) < 0 :=
   far_long_only hp hk hn
+
+example (n s : ℕ) :
+    highCubic (highChoose (n+3) (s+3)) (highChoose (n+2) (s+2))
+      (highChoose (n+1) (s+1)) (highChoose n s) ((n:ℝ)-i) ≤ highChoose (i+3) (s+3) :=
+  high_cubic n s i
+
+example {Z : ℝ} (m : Model Z) {p n r s : ℕ} (h : HighRange p n r s) (ho : r%2=1) :
+    tier m p n (r-1) 0 s*tier m p n (r+1) 0 s ≤
+      (1+Switch.loss r (m.z/highWidth p n s^2))*tier m p n r 0 s^2 :=
+  h.common m ho

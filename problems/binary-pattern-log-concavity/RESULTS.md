@@ -287,6 +287,8 @@ Lean 稿用 [`Patterns.Weighted.FixedRate.limit`](Lean/Patterns/FixedRateScore.l
 
 **[高权重候选](Lean/Axis.zh-CN.md#high-share)。** [短串排除稿](Lean/Patterns/AxisFlowFarExclude.lean)用有符号比较值消去两根估计中相同的损失项。对 $K\ge10^{18}$，潜在反例必须有宽度 $p=P$ 的长串。设 $j$ 是不小于 $K$ 的首个奇数，列数 $r$ 必为奇数且 $j\le r$、$25(r+2)<27(j+2)$。验证待核。
 
+**[高权重长串](Lean/Axis.zh-CN.md#high-long)。** 对 $p\ge18$、$r,s\ge10^{18}$、$|r-s|\le1$、$n\ge(3r+4)p$ 的奇数列，三次下界给出修正宽度 $p'=p(1-\frac{s}{2n}(1-\frac{11ps}{25n}))$ 下的同阶比较。验证待核。
+
 **[固定双格数的逐项比较](Lean/Axis.zh-CN.md#pieces)。** 对任意 $p\ge1$，$s+1$ 个自由部件和 $q$ 个有界部件的相邻余量计数比介于 $1+s/(t+1)$ 和 $1+(s+q)/(t+1)$。当 $q\le s+2$ 且满足链接中的两组条件之一，按双格数分组后的相邻项乘积至多是对应中心项乘积的 $64$ 倍。尚须合并需要移动双格的项。
 
 **[从右邻移走一个双格](Lean/Axis.zh-CN.md#to-left)。** 对 $p\ge55$ 和导读所列两组余量及普通格条件，移到左边的逐项代价至多为 $25$。两边都没有普通格时，若 $p\ge32$、$15(t+p)\le4p(s+2)$、$k\le2(i+1)$，移除一个双格后补回非负权重，逐项代价至多为 $9z/(5(kp)^2)$（$k\ge1$）。
