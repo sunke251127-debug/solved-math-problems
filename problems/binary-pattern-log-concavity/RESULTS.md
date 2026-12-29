@@ -26,6 +26,8 @@
 
 其中[有镜轴](../hexagonal-forcing/formal/twelve/DihedralSpectrum.lean)的三重旋转最优图恰在 $k=3$ 或 $k\equiv6\pmod{24}$ 存在。除 $k=3$ 外，其余允许三重旋转的阶数都能实现[无镜轴的例子](../hexagonal-forcing/formal/twelve/RotatingOnly.lean)。参见[证明](../hexagonal-forcing/notes/45-三重旋转最优图的镜轴与手性.md)与[两类构造](../hexagonal-forcing/code/dihedral.py)。
 
+[双镜轴的模十六分类](../hexagonal-forcing/notes/46-双镜轴最优形状的模十六分类.md)补齐了[全部平面对称类型](../hexagonal-forcing/notes/47-最优形状的平面对称类型与最小周期.md)。可实现的类型集合[从四阶起以 48 为最小周期](../hexagonal-forcing/formal/twelve/TypePeriod.lean)。进一步区分[镜轴的颜色作用](../hexagonal-forcing/notes/48-保色镜轴和换色镜轴的精确分类.md)和半转中心后，得到[十种稳定子共轭类](../hexagonal-forcing/notes/49-格等距群中稳定子的十种共轭类.md)，至第六阶全部出现。
+
 固定阶数后，联合最优图的[最低项系数即可恢复整张频数表](../hexagonal-forcing/formal/twelve/BottomLaw.lean)。[解码方法与极值取等条件](../hexagonal-forcing/notes/35-最低项重构与两个极值.md)覆盖任意正整数阶。
 
 [最低项最小间隔与取等对](../hexagonal-forcing/notes/36-最低项最小间隔与取等对.md)给出[带误差重构的准确阈值](../hexagonal-forcing/formal/twelve/StepLaw.lean)。例如十七阶的最小正差为 128，误差 63 内保证唯一，误差 64 时已有歧义。

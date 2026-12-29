@@ -46,6 +46,8 @@ For $k\ge 3$, [a minimizer with a $120^\circ$ rotation exists](problems/hexagona
 
 [A threefold minimizer with a reflection](problems/hexagonal-forcing/formal/twelve/DihedralSpectrum.lean) exists exactly at $k=3$ or $k\equiv6\pmod{24}$ in this range. [A chiral one](problems/hexagonal-forcing/formal/twelve/RotatingOnly.lean) exists at all the threefold orders except $3$. See [both proofs](problems/hexagonal-forcing/notes/45-三重旋转最优图的镜轴与手性.md) and [construct either type](problems/hexagonal-forcing/code/dihedral.py).
 
+[The complete set of planar symmetry types](problems/hexagonal-forcing/notes/47-最优形状的平面对称类型与最小周期.md) has [least period 48 starting at order four](problems/hexagonal-forcing/formal/twelve/TypePeriod.lean). [Two perpendicular axes](problems/hexagonal-forcing/notes/46-双镜轴最优形状的模十六分类.md) require one of seven residues modulo 16, apart from the single cell. [Classifying the stabilizers inside the lattice isometry group](problems/hexagonal-forcing/notes/49-格等距群中稳定子的十种共轭类.md) gives [ten conjugacy classes](problems/hexagonal-forcing/formal/twelve/TenModels.lean), all present by order six.
+
 For joint optimizers at fixed $k$, [one count suffices](problems/hexagonal-forcing/formal/twelve/BottomLaw.lean) to recover the entire forcing distribution. The [decoder](problems/hexagonal-forcing/code/bottom_counts.py) takes the number of maximum independent sets with forcing number $k$.
 
 [Exact spacing and equality cases](problems/hexagonal-forcing/notes/36-最低项最小间隔与取等对.md) give the [sharp recovery threshold](problems/hexagonal-forcing/formal/twelve/StepLaw.lean) for a noisy count. At order 17 an error of 63 is safe and an error of 64 can be ambiguous.

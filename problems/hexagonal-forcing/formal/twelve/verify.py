@@ -1,8 +1,8 @@
 """Kernel replay for the contact and extremal tables, with optional distribution.
 
 Use 'plan' to check the dependency partition. A core build runs check.py
-with --replay --export DIR. Build each part (0 through 22) with 'piece'.
-The final 'join' requires all 24 same-source bundles. 'local' builds
+with --replay --export DIR. Build each part (0 through 23) with 'piece'.
+The final 'join' requires all 25 same-source bundles. 'local' builds
 everything in one empty directory and uses a single --fresh replay.
 All compilation modes need Lean and mathlib 4.28.0, never a network.
 """
@@ -23,7 +23,7 @@ BASE = PAGE.parent
 PROJECT = runpy.run_path(str(BASE/"check.py"))
 ROOT = set(PROJECT["NAMES"])
 PAGES = 11
-PARTS = PAGES+12
+PARTS = PAGES+13
 SIZE = {10: 60, 11: 157, 12: 411, 13: 1097}
 TABLES = [f"Table{n}" for n in SIZE]
 GLUE = TABLES + ["Complete6", "ChartJoin", "GeneralJoint", "MomentLaw", "JointWings", "BottomLaw", "StepLaw",
@@ -1265,7 +1265,627 @@ Hex.Honey.ThreeArms.Centre.unreflected
 Hex.Honey.ThreeArms.chiral_step
 Hex.Honey.ThreeArms.chiral_six
 Hex.Net.level_map
-Hex.Net.tree_fixed_unique""".split())
+Hex.Net.tree_fixed_unique
+Hex.Honey.PointGroup.direct_angles
+Hex.Honey.PointGroup.possible_counts
+Hex.Honey.PointGroup.is_half_size
+Hex.Honey.PointGroup.is_third_size
+Hex.Honey.PointGroup.subtract_angle
+Hex.Honey.PointGroup.reverse_angles
+Hex.Honey.PointGroup.no_reversing
+Hex.Honey.PointGroup.transfer
+Hex.Honey.preserve_exclusions
+Hex.Honey.World.PairAxes.different
+Hex.Honey.World.PairAxes.detect
+Hex.Honey.IsHalfTurn.point
+Hex.Honey.IsHalfTurn.twice
+Hex.Honey.IsHalfTurn.switch
+Hex.Honey.bary_injective
+Hex.Honey.Pose.mirror_square
+Hex.Honey.IsHalfTurn.other
+Hex.Honey.World.PairAxes.of_axes
+Hex.Honey.World.PairAxes.axes
+Hex.Honey.World.PairAxes.commute
+Hex.Honey.World.PairAxes.fixed
+Hex.Honey.Pose.in_chart
+Hex.Honey.Pose.swap_near
+Hex.Honey.Chart.swap_if
+Hex.Honey.FourArms.Narrow.height
+Hex.Honey.FourArms.Narrow.single
+Hex.Honey.FourArms.Narrow.turn
+Hex.Honey.FourArms.Pairs.yield_both
+Hex.Honey.QuotientData.balance_duo
+Hex.Honey.QuotientData.free_floor
+Hex.Honey.QuotientData.double_floor
+Hex.Honey.FourArms.right_separate
+Hex.Honey.FourArms.left_out
+Hex.Honey.FourArms.half_out
+Hex.Honey.FourArms.symmetric.across_turn
+Hex.Honey.FourArms.symmetric.along_mirror
+Hex.Honey.FourArms.mirror_range
+Hex.Honey.FourArms.half_range
+Hex.Honey.QuotientData.Discounts.both_true
+Hex.Honey.Grow.BoxBase2.shell
+Hex.Honey.Grow.BoxBase2.table
+Hex.Honey.Grow.BoxBase2.socket0
+Hex.Honey.Grow.BoxBase2.socket1
+Hex.Honey.Grow.BoxBase2.socket2
+Hex.Honey.Grow.BoxBase2.socket3
+Hex.Honey.Grow.BoxBase2.checkdue00
+Hex.Honey.Grow.BoxBase2.checkdue01
+Hex.Honey.Grow.BoxBase2.checkdue10
+Hex.Honey.Grow.BoxBase2.checkdue11
+Hex.Honey.Grow.BoxBase2.payment
+Hex.Honey.Grow.BoxBase2.separate
+Hex.Honey.Grow.BoxBase2.sheet
+Hex.Honey.Grow.BoxBase2.axes
+Hex.Honey.Grow.BoxBase2.center
+Hex.Honey.Grow.BoxBase3.shell
+Hex.Honey.Grow.BoxBase3.table
+Hex.Honey.Grow.BoxBase3.socket0
+Hex.Honey.Grow.BoxBase3.socket1
+Hex.Honey.Grow.BoxBase3.socket2
+Hex.Honey.Grow.BoxBase3.socket3
+Hex.Honey.Grow.BoxBase3.sharp
+Hex.Honey.Grow.BoxBase3.checkdue00
+Hex.Honey.Grow.BoxBase3.checkdue01
+Hex.Honey.Grow.BoxBase3.checkdue10
+Hex.Honey.Grow.BoxBase3.checkdue11
+Hex.Honey.Grow.BoxBase3.payment
+Hex.Honey.Grow.BoxBase3.plain
+Hex.Honey.Grow.BoxBase3.separate
+Hex.Honey.Grow.BoxBase3.sheet
+Hex.Honey.Grow.BoxBase3.axes
+Hex.Honey.Grow.BoxBase3.center
+Hex.Honey.Grow.BoxBase3.all
+Hex.Honey.Grow.BoxBase3.first
+Hex.Honey.Grow.BoxBase4.shell
+Hex.Honey.Grow.BoxBase4.table
+Hex.Honey.Grow.BoxBase4.socket0
+Hex.Honey.Grow.BoxBase4.socket1
+Hex.Honey.Grow.BoxBase4.socket2
+Hex.Honey.Grow.BoxBase4.socket3
+Hex.Honey.Grow.BoxBase4.sharp
+Hex.Honey.Grow.BoxBase4.checkdue00
+Hex.Honey.Grow.BoxBase4.checkdue01
+Hex.Honey.Grow.BoxBase4.checkdue10
+Hex.Honey.Grow.BoxBase4.checkdue11
+Hex.Honey.Grow.BoxBase4.payment
+Hex.Honey.Grow.BoxBase4.plain
+Hex.Honey.Grow.BoxBase4.separate
+Hex.Honey.Grow.BoxBase4.sheet
+Hex.Honey.Grow.BoxBase4.axes
+Hex.Honey.Grow.BoxBase4.center
+Hex.Honey.Grow.BoxBase4.all
+Hex.Honey.Grow.BoxBase4.first
+Hex.Honey.Grow.BoxBase5.shell
+Hex.Honey.Grow.BoxBase5.table
+Hex.Honey.Grow.BoxBase5.socket0
+Hex.Honey.Grow.BoxBase5.socket1
+Hex.Honey.Grow.BoxBase5.socket2
+Hex.Honey.Grow.BoxBase5.socket3
+Hex.Honey.Grow.BoxBase5.sharp
+Hex.Honey.Grow.BoxBase5.checkdue00
+Hex.Honey.Grow.BoxBase5.checkdue01
+Hex.Honey.Grow.BoxBase5.checkdue10
+Hex.Honey.Grow.BoxBase5.checkdue11
+Hex.Honey.Grow.BoxBase5.payment
+Hex.Honey.Grow.BoxBase5.separate
+Hex.Honey.Grow.BoxBase5.sheet
+Hex.Honey.Grow.BoxBase5.axes
+Hex.Honey.Grow.BoxBase5.center
+Hex.Honey.Grow.BoxBase5.all
+Hex.Honey.Grow.BoxBase6.shell
+Hex.Honey.Grow.BoxBase6.table
+Hex.Honey.Grow.BoxBase6.socket0
+Hex.Honey.Grow.BoxBase6.socket1
+Hex.Honey.Grow.BoxBase6.socket2
+Hex.Honey.Grow.BoxBase6.socket3
+Hex.Honey.Grow.BoxBase6.sharp
+Hex.Honey.Grow.BoxBase6.checkdue00
+Hex.Honey.Grow.BoxBase6.checkdue01
+Hex.Honey.Grow.BoxBase6.checkdue10
+Hex.Honey.Grow.BoxBase6.checkdue11
+Hex.Honey.Grow.BoxBase6.payment
+Hex.Honey.Grow.BoxBase6.separate
+Hex.Honey.Grow.BoxBase6.sheet
+Hex.Honey.Grow.BoxBase6.axes
+Hex.Honey.Grow.BoxBase6.center
+Hex.Honey.Grow.BoxBase6.all
+Hex.Honey.FourArms.SocketCenter.add
+Hex.Honey.FourArms.SocketCenter.extend
+Hex.Honey.FourArms.strip
+Hex.Honey.FourArms.attach_pair
+Hex.Honey.FourArms.attach_box
+Hex.Honey.FourArms.box_exists
+Hex.Honey.FourArms.left_xy
+Hex.Honey.FourArms.half_xy
+Hex.Honey.FourArms.left_left
+Hex.Honey.FourArms.half_half
+Hex.Honey.FourArms.commute
+Hex.Honey.FourArms.left_union
+Hex.Honey.FourArms.half_union
+Hex.Honey.FourArms.left_both
+Hex.Honey.FourArms.symmetric.axes
+Hex.Honey.FourArms.symmetric.whole
+Hex.Honey.FourArms.sector.pair
+Hex.Honey.FourArms.sector.upper
+Hex.Honey.FourArms.sector.far
+Hex.Honey.FourArms.mapped_apart
+Hex.Honey.Grow.BoxSide3.shell
+Hex.Honey.Grow.BoxSide3.table
+Hex.Honey.Grow.BoxSide3.starter
+Hex.Honey.Grow.BoxSide3.socket0
+Hex.Honey.Grow.BoxSide3.payment
+Hex.Honey.Grow.BoxSide3.ready
+Hex.Honey.Grow.BoxSide3.all
+Hex.Honey.Grow.BoxSide4.shell
+Hex.Honey.Grow.BoxSide4.table
+Hex.Honey.Grow.BoxSide4.starter
+Hex.Honey.Grow.BoxSide4.socket0
+Hex.Honey.Grow.BoxSide4.payment
+Hex.Honey.Grow.BoxSide4.ready
+Hex.Honey.Grow.BoxSide4.all
+Hex.Honey.FourArms.put_xy
+Hex.Honey.FourArms.tail_exists
+Hex.Honey.FourArms.Tail.safe
+Hex.Honey.FourArms.SimpleCenter.long
+Hex.Honey.PointGroup.base_sign
+Hex.Honey.PointGroup.align_axis
+Hex.Honey.PointGroup.block_point
+Hex.Honey.PointGroup.first_counts
+Hex.Honey.PointGroup.periodic_counts
+Hex.Honey.PointGroup.count_range
+Hex.Honey.PointGroup.five_types
+Hex.Honey.PointGroup.Common.move
+Hex.Honey.PointGroup.HasPoint.move
+Hex.Honey.PointGroup.edge_not_fixed
+Hex.Honey.PointGroup.half_point
+Hex.Honey.Connector.join
+Hex.Honey.QuotientData.CenterTable.connector
+Hex.Honey.FourArms.Zone.cost
+Hex.Honey.FourArms.deep_tests
+Hex.Honey.FourArms.Deep.extend
+Hex.Honey.World.Wheel.moves_area
+Hex.Honey.World.Wheel.moves_room
+Hex.Honey.World.Wheel.dock_fixed
+Hex.Honey.World.Wheel.dock_swap
+Hex.Honey.World.Wheel.diagonal
+Hex.Honey.RangeProof.Ends.unique
+Hex.Honey.RangeProof.Ends.join
+Hex.Honey.RangeProof.Ends.add
+Hex.Honey.RangeProof.Ends.sub
+Hex.Honey.RangeProof.Bounds.join
+Hex.Honey.RangeProof.Bounds.limits
+Hex.Honey.no_single_even_four
+Hex.Honey.RangeProof.Ends.add_min
+Hex.Honey.RangeProof.Ends.sub_min
+Hex.Honey.RangeProof.same_pose
+Hex.Honey.RangeProof.Bounds.no_even
+Hex.Honey.IsHalfTurn.fixed_cell_unique
+Hex.Honey.IsHalfTurn.side_law
+Hex.Honey.IsHalfTurn.fixed_edge_unique
+Hex.Honey.IsHalfTurn.cell_iff
+Hex.Honey.IsHalfTurn.edge_iff
+Hex.Honey.FourArms.Side.toe
+Hex.Honey.FourArms.Toe.grow
+Hex.Honey.orbit_card_four
+Hex.Honey.PointGroup.GridType.move
+Hex.Honey.PointGroup.GridType.same
+Hex.Honey.PointGroup.Conjugate.take
+Hex.Honey.PointGroup.conjugate_iff
+Hex.Honey.PointGroup.lift_injective
+Hex.Honey.PointGroup.project_menu
+Hex.Honey.PointGroup.menu_image
+Hex.Honey.PointGroup.same_counts
+Hex.Honey.PointGroup.seven_models
+Hex.Honey.PointGroup.menu_periods
+Hex.Honey.PointGroup.grid_orders
+Hex.Honey.PointGroup.grid_spectrum
+Hex.Honey.PointGroup.normal_form
+Hex.Honey.PointGroup.grid_complete
+Hex.Honey.PointGroup.GridType.unique
+Hex.Honey.IsHalfTurn.edge_twice
+Hex.Honey.IsHalfTurn.vertex_twice
+Hex.Honey.IsHalfTurn.vertex_new
+Hex.Honey.IsHalfTurn.side_target
+Hex.Honey.IsHalfTurn.moved_cell
+Hex.Honey.IsHalfTurn.moved_side
+Hex.Honey.IsHalfTurn.moved_vertex
+Hex.Honey.IsHalfTurn.vertices_even
+Hex.Honey.IsHalfTurn.edge_fixed
+Hex.Honey.World.Wheel.arity_same
+Hex.Honey.World.Wheel.even_triples
+Hex.Honey.World.Wheel.simple_joints
+Hex.Honey.IsHalfTurn.contact_iff
+Hex.Honey.IsHalfTurn.centre_kind
+Hex.Honey.IsHalfTurn.odd_size
+Hex.Honey.IsHalfTurn.centre_orders
+Hex.Honey.hub_reflections
+Hex.Honey.Grow.NearAxis.close
+Hex.Honey.Grow.hubBlock_of_review
+Hex.Honey.Grow.hub_stops
+Hex.Honey.PointGroup.carried_axes
+Hex.Honey.PointGroup.first_type
+Hex.Honey.PointGroup.second_no_third
+Hex.Honey.PointGroup.second_type
+Hex.Honey.World.Wheel.start_image
+Hex.Honey.World.Wheel.outside_even
+Hex.Honey.FourArms.Deep.one
+Hex.Honey.FourArms.Deep.bare
+Hex.Honey.FourArms.measured_branch
+Hex.Honey.FourArms.measured_tail
+Hex.Honey.PointGroup.anchored_sum
+Hex.Honey.PointGroup.edge_direction
+Hex.Honey.PointGroup.edge_model
+Hex.Honey.Grow.MiniBare4.shell
+Hex.Honey.Grow.MiniBare4.table
+Hex.Honey.Grow.MiniBare4.sharp
+Hex.Honey.Grow.MiniBare4.box
+Hex.Honey.Grow.MiniBare4.witness
+Hex.Honey.Grow.MiniBare5.shell
+Hex.Honey.Grow.MiniBare5.table
+Hex.Honey.Grow.MiniBare5.sharp
+Hex.Honey.Grow.MiniBare5.box
+Hex.Honey.Grow.MiniBare5.witness
+Hex.Honey.Grow.MiniBare6.shell
+Hex.Honey.Grow.MiniBare6.table
+Hex.Honey.Grow.MiniBare6.sharp
+Hex.Honey.Grow.MiniBare6.box
+Hex.Honey.Grow.MiniBare6.witness
+Hex.Honey.Grow.MiniHalf3.shell
+Hex.Honey.Grow.MiniHalf3.table
+Hex.Honey.Grow.MiniHalf3.sharp
+Hex.Honey.Grow.MiniHalf3.box
+Hex.Honey.Grow.MiniHalf3.witness
+Hex.Honey.Grow.MiniHalf4.shell
+Hex.Honey.Grow.MiniHalf4.table
+Hex.Honey.Grow.MiniHalf4.sharp
+Hex.Honey.Grow.MiniHalf4.box
+Hex.Honey.Grow.MiniHalf4.witness
+Hex.Honey.Grow.MiniHalf5.shell
+Hex.Honey.Grow.MiniHalf5.table
+Hex.Honey.Grow.MiniHalf5.sharp
+Hex.Honey.Grow.MiniHalf5.box
+Hex.Honey.Grow.MiniHalf5.witness
+Hex.Honey.Grow.MiniHalf6.shell
+Hex.Honey.Grow.MiniHalf6.table
+Hex.Honey.Grow.MiniHalf6.sharp
+Hex.Honey.Grow.MiniHalf6.box
+Hex.Honey.Grow.MiniHalf6.witness
+Hex.Honey.Grow.MiniMirror4.shell
+Hex.Honey.Grow.MiniMirror4.table
+Hex.Honey.Grow.MiniMirror4.sharp
+Hex.Honey.Grow.MiniMirror4.box
+Hex.Honey.Grow.MiniMirror4.witness
+Hex.Honey.Grow.MiniMirror5.shell
+Hex.Honey.Grow.MiniMirror5.table
+Hex.Honey.Grow.MiniMirror5.sharp
+Hex.Honey.Grow.MiniMirror5.box
+Hex.Honey.Grow.MiniMirror5.witness
+Hex.Honey.Grow.MiniMirror6.shell
+Hex.Honey.Grow.MiniMirror6.table
+Hex.Honey.Grow.MiniMirror6.sharp
+Hex.Honey.Grow.MiniMirror6.box
+Hex.Honey.Grow.MiniMirror6.witness
+Hex.Honey.World.Wheel.fixed_private
+Hex.Honey.World.Wheel.fence
+Hex.Honey.PointGroup.mirror_point
+Hex.Honey.PointGroup.one_pose
+Hex.Honey.PointGroup.one_center
+Hex.Honey.World.Wheel.odd_tag
+Hex.Honey.World.Wheel.exclude_seven
+Hex.Honey.World.Wheel.exclude_zero
+Hex.Honey.PointGroup.angle_iff
+Hex.Honey.PointGroup.exists_iff
+Hex.Honey.PointGroup.orientation_unique
+Hex.Honey.PointGroup.times_map
+Hex.Honey.PointGroup.mate_card
+Hex.Honey.World.Wheel.fixed_three
+Hex.Honey.World.Wheel.no_double
+Hex.Honey.World.Wheel.no_triple
+Hex.Honey.World.Wheel.fixed_incident
+Hex.Honey.World.Wheel.one_region
+Hex.Honey.PointGroup.locate_zero
+Hex.Honey.PointGroup.locate_next
+Hex.Honey.PointGroup.block_edge
+Hex.Honey.World.PairAxes.ledger
+Hex.Honey.World.PairAxes.outside
+Hex.Honey.World.PairAxes.near_many
+Hex.Honey.World.PairAxes.near_small
+Hex.Honey.World.PairAxes.light_neighbour
+Hex.Honey.order_ledger
+Hex.Honey.World.Wheel.preserves_tag
+Hex.Honey.World.PairAxes.count_four
+Hex.Honey.World.PairAxes.tag_residue
+Hex.Honey.two_axes_optima
+Hex.Honey.World.PairAxes.hub_stop
+Hex.Honey.World.PairAxes.order
+Hex.Honey.World.two_axes_order
+Hex.Honey.World.Wheel.parent_area
+Hex.Honey.World.Wheel.parent_gate
+Hex.Honey.PointGroup.third_point
+Hex.Honey.PointGroup.point_orders
+Hex.Honey.PointGroup.counts
+Hex.Honey.PointGroup.bare_iff
+Hex.Honey.PointGroup.mirror_iff
+Hex.Honey.PointGroup.half_only_iff
+Hex.Honey.PointGroup.axes_iff
+Hex.Honey.PointGroup.unique_type
+Hex.Honey.long_even
+Hex.Honey.even_only_optima
+Hex.Honey.Unturned.trivial
+Hex.Honey.RangeProof.Bounds.off_axis
+Hex.Honey.RangeProof.Bounds.bare
+Hex.Honey.RangeProof.Bounds.skew
+Hex.Honey.RangeProof.Bounds.gap
+Hex.Honey.RangeProof.Bounds.single
+Hex.Honey.RangeProof.Bounds.translate
+Hex.Honey.RangeProof.Bounds.socket_map
+Hex.Honey.RangeProof.Bounds.mirror
+Hex.Honey.RangeProof.Bounds.flip
+Hex.Honey.release_once
+Hex.Honey.FourArms.combined_range
+Hex.Honey.FourArms.preserving_single
+Hex.Honey.FourArms.single_base
+Hex.Honey.FourArms.keep_xy
+Hex.Honey.FourArms.reflected_reflected
+Hex.Honey.FourArms.keep_both
+Hex.Honey.FourArms.across_gap
+Hex.Honey.FourArms.flipped_ranges
+Hex.Honey.FourArms.UpperPair.series
+Hex.Honey.Grow.SameSeed10.shell
+Hex.Honey.Grow.SameSeed10.table
+Hex.Honey.Grow.SameSeed10.socket0
+Hex.Honey.Grow.SameSeed10.socket1
+Hex.Honey.Grow.SameSeed10.sharp
+Hex.Honey.Grow.SameSeed10.start
+Hex.Honey.Grow.SameSeed5.shell
+Hex.Honey.Grow.SameSeed5.table
+Hex.Honey.Grow.SameSeed5.sharp
+Hex.Honey.Grow.SameSeed5.start
+Hex.Honey.Grow.SameSeed6.shell
+Hex.Honey.Grow.SameSeed6.table
+Hex.Honey.Grow.SameSeed6.sharp
+Hex.Honey.Grow.SameSeed6.start
+Hex.Honey.Grow.SameSeed9.shell
+Hex.Honey.Grow.SameSeed9.table
+Hex.Honey.Grow.SameSeed9.socket0
+Hex.Honey.Grow.SameSeed9.socket1
+Hex.Honey.Grow.SameSeed9.sharp
+Hex.Honey.Grow.SameSeed9.start
+Hex.Honey.Grow.SameStep10.payment
+Hex.Honey.Grow.SameStep10.sheet
+Hex.Honey.Grow.SameStep10.seed
+Hex.Honey.Grow.SameStep10.long
+Hex.Honey.Grow.SameStep3.payment
+Hex.Honey.Grow.SameStep3.sheet
+Hex.Honey.Grow.SameStep3.seed
+Hex.Honey.Grow.SameStep3.long
+Hex.Honey.Grow.SameStep4.payment
+Hex.Honey.Grow.SameStep4.sheet
+Hex.Honey.Grow.SameStep4.seed
+Hex.Honey.Grow.SameStep4.long
+Hex.Honey.Grow.SameStep5.payment
+Hex.Honey.Grow.SameStep5.sheet
+Hex.Honey.Grow.SameStep5.seed
+Hex.Honey.Grow.SameStep5.long
+Hex.Honey.Grow.SameStep6.payment
+Hex.Honey.Grow.SameStep6.sheet
+Hex.Honey.Grow.SameStep6.seed
+Hex.Honey.Grow.SameStep6.long
+Hex.Honey.Grow.SameStep9.payment
+Hex.Honey.Grow.SameStep9.sheet
+Hex.Honey.Grow.SameStep9.seed
+Hex.Honey.Grow.SameStep9.long
+Hex.Honey.Pose.axis_colour
+Hex.Honey.Pose.axis_map
+Hex.Honey.Congruent.take_axis
+Hex.Honey.PointGroup.third_changes
+Hex.Honey.PointGroup.one_sign
+Hex.Honey.PointGroup.one_has_sign
+Hex.Honey.PointGroup.multi_sign
+Hex.Honey.PointGroup.contained
+Hex.Honey.PointGroup.listed
+Hex.Honey.PointGroup.standard_order
+Hex.Honey.PointGroup.early_fine_counts
+Hex.Honey.PointGroup.fine_frequencies
+Hex.Honey.PointGroup.fine_range
+Hex.Honey.PointGroup.fine_card
+Hex.Honey.PointGroup.six_signs
+Hex.Honey.PointGroup.seven_signs
+Hex.Honey.PointGroup.forget_sign
+Hex.Honey.PointGroup.sign_periods
+Hex.Honey.PointGroup.in_fine
+Hex.Honey.PointGroup.detail_listed
+Hex.Honey.PointGroup.fine_shift
+Hex.Honey.TwoAxes.small
+Hex.Honey.all_axes
+Hex.Honey.single_axes
+Hex.Honey.PointGroup.detail_single
+Hex.Honey.PointGroup.detail_exchange
+Hex.Honey.PointGroup.detailed_spectrum
+Hex.Honey.order_three_turns
+Hex.Honey.Unturned.min_order
+Hex.Honey.PointGroup.anchored_unique
+Hex.Honey.PointGroup.matches_model
+Hex.Honey.QuotientData.CenterTable.steady
+Hex.Honey.QuotientData.two_pairs
+Hex.Honey.QuotientData.paired_bill
+Hex.Honey.Steady.attach
+Hex.Honey.Steady.close
+Hex.Honey.Bundle.attach
+Hex.Honey.Bundle.close
+Hex.Honey.ArmPrice.move
+Hex.Honey.PointGroup.palette_member
+Hex.Honey.PointGroup.menu_iff
+Hex.Honey.PointGroup.all_models
+Hex.Honey.PointGroup.palette_iff
+Hex.Honey.FourArms.thin_tests
+Hex.Honey.FourArms.Thin.extend
+Hex.Honey.PointGroup.third_size
+Hex.Honey.PointGroup.sizes
+Hex.Honey.PointGroup.thirds
+Hex.Honey.PointGroup.triple_axes
+Hex.Honey.PointGroup.translate_class
+Hex.Honey.AxisSign.mirror
+Hex.Honey.SingleAxis.forget
+Hex.Honey.TwoAxes.both_signs
+Hex.Honey.Partition.to_left
+Hex.Honey.Partition.to_right
+Hex.Net.fixed_predecessor
+Hex.Honey.PointGroup.asymmetric_iff
+Hex.Honey.Pose.carried_map
+Hex.Honey.Pose.carried_keeps
+Hex.Honey.Congruent.take_half
+Hex.Honey.Congruent.take_third
+Hex.Honey.PointGroup.zero_mem
+Hex.Honey.PointGroup.plus_mem
+Hex.Honey.PointGroup.half_iff
+Hex.Honey.PointGroup.third_iff
+Hex.Honey.PointGroup.sixth_iff
+Hex.Honey.PointGroup.distinct_rotations
+Hex.Honey.Grow.TwinBase2.sheetAlong
+Hex.Honey.Grow.TwinBase2.separateAlong
+Hex.Honey.Grow.TwinBase2.priceAlong
+Hex.Honey.Grow.TwinBase2.liveAlong
+Hex.Honey.Grow.TwinBase2.sheetAcross
+Hex.Honey.Grow.TwinBase2.separateAcross
+Hex.Honey.Grow.TwinBase2.priceAcross
+Hex.Honey.Grow.TwinBase2.liveAcross
+Hex.Honey.Grow.TwinBase2.slim
+Hex.Honey.Grow.TwinBase2.fast
+Hex.Honey.Grow.TwinBase2.twin
+Hex.Honey.Grow.TwinBase3.sheetAlong
+Hex.Honey.Grow.TwinBase3.separateAlong
+Hex.Honey.Grow.TwinBase3.priceAlong
+Hex.Honey.Grow.TwinBase3.liveAlong
+Hex.Honey.Grow.TwinBase3.fixedAlong
+Hex.Honey.Grow.TwinBase3.sheetAcross
+Hex.Honey.Grow.TwinBase3.separateAcross
+Hex.Honey.Grow.TwinBase3.priceAcross
+Hex.Honey.Grow.TwinBase3.liveAcross
+Hex.Honey.Grow.TwinBase3.fixedAcross
+Hex.Honey.Grow.TwinBase3.slim
+Hex.Honey.Grow.TwinBase3.fast
+Hex.Honey.Grow.TwinBase3.twin
+Hex.Honey.Grow.TwinBase3.paid
+Hex.Honey.Grow.TwinBase4.sheetAlong
+Hex.Honey.Grow.TwinBase4.separateAlong
+Hex.Honey.Grow.TwinBase4.priceAlong
+Hex.Honey.Grow.TwinBase4.liveAlong
+Hex.Honey.Grow.TwinBase4.fixedAlong
+Hex.Honey.Grow.TwinBase4.sheetAcross
+Hex.Honey.Grow.TwinBase4.separateAcross
+Hex.Honey.Grow.TwinBase4.priceAcross
+Hex.Honey.Grow.TwinBase4.liveAcross
+Hex.Honey.Grow.TwinBase4.fixedAcross
+Hex.Honey.Grow.TwinBase4.slim
+Hex.Honey.Grow.TwinBase4.fast
+Hex.Honey.Grow.TwinBase4.twin
+Hex.Honey.Grow.TwinBase4.paid
+Hex.Honey.Grow.TwinBase5.sheetAlong
+Hex.Honey.Grow.TwinBase5.separateAlong
+Hex.Honey.Grow.TwinBase5.priceAlong
+Hex.Honey.Grow.TwinBase5.liveAlong
+Hex.Honey.Grow.TwinBase5.fixedAlong
+Hex.Honey.Grow.TwinBase5.sheetAcross
+Hex.Honey.Grow.TwinBase5.separateAcross
+Hex.Honey.Grow.TwinBase5.priceAcross
+Hex.Honey.Grow.TwinBase5.liveAcross
+Hex.Honey.Grow.TwinBase5.fixedAcross
+Hex.Honey.Grow.TwinBase5.slim
+Hex.Honey.Grow.TwinBase5.fast
+Hex.Honey.Grow.TwinBase5.twin
+Hex.Honey.Grow.TwinBase5.paid
+Hex.Honey.Grow.TwinBase6.sheetAlong
+Hex.Honey.Grow.TwinBase6.separateAlong
+Hex.Honey.Grow.TwinBase6.priceAlong
+Hex.Honey.Grow.TwinBase6.liveAlong
+Hex.Honey.Grow.TwinBase6.sheetAcross
+Hex.Honey.Grow.TwinBase6.separateAcross
+Hex.Honey.Grow.TwinBase6.priceAcross
+Hex.Honey.Grow.TwinBase6.liveAcross
+Hex.Honey.Grow.TwinBase6.slim
+Hex.Honey.Grow.TwinBase6.fast
+Hex.Honey.Grow.TwinBase6.twin
+Hex.Honey.Grow.TwinExtra2.seed
+Hex.Honey.Grow.TwinExtra2.alternative
+Hex.Honey.Grow.TwinExtra2.bare
+Hex.Honey.Grow.TwinExtra2.twin
+Hex.Honey.Grow.TwinExtra3.seed
+Hex.Honey.Grow.TwinExtra3.alternative
+Hex.Honey.Grow.TwinExtra3.bare
+Hex.Honey.Grow.TwinExtra3.twin
+Hex.Honey.Grow.TwinExtra4.seed
+Hex.Honey.Grow.TwinExtra4.alternative
+Hex.Honey.Grow.TwinExtra4.bare
+Hex.Honey.Grow.TwinExtra4.twin
+Hex.Honey.Grow.TwinExtra5.seed
+Hex.Honey.Grow.TwinExtra5.alternative
+Hex.Honey.Grow.TwinExtra5.bare
+Hex.Honey.Grow.TwinHub.shell
+Hex.Honey.Grow.TwinHub.table
+Hex.Honey.Grow.TwinHub.socket0
+Hex.Honey.Grow.TwinHub.socket1
+Hex.Honey.Grow.TwinHub.socket2
+Hex.Honey.Grow.TwinHub.axes
+Hex.Honey.Grow.TwinHub.sheetAlong
+Hex.Honey.Grow.TwinHub.separateAlong
+Hex.Honey.Grow.TwinHub.priceAlong
+Hex.Honey.Grow.TwinHub.fixedAlong
+Hex.Honey.Grow.TwinHub.sheetAcross
+Hex.Honey.Grow.TwinHub.separateAcross
+Hex.Honey.Grow.TwinHub.priceAcross
+Hex.Honey.Grow.TwinHub.fixedAcross
+Hex.Honey.Grow.TwinHub.slim
+Hex.Honey.Grow.TwinHub.paid
+Hex.Honey.Grow.TwinOther.shell
+Hex.Honey.Grow.TwinOther.table
+Hex.Honey.Grow.TwinOther.fixed
+Hex.Honey.Grow.TwinSide2.shell
+Hex.Honey.Grow.TwinSide2.table
+Hex.Honey.Grow.TwinSide2.starter
+Hex.Honey.Grow.TwinSide2.socket0
+Hex.Honey.Grow.TwinSide2.payment
+Hex.Honey.Grow.TwinSide2.ready
+Hex.Honey.Grow.TwinSide5.shell
+Hex.Honey.Grow.TwinSide5.table
+Hex.Honey.Grow.TwinSide5.starter
+Hex.Honey.Grow.TwinSide5.socket0
+Hex.Honey.Grow.TwinSide5.payment
+Hex.Honey.Grow.TwinSide5.ready
+Hex.Honey.large_twins
+Hex.Honey.half_only_optima
+Hex.Honey.odd_only_optima
+Hex.Honey.mirror_only_optima
+Hex.Honey.asymmetric_optima
+Hex.Honey.PointGroup.period_of
+Hex.Honey.PointGroup.period_required
+Hex.Honey.PointGroup.periods
+Hex.Honey.PointGroup.all_six
+Hex.Honey.PointGroup.at_least_three
+Hex.Honey.PointGroup.spectrum
+Hex.Honey.FourArms.uneven
+Hex.Honey.FourArms.Toe.other
+Hex.Honey.World.Wheel.transport
+Hex.Honey.World.Wheel.edge_count
+Hex.Honey.World.Wheel.count_areas
+Hex.Honey.World.Wheel.center
+Hex.Honey.World.Wheel.unique
+Hex.Honey.World.Wheel.area
+Hex.Honey.World.Wheel.port
+Hex.Honey.World.Wheel.room
+Hex.Honey.World.Wheel.area_action
+Hex.Honey.World.Wheel.gate_action
+Hex.Honey.World.Wheel.port_size
+Hex.Honey.World.Wheel.free_terminals
+Hex.Honey.RangeProof.Ends.parallel
+Hex.Honey.RangeProof.Ends.opposed
+Hex.Honey.RangeProof.Ends.paired
+Hex.Honey.RangeProof.Bounds.center
+Hex.Honey.RangeProof.Bounds.equal_pair
+Hex.Honey.RangeProof.Bounds.equal_three""".split())
 
 
 def require(test, msg):
@@ -2031,6 +2651,32 @@ RaySeats3 RaySeats4 RaySeats5 RayStop0 RayStop1 RayStop2
 RayStop3 RayStop4 RayStop5 RayStops RayWings RotatingOnly
 SixArms SixGeometry SixJoin SocketList SpinAlone TreeFixed
 """.split())
+    tag = PART_NAMES[23]
+    groups[tag].extend(["GridSeason", "TrivialType"])
+    owners[tag].update("""
+AngleForm AxisExclude AxisHit AxisMotion AxisProduct AxisSwap
+BandCheck BandCosts BandLedger BandMaps BothTrue BoxBase2
+BoxBase3 BoxBase4 BoxBase5 BoxBase6 BoxExtra BoxJoin
+BoxOrbit BoxSide3 BoxSide4 BoxTail CentreFrame ClassFrequencies
+CommonMove ConnectTail ConnectorFloor DeepPair DockFixed Endpoints
+EvenFour EvenLines FixedMiddle FixedToe FourOrbit GridEquivalence
+GridSeason GridType HalfEdges HalfForks HalfMiddle HubAxis
+HubCheck HubMarks InitialTypes KeepSource LongBare MeteredTail
+MidpointFrame MiniBare4 MiniBare5 MiniBare6 MiniHalf3 MiniHalf4
+MiniHalf5 MiniHalf6 MiniMirror4 MiniMirror5 MiniMirror6 MirrorFence
+MirrorOrigin MirrorRemainder MotionCount NoFixedPair OneMirror PairFrame
+PairLedger PairNext PairOptions PairRanks PairSpectrum PairStop
+ParentAxis PointOrders PointType PreserveSeries RangeClasses RangeMoves
+ReleaseOnce SameExtent SameOrbit SamePrice SameSeed10 SameSeed5
+SameSeed6 SameSeed9 SameStep10 SameStep3 SameStep4 SameStep5
+SameStep6 SameStep9 SignCarrier SignTypes SignatureList SignedCounts
+SignedPeriod SignedSpectrum SignedTypes SmallTurns StandardMotion SteadyBill
+SteadyPack TenModels ThinPair ThreeTypes TintAxis TreeHeight
+TreeStairs TrivialType TurnCarrier TurnCount TwinBase2 TwinBase3
+TwinBase4 TwinBase5 TwinBase6 TwinExtra2 TwinExtra3 TwinExtra4
+TwinExtra5 TwinHub TwinOther TwinSide2 TwinSide5 TwinSpectrum
+TypePeriod TypeSpectrum UnequalArms WheelLaw WheelWorld WidthLaw
+""".split())
     return owners, groups
 
 
@@ -2158,7 +2804,7 @@ def run():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("mode",choices=["plan", "piece", "join", "local"])
     p.add_argument("--part",type=int,choices=range(PARTS))
-    p.add_argument("--bundles",type=Path,help="Parent of core, part0, ..., part22")
+    p.add_argument("--bundles",type=Path,help="Parent of core, part0, ..., part23")
     p.add_argument("--mathlib",type=Path,default=PROJECT["LOCAL"]/"mathlib4-v4.28.0")
     tool = PROJECT["DEFAULT_LEAN"]
     p.add_argument("--lean",default=str(tool) if tool.is_file() else shutil.which("lean"))
@@ -2198,7 +2844,8 @@ def run():
         env["LEAN_PATH"] = os.pathsep.join(map(str,[work,lib,*paths]))
         def memory(n):
             if n.startswith(("TenReview","TenRows","TenMark","NineBase","ReviewP10",
-                             "Ring9","Band9","Pane9","Rows9","Map9","NineArm","Spin")):
+                             "Ring9","Band9","Pane9","Rows9","Map9","NineArm","Spin",
+                             "SameSeed","SameStep","BoxBase","TwinBase","Mini","SignedCounts","ClassFrequencies")):
                 return 5350
             if n.startswith("Case13x"):
                 return 5600

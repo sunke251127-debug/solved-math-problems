@@ -34,9 +34,9 @@ theorem Booklet.add (p : Booklet w H L R v a m) (q : Booklet w H M R z b n) :
   exact ⟨p.chart.add q.chart,⟨D++E,review_append d e⟩,Buck.add p.route q.route,
     by rw [List.length_append,p.size,q.size]⟩
 
-theorem Booklet.cover (p : Booklet w H L R v a n) {s t : Seat} {X : Stock}
-    (l : Accepts H s X L) (r : Accepts H t X R) (u : CanSwap w H L R) :
-    JoinsAt (layouts w H L R) H s t X X := by
+theorem Booklet.cover (p : Booklet w H L R v a n) {s t : Seat} {X Y : Stock}
+    (l : Accepts H s X L) (r : Accepts H t Y R) (u : CanSwap w H L R) :
+    JoinsAt (layouts w H L R) H s t X Y := by
   obtain ⟨_,d⟩ := p.valid
   exact JoinsAt.of_matrix l r d u
 

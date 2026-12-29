@@ -72,6 +72,10 @@ For $k\ge 3$, [a minimizer with a $120^\circ$ rotation exists](formal/twelve/Spi
 
 [A threefold minimizer with a reflection](formal/twelve/DihedralSpectrum.lean) exists exactly at $k=3$ or $k\equiv6\pmod{24}$ in this range. [A chiral one](formal/twelve/RotatingOnly.lean) exists at all the threefold orders except $3$. See [both proofs](notes/45-三重旋转最优图的镜轴与手性.md) and [construct either type](code/dihedral.py).
 
+[The complete set of planar symmetry types](notes/47-最优形状的平面对称类型与最小周期.md) has [least period 48 starting at order four](formal/twelve/TypePeriod.lean). [Two perpendicular axes](notes/46-双镜轴最优形状的模十六分类.md) require one of seven residues modulo 16, apart from the single cell. [Classifying the stabilizers inside the lattice isometry group](notes/49-格等距群中稳定子的十种共轭类.md) gives [ten conjugacy classes](formal/twelve/TenModels.lean), all present by order six.
+
+[Distinguishing the two kinds of reflection](notes/48-保色镜轴和换色镜轴的精确分类.md) moves the first periodic order from four to five. Two optimal systems, even at different orders, have [conjugate stabilizers](formal/twelve/GridEquivalence.lean) exactly when all four entries of their label agree. See the [earliest examples](data/stabilizers.svg), [coordinate generator](code/lattice_types.py) and [census](data/grid_types.json). The census finds 3,340 nontrivial stabilizers among 3,127,437 shapes. The per-type frequencies are computational.
+
 A [single count determines the whole frequency table](formal/twelve/BottomLaw.lean) for joint optima of any fixed positive order. Count just the maximum independent sets with forcing number $k$. The [decoder](code/bottom_counts.py) recovers both the table and, for $k\ge7$, the path reading up to reversal. See [the proof and all extremal readings](notes/35-最低项重构与两个极值.md).
 
 The [sharp spacing theorem](formal/twelve/StepLaw.lean) classifies every closest pair of attainable counts and gives the exact tolerance for integer errors. At order 17 the minimum distance is 128. The [decoder with an error bound](code/bottom_steps.py) recovers one table with a guaranteed error at most 63. See [the formula and equality cases](notes/36-最低项最小间隔与取等对.md).

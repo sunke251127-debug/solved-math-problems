@@ -66,7 +66,7 @@ theorem cubic_move (e : Congruent A B) (h : moment3 A=0) : moment3 B=0 := by
   simp only [Pose.bary,t,← map_sum,(phase_zero _).mp h,map_zero]
 
 theorem Signs.move (t : Signs A) (e : Congruent A B) : Signs B := by
-  refine ⟨?_,⟨fun h => mirror_move e (t.mirror.mp (axis_move e.symm h)),ParityMotion.chiral⟩,
+  refine ⟨?_,⟨fun h => mirror_move e (t.mirror.mp (axis_move e.symm h)),ParityMotion.zero_of_flip⟩,
     ⟨fun h => half_move e (t.half.mp (cubic_move e.symm h)),?_⟩,fun h =>
     t.exclusive ⟨axis_move e.symm h.1,cubic_move e.symm h.2⟩⟩
   · intro h
