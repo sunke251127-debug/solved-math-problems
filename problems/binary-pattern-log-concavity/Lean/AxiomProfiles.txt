@@ -10933,3 +10933,16 @@ standard Patterns.Weighted.AxisFlow.WideRow.room
 standard Patterns.Weighted.AxisFlow.WideRow.literal_gain
 standard Patterns.Weighted.AxisFlow.second_four
 standard Patterns.Weighted.AxisFlow.second_five_up_iff
+standard Patterns.Weighted.AxisFlow.LagGrid.diagonal_region
+standard Patterns.Weighted.AxisFlow.LagGrid.strip_ok
+standard Patterns.Weighted.AxisFlow.LagGrid.delta_degree
+standard Patterns.Weighted.AxisFlow.LagGrid.strips_ok
+without_choice Patterns.Weighted.AxisFlow.LagGrid.Pass.symm
+standard Patterns.Weighted.AxisFlow.LagGrid.verify_ok
+standard Patterns.Weighted.AxisFlow.LagGrid.checks_valid
+standard Patterns.Weighted.AxisFlow.LagGrid.low_pair_valid
+standard Patterns.Weighted.AxisFlow.LagGrid.low_triple_valid
+standard Patterns.Weighted.AxisFlow.LagGrid.low_square_valid
+standard Patterns.Weighted.AxisFlow.LagGrid.high_pair_valid
+standard Patterns.Weighted.AxisFlow.LagGrid.high_triple_valid
+standard Patterns.Weighted.AxisFlow.LagGrid.high_square_valid

@@ -10942,3 +10942,16 @@ import Patterns
 #print axioms Patterns.Weighted.AxisFlow.WideRow.literal_gain
 #print axioms Patterns.Weighted.AxisFlow.second_four
 #print axioms Patterns.Weighted.AxisFlow.second_five_up_iff
+#print axioms Patterns.Weighted.AxisFlow.LagGrid.diagonal_region
+#print axioms Patterns.Weighted.AxisFlow.LagGrid.strip_ok
+#print axioms Patterns.Weighted.AxisFlow.LagGrid.delta_degree
+#print axioms Patterns.Weighted.AxisFlow.LagGrid.strips_ok
+#print axioms Patterns.Weighted.AxisFlow.LagGrid.Pass.symm
+#print axioms Patterns.Weighted.AxisFlow.LagGrid.verify_ok
+#print axioms Patterns.Weighted.AxisFlow.LagGrid.checks_valid
+#print axioms Patterns.Weighted.AxisFlow.LagGrid.low_pair_valid
+#print axioms Patterns.Weighted.AxisFlow.LagGrid.low_triple_valid
+#print axioms Patterns.Weighted.AxisFlow.LagGrid.low_square_valid
+#print axioms Patterns.Weighted.AxisFlow.LagGrid.high_pair_valid
+#print axioms Patterns.Weighted.AxisFlow.LagGrid.high_triple_valid
+#print axioms Patterns.Weighted.AxisFlow.LagGrid.high_square_valid

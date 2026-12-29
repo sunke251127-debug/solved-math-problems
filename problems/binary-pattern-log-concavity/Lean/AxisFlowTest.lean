@@ -1503,3 +1503,11 @@ example (hz : 0 ≤ z) : z ∈ valid 2 1 ↔
     ∀ c : Center, 5 ≤ c.p → c.p ≤ 40 → 4 ≤ c.k → (26 ≤ c.p → c.k ≤ 15) →
       0 < c.row z c.k → reference 2 1 z ≤ c.gap z :=
   second_five_up_iff hz
+
+example : LagGrid.Valid 2 4 (Patterns.Grid.two 0 2) := LagGrid.low_pair_valid
+
+example : LagGrid.Valid 3 6 (Patterns.Grid.two 0 4) := LagGrid.low_triple_valid
+
+example : LagGrid.Valid 4 8 LagGrid.low_square := LagGrid.low_square_valid
+
+example : LagGrid.Valid 4 16 LagGrid.high_square := LagGrid.high_square_valid

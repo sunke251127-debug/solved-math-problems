@@ -1726,6 +1726,26 @@ $$
 
 事实上，[乘积比较](Patterns/AxisFlowRowWideGain.lean)的非负参数只要满足 $t\le2k+1$ 即可，因为 $z\ge1$ 时有 $6(k+1)-4(t+1)+(t+2)z\ge1$。因此在 $p=4$ 时，上面的估计给出 $G>(2-z)/3$，其有效范围到达 $z=16/5$，要求 $k\ge4$ 且 $z\ge1$。更大的权重由[分离下界](Patterns/AxisFlowSepFirst.lean) $G\ge-z/8$ 处理。单位区间和不超过三的得分已知有严格不等式。因此在 $(P,K)=(2,1)$ 时，[余下比较](Patterns/AxisFlowRowFourSecond.lean)只需考虑 $5\le p\le40$、$k\ge4$，其中 $p\ge26$ 时还可要求 $k\le15$。
 
+<a name="adjacent-lengths"></a>
+## 宽度从五起的相邻长度比较
+
+**证明稿，验证待核。** 设 $F$ 按词长计数一个 $h$ 格的块，令 $U_i=\sum_{j<i} F_j$。对 $i\ge2$，在对数凹性之外再检查
+
+$$
+2s(F_iU_{i+1}-F_{i+1}U_i)\ge F_{i+1}(F_{i-1}+F_i)
+$$
+
+对谱区间各端点的行，把两条不等式都写成双线性形式。[平移后的分区](Patterns/AxisFlowLagCover.lean)覆盖每个整数 $p\ge5$。在 $p=3+x+y$ 的条带上，检查象限 $x\ge2$ 及从 $(0,2)$ 和 $(1,1)$ 出发的两条线。在最后的条带上只平移宽度。上式的[混合项多项式](Patterns/AxisFlowLagCheck.lean)对每个变量的次数至多为 $4h-1$。向前差分非负即可证明整个条带上的不等式。
+
+| 格数 | 谱区间 | 参数 |
+|---|---|---|
+| [二格](Patterns/AxisFlowLagSmall.lean) | $[0,2]$ | $4$ |
+| [三格](Patterns/AxisFlowLagThree.lean) | $[0,4]$ | $6$ |
+| [四格](Patterns/AxisFlowLagFour.lean) | $[0,8]^2$ | $8$ |
+| [二格](Patterns/AxisFlowLagTwoHigh.lean) | $[0,4]$ | $8$ |
+| [三格](Patterns/AxisFlowLagThreeHigh.lean) | $[0,8]$ | $12$ |
+| [四格](Patterns/AxisFlowLagFourHigh.lean) | $[0,16]^2$ | $16$ |
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

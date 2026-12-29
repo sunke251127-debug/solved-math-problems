@@ -1726,6 +1726,26 @@ For the endpoint row let $f_j$ be the shifted binomial coefficient at offset $pi
 
 In fact a [product comparison](Patterns/AxisFlowRowWideGain.lean) with any nonnegative parameter $t\le2k+1$ suffices. Indeed, $6(k+1)-4(t+1)+(t+2)z\ge1$ for $z\ge1$. Thus at $p=4$ the preceding estimates imply $G>(2-z)/3$ up to $z=16/5$ for $k\ge4$ and $z\ge1$. Above that weight the [separated bound](Patterns/AxisFlowSepFirst.lean) $G\ge-z/8$ is sufficient. The unit interval and scores up to three are already strict. At $(P,K)=(2,1)$ the [remaining comparisons](Patterns/AxisFlowRowFourSecond.lean) therefore have $5\le p\le40$ and $k\ge4$, with $k\le15$ when $p\ge26$.
 
+<a name="adjacent-lengths"></a>
+## Adjacent lengths from width five onwards
+
+**Draft, pending verification.** Let $F$ count a block of $h$ slots by word length and let $U_i=\sum_{j<i} F_j$. For $i\ge2$, check
+
+$$
+2s(F_iU_{i+1}-F_{i+1}U_i)\ge F_{i+1}(F_{i-1}+F_i)
+$$
+
+alongside log-concavity. Polarize both inequalities in the rows obtained at the endpoints of the spectral intervals. The [shifted charts](Patterns/AxisFlowLagCover.lean) cover every integer $p\ge5$. On a strip with $p=3+x+y$, check the quadrant $x\ge2$ and two lines starting at $(0,2)$ and $(1,1)$. On the final strip shift only the width. The [mixed polynomial](Patterns/AxisFlowLagCheck.lean) for the displayed test has degree at most $4h-1$ in each variable. Nonnegative forward differences certify the entire strip.
+
+| Slots | Spectral interval | Parameter |
+|---|---|---|
+| [Two](Patterns/AxisFlowLagSmall.lean) | $[0,2]$ | $4$ |
+| [Three](Patterns/AxisFlowLagThree.lean) | $[0,4]$ | $6$ |
+| [Four](Patterns/AxisFlowLagFour.lean) | $[0,8]^2$ | $8$ |
+| [Two](Patterns/AxisFlowLagTwoHigh.lean) | $[0,4]$ | $8$ |
+| [Three](Patterns/AxisFlowLagThreeHigh.lean) | $[0,8]$ | $12$ |
+| [Four](Patterns/AxisFlowLagFourHigh.lean) | $[0,16]^2$ | $16$ |
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts
