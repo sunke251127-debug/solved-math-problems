@@ -37,7 +37,7 @@ jobs:
 
   lean:
     name: Lean proofs, examples and axiom audit
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 75
     env:
       MATHLIB_NO_CACHE_ON_UPDATE: "1"
