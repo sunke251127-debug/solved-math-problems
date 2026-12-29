@@ -30,6 +30,7 @@ theorem far_above (hr : 1 ≤ R) (hk : S ≤ R+1) (hb : -2 ≤ b) (ha : 1 ≤ a)
   have hl : a-1 ≤ 1 := by
     linarith only [hw,mul_le_mul_of_nonneg_right hr he]
   have hs := mul_le_mul_of_nonneg_right hk (sub_nonneg.mpr (show 1 ≤ a^2 from one_le_pow₀ ha))
+  rw [show 4/R=4*(1/R) by ring]
   linarith only [hh,hu,hs,mul_le_mul_of_nonneg_right hl he,
     mul_le_mul_of_nonneg_right (not_le.mp hw).le he]
 

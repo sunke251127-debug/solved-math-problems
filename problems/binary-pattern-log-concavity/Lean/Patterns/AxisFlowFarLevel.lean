@@ -18,7 +18,7 @@ variable {P K m p k n j r i s : ℕ} {c : Center} {x y z a b d e t u v w q g l R
 open scoped Real
 
 theorem far_odd_level (hj : 1000000000000000000 ≤ j)
-    (hl : (j:ℝ)*loss j t ≤ 3) :
+    (ht : 0 ≤ t) (hl : (j:ℝ)*loss j t ≤ 3) :
     oddGap j t ≤ 1001/1000-(j:ℝ)*loss j t := by
   have hs := (thin_scale (le_refl ((j:ℝ)+1))).2
   have hm := remote_scale hj
@@ -33,7 +33,8 @@ theorem FarCandidate.level (h : FarCandidate P K c z x b) :
   unfold farLevel
   refine ⟨by linarith only [hu],by linarith only [hl],?_⟩
   rw [h.obstacle.1.1.2.2.1.2.2]
-  exact (min_le_right _ _).trans (far_odd_level (h.cutoff.trans (le_firstOddAtLeast K)) hu)
+  have ht : 0 ≤ z/(P:ℝ)^2 := by linarith only [h.region.2.2.1]
+  exact (min_le_right _ _).trans (far_odd_level (h.cutoff.trans (le_firstOddAtLeast K)) ht hu)
 
 theorem FarCandidate.rate (h : FarCandidate P K c z x b) :
     40 ≤ farRate P K z := by

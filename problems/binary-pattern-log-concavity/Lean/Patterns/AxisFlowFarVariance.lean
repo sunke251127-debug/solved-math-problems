@@ -41,7 +41,7 @@ theorem FarShort.variances (h : FarShort P K c z x b) :
   have ht := mul_le_mul h.tiny ((tiny_variance hp hx hy).trans h.geometry.2) hj (by norm_num)
   have hh := pow_le_pow_left₀ (abs_nonneg _) (broad_loss hp hx hy h.data.small) 2
   rw [sq_abs,Nat.cast_ofNat] at hh
-  have ha := mul_nonneg he.le (sub_nonneg.mpr (pow_le_one₀ he.le hf.le))
+  have ha := mul_nonneg he.le (sub_nonneg.mpr (show Density.share c.p x z^2 ≤ 1 from pow_le_one₀ he.le hf.le))
   have hb : Density.share c.p x z*(1-Density.share c.p x z^2) ≤ 1/10^13 := by
     linarith only [h.tiny,pow_nonneg he.le 3]
   have hc := mul_le_mul hb hh (sq_nonneg _) (by norm_num)

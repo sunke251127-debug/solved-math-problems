@@ -21,7 +21,7 @@ open scoped Real
 theorem far_square (hp : 18 ≤ a) (u : ℝ) :
     a-1/9 ≤ a-1+a*(a-1)*(a-2)*u^2/24+(1+a/2*u) := by
   have hh : 3/4*a^2 ≤ (a-1)*(a-2) := by
-    linarith only [sq_nonneg (a-6),hp]
+    linarith only [sq_nonneg (a-18),hp]
   apply le_of_mul_le_mul_left _ (show 0 < a by linarith only [hp])
   linarith only [mul_le_mul_of_nonneg_right hh (sq_nonneg (a*u)),sq_nonneg (a^2*u+8),hp]
 

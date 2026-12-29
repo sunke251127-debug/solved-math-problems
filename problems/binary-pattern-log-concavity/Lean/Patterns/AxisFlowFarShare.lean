@@ -23,7 +23,7 @@ theorem far_share (hp : 2 ≤ p) (hx : 0 < x) (hu : x < 1) (hz : 0 < z) :
   obtain ⟨he,hf⟩ := Density.share_bounds (by omega : 0 < p) hx hu hz
   apply le_of_mul_le_mul_right _ (sq_pos_of_pos hx)
   apply (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hx.le hw 2)
-    (sub_nonneg.mpr (pow_le_one₀ he.le hf.le))).trans_eq
+    (sub_nonneg.mpr (show Density.share c.p x z^2 ≤ 1 from pow_le_one₀ he.le hf.le))).trans_eq
   rw [← thin_identity p hx hz,show x^p = x^(p-2)*x^2 by rw [← pow_add,Nat.sub_add_cancel hp]]
   ring
 
