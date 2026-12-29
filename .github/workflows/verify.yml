@@ -38,7 +38,8 @@ jobs:
   lean:
     name: Lean proofs, examples and axiom audit
     runs-on: ubuntu-24.04
-    timeout-minutes: 75
+    # Leave time for a cold kernel build, all examples and both axiom passes.
+    timeout-minutes: 180
     env:
       MATHLIB_NO_CACHE_ON_UPDATE: "1"
     steps:
@@ -123,6 +124,8 @@ jobs:
             problems/binary-pattern-log-concavity/Lean/.lake/build/lib/lean/Patterns/Axis*
             problems/binary-pattern-log-concavity/Lean/.lake/build/ir/Patterns/Axis*
           key: lean-flow-v1-${{ steps.inputs.outputs.key }}-${{ steps.inputs.outputs.flow_key }}
+          restore-keys: |
+            lean-flow-v1-${{ steps.inputs.outputs.key }}-${{ steps.inputs.outputs.base_flow_key }}
 
       - name: Check the common axis targets
         if: steps.inputs.outputs.key != ''

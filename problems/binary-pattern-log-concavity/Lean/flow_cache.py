@@ -11,7 +11,7 @@ import re
 
 
 ROOT = Path(__file__).resolve().parent
-TARGETS = (
+BASE_TARGETS = (
     "Patterns.AxisBandOrdinary",
     "Patterns.AxisBandGain",
     "Patterns.AxisPressureAll",
@@ -22,6 +22,14 @@ TARGETS = (
     "Patterns.AxisFlowShort",
     "Patterns.AxisFlowStairShort",
     "Patterns.AxisFlowSlopeStability",
+)
+# The previous cache remains a safe starting point when first building
+# these additional branches. Lake checks every target after restoration.
+TARGETS = BASE_TARGETS + (
+    "Patterns.AxisFlowEntryAlternatives",
+    "Patterns.AxisFlowPivotSecond",
+    "Patterns.AxisFlowRowThreeSecond",
+    "Patterns.AxisFlowLagFourHigh",
 )
 IMPORT = re.compile(r"^(?:(?:public|meta) +)*import +([^\n]+)", re.MULTILINE)
 
@@ -49,7 +57,9 @@ def fingerprint(root, targets):
 
 
 if __name__ == "__main__":
+    base, _ = fingerprint(ROOT, BASE_TARGETS)
     digest, size = fingerprint(ROOT, TARGETS)
+    print(f"base_flow_key={base}")
     print(f"flow_key={digest}")
     print(f"flow_modules={size}")
     print("flow_targets=" + " ".join(TARGETS))
