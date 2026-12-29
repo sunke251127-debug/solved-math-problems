@@ -1384,6 +1384,12 @@ $$\frac{H(t)}{(p-1)^2}\ge\frac12+\frac{31Y}{200X}+\frac{29Y^2}{1000X(X+1)}+\frac
 
 The [polynomial estimate](Patterns/AxisFlowTransportFourSquare.lean) for $X\ge1$, $Y\ge238$ shows that the right side times $X^2$ is at least $2Y^2/25$. After clearing denominators the proof uses the squares of $10X-Y$ and $2Y-15X-120$, with a nonnegative remainder. The [forward test](Patterns/AxisFlowTransportSufficient.lean) follows for $A=200/(p-1)^2$ and $B=0$. The other direction uses the preceding [reverse test](#transport-ratio).
 
+**Intermediate widths.** For $p\ge7$, $k\ge75$ keep the term with $\binom p6$ alone. The [fourth-order bound](Patterns/AxisFlowTransportSixthRate.lean) is
+
+$$\frac9{2000}Y^4\le X(X+1)(X+2)(X+3)H(t),\qquad Y\ge456.$$
+
+For $1\le X\le4$ the product is at most $57X^2$. For $X\ge5$ it is at most $45X^4/16$, so the square of $200X^2-Y^2/25$ yields $16Y^2\le X^2(H(t)+40000)$. In both cases the [gap bound](Patterns/AxisFlowTransportMiddle.lean) is $G\ge-(z+10000)$.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

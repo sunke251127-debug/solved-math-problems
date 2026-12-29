@@ -10031,3 +10031,17 @@ import Patterns
 #print axioms Patterns.Weighted.AxisFlow.four_forward
 #print axioms Patterns.Weighted.AxisFlow.large_off_hits
 #print axioms Patterns.Weighted.AxisFlow.large_pair_gap
+#print axioms Patterns.Weighted.AxisFlow.hit_sixth
+#print axioms Patterns.Weighted.AxisFlow.sixth_width
+#print axioms Patterns.Weighted.AxisFlow.sixth_order
+#print axioms Patterns.Weighted.AxisFlow.sixth_coefficient
+#print axioms Patterns.Weighted.AxisFlow.sixth_scale
+#print axioms Patterns.Weighted.AxisFlow.sixth_floor
+#print axioms Patterns.Weighted.AxisFlow.sixth_short_factors
+#print axioms Patterns.Weighted.AxisFlow.sixth_short
+#print axioms Patterns.Weighted.AxisFlow.sixth_long_factors
+#print axioms Patterns.Weighted.AxisFlow.sixth_long
+#print axioms Patterns.Weighted.AxisFlow.sixth_cost
+#print axioms Patterns.Weighted.AxisFlow.sixth_forward
+#print axioms Patterns.Weighted.AxisFlow.middle_off_hits
+#print axioms Patterns.Weighted.AxisFlow.middle_pair_gap

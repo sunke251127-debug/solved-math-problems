@@ -1384,6 +1384,12 @@ $$\frac{H(t)}{(p-1)^2}\ge\frac12+\frac{31Y}{200X}+\frac{29Y^2}{1000X(X+1)}+\frac
 
 当 $X\ge1$、$Y\ge238$ 时，[多项式估计](Patterns/AxisFlowTransportFourSquare.lean)表明右侧乘以 $X^2$ 后至少为 $2Y^2/25$。清去分母后，证明只用到 $10X-Y$ 和 $2Y-15X-120$ 的平方及非负余项。由此得到 $A=200/(p-1)^2$、$B=0$ 的[正向判据](Patterns/AxisFlowTransportSufficient.lean)。另一方向使用前面的[反向判据](#transport-ratio)。
 
+**中等宽度。** 当 $p\ge7$、$k\ge75$ 时，只保留含 $\binom p6$ 的一项。[四阶下界](Patterns/AxisFlowTransportSixthRate.lean)为
+
+$$\frac9{2000}Y^4\le X(X+1)(X+2)(X+3)H(t),\qquad Y\ge456.$$
+
+当 $1\le X\le4$ 时，右侧的四个长度因子的乘积至多为 $57X^2$。当 $X\ge5$ 时乘积至多为 $45X^4/16$，利用 $200X^2-Y^2/25$ 的平方可得 $16Y^2\le X^2(H(t)+40000)$。两种情形均有[间隙界](Patterns/AxisFlowTransportMiddle.lean) $G\ge-(z+10000)$。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

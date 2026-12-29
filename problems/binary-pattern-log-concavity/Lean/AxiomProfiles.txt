@@ -10022,3 +10022,17 @@ standard Patterns.Weighted.AxisFlow.box_scale_mono
 standard Patterns.Weighted.AxisFlow.four_forward
 standard Patterns.Weighted.AxisFlow.large_off_hits
 standard Patterns.Weighted.AxisFlow.large_pair_gap
+standard Patterns.Weighted.AxisFlow.hit_sixth
+standard Patterns.Weighted.AxisFlow.sixth_width
+standard Patterns.Weighted.AxisFlow.sixth_order
+standard Patterns.Weighted.AxisFlow.sixth_coefficient
+standard Patterns.Weighted.AxisFlow.sixth_scale
+standard Patterns.Weighted.AxisFlow.sixth_floor
+standard Patterns.Weighted.AxisFlow.sixth_short_factors
+standard Patterns.Weighted.AxisFlow.sixth_short
+standard Patterns.Weighted.AxisFlow.sixth_long_factors
+standard Patterns.Weighted.AxisFlow.sixth_long
+standard Patterns.Weighted.AxisFlow.sixth_cost
+standard Patterns.Weighted.AxisFlow.sixth_forward
+standard Patterns.Weighted.AxisFlow.middle_off_hits
+standard Patterns.Weighted.AxisFlow.middle_pair_gap
