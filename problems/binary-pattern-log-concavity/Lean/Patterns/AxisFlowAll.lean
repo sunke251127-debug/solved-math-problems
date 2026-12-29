@@ -15,6 +15,6 @@ import Patterns.AxisFlowLagFourHigh
 import Patterns.AxisFlowRowRateActual
 import Patterns.AxisFlowRowSecondInitial
 import Patterns.AxisFlowPivotRemaining
-import Patterns.AxisFlowPivotFivePoly
+import Patterns.AxisFlowPivotFiveLongPay
 
 /-! Weight derivatives of finite rows by shortening a marked occurrence. -/

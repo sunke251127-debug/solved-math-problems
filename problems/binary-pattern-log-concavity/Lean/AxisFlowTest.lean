@@ -1707,3 +1707,6 @@ example (H : FiveForward) : valid 2 1 = Set.Ici 0 := H.ray
 example {s q : ℕ} (hs : 4 ≤ s) (hq : 1 ≤ q) (hr : q+1 ≤ s) (t : ℕ) :
     FiveMoment.poly ((s:ℝ)+q) t ≤ ((t:ℝ)+1)*(t+2)*(t+3)*prevRate 5 s q t :=
   FiveMoment.floor_bound hs hq hr t
+
+example {q d t s : ℕ} (hq : 1 ≤ q) (hd : 1 ≤ d) (hs : q+2*d ≤ s+1) (ht : 5*q ≤ 2*t+1) :
+    fiveAhead s q t d ≤ fiveRatio q d := FiveMoment.long_ratio hq hd hs ht

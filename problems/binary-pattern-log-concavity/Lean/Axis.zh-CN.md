@@ -1901,6 +1901,8 @@ $$
 
 [五项幂和估计](Patterns/AxisFlowPivotFiveMean.lean)控制有界变量达到上限带来的损失。三次多项式下界对所有剩余长度成立。
 
+当 $5q\le2t+1$ 时，[正向因子](Patterns/AxisFlowPivotFiveLong.lean)满足 $Y\le(q+1+2d)/(q+1)$。由于 $(Y-1)^2/Y$ 在 $Y\ge1$ 上递增，反向估计就能推出这一段的[目标不等式](Patterns/AxisFlowPivotFiveLongPay.lean)。更短的剩余长度还需要估计正向因子。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

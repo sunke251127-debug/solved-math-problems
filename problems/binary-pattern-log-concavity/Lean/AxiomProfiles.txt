@@ -11289,3 +11289,7 @@ standard Patterns.Weighted.AxisFlow.FiveMoment.tail_nn
 standard Patterns.Weighted.AxisFlow.FiveMoment.inner_nn
 standard Patterns.Weighted.AxisFlow.FiveMoment.combine
 standard Patterns.Weighted.AxisFlow.FiveMoment.floor_bound
+standard Patterns.Weighted.AxisFlow.FiveMoment.endpoint_long
+standard Patterns.Weighted.AxisFlow.FiveMoment.long_ratio
+standard Patterns.Weighted.AxisFlow.FiveMoment.ratio_transfer
+standard Patterns.Weighted.AxisFlow.FiveMoment.long_test

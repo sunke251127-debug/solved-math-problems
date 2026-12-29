@@ -1901,6 +1901,8 @@ $$
 
 The [five-power estimate](Patterns/AxisFlowPivotFiveMean.lean) bounds the loss from a part reaching the upper limit. The cubic holds for every residual length.
 
+When $5q\le2t+1$, the [forward factor](Patterns/AxisFlowPivotFiveLong.lean) satisfies $Y\le(q+1+2d)/(q+1)$. As $(Y-1)^2/Y$ increases for $Y\ge1$, the reverse estimate gives [the required inequality](Patterns/AxisFlowPivotFiveLongPay.lean) on this range. The shorter lengths still need a forward estimate.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

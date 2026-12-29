@@ -11298,3 +11298,7 @@ import Patterns
 #print axioms Patterns.Weighted.AxisFlow.FiveMoment.inner_nn
 #print axioms Patterns.Weighted.AxisFlow.FiveMoment.combine
 #print axioms Patterns.Weighted.AxisFlow.FiveMoment.floor_bound
+#print axioms Patterns.Weighted.AxisFlow.FiveMoment.endpoint_long
+#print axioms Patterns.Weighted.AxisFlow.FiveMoment.long_ratio
+#print axioms Patterns.Weighted.AxisFlow.FiveMoment.ratio_transfer
+#print axioms Patterns.Weighted.AxisFlow.FiveMoment.long_test
