@@ -327,7 +327,7 @@ Lean 稿用 [`Patterns.Weighted.FixedRate.limit`](Lean/Patterns/FixedRateScore.l
 
 **[固定命中次数的加强比较](Lean/Axis.zh-CN.md#diagonal-gain)。** 对任意宽度、正得分及命中次数，令 $s=k+\delta$，则 $(s+1)b_{k-1,i}b_{k+1,i}\le s b_{k,i}^2$。缩放后的配对条件可推出 $G\ge(k+1)/(s+1)-Az-B/4$。当 $(P,K)=(2,1)$ 时只需检查 $2\le p\le40$、$k\ge4$，其中 $p\ge26$ 时还可限于 $k\le15$。验证待核。
 
-**[实际宽度二的牛顿比较](Lean/Axis.zh-CN.md#width-two-newton)。** $p=2,3$ 时固定次数的相邻格数比较覆盖所有非负权重。$p=2$ 时，在 $1\le r\le s+1$、$2r\le n$、$s,t\ge1$ 的正中心，把相邻得分乘积化为同次数乘积，系数为 $st/((s+1)(t+1))$。在 $z\ge1$ 时，同次数误差由奇偶两种端点项控制。验证待核。
+**[实际宽度二的牛顿比较](Lean/Axis.zh-CN.md#width-two-newton)。** $p=2,3$ 时固定次数的相邻格数比较覆盖所有非负权重。$p=2$ 时，在 $1\le r\le s+1$、$2r\le n$、$s,t\ge1$ 的正中心，把相邻得分乘积化为同次数乘积，系数为 $st/((s+1)(t+1))$。在 $z\ge1$ 时，同次数误差由奇偶两种端点项控制。若 $4\le k\le r\le s+1$、$s\le r+1$、$n\ge r+s+1$，相对误差至多为 $z/(3(k+1))$。验证待核。
 
 **[固定双格数的逐项比较](Lean/Axis.zh-CN.md#pieces)。** 对任意 $p\ge1$，$s+1$ 个自由部件和 $q$ 个有界部件的相邻余量计数比介于 $1+s/(t+1)$ 和 $1+(s+q)/(t+1)$。当 $q\le s+2$ 且满足链接中的两组条件之一，按双格数分组后的相邻项乘积至多是对应中心项乘积的 $64$ 倍。尚须合并需要移动双格的项。
 

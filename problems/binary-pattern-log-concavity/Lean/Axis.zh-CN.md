@@ -1656,6 +1656,12 @@ $$
 
 估计中间行的下界时，奇数情形保留[一个普通块](Patterns/AxisFlowFibreTerms.lean)，偶数情形保留[零个或两个普通块](Patterns/AxisFlowFibreTwoTerms.lean)。在 $r=4$、$e=1$ 时，[三个最短普通块](Patterns/AxisFlowFibreFourth.lean)还能多给出 $F_1$。
 
+记 $h=n-(2i+1)-s$、$D=s+h$。两个[二项式比值](Patterns/AxisFlowFibreAdjacent.lean)给出 $(h+1)F_0=(D+1)F_1$ 和 $DF_2=hF_1$。在奇数格且 $i\ge2$ 时，[清去分母](Patterns/AxisFlowFibreOddTest.lean)得 $6F_0F_2\le(i+1)(F_1+F_2)^2$。有首边标记的偶数格情形用 $2F_1\le(2i+5)F_2$ [配方](Patterns/AxisFlowFibreEvenSquare.lean)。若 $z\ge1$、$4\le k\le r\le s+1$、$s\le r+1$ 且 $n\ge r+s+1$，两种情形得到[同一相对误差界](Patterns/AxisFlowFibreError.lean)
+
+$$
+3(k+1)(B_{r-1,s}B_{r+1,s}-B_{r,s}^2)\le zB_{r,s}^2.
+$$
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

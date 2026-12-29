@@ -1656,6 +1656,12 @@ For that comparison let $F_j=\binom{n-2i-j}{s}$, interpreted as zero outside sup
 
 For a lower bound on the middle row, retain [one ordinary tile](Patterns/AxisFlowFibreTerms.lean) in the odd case, and [zero or two](Patterns/AxisFlowFibreTwoTerms.lean) in the even case. At $r=4$, $e=1$, [three shortest ordinary tiles](Patterns/AxisFlowFibreFourth.lean) give a further $F_1$.
 
+Write $h=n-(2i+1)-s$ and $D=s+h$. The two [binomial ratios](Patterns/AxisFlowFibreAdjacent.lean) are $(h+1)F_0=(D+1)F_1$ and $DF_2=hF_1$. For odd rows with $i\ge2$, [clear the denominators](Patterns/AxisFlowFibreOddTest.lean) to get $6F_0F_2\le(i+1)(F_1+F_2)^2$. For marked even rows use $2F_1\le(2i+5)F_2$ and [complete the square](Patterns/AxisFlowFibreEvenSquare.lean). With $z\ge1$, $4\le k\le r\le s+1$, $s\le r+1$ and $n\ge r+s+1$, both cases give the [same relative bound](Patterns/AxisFlowFibreError.lean)
+
+$$
+3(k+1)(B_{r-1,s}B_{r+1,s}-B_{r,s}^2)\le zB_{r,s}^2.
+$$
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

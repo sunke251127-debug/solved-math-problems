@@ -1402,3 +1402,10 @@ example {Z : ℝ} (m : Model Z) {e : Bool} {n r s t : ℕ}
 example {Z : ℝ} (m : Model Z) (n s : ℕ) (he : m.boundary=1) :
     m.z*(2*shifted n s 3+(5+m.z)*shifted n s 4)+shifted n s 3 ≤ Fibre.fixed m n 4 s :=
   Fibre.marked_fourth m he s n
+
+example {Z : ℝ} (m : Model Z) {e : Bool} {k r s n : ℕ}
+    (hz : 1 ≤ m.z) (he : m.boundary=(e.toNat:ℝ)) (hk : 4 ≤ k) (hr : k ≤ r)
+    (hl : r ≤ s+1) (hs : s ≤ r+1) (hn : r+s+1 ≤ n) :
+    -m.z*Fibre.fixed m n r s^2 ≤ 3*((k:ℝ)+1)*
+      (Fibre.fixed m n r s^2-Fibre.fixed m n (r-1) s*Fibre.fixed m n (r+1) s) :=
+  Fibre.fixed_error hz he hk hr hl hs hn
