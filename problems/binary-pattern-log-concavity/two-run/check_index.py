@@ -512,7 +512,9 @@ def main():
             count += 1
             if (page == index or page in lean_guides) and text.startswith("`Patterns."):
                 seen.add(check_declaration(text, path, audited))
-            if page == guide and path.name.endswith("Test.lean"):
+            # Only the top-level Lean tests belong to the example index.
+            # Patterns/*Test.lean may contain ordinary audited theorems.
+            if page == guide and path.parent == lean and path.name.endswith("Test.lean"):
                 tests.add(path)
         if page in (index, guide) or seen:
             if not seen:

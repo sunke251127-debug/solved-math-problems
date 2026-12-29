@@ -1335,3 +1335,21 @@ example {z : ℝ} (hz : 0 ≤ z) : z ∈ valid 1 1 ↔
 example {s q t : ℕ} (hs : 4 ≤ s) (hq : 1 ≤ q) (hr : q+1 ≤ s) :
     fivePoly ((s:ℝ)+q) t ≤ ((s:ℝ)+q)*(t+1)*(t+2)*(t+3)*prevRate 5 s q t :=
   five_floor hs hq hr t
+
+example (hp : c.p=5) (hk : 4 ≤ c.k) (hz : 0 ≤ z) (hi : 0 < c.row z c.k) :
+    -(4/5*z) ≤ c.gap z := five_gap hp hk hz hi
+
+example (hz : 0 ≤ z) (hi : 0 < c.row z c.k) :
+    reference 1 1 z < c.gap z := first_strict hz hi
+
+example (hz : 0 ≤ z) :
+    IsGLB (values 1 1 z) (reference 1 1 z) ∧ reference 1 1 z ∉ values 1 1 z :=
+  ⟨first_glb hz,first_unattained hz⟩
+
+example : valid 1 1 = Set.Ici 0 := first_ray
+
+example : AtMostTwo (valid 1 1) := first_shape
+
+example : FiniteAxis.Universal ↔
+    ∀ P K : ℕ, 1 ≤ P → 1 ≤ K → K < 1000000000000000000 →
+      3 ≤ P+K → AtMostTwo (valid P K) := universal_remainder

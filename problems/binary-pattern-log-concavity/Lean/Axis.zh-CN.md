@@ -1279,7 +1279,7 @@ $$(M^2F_s)_t F_s(t)\le\left(1+\frac{5}{3(s-2)}\right)(MF_s)_t^2.$$
 <a name="ulc-boundary"></a>
 ## 首边项比较
 
-**证明稿，验证待核。** 记 $D_q(t)=[x^t](1-x)^{-s-1}S^q$。对 $p\ge1$，令 $g_q(t)=D_q(t+1)/D_{q+1}(t)$，其中 $t\ge0$。同一个比值的[上下界](Patterns/AxisFlowUlcOdds.lean)为
+**证明稿，验证待核。** 记 $D_q(t)=[x^t]\,(1-x)^{-s-1}S^q$。对 $p\ge1$，令 $g_q(t)=D_q(t+1)/D_{q+1}(t)$，其中 $t\ge0$。同一个比值的[上下界](Patterns/AxisFlowUlcOdds.lean)为
 
 $$\max\left(\frac{s+1}{t+1},\frac1p\right)\le g_q(t)
 \le\frac{s+q+1}{s+1}\left(\frac{s+1}{t+1}+\frac1p\right).$$
@@ -1584,6 +1584,23 @@ $$
 对 $6\le p\le8$、$k\ge4$，由此得到 [$G\ge-4z/5$](Patterns/AxisFlowTransportSixFirst.lean)。当 $P=K=1$ 时，较小得分已经严格。若 $z\le5/4$，用初始窗口。若 $z>5/4$，新下界严格高于参考值。[剩余判据](Patterns/AxisFlowTransportSixFirst.lean)只涉及 $p=5$。
 
 宽度五时令 $X=s+q$、$D_j=B_{5,s-j,q}(t+j)$、$H=B_{5,s,q+2}(t+3)/D_0$。用受限和中的五项给出末项贡献的[二次上界](Patterns/AxisFlowTransportFiveEndpoint.lean)。当 $s\ge4$、$1\le q<s$ 时，记 $w_j=9(t+j)^2/25+L_j(t+j)$，其中 $(L_0,L_1,L_2)=(0,1/2,13/4)$。[三次平移](Patterns/AxisFlowTransportFiveSteps.lean)满足 $[X(X-j)-w_j]D_j\le X(t+j+1)D_{j+1}$。按权重 $10,10,5,1$ 合并得到[多项式下界](Patterns/AxisFlowTransportFiveFloor.lean) $F(X,t)\le X(t+1)(t+2)(t+3)H$。
+
+<a name="first-ray"></a>
+## 首个截断的整条非负射线
+
+**草稿，验证待核。** 当 $P=K=1$ 时，[成立集](Patterns/AxisFlowTransportFirstRay.lean)为 $[0,\infty)$。对每个 $z\ge0$，任一有限串的正中心都满足 $D_1(z)<G$。由锐性知下确界等于 $D_1(z)$，且永远取不到。串长和得分均无上界限制。
+
+最后一个宽度是 $p=5$。沿用[上节记号](#window-change)，所需的估计为
+
+$$
+45(k+1)(q+1)(t+3)^2\le H(t+1)(t+2)(t+4)(t+5).
+$$
+
+* 当 $t=0$ 时，[精确比率](Patterns/AxisFlowTransportFiveStart.lean)为 $\binom{X+5}{3}$。在 $X=5$ 处直接代入 $k=s=4$、$q=1$。
+* 当 $1\le t\le X-3$ 时，[三次多项式展开](Patterns/AxisFlowTransportFiveMiddle.lean)分别代入 $(X,t)=(5+u+4v,1+v),(5+4u+v,1+u+v),(5+u,2+u)$，其中 $u,v\ge0$。前两种覆盖 $X\ge t+4$，第三种覆盖 $X=t+3$。
+* 当 $t\ge X-2$ 时，[常数下界](Patterns/AxisFlowTransportFiveLong.lean) $H\ge125/6$ 已经足够。
+
+由此对 $p=5$、$k\ge4$ 得到 [$G\ge-4z/5$](Patterns/AxisFlowTransportFiveBudget.lean)。汇总所有宽度的严格比较，再结合[大截断定理](Patterns/AxisFlowHighCutoff.lean)，等价的剩余命题只需考虑 $1\le K<10^{18}$、$P\ge1$、$P+K\ge3$。
 
 <a name="pieces"></a>
 

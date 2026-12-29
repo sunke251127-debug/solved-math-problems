@@ -1279,7 +1279,7 @@ $$(M^2F_s)_t F_s(t)\le\left(1+\frac{5}{3(s-2)}\right)(MF_s)_t^2.$$
 <a name="ulc-boundary"></a>
 ## Comparing the first boundary terms
 
-**Draft, pending verification.** Write $D_q(t)=[x^t](1-x)^{-s-1}S^q$. For $p\ge1$, define $g_q(t)=D_q(t+1)/D_{q+1}(t)$ at $t\ge0$. The [two estimates](Patterns/AxisFlowUlcOdds.lean) for the same ratio are
+**Draft, pending verification.** Write $D_q(t)=[x^t]\,(1-x)^{-s-1}S^q$. For $p\ge1$, define $g_q(t)=D_q(t+1)/D_{q+1}(t)$ at $t\ge0$. The [two estimates](Patterns/AxisFlowUlcOdds.lean) for the same ratio are
 
 $$\max\left(\frac{s+1}{t+1},\frac1p\right)\le g_q(t)
 \le\frac{s+q+1}{s+1}\left(\frac{s+1}{t+1}+\frac1p\right).$$
@@ -1584,6 +1584,23 @@ Divide the four binomial weights by $(p-2)^2$ and retain $7/9,5/4,15/16,3/8$. Th
 For $6\le p\le8$ and $k\ge4$ this gives [$G\ge-4z/5$](Patterns/AxisFlowTransportSixFirst.lean). At $P=K=1$ smaller scores are already strict. For $z\le5/4$ use the initial window, and for $z>5/4$ the new bound lies above the reference. The [remaining test](Patterns/AxisFlowTransportSixFirst.lean) is restricted to $p=5$.
 
 At width five use $X=s+q$, $D_j=B_{5,s-j,q}(t+j)$ and $H=B_{5,s,q+2}(t+3)/D_0$. The five terms in the bounded sum give a [quadratic bound](Patterns/AxisFlowTransportFiveEndpoint.lean) on the contribution from its endpoint. For $s\ge4$ and $1\le q<s$, write $w_j=9(t+j)^2/25+L_j(t+j)$ with $(L_0,L_1,L_2)=(0,1/2,13/4)$. The [three steps](Patterns/AxisFlowTransportFiveSteps.lean) satisfy $[X(X-j)-w_j]D_j\le X(t+j+1)D_{j+1}$. Combining them with weights $10,10,5,1$ gives the [polynomial bound](Patterns/AxisFlowTransportFiveFloor.lean) $F(X,t)\le X(t+1)(t+2)(t+3)H$.
+
+<a name="first-ray"></a>
+## The whole ray at the first cutoff
+
+**Draft, pending verification.** For $P=K=1$ the [validity set](Patterns/AxisFlowTransportFirstRay.lean) is $[0,\infty)$. For each $z\ge0$ every finite positive center satisfies $D_1(z)<G$. The infimum equals $D_1(z)$ by sharpness and is never attained. There is no restriction on word length or score.
+
+The last width is $p=5$. With the notation [above](#window-change), the required estimate is
+
+$$
+45(k+1)(q+1)(t+3)^2\le H(t+1)(t+2)(t+4)(t+5).
+$$
+
+* At $t=0$ the [exact ratio](Patterns/AxisFlowTransportFiveStart.lean) is $\binom{X+5}{3}$. At $X=5$ use $k=s=4$ and $q=1$ directly.
+* For $1\le t\le X-3$ the [three polynomial expansions](Patterns/AxisFlowTransportFiveMiddle.lean) use $(X,t)=(5+u+4v,1+v),(5+4u+v,1+u+v),(5+u,2+u)$ with $u,v\ge0$. The first two cover $X\ge t+4$ and the third covers $X=t+3$.
+* For $t\ge X-2$ the [constant bound](Patterns/AxisFlowTransportFiveLong.lean) $H\ge125/6$ suffices.
+
+This gives [$G\ge-4z/5$](Patterns/AxisFlowTransportFiveBudget.lean) for $p=5$ and $k\ge4$. Combining the strict comparisons at every width with the [large cutoff theorem](Patterns/AxisFlowHighCutoff.lean) leaves exactly $1\le K<10^{18}$, $P\ge1$, $P+K\ge3$ in the equivalent remaining assertion.
 
 <a name="pieces"></a>
 
