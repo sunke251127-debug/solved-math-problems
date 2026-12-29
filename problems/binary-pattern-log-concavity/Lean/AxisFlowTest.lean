@@ -826,3 +826,11 @@ example {Z : ℝ} {m : Model Z} {p n r s d : ℕ} (H : HighRow m p n r s)
 example {Z : ℝ} {m : Model Z} {p n r s : ℕ} (H : HighRow m p n r s) (hi : i ≤ r) :
     |conditional m p n i s-lead m i| ≤ 6*loadFactor p n s*conditional m p n i s :=
   H.fraction hi
+
+example {Z : ℝ} {m : Model Z} {p n r s : ℕ} (H : HighRow m p n r s) (hi : i ≤ r) :
+    |meanError m p n i s| ≤ (6+(i:ℝ)/10000000)*p*loadFactor p n s :=
+  H.accumulate hi
+
+example {Z : ℝ} {m : Model Z} {p n r s : ℕ} (H : HighRow m p n r s) :
+    highMean m p n r s :=
+  H.estimate

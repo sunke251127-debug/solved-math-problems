@@ -1161,6 +1161,8 @@ The [first mean inequality](Patterns/AxisFlowHighVariance.lean) follows from a [
 
 The same variance controls [a change of order](Patterns/AxisFlowHighOrder.lean) and [an offset](Patterns/AxisFlowHighShift.lean). Moving $d\le p$ sites lowers the free mean by between $(1-10^{-7}t)d$ and $d$, with $t=ps/n$. If $q$ is the conditional single-step probability and $q_0$ its zero-order value, [the difference](Patterns/AxisFlowHighDistance.lean) satisfies $\lvert q-q_0\rvert\le6tq$. The factor $q$ is needed at the final even row.
 
+Let $e_i$ be the difference between the conditional and zero-order mean decrements at slot $i$. The [recurrence](Patterns/AxisFlowHighError.lean) cancels a fraction $1-q$ of the previous error. Its [inductive bound](Patterns/AxisFlowHighAccumulation.lean) is $\lvert e_i\rvert\le(6+10^{-7}i)pt$. At $i=r-1$, the factor $q\le10^5/r$ gives $e_i+e_{i+1}\ge-pt/50$. [Restoring the order](Patterns/AxisFlowHighMeans.lean) costs at most another $10^{-7}pt$. This proves both mean inequalities in the draft.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

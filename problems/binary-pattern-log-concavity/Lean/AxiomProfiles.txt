@@ -9394,3 +9394,17 @@ standard Patterns.Weighted.AxisFlow.HighRange.distance_upper
 standard Patterns.Weighted.AxisFlow.HighRange.walk_sum
 standard Patterns.Weighted.AxisFlow.HighRow.walk_distance
 standard Patterns.Weighted.AxisFlow.HighRow.walk_band
+standard Patterns.Weighted.AxisFlow.HighRange.decline_start
+standard Patterns.Weighted.AxisFlow.HighRange.decline_step
+standard Patterns.Weighted.AxisFlow.high_initial
+standard Patterns.Weighted.AxisFlow.high_error_step
+standard Patterns.Weighted.AxisFlow.HighRow.error_start
+standard Patterns.Weighted.AxisFlow.HighRow.error_step
+standard Patterns.Weighted.AxisFlow.high_accumulate
+standard Patterns.Weighted.AxisFlow.HighRow.accumulate
+standard Patterns.Weighted.AxisFlow.HighRow.last_fraction
+standard Patterns.Weighted.AxisFlow.high_pair_price
+standard Patterns.Weighted.AxisFlow.high_pair
+standard Patterns.Weighted.AxisFlow.HighRow.advance
+standard Patterns.Weighted.AxisFlow.HighRow.left_gap
+standard Patterns.Weighted.AxisFlow.HighRow.estimate

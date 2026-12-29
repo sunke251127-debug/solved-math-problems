@@ -9403,3 +9403,17 @@ import Patterns
 #print axioms Patterns.Weighted.AxisFlow.HighRange.walk_sum
 #print axioms Patterns.Weighted.AxisFlow.HighRow.walk_distance
 #print axioms Patterns.Weighted.AxisFlow.HighRow.walk_band
+#print axioms Patterns.Weighted.AxisFlow.HighRange.decline_start
+#print axioms Patterns.Weighted.AxisFlow.HighRange.decline_step
+#print axioms Patterns.Weighted.AxisFlow.high_initial
+#print axioms Patterns.Weighted.AxisFlow.high_error_step
+#print axioms Patterns.Weighted.AxisFlow.HighRow.error_start
+#print axioms Patterns.Weighted.AxisFlow.HighRow.error_step
+#print axioms Patterns.Weighted.AxisFlow.high_accumulate
+#print axioms Patterns.Weighted.AxisFlow.HighRow.accumulate
+#print axioms Patterns.Weighted.AxisFlow.HighRow.last_fraction
+#print axioms Patterns.Weighted.AxisFlow.high_pair_price
+#print axioms Patterns.Weighted.AxisFlow.high_pair
+#print axioms Patterns.Weighted.AxisFlow.HighRow.advance
+#print axioms Patterns.Weighted.AxisFlow.HighRow.left_gap
+#print axioms Patterns.Weighted.AxisFlow.HighRow.estimate

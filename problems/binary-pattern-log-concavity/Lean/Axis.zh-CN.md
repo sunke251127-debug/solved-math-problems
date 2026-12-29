@@ -1161,6 +1161,8 @@ $$
 
 同一个方差上界还能控制[变换阶数](Patterns/AxisFlowHighOrder.lean)和[移动位置](Patterns/AxisFlowHighShift.lean)的代价。偏移 $d\le p$ 格时，自由均值的下降量介于 $(1-10^{-7}t)d$ 与 $d$ 之间，其中 $t=ps/n$。记单格条件概率为 $q$，零阶时为 $q_0$，则[概率之差](Patterns/AxisFlowHighDistance.lean)满足 $\lvert q-q_0\rvert\le6tq$。保留因子 $q$ 才能在最后一个偶数列用到单格占比的上界。
 
+记条件均值的单步降幅与零阶降幅之差为 $e_i$，其中 $i$ 为列索引。[递推式](Patterns/AxisFlowHighError.lean)抵消前一步误差的 $1-q$ 倍，[归纳上界](Patterns/AxisFlowHighAccumulation.lean)为 $\lvert e_i\rvert\le(6+10^{-7}i)pt$。到 $i=r-1$ 时，由 $q\le10^5/r$ 得 $e_i+e_{i+1}\ge-pt/50$。[还原阶数](Patterns/AxisFlowHighMeans.lean)再多耗至多 $10^{-7}pt$。至此两个均值不等式都有了证明稿。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较
