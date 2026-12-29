@@ -1685,6 +1685,14 @@ $$
 (s+1)F_n Z_n\le sY_n^2.
 $$
 
+At $p=3$ the [free and ordinary factors](Patterns/AxisFlowRowFree.lean) satisfy the condition with parameter one. For the [two-slot factor](Patterns/AxisFlowRowPairTest.lean) the parameter is two, for every $z\ge0$. Its values at lengths $4,5,6$ are $1,4+z,10+2z$, and from length $7$ they are $9(n-5)+z(n-4)$. This leaves only finitely many short cases before the affine formula applies.
+
+[Factorization along the path](Patterns/AxisFlowRowBatch.lean) covers every unmarked row. Restoring the boundary adds four products with slot differences from zero to two. The [resulting comparison](Patterns/AxisFlowRowDiagonal.lean), for $2\le r\le s+1$, $n\ge r-1+s$ and $B_{r,s}>0$, is
+
+$$
+(s+1)B_{r-1,s-1}B_{r+1,s+1}\le sB_{r-1,s}B_{r+1,s}.
+$$
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

@@ -329,7 +329,7 @@ Lean 稿用 [`Patterns.Weighted.FixedRate.limit`](Lean/Patterns/FixedRateScore.l
 
 **[实际宽度二的牛顿比较](Lean/Axis.zh-CN.md#width-two-newton)。** 在 $(P,K)=(2,1)$ 时，实际宽度 $p=2$ 的有限正中心对一切 $z\ge0$ 有 $G>(2-z)/3$。只需检查 $3\le p\le40$、$k\ge4$，其中 $p\ge26$ 时可限于 $k\le15$。验证待核。
 
-**[前缀和的阶乘加权不等式](Lean/Axis.zh-CN.md#row-newton)。** 对满足双下标条件的长度核，卷积时参数相加。若 $Y,Z$ 为前两次前缀和，则 $(s+1)F_nZ_n\le sY_n^2$。验证待核。
+**[前缀和的阶乘加权不等式](Lean/Axis.zh-CN.md#row-newton)。** 对满足双下标条件的长度核，卷积时参数相加。若 $Y,Z$ 为前两次前缀和，则 $(s+1)F_nZ_n\le sY_n^2$。取 $p=3$、$z\ge0$、$2\le r\le s+1$、$n\ge r-1+s$ 且 $B_{r,s}>0$ 时，相邻得分乘积至多是同次数乘积的 $s/(s+1)$ 倍。验证待核。
 
 **[固定双格数的逐项比较](Lean/Axis.zh-CN.md#pieces)。** 对任意 $p\ge1$，$s+1$ 个自由部件和 $q$ 个有界部件的相邻余量计数比介于 $1+s/(t+1)$ 和 $1+(s+q)/(t+1)$。当 $q\le s+2$ 且满足链接中的两组条件之一，按双格数分组后的相邻项乘积至多是对应中心项乘积的 $64$ 倍。尚须合并需要移动双格的项。
 

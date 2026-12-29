@@ -1434,3 +1434,12 @@ example {F : Patterns.Length.Coeffs} {s : ℕ} (hf : Patterns.Length.Kernel F)
       (Patterns.Conv.convolve Patterns.Length.unitPart F)) n ≤
     (s:ℝ)*(Patterns.Conv.convolve Patterns.Length.unitPart F) n^2 :=
   RowNewton.factorial_bound hf ht n
+
+example (hz : 0 ≤ z) : RowNewton.Condition 2 (Dimer.pair 3 z) :=
+  RowNewton.pair_condition hz
+
+example {Z : ℝ} (m : Model Z) {r s n : ℕ} (hs : 1 ≤ s) (hr : 2 ≤ r)
+    (hl : r ≤ s+1) (hn : r-1+s ≤ n) (hb : 0 < RowNewton.value m n r s) :
+    ((s:ℝ)+1)*(RowNewton.value m n (r-1) (s-1)*RowNewton.value m n (r+1) (s+1)) ≤
+      (s:ℝ)*(RowNewton.value m n (r-1) s*RowNewton.value m n (r+1) s) :=
+  RowNewton.diagonal hs hr hl hn hb

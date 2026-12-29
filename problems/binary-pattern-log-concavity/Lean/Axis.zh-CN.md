@@ -1685,6 +1685,14 @@ $$
 (s+1)F_n Z_n\le sY_n^2.
 $$
 
+在 $p=3$ 时，[自由因子与普通块](Patterns/AxisFlowRowFree.lean)满足参数为一的条件。[双格因子](Patterns/AxisFlowRowPairTest.lean)的参数为二，对所有 $z\ge0$ 适用。其长度 $4,5,6$ 处的值是 $1,4+z,10+2z$，从长度 $7$ 起等于 $9(n-5)+z(n-4)$。因此一次式范围之外只需检查有限个短长度。
+
+[路径分解](Patterns/AxisFlowRowBatch.lean)覆盖所有无标记行。恢复首边时有四个乘积，格数之差为零到二。若 $2\le r\le s+1$、$n\ge r-1+s$ 且 $B_{r,s}>0$，[比较结果](Patterns/AxisFlowRowDiagonal.lean)为
+
+$$
+(s+1)B_{r-1,s-1}B_{r+1,s+1}\le sB_{r-1,s}B_{r+1,s}.
+$$
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较
