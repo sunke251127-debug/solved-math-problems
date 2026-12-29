@@ -920,19 +920,23 @@ $$
 
 <a name="packed"></a>
 
-## 紧区间上的系数证书
+## 小宽度下的方差上界
 
-设 $p\in\{2,54\}$，$g\ge0$，$0\le t\le1$。[两端宽度的证明](Patterns/AxisFlowPackEdges.lean)给出 $U>0$，$Y=gU$ 使[齐次式](Patterns/AxisFlowPackInput.lean)满足
+对 $1\le p\le54$、$0<x<1$、$0<z\le1187800$，令 $e$ 为份额，$g=x/(1-x)$，$\mu$ 为斜率，$V$ 为方差。[证明稿](Patterns/AxisFlowCompactMargin.lean)给出
+$$
+ \mu^2-V\ge\frac{(1+e)(1+g)}{2048},\qquad \frac{\mu^2}{V}>1.
+$$
+该估计不依赖截断参数。它只控制密度函数，有限串的系数仍需误差估计。编译和公理审计待核。
+
+宽度 $1$ 在[代数恒等式](Patterns/AxisFlowPackSurplus.lean)中单独处理。宽度 $2\le p\le54$ 用 [119 个区间](Patterns/AxisFlowPackAll.lean)覆盖 $g\ge0$。令 $t=z/1187800$，引入 $U>0$、$Y=gU$，[齐次式](Patterns/AxisFlowPackInput.lean)的非负性写成
 $$
  tK(A+tF)^2+(R+tS)\big(2W(A+tF)-(R+tS)\big)\ge0.
 $$
-这里 $K$ 是齐次式的一个系数。截断参数不参与这项计算。
+这里 $K$ 是一个系数。令 $L=W^2+tK$、$M=A+tF$。[份额恒等式](Patterns/AxisFlowPackActivity.lean)给出 $e^2L=W^2$。将上式改写为 $LM^2\ge(R+tS-WM)^2$，再用 $WM\ge0$ 即得 $e(R+tS)\le(1+e)WM$。[消去正因子](Patterns/AxisFlowPackMargin.lean)就得到所需的方差上界。
 
 1. 作代换 $g=(a+cX)/(b+dX)$，逐段取 $X\ge0$。最后一段取 $d=0$。
 2. 把关于 $t$ 的三次式写入[四次 Bernstein 基底](Patterns/AxisFlowPackBernstein.lean)，五个分子都是关于 $X$ 的整系数多项式。
 3. 将每个带符号多项式拆成两个自然数系数多项式，再[逐项比较](Patterns/AxisFlowPackProof.lean)。在 $1$ 处的值控制每一位，在 $2^{w+1}$ 处的值控制次数。每一位的额外标志位记录差值的符号。
-
-整数计算交给 Lean 内核直接检查。还需另证它与方差估计的关系。验证待核。
 
 
 <a name="pieces"></a>

@@ -615,3 +615,17 @@ example {g t : ℝ} (hg : 0 ≤ g) (ht : 0 ≤ t) (hu : t ≤ 1) :
 
 example {g : ℝ} (hg : 0 ≤ g) : Packed.Covered 54 g :=
   Packed.cover54 hg
+
+example {p : ℕ} {g : ℝ} (hp : 2 ≤ p) (hw : p ≤ 54) (hg : 0 ≤ g) :
+    Packed.Covered p g := Packed.covered hp hw hg
+
+example {p : ℕ} {x z : ℝ} (hp : 1 ≤ p) (hw : p ≤ 54)
+    (hx : 0 < x) (hu : x < 1) (hz : 0 < z) (ht : z ≤ 1187800) :
+    1 < Patterns.Density.profile p x z :=
+  compact_profile hp hw hx hu hz ht
+
+example {x : ℝ} (hx : 0 < x) (hu : x < 1) :
+    (1+Patterns.Density.share 54 x 1187800)*(1+Patterns.Density.geom x)/2048 ≤
+      Patterns.Density.slope 54 x (Patterns.Density.share 54 x 1187800)^2 -
+        Patterns.Density.spread 54 x (Patterns.Density.share 54 x 1187800) :=
+  compact_margin (by decide) (by decide) hx hu (by norm_num) le_rfl

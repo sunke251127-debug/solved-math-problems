@@ -920,19 +920,23 @@ For $1\le P\le54$ the [second range](Patterns/AxisFlowEntryRegions.lean) also di
 
 <a name="packed"></a>
 
-## A coefficient certificate for the compact range
+## An upper bound on variance at small widths
 
-For $p\in\{2,54\}$, $g\ge0$, $0\le t\le1$. The [endpoint proofs](Patterns/AxisFlowPackEdges.lean) give $U>0$, $Y=gU$ such that the [homogeneous form](Patterns/AxisFlowPackInput.lean) satisfies
+Let $1\le p\le54$, $0<x<1$, $0<z\le1187800$. Write $e$ for the share, $g=x/(1-x)$, $\mu$ for the slope and $V$ for the spread. The [draft proof](Patterns/AxisFlowCompactMargin.lean) gives
+$$
+ \mu^2-V\ge\frac{(1+e)(1+g)}{2048},\qquad \frac{\mu^2}{V}>1.
+$$
+The bound on the density profile is independent of the cutoff. Finite word counts still require an error estimate. Compilation and axiom audit are pending.
+
+The [algebraic identity](Patterns/AxisFlowPackSurplus.lean) handles width $1$ separately. For $2\le p\le54$, [119 intervals](Patterns/AxisFlowPackAll.lean) cover $g\ge0$. Put $t=z/1187800$, choose $U>0$, $Y=gU$ and consider the [homogeneous form](Patterns/AxisFlowPackInput.lean)
 $$
  tK(A+tF)^2+(R+tS)\big(2W(A+tF)-(R+tS)\big)\ge0.
 $$
-Here $K$ is a coefficient of the form. The cutoff does not occur in this calculation.
+Here $K$ is a coefficient. Put $L=W^2+tK$ and $M=A+tF$. The [share identity](Patterns/AxisFlowPackActivity.lean) gives $e^2L=W^2$. Rewrite the displayed inequality as $LM^2\ge(R+tS-WM)^2$. Since $WM\ge0$, we get $e(R+tS)\le(1+e)WM$. [Cancel the positive scale](Patterns/AxisFlowPackMargin.lean) to obtain the variance bound.
 
 1. Write $g=(a+cX)/(b+dX)$ on each subinterval, with $X\ge0$. The final interval has $d=0$.
 2. Write the cubic in $t$ in the [degree-four Bernstein basis](Patterns/AxisFlowPackBernstein.lean). The five numerators are polynomials in $X$ with integer coefficients.
 3. For each signed polynomial, [compare](Patterns/AxisFlowPackProof.lean) two natural polynomials. Evaluation at $1$ bounds every digit. Evaluation at $2^{w+1}$ bounds the degree. One guard bit per digit records the sign of each difference.
-
-The kernel checks the integers directly. The connection with the variance bound is a separate step. Verification pending.
 
 
 <a name="pieces"></a>

@@ -267,7 +267,7 @@ Lean 稿用 [`Patterns.Weighted.FixedRate.limit`](Lean/Patterns/FixedRateScore.l
 
 **[有效集之外的闭区间](Lean/Axis.zh-CN.md#forbidden)。** 若 $1\le P\le55$、$K\ge10^{18}$，则 $[1187800,10^{32}P^2]$ 与有效集不交。对 $1\le P\le54$，若又有 $P\le17$ 或 $K\ge\exp(129)$，则有效权重全部小于 $1187800$。[代码稿](Lean/Patterns/AxisFlowEntryRegions.lean)待编译和审计，剩余区域内的连通性尚未证明。
 
-**[紧区间上的系数证书](Lean/Axis.zh-CN.md#packed)。** 对 $p\in\{2,54\}$、$g\ge0$ 和 $0\le t\le1$，[七组整数检查](Lean/Patterns/AxisFlowPackEdges.lean)对应齐次三次式的非负性。代码待核，方差估计还需另证。
+**[小宽度下的方差上界](Lean/Axis.zh-CN.md#packed)。** 对 $1\le p\le54$、$0<x<1$、$0<z\le1187800$，[证明稿](Lean/Patterns/AxisFlowCompactMargin.lean)给出 $\mu^2-V\ge(1+e)(1+g)/2048$。宽度 1 单独计算，另 53 个宽度由 119 段整数证书覆盖。编译和公理审计待核，有限串的误差仍需另证。
 
 **[固定双格数的逐项比较](Lean/Axis.zh-CN.md#pieces)。** 对任意 $p\ge1$，$s+1$ 个自由部件和 $q$ 个有界部件的相邻余量计数比介于 $1+s/(t+1)$ 和 $1+(s+q)/(t+1)$。当 $q\le s+2$ 且满足链接中的两组条件之一，按双格数分组后的相邻项乘积至多是对应中心项乘积的 $64$ 倍。尚须合并需要移动双格的项。
 
