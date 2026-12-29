@@ -1825,3 +1825,24 @@ example : valid 3 1 = Set.Ici 0 ↔
     ∀ w : ℝ, 1 < w → ∀ d : Center, 4 ≤ d.p → d.p ≤ 9 → 4 ≤ d.k →
       0 < d.row w d.k → 2/3-4*w/27 ≤ d.gap w :=
   Trio.six_widths_iff
+
+example {p k s r w a b n t j : ℕ} (F : PairFrame p k s r w a j)
+    (hp : 8 ≤ p) (hu : p ≤ 9)
+    (hl : (raisedRaw p s n r a b).forward (raisedRaw p s n w j b))
+    (ht : n=sliceStart p s r a b+t) :
+    ScoreSlice.Pays k a j (4/27) 0 (raisedRaw p s n r a b) (raisedRaw p s n w j b) :=
+  EightNine.forward F hp hu hl ht
+
+example {p s q t d : ℕ} (hp : 5 ≤ p) (hs : 2 ≤ s) :
+    scoreRate p s (q+SlotDelay.gates d) ((p-2)*d+1+t) ≤ scoreRate p s q t :=
+  SlotDelay.triple hp hs q t d
+
+example (hp : 8 ≤ c.p) (hk : 4 ≤ c.k)
+    (hz : 0 ≤ z) (hi : 0 < c.row z c.k) :
+    2/3-4*z/27 < c.gap z :=
+  SlotDelay.eight_strict hp hk hz hi
+
+example : valid 3 1 = Set.Ici 0 ↔
+    ∀ w : ℝ, 1 < w → ∀ d : Center, 4 ≤ d.p → d.p ≤ 7 → 4 ≤ d.k →
+      0 < d.row w d.k → 2/3-4*w/27 ≤ d.gap w :=
+  SlotDelay.four_widths_iff

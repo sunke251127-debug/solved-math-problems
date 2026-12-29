@@ -2008,6 +2008,16 @@ $$
 
 由[四项估计](Patterns/AxisFlowTrioWeights.lean)和[平方证书](Patterns/AxisFlowTrioSquare.lean)可以降低宽度上界。[宽度至少十的估计](Patterns/AxisFlowTrioTen.lean)为 $G\ge(k+1)/(s+1)-4z/27$，其中 $k\ge4$，$s\in\{k,k+1\}$。因此[六个宽度的判据](Patterns/AxisFlowTrioNarrow.lean)只需比较 $4\le p\le9$、$k\ge4$、$z>1$。
 
+当 $p\in\{8,9\}$ 时，在前一命中数的计数中保留[第五项](Patterns/AxisFlowOctWeights.lean)，再保留位置因子，就能处理[内部正向乘积](Patterns/AxisFlowOctForward.lean)。[三个多项式比较](Patterns/AxisFlowOctSigns.lean)以首个可行位置为起点，按 $3(s+q-5)/4$ 和 $s+q-5$ 两处分段。
+
+反向比较中，当 $p\ge5$ 时，[一个受限段](Patterns/AxisFlowDelayOrder.lean)只需移动 $p-3$ 个长度单位。结合之前两个受限段移动 $p-1$ 的结果，可以[每两次命中处理三个受限段](Patterns/AxisFlowDelayThird.lean)。在估计中保留命中数的差，就能处理 $p\ge7$ 的[内部反向乘积](Patterns/AxisFlowDelayPay.lean)。[反向边界](Patterns/AxisFlowDelayBoundary.lean)使用连续七步的估计。
+
+[四个宽度的判据](Patterns/AxisFlowDelayFour.lean)表明，$E(3,1)=[0,\infty)$ 当且仅当以下范围的每个正支撑中心都满足比较式。
+
+$$
+G\ge 2/3-4z/27\qquad(4\le p\le7,\ k\ge4,\ z>1).
+$$
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较
