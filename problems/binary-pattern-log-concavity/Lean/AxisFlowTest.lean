@@ -1596,3 +1596,9 @@ example (p : ℕ) (x : ℝ) (hp : 7 ≤ p) (hx : 0 ≤ x) :
     (p:ℝ)*(p-1:ℝ)*(p-2:ℝ)*(1-x)*x^(p-2) ≤
       (2-4/(p:ℝ))*windowGeometric (p-1) x :=
   WindowSlope.geometric hp hx
+
+example (p s q d t : ℕ) (hp : 5 ≤ p) (hs : 4 ≤ s) (hq : q+2*d ≤ s) :
+    ((t:ℝ)+1)*(t+2)*scoreRate p s q t ≤
+      (((t+(p-2)*d:ℕ):ℝ)+1)*(((t+(p-2)*d:ℕ):ℝ)+2)*
+        scoreRate p s (q+2*d) (t+(p-2)*d) :=
+  WindowSlope.iterate hp hs hq t

@@ -1790,6 +1790,8 @@ $$
 
 Divide the sum by $x^m$ for $x>0$ and take its [tangent](Patterns/AxisFlowPivotTangent.lean) at $a=m/(m+2)$. The [slope](Patterns/AxisFlowPivotSlope.lean) follows by telescoping. The [value at contact](Patterns/AxisFlowPivotContact.lean) follows by keeping six terms of $(1+2/m)^m$. The homogeneous proof also covers $x=0$. The comparison of positive middle terms still needs a separate coefficient bound.
 
+At free capacity $s\ge4$ put $R(q,t)=B_{s,q}(t+2)/B_{s+1,q+1}(t)$. If $p\ge5$ and $q+2d\le s$, the [normalized ratio](Patterns/AxisFlowPivotIterate.lean) $(t+1)(t+2)R(q,t)$ does not decrease when $(q,t)$ is replaced by $(q+2d,t+(p-2)d)$. For $p\ge7$ each of the two [level factors](Patterns/AxisFlowPivotGain.lean) gains at least $4/p$ times its window share. Together these pay for the [change in price](Patterns/AxisFlowPivotPrice.lean). The [forward estimate](Patterns/AxisFlowPivotDistortion.lean) now uses the full two length factors.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

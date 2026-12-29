@@ -1790,6 +1790,8 @@ $$
 
 把右侧的和除以 $x^m$，在 $x>0$ 时取 $a=m/(m+2)$ 处的[切线](Patterns/AxisFlowPivotTangent.lean)。逐项相消可得[斜率](Patterns/AxisFlowPivotSlope.lean)，保留 $(1+2/m)^m$ 的前六项可得[切点处的函数值下界](Patterns/AxisFlowPivotContact.lean)。齐次形式的证明还覆盖 $x=0$。中间项为正时的比较还需要另一个系数估计。
 
+在自由格数 $s\ge4$ 时记 $R(q,t)=B_{s,q}(t+2)/B_{s+1,q+1}(t)$。若 $p\ge5$ 且 $q+2d\le s$，则[归一化比值](Patterns/AxisFlowPivotIterate.lean) $(t+1)(t+2)R(q,t)$ 在把 $(q,t)$ 换成 $(q+2d,t+(p-2)d)$ 时不减。对 $p\ge7$，两个[层因子](Patterns/AxisFlowPivotGain.lean)各自的增量至少是相应窗口占比的 $4/p$ 倍，合起来足以抵消[代价的变化](Patterns/AxisFlowPivotPrice.lean)。所得[正向估计](Patterns/AxisFlowPivotDistortion.lean)保留了两个长度因子。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较
