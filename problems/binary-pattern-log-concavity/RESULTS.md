@@ -345,7 +345,7 @@ Lean 稿用 [`Patterns.Weighted.FixedRate.limit`](Lean/Patterns/FixedRateScore.l
 
 **[宽度五的比较](Lean/Axis.zh-CN.md#five-slots)。** 对 $p=5$、$k\ge4$，命中次数的配对比较给出所有 $z\ge0$ 上的 $G>(2-z)/3$。多项式证明用到十一个锥和三类边界。验证待核。
 
-**[首个奇得分为三时的比较](Lean/Axis.zh-CN.md#third-cutoff)。** 对 $P=1$、$K\in\{2,3\}$，必要区间内低于或等于参照值的中心必须满足 $p=1$、$k\ge4$ 和 $z>1$。宽度一时两种边界的 Newton 不等式均对任意 $z\ge0$ 成立。验证待核。
+**[首个奇得分为三时的比较](Lean/Axis.zh-CN.md#third-cutoff)。** 对 $P=1$、$K\in\{2,3\}$，必要区间内低于或等于参照值的中心必须满足 $p=1$、$k\ge4$ 和 $z>1$。Newton 不等式和分奇偶性的估计给出了剩余的同次比较误差界。验证待核。
 
 **[固定双格数的逐项比较](Lean/Axis.zh-CN.md#pieces)。** 对任意 $p\ge1$，$s+1$ 个自由部件和 $q$ 个有界部件的相邻余量计数比介于 $1+s/(t+1)$ 和 $1+(s+q)/(t+1)$。当 $q\le s+2$ 且满足链接中的两组条件之一，按双格数分组后的相邻项乘积至多是对应中心项乘积的 $64$ 倍。尚须合并需要移动双格的项。
 

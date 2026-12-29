@@ -1769,3 +1769,12 @@ example {Z : ℝ} {m : Model Z} {e : Bool} {r s n t : ℕ}
     ((s:ℝ)+1)*((t:ℝ)+1)*(Stem.fixed m n (r-1) (s-1)*Stem.fixed m n (r+1) (s+1)) ≤
       (s:ℝ)*t*(Stem.fixed m n (r-1) s*Stem.fixed m n (r+1) s) :=
   Stem.rectangle he hr hr' hn hu hs ht hi
+
+example (hz : 1 ≤ z) : Third.target z < 1-(z-1)/2 := Stem.line_half hz
+
+example {Z : ℝ} {m : Model Z} {n k : ℕ} (he : m.boundary=1) (hz : 1 ≤ m.z)
+    (hk : k ≤ 2*i+1) (hi : 2*i ≤ k+1) :
+    -(m.z-1)*Stem.fixed m n (2*i+1) k^2 ≤
+      2*(k:ℝ)*(Stem.fixed m n (2*i+1) k^2-
+        Stem.fixed m n (2*i) k*Stem.fixed m n (2*i+2) k) :=
+  Stem.marked_error he hz hk hi n

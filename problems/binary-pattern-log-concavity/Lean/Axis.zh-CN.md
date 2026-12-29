@@ -1965,6 +1965,8 @@ $$
 
 上邻项为正时，[长度条件自动满足](Patterns/AxisFlowStemSupport.lean)。
 
+[同次比较的误差](Patterns/AxisFlowStemLoss.lean)随奇偶性而变。当 $e=0$ 且 $r$ 为偶数时没有损失。当 $e=1$ 且 $r=2i+1$ 时，利用首项可在 $s=k$ 下得到[斜率为 $-1/2$ 的直线比较](Patterns/AxisFlowStemMarked.lean)。对另外两种情形，记 $X=\binom{n-i}{s}$、$Y=\binom{n-i-1}{s}$。当 $z\ge1$ 时，损失至多为 $z^{2i+1}XY$。在 $e=0$、$r=2i+1$ 且 $i\ge2$ 时，[两项下界](Patterns/AxisFlowStemTwoTerms.lean)保留了五个槽中放置一对相邻槽的 $4$ 种方式带来的贡献。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

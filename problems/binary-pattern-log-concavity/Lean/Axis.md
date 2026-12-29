@@ -1965,6 +1965,8 @@ $$
 
 A positive upper neighbor [guarantees the needed room](Patterns/AxisFlowStemSupport.lean).
 
+The [horizontal error](Patterns/AxisFlowStemLoss.lean) depends on parity. If $e=0$ and $r$ is even, there is no loss. If $e=1$ and $r=2i+1$, the leading terms give the [comparison with a line of slope $-1/2$](Patterns/AxisFlowStemMarked.lean) when $s=k$. In the other two cases write $X=\binom{n-i}{s}$ and $Y=\binom{n-i-1}{s}$. The absolute loss is at most $z^{2i+1}XY$ for $z\ge1$. For $e=0$, $r=2i+1$ and $i\ge2$, the [two-term bound](Patterns/AxisFlowStemTwoTerms.lean) keeps the coefficient $4$ from the four placements of a single pair in five slots.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts
