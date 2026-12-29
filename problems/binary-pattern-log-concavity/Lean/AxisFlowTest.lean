@@ -1669,3 +1669,14 @@ example {b : ℕ → ℝ} (h : SpreadTest c b) (hb : ∀ i, 0 ≤ b i)
     (hk : 4 ≤ c.k) (hz : 0 ≤ z) (hi : 0 < c.row z c.k) :
     (2-z)/3 < c.gap z :=
   h.second hb hk hz hi
+
+example {s r n i a t : ℕ} (hs : 1 ≤ s) (hr : 1 ≤ r) (hw : r ≤ s+1)
+    (ht : n=sliceStart 5 s r i a+t) :
+    let S := raisedRaw 5 s n r i a
+    S.lo*S.hi ≤ fiveDrop s t*S.mid^2 :=
+  five_diagonal hs hr hw ht
+
+example {k s : ℕ} {L : ℝ} (hk : k ≤ s) (hl : 0 ≤ L) (hc : 0 < fiveCredit k L) (Y : ℝ) :
+    (Y-1)^2-(8/(L+8)-3/(2*((s:ℝ)+1))) ≤
+      (1+fiveFee L)*(Y-1)^2-fiveCredit k L*Y :=
+  five_credit_pay hk hl hc Y

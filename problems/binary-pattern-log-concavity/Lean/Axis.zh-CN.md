@@ -1859,6 +1859,19 @@ $$
 
 证明在带符号的子式和中[移动一个下标](Patterns/AxisFlowPivotSkew.lean)，也覆盖总权重为零的分组。若 $f$ 非负且支撑止于 $r<N$，则对任意 $b_h\ge0$，较简单的修正项 $b_h(d^2-h)f_if_j$ 求和后非正。当 $z\ge0$ 时，乘以 $z^h$ 后求和仍然非正。由此得到的[充分判据](Patterns/AxisFlowPivotBalanceTest.lean)在 $k\ge4$ 时推出 $G>(2-z)/3$。仍需选定合适的 $b_h$ 并证明相应的系数不等式。
 
+在 $p=5$ 时，重新缩放后的行满足[随长度变化的对角估计](Patterns/AxisFlowPivotPaceDiagonal.lean)。当 $1\le r\le s+1$、$s\ge1$、剩余长度 $t\ge0$ 时，两个相邻系数之积至多为中心系数平方乘以
+
+$$
+\left(\frac{3s+6}{3s+5}\right)^2 \frac{t}{t+4}.
+$$
+
+若两个剩余长度的均值不超过 $L$，$k\le s$，且两种方向的乘积都不超过正的中心乘积的 $Y>0$ 倍，则两种乘积之和除以中心乘积再减二，[至多为](Patterns/AxisFlowPivotPacePaid.lean)
+
+$$
+\left(1+\frac{49}{4(L+72)}\right)\frac{(Y-1)^2}{Y}
+-\max\left(0,\frac7{L+16}-\frac2{k+1}\right).
+$$
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

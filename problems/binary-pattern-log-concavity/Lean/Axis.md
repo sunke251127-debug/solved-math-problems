@@ -1859,6 +1859,19 @@ $$
 
 The proof [shifts one index](Patterns/AxisFlowPivotSkew.lean) in a sum of signed minors. It includes groups of total weight zero. For nonnegative $f$ supported through $r<N$, summing the simpler correction $b_h(d^2-h)f_if_j$ gives a nonpositive result for any $b_h\ge0$, also after weighting by $z^h$ for $z\ge0$. The [resulting test](Patterns/AxisFlowPivotBalanceTest.lean) is sufficient for $G>(2-z)/3$ when $k\ge4$. It still requires the coefficient inequalities for a suitable choice of $b_h$.
 
+A [length-dependent diagonal estimate](Patterns/AxisFlowPivotPaceDiagonal.lean) applies to the rescaled rows at $p=5$. With $1\le r\le s+1$, $s\ge1$ and residual length $t\ge0$, the product of the two neighboring coefficients is bounded by the squared central coefficient times
+
+$$
+\left(\frac{3s+6}{3s+5}\right)^2 \frac{t}{t+4}.
+$$
+
+If the mean of two residual lengths is at most $L$, $k\le s$ and both directional products are bounded by $Y>0$ times the positive central product, their sum divided by the central product, less two, is [at most](Patterns/AxisFlowPivotPacePaid.lean)
+
+$$
+\left(1+\frac{49}{4(L+72)}\right)\frac{(Y-1)^2}{Y}
+-\max\left(0,\frac7{L+16}-\frac2{k+1}\right).
+$$
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts
