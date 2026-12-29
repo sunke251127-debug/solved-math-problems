@@ -6,7 +6,7 @@
 
 **Separate inputs.** The [all-parameter theorem](../two-run/critical-function/25-axis.md) also uses short-word estimates, a classification for the long extras and interval computations. Given the local hypotheses below, Lean proves the intersection formula and interval count in Section 2 of that argument.
 
-**Checking the draft.** [Root decay](#root-decay), [integral errors](#outer-track) and the [minimum share at large scores](#negative-ratio) are drafts. Check the build, examples and axiom audit for the same commit in [PR #10](https://github.com/sunke251127-debug/solved-math-problems/pull/10/checks).
+**Checking the draft.** The [large-cutoff proof](#large-cutoff) uses [root decay](#root-decay), [integral errors](#outer-track) and the [minimum share](#negative-ratio). Check the build, examples and axiom audit for the same commit in [PR #10](https://github.com/sunke251127-debug/solved-math-problems/pull/10/checks).
 
 **Checking just the number of intervals?** The [return criterion](LocalAxis.md) gives a second conditional reduction. With a proven word-length table each candidate needs only a test at the weight itself and one rational probe to its left. [Density and finite columns](Bulk.md) explains which tail estimates ensure such a table exists.
 
@@ -767,7 +767,7 @@ $$
 $$
 For $H\ge1.2$ the [lower bound on the same expression](Patterns/AxisFlowThinMargin.lean) is positive. For $e\le1/4$ a [direct estimate](Patterns/AxisFlowThinLower.lean) gives $H\ge1.3$, which is impossible.
 
-The build and axiom audit are pending. The remaining shares still require a slope estimate. The result does not cover every score.
+The build and axiom audit are pending. The remaining shares enter the [slope comparison](#slope-errors). The result does not cover every score.
 
 <a name="radial"></a>
 
@@ -789,7 +789,7 @@ $$
  B=\frac{(1+e)(2a-b)v-eq(1+q)(1+2q)-2fds}{2d},
  \qquad T=\frac{HA}{dm}-\frac{HB}{V_0}.
 $$
-The [proposed slope bound](Patterns/AxisFlowRadialLower.lean) gives $T<0.165$ throughout this range and $T>0.0029$ if $z/p^2<506$. These inequalities concern the algebraic expression $T$. Comparing it to the finite row slope still requires a uniform error estimate. The Lean build and axiom audit are pending.
+The [proposed slope bound](Patterns/AxisFlowRadialLower.lean) gives $T<0.165$ throughout this range and $T>0.0029$ if $z/p^2<506$. These inequalities concern the algebraic expression $T$. The [integral estimates](#large-cutoff) compare it with the slope of the finite row. The Lean build and axiom audit are pending.
 
 <a name="slope-errors"></a>
 
@@ -804,7 +804,7 @@ $$
  G<0.944,\quad R>1/4,\quad R-T&>0.085 .
  \end{aligned}
 $$
-When $P\ge55$, [`Patterns.Weighted.AxisFlow.precise_wide`](Patterns/AxisFlowPreciseWitness.lean) removes the small-length alternative. This reduction is pending compilation. Ruling out both errors remains open.
+When $P\ge55$, [`Patterns.Weighted.AxisFlow.precise_wide`](Patterns/AxisFlowPreciseWitness.lean) removes the small-length alternative. This reduction is pending compilation. The [last step](#large-cutoff) addresses both errors.
 
 **Normalization.** Multiplying just the move readings by $\sqrt V/p$ changes the quartic coefficient to $\pm\beta/V$. The [finite-row slope](Patterns/AxisFlowSlopeScale.lean) remains unchanged. For the same candidates the [frequency bounds](Patterns/AxisFlowSlopeFrequency.lean) are
 $$
@@ -828,9 +828,38 @@ $$
 
 For $10^{-10}\le E\le1/100$, if the nine absolute errors are at most $E$, the [signed slope error](Patterns/AxisFlowSlopeStability.lean) is at most $7E$. Factoring the [two quartic differences](Patterns/AxisFlowSlopeBlocks.lean) preserves the cancellation of the shared mass before estimating the error. The count in the central column is at least $0.99$, which controls the fourth power in the denominator.
 
-For $P\ge55$, $K\ge10^{18}$, the [obstruction](Patterns/AxisFlowSlopeObstruction.lean) requires a coordinate error greater than $1/2500$ on the first side or greater than $1/100$ on the second. The integral estimates needed to rule this out are still open. Build and axiom checks are pending.
+For $P\ge55$, $K\ge10^{18}$, the [obstruction](Patterns/AxisFlowSlopeObstruction.lean) requires a coordinate error greater than $1/2500$ on the first side or greater than $1/100$ on the second. The [central estimate](#large-cutoff) addresses both cases. Build and axiom checks are pending.
 
 The [outer integral bound](Patterns/AxisFlowSlopeCentral.lean) reduces each normalized reading to $0\le u\le10$ with absolute error at most $1/5000000$ before the common multiplier. For the retained root, $\sqrt r\lvert Y-1\rvert\le8u$ on the intermediate arc. This bound removes the dependence on $p/\sqrt V$ from the tail budget.
+
+<a name="large-cutoff"></a>
+
+## Two intervals for long patterns and large cutoffs
+
+The proposed theorem [`Patterns.Weighted.AxisFlow.large_cutoff`](Patterns/AxisFlowLargeCutoff.lean) has exactly the following hypotheses and conclusion.
+
+```lean
+theorem large_cutoff {P K : ℕ} (hp : 55 ≤ P) (hk : 1000000000000000000 ≤ K) :
+    AtMostTwo (valid P K)
+```
+
+The draft includes the analytic estimates. It requires no external interval certificates. Compilation, examples and the axiom audit are pending. The statement leaves out $P<55$ or $K<10^{18}$.
+
+**From the roots to the readings.** Set $u=\sigma t$, $v=pt$, $W=\exp(-u^2/3)$. The [third centered moment](Patterns/AxisFlowCubicMoment.lean) and the [reciprocal root difference](Patterns/AxisFlowCubicReciprocal.lean) give the [rate approximation](Patterns/AxisFlowCubicMain.lean)
+$$
+ |\mathrm{waveMain}-Du^2|\le 11vu^2 .
+$$
+For each mode and reading the [principal root error](Patterns/AxisFlowCentralReadingError.lean) is at most $R(u)vW$. After projection the other root contributes at most $10^{-16}$. The [antiderivative](Patterns/AxisFlowCentralPrimitive.lean) gives
+$$
+ R(u)=(1+u^2)(8u^4+70u^2+240),\qquad
+ \int_0^{10}uR(u)W\,du\le5805 .
+$$
+
+**One denominator.** The [Gaussian moments](Patterns/AxisFlowCentralGaussian.lean) reduce to a common mass and two endpoint terms. Write $J=\exp(-u^2/2)$ and $M=(1+e)\int_0^{10}J\,du/2\ge5/12$. For a normalized reading $A$ with target $a$, the [combined estimate](Patterns/AxisFlowCentralTolerance.lean) is
+$$
+ |\pi A-Ma|\le5805\,p/\sigma+10^{-6}.
+$$
+With the relevant tolerance $E$, the frequency satisfies $p/\sigma\le E/40000$. Thus $|\pi A/M-a|\le E$ on all nine coordinates, contradicting the [obstruction](#slope-tolerance).
 
 <a name="pieces"></a>
 

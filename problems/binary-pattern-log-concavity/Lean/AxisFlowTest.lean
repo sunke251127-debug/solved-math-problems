@@ -521,3 +521,26 @@ example {x : ℝ} (h : SaddlePoint c z x) (hr : h.range)
 example {p : ℕ} {x : ℝ} (hp : 0 < p) (hx : 0 < x) (hu : x < 1) :
     (∑ j ∈ range p, phaseLength p x j^3*x^(j+1)) = cubicTile p x*Patterns.Density.words p x :=
   cubic_sum hp hx hu
+
+example {c : Center} {z x t : ℝ} {U V : ℂ} (h : SaddlePoint c z x) (hr : h.range)
+    (hk : 1000000000000000000 ≤ c.k) (o : ArcSide) (ht : 0 ≤ t)
+    (hb : (c.p:ℝ)*|t| ≤ 2) (hh : PhysicalPair c.p x z t U V) :
+    ‖waveMain o c z x (arcPoint x t) (U-V)-↑(slopeCurve o c z x*(waveSD c z x*t)^2:ℝ)‖ ≤
+      11*((c.p:ℝ)*t)*(waveSD c z x*t)^2 :=
+  h.main_fit hr hk o ht hb hh
+
+example {c : Center} {z x t : ℝ} {A B : ℂ} {h : SaddlePoint c z x}
+    (b : BellWindow h t A B) (hk : 1000000000000000000 ≤ c.k) (m : WaveMode) (o : ArcSide) :
+    let u := waveSD c z x*t
+    ‖centralLevel m o c z x t A B-modelLevel m o c z x u‖ ≤
+      levelCost u*((c.p:ℝ)*t)*bellWeight u :=
+  b.level_error hk m o
+
+example : (∫ u in (0:ℝ)..10, centralMajor u) ≤ 5805 := central_major_bound
+
+example {P K : ℕ} (hp : 55 ≤ P) (hk : 1000000000000000000 ≤ K) :
+    AtMostTwo (valid P K) :=
+  large_cutoff hp hk
+
+example : AtMostTwo (valid 55 1000000000000000000) :=
+  large_cutoff (by decide) le_rfl

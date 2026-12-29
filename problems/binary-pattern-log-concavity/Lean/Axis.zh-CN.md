@@ -6,7 +6,7 @@
 
 **仍需外部证明。** [双区间定理](../two-run/critical-function/25-axis.md)的全参数结论还要用短串估计、长模式子族分类和严格区间计算。Lean 已从这些局部假设推出第 2 节的交集公式和区间数上界。下文把假设与无条件定理分列。
 
-**怎样核验新稿。** [两根的衰减](#root-decay)、[积分误差](#outer-track)和[大得分下的单格比例下界](#negative-ratio)是本分支的新稿。请在 [PR #10](https://github.com/sunke251127-debug/solved-math-problems/pull/10/checks) 核对同一提交的编译、示例与公理审计结果。
+**怎样核验新稿。** [大截断证明稿](#large-cutoff)用到[两根的衰减](#root-decay)、[积分误差](#outer-track)和[单格比例下界](#negative-ratio)。请在 [PR #10](https://github.com/sunke251127-debug/solved-math-problems/pull/10/checks) 核对同一提交的编译、示例与公理审计结果。
 
 **只想核对区间数？** [恢复点判据](LocalAxis.zh-CN.md)给出另一条条件归约。给定正确的串长检验表后，每个候选权重只需查该点和左侧的一个有理数。[连续密度与有限列](Bulk.zh-CN.md)解释哪些尾部估计保证存在这样的表。
 
@@ -767,7 +767,7 @@ $$
 $$
 当 $H\ge1.2$ 时，[同一表达式的下界](Patterns/AxisFlowThinMargin.lean)严格为正。但在 $e\le1/4$ 时，[直接估计](Patterns/AxisFlowThinLower.lean)给出 $H\ge1.3$，因此不可能。
 
-编译与公理审计待核。其余比例还需斜率估计，较低得分也仍需处理。
+编译与公理审计待核。其余比例进入[斜率比较](#slope-errors)，较低得分也仍需处理。
 
 <a name="radial"></a>
 
@@ -789,7 +789,7 @@ $$
  B=\frac{(1+e)(2a-b)v-eq(1+q)(1+2q)-2fds}{2d},
  \qquad T=\frac{HA}{dm}-\frac{HB}{V_0}.
 $$
-[主项的界](Patterns/AxisFlowRadialLower.lean)为 $T<0.165$，若 $z/p^2<506$，还有 $T>0.0029$。这里估计的是代数式 $T$。要将它用于有限行的斜率，还需一致控制两者之间的误差。Lean 编译与公理审计待核。
+[主项的界](Patterns/AxisFlowRadialLower.lean)为 $T<0.165$，若 $z/p^2<506$，还有 $T>0.0029$。这里估计的是代数式 $T$。[积分估计](#large-cutoff)把它与有限行的斜率联系起来。Lean 编译与公理审计待核。
 
 <a name="slope-errors"></a>
 
@@ -804,7 +804,7 @@ $$
  G<0.944,\quad R>1/4,\quad R-T&>0.085 .
  \end{aligned}
 $$
-若 $P\ge55$，[`Patterns.Weighted.AxisFlow.precise_wide`](Patterns/AxisFlowPreciseWitness.lean) 排除了小参数接触。归约仍待编译，尚需排除两种误差。
+若 $P\ge55$，[`Patterns.Weighted.AxisFlow.precise_wide`](Patterns/AxisFlowPreciseWitness.lean) 排除了小参数接触。[最后一步](#large-cutoff)处理两种误差。归约待编译。
 
 **归一化。** 只把移动项乘以 $\sqrt V/p$，四次式的系数相应改为 $\pm\beta/V$，[有限行斜率](Patterns/AxisFlowSlopeScale.lean)保持不变。对同一范围的候选，[频率界](Patterns/AxisFlowSlopeFrequency.lean)为
 $$
@@ -828,9 +828,38 @@ $$
 
 当 $10^{-10}\le E\le1/100$ 时，若九个读数的绝对误差都不超过 $E$，则[斜率误差](Patterns/AxisFlowSlopeStability.lean)不超过 $7E$。先将[四次式中的两个差值](Patterns/AxisFlowSlopeBlocks.lean)分解，消去共同的质量项，再估计误差。中心计数至少为 $0.99$，因而可以控制分母的四次幂。
 
-对 $P\ge55$、$K\ge10^{18}$，[反例条件](Patterns/AxisFlowSlopeObstruction.lean)要求至少一个坐标误差在前段超过 $1/2500$，或在后段超过 $1/100$。仍需用积分估计排除这两种情形。编译与公理审计待核。
+对 $P\ge55$、$K\ge10^{18}$，[反例条件](Patterns/AxisFlowSlopeObstruction.lean)要求至少一个坐标误差在前段超过 $1/2500$，或在后段超过 $1/100$。[中央积分界](#large-cutoff)同时处理两种情形。编译与公理审计待核。
 
 [外圈积分估计](Patterns/AxisFlowSlopeCentral.lean)把每个归一化读数截到 $0\le u\le10$，在乘以共同倍数之前，绝对误差至多 $1/5000000$。对中间圆弧上的保留根，有 $\sqrt r\lvert Y-1\rvert\le8u$。这样尾项估计就不依赖于 $p/\sqrt V$。
+
+<a name="large-cutoff"></a>
+
+## 长模式与大截断的双区间结论
+
+待核定理 [`Patterns.Weighted.AxisFlow.large_cutoff`](Patterns/AxisFlowLargeCutoff.lean) 的完整前提与结论如下。
+
+```lean
+theorem large_cutoff {P K : ℕ} (hp : 55 ≤ P) (hk : 1000000000000000000 ≤ K) :
+    AtMostTwo (valid P K)
+```
+
+该稿包含解析估计，无需外部区间证书。编译、示例与公理审计待核。这个结论未覆盖 $P<55$ 或 $K<10^{18}$。
+
+**从两个根到九个读数。** 记 $u=\sigma t$, $v=pt$, $W=\exp(-u^2/3)$。[三阶中心矩](Patterns/AxisFlowCubicMoment.lean)和[根差倒数](Patterns/AxisFlowCubicReciprocal.lean)给出[微分主项近似](Patterns/AxisFlowCubicMain.lean)
+$$
+ |\mathrm{waveMain}-Du^2|\le 11vu^2 .
+$$
+对每种模式的每个坐标，[主根误差](Patterns/AxisFlowCentralReadingError.lean)至多为 $R(u)vW$。[实部投影](Patterns/AxisFlowCentralProjection.lean)后，另一根贡献至多 $10^{-16}$。[原函数](Patterns/AxisFlowCentralPrimitive.lean)给出
+$$
+ R(u)=(1+u^2)(8u^4+70u^2+240),\qquad
+ \int_0^{10}uR(u)W\,du\le5805 .
+$$
+
+**共同分母。** [高斯矩](Patterns/AxisFlowCentralGaussian.lean)化为共同质量和两个端点项。记 $J=\exp(-u^2/2)$ 及 $M=(1+e)\int_0^{10}J\,du/2\ge5/12$。对归一化读数 $A$ 和表中目标 $a$，[总误差](Patterns/AxisFlowCentralTolerance.lean)满足
+$$
+ |\pi A-Ma|\le5805\,p/\sigma+10^{-6}.
+$$
+取相应一侧的容差 $E$，有 $p/\sigma\le E/40000$。因此 $|\pi A/M-a|\le E$ 对九个坐标同时成立，与[反例条件](#slope-tolerance)矛盾。
 
 <a name="pieces"></a>
 
