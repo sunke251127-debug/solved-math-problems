@@ -1362,3 +1362,12 @@ example {p s q w t v : ℕ} (hp : 1 ≤ p) (hs : 1 ≤ s) (hq : q ≤ s)
 example (i : ℕ) :
     ((orderAt c:ℝ)+1)*(hitCoeff c (c.k-1) i * hitCoeff c (c.k+1) i) ≤
       orderAt c * hitCoeff c c.k i ^ 2 := hit_diagonal_gain c i
+
+example {A B : ℝ} (h : LiftPairs c A B) (ha : 0 ≤ A) (hb : 0 ≤ B)
+    (hz : 0 ≤ z) (hi : 0 < c.row z c.k) :
+    ((c.k:ℝ)+1)/((orderAt c:ℝ)+1)-(A*z+B/4) ≤ c.gap z :=
+  h.gap ha hb hz hi
+
+example (h : LiftPairs c (1/3) 0) (hk : 2 ≤ c.k)
+    (hz : 0 ≤ z) (hi : 0 < c.row z c.k) : reference 2 1 z < c.gap z :=
+  h.second hk hz hi

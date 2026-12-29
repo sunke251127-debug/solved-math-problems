@@ -325,7 +325,7 @@ Lean 稿用 [`Patterns.Weighted.FixedRate.limit`](Lean/Patterns/FixedRateScore.l
 
 **[首个截断的整条非负射线](Lean/Axis.zh-CN.md#first-ray)。** 对 $P=K=1$，成立集为 $[0,\infty)$。每个非负权重下，下确界都不能由有限串取到。对 $p=5$、$k\ge4$ 有 $G\ge-4z/5$。验证待核。
 
-**[固定命中次数的加强比较](Lean/Axis.zh-CN.md#diagonal-gain)。** 对任意宽度、正得分及命中次数，令 $s=k+\delta$，则 $(s+1)b_{k-1,i}b_{k+1,i}\le s b_{k,i}^2$。验证待核。
+**[固定命中次数的加强比较](Lean/Axis.zh-CN.md#diagonal-gain)。** 对任意宽度、正得分及命中次数，令 $s=k+\delta$，则 $(s+1)b_{k-1,i}b_{k+1,i}\le s b_{k,i}^2$。缩放后的配对条件可推出 $G\ge(k+1)/(s+1)-Az-B/4$。验证待核。
 
 **[固定双格数的逐项比较](Lean/Axis.zh-CN.md#pieces)。** 对任意 $p\ge1$，$s+1$ 个自由部件和 $q$ 个有界部件的相邻余量计数比介于 $1+s/(t+1)$ 和 $1+(s+q)/(t+1)$。当 $q\le s+2$ 且满足链接中的两组条件之一，按双格数分组后的相邻项乘积至多是对应中心项乘积的 $64$ 倍。尚须合并需要移动双格的项。
 

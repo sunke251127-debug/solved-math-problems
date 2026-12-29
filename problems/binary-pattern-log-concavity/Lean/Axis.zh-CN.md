@@ -1620,6 +1620,16 @@ $$
 
 在第一个不等式中清分母可得[第二个不等式](Patterns/AxisFlowPivotRate.lean)。即使右侧增加受限部件、缩短剩余长度，结论仍然成立。按首边拆开的[四个乘积](Patterns/AxisFlowPivotDiagonal.lean)都有同一上界。不同命中次数的乘积还需单独比较。
 
+### 从对角项到整行
+
+将低一分的行和前一命中次数的系数同时乘以 $\lambda=(s+1)/s$。这时对角项已有所需符号。若[不同命中次数的配对比较](Patterns/AxisFlowPivotCut.lean)在代价 $A,B\ge0$ 下成立，用同一方差估计便得到
+
+$$
+G\ge \frac{k+1}{s+1}-Az-\frac{B}{4}.
+$$
+
+当 $k\ge2$ 时，截距严格大于 $2/3$。若 $B=0$、$A\le4/(3P^2)$，便可推出[得分截断为一时的严格比较](Patterns/AxisFlowPivotLine.lean)。这些推论以缩放后不同命中次数的配对比较为条件。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

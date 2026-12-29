@@ -1620,6 +1620,16 @@ $$
 
 The [second inequality](Patterns/AxisFlowPivotRate.lean) follows by clearing denominators in the first. It remains valid when the right side uses more bounded parts and a shorter residual length. The [four products](Patterns/AxisFlowPivotDiagonal.lean) from the first edge obey the same bound. Different hit counts require a separate comparison.
 
+### From the diagonal to the full row
+
+Multiply the lower row and the preceding hit coefficient by $\lambda=(s+1)/s$. The scaled diagonal has the required sign. If the [off-diagonal comparisons](Patterns/AxisFlowPivotCut.lean) hold with costs $A,B\ge0$, the same variance estimate now gives
+
+$$
+G\ge \frac{k+1}{s+1}-Az-\frac{B}{4}.
+$$
+
+For $k\ge2$ the intercept exceeds $2/3$. With $B=0$ and $A\le4/(3P^2)$ this implies [strict comparison at cutoff one](Patterns/AxisFlowPivotLine.lean). These conclusions are conditional on the scaled comparisons for unequal hit counts.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts
