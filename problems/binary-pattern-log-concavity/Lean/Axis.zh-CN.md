@@ -1309,6 +1309,12 @@ $$1+\frac{8c}{(8c-1)(s-2)}=1+\frac{224(s-1)}{(149s-224)(s-2)}.$$
 
 [二次式估计](Patterns/AxisFlowUlcQuadratic.lean)用到平方 $(A-(4c-1)B)^2$。当 $s=3$ 时，唯一需要比较内点的情形是 $r=4$。此时输入为 $(1-x)^{-4}$。从长度 $t=2$ 起，前一项与当前项之比至少为 $1/3$。在 $t=0,1$ 处，[两项比较](Patterns/AxisFlowUlcThreeFirst.lean)用二项式系数完成。[平移因子至多为二](Patterns/AxisFlowUlcThree.lean)。当 $s<3$ 时，至多有两个命中数取值，无需比较内点。[首个截断的判据](Patterns/AxisFlowUlcThrough.lean)只剩跨得分配对这一项额外假设。
 
+**宽度为一。** 剩余长度随命中次数增加，[正支撑](Patterns/AxisFlowUlcOneSupport.lean)可能从正下标开始。当 $n+i=s+r+t$ 且 $2i\le r$ 时，[提出](Patterns/AxisFlowUlcOneCount.lean) $\binom{r-i}{i}\binom{s+t}{t}$。无标记首边的剩余因子为一，有标记首边的剩余因子为
+
+$$\frac{t}{s+t}+\frac{r-2i}{r-i},$$
+
+分母为零时该分式置零。沿下标递增，[两项都是凹函数](Patterns/AxisFlowUlcConcave.lean)。[统一定理](Patterns/AxisFlowUlcAll.lean)合并两类宽度，对任意得分和串长都给出 **HitULC**，无需得分下限或行和为正的假设。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

@@ -1309,6 +1309,12 @@ $$1+\frac{8c}{(8c-1)(s-2)}=1+\frac{224(s-1)}{(149s-224)(s-2)}.$$
 
 The [quadratic estimate](Patterns/AxisFlowUlcQuadratic.lean) uses the square $(A-(4c-1)B)^2$. When $s=3$, the only interior case has $r=4$. Here the input is $(1-x)^{-4}$. From length $t=2$ onward its successive ratio is at least $1/3$, and at $t=0,1$ the [first two comparisons](Patterns/AxisFlowUlcThreeFirst.lean) use binomial coefficients. The [shift factor is at most two](Patterns/AxisFlowUlcThree.lean). For $s<3$ there are at most two hit counts, so an interior comparison is impossible. The [first cutoff criterion](Patterns/AxisFlowUlcThrough.lean) now has only the paired comparison as an extra hypothesis.
 
+**Width one.** The residual length now increases with the hit count. The [positive interval](Patterns/AxisFlowUlcOneSupport.lean) may begin after zero. For $n+i=s+r+t$ and $2i\le r$, [factor out](Patterns/AxisFlowUlcOneCount.lean) $\binom{r-i}{i}\binom{s+t}{t}$. The remaining factor is one without a marked boundary. With a marked boundary it is
+
+$$\frac{t}{s+t}+\frac{r-2i}{r-i},$$
+
+with a zero quotient when the denominator vanishes. [Both terms are concave](Patterns/AxisFlowUlcConcave.lean) along the index progression. The [uniform theorem](Patterns/AxisFlowUlcAll.lean) combines both widths and gives **HitULC** at every score and length, with neither a minimum score nor a sign assumption on the row sum.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

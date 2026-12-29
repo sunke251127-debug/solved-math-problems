@@ -1035,3 +1035,16 @@ example (hp : 2 ≤ c.p) (j : ℕ) (hj : 1 ≤ j) :
     ((j:ℝ)+1)*((slotsAt c:ℝ)-j+1)*(hitCoeff c c.k (j-1)*hitCoeff c c.k (j+1)) ≤
       (j:ℝ)*((slotsAt c:ℝ)-j)*hitCoeff c c.k j^2 :=
   hit_adjacent (hit_ulc hp) hj
+
+example (b s n r : ℕ) (hb : b ≤ 1) : HitULC r (hitLine 1 b s n r) :=
+  one_line_ulc hb s n r
+
+example (k : ℕ) : HitULC (k+Patterns.Weighted.Joint.rowShift c) (hitCoeff c k) :=
+  all_hit_ulc_at c k
+
+example : HitULC (slotsAt c) (hitCoeff c c.k) := all_hit_ulc c
+
+example (j : ℕ) (hj : 1 ≤ j) :
+    ((j:ℝ)+1)*((slotsAt c:ℝ)-j+1)*(hitCoeff c c.k (j-1)*hitCoeff c c.k (j+1)) ≤
+      (j:ℝ)*((slotsAt c:ℝ)-j)*hitCoeff c c.k j^2 :=
+  all_hit_adjacent c hj
