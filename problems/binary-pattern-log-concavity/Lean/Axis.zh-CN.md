@@ -1670,6 +1670,21 @@ $$
 
 右邻行计数为零时，$G=k+1$，所以[四种方向](Patterns/AxisFlowFibreWords.lean)都满足此比较。结合单位区间和前三个得分的结论，对 $(P,K)=(2,1)$ 在所有 $z\ge0$ 上都能[排除实际宽度二](Patterns/AxisFlowFibreSecond.lean)。余下范围为 $3\le p\le40$、$k\ge4$，且 $p\ge26$ 时可限于 $k\le15$。
 
+<a name="row-newton"></a>
+## 前缀和的阶乘加权不等式
+
+**证明稿，待验证。** 取在零点为零、托普利茨二阶子式非负的非负行 $F$。记 $Y_n=\sum_{i<n}F_i$、$Z_n=\sum_{i<n}Y_i$、$F_{-1}=0$。对 $i<j$ 考察[双下标条件](Patterns/AxisFlowRowDelta.lean)
+
+$$
+2s(F_iY_j-F_jY_i)\ge (j-i-1)F_iF_{j-1}+(j-i+1)F_{i-1}F_j.
+$$
+
+此条件在[卷积下封闭](Patterns/AxisFlowRowProduct.lean)。若两行分别满足参数 $s,t$ 的条件，卷积就满足参数 $s+t$ 的条件。证明把一阶矩的平移分配到两个因子，再用乘积法则和[柯西–比内公式](Patterns/AxisFlowRowConvolution.lean)。取 $j=n$，以较小的 $F_{i-1}F_n$ 替代 $F_i F_{n-1}$。[对 $i<n$ 求和](Patterns/AxisFlowRowSums.lean)得
+
+$$
+(s+1)F_n Z_n\le sY_n^2.
+$$
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

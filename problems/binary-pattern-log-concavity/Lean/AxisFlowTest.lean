@@ -1422,3 +1422,15 @@ example (hz : 0 ≤ z) : z ∈ valid 2 1 ↔
     ∀ c : Center, 3 ≤ c.p → c.p ≤ 40 → 4 ≤ c.k → (26 ≤ c.p → c.k ≤ 15) →
       0 < c.row z c.k → reference 2 1 z ≤ c.gap z :=
   second_three_up_iff hz
+
+example {F G : Patterns.Length.Coeffs} {s t : ℕ} (hf : Patterns.Length.Kernel F)
+    (hg : Patterns.Length.Kernel G) (ht : RowNewton.Condition s F) (hu : RowNewton.Condition t G) :
+    RowNewton.Condition (s+t) (Patterns.Conv.convolve F G) :=
+  ht.product hf hg hu
+
+example {F : Patterns.Length.Coeffs} {s : ℕ} (hf : Patterns.Length.Kernel F)
+    (ht : RowNewton.Condition s F) (n : ℕ) :
+    ((s:ℝ)+1)*F n*(Patterns.Conv.convolve Patterns.Length.unitPart
+      (Patterns.Conv.convolve Patterns.Length.unitPart F)) n ≤
+    (s:ℝ)*(Patterns.Conv.convolve Patterns.Length.unitPart F) n^2 :=
+  RowNewton.factorial_bound hf ht n

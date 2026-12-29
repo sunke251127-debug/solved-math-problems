@@ -1670,6 +1670,21 @@ $$
 
 A zero upper neighbor gives $G=k+1$. The [four orientations](Patterns/AxisFlowFibreWords.lean) therefore satisfy this comparison. Together with the unit interval and the first three scores, this [excludes actual width two](Patterns/AxisFlowFibreSecond.lean) for every $z\ge0$ at $(P,K)=(2,1)$. The remaining widths are $3\le p\le40$ with $k\ge4$, restricted to $k\le15$ for $p\ge26$.
 
+<a name="row-newton"></a>
+## A factorial inequality for prefix sums
+
+**Draft, pending verification.** Take a nonnegative row $F$ vanishing at zero, with nonnegative Toeplitz minors of order two. Let $Y_n=\sum_{i<n}F_i$, $Z_n=\sum_{i<n}Y_i$ and $F_{-1}=0$. For $i<j$ consider the [two-index condition](Patterns/AxisFlowRowDelta.lean)
+
+$$
+2s(F_iY_j-F_jY_i)\ge (j-i-1)F_iF_{j-1}+(j-i+1)F_{i-1}F_j.
+$$
+
+This condition is [closed under convolution](Patterns/AxisFlowRowProduct.lean). If two rows satisfy it with parameters $s,t$, their convolution satisfies it with $s+t$. The proof shifts one factor of each first moment, then uses the product rule and the [Cauchy–Binet formula](Patterns/AxisFlowRowConvolution.lean). For $j=n$, replace $F_i F_{n-1}$ by the smaller $F_{i-1}F_n$. [Summing over $i<n$](Patterns/AxisFlowRowSums.lean) yields
+
+$$
+(s+1)F_n Z_n\le sY_n^2.
+$$
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

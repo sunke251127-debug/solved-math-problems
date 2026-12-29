@@ -10795,3 +10795,16 @@ standard Patterns.Weighted.AxisFlow.Fibre.room
 standard Patterns.Weighted.AxisFlow.Fibre.literal_gain
 standard Patterns.Weighted.AxisFlow.second_two
 standard Patterns.Weighted.AxisFlow.second_three_up_iff
+standard Patterns.Weighted.AxisFlow.RowNewton.swap_test
+standard Patterns.Weighted.AxisFlow.RowNewton.lag_at
+standard Patterns.Weighted.AxisFlow.RowNewton.test_form
+standard Patterns.Weighted.AxisFlow.RowNewton.extended
+standard Patterns.Weighted.AxisFlow.RowNewton.wedge_sum
+standard Patterns.Weighted.AxisFlow.RowNewton.test_mul
+standard Patterns.Weighted.AxisFlow.RowNewton.transported
+standard Patterns.Weighted.AxisFlow.RowNewton.Condition.product
+standard Patterns.Weighted.AxisFlow.RowNewton.prefix_formula
+standard Patterns.Weighted.AxisFlow.RowNewton.prefix_lag
+standard Patterns.Weighted.AxisFlow.RowNewton.triangle_sum
+standard Patterns.Weighted.AxisFlow.RowNewton.local_bound
+standard Patterns.Weighted.AxisFlow.RowNewton.factorial_bound

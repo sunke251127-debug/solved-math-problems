@@ -329,6 +329,8 @@ Lean 稿用 [`Patterns.Weighted.FixedRate.limit`](Lean/Patterns/FixedRateScore.l
 
 **[实际宽度二的牛顿比较](Lean/Axis.zh-CN.md#width-two-newton)。** 在 $(P,K)=(2,1)$ 时，实际宽度 $p=2$ 的有限正中心对一切 $z\ge0$ 有 $G>(2-z)/3$。只需检查 $3\le p\le40$、$k\ge4$，其中 $p\ge26$ 时可限于 $k\le15$。验证待核。
 
+**[前缀和的阶乘加权不等式](Lean/Axis.zh-CN.md#row-newton)。** 对满足双下标条件的长度核，卷积时参数相加。若 $Y,Z$ 为前两次前缀和，则 $(s+1)F_nZ_n\le sY_n^2$。验证待核。
+
 **[固定双格数的逐项比较](Lean/Axis.zh-CN.md#pieces)。** 对任意 $p\ge1$，$s+1$ 个自由部件和 $q$ 个有界部件的相邻余量计数比介于 $1+s/(t+1)$ 和 $1+(s+q)/(t+1)$。当 $q\le s+2$ 且满足链接中的两组条件之一，按双格数分组后的相邻项乘积至多是对应中心项乘积的 $64$ 倍。尚须合并需要移动双格的项。
 
 **[从右邻移走一个双格](Lean/Axis.zh-CN.md#to-left)。** 对 $p\ge55$ 和导读所列两组余量及普通格条件，移到左边的逐项代价至多为 $25$。两边都没有普通格时，若 $p\ge32$、$15(t+p)\le4p(s+2)$、$k\le2(i+1)$，移除一个双格后补回非负权重，逐项代价至多为 $9z/(5(kp)^2)$（$k\ge1$）。

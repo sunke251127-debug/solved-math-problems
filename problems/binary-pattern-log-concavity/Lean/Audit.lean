@@ -10804,3 +10804,16 @@ import Patterns
 #print axioms Patterns.Weighted.AxisFlow.Fibre.literal_gain
 #print axioms Patterns.Weighted.AxisFlow.second_two
 #print axioms Patterns.Weighted.AxisFlow.second_three_up_iff
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.swap_test
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.lag_at
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.test_form
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.extended
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.wedge_sum
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.test_mul
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.transported
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.Condition.product
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.prefix_formula
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.prefix_lag
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.triangle_sum
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.local_bound
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.factorial_bound
