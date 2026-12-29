@@ -1748,6 +1748,8 @@ $$
 
 对 $F_1=0$ 的非减核，从一个正项开始[累加相邻不等式](Patterns/AxisFlowRowAdjacent.lean)。滞后一项的比值 $F_{i-1}/F_i$ 单调不减且至多为一，因而可推出任意 $i\le j$ 的双长度判据。起始零项单独处理。[单个普通格](Patterns/AxisFlowRowSingle.lean)在任意宽度只需参数 $2$。对有 $2m+1$ 格的奇数路径，最高项系数是 $m+1\le2^m$。当 $m>0$ 时可以[选出一个权重不超过二的谱因子](Patterns/AxisFlowRowOddFactors.lean)和单格合并。因此三格块只需取四格块单个权重上界的一半。
 
+对 $b\in\{2,4\}$ 和 $0\le z\le b$，把谱因子两两配对，至多留下一个。偶数路径上留下的因子缩放后权重至多为 $b$，奇数路径上则至多为 $2b$。其余因子的权重至多为 $4b$。因此在所有 $p\ge5$ 时，[两张表](Patterns/AxisFlowRowRateActual.lean)都推出任意正长度 $i$ 的[无标记路径](Patterns/AxisFlowRowRatePath.lean)满足核与前缀和条件，参数为 $bi$。空路径使用卷积单位元。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

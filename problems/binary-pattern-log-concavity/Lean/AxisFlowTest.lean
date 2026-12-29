@@ -1519,3 +1519,9 @@ example {n : ℕ} (hn : 0 < n) :
     ∃ (a : ℝ) (w : List ℝ), 0 ≤ a ∧ a ≤ 2 ∧ PathSpectrum.InRange w ∧
       w.length+1=n ∧ PathSpectrum.path (2*n+1)=PathSpectrum.series (a::w) :=
   RowNewton.odd_split hn
+
+example {p : ℕ} (hp : 5 ≤ p) (hz : 0 ≤ z) (hu : z ≤ 2) :
+    RowNewton.AtRate 2 p z := RowNewton.rate_two hp hz hu
+
+example {p : ℕ} (hp : 5 ≤ p) (hz : 0 ≤ z) (hu : z ≤ 4) :
+    RowNewton.AtRate 4 p z := RowNewton.rate_four hp hz hu

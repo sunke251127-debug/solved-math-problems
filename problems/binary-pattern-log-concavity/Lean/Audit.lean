@@ -10975,3 +10975,17 @@ import Patterns
 #print axioms Patterns.Weighted.AxisFlow.RowNewton.triple_between
 #print axioms Patterns.Weighted.AxisFlow.RowNewton.endpoint_product
 #print axioms Patterns.Weighted.AxisFlow.RowNewton.square_between
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.AtRate.smooth
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.RateTable.small
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.RateTable.triple
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.RateTable.square
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.attach_rates
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.RateTable.batch_even
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.RateTable.single
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.RateTable.even
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.RateTable.odd
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.RateTable.all
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.table_two
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.table_four
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.rate_two
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.rate_four

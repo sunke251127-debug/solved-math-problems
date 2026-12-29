@@ -10966,3 +10966,17 @@ standard Patterns.Weighted.AxisFlow.RowNewton.cone_between
 standard Patterns.Weighted.AxisFlow.RowNewton.triple_between
 standard Patterns.Weighted.AxisFlow.RowNewton.endpoint_product
 standard Patterns.Weighted.AxisFlow.RowNewton.square_between
+standard Patterns.Weighted.AxisFlow.RowNewton.AtRate.smooth
+standard Patterns.Weighted.AxisFlow.RowNewton.RateTable.small
+standard Patterns.Weighted.AxisFlow.RowNewton.RateTable.triple
+standard Patterns.Weighted.AxisFlow.RowNewton.RateTable.square
+standard Patterns.Weighted.AxisFlow.RowNewton.attach_rates
+standard Patterns.Weighted.AxisFlow.RowNewton.RateTable.batch_even
+standard Patterns.Weighted.AxisFlow.RowNewton.RateTable.single
+standard Patterns.Weighted.AxisFlow.RowNewton.RateTable.even
+standard Patterns.Weighted.AxisFlow.RowNewton.RateTable.odd
+standard Patterns.Weighted.AxisFlow.RowNewton.RateTable.all
+standard Patterns.Weighted.AxisFlow.RowNewton.table_two
+standard Patterns.Weighted.AxisFlow.RowNewton.table_four
+standard Patterns.Weighted.AxisFlow.RowNewton.rate_two
+standard Patterns.Weighted.AxisFlow.RowNewton.rate_four
