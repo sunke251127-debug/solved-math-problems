@@ -1814,16 +1814,26 @@ $$
 G\ge(2-z)/3\qquad(z>4,\ p\in\{5,6\},\ k\ge4)
 $$
 
-这两个宽度的得分和串长仍无上界。
+下文的[放置数估计](#six-slots)将进一步排除其中的宽度六。
 
 <a name="six-slots"></a>
 ## 宽度六的二项式因子
 
-**证明稿，验证待核。** 对 $p=6$、$s\ge4$ 和 $1\le q<s$，前一项系数的估计保留五个二项式项。 [六项不等式](Patterns/AxisFlowPivotSixMean.lean) $\sum_{i=0}^5(1+x)^i\ge40x$ 对所有 $x\ge0$ 成立。它给出单步矩估计中的损失项 $3qt/(20s)$。连续应用四次，每次把自由格数减一。
+**证明稿，验证待核。** 对 $p=6$、$s\ge4$ 和 $1\le q<s$，前一项系数的估计保留五个二项式项。[六项不等式](Patterns/AxisFlowPivotSixMean.lean) $\sum_{i=0}^5(1+x)^i\ge40x$ 对所有 $x\ge0$ 成立。它给出单步矩估计中的损失项 $3qt/(20s)$。连续应用四次，每次把自由格数减一。
 
 即使 $s=4$，仍能精确算出长度为零时的[最后一个卷积系数](Patterns/AxisFlowPivotSixWeights.lean)。因此五个权重 $15,20,15,6,1$ 全部可以用于 $(t+1)(t+2)(t+3)(t+4)L$ 的[四次多项式下界](Patterns/AxisFlowPivotSixFloor.lean)。
 
 [多项式证明](Patterns/AxisFlowPivotSixScalar.lean)以 $9t=4(s+q-5)$ 为分界。在两侧分别用非负的差作新变量，所有系数随即非负。所得[长度比较](Patterns/AxisFlowPivotSixRate.lean)右侧带有因子 $(19q+7t+12)/(20q)$。要得到斜率 $1/3$，还需在配对比较中处理这个因子。
+
+记 $d=i-j$，其中 $j<i$。[放置数比较](Patterns/AxisFlowPivotPlacement.lean)在比值上界中保留了因子 $q/(q+d)$。用不等式 $(1-x)^2(19+56x)\le20$ 在 $x\le1$ 时[消去乘子](Patterns/AxisFlowPivotSixRatio.lean)，再与前面的情形合并，得到对 $p\ge6$、$z\ge0$ 的所有正有限中心成立的[严格不等式](Patterns/AxisFlowPivotSixLift.lean)。
+
+对 $(P,K)=(2,1)$，整条非负半轴都有效等价于下列[最后一个宽度的比较](Patterns/AxisFlowPivotFiveOnly.lean)
+
+$$
+G\ge(2-z)/3\qquad(z>4,\ p=5,\ k\ge4).
+$$
+
+比较须对满足这些参数条件的每个正中心成立，得分和串长仍无上界。
 
 <a name="pieces"></a>
 

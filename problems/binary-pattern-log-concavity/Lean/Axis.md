@@ -1814,7 +1814,7 @@ $$
 G\ge(2-z)/3\qquad(z>4,\ p\in\{5,6\},\ k\ge4)
 $$
 
-at every positive center. The two remaining widths still allow arbitrary scores and word lengths.
+at every positive center. The next [placement estimate](#six-slots) eliminates the second of these widths.
 
 <a name="six-slots"></a>
 ## Keeping the binomial factors at width six
@@ -1824,6 +1824,16 @@ at every positive center. The two remaining widths still allow arbitrary scores 
 The [last convolution coefficient](Patterns/AxisFlowPivotSixWeights.lean) at length zero has an exact value even when $s=4$. Thus all five weights $15,20,15,6,1$ can be used in the [quartic lower bound](Patterns/AxisFlowPivotSixFloor.lean) for $(t+1)(t+2)(t+3)(t+4)L$.
 
 The [polynomial proof](Patterns/AxisFlowPivotSixScalar.lean) splits at $9t=4(s+q-5)$. In either region the nonnegative difference is a new variable. All coefficients are then nonnegative. This gives the [length comparison](Patterns/AxisFlowPivotSixRate.lean) with multiplier $(19q+7t+12)/(20q)$ on the right. To reach slope $1/3$, the same factor must still be accounted for in the comparison of paired terms.
+
+Write $d=i-j$ with $j<i$. The [placement comparison](Patterns/AxisFlowPivotPlacement.lean) keeps the factor $q/(q+d)$ in the upper bound for the ratio. The inequality $(1-x)^2(19+56x)\le20$ for $x\le1$ then [cancels the multiplier](Patterns/AxisFlowPivotSixRatio.lean). Together with the earlier cases this proves [strictness](Patterns/AxisFlowPivotSixLift.lean) for all positive finite centers with $p\ge6$ and $z\ge0$.
+
+For $(P,K)=(2,1)$ the [remaining comparison](Patterns/AxisFlowPivotFiveOnly.lean) for validity on the whole half-line is now exactly
+
+$$
+G\ge(2-z)/3\qquad(z>4,\ p=5,\ k\ge4).
+$$
+
+It is required at every positive center with these parameters. Neither the score nor the word length has an upper bound.
 
 <a name="pieces"></a>
 

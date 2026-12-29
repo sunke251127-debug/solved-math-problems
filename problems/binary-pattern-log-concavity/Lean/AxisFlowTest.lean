@@ -1629,3 +1629,12 @@ example (s q t : ℕ) (hs : 4 ≤ s) (hq : 1 ≤ q) (hr : q+1 ≤ s) :
 example (s q t : ℕ) (hs : 4 ≤ s) (hq : 1 ≤ q) (hr : q+1 ≤ s) :
     scaledMove 6 s q t (1/3*SixMoment.multiplier q t) :=
   SixMoment.rate hs hq hr t
+
+example (hp : 6 ≤ c.p) (hz : 0 ≤ z) (hi : 0 < c.row z c.k) :
+    reference 2 1 z < c.gap z :=
+  second_six hp hz hi
+
+example : valid 2 1 = Set.Ici 0 ↔
+    ∀ z : ℝ, 4 < z → ∀ c : Center, c.p=5 → 4 ≤ c.k →
+      0 < c.row z c.k → (2-z)/3 ≤ c.gap z :=
+  second_five_ray_iff

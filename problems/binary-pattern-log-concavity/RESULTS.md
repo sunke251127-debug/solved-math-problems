@@ -337,9 +337,9 @@ Lean 稿用 [`Patterns.Weighted.FixedRate.limit`](Lean/Patterns/FixedRateScore.l
 
 **[宽度从十八起的矩估计](Lean/Axis.zh-CN.md#wide-moments)。** 矩估计适用于 $p\ge18$。反向比较和正向的两个边界长度在 $p\ge6$ 时已经成立。验证待核。
 
-**[第二组参数只剩两个宽度](Lean/Axis.zh-CN.md#window-slope)。** 当 $p\ge7$ 且 $z\ge0$ 时，每个正有限中心都有 $G>(2-z)/3$。对于 $(P,K)=(2,1)$，整条非负射线是否都有效只需检验 $z>4$、$p\in\{5,6\}$、$k\ge4$。验证待核。
+**[从宽度七起的统一估计](Lean/Axis.zh-CN.md#window-slope)。** 当 $p\ge7$ 且 $k\ge4$ 时，四项矩估计给出 $G\ge(k+1)/(k+2)-z/3$，对所有 $z\ge0$ 成立。验证待核。
 
-**[宽度六的二项式因子](Lean/Axis.zh-CN.md#six-slots)。** 对 $p=6$、$s\ge4$ 和 $1\le q<s$，前一项系数的估计保留五个二项式项。所得长度估计带有因子 $(19q+7t+12)/(20q)$。验证待核。
+**[第二组参数只剩宽度五](Lean/Axis.zh-CN.md#six-slots)。** 当 $p\ge6$ 且 $z\ge0$ 时，每个正有限中心都有 $G>(2-z)/3$。对于 $(P,K)=(2,1)$，整条非负射线是否都有效只需检验 $p=5$、$k\ge4$、$z>4$。验证待核。
 
 **[固定双格数的逐项比较](Lean/Axis.zh-CN.md#pieces)。** 对任意 $p\ge1$，$s+1$ 个自由部件和 $q$ 个有界部件的相邻余量计数比介于 $1+s/(t+1)$ 和 $1+(s+q)/(t+1)$。当 $q\le s+2$ 且满足链接中的两组条件之一，按双格数分组后的相邻项乘积至多是对应中心项乘积的 $64$ 倍。尚须合并需要移动双格的项。
 
