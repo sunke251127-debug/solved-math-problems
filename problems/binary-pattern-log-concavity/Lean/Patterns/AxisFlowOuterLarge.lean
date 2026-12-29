@@ -33,7 +33,7 @@ theorem outer_large (hw : 5000000 ≤ w) (hq : 0 ≤ q)
 theorem SaddlePoint.outer_large (h : SaddlePoint c z x) (hr : h.range)
     (hk : 5000000 ≤ c.k) : outerScale c.p x^2 ≤ 512*((c.k:ℝ)+3) := by
   have hh : (5000000:ℝ) ≤ c.k := by exact_mod_cast hk
-  have hp := outer_scale_pos c.hp h.center.1.1 h.center.1.2
+  have hp := outer_scale_pos (show 0 < c.p from c.hp) h.center.1.1 h.center.1.2
   have ht := AxisFlow.outer_large (show 5000000 ≤ (c.k:ℝ)+2 by linarith only [hh])
     hp.le (h.outer_scale hr)
   linarith only [ht]

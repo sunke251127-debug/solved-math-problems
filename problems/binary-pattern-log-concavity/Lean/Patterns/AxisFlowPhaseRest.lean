@@ -33,7 +33,8 @@ theorem phase_rest_deriv (X : ℂ) (n : ℕ) :
     rw [show (fun Y => phaseRest Y (n+1+1)) =
       (fun Y => phaseRest Y (n+1)-Y^(n+1)/(↑((n+1).factorial):ℂ)) from rfl]
     convert he using 1
-    rw [phaseRest X (n+1),Nat.add_sub_cancel,Nat.factorial_succ,Nat.cast_mul,mul_one]
+    rw [show phaseRest X (n+1) = phaseRest X n-X^n/(↑(n.factorial):ℂ) from rfl,
+      Nat.add_sub_cancel,Nat.factorial_succ,Nat.cast_mul,mul_one]
     rw [mul_div_mul_left _ _ hp]
 
 theorem phase_rest_cont (X : ℂ) (n : ℕ) :

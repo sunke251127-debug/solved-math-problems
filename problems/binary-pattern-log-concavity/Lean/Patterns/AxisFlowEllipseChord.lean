@@ -42,7 +42,7 @@ theorem ellipse_chord (hp : 0 < p) (ht : 0 ≤ t) (hl : (p:ℝ)*t ≤ 2*π)
   have hr := div_nonneg hu hh.le
   have hs := (div_le_one hh).mpr hv
   have hw : (p:ℝ)/2*t ∈ Set.Icc (0:ℝ) π := ⟨by positivity,by linarith only [hl]⟩
-  have ha := Real.strictConcaveOn_sin_Icc.concaveOn.2
+  have ha := strictConcaveOn_sin_Icc.concaveOn.2
     (show (0:ℝ) ∈ Set.Icc (0:ℝ) π from ⟨le_rfl,Real.pi_pos.le⟩)
     hw (sub_nonneg.mpr hs) hr (sub_add_cancel _ _)
   simp only [smul_eq_mul,Real.sin_zero,mul_zero,zero_add] at ha
@@ -58,8 +58,8 @@ theorem ellipse_cosine (hp : 0 < p) (ht : 0 ≤ t) (hl : (p:ℝ)*t ≤ 2*π)
     (mul_nonneg (ellipse_chord_nonneg ht hl) (by positivity : 0 ≤ |u|/2))
     (ellipse_chord hp ht hl (by positivity) (by linarith only [hu] : |u|/2 ≤ (p:ℝ)/2)) 2
   rw [mul_pow,div_pow,sq_abs,Real.sin_sq_eq_half_sub,
-    show 2*(|u|/2*t)=|u|*t by ring] at hh
-  have he : Real.cos (|u|*t)=Real.cos (u*t) := by
+    show 2*(|u|/2*t)=|u| * t by ring] at hh
+  have he : Real.cos (|u| * t)=Real.cos (u*t) := by
     rcases le_total 0 u with h|h
     · rw [abs_of_nonneg h]
     rw [abs_of_nonpos h,neg_mul,Real.cos_neg]

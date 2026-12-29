@@ -24,8 +24,8 @@ theorem ThinSector.front (b : ThinSector h t A B) :
     ‖bellFront c z x t A B‖ ≤ g ∧ ‖bellFront c z x t B A‖ ≤ g := by
   obtain ⟨hx,hu⟩ := h.center.1
   obtain ⟨hd,hg⟩ := b.inverse
-  have hr := wave_root_pos c.hp hx hu h.weight
-  have hv := b.physical.bound c.hp hx hu h.weight
+  have hr := wave_root_pos (show 0 < c.p from c.hp) hx hu h.weight
+  have hv := b.physical.bound (show 0 < c.p from c.hp) hx hu h.weight
   have hb {X D : ℂ} (hd' : 0 < ‖D‖) (hv' : ‖X‖ ≤ Density.root c.p z x)
       (hg' : ‖(Density.gap c.p z x:ℂ)/D‖ ≤ 1+2*((c.p:ℝ)*t)) :=
     thin_front hr h.frame_edge (le_trans (by norm_num) h.height_range.1)

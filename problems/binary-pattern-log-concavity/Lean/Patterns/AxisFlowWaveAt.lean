@@ -20,7 +20,7 @@ theorem SaddlePoint.wave_center (h : SaddlePoint c z x) (d : ArcSide) (i : ℕ) 
     waveIntegrand d c z x i x =
       (waveEdge c z x:ℂ)*(waveSmall c.p z x:ℂ)^(i+rowShift c) := by
   obtain ⟨hs,hz⟩ := wave_real_pair c.p h.center.1.1 h.center.1.2 h.weight
-  rw [waveIntegrand,waveBody,h.signal_zero,wave_j_zero c.hp h.center.1.1 h.center.1.2,
+  rw [waveIntegrand,waveBody,h.signal_zero,wave_j_zero (show 0 < c.p from c.hp) h.center.1.1 h.center.1.2,
     zero_mul,zero_mul,zero_add,add_zero,wave_other hs hz]
 
 theorem SaddlePoint.wave_residual (h : SaddlePoint c z x) (d : ArcSide) (i : ℕ) :

@@ -42,7 +42,9 @@ theorem speed_weight (p : ℕ) (hx : 0 < x) (hz : 0 < z) :
   have he : (fun w => AxisPressure.speed p w x) =
       fun w => (p:ℝ)/2+1+Density.geom x-Density.share p x w*saddleLoss p x :=
     funext fun _ => saddle_speed _ _ _
-  rw [he,Density.euler,hh.deriv]
+  have ht : HasDerivAt (fun w => (p:ℝ)/2+1+Density.geom x-Density.share p x w*saddleLoss p x)
+      (0-(-(Density.share p x z)*(1-Density.share p x z ^ 2)/(2*z))*saddleLoss p x) z := hh
+  rw [he,Density.euler,ht.deriv]
   field_simp <;> ring
 
 theorem saddle_speed_move (hp : 0 < p) (hx : 0 < x) (hu : x < 1) (hz : 0 < z)

@@ -55,7 +55,7 @@ theorem SaddlePoint.thin_small (h : SaddlePoint c z x) (hr : h.range)
     (hk : 1000000000000000000 ≤ c.k) : OuterSmall c.k (waveCut x (thinAngle c.p)) := by
   obtain ⟨hx,hu⟩ := h.center.1
   obtain ⟨ha,hb⟩ := wave_decay hu (arc_norm hx.le (thinAngle c.p))
-  exact thin_blocks hk (outer_scale_pos c.hp hx hu) (h.outer_large hr (by omega))
+  exact thin_blocks hk (outer_scale_pos (show 0 < c.p from c.hp) hx hu) (h.outer_large hr (by omega))
     ha.le hb (thin_reciprocal hr.1 hx hu)
 
 end Patterns.Weighted.AxisFlow

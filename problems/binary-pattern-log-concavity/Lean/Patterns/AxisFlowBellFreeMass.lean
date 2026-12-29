@@ -20,7 +20,7 @@ open scoped Real
 
 theorem bell_free_mass (hx : 0 < x) (hu : x < 1) (hg : 1+Density.geom x ≤ (p:ℝ))
     (ht : 0 ≤ t) :
-    ‖(phaseGeo x t-1)*(1-arcPoint x t)+↑((1-x)*(t^2*phaseVar x)/2)‖ ≤
+    ‖(phaseGeo x t-1)*(1-arcPoint x t)+↑((1-x)*(t^2*phaseVar x)/2:ℝ)‖ ≤
       (p:ℝ)*t/6*((1-x)*(t^2*phaseVar x)) := by
   have ha : (1-x)*Density.geom x=x := by
     rw [Density.geom,mul_div_cancel₀ _ (sub_pos.mpr hu).ne']
@@ -40,12 +40,12 @@ theorem bell_free_mass (hx : 0 < x) (hu : x < 1) (hg : 1+Density.geom x ≤ (p:�
   rwa [← phase_geo_den hx hu,hv] at he
 
 theorem bell_residual (x t w : ℝ) :
-    (phaseGeo x t-1+↑(w/2))*(1-arcPoint x t) =
-      ((phaseGeo x t-1)*(1-arcPoint x t)+↑((1-x)*w/2)) -
-        (↑(w/2):ℂ)*(x:ℂ)*(phaseUnit t-1) := by
-  change (phaseGeo x t-1+↑(w/2))*(1-(x:ℂ)*phaseUnit t) =
-    ((phaseGeo x t-1)*(1-(x:ℂ)*phaseUnit t)+↑((1-x)*w/2)) -
-      (↑(w/2):ℂ)*(x:ℂ)*(phaseUnit t-1)
+    (phaseGeo x t-1+↑(w/2:ℝ))*(1-arcPoint x t) =
+      ((phaseGeo x t-1)*(1-arcPoint x t)+↑((1-x)*w/2:ℝ)) -
+        (↑(w/2:ℝ):ℂ)*(x:ℂ)*(phaseUnit t-1) := by
+  change (phaseGeo x t-1+↑(w/2:ℝ))*(1-(x:ℂ)*phaseUnit t) =
+    ((phaseGeo x t-1)*(1-(x:ℂ)*phaseUnit t)+↑((1-x)*w/2:ℝ)) -
+      (↑(w/2:ℝ):ℂ)*(x:ℂ)*(phaseUnit t-1)
   push_cast
   ring
 

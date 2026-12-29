@@ -42,7 +42,7 @@ theorem SaddlePoint.thin_approx (h : SaddlePoint c z x) (hr : h.range)
     |π*(2*(h.full d .count).curv)-thinMass e*g| ≤
       thinMass e*thinCost g (4*slotsAt c*y) := by
   have hn := h.bell_threshold hr hk
-  have hy := thin_pos (slotsAt c) (Density.share_bounds c.hp h.center.1.1 h.center.1.2 h.weight).1
+  have hy := thin_pos (slotsAt c) (Density.share_bounds (show 0 < c.p from c.hp) h.center.1.1 h.center.1.2 h.weight).1
   have hg : 0 ≤ Density.profile c.p x z := by rw [← h.drift_profile]; positivity
   obtain ⟨ha,hb⟩ := h.thin_central hr hk d
   obtain ⟨he,hf⟩ := h.height_range

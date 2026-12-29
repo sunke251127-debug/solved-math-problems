@@ -27,7 +27,7 @@ theorem ellipse_average (p : ℕ) (f h c s : ℕ → ℝ) (q : ℝ)
   have he : (∑ i ∈ range p, ∑ j ∈ range p,
       q^2/2*((h i^2*f i)*f j+f i*(h j^2*f j)-2*((h i*f i)*(h j*f j)))) ≤
       ∑ i ∈ range p, ∑ j ∈ range p,
-        f i*f j-((f i*c i)*(f j*c j)+(f i*s i)*(f j*s j)) := by
+        (f i*f j-((f i*c i)*(f j*c j)+(f i*s i)*(f j*s j))) := by
     apply sum_le_sum
     intro i hi
     apply sum_le_sum

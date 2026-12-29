@@ -24,7 +24,7 @@ theorem SaddlePoint.thin_log (h : SaddlePoint c z x) (hr : h.range)
   have ht := h.center.short hr.2.2.2.1 hr.1 (le_trans (by decide) hr.2.1)
   have hd : saddleLoss c.p x ≤ (c.p:ℝ)/2 := by
     rw [saddleLoss,Density.cost]
-    linarith only [Density.mean_nonneg c.hp hx hu]
+    linarith only [Density.mean_nonneg (show 0 < c.p from c.hp) hx hu]
   have hm := mul_le_mul he hd h.loss.le (by norm_num)
   have hg : 1/(1-x) ≤ 53/200*(c.p:ℝ) := by
     rw [show 1/(1-x)=1+Density.geom x by
@@ -50,7 +50,7 @@ theorem SaddlePoint.thin_words (h : SaddlePoint c z x) (hr : h.range)
   have hp : (55:ℝ) ≤ c.p := by exact_mod_cast hr.1
   have ht : 0 < thinCenter c.p x := Real.exp_pos _
   have hw := (mul_le_mul_of_nonneg_left (thin_margin hp (h.thin_log hr he)) ht.le).trans
-    (thin_mass c.hp hx hu)
+    (thin_mass (show 0 < c.p from c.hp) hx hu)
   apply le_trans _ (pow_le_pow_left₀ (by positivity) hw 2)
   rw [mul_pow,thin_center_sq hx]
   exact le_of_eq (by ring)

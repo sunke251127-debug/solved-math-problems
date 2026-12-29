@@ -29,7 +29,7 @@ theorem MarkControl.add (h : MarkControl t X v g q) (h' : MarkControl t Y w l e)
   exact (norm_add_le _ _).trans (add_le_add h.error h'.error)
 
 theorem MarkControl.scale (h : MarkControl t X v g q) (y : ℝ) :
-    MarkControl t (↑y*X) (y*v) (|y|*g) (|y|*q) := by
+    MarkControl t (↑y*X) (y*v) (|y| * g) (|y| * q) := by
   constructor
   · rw [norm_mul,Complex.norm_real,Real.norm_eq_abs,mul_assoc]
     exact mul_le_mul_of_nonneg_left h.size (abs_nonneg _)
@@ -49,7 +49,7 @@ theorem MarkControl.factor (h : MarkControl t X v g q)
   rw [add_mul]
   apply add_le_add h.error
   exact (mul_le_mul hw h.size (norm_nonneg _) (by positivity)).trans_eq (by
-    rw [show e*|t|*(g*|t|) = e*g*|t|^2 by ring,sq_abs])
+    rw [show e*|t| * (g*|t|) = e*g*|t|^2 by ring,sq_abs])
 
 theorem MarkControl.relax (h : MarkControl t X v g q) (hg : g ≤ l) (hq : q ≤ e) :
     MarkControl t X v l e :=

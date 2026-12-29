@@ -22,7 +22,9 @@ theorem fifth_cost (hw : 281 ≤ w) : (w+1)^5*(4/5) ≤ w^5 := by
 theorem wave_fifth (hk : 278 ≤ k) :
     10^12*76*((k:ℝ)+3)^5*(4/5)^(k-3) ≤ 1 := by
   induction k, hk using Nat.le_induction with
-  | base => norm_num
+  | base =>
+    rw [show (278:ℕ)-3=55*5 by decide,pow_mul (4/5:ℝ)]
+    norm_num
   | succ i hi ih =>
     have hw : 281 ≤ (i:ℝ)+3 := by exact_mod_cast (by omega : 281 ≤ i+3)
     have ht := fifth_cost hw

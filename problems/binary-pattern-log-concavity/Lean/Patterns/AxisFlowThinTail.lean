@@ -27,7 +27,7 @@ theorem ThinSector.coefficients (b : ThinSector h t A B) :
   have hv : bellHeight (Density.share c.p x z)*(1+2*((c.p:ℝ)*t)) ≤ 2 := by
     apply (mul_le_of_le_one_left (by positivity) h.height_range.2).trans
     linarith only [b.narrow]
-  have hp := thin_pos (slotsAt c) (Density.share_bounds c.hp h.center.1.1 h.center.1.2 h.weight).1
+  have hp := thin_pos (slotsAt c) (Density.share_bounds (show 0 < c.p from c.hp) h.center.1.1 h.center.1.2 h.weight).1
   constructor
   · exact b.lead.1.trans ((mul_le_mul_of_nonneg_left hv (by positivity)).trans_eq (by ring))
   exact b.lead.2.trans ((mul_le_mul_of_nonneg_left hv (by positivity)).trans_eq (by ring))

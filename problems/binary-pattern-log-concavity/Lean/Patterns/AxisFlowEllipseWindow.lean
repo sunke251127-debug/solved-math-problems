@@ -23,20 +23,20 @@ theorem SaddlePoint.chord (h : SaddlePoint c z x)
     let E := 1+ellipseChord c.p |t|^2*Density.spread c.p x (Density.share c.p x z)
     ‖A‖^2*E ≤ 1 ∧ ‖B‖^2*E ≤ 1 := by
   obtain ⟨hx,hu⟩ := h.center.1
-  obtain ⟨he,hf⟩ := Density.share_bounds c.hp hx hu h.weight
-  obtain ⟨ha,hb⟩ := hh.ellipse c.hp hx hu h.weight
-  exact ⟨ellipse_modulus c.hp hx hu he hf h.loss.le hl ha,
-    ellipse_modulus c.hp hx hu he hf h.loss.le hl hb⟩
+  obtain ⟨he,hf⟩ := Density.share_bounds (show 0 < c.p from c.hp) hx hu h.weight
+  obtain ⟨ha,hb⟩ := hh.ellipse (show 0 < c.p from c.hp) hx hu h.weight
+  exact ⟨ellipse_modulus (show 0 < c.p from c.hp) hx hu he hf h.loss.le hl ha,
+    ellipse_modulus (show 0 < c.p from c.hp) hx hu he hf h.loss.le hl hb⟩
 
 theorem SaddlePoint.ellipse_decay (h : SaddlePoint c z x)
     (hl : (c.p:ℝ)*|t| ≤ π) (hh : PhasePair c.p x (Density.share c.p x z) t A B) :
     let E := 1+(2/π)^2*(waveSD c z x*t)^2/(slotsAt c:ℝ)
     ‖A‖^2*E ≤ 1 ∧ ‖B‖^2*E ≤ 1 := by
   obtain ⟨hx,hu⟩ := h.center.1
-  obtain ⟨he,hf⟩ := Density.share_bounds c.hp hx hu h.weight
-  have hv := Density.spread_pos c.hp hx hu he hf
+  obtain ⟨he,hf⟩ := Density.share_bounds (show 0 < c.p from c.hp) hx hu h.weight
+  have hv := Density.spread_pos (show 0 < c.p from c.hp) hx hu he hf
   have hj := pow_le_pow_left₀ (by positivity : 0 ≤ 2/π*|t|)
-    (ellipse_chord_lower c.hp (abs_nonneg t) hl) 2
+    (ellipse_chord_lower (show 0 < c.p from c.hp) (abs_nonneg t) hl) 2
   rw [mul_pow,sq_abs] at hj
   have hs : 1+(2/π)^2*(waveSD c z x*t)^2/(slotsAt c:ℝ) ≤
       1+ellipseChord c.p |t|^2*Density.spread c.p x (Density.share c.p x z) := by

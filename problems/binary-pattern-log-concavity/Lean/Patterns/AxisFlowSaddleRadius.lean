@@ -42,7 +42,7 @@ theorem saddle_radius (hp : 3 ≤ p) (hz : 0 < z) (hy : 2 < y) :
   have hb : 0 < b := div_pos (by linarith) (by linarith)
   have hu : b < 1 := (div_lt_one (by linarith : 0 < y-1)).mpr (by linarith)
   have ht : 2+Density.geom b = y := by
-    rw [Density.geom,add_comm,← eq_sub_iff_add]
+    rw [Density.geom,add_comm,← eq_sub_iff_add_eq]
     rw [div_eq_iff (by linarith : 1-b ≠ 0)]
     have he : b*(y-1)=y-2 := div_mul_cancel₀ _ (by linarith)
     linarith only [he]

@@ -36,17 +36,19 @@ theorem SaddlePoint.raw_bound (h : SaddlePoint c z x) (hr : h.range) (d : ArcSid
   obtain ⟨hw,hl⟩ := wave_decay hu hn
   cases m with
   | count =>
-    rw [WaveMode.input,wave_words,WaveMode.growth]
+    simp only [WaveMode.input,wave_words,WaveMode.growth]
     apply wave_raw_bound c z i hx hu hn
     rw [one_mul]
     exact (mul_le_of_le_one_left (norm_nonneg _) hl).trans hv
   | move =>
-    rw [WaveMode.input,h.move_wave,wave_words,WaveMode.growth,mul_left_comm]
+    simp only [WaveMode.input]
+    rw [h.move_wave,wave_words,WaveMode.growth,mul_left_comm]
     apply wave_raw_bound c z i hx hu hn
     rw [norm_mul,← mul_assoc]
     exact mul_le_mul (h.move_bound hr d hn) hv (norm_nonneg _) (by positivity)
   | rate =>
-    rw [WaveMode.input,h.rate_wave,WaveMode.growth]
+    simp only [WaveMode.input]
+    rw [h.rate_wave,WaveMode.growth]
     exact wave_raw_bound c z i hx hu hn (h.integrand_bound hr d hi hn)
 
 end Patterns.Weighted.AxisFlow

@@ -37,8 +37,9 @@ theorem arc_cost_mul (p : ℕ) (X : ℂ) :
 theorem arc_step_real (p : ℕ) (x : ℝ) (hu : x < 1) :
     arcStep p x = (Density.words p x:ℂ) := by
   have hx : (1:ℂ)-x ≠ 0 := by exact_mod_cast (sub_pos.mpr hu).ne'
-  rw [Density.words,Complex.ofReal_div,Complex.ofReal_mul,Complex.ofReal_sub,
-    Complex.ofReal_one,Complex.ofReal_pow,eq_div_iff hx,arc_step_mul]
+  simp only [Density.words,Complex.ofReal_div,Complex.ofReal_mul,Complex.ofReal_sub,
+    Complex.ofReal_one,Complex.ofReal_pow]
+  rw [eq_div_iff hx,arc_step_mul]
 
 theorem moment_ordinary (hp : 0 < p) (hx : 0 < x) (hu : x < 1) :
     (1+Density.mean p x)*Density.words p x*(1-x) = Density.words p x-p*x^(p+1) := by

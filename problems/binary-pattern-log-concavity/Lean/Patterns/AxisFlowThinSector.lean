@@ -34,8 +34,8 @@ theorem ThinSector.sector (b : ThinSector h t A B) : (c.p:ℝ)*|t| ≤ 2 := by
 
 theorem ThinSector.far (b : ThinSector h t A B) : 1/2 ≤ ‖B-1‖ := by
   obtain ⟨hx,hu⟩ := h.center.1
-  obtain ⟨he,hf⟩ := Density.share_bounds c.hp hx hu h.weight
-  linarith only [(wave_ratio_range he hf).1,b.pair.sum c.hp hx hu he hf,b.pair.closest]
+  obtain ⟨he,hf⟩ := Density.share_bounds (show 0 < c.p from c.hp) hx hu h.weight
+  linarith only [(wave_ratio_range he hf).1,b.pair.sum (show 0 < c.p from c.hp) hx hu he hf,b.pair.closest]
 
 theorem ThinSector.close (b : ThinSector h t A B) :
     ‖A-1‖ ≤ 5*((waveSD c z x*t)^2/(slotsAt c:ℝ)) := by
@@ -44,7 +44,7 @@ theorem ThinSector.close (b : ThinSector h t A B) :
 
 theorem ThinSector.unit (b : ThinSector h t A B) : ‖A‖ ≤ 1 ∧ ‖B‖ ≤ 1 := by
   obtain ⟨hx,hu⟩ := h.center.1
-  obtain ⟨ha,hb⟩ := b.pair.cut c.hp hx hu h.weight
+  obtain ⟨ha,hb⟩ := b.pair.cut (show 0 < c.p from c.hp) hx hu h.weight
   have ht : waveCut x t ≤ 1 := (wave_decay hu (arc_norm hx.le t)).2
   exact ⟨ha.trans ht,hb.trans ht⟩
 

@@ -52,6 +52,7 @@ def report(lines, starts, names):
             if index >= 0:
                 local = int(row) - starts[index] + 1
                 level, sep, rest = message.partition(": ")
+                level = level.partition("(")[0]
                 if sep and level in ("warning", "error", "info"):
                     print(f"{level}: {names[index]}:{local}:{column}: {rest}")
                     continue
@@ -72,7 +73,7 @@ def main():
         path = Path(folder) / "AxisFlowDiagnostics.lean"
         path.write_text(src, encoding="utf-8")
         result = subprocess.run(
-            ["lake", "env", "lean", str(path)], cwd=ROOT, encoding="utf-8",
+            ["lake", "env", "lean", "-DmaxErrors=800", str(path)], cwd=ROOT, encoding="utf-8",
             stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
         )
         report(result.stdout.splitlines(), starts, names)

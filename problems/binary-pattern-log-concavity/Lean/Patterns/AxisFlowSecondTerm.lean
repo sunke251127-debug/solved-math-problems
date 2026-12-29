@@ -32,7 +32,7 @@ theorem SaddlePoint.second_term (h : SaddlePoint c z x) (hr : h.range) (d : ArcS
   obtain ⟨h₁,h₂,h₃⟩ := second_indices (by omega : 2 ≤ c.k) hl
   have he := second_trade_amp hw.le hw' (norm_nonneg _) ha hq hv hm h₁ h₂ h₃
     (h.second_amp hr d m hi hn ha hd) (by positivity)
-    (wave_root_pos c.hp h.center.1.1 h.center.1.2 h.weight)
+    (wave_root_pos (show 0 < c.p from c.hp) h.center.1.1 h.center.1.2 h.weight)
   change ‖arcFree (i+degreeShift c) (offset c) X*A^(i+rowShift c)*
     secondAmp m d c z x i X D A‖ ≤ _
   rw [norm_mul,norm_mul,norm_pow,wave_free_mod _ _ h.center.1.1 h.center.1.2 hn,

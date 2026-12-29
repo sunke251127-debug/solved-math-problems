@@ -33,7 +33,7 @@ theorem bell_power_bound (hr : 6 ≤ r) (hv : 0 ≤ v) (he : (r:ℝ)*v = u^2) :
 
 theorem bell_total_power (hr : 6 ≤ r) (hx : 0 ≤ x) (hl : x ≤ 1/100)
     (hv : 0 ≤ v) (he : (r:ℝ)*v = u^2) (hh : v ≤ 3*x^2)
-    (ha : ‖A-1+↑(v/2)‖ ≤ 8*x*v) :
+    (ha : ‖A-1+↑(v/2:ℝ)‖ ≤ 8*x*v) :
     ‖A‖^(r-1) ≤ bellWeight u ∧
       ‖A^r-(bellModel u:ℂ)‖ ≤ 9*x*u^2*bellWeight u := by
   obtain ⟨hn,hb,hd⟩ := bell_damp hx hl hv hh ha
@@ -49,7 +49,7 @@ theorem bell_total_power (hr : 6 ≤ r) (hx : 0 ≤ x) (hl : x ≤ 1/100)
 
 theorem bell_power (hr : 6 ≤ r) (hx : 0 ≤ x) (hl : x ≤ 1/100)
     (hv : 0 ≤ v) (he : (r:ℝ)*v = u^2) (hh : v ≤ 3*x^2)
-    (ha : ‖A-1+↑(v/2)‖ ≤ 8*x*v) (hc : ‖A-1‖ ≤ 2/3*v) :
+    (ha : ‖A-1+↑(v/2:ℝ)‖ ≤ 8*x*v) (hc : ‖A-1‖ ≤ 2/3*v) :
     ‖A^(r-1)-(bellModel u:ℂ)‖ ≤ (9*u^2+1)*x*bellWeight u := by
   obtain ⟨hm,ht⟩ := bell_total_power hr hx hl hv he hh ha
   have hg : ‖1-A‖ ≤ x := by

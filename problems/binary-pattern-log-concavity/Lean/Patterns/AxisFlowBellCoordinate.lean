@@ -26,7 +26,7 @@ theorem BellWindow.neighbor (b : BellWindow h t A B) :
     ‖Y‖ ≤ 1 ∧ ‖Y-1‖ ≤ 2*v ∧ ‖bellDiff (saddleScale c) Y‖ ≤ (1+g)*u ∧
       ‖bellDiff (saddleScale c) Y-Complex.I*↑(g*u)‖ ≤ 2*(1+g)*v*u := by
   obtain ⟨hx,hu⟩ := h.center.1
-  have ha : ‖A‖ ≤ 1 := (b.pair.cut c.hp hx hu h.weight).1.trans
+  have ha : ‖A‖ ≤ 1 := (b.pair.cut (show 0 < c.p from c.hp) hx hu h.weight).1.trans
     (wave_decay hu (arc_norm hx.le _)).2
   exact bell_neighbor (saddle_scale_pos c) b.band b.narrow b.coord h.drift_pos.le
     (mul_nonneg h.focus_speed.le b.pos) (mul_le_mul_of_nonneg_right (h.speed_le b.range) b.pos)

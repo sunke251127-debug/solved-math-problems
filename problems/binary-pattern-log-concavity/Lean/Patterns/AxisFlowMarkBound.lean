@@ -55,7 +55,7 @@ theorem SaddlePoint.mark_tail (h : SaddlePoint c z x) (hr : h.range)
       mul_le_mul_of_nonneg_right (h.mark_bound hr ht he ho d m w)
         (by positivity : 0 ≤ (waveSD c z x*t/10)^46)]
   obtain ⟨ha,hb⟩ := h.root_tail hr.2.1 ht hu hh
-  exact (hh.by_modulus c.hp h.center.1.1 h.center.1.2 h.weight).elim
+  exact (hh.by_modulus (show 0 < c.p from c.hp) h.center.1.1 h.center.1.2 h.weight).elim
     (fun h' => hg A B h' ha) (fun h' => hg B A h' hb)
 
 end Patterns.Weighted.AxisFlow

@@ -19,7 +19,7 @@ theorem SaddlePoint.j_bound (h : SaddlePoint c z x) (hr : h.range) (hn : ‖X‖
     ‖waveJ c.p x X‖ ≤ 8*Density.root c.p z x := by
   have hx := h.center.1.1
   have hu := h.center.1.2
-  have hp : 0 < c.p := c.hp
+  have hp : 0 < c.p := (show 0 < c.p from c.hp)
   have hw := Density.words_pos hp hx hu
   unfold waveJ
   apply (norm_sub_le _ _).trans
@@ -43,7 +43,7 @@ theorem fixed_spread_upper (hp : 0 < p) (hx : 0 < x) (hu : x < 1) (hz : 0 < z) :
 
 theorem SaddlePoint.beta_bound (h : SaddlePoint c z x) (hr : h.range) :
     slopeMove c.p x (Density.share c.p x z) ≤ 9*Density.geom x := by
-  have hp : 0 < c.p := c.hp
+  have hp : 0 < c.p := (show 0 < c.p from c.hp)
   have hg := Density.geom_pos h.center.1.1 h.center.1.2
   have hd := h.loss
   rw [slopeMove,div_le_iff₀ (by positivity)]

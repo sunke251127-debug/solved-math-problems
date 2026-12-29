@@ -26,7 +26,7 @@ theorem SaddlePoint.thin_track (h : SaddlePoint c z x) (hr : h.range)
   have hd := h.sd_pos
   have hp : 0 < u := by linarith only [hu]
   have hv : (c.p:ℝ)*(u/waveSD c z x) ≤ 1/100 := by
-    apply le_trans _ (thin_angle_eq c.hp).le
+    apply le_trans _ (thin_angle_eq (show 0 < c.p from c.hp)).le
     rw [mul_comm] at ht
     exact mul_le_mul_of_nonneg_left ((div_le_iff₀ hd).mpr ht) (Nat.cast_nonneg _)
   obtain ⟨A,B,hh⟩ := phase_roots c.p x (Density.share c.p x z) (u/waveSD c z x)
@@ -36,7 +36,7 @@ theorem SaddlePoint.thin_track (h : SaddlePoint c z x) (hr : h.range)
   have hc := b.curv_tail ha d
   dsimp only at hc
   rw [mul_div_cancel₀ _ hd.ne'] at hm hc
-  have hy := thin_pos (slotsAt c) (Density.share_bounds c.hp h.center.1.1 h.center.1.2 h.weight).1
+  have hy := thin_pos (slotsAt c) (Density.share_bounds (show 0 < c.p from c.hp) h.center.1.1 h.center.1.2 h.weight).1
   have hA : 0 ≤ ‖A‖^(slotsAt c-1) := by positivity
   dsimp only
   rw [← h.drift_profile]

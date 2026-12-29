@@ -26,21 +26,21 @@ theorem bell_height (he : 0 < e) (hf : e < 1) : bellHeight e=(1+e)/2 := by
 
 theorem SaddlePoint.height_range (h : SaddlePoint c z x) :
     1/2 ≤ bellHeight (Density.share c.p x z) ∧ bellHeight (Density.share c.p x z) ≤ 1 := by
-  obtain ⟨he,hf⟩ := Density.share_bounds c.hp h.center.1.1 h.center.1.2 h.weight
+  obtain ⟨he,hf⟩ := Density.share_bounds (show 0 < c.p from c.hp) h.center.1.1 h.center.1.2 h.weight
   rw [bell_height he hf]
   constructor <;> linarith only [he,hf]
 
 theorem SaddlePoint.height_gap (h : SaddlePoint c z x) :
     bellHeight (Density.share c.p x z)*Density.gap c.p z x = Density.root c.p z x := by
   obtain ⟨hx,hu⟩ := h.center.1
-  obtain ⟨he,hf⟩ := Density.share_bounds c.hp hx hu h.weight
+  obtain ⟨he,hf⟩ := Density.share_bounds (show 0 < c.p from c.hp) hx hu h.weight
   have hp := (wave_ratio_range he hf).1
-  rw [branch_gap_eq c.hp hx hu h.weight,bellHeight,← mul_assoc,
+  rw [branch_gap_eq (show 0 < c.p from c.hp) hx hu h.weight,bellHeight,← mul_assoc,
     div_mul_cancel₀ _ (by positivity),one_mul]
 
 theorem SaddlePoint.height_edge (h : SaddlePoint c z x) :
     Density.root c.p z x*frameEdge c z x = Density.root c.p z x+boundary c := by
-  have hp := wave_root_pos c.hp h.center.1.1 h.center.1.2 h.weight
+  have hp := wave_root_pos (show 0 < c.p from c.hp) h.center.1.1 h.center.1.2 h.weight
   rw [frameEdge,mul_add,mul_one,mul_div_cancel₀ _ hp.ne']
 
 def bellFront (c : Center) (z x t : ℝ) (A B : ℂ) :=

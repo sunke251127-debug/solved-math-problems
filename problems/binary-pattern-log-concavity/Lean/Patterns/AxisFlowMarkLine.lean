@@ -30,7 +30,7 @@ theorem SaddlePoint.line_control (h : SaddlePoint c z x) (hr : h.range)
       (15*Density.spread c.p x (Density.share c.p x z)) := by
   obtain ⟨hx,hu⟩ := h.center.1
   obtain ⟨hv,hw,hg,hl⟩ := h.mark_variances hr
-  have hm := (h.free_control hr t).add (hh.mark c.hp hx hu h.weight h.loss ht)
+  have hm := (h.free_control hr t).add (hh.mark (show 0 < c.p from c.hp) hx hu h.weight h.loss ht)
   rw [mark_speed] at hm
   have ha := mark_control_cost (hv.trans hw) hv hg hw hl
     (abs_nonneg _) (Nat.cast_nonneg _) (h.tilt_bound hr)

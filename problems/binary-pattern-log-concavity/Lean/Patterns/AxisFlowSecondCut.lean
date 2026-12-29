@@ -34,7 +34,7 @@ theorem SaddlePoint.close (h : SaddlePoint c z x) (hk : 278 ≤ c.k)
 theorem SaddlePoint.companion (h : SaddlePoint c z x) (hk : 278 ≤ c.k)
     (he : 1/4 ≤ Density.share c.p x z) (ht : |waveSD c z x*t| ≤ 10)
     (hh : PhasePair c.p x (Density.share c.p x z) t A B) : ‖B‖ ≤ 4/5 := by
-  obtain ⟨hu,hv⟩ := Density.share_bounds c.hp h.center.1.1 h.center.1.2 h.weight
+  obtain ⟨hu,hv⟩ := Density.share_bounds (show 0 < c.p from c.hp) h.center.1.1 h.center.1.2 h.weight
   have hb := phase_constant_le h.center.1.1 h.center.1.2 hu hv c.p t
   rw [hh.const,norm_neg,norm_mul] at hb
   have hw : waveRatio (Density.share c.p x z) ≤ 3/5 := by
@@ -50,10 +50,10 @@ theorem SaddlePoint.separated (h : SaddlePoint c z x) (hk : 278 ≤ c.k)
   have hx := h.center.1.1
   have hu := h.center.1.2
   have hd := (h.central_pair hk ht hh).2.2
-  have hr := wave_root_pos c.hp hx hu h.weight
+  have hr := wave_root_pos (show 0 < c.p from c.hp) hx hu h.weight
   rw [phaseNative,phaseNative,← sub_div,norm_div,
-    le_div_iff₀ (norm_pos_iff.mpr (phase_scale_ne c.hp hx hu h.weight t)),
-    phase_scale_norm c.hp hx hu h.weight,show Density.root c.p z x/2*
+    le_div_iff₀ (norm_pos_iff.mpr (phase_scale_ne (show 0 < c.p from c.hp) hx hu h.weight t)),
+    phase_scale_norm (show 0 < c.p from c.hp) hx hu h.weight,show Density.root c.p z x/2*
       (waveCut x t/Density.root c.p z x) = waveCut x t/2 by field_simp]
   have hw : waveCut x t ≤ 1 := (wave_decay hu (arc_norm hx.le t)).2
   linarith only [hd,hw]

@@ -39,10 +39,10 @@ theorem SaddlePoint.envelope (h : SaddlePoint c z x) (hr : h.range) (d : ArcSide
   rw [waveEnvelope,← saddle_scale_sq c,mul_assoc (2*_),
     WavePart.integrand,WavePart.combine]
   refine w.blend_bound (saddle_scale_pos c).le ?_ hm ?_
-  · rw [norm_mul,Complex.norm_of_nonneg (h.panel d).scale_pos,ht]
+  · rw [norm_mul,Complex.norm_of_nonneg (h.panel d).scale_pos.le,ht]
     change Density.base c.p z x*_ ≤ _
     linarith only [mul_le_mul_of_nonneg_left hl ha.le]
-  rw [norm_div,Complex.norm_of_nonneg (h.panel d).scale_pos,div_le_iff₀ (h.panel d).scale_pos]
+  rw [norm_div,Complex.norm_of_nonneg (h.panel d).scale_pos.le,div_le_iff₀ (h.panel d).scale_pos]
   change _ ≤ _*Density.base c.p z x
   linarith only [hv]
 

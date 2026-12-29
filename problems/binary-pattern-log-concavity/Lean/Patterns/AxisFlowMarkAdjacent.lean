@@ -30,7 +30,7 @@ theorem SaddlePoint.mark_adjacent (h : SaddlePoint c z x) (hr : h.range)
     let Y := A*phaseUnit (AxisPressure.speed c.p z x*t)
     ‖Y‖ ≤ 1 ∧ saddleScale c*‖Y-1‖ ≤ 2*markWidth c t := by
   obtain ⟨hx,hu⟩ := h.center.1
-  have hp := wave_root_pos c.hp hx hu h.weight
+  have hp := wave_root_pos (show 0 < c.p from c.hp) hx hu h.weight
   have hn := Complex.ofReal_ne_zero.mpr hp.ne'
   have he : A*phaseUnit (AxisPressure.speed c.p z x*t) =
       phaseFree x t*(phaseNative c.p x z t A/Density.root c.p z x) := by
@@ -42,12 +42,12 @@ theorem SaddlePoint.mark_adjacent (h : SaddlePoint c z x) (hr : h.range)
     exact (wave_decay hu (arc_norm hx.le _)).2
   have hv : ‖phaseNative c.p x z t A/Density.root c.p z x‖ ≤ 1 := by
     rw [norm_div,Complex.norm_of_nonneg hp.le,div_le_one hp]
-    exact hh.bound c.hp hx hu h.weight
+    exact hh.bound (show 0 < c.p from c.hp) hx hu h.weight
   have ha := (mark_free_step hx hu t).trans
     (mul_le_mul_of_nonneg_right (h.geom_bound hr) (abs_nonneg _))
   have hb : ‖phaseNative c.p x z t A/Density.root c.p z x-1‖ ≤ (c.p:ℝ)*|t| := by
     rw [div_sub_one hn,norm_div,Complex.norm_of_nonneg hp.le,div_le_iff₀ hp]
-    exact (hh.near c.hp hx hu h.weight ht).1
+    exact (hh.near (show 0 < c.p from c.hp) hx hu h.weight ht).1
   dsimp only
   rw [he]
   obtain ⟨hy,hl⟩ := mark_product hm hv ha hb

@@ -42,11 +42,11 @@ variable {h : SaddlePoint c z x}
 theorem BellWindow.front (b : BellWindow h t A B) :
     ‖bellFront c z x t A B-(bellHeight (Density.share c.p x z):ℂ)‖ ≤ 4*((c.p:ℝ)*t) := by
   obtain ⟨hx,hu⟩ := h.center.1
-  have hh := b.physical.near c.hp hx hu h.weight b.sector
+  have hh := b.physical.near (show 0 < c.p from c.hp) hx hu h.weight b.sector
   rw [abs_of_nonneg b.pos] at hh
   obtain ⟨ha,hb⟩ := h.height_range
   have ht := b.pos
-  exact bell_ratio (wave_root_pos c.hp hx hu h.weight) h.frame_edge
+  exact bell_ratio (wave_root_pos (show 0 < c.p from c.hp) hx hu h.weight) h.frame_edge
     (by linarith only [ha]) hb (by positivity) h.height_gap h.height_edge
     (h.separated b.range.2.1 b.absolute b.pair) hh.1 hh.2
 

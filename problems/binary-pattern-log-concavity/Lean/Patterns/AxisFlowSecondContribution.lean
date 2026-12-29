@@ -33,9 +33,9 @@ theorem SaddlePoint.second_part (h : SaddlePoint c z x) (hr : h.range) (d : ArcS
   rw [wave_mass_next c z hx hu c.k] at ht
   rw [← saddle_scale_sq c,WavePart.contribution,← w.at_term c hp,WavePart.combine]
   refine w.blend_bound (saddle_scale_pos c).le ?_ hi ?_
-  · rw [norm_mul,Complex.norm_of_nonneg hp,he]
+  · rw [norm_mul,Complex.norm_of_nonneg hp.le,he]
     linarith only [mul_le_mul_of_nonneg_left hl hp.le]
-  rw [norm_div,Complex.norm_of_nonneg hp,div_le_iff₀ hp]
+  rw [norm_div,Complex.norm_of_nonneg hp.le,div_le_iff₀ hp]
   linarith only [ht]
 
 theorem second_fall (hk : 278 ≤ k) :

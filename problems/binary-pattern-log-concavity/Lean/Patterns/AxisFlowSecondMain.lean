@@ -25,7 +25,7 @@ theorem SaddlePoint.physical_ne (h : SaddlePoint c z x) (hk : 278 ≤ c.k)
     (ht : |waveSD c z x*t| ≤ 10) (hh : PhasePair c.p x (Density.share c.p x z) t A B) :
     phaseNative c.p x z t A ≠ phaseNative c.p x z t B :=
   sub_ne_zero.mp (norm_pos_iff.mp (lt_of_lt_of_le
-    (half_pos (wave_root_pos c.hp h.center.1.1 h.center.1.2 h.weight)) (h.separated hk ht hh)))
+    (half_pos (wave_root_pos (show 0 < c.p from c.hp) h.center.1.1 h.center.1.2 h.weight)) (h.separated hk ht hh)))
 
 theorem second_ratio (A B X Y : ℂ) :
     (X-Y)/(A-B) = X/(A-B)+Y/(B-A) := by
@@ -36,7 +36,7 @@ theorem SaddlePoint.two_phases (h : SaddlePoint c z x) (hk : 278 ≤ c.k)
     (d : ArcSide) (w : WavePart) (m : WaveMode) :
     w.integrand m (h.panel d) c z (arcPoint x t) =
       phaseLeading w m d c z x t A B+phaseLeading w m d c z x t B A := by
-  obtain ⟨hs,hz⟩ := hh.physical c.hp h.center.1.1 h.center.1.2 h.weight
+  obtain ⟨hs,hz⟩ := hh.physical (show 0 < c.p from c.hp) h.center.1.1 h.center.1.2 h.weight
   rw [h.factored d hs hz (h.physical_ne hk ht hh)]
   exact second_ratio _ _ _ _
 

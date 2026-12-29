@@ -22,7 +22,7 @@ theorem SaddlePoint.spread_upper (h : SaddlePoint c z x) (hr : h.range) :
     Density.spread c.p x (Density.share c.p x z) ≤ 3*(c.p:ℝ)^2 := by
   have hx := h.center.1.1
   have hu := h.center.1.2
-  have hp : 0 < c.p := c.hp
+  have hp : 0 < c.p := (show 0 < c.p from c.hp)
   obtain ⟨he,hf⟩ := Density.share_bounds hp hx hu h.weight
   have hl : Density.share c.p x z*(1-Density.share c.p x z^2) ≤ 1 := by
     linarith only [hf,mul_nonneg he.le (sq_nonneg (Density.share c.p x z))]
@@ -39,7 +39,7 @@ theorem SaddlePoint.spread_upper (h : SaddlePoint c z x) (hr : h.range) :
     pow_le_pow_left₀ h.loss.le hd 2]
 
 theorem SaddlePoint.sd_pos (h : SaddlePoint c z x) : 0 < waveSD c z x := by
-  have hp : 0 < c.p := c.hp
+  have hp : 0 < c.p := (show 0 < c.p from c.hp)
   obtain ⟨he,hf⟩ := Density.share_bounds hp h.center.1.1 h.center.1.2 h.weight
   exact mul_pos (saddle_scale_pos c) (Real.sqrt_pos.mpr
     (Density.spread_pos hp h.center.1.1 h.center.1.2 he hf))

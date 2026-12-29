@@ -25,7 +25,7 @@ theorem wave_line_formula (hd : 0 < saddleLoss p x) (z u : ℝ) :
   have ht := saddle_tilt hd
   unfold saddleLoss at ht
   unfold saddleRate AxisPressure.speed Density.slope
-  linarith only [congrArg (fun t => t*Density.share p u z) ht]
+  linarith only [ht,congrArg (fun t => t*Density.share p u z) ht]
 
 theorem wave_line_real (hp : 0 < p) (hd : 0 < saddleLoss p x)
     (hu : 0 < u) (hv : u < 1) (z : ℝ) :
@@ -42,7 +42,7 @@ def waveMain (d : ArcSide) (c : Center) (z x : ℝ) (X D : ℂ) :=
 theorem SaddlePoint.wave_main_real (h : SaddlePoint c z x) (d : ArcSide)
     (hu : 0 < u) (hv : u < 1) :
     waveMain d c z x u (Density.gap c.p z u) = (h.leadingRate d u:ℂ) := by
-  rw [waveMain,wave_line_real c.hp h.loss hu hv,h.leadingRate_eq]
+  rw [waveMain,wave_line_real (show 0 < c.p from c.hp) h.loss hu hv,h.leadingRate_eq]
   simp only [saddleJet,waveShift,← ArcSide.translate_eq]
   push_cast
   ring

@@ -19,7 +19,7 @@ def frameEdge (c : Center) (z x : ℝ) :=
   1+(boundary c:ℝ)/Density.root c.p z x
 
 theorem SaddlePoint.frame_edge (h : SaddlePoint c z x) : 1 ≤ frameEdge c z x := by
-  have hr := wave_root_pos c.hp h.center.1.1 h.center.1.2 h.weight
+  have hr := wave_root_pos (show 0 < c.p from c.hp) h.center.1.1 h.center.1.2 h.weight
   exact le_add_of_nonneg_right (by positivity)
 
 theorem SaddlePoint.frame_mass (h : SaddlePoint c z x) :
@@ -46,9 +46,9 @@ theorem SaddlePoint.frame_identity (h : SaddlePoint c z x) (t : ℝ) (A : ℂ) :
 theorem SaddlePoint.frame_y (h : SaddlePoint c z x) (t : ℝ) (A : ℂ) :
     waveG (arcPoint x t)*phaseNative c.p x z t A/Density.base c.p z x =
       A*phaseUnit (AxisPressure.speed c.p z x*t) := by
-  have hr := Complex.ofReal_ne_zero.mpr (wave_root_pos c.hp h.center.1.1 h.center.1.2 h.weight).ne'
+  have hr := Complex.ofReal_ne_zero.mpr (wave_root_pos (show 0 < c.p from c.hp) h.center.1.1 h.center.1.2 h.weight).ne'
   have hg := Complex.ofReal_ne_zero.mpr (Density.geom_pos h.center.1.1 h.center.1.2).ne'
-  have ht := frame_step_back c.hp h.center.1.1 h.center.1.2 h.weight t A
+  have ht := frame_step_back (show 0 < c.p from c.hp) h.center.1.1 h.center.1.2 h.weight t A
   apply mul_right_cancel₀ (show frameClock c.p x z t ≠ 0 from frame_unit_ne _)
   rw [mul_assoc A,mul_comm (phaseUnit _),frame_clock_mul,mul_one,Density.base,
     Complex.ofReal_mul]

@@ -44,7 +44,7 @@ theorem SaddlePoint.stripped (h : SaddlePoint c z x) (t : ℝ) (A : ℂ) :
         (Density.root c.p z x:ℂ)^(slotsAt c-1)*framePower c x z t A := by
   have hs := c.hk.trans (slot_range c).1
   have ht := congrArg (fun y => y^(slotsAt c-1))
-    (frame_step_back c.hp h.center.1.1 h.center.1.2 h.weight t A)
+    (frame_step_back (show 0 < c.p from c.hp) h.center.1.1 h.center.1.2 h.weight t A)
   change (phaseFree x t*frameClock c.p x z t*phaseNative c.p x z t A)^(slotsAt c-1) =
     ((Density.root c.p z x:ℂ)*A)^(slotsAt c-1) at ht
   simp only [mul_pow] at ht

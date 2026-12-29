@@ -36,13 +36,13 @@ theorem SaddlePoint.focus_norm (h : SaddlePoint c z x)
     ‖frameAmp w .count d c z x t A B‖ ≤
       2*(1+saddleScale c*‖A*phaseUnit (AxisPressure.speed c.p z x*t)-1‖)^2 := by
   obtain ⟨hx,hu⟩ := h.center.1
-  have hr := wave_root_pos c.hp hx hu h.weight
-  have he := h.edge_control (hh.separated c.hp hx hu h.weight ht)
+  have hr := wave_root_pos (show 0 < c.p from c.hp) hx hu h.weight
+  have he := h.edge_control (hh.separated (show 0 < c.p from c.hp) hx hu h.weight ht)
   have hn := (show 0 < Density.root c.p z x+boundary c by positivity).trans_le he
   have hs : ‖phaseNative c.p x z t A+(boundary c:ℂ)‖ ≤ Density.root c.p z x+boundary c := by
     simpa only [Complex.norm_natCast] using
       (norm_add_le (phaseNative c.p x z t A) (boundary c:ℂ)).trans
-        (add_le_add (hh.bound c.hp hx hu h.weight) le_rfl)
+        (add_le_add (hh.bound (show 0 < c.p from c.hp) hx hu h.weight) le_rfl)
   have hv : ‖A*phaseUnit (AxisPressure.speed c.p z x*t)‖ ≤ 1 := by
     rwa [norm_mul,phase_norm_one,mul_one]
   have hj : saddleScale c*‖(0:ℂ)‖ ≤ Density.root c.p z x+boundary c := by

@@ -37,8 +37,8 @@ theorem track_radius (hk : 278 ≤ k) (hp : 55 ≤ p)
 theorem SaddlePoint.free_le (h : SaddlePoint c z x) :
     x/(1-x)^2 ≤ Density.spread c.p x (Density.share c.p x z) := by
   obtain ⟨hx,hu⟩ := h.center.1
-  obtain ⟨he,hf⟩ := Density.share_bounds c.hp hx hu h.weight
-  have hv := Density.variance_nonneg c.hp hx hu
+  obtain ⟨he,hf⟩ := Density.share_bounds (show 0 < c.p from c.hp) hx hu h.weight
+  have hv := Density.variance_nonneg (show 0 < c.p from c.hp) hx hu
   have hm : 0 ≤ 1-Density.share c.p x z^2 := sub_nonneg.mpr (pow_le_one₀ he.le hf.le)
   have hg : x/(1-x)^2=Density.geom x*(1+Density.geom x) := by
     have ht := sub_pos.mpr hu

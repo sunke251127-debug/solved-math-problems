@@ -25,7 +25,7 @@ theorem SaddlePoint.thin_cap (h : SaddlePoint c z x) (hr : h.range)
   have hz := h.weight
   have hk := hr.2.1
   have hj := le_firstOddAtLeast c.k
-  have hg := hr.2.2.2.2.2.2.trans (FiniteAxis.le_odd c.hp c.hk hz.le le_rfl hj
+  have hg := hr.2.2.2.2.2.2.trans (FiniteAxis.le_odd (show 0 < c.p from c.hp) c.hk hz.le le_rfl hj
     (firstOddAtLeast_odd c.k))
   rw [h.score_eq (h.count_pos hr)] at hg
   have ht := (h.panel d).thin hz.le (h.count_pos hr) (by omega) hj (by positivity) hg

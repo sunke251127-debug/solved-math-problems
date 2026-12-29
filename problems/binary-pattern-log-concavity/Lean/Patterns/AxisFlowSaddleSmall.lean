@@ -21,7 +21,8 @@ theorem unused_power (hj : 6*j ≤ p) (hx : 0 < x) (hu : x < 1)
     rw [mul_pow,← pow_mul,← pow_mul]
     apply le_trans _ h
     exact mul_le_mul_of_nonneg_left
-      (pow_le_pow_of_le_one hx.le hu.le (by omega : p ≤ (p-3*j)*2)) (by positivity)
+      (pow_le_pow_of_le_one hx.le hu.le (by omega : p ≤ (p-3*j)*2))
+      (by rw [pow_mul]; exact sq_nonneg _)
   linarith only [he,sq_nonneg (w^5*x^(p-3*j)-1)]
 
 theorem small_share (hp : 55 ≤ p) (hx : 0 < x) (hu : x < 1) (hz : 0 < z)

@@ -26,7 +26,7 @@ theorem SaddlePoint.thin_profile (h : SaddlePoint c z x) (hr : h.range)
   obtain ⟨hm,hc⟩ := h.thin_approx hr hk .before
   have hs := hk.trans (slot_range c).1
   have hn : (1000:ℝ) ≤ slotsAt c := by exact_mod_cast (show 1000 ≤ slotsAt c by omega)
-  have hy := thin_pos (slotsAt c) (Density.share_bounds c.hp h.center.1.1 h.center.1.2 h.weight).1
+  have hy := thin_pos (slotsAt c) (Density.share_bounds (show 0 < c.p from c.hp) h.center.1.1 h.center.1.2 h.weight).1
   have hl := lt_of_lt_of_le (by norm_num : (0:ℝ)<5/12) (thin_mass_floor h.height_range.1)
   exact hh.not_gt (thin_diagonal hn hg hy.le hw.1 hw.2.1 hw.2.2.2 hl hm hc)
 

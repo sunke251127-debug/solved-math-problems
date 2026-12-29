@@ -26,7 +26,7 @@ theorem ellipse_sin_cube (ht : 0 ≤ t) : t-t^3/6 ≤ Real.sin t := by
   have hi := (Complex.abs_im_le_norm _).trans hh
   have he : (phaseUnit t).im = Real.sin t := by
     rw [phaseUnit,mul_comm,Complex.exp_ofReal_mul_I_im]
-  have hf : (Complex.I*t)^2/2=↑(-(t^2)/2) := by
+  have hf : (Complex.I*t)^2/2=↑(-(t^2)/2:ℝ) := by
     rw [mul_pow,Complex.I_sq]
     push_cast <;> ring
   rw [hf] at hi
@@ -52,10 +52,10 @@ theorem SaddlePoint.cubic_power (h : SaddlePoint c z x) (hk : 278 ≤ c.k)
       linarith only [hu,hq]
     linarith only [hu',Real.pi_gt_three]
   apply h.chord_power hk (sq_nonneg _) _ ht hh
-  obtain ⟨he,hf⟩ := Density.share_bounds c.hp h.center.1.1 h.center.1.2 h.weight
-  have hv := Density.spread_pos c.hp h.center.1.1 h.center.1.2 he hf
+  obtain ⟨he,hf⟩ := Density.share_bounds (show 0 < c.p from c.hp) h.center.1.1 h.center.1.2 h.weight
+  have hv := Density.spread_pos (show 0 < c.p from c.hp) h.center.1.1 h.center.1.2 he hf
   have hj := pow_le_pow_left₀ (mul_nonneg hq (abs_nonneg t))
-    ((mul_le_mul_of_nonneg_right hu (abs_nonneg t)).trans (ellipse_chord_cube c.hp (abs_nonneg t))) 2
+    ((mul_le_mul_of_nonneg_right hu (abs_nonneg t)).trans (ellipse_chord_cube (show 0 < c.p from c.hp) (abs_nonneg t))) 2
   rw [mul_pow,sq_abs] at hj
   rw [mul_pow,mul_div_assoc,← h.standard,← mul_assoc]
   exact mul_le_mul_of_nonneg_right hj hv.le

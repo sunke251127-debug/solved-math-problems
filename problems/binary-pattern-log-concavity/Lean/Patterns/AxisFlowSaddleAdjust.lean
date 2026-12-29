@@ -44,7 +44,7 @@ theorem SaddlePoint.leadingRate_eq (h : SaddlePoint c z x) (d : ArcSide) :
 theorem SaddlePoint.cancel (h : SaddlePoint c z x) (d : ArcSide) :
     h.leadingRate d x = 0 ∧ HasDerivAt (h.leadingRate d) 0 x := by
   rw [h.leadingRate_eq]
-  obtain ⟨he,hd⟩ := saddle_jet d c.hp h.center.1.1 h.center.1.2 h.weight h.loss
-  exact ⟨by rw [he,mul_zero],by simpa only [mul_zero] using hd.const_mul (slotsAt c:ℝ)⟩
+  obtain ⟨he,hd⟩ := saddle_jet d (show 0 < c.p from c.hp) h.center.1.1 h.center.1.2 h.weight h.loss
+  exact ⟨by simp only [he,mul_zero],by simpa only [mul_zero] using hd.const_mul (slotsAt c:ℝ)⟩
 
 end Patterns.Weighted.AxisFlow

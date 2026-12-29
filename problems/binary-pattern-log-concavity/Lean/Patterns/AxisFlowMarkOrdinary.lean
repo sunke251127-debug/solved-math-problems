@@ -19,15 +19,15 @@ def markVar (p : ℕ) (x z : ℝ) := Density.share p x z*Density.variance p x
 
 theorem mark_var_eq (p : ℕ) (x z : ℝ) :
     markVar p x z=tileWeight p x/Density.gap p z x := by
-  unfold markVar Density.share tileWeight
+  unfold markVar Density.share tileWeight Density.gap
   ring
 
 theorem PhysicalPair.mark (h : PhysicalPair p x z t U V) (hp : 0 < p)
     (hx : 0 < x) (hu : x < 1) (hz : 0 < z) (hd : 0 < saddleLoss p x)
     (ht : (p:ℝ)*|t| ≤ 2) :
     MarkControl t (waveJ p x (arcPoint x t)/(U-V))
-      (saddleTilt p x*markVar p x z) (2*|saddleTilt p x|*markVar p x z)
-      (3*|saddleTilt p x|*p*markVar p x z) := by
+      (saddleTilt p x*markVar p x z) (2*|saddleTilt p x| * markVar p x z)
+      (3*|saddleTilt p x| * p*markVar p x z) := by
   obtain ⟨ha,hb⟩ := h.inverse hp hx hu hz ht
   have hh := ((tile_control hp hx hu hd t).factor ha (by positivity) hb).scale
     (saddleTilt p x/Density.gap p z x)

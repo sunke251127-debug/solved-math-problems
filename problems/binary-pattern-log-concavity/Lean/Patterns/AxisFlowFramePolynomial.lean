@@ -46,7 +46,7 @@ theorem SaddlePoint.leading_power (h : SaddlePoint c z x) (hk : 278 ≤ c.k)
     ‖A^(slotsAt c-1)-Complex.exp (framePotential (slotsAt c-1) A)‖ ≤ 2/10^17 := by
   obtain ⟨hx,hu⟩ := h.center.1
   obtain ⟨ha,hl⟩ := h.close hk ht hh
-  have hv := (hh.cut c.hp hx hu h.weight).1
+  have hv := (hh.cut (show 0 < c.p from c.hp) hx hu h.weight).1
   exact frame_power_estimate (hv.trans (wave_decay hu (arc_norm hx.le t)).2)
     (lt_of_lt_of_le (by norm_num) hl) ha (h.potential_size hk ht hh)
 

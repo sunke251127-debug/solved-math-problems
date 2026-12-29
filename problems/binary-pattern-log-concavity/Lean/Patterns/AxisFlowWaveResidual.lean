@@ -33,7 +33,7 @@ theorem wave_error {F : ℂ → ℂ} (hx : 0 < x) (hu : x < 1) (hv : 0 ≤ u) (h
   rw [intervalIntegral.integral_const_mul,wave_decay_integral hx hu] at hb
   rw [arcScan,waveSlice,← sub_div,norm_div,norm_mul,Complex.norm_two,
     Complex.norm_of_nonneg Real.pi_pos.le,div_le_iff₀ (by positivity)]
-  linarith only [hb]
+  exact hb.trans_eq (by ring)
 
 theorem wave_tail {F : ℂ → ℂ} (hx : 0 < x) (hu : x < 1) (hv : 0 ≤ u) (hp : u ≤ π)
     (hL : 0 ≤ L) (n : ℕ) (hk : 3 ≤ k) (hf : Continuous (fun t => F (arcPoint x t)))

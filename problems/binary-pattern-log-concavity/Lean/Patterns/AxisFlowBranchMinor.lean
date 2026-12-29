@@ -35,7 +35,7 @@ theorem SaddlePoint.branch_cost (h : SaddlePoint c z x) (hr : h.range) (d : ArcS
     (m : WaveMode) (w : WavePart) (hn : ‖X‖ = x)
     (ha : ‖A‖ ≤ 4/5*Density.root c.p z x) (hd : Density.root c.p z x/2 ≤ ‖D‖) :
     ‖w.contribution m d c z x X D A/D‖ ≤ branchCost c*waveMass c z x c.k := by
-  have hp := wave_root_pos c.hp h.center.1.1 h.center.1.2 h.weight
+  have hp := wave_root_pos (show 0 < c.p from c.hp) h.center.1.1 h.center.1.2 h.weight
   have hv := h.mass_pos c.k
   have hm := (mul_le_of_le_one_left (norm_nonneg A) (wave_decay h.center.1.2 hn).2).trans ha
   have hh := h.second_part (A:=A) hr d m w hn (by linarith only [ha,hp]) hd

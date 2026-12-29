@@ -36,7 +36,7 @@ theorem SaddlePoint.bell_threshold (h : SaddlePoint c z x) (hr : h.range)
   have hh : 10^18 ≤ (slotsAt c:ℝ) := by linarith only [hk',hr']
   have hv := outer_var_pos h.center.1.1 h.center.1.2
   have hn : (c.k:ℝ)+2 ≤ 3/2*(slotsAt c:ℝ) := by linarith only [hh,hr']
-  have ht := AxisFlow.bell_threshold hh (outer_scale_pos c.hp h.center.1.1 h.center.1.2).le
+  have ht := AxisFlow.bell_threshold hh (outer_scale_pos (show 0 < c.p from c.hp) h.center.1.1 h.center.1.2).le
     ((h.outer_scale hr).trans (mul_le_mul_of_nonneg_left
       (pow_le_pow_left₀ (by positivity) hn 2) (by positivity)))
   rw [outerScale,← mul_div_assoc,div_le_iff₀ hv] at ht

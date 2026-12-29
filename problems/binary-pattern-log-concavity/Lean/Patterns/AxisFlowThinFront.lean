@@ -37,10 +37,10 @@ theorem ThinSector.inverse (b : ThinSector h t A B) :
     let V := phaseNative c.p x z t B
     0 < ‖U-V‖ ∧ ‖(Density.gap c.p z x:ℂ)/(U-V)‖ ≤ 1+2*((c.p:ℝ)*t) := by
   obtain ⟨hx,hu⟩ := h.center.1
-  have hh := (b.physical.inverse c.hp hx hu h.weight b.sector).2
+  have hh := (b.physical.inverse (show 0 < c.p from c.hp) hx hu h.weight b.sector).2
   rw [abs_of_nonneg b.pos] at hh
   refine ⟨(half_pos (Density.gap_pos hx h.weight)).trans_le
-    (b.physical.gap c.hp hx hu h.weight b.sector),?_⟩
+    (b.physical.gap (show 0 < c.p from c.hp) hx hu h.weight b.sector),?_⟩
   dsimp only
   have ht := norm_sub_norm_le ((Density.gap c.p z x:ℂ)/
     (phaseNative c.p x z t A-phaseNative c.p x z t B)) 1

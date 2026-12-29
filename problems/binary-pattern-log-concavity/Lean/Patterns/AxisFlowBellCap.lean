@@ -39,7 +39,7 @@ theorem SaddlePoint.bell_test (h : SaddlePoint c z x) (hr : h.range)
     Density.profile c.p x z < q+73/10000 := by
   have hk := hr.2.1
   have hd : 0 ≤ Density.profile c.p x z := by rw [← h.drift_profile]; positivity
-  have hf := (Density.share_bounds c.hp h.center.1.1 h.center.1.2 h.weight).2
+  have hf := (Density.share_bounds (show 0 < c.p from c.hp) h.center.1.1 h.center.1.2 h.weight).2
   apply bell_cap he hf hq hl hd (h.focus_continuous (by omega) .before q)
     (fun _ hu hw => h.bell_point hr hn he hq hl hu hw .before)
   rw [← div_le_iff₀ Real.pi_pos,h.focus_identity (by omega : 2 ≤ c.k),← h.drift_profile]

@@ -1,5 +1,5 @@
 import Patterns.AxisFlowEllipseRotate
-import Patterns.AxisFlowSecondCut
+import Patterns.AxisFlowSecondError
 
 /-!
 # A contraction for both roots on the whole circle

@@ -27,7 +27,7 @@ theorem SaddlePoint.focus_power (h : SaddlePoint c z x) (hr : h.range)
     (‖h.atAngle d w .count t‖-branchCost c)*(waveSD c z x*t/10)^46 ≤
       5/10^14*(focusBudget (focusDrift c z x)*(waveSD c z x*t/10)^4) := by
   obtain ⟨hx,hx'⟩ := h.center.1
-  have ha := focus_distance hc (hh.other_cut c.hp hx hx' h.weight ht he)
+  have ha := focus_distance hc (hh.other_cut (show 0 < c.p from c.hp) hx hx' h.weight ht he)
   have hn : 0 ≤ t := nonneg_of_mul_nonneg_right (by linarith only [hu] :
     0 ≤ waveSD c z x*t) h.sd_pos
   have hs := saddle_scale_pos c
@@ -54,9 +54,9 @@ theorem SaddlePoint.focus_tail (h : SaddlePoint c z x) (hr : h.range)
   obtain ⟨hx,hx'⟩ := h.center.1
   have hh' := h.focus_product hh
   obtain ⟨ha,hb⟩ := h.root_tail hr.2.1 ht (hu.trans (le_abs_self _)) hh
-  obtain ⟨hy,hg⟩ := hh.cut c.hp hx hx' h.weight
+  obtain ⟨hy,hg⟩ := hh.cut (show 0 < c.p from c.hp) hx hx' h.weight
   have hw : waveCut x t ≤ 1 := (wave_decay hx' (arc_norm hx.le t)).2
-  rcases hh.by_modulus c.hp hx hx' h.weight with hs|hs
+  rcases hh.by_modulus (show 0 < c.p from c.hp) hx hx' h.weight with hs|hs
   · exact h.focus_power hr ht he hu hs (hy.trans hw) hh' ha d w
   rw [mul_comm (‖A-1‖)] at hh'
   exact h.focus_power hr ht he hu hs (hg.trans hw) hh' hb d w

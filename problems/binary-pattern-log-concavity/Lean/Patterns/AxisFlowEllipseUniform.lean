@@ -31,7 +31,7 @@ theorem ellipse_fixed (hr : 278 ≤ r) (hv : 0 ≤ v)
   have hu := (mul_le_mul_of_nonneg_left ht (sq_nonneg (‖A‖^(r-2)))).trans hm
   have he : ‖A‖^(r-2)*(1+v/278)^138 ≤ 1 := by
     apply le_of_sq_le_sq _ zero_le_one
-    rw [mul_pow,← pow_mul,one_pow]
+    rw [mul_pow,← pow_mul (1+v/278),one_pow]
     exact hu
   exact (mul_le_mul_of_nonneg_right
     (pow_le_pow_of_le_one (norm_nonneg _) ha (show r-2 ≤ r-1 by omega))

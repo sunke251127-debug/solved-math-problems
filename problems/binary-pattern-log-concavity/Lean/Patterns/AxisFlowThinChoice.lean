@@ -47,7 +47,7 @@ theorem SaddlePoint.thin_choice (h : SaddlePoint c z x) (hr : h.range)
   have ha := hk.trans hs
   have hz := h.weight
   rcases le_total (Density.share c.p x z) (1/100) with ht|ht
-  · have he := (Density.share_bounds c.hp h.center.1.1 h.center.1.2 hz).1
+  · have he := (Density.share_bounds (show 0 < c.p from c.hp) h.center.1.1 h.center.1.2 hz).1
     have hb := h.thin_weight hr ht
     have hm := thin_size (show (1000:ℝ) ≤ c.k by exact_mod_cast (show 1000 ≤ c.k by omega))
       (Nat.cast_le.mpr hs) he hb hr.2.2.2.2.2.1

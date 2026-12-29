@@ -28,17 +28,17 @@ theorem SaddlePoint.bell_linear (h : SaddlePoint c z x) (hr : h.range)
     ‖phaseLinear c.p x (Density.share c.p x z) t-↑(1-waveRatio (Density.share c.p x z))‖ ≤
       2*((c.p:ℝ)*t) := by
   obtain ⟨hx,hx'⟩ := h.center.1
-  obtain ⟨he,hf⟩ := Density.share_bounds c.hp hx hx' h.weight
+  obtain ⟨he,hf⟩ := Density.share_bounds (show 0 < c.p from c.hp) hx hx' h.weight
   obtain ⟨hh,hq⟩ := wave_ratio_range he hf
-  have hm := (phase_geo_control hx hx' t).mul (phase_short_control c.hp hx hx' t)
-  have hd := (bell_shifts c.hp hx hx' h.loss he hf).1
+  have hm := (phase_geo_control hx hx' t).mul (phase_short_control (show 0 < c.p from c.hp) hx hx' t)
+  have hd := (bell_shifts (show 0 < c.p from c.hp) hx hx' h.loss he hf).1
   have hw := (h.mark_variances hr).2.2.1
   have hz : ((c.p:ℝ)*t)^2 ≤ (c.p:ℝ)*t := by
     rw [sq]
     exact mul_le_of_le_one_left (by positivity) hl
   have hi : ‖phaseGeo x t*phaseShort c.p x t-1‖ ≤ (c.p:ℝ)*t := by
     linarith only [hm.2,hz,mul_le_mul_of_nonneg_left hw (sq_nonneg t),
-      mul_le_mul_of_nonneg_left (bell_var_bound c.hp hx hx') (sq_nonneg t)]
+      mul_le_mul_of_nonneg_left (bell_var_bound (show 0 < c.p from c.hp) hx hx') (sq_nonneg t)]
   rw [phaseLinear,← mul_sub_one,norm_mul,Complex.norm_of_nonneg (sub_pos.mpr hq).le]
   apply (mul_le_of_le_one_left (norm_nonneg _) (sub_le_self 1 hh.le)).trans
   rw [phaseOne,phaseDrift]

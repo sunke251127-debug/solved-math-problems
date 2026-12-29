@@ -19,7 +19,7 @@ variable {p n s r a b i j m k : ℕ} {c : Center} {x z t w q u v y R L E : ℝ} 
 theorem SaddlePoint.loss_floor (h : SaddlePoint c z x) (hr : h.range) :
     3/25*(c.p:ℝ) ≤ saddleLoss c.p x := by
   have hk := hr.2.1
-  exact saddle_loss c.hp h.center.1.1 h.center.1.2 h.weight
+  exact saddle_loss (show 0 < c.p from c.hp) h.center.1.1 h.center.1.2 h.weight
     (h.center.short hr.2.2.2.1 hr.1 (by omega))
 
 theorem SaddlePoint.geom_bound (h : SaddlePoint c z x) (hr : h.range) :
@@ -31,7 +31,7 @@ theorem SaddlePoint.geom_bound (h : SaddlePoint c z x) (hr : h.range) :
   linarith only [he,hu,Nat.cast_nonneg (α:=ℝ) c.p]
 
 theorem SaddlePoint.tilt_bound (h : SaddlePoint c z x) (hr : h.range) :
-    |saddleTilt c.p x|*c.p ≤ 5 := by
+    |saddleTilt c.p x| * c.p ≤ 5 := by
   have hd := h.loss
   rw [saddleTilt,abs_div,abs_neg,abs_one,abs_of_pos (by positivity : 0 < 2*saddleLoss c.p x),
     div_mul_eq_mul_div,div_le_iff₀ (by positivity)]

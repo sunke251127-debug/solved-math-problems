@@ -34,12 +34,12 @@ theorem SaddlePoint.mode_size (h : SaddlePoint c z x) (hr : h.range)
     let K := markSize c z x t*(Density.root c.p z x+boundary c)
     ‖m.level d c z x (arcPoint x t) (U-V) U‖ ≤ K ∧
     saddleScale c*‖m.step c x (arcPoint x t) (U-V) U‖ ≤ K := by
-  have ha := hh.bound c.hp h.center.1.1 h.center.1.2 h.weight
+  have ha := hh.bound (show 0 < c.p from c.hp) h.center.1.1 h.center.1.2 h.weight
   have hb : ‖U+(boundary c:ℂ)‖ ≤ Density.root c.p z x+boundary c := by
     simpa only [Complex.norm_natCast] using
       (norm_add_le U (boundary c:ℂ)).trans (add_le_add ha le_rfl)
   obtain ⟨hl,hw⟩ := mark_size c z x t
-  have hp := wave_root_pos c.hp h.center.1.1 h.center.1.2 h.weight
+  have hp := wave_root_pos (show 0 < c.p from c.hp) h.center.1.1 h.center.1.2 h.weight
   have hy := mark_width_nonneg c t
   have hs := saddle_scale_pos c
   have hi : 1 ≤ markSize c z x t := by linarith only [hl,sq_nonneg (waveSD c z x*t)]

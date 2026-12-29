@@ -56,7 +56,7 @@ theorem ArcPanel.focus (A : ArcPanel) (hz : 0 ≤ z) (hi : 0 < c.row z c.k)
   rw [← mul_assoc]
   apply focus_mean (hp _) (hp _) (slots_pos c).le hs hq hb
   rw [A.product]
-  rw [Center.gap,scale,← mul_div_assoc,le_div_iff₀ (by positivity)] at hg
+  rw [Center.gap,Patterns.Weighted.scale,← mul_div_assoc,le_div_iff₀ (by positivity)] at hg
   apply le_of_mul_le_mul_left _ hn
   linarith only [hg]
 

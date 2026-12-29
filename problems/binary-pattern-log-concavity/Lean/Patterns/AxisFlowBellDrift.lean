@@ -31,7 +31,7 @@ theorem bell_shifts (hp : 0 < p) (hx : 0 < x) (hu : x < 1)
 theorem SaddlePoint.bell_step (h : SaddlePoint c z x) (hr : h.range)
     (ht : 0 ≤ t) (hl : (c.p:ℝ)*t ≤ 1)
     (hv : 0 ≤ v) (hm : |u| ≤ (c.p:ℝ))
-    (hh : ‖X-1+↑(t^2*v/2)‖ ≤ ((c.p:ℝ)*t)*(t^2*v)) :
+    (hh : ‖X-1+↑(t^2*v/2:ℝ)‖ ≤ ((c.p:ℝ)*t)*(t^2*v)) :
     ‖bellRem (phaseDrift (phaseGeo x t*X) t u) (u*t) (t^2*(phaseVar x+v+u^2))‖ ≤
       2*((c.p:ℝ)*t)*(t^2*(phaseVar x+v+u^2)) := by
   obtain ⟨hx,hx'⟩ := h.center.1

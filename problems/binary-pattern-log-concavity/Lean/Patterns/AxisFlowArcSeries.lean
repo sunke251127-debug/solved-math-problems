@@ -58,7 +58,7 @@ theorem ArcSeries.prev (hf : ArcSeries f F) :
     ArcSeries (fun n => if n=0 then 0 else f (n-1)) (fun X => X*F X) := by
   intro X hx hu
   rw [← hasSum_nat_add_iff' 1,sum_range_one]
-  simp only [if_pos rfl,Complex.ofReal_zero,zero_mul,sub_zero,Nat.succ_ne_zero,
+  simp only [if_pos rfl,if_pos (show True from trivial),Complex.ofReal_zero,zero_mul,sub_zero,Nat.succ_ne_zero,
     if_false,Nat.add_sub_cancel]
   apply ((hf X hx hu).mul_left X).congr_fun
   intro n

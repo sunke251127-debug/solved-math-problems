@@ -18,11 +18,11 @@ variable {p n s r a b i j m k : ℕ} {c : Center} {x y z t u v w q g l e L R M :
 open scoped Real
 
 theorem bell_tile_sum (hp : 0 < p) (hx : 0 < x) (hu : x < 1) (t : ℝ) :
-    (phaseShort p x t-1+↑(t^2*Density.variance p x/2))*(Density.words p x:ℂ) =
+    (phaseShort p x t-1+↑(t^2*Density.variance p x/2:ℝ))*(Density.words p x:ℂ) =
       ∑ j ∈ range p, bellRem (phaseUnit (phaseLength p x j*t)) (phaseLength p x j*t)
         ((phaseLength p x j*t)^2)*(↑(x^(j+1)):ℂ) := by
-  have hh : (∑ j ∈ range p, (↑((phaseLength p x j*t)^2/2):ℂ)*(↑(x^(j+1)):ℂ)) =
-      ↑(t^2*Density.variance p x/2)*(Density.words p x:ℂ) := by
+  have hh : (∑ j ∈ range p, (↑((phaseLength p x j*t)^2/2:ℝ):ℂ)*(↑(x^(j+1)):ℂ)) =
+      ↑(t^2*Density.variance p x/2:ℝ)*(Density.words p x:ℂ) := by
     have he : (∑ j ∈ range p, (phaseLength p x j*t)^2/2*x^(j+1)) =
         t^2*Density.variance p x/2*Density.words p x := by
       rw [show t^2*Density.variance p x/2*Density.words p x =
@@ -38,7 +38,7 @@ theorem bell_tile_sum (hp : 0 < p) (hx : 0 < x) (hu : x < 1) (t : ℝ) :
 
 theorem bell_tile (hp : 0 < p) (hx : 0 < x) (hu : x < 1) (hd : 0 < saddleLoss p x)
     (ht : 0 ≤ t) :
-    ‖phaseShort p x t-1+↑(t^2*Density.variance p x/2)‖ ≤
+    ‖phaseShort p x t-1+↑(t^2*Density.variance p x/2:ℝ)‖ ≤
       ((p:ℝ)*t)*(t^2*Density.variance p x) := by
   have hw := Density.words_pos hp hx hu
   apply le_of_mul_le_mul_right _ hw

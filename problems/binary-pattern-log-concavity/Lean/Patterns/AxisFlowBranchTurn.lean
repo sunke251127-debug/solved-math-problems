@@ -38,8 +38,8 @@ theorem branch_undo (hg : 0 ≤ g) (hR : 0 < R) (hm : ‖W‖ = 1)
 
 theorem PhysicalPair.near (h : PhysicalPair p x z t U V) (hp : 0 < p)
     (hx : 0 < x) (hu : x < 1) (hz : 0 < z) (ht : (p:ℝ)*|t| ≤ 2) :
-    ‖U-(Density.root p z x:ℂ)‖ ≤ p*|t|*Density.root p z x ∧
-    ‖(U-V)-(Density.gap p z x:ℂ)‖ ≤ p*|t|*Density.root p z x := by
+    ‖U-(Density.root p z x:ℂ)‖ ≤ p*|t| * Density.root p z x ∧
+    ‖(U-V)-(Density.gap p z x:ℂ)‖ ≤ p*|t| * Density.root p z x := by
   have hh := h.rotated hp hx hu hz ht
   have hr := wave_root_pos hp hx hu hz
   have he := mul_le_mul_of_nonneg_left (branch_delta hp hx hu t)

@@ -38,7 +38,7 @@ theorem BellWindow.companion (b : BellWindow h t A B)
         (waveSD c z x*t) := by
   have ht : 1+2*((c.p:ℝ)*t) ≤ 1001/1000 := by
     linarith only [b.thin_small hn,b.center]
-  have he := (Density.share_bounds c.hp h.center.1.1 h.center.1.2 h.weight).1
+  have he := (Density.share_bounds (show 0 < c.p from c.hp) h.center.1.1 h.center.1.2 h.weight).1
   have hp := thin_pos (slotsAt c) he
   have hv : 0 ≤ bellHeight (Density.share c.p x z) := by linarith only [h.height_range.1]
   have hb := b.band

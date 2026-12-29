@@ -39,7 +39,7 @@ theorem SaddlePoint.thin_limit (h : SaddlePoint c z x) (hr : h.range)
     (hk : 1000000000000000000 ≤ c.k) :
     10 ≤ waveSD c z x*thinAngle c.p := by
   have hh := mul_le_mul_of_nonneg_right (h.bell_threshold hr hk) (thin_angle hr.1).1.le
-  rw [mul_assoc,thin_angle_eq c.hp] at hh
+  rw [mul_assoc,thin_angle_eq (show 0 < c.p from c.hp)] at hh
   linarith only [hh]
 
 end Patterns.Weighted.AxisFlow

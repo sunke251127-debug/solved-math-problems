@@ -39,15 +39,15 @@ theorem SaddlePoint.amplitude_bound (h : SaddlePoint c z x) (hr : h.range)
       (18*(waveSD c z x*t)^2+74)*(Density.root c.p z x+boundary c) := by
   obtain ⟨hx,hu⟩ := h.center.1
   have hn := arc_norm hx.le t
-  have hd := hh.separated c.hp hx hu h.weight ht
-  have hp := wave_root_pos c.hp hx hu h.weight
+  have hd := hh.separated (show 0 < c.p from c.hp) hx hu h.weight ht
+  have hp := wave_root_pos (show 0 < c.p from c.hp) hx hu h.weight
   have hv := (half_pos hp).trans_le hd
   rw [waveAmp,show 18*(waveSD c z x*t)^2+74=18*(waveSD c z x*t)^2+20+54 by ring]
-  refine mark_amplitude (hh.bound c.hp hx hu h.weight) hp.le (h.offset_bound hr ht hh d) ?_
+  refine mark_amplitude (hh.bound (show 0 < c.p from c.hp) hx hu h.weight) hp.le (h.offset_bound hr ht hh d) ?_
     (h.edge_bound hr) ?_
   · rw [norm_div,div_le_iff₀ hv]
     linarith only [hd,h.j_bound hr hn]
   rw [norm_div,div_le_iff₀ hv]
-  linarith only [hd,wave_steps_norm c.p hu hn,wave_words_le c.hp hx hu h.weight]
+  linarith only [hd,wave_steps_norm c.p hu hn,wave_words_le (show 0 < c.p from c.hp) hx hu h.weight]
 
 end Patterns.Weighted.AxisFlow

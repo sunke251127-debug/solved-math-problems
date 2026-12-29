@@ -21,10 +21,10 @@ theorem SaddlePoint.branch_retain (h : SaddlePoint c z x) (hr : h.range)
     (d : ArcSide) (w : WavePart) (m : WaveMode) :
     ‖h.atAngle d w m t-frameRead w m d c z x t A B‖ ≤ branchCost c := by
   obtain ⟨hx,hu⟩ := h.center.1
-  have hd := hh.separated c.hp hx hu h.weight hl
-  have hv := hh.small c.hp hx hu h.weight hl he
+  have hd := hh.separated (show 0 < c.p from c.hp) hx hu h.weight hl
+  have hv := hh.small (show 0 < c.p from c.hp) hx hu h.weight hl he
   have hn := sub_ne_zero.mp (norm_pos_iff.mp
-    ((half_pos (wave_root_pos c.hp hx hu h.weight)).trans_le hd))
+    ((half_pos (wave_root_pos (show 0 < c.p from c.hp) hx hu h.weight)).trans_le hd))
   have hm := h.mass_pos c.k
   apply le_of_mul_le_mul_left _ hm
   rw [← Complex.norm_of_nonneg hm.le,← norm_mul,mul_sub,atAngle,

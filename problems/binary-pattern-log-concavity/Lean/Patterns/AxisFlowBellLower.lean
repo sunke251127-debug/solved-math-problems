@@ -46,19 +46,19 @@ theorem SaddlePoint.bell_low (h : SaddlePoint c z x) (hr : h.range)
     (he : Density.share c.p x z ≤ 41/100) :
     101/100 ≤ Density.profile c.p x z := by
   obtain ⟨hx,hu⟩ := h.center.1
-  obtain ⟨ha,hb⟩ := Density.share_bounds c.hp hx hu h.weight
+  obtain ⟨ha,hb⟩ := Density.share_bounds (show 0 < c.p from c.hp) hx hu h.weight
   have hg := Density.geom_pos hx hu
   have hd : saddleLoss c.p x ≤ (c.p:ℝ)/2 := by
     rw [saddleLoss,Density.cost]
-    linarith only [Density.mean_nonneg c.hp hx hu]
-  rw [Density.profile,le_div_iff₀ (Density.spread_pos c.hp hx hu ha hb),saddle_speed]
+    linarith only [Density.mean_nonneg (show 0 < c.p from c.hp) hx hu]
+  rw [Density.profile,le_div_iff₀ (Density.spread_pos (show 0 < c.p from c.hp) hx hu ha hb),saddle_speed]
   rw [show (c.p:ℝ)/2+1+Density.geom x = 1+Density.geom x+(c.p:ℝ)/2 by ring]
   apply bell_low_share (by positivity) (by positivity) (h.geom_bound hr) ha.le he h.loss.le hd
   have ht : phaseVar x ≤ (1+Density.geom x)^2 := by
     rw [phaseVar]
     linarith only [hg]
   rw [saddle_spread,fixedSpread]
-  have hh := mul_le_mul_of_nonneg_left ((bell_var_bound c.hp hx hu).trans ht) ha.le
+  have hh := mul_le_mul_of_nonneg_left ((bell_var_bound (show 0 < c.p from c.hp) hx hu).trans ht) ha.le
   unfold phaseVar at ht
   linarith only [ht,hh]
 

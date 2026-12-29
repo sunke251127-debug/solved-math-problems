@@ -43,10 +43,10 @@ theorem SaddlePoint.bell_other (h : SaddlePoint c z x) (hr : h.range)
 
 theorem bell_remove (hx : 0 ≤ x) (hv : 0 ≤ v) (hq : q ≤ 1)
     (hn : 3/4 ≤ ‖B-1‖) (hb : ‖B+(q:ℂ)‖ ≤ 4*x)
-    (hh : ‖A+B+ -(A*B)-1+↑((1+q)*v/2)‖ ≤ 2*x*((1+q)*v)) :
-    ‖A-1+↑(v/2)‖ ≤ 8*x*v := by
-  have he : (A-1+↑(v/2))*(1-B) =
-      (A+B+ -(A*B)-1+↑((1+q)*v/2))-(↑(v/2):ℂ)*(B+(q:ℂ)) := by
+    (hh : ‖A+B+ -(A*B)-1+↑((1+q)*v/2:ℝ)‖ ≤ 2*x*((1+q)*v)) :
+    ‖A-1+↑(v/2:ℝ)‖ ≤ 8*x*v := by
+  have he : (A-1+↑(v/2:ℝ))*(1-B) =
+      (A+B+ -(A*B)-1+↑((1+q)*v/2:ℝ))-(↑(v/2:ℝ):ℂ)*(B+(q:ℂ)) := by
     push_cast
     ring
   apply le_of_mul_le_mul_right _ (by norm_num : 0 < (3:ℝ)/4)

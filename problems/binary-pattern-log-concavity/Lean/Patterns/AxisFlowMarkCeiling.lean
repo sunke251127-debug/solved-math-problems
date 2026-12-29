@@ -25,7 +25,7 @@ theorem mark_size_pos (c : Center) (z x t : ℝ) : 0 < markSize c z x t :=
 theorem SaddlePoint.edge_control (h : SaddlePoint c z x)
     (hd : Density.root c.p z x/2 ≤ ‖D‖) :
     Density.root c.p z x+boundary c ≤ 2*‖D*(frameEdge c z x:ℂ)‖ := by
-  have hp := wave_root_pos c.hp h.center.1.1 h.center.1.2 h.weight
+  have hp := wave_root_pos (show 0 < c.p from c.hp) h.center.1.1 h.center.1.2 h.weight
   have hh := zero_lt_one.trans_le h.frame_edge
   have he : Density.root c.p z x*frameEdge c z x = Density.root c.p z x+boundary c := by
     rw [frameEdge,mul_add,mul_one,mul_div_cancel₀ _ hp.ne']
@@ -39,8 +39,8 @@ theorem SaddlePoint.mark_ceiling (h : SaddlePoint c z x) (hr : h.range)
     ‖frameAmp w m d c z x t A B‖ ≤ markCeiling c z x t := by
   obtain ⟨hy,hg⟩ := h.mark_adjacent hr ht hh
   obtain ⟨hm,hj⟩ := h.mode_size hr ht hh d m
-  have hs := h.edge_control (hh.separated c.hp h.center.1.1 h.center.1.2 h.weight ht)
-  have hp := wave_root_pos c.hp h.center.1.1 h.center.1.2 h.weight
+  have hs := h.edge_control (hh.separated (show 0 < c.p from c.hp) h.center.1.1 h.center.1.2 h.weight ht)
+  have hp := wave_root_pos (show 0 < c.p from c.hp) h.center.1.1 h.center.1.2 h.weight
   have hn := (show 0 < Density.root c.p z x+boundary c by positivity).trans_le hs
   have hk := mark_size_pos c z x t
   simp only [frameAmp]

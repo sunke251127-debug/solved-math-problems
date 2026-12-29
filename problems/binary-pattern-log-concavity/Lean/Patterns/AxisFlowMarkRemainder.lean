@@ -30,7 +30,7 @@ theorem tile_mark_order (hp : 0 < p) (hx : 0 < x) (hu : x < 1) (t : ℝ) :
   ring
 
 theorem tile_first (hp : 0 < p) (hx : 0 < x) (hu : x < 1) (t : ℝ) :
-    ‖tileMark p x t‖ ≤ |t|*tileWeight p x := by
+    ‖tileMark p x t‖ ≤ |t| * tileWeight p x := by
   rw [tile_zero hp hx hu,tileWeight,← phase_square_sum hp hx hu,mul_sum]
   apply (norm_sum_le _ _).trans
   apply sum_le_sum

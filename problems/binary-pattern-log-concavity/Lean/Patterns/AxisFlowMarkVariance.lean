@@ -21,15 +21,15 @@ theorem SaddlePoint.mark_variances (h : SaddlePoint c z x) (hr : h.range) :
     phaseVar x ≤ (c.p:ℝ)^2 ∧
     phaseVar x+markVar c.p x z ≤ Density.spread c.p x (Density.share c.p x z) := by
   obtain ⟨hx,hu⟩ := h.center.1
-  obtain ⟨he,hf⟩ := Density.share_bounds c.hp hx hu h.weight
+  obtain ⟨he,hf⟩ := Density.share_bounds (show 0 < c.p from c.hp) hx hu h.weight
   have hg := Density.geom_pos hx hu
-  have hv := Density.variance_nonneg c.hp hx hu
+  have hv := Density.variance_nonneg (show 0 < c.p from c.hp) hx hu
   have hm : 0 ≤ 1-Density.share c.p x z^2 := sub_nonneg.mpr (pow_le_one₀ he.le hf.le)
   have hh := h.geom_bound hr
   rw [markVar,phaseVar,saddle_spread,fixedSpread]
   refine ⟨mul_nonneg he.le hv,?_,?_,le_add_of_nonneg_right
     (mul_nonneg (mul_nonneg he.le hm) (sq_nonneg _))⟩
-  · have hu' := fixed_spread_upper c.hp hx hu h.weight
+  · have hu' := fixed_spread_upper (show 0 < c.p from c.hp) hx hu h.weight
     unfold fixedSpread at hu'
     linarith only [hu']
   rw [sq]

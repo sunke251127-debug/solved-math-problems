@@ -27,8 +27,8 @@ theorem mark_free_control (hx : 0 < x) (hu : x < 1) (t : ℝ) :
 
 theorem SaddlePoint.free_control (h : SaddlePoint c z x) (hr : h.range) (t : ℝ) :
     MarkControl t (↑(saddleTilt c.p x)*waveDelta x (arcPoint x t))
-      (saddleTilt c.p x*phaseVar x) (|saddleTilt c.p x|*phaseVar x)
-      (|saddleTilt c.p x|*c.p*phaseVar x) := by
+      (saddleTilt c.p x*phaseVar x) (|saddleTilt c.p x| * phaseVar x)
+      (|saddleTilt c.p x| * c.p*phaseVar x) := by
   have hh := (mark_free_control h.center.1.1 h.center.1.2 t).scale (saddleTilt c.p x)
   have hg := Density.geom_pos h.center.1.1 h.center.1.2
   have hv : 0 ≤ phaseVar x := by unfold phaseVar; positivity

@@ -29,10 +29,10 @@ theorem SaddlePoint.focus_product (h : SaddlePoint c z x)
     (hh : PhasePair c.p x (Density.share c.p x z) t A B) :
     ‖A-1‖*‖B-1‖ ≤ (waveSD c z x*t)^2/(slotsAt c:ℝ) := by
   obtain ⟨hx,hu⟩ := h.center.1
-  obtain ⟨he,hf⟩ := Density.share_bounds c.hp hx hu h.weight
-  have hv := Density.spread_pos c.hp hx hu he hf
+  obtain ⟨he,hf⟩ := Density.share_bounds (show 0 < c.p from c.hp) hx hu h.weight
+  have hv := Density.spread_pos (show 0 < c.p from c.hp) hx hu he hf
   rw [← h.standard]
-  apply (hh.product c.hp hx hu he hf).trans
+  apply (hh.product (show 0 < c.p from c.hp) hx hu he hf).trans
   linarith only [mul_le_mul_of_nonneg_right (wave_ratio_range he hf).2.le
     (mul_nonneg (sq_nonneg t) hv.le)]
 

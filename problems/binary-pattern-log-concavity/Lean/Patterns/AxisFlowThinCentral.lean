@@ -28,7 +28,7 @@ theorem SaddlePoint.thin_central (h : SaddlePoint c z x) (hr : h.range)
   obtain ⟨ht,hu⟩ := thin_angle hr.1
   have hv := h.thin_limit hr hk
   have hm (w : WavePart) := h.outer_read hr ht.le hu (h.thin_small hr hk) d .count w
-  have hy := thin_pos (slotsAt c) (Density.share_bounds c.hp h.center.1.1 h.center.1.2 h.weight).1
+  have hy := thin_pos (slotsAt c) (Density.share_bounds (show 0 < c.p from c.hp) h.center.1.1 h.center.1.2 h.weight).1
   have hg : 0 ≤ Density.profile c.p x z := by rw [← h.drift_profile]; positivity
   dsimp only
   constructor

@@ -23,7 +23,7 @@ theorem SaddlePoint.second_small (h : SaddlePoint c z x) (hr : h.range) (d : Arc
     (hm : waveDecay x X*‖A‖ ≤ 4/5*Density.root c.p z x) :
     ‖w.contribution m d c z x X D A‖ ≤ waveMass c z x c.k/10^16*‖D‖ := by
   have hh := h.second_part hr d m w hn ha hd (by norm_num) (by norm_num) hm
-  have hp := wave_root_pos c.hp h.center.1.1 h.center.1.2 h.weight
+  have hp := wave_root_pos (show 0 < c.p from c.hp) h.center.1.1 h.center.1.2 h.weight
   have hv := h.mass_pos c.k
   obtain ⟨_,hs,ht⟩ := slot_range c
   have hl : (slotsAt c:ℝ)+1 ≤ (c.k:ℝ)+3 := by exact_mod_cast (by omega : slotsAt c+1 ≤ c.k+3)
@@ -52,8 +52,8 @@ theorem SaddlePoint.companion_bound (h : SaddlePoint c z x) (hr : h.range) (d : 
   have hx := h.center.1.1
   have hu := h.center.1.2
   have hn := arc_norm hx.le t
-  have hb := wave_budget c.hp hx hu h.weight hn
-  obtain ⟨hs,hz⟩ := hh.physical c.hp hx hu h.weight
+  have hb := wave_budget (show 0 < c.p from c.hp) hx hu h.weight hn
+  obtain ⟨hs,hz⟩ := hh.physical (show 0 < c.p from c.hp) hx hu h.weight
   rw [add_comm] at hs
   rw [mul_comm (A/_)] at hz
   dsimp only
@@ -61,7 +61,7 @@ theorem SaddlePoint.companion_bound (h : SaddlePoint c z x) (hr : h.range) (d : 
   apply h.second_small hr d m w hn ha
   · rw [norm_sub_rev]
     exact h.separated hr.2.1 ht hh
-  rw [phase_attenuation c.hp hx hu h.weight]
+  rw [phase_attenuation (show 0 < c.p from c.hp) hx hu h.weight]
   exact mul_le_mul_of_nonneg_right (h.companion hr.2.1 he ht hh) hb.pos.le
 
 end Patterns.Weighted.AxisFlow

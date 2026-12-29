@@ -19,23 +19,23 @@ variable {p n s r a b i j m k : ℕ} {c : Center} {x y z t u v w q g l e L R M :
 open scoped Real
 
 theorem bell_damp (hx : 0 ≤ x) (hl : x ≤ 1/100) (hv : 0 ≤ v)
-    (hh : v ≤ 3*x^2) (ha : ‖A-1+↑(v/2)‖ ≤ 8*x*v) :
+    (hh : v ≤ 3*x^2) (ha : ‖A-1+↑(v/2:ℝ)‖ ≤ 8*x*v) :
     ‖A‖ ≤ Real.exp (-(2/5)*v) ∧
     ‖(Real.exp (-(v/2)):ℂ)‖ ≤ Real.exp (-(2/5)*v) ∧
     ‖A-(Real.exp (-(v/2)):ℂ)‖ ≤ 9*x*v := by
   have ht : v ≤ 3*x := by
     linarith only [hh,mul_le_mul_of_nonneg_right hl hx,hx]
   refine ⟨?_,?_,?_⟩
-  · have he : A = (A-1+↑(v/2))+(↑(1-v/2):ℂ) := by
+  · have he : A = (A-1+↑(v/2:ℝ))+(↑(1-v/2:ℝ):ℂ) := by
       push_cast
       ring
-    have hn := norm_add_le (A-1+↑(v/2)) (↑(1-v/2):ℂ)
+    have hn := norm_add_le (A-1+↑(v/2:ℝ)) (↑(1-v/2:ℝ):ℂ)
     rw [← he,Complex.norm_of_nonneg (by linarith only [ht,hl] : 0 ≤ 1-v/2)] at hn
     linarith only [hn,ha,hv,mul_le_mul_of_nonneg_right hl hv,Real.add_one_le_exp (-(2/5)*v)]
   · rw [Complex.norm_of_nonneg (Real.exp_pos _).le,Real.exp_le_exp]
     linarith only [hv]
-  have hn := norm_sub_le (A-1+↑(v/2)) ((Real.exp (-(v/2)):ℂ)-1+↑(v/2))
-  rw [show A-1+↑(v/2)-((Real.exp (-(v/2)):ℂ)-1+↑(v/2)) =
+  have hn := norm_sub_le (A-1+↑(v/2:ℝ)) ((Real.exp (-(v/2)):ℂ)-1+↑(v/2:ℝ))
+  rw [show A-1+↑(v/2:ℝ)-((Real.exp (-(v/2)):ℂ)-1+↑(v/2:ℝ)) =
     A-(Real.exp (-(v/2)):ℂ) by ring] at hn
   linarith only [hn,ha,bell_exp hv,mul_le_mul_of_nonneg_right ht hv,mul_nonneg hx hv]
 

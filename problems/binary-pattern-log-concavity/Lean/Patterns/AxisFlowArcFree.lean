@@ -34,7 +34,7 @@ theorem arc_free (s a : ℕ) :
   rw [hz,sub_zero]
   apply ((hasSum_choose_mul_geometric_of_norm_lt_one s hx).mul_left (X^(a+s))).congr_fun
   intro i
-  rw [shifted,if_pos (by omega : a ≤ i+(a+s)),show i+(a+s)-a=i+s by omega,pow_add X i]
+  simp only [shifted,if_pos (by omega : a ≤ i+(a+s)),show i+(a+s)-a=i+s by omega,pow_add X i]
   push_cast
   ring
 

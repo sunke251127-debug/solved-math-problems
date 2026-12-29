@@ -37,7 +37,11 @@ theorem wave_span_cut (hx : 0 < x) (hu : x < 1)
   rw [waveCut,waveDecay,div_le_iff₀ hd]
   apply le_of_sq_le_sq _ (by positivity)
   rw [mul_pow,wave_dist_sq hx]
-  linarith only [hh,mul_le_mul_of_nonneg_left hc hx.le]
+  have he : x*(2/π^2*waveSpan x^2) = 9/32*(1-x)^2 := by
+    calc
+      _ = (4*x*waveSpan x^2/π^2)/2 := by ring
+      _ = _ := by rw [hh]; ring
+  linarith only [he,mul_le_mul_of_nonneg_left hc hx.le]
 
 theorem SaddlePoint.truncate (h : SaddlePoint c z x) (hr : h.range) (d : ArcSide)
     (w : WavePart) (m : WaveMode) :

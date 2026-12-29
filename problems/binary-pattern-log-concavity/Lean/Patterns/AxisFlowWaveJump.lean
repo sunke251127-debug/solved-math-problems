@@ -46,7 +46,7 @@ theorem SaddlePoint.free_bound (h : SaddlePoint c z x) (hr : h.range)
   have hx := h.center.1.1
   have hu := h.center.1.2
   have hg : Density.geom x ≤ (c.p:ℝ) := by linarith only [h.geom_bound hr]
-  have hd : |saddleTilt c.p x|*‖waveDelta x X‖ ≤ 10 := by
+  have hd : |saddleTilt c.p x| * ‖waveDelta x X‖ ≤ 10 := by
     linarith only [h.tilt_bound hr,
       mul_le_mul_of_nonneg_left hg (abs_nonneg (saddleTilt c.p x)),
       mul_le_mul_of_nonneg_left (wave_delta_norm hx hu hn) (abs_nonneg (saddleTilt c.p x))]

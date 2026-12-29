@@ -32,7 +32,7 @@ theorem SaddlePoint.second_amp (h : SaddlePoint c z x) (hr : h.range) (d : ArcSi
       100*((c.k:ℝ)+3)^2*(Density.root c.p z x+boundary c) := by
   have hx := h.center.1.1
   have hu := h.center.1.2
-  have hR := wave_root_pos c.hp hx hu h.weight
+  have hR := wave_root_pos (show 0 < c.p from c.hp) hx hu h.weight
   obtain ⟨hw,hv⟩ := wave_decay hu hn
   have hv' := Nat.cast_nonneg (α:=ℝ) c.k
   have hb : ‖A+(boundary c:ℂ)‖ ≤ Density.root c.p z x+boundary c := by
@@ -55,6 +55,6 @@ theorem SaddlePoint.second_amp (h : SaddlePoint c z x) (hr : h.range) (d : ArcSi
     · rw [norm_div,div_le_iff₀ hd']
       linarith only [hd,h.j_bound hr hn]
     rw [norm_div,div_le_iff₀ hd']
-    linarith only [hd,wave_steps_norm c.p hu hn,wave_words_le c.hp hx hu h.weight]
+    linarith only [hd,wave_steps_norm c.p hu hn,wave_words_le (show 0 < c.p from c.hp) hx hu h.weight]
 
 end Patterns.Weighted.AxisFlow

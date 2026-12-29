@@ -18,7 +18,7 @@ variable {p n s r a b i j m k : ℕ} {c : Center} {x y z t u v w q g l e L R M :
 open scoped Real
 
 def bellRem (X : ℂ) (u v : ℝ) :=
-  X-1-Complex.I*(u:ℂ)+(↑(v/2):ℂ)
+  X-1-Complex.I*(u:ℂ)+(↑(v/2:ℝ):ℂ)
 
 theorem bell_unit (t : ℝ) :
     ‖bellRem (phaseUnit t) t (t^2)‖ ≤ |t|^3/6 := by
@@ -41,10 +41,10 @@ theorem bell_scaled (ht : |u| ≤ v) :
 
 theorem bell_average (hx : 0 ≤ x) (hy : 0 ≤ y) (hs : x+y=1) (hz : x*u+y*v=0)
     (ha : ‖bellRem X u w‖ ≤ g*w) (hb : ‖bellRem Y v q‖ ≤ g*q) :
-    ‖(x:ℂ)*X+y*Y-1+↑((x*w+y*q)/2)‖ ≤ g*(x*w+y*q) := by
+    ‖(x:ℂ)*X+y*Y-1+↑((x*w+y*q)/2:ℝ)‖ ≤ g*(x*w+y*q) := by
   have hh := norm_add_le ((x:ℂ)*bellRem X u w) ((y:ℂ)*bellRem Y v q)
   have he : (x:ℂ)*bellRem X u w+(y:ℂ)*bellRem Y v q =
-      (x:ℂ)*X+y*Y-1+↑((x*w+y*q)/2) := by
+      (x:ℂ)*X+y*Y-1+↑((x*w+y*q)/2:ℝ) := by
     have hs' : (x:ℂ)+y=1 := by exact_mod_cast hs
     have hz' : (x:ℂ)*u+y*v=0 := by exact_mod_cast hz
     unfold bellRem

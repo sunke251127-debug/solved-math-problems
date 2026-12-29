@@ -25,7 +25,7 @@ theorem wave_root_pos (hp : 0 < p) (hx : 0 < x) (hu : x < 1) (hz : 0 < z) :
 
 theorem SaddlePoint.edge_eq (h : SaddlePoint c z x) :
     waveEdge c z x*(Density.root c.p z x+boundary c) = waveRate c.p x*boundary c := by
-  have ht := wave_root_pos c.hp h.center.1.1 h.center.1.2 h.weight
+  have ht := wave_root_pos (show 0 < c.p from c.hp) h.center.1.1 h.center.1.2 h.weight
   exact div_mul_cancel₀ _ (by positivity)
 
 theorem SaddlePoint.edge_cast (h : SaddlePoint c z x) :

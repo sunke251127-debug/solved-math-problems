@@ -41,7 +41,7 @@ theorem WaveBudget.norm_mark (h : WaveBudget S Z R) (r : ℕ) :
     R*‖waveU S Z (r+1)‖ ≤ ((r:ℝ)+1)*R^r := by
   apply le_of_mul_le_mul_left _ h.pos
   have ht := h.norm_U (r+1)
-  rw [Nat.cast_add,Nat.cast_one,pow_succ] at ht
+  rw [Nat.cast_add,Nat.cast_one,pow_succ R r] at ht
   linarith only [ht]
 
 end Patterns.Weighted.AxisFlow

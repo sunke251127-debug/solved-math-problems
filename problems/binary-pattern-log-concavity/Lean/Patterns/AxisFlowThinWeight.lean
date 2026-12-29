@@ -31,7 +31,7 @@ theorem SaddlePoint.thin_weight (h : SaddlePoint c z x) (hr : h.range)
     55/100 ≤ z/(c.p:ℝ)^2*Density.share c.p x z^2 := by
   obtain ⟨hx,hu⟩ := h.center.1
   have hp : 0 < (c.p:ℝ) := Nat.cast_pos.mpr c.hp
-  have hs := (Density.share_bounds c.hp hx hu h.weight).1
+  have hs := (Density.share_bounds (show 0 < c.p from c.hp) hx hu h.weight).1
   have ht : 99/100 ≤ 1-Density.share c.p x z^2 := by
     linarith only [pow_le_pow_left₀ hs.le he 2]
   have hw := mul_le_mul ht (h.thin_words hr he) (by positivity) (by linarith only [ht])
