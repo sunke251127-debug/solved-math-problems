@@ -80,6 +80,10 @@ At order 12, [five area trees](notes/50-十二阶的五类有向区域树.md) re
 
 The [four-arm family](notes/51-四臂星形的五十五个全等类.md) and the [eight-port middle family](notes/52-十二阶的全部对称形状.md) contain 55 and 114,144 classes, respectively. Together they give 228,067 classes when reflections are excluded. An [independent cut test](notes/53-截短图的识别与断点核查.md) compares the exact coordinates against both archives. Its [five numerical profiles](data/cuts12.json) are computational.
 
+[All five families](notes/56-十二阶最优形状的完整计数.md) give [792,236 classes up to isometry](formal/twelve/FullTwelve.lean), or 1,584,141 under translations and rotations. The counts include 32,110 [forks](notes/54-十二阶叉形的三接口分类.md) and 645,927 [paths with an ordinary centre](notes/55-十二阶两类路径与共同中心.md).
+
+At order 16, [leaf counts](notes/57-普通叶数恒等式与十六阶的十一种区域树.md) determine eleven rooted area trees. All eleven admit asymmetric realizations. Two also admit both a half-turn and a colour-exchanging reflection in separate examples. Lean verifies [all fifteen combinations](notes/58-十六阶区域树与格点对称群的十五种组合.md) from [the coordinates](data/sixteen.json) and [the classification theorem](formal/twelve/FifteenPairs.lean) rules out every other combination. The [gallery](data/sixteen.svg) gives one example per combination.
+
 A [single count determines the whole frequency table](formal/twelve/BottomLaw.lean) for joint optima of any fixed positive order. Count just the maximum independent sets with forcing number $k$. The [decoder](code/bottom_counts.py) recovers both the table and, for $k\ge7$, the path reading up to reversal. See [the proof and all extremal readings](notes/35-最低项重构与两个极值.md).
 
 The [sharp spacing theorem](formal/twelve/StepLaw.lean) classifies every closest pair of attainable counts and gives the exact tolerance for integer errors. At order 17 the minimum distance is 128. The [decoder with an error bound](code/bottom_steps.py) recovers one table with a guaranteed error at most 63. See [the formula and equality cases](notes/36-最低项最小间隔与取等对.md).

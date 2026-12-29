@@ -50,6 +50,10 @@ For $k\ge 3$, [a minimizer with a $120^\circ$ rotation exists](problems/hexagona
 
 At order 12, [five area trees](problems/hexagonal-forcing/notes/50-十二阶的五类有向区域树.md) reduce the symmetry problem to two families. Lean proves that [exactly 820 classes have a nonidentity symmetry](problems/hexagonal-forcing/formal/twelve/TwelveReport.lean). There are 489 half-turns, 73 colour-preserving reflections and 258 colour-exchanging reflections. The [four-arm atlas](problems/hexagonal-forcing/data/stars12.svg) shows all 55 stars.
 
+[All five families](problems/hexagonal-forcing/notes/56-十二阶最优形状的完整计数.md) give [792,236 classes up to isometry](problems/hexagonal-forcing/formal/twelve/FullTwelve.lean), or 1,584,141 under translations and rotations. The counts include 32,110 [forks](problems/hexagonal-forcing/notes/54-十二阶叉形的三接口分类.md) and 645,927 [paths with an ordinary centre](problems/hexagonal-forcing/notes/55-十二阶两类路径与共同中心.md).
+
+At order 16, [leaf counts](problems/hexagonal-forcing/notes/57-普通叶数恒等式与十六阶的十一种区域树.md) determine eleven rooted area trees. All eleven admit asymmetric realizations. Two also admit both a half-turn and a colour-exchanging reflection in separate examples. Lean verifies [all fifteen combinations](problems/hexagonal-forcing/notes/58-十六阶区域树与格点对称群的十五种组合.md) from [the coordinates](problems/hexagonal-forcing/data/sixteen.json) and [the classification theorem](problems/hexagonal-forcing/formal/twelve/FifteenPairs.lean) rules out every other combination. The [gallery](problems/hexagonal-forcing/data/sixteen.svg) gives one example per combination.
+
 For joint optimizers at fixed $k$, [one count suffices](problems/hexagonal-forcing/formal/twelve/BottomLaw.lean) to recover the entire forcing distribution. The [decoder](problems/hexagonal-forcing/code/bottom_counts.py) takes the number of maximum independent sets with forcing number $k$.
 
 [Exact spacing and equality cases](problems/hexagonal-forcing/notes/36-最低项最小间隔与取等对.md) give the [sharp recovery threshold](problems/hexagonal-forcing/formal/twelve/StepLaw.lean) for a noisy count. At order 17 an error of 63 is safe and an error of 64 can be ambiguous.

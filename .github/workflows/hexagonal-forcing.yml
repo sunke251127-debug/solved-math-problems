@@ -175,7 +175,7 @@ jobs:
     name: Full classification and axiom checks
     needs: [lean, pages]
     runs-on: ubuntu-24.04
-    timeout-minutes: 235
+    timeout-minutes: 350
     defaults:
       run:
         shell: bash
@@ -197,11 +197,11 @@ jobs:
           path: ${{ runner.temp }}/hex
           merge-multiple: false
 
-      - name: Verify membership and digests, compile and replay the last 55 modules
+      - name: Check the bundles and replay the remaining dependency graph
         run: |
           bin="$(lean --print-prefix)/bin"
           python3 -u twelve/verify.py join --bundles "$RUNNER_TEMP/hex" \
-            --mathlib .lake/packages/mathlib --lean "$bin/lean" --leanchecker "$bin/leanchecker"
+            --mathlib .lake/packages/mathlib --lean "$bin/lean" --leanchecker "$bin/leanchecker" --workers 3
 
   spectra:
     name: Verify forcing histograms independently
@@ -222,7 +222,7 @@ jobs:
           python3 -B -S -u code/frontier.py --wide "$RUNNER_TEMP/wide" --catalogue
 
   coordinates:
-    name: Regenerate order-nine and order-twelve certificates and check symmetry
+    name: Check catalogues, symmetry and order-sixteen examples
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     defaults:
@@ -266,9 +266,27 @@ jobs:
           python3 -S code/lean_racks12.py
           python3 -S code/lean_matrix12.py
           python3 -S code/lean_pages12.py
+          python3 -S code/lean_unit_rooms.py
+          python3 -S code/lean_fork_tables.py
+          python3 -S code/lean_fork_fees.py
+          python3 -S code/lean_fork_shelves.py
+          python3 -S code/lean_fork_catalogue.py
+          python3 -S code/lean_offset_bodies.py
+          python3 -S code/lean_offset_rooms.py
+          python3 -S code/lean_offset_centers.py
+          python3 -S code/lean_offset_shelves.py
+          python3 -S code/lean_offset_short.py
+          python3 -S code/lean_offset_catalogue.py
           g++ -std=c++17 -O3 -Wall -Wextra -pedantic code/pendant12.cpp -o "$RUNNER_TEMP/pendant12"
           python3 -S code/cuts12.py --exe "$RUNNER_TEMP/pendant12"
           python3 -S code/stars12.py
+
+      - name: Recover all eleven order-sixteen signatures from the coordinates
+        run: |
+          g++ -std=c++17 -O3 -Wall -Wextra -pedantic code/blocks.cpp -o "$RUNNER_TEMP/blocks"
+          python3 -S code/rows16.py --blocks "$RUNNER_TEMP/blocks"
+          python3 -S code/gallery16.py
+          python3 -S code/lean_sixteen.py
 
       - name: Compare the original coordinate archives and the independent moment tests
         run: |

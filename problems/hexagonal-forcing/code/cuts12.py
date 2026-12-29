@@ -1,4 +1,4 @@
-"""Independent order-12 census and byte-for-byte comparison with two Lean catalogues.
+"""Independent order-12 census and byte-for-byte comparison with all five Lean catalogues.
 
 Build pendant12.cpp with a C++17 compiler and pass the executable to --exe.
 Use --write only to replace data/cuts12.json. Indices into the two compressed
@@ -17,6 +17,11 @@ from lean_star12 import family, lib, shape, moments
 from lean_centre12 import info, options, swap, closed
 from lean_racks12 import plate
 from lean_long_frames import mask
+from lean_fork_tables import options as forks, grid
+from lean_fork_shelves import short, long
+from lean_offset_short import orders, panes
+from lean_offset_shelves import all_items
+from lean_wide_caps import info as ordinary
 from lattice_types import DATA, motions, classify
 
 OUT = DATA/'cuts12.json'
@@ -104,6 +109,51 @@ def enumeration():
     return stars, middle, chart, npos
 
 
+def insert(ledger, cells, kind):
+    assert len(set(cells)) == len(cells) == 101
+    code = key(cells)
+    assert code not in ledger
+    ledger[code] = kind
+
+
+def rigid(k):
+    """One archive at a time. Use direct adjacency here instead of bit masks."""
+    ledger = {}
+    offsets = []
+    fans = []
+    for j in (0, 1, 3):
+        C = ordinary(j)[0]
+        for u, t in orders(j):
+            L, R = panes(j,u), all_items(j,t,k)
+            exclude = [set(closed(y)) for y in R]
+            before = len(ledger)
+            for x in L:
+                p = C+x
+                for y, halo in zip(R,exclude):
+                    if halo.isdisjoint(x):
+                        insert(ledger, p+y, 'path6' if k == 6 else 'end8')
+            offsets.append([j,u,t,len(L),len(R),len(ledger)-before])
+        if k == 6:
+            assert C == grid(j)[0]
+            for t, u, v in forks(j):
+                X, Y, Z = long(j,t)[1], short(j,u)[1], short(j,v)[1]
+                ring = [set(closed(y)) for y in Y]
+                last = [set(closed(z)) for z in Z]
+                before = len(ledger)
+                for x in X:
+                    for y, around in zip(Y,ring):
+                        if around.isdisjoint(x):
+                            q = x+y
+                            for z, halo in zip(Z,last):
+                                if halo.isdisjoint(q):
+                                    insert(ledger, C+q+z, 'fork6')
+                fans.append([j,t,u,v,len(X),len(Y),len(Z),len(ledger)-before])
+    assert len(offsets) == 23 and sum(r[-1] for r in offsets) == (380491 if k == 6 else 265436)
+    if k == 6:
+        assert len(fans) == 24 and sum(r[-1] for r in fans) == 32110
+    return ledger, offsets, fans
+
+
 def stream(exe, f):
     # A temporary file avoids a stdout pipe deadlock for large archives.
     with tempfile.TemporaryFile() as rows:
@@ -134,7 +184,12 @@ def check(exe):
     archive = {}
     found = []
     sampled = 0
+    paths = {}
     for j, name in enumerate(FILES):
+        ledger, block, triples = rigid(6 if j == 0 else 8)
+        paths['path6' if j == 0 else 'end8'] = block
+        if j == 0:
+            fans = triples
         digest = hashlib.sha256()
         for i, data, row in stream(exe, DATA/'trees'/name):
             digest.update(data)
@@ -154,7 +209,9 @@ def check(exe):
             elif s == 'middle8':
                 assert middle.pop(data) == h
             else:
-                assert h == 0
+                assert h == 0 and ledger.pop(data) == s
+        assert not ledger
+        del ledger
         archive[name] = dict(count=i, raw_sha256=digest.hexdigest())
     assert not stars and not middle
     assert sum(sum(t) for t in tally.values()) == 792236
@@ -167,6 +224,10 @@ def check(exe):
                 stars=dict(columns=['row', 'arms', 'archive_index', 'type'], rows=sorted(found)),
                 middle=dict(placements=npos, columns=['tile', 'u', 'v', 'left', 'right',
                                                      'swap_pose', 'counts'], rows=chart),
+                fork6=dict(columns=['tile', 'long', 'short1', 'short2', 'long_size',
+                                    'short1_size', 'short2_size', 'count'], rows=fans),
+                paths=dict(columns=['tile', 'left', 'right', 'left_size', 'right_size', 'count'],
+                           **paths),
                 direct_deletion_samples=sampled)
 
 

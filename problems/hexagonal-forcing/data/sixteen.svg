@@ -1,0 +1,2470 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1620 2620" width="1620" height="2620" font-family="DejaVu Sans,Arial,sans-serif">
+<title>All eleven area trees at order 16</title>
+<desc>Fifteen examples with 136 cells each. The final rows show all three possible symmetry groups for trees 2 and 7. Arrows go from zero to one.</desc>
+<defs><polygon id="cell" points="0,8.083 7,4.041 7,-4.041 0,-8.083 -7,-4.041 -7,4.041" stroke="#102f44" stroke-width="0.75"/></defs>
+<rect width="1620" height="2620" fill="#f1f6f8"/>
+<text x="810" y="54" font-size="41" font-weight="700" fill="#102f44" text-anchor="middle">The eleven area trees at order 16</text>
+<text x="810" y="94" font-size="22" font-weight="400" fill="#486478" text-anchor="middle">136 hexagons per example     /     (root ports, root degree, leaves, direct leaves)</text>
+<rect x="398" y="119" width="30" height="21" rx="3" stroke="#102f44" fill="#ffb341"/>
+<text x="509" y="137" font-size="20" font-weight="600" fill="#102f44" text-anchor="middle">Root</text>
+<rect x="621" y="119" width="30" height="21" rx="3" stroke="#102f44" fill="#81b9ec"/>
+<text x="732" y="137" font-size="20" font-weight="600" fill="#102f44" text-anchor="middle">Hub</text>
+<rect x="844" y="119" width="30" height="21" rx="3" stroke="#102f44" fill="#83d9c1"/>
+<text x="955" y="137" font-size="20" font-weight="600" fill="#102f44" text-anchor="middle">Sink</text>
+<rect x="1067" y="119" width="30" height="21" rx="3" stroke="#102f44" fill="#e6ebf3"/>
+<text x="1178" y="137" font-size="20" font-weight="600" fill="#102f44" text-anchor="middle">Shared cells</text>
+<g id="row-1-C1">
+<title>Row 1 (4, 4, 4, 3), asymmetric, 136 hexagons</title>
+<rect x="30" y="170" width="510" height="458" rx="14" fill="#fff" stroke="#c3d6dd" stroke-width="1.5"/>
+<rect x="46" y="184" width="44" height="29" rx="5" fill="#102f44"/>
+<text x="68" y="205" font-size="18" font-weight="700" fill="white" text-anchor="middle">01</text>
+<text x="178" y="205" font-size="20" font-weight="700" fill="#102f44" text-anchor="middle">(4, 4, 4, 3)</text>
+<text x="446" y="205" font-size="19" font-weight="600" fill="#486478" text-anchor="middle">Asymmetric</text>
+<use xlink:href="#cell" x="316.5" y="474.995" fill="#83d9c1"/>
+<use xlink:href="#cell" x="302.5" y="474.995" fill="#83d9c1"/>
+<use xlink:href="#cell" x="274.5" y="474.995" fill="#83d9c1"/>
+<use xlink:href="#cell" x="162.5" y="474.995" fill="#83d9c1"/>
+<use xlink:href="#cell" x="148.5" y="474.995" fill="#83d9c1"/>
+<use xlink:href="#cell" x="337.5" y="462.87" fill="#83d9c1"/>
+<use xlink:href="#cell" x="309.5" y="462.87" fill="#83d9c1"/>
+<use xlink:href="#cell" x="281.5" y="462.87" fill="#83d9c1"/>
+<use xlink:href="#cell" x="267.5" y="462.87" fill="#83d9c1"/>
+<use xlink:href="#cell" x="183.5" y="462.87" fill="#83d9c1"/>
+<use xlink:href="#cell" x="155.5" y="462.87" fill="#83d9c1"/>
+<use xlink:href="#cell" x="344.5" y="450.746" fill="#83d9c1"/>
+<use xlink:href="#cell" x="330.5" y="450.746" fill="#83d9c1"/>
+<use xlink:href="#cell" x="302.5" y="450.746" fill="#83d9c1"/>
+<use xlink:href="#cell" x="288.5" y="450.746" fill="#83d9c1"/>
+<use xlink:href="#cell" x="190.5" y="450.746" fill="#83d9c1"/>
+<use xlink:href="#cell" x="176.5" y="450.746" fill="#83d9c1"/>
+<use xlink:href="#cell" x="162.5" y="450.746" fill="#83d9c1"/>
+<use xlink:href="#cell" x="134.5" y="450.746" fill="#83d9c1"/>
+<use xlink:href="#cell" x="323.5" y="438.622" fill="#83d9c1"/>
+<use xlink:href="#cell" x="309.5" y="438.622" fill="#83d9c1"/>
+<use xlink:href="#cell" x="281.5" y="438.622" fill="#83d9c1"/>
+<use xlink:href="#cell" x="267.5" y="438.622" fill="#83d9c1"/>
+<use xlink:href="#cell" x="155.5" y="438.622" fill="#83d9c1"/>
+<use xlink:href="#cell" x="141.5" y="438.622" fill="#83d9c1"/>
+<use xlink:href="#cell" x="127.5" y="438.622" fill="#83d9c1"/>
+<use xlink:href="#cell" x="428.5" y="426.497" fill="#83d9c1"/>
+<use xlink:href="#cell" x="414.5" y="426.497" fill="#83d9c1"/>
+<use xlink:href="#cell" x="344.5" y="426.497" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="330.5" y="426.497" fill="#83d9c1"/>
+<use xlink:href="#cell" x="302.5" y="426.497" fill="#83d9c1"/>
+<use xlink:href="#cell" x="274.5" y="426.497" fill="#83d9c1"/>
+<use xlink:href="#cell" x="176.5" y="426.497" fill="#83d9c1"/>
+<use xlink:href="#cell" x="162.5" y="426.497" fill="#83d9c1"/>
+<use xlink:href="#cell" x="148.5" y="426.497" fill="#83d9c1"/>
+<use xlink:href="#cell" x="449.5" y="414.373" fill="#83d9c1"/>
+<use xlink:href="#cell" x="421.5" y="414.373" fill="#83d9c1"/>
+<use xlink:href="#cell" x="393.5" y="414.373" fill="#83d9c1"/>
+<use xlink:href="#cell" x="337.5" y="414.373" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="309.5" y="414.373" fill="#83d9c1"/>
+<use xlink:href="#cell" x="295.5" y="414.373" fill="#83d9c1"/>
+<use xlink:href="#cell" x="169.5" y="414.373" fill="#83d9c1"/>
+<use xlink:href="#cell" x="141.5" y="414.373" fill="#83d9c1"/>
+<use xlink:href="#cell" x="127.5" y="414.373" fill="#83d9c1"/>
+<use xlink:href="#cell" x="113.5" y="414.373" fill="#83d9c1"/>
+<use xlink:href="#cell" x="456.5" y="402.249" fill="#83d9c1"/>
+<use xlink:href="#cell" x="442.5" y="402.249" fill="#83d9c1"/>
+<use xlink:href="#cell" x="428.5" y="402.249" fill="#83d9c1"/>
+<use xlink:href="#cell" x="400.5" y="402.249" fill="#83d9c1"/>
+<use xlink:href="#cell" x="386.5" y="402.249" fill="#83d9c1"/>
+<use xlink:href="#cell" x="358.5" y="402.249" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="344.5" y="402.249" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="274.5" y="402.249" fill="#83d9c1"/>
+<use xlink:href="#cell" x="260.5" y="402.249" fill="#83d9c1"/>
+<use xlink:href="#cell" x="232.5" y="402.249" fill="#83d9c1"/>
+<use xlink:href="#cell" x="148.5" y="402.249" fill="#83d9c1"/>
+<use xlink:href="#cell" x="120.5" y="402.249" fill="#83d9c1"/>
+<use xlink:href="#cell" x="421.5" y="390.124" fill="#83d9c1"/>
+<use xlink:href="#cell" x="407.5" y="390.124" fill="#83d9c1"/>
+<use xlink:href="#cell" x="351.5" y="390.124" fill="#ffb341"/>
+<use xlink:href="#cell" x="323.5" y="390.124" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="295.5" y="390.124" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="267.5" y="390.124" fill="#83d9c1"/>
+<use xlink:href="#cell" x="239.5" y="390.124" fill="#83d9c1"/>
+<use xlink:href="#cell" x="225.5" y="390.124" fill="#83d9c1"/>
+<use xlink:href="#cell" x="197.5" y="390.124" fill="#81b9ec"/>
+<use xlink:href="#cell" x="183.5" y="390.124" fill="#81b9ec"/>
+<use xlink:href="#cell" x="155.5" y="390.124" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="141.5" y="390.124" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="456.5" y="378" fill="#83d9c1"/>
+<use xlink:href="#cell" x="442.5" y="378" fill="#83d9c1"/>
+<use xlink:href="#cell" x="428.5" y="378" fill="#83d9c1"/>
+<use xlink:href="#cell" x="400.5" y="378" fill="#83d9c1"/>
+<use xlink:href="#cell" x="386.5" y="378" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="372.5" y="378" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="358.5" y="378" fill="#ffb341"/>
+<use xlink:href="#cell" x="344.5" y="378" fill="#ffb341"/>
+<use xlink:href="#cell" x="330.5" y="378" fill="#ffb341"/>
+<use xlink:href="#cell" x="316.5" y="378" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="302.5" y="378" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="288.5" y="378" fill="#83d9c1"/>
+<use xlink:href="#cell" x="260.5" y="378" fill="#83d9c1"/>
+<use xlink:href="#cell" x="246.5" y="378" fill="#83d9c1"/>
+<use xlink:href="#cell" x="190.5" y="378" fill="#81b9ec"/>
+<use xlink:href="#cell" x="162.5" y="378" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="449.5" y="365.876" fill="#83d9c1"/>
+<use xlink:href="#cell" x="421.5" y="365.876" fill="#83d9c1"/>
+<use xlink:href="#cell" x="393.5" y="365.876" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="365.5" y="365.876" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="337.5" y="365.876" fill="#ffb341"/>
+<use xlink:href="#cell" x="281.5" y="365.876" fill="#83d9c1"/>
+<use xlink:href="#cell" x="267.5" y="365.876" fill="#83d9c1"/>
+<use xlink:href="#cell" x="239.5" y="365.876" fill="#83d9c1"/>
+<use xlink:href="#cell" x="225.5" y="365.876" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="211.5" y="365.876" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="197.5" y="365.876" fill="#81b9ec"/>
+<use xlink:href="#cell" x="183.5" y="365.876" fill="#81b9ec"/>
+<use xlink:href="#cell" x="169.5" y="365.876" fill="#81b9ec"/>
+<use xlink:href="#cell" x="155.5" y="365.876" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="428.5" y="353.751" fill="#83d9c1"/>
+<use xlink:href="#cell" x="414.5" y="353.751" fill="#83d9c1"/>
+<use xlink:href="#cell" x="344.5" y="353.751" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="330.5" y="353.751" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="302.5" y="353.751" fill="#83d9c1"/>
+<use xlink:href="#cell" x="288.5" y="353.751" fill="#83d9c1"/>
+<use xlink:href="#cell" x="260.5" y="353.751" fill="#83d9c1"/>
+<use xlink:href="#cell" x="232.5" y="353.751" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="204.5" y="353.751" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="176.5" y="353.751" fill="#81b9ec"/>
+<use xlink:href="#cell" x="393.5" y="341.627" fill="#83d9c1"/>
+<use xlink:href="#cell" x="379.5" y="341.627" fill="#83d9c1"/>
+<use xlink:href="#cell" x="351.5" y="341.627" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="295.5" y="341.627" fill="#83d9c1"/>
+<use xlink:href="#cell" x="267.5" y="341.627" fill="#83d9c1"/>
+<use xlink:href="#cell" x="253.5" y="341.627" fill="#83d9c1"/>
+<use xlink:href="#cell" x="183.5" y="341.627" fill="#81b9ec"/>
+<use xlink:href="#cell" x="169.5" y="341.627" fill="#81b9ec"/>
+<use xlink:href="#cell" x="414.5" y="329.503" fill="#83d9c1"/>
+<use xlink:href="#cell" x="386.5" y="329.503" fill="#83d9c1"/>
+<use xlink:href="#cell" x="358.5" y="329.503" fill="#83d9c1"/>
+<use xlink:href="#cell" x="344.5" y="329.503" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="421.5" y="317.378" fill="#83d9c1"/>
+<use xlink:href="#cell" x="407.5" y="317.378" fill="#83d9c1"/>
+<use xlink:href="#cell" x="379.5" y="317.378" fill="#83d9c1"/>
+<use xlink:href="#cell" x="365.5" y="317.378" fill="#83d9c1"/>
+<use xlink:href="#cell" x="400.5" y="305.254" fill="#83d9c1"/>
+<use xlink:href="#cell" x="386.5" y="305.254" fill="#83d9c1"/>
+<use xlink:href="#cell" x="358.5" y="305.254" fill="#83d9c1"/>
+<use xlink:href="#cell" x="344.5" y="305.254" fill="#83d9c1"/>
+<use xlink:href="#cell" x="421.5" y="293.13" fill="#83d9c1"/>
+<use xlink:href="#cell" x="407.5" y="293.13" fill="#83d9c1"/>
+<use xlink:href="#cell" x="379.5" y="293.13" fill="#83d9c1"/>
+<use xlink:href="#cell" x="351.5" y="293.13" fill="#83d9c1"/>
+<use xlink:href="#cell" x="414.5" y="281.005" fill="#83d9c1"/>
+<use xlink:href="#cell" x="386.5" y="281.005" fill="#83d9c1"/>
+<use xlink:href="#cell" x="372.5" y="281.005" fill="#83d9c1"/>
+<line x1="238" y1="577" x2="203.25" y2="557.777" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="199.75,555.841 208.687,556.213 204.814,563.213" fill="#102f44"/>
+<line x1="238" y1="577" x2="203.25" y2="596.223" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="199.75,598.159 204.814,590.787 208.687,597.787" fill="#102f44"/>
+<line x1="238" y1="577" x2="272.75" y2="557.777" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="276.25,555.841 271.186,563.213 267.313,556.213" fill="#102f44"/>
+<line x1="238" y1="577" x2="272.75" y2="596.223" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="276.25,598.159 267.313,597.787 271.186,590.787" fill="#102f44"/>
+<line x1="332" y1="603" x2="299" y2="603" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="295,603 303,599 303,607" fill="#102f44"/>
+<line x1="332" y1="603" x2="365" y2="603" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="369,603 361,607 361,599" fill="#102f44"/>
+<circle cx="238" cy="577" r="9" fill="#ffb341" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="191" cy="551" r="8" fill="#83d9c1" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="191" cy="603" r="8" fill="#83d9c1" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="285" cy="551" r="8" fill="#83d9c1" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="285" cy="603" r="8" fill="#83d9c1" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="332" cy="603" r="8" fill="#81b9ec" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="379" cy="603" r="8" fill="#83d9c1" stroke="#102f44" stroke-width="1.25"/>
+</g>
+<g id="row-3-C1">
+<title>Row 3 (6, 2, 2, 1), asymmetric, 136 hexagons</title>
+<rect x="555" y="170" width="510" height="458" rx="14" fill="#fff" stroke="#c3d6dd" stroke-width="1.5"/>
+<rect x="571" y="184" width="44" height="29" rx="5" fill="#102f44"/>
+<text x="593" y="205" font-size="18" font-weight="700" fill="white" text-anchor="middle">03</text>
+<text x="703" y="205" font-size="20" font-weight="700" fill="#102f44" text-anchor="middle">(6, 2, 2, 1)</text>
+<text x="971" y="205" font-size="19" font-weight="600" fill="#486478" text-anchor="middle">Asymmetric</text>
+<use xlink:href="#cell" x="698" y="493.181" fill="#83d9c1"/>
+<use xlink:href="#cell" x="670" y="493.181" fill="#83d9c1"/>
+<use xlink:href="#cell" x="656" y="493.181" fill="#83d9c1"/>
+<use xlink:href="#cell" x="628" y="493.181" fill="#83d9c1"/>
+<use xlink:href="#cell" x="705" y="481.057" fill="#83d9c1"/>
+<use xlink:href="#cell" x="691" y="481.057" fill="#83d9c1"/>
+<use xlink:href="#cell" x="663" y="481.057" fill="#83d9c1"/>
+<use xlink:href="#cell" x="635" y="481.057" fill="#83d9c1"/>
+<use xlink:href="#cell" x="621" y="481.057" fill="#83d9c1"/>
+<use xlink:href="#cell" x="684" y="468.933" fill="#83d9c1"/>
+<use xlink:href="#cell" x="670" y="468.933" fill="#83d9c1"/>
+<use xlink:href="#cell" x="656" y="468.933" fill="#83d9c1"/>
+<use xlink:href="#cell" x="642" y="468.933" fill="#83d9c1"/>
+<use xlink:href="#cell" x="719" y="456.808" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="705" y="456.808" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="691" y="456.808" fill="#83d9c1"/>
+<use xlink:href="#cell" x="663" y="456.808" fill="#83d9c1"/>
+<use xlink:href="#cell" x="635" y="456.808" fill="#83d9c1"/>
+<use xlink:href="#cell" x="621" y="456.808" fill="#83d9c1"/>
+<use xlink:href="#cell" x="866" y="444.684" fill="#83d9c1"/>
+<use xlink:href="#cell" x="838" y="444.684" fill="#83d9c1"/>
+<use xlink:href="#cell" x="824" y="444.684" fill="#83d9c1"/>
+<use xlink:href="#cell" x="754" y="444.684" fill="#ffb341"/>
+<use xlink:href="#cell" x="740" y="444.684" fill="#ffb341"/>
+<use xlink:href="#cell" x="712" y="444.684" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="698" y="444.684" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="670" y="444.684" fill="#83d9c1"/>
+<use xlink:href="#cell" x="656" y="444.684" fill="#83d9c1"/>
+<use xlink:href="#cell" x="628" y="444.684" fill="#83d9c1"/>
+<use xlink:href="#cell" x="873" y="432.56" fill="#83d9c1"/>
+<use xlink:href="#cell" x="859" y="432.56" fill="#83d9c1"/>
+<use xlink:href="#cell" x="831" y="432.56" fill="#83d9c1"/>
+<use xlink:href="#cell" x="803" y="432.56" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="775" y="432.56" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="747" y="432.56" fill="#ffb341"/>
+<use xlink:href="#cell" x="705" y="432.56" fill="#ffb341"/>
+<use xlink:href="#cell" x="852" y="420.435" fill="#83d9c1"/>
+<use xlink:href="#cell" x="838" y="420.435" fill="#83d9c1"/>
+<use xlink:href="#cell" x="810" y="420.435" fill="#83d9c1"/>
+<use xlink:href="#cell" x="796" y="420.435" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="782" y="420.435" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="768" y="420.435" fill="#ffb341"/>
+<use xlink:href="#cell" x="754" y="420.435" fill="#ffb341"/>
+<use xlink:href="#cell" x="740" y="420.435" fill="#ffb341"/>
+<use xlink:href="#cell" x="726" y="420.435" fill="#ffb341"/>
+<use xlink:href="#cell" x="712" y="420.435" fill="#ffb341"/>
+<use xlink:href="#cell" x="698" y="420.435" fill="#ffb341"/>
+<use xlink:href="#cell" x="684" y="420.435" fill="#ffb341"/>
+<use xlink:href="#cell" x="873" y="408.311" fill="#83d9c1"/>
+<use xlink:href="#cell" x="859" y="408.311" fill="#83d9c1"/>
+<use xlink:href="#cell" x="831" y="408.311" fill="#83d9c1"/>
+<use xlink:href="#cell" x="817" y="408.311" fill="#83d9c1"/>
+<use xlink:href="#cell" x="761" y="408.311" fill="#ffb341"/>
+<use xlink:href="#cell" x="719" y="408.311" fill="#ffb341"/>
+<use xlink:href="#cell" x="691" y="408.311" fill="#ffb341"/>
+<use xlink:href="#cell" x="964" y="396.187" fill="#83d9c1"/>
+<use xlink:href="#cell" x="950" y="396.187" fill="#83d9c1"/>
+<use xlink:href="#cell" x="866" y="396.187" fill="#83d9c1"/>
+<use xlink:href="#cell" x="838" y="396.187" fill="#83d9c1"/>
+<use xlink:href="#cell" x="810" y="396.187" fill="#83d9c1"/>
+<use xlink:href="#cell" x="796" y="396.187" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="768" y="396.187" fill="#ffb341"/>
+<use xlink:href="#cell" x="754" y="396.187" fill="#ffb341"/>
+<use xlink:href="#cell" x="726" y="396.187" fill="#ffb341"/>
+<use xlink:href="#cell" x="712" y="396.187" fill="#ffb341"/>
+<use xlink:href="#cell" x="957" y="384.062" fill="#83d9c1"/>
+<use xlink:href="#cell" x="929" y="384.062" fill="#83d9c1"/>
+<use xlink:href="#cell" x="845" y="384.062" fill="#83d9c1"/>
+<use xlink:href="#cell" x="831" y="384.062" fill="#83d9c1"/>
+<use xlink:href="#cell" x="803" y="384.062" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="978" y="371.938" fill="#83d9c1"/>
+<use xlink:href="#cell" x="950" y="371.938" fill="#83d9c1"/>
+<use xlink:href="#cell" x="936" y="371.938" fill="#83d9c1"/>
+<use xlink:href="#cell" x="922" y="371.938" fill="#83d9c1"/>
+<use xlink:href="#cell" x="796" y="371.938" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="782" y="371.938" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="985" y="359.813" fill="#83d9c1"/>
+<use xlink:href="#cell" x="971" y="359.813" fill="#83d9c1"/>
+<use xlink:href="#cell" x="957" y="359.813" fill="#83d9c1"/>
+<use xlink:href="#cell" x="817" y="359.813" fill="#81b9ec"/>
+<use xlink:href="#cell" x="789" y="359.813" fill="#81b9ec"/>
+<use xlink:href="#cell" x="964" y="347.689" fill="#83d9c1"/>
+<use xlink:href="#cell" x="950" y="347.689" fill="#83d9c1"/>
+<use xlink:href="#cell" x="936" y="347.689" fill="#83d9c1"/>
+<use xlink:href="#cell" x="824" y="347.689" fill="#81b9ec"/>
+<use xlink:href="#cell" x="810" y="347.689" fill="#81b9ec"/>
+<use xlink:href="#cell" x="796" y="347.689" fill="#81b9ec"/>
+<use xlink:href="#cell" x="782" y="347.689" fill="#81b9ec"/>
+<use xlink:href="#cell" x="768" y="347.689" fill="#81b9ec"/>
+<use xlink:href="#cell" x="999" y="335.565" fill="#83d9c1"/>
+<use xlink:href="#cell" x="985" y="335.565" fill="#83d9c1"/>
+<use xlink:href="#cell" x="971" y="335.565" fill="#83d9c1"/>
+<use xlink:href="#cell" x="943" y="335.565" fill="#83d9c1"/>
+<use xlink:href="#cell" x="803" y="335.565" fill="#81b9ec"/>
+<use xlink:href="#cell" x="775" y="335.565" fill="#81b9ec"/>
+<use xlink:href="#cell" x="992" y="323.44" fill="#83d9c1"/>
+<use xlink:href="#cell" x="964" y="323.44" fill="#83d9c1"/>
+<use xlink:href="#cell" x="880" y="323.44" fill="#83d9c1"/>
+<use xlink:href="#cell" x="852" y="323.44" fill="#83d9c1"/>
+<use xlink:href="#cell" x="838" y="323.44" fill="#83d9c1"/>
+<use xlink:href="#cell" x="810" y="323.44" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="796" y="323.44" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="971" y="311.316" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="957" y="311.316" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="929" y="311.316" fill="#81b9ec"/>
+<use xlink:href="#cell" x="915" y="311.316" fill="#81b9ec"/>
+<use xlink:href="#cell" x="887" y="311.316" fill="#83d9c1"/>
+<use xlink:href="#cell" x="873" y="311.316" fill="#83d9c1"/>
+<use xlink:href="#cell" x="845" y="311.316" fill="#83d9c1"/>
+<use xlink:href="#cell" x="817" y="311.316" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="950" y="299.192" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="922" y="299.192" fill="#81b9ec"/>
+<use xlink:href="#cell" x="866" y="299.192" fill="#83d9c1"/>
+<use xlink:href="#cell" x="852" y="299.192" fill="#83d9c1"/>
+<use xlink:href="#cell" x="824" y="299.192" fill="#83d9c1"/>
+<use xlink:href="#cell" x="810" y="299.192" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="957" y="287.067" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="943" y="287.067" fill="#81b9ec"/>
+<use xlink:href="#cell" x="929" y="287.067" fill="#81b9ec"/>
+<use xlink:href="#cell" x="915" y="287.067" fill="#81b9ec"/>
+<use xlink:href="#cell" x="901" y="287.067" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="887" y="287.067" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="873" y="287.067" fill="#83d9c1"/>
+<use xlink:href="#cell" x="845" y="287.067" fill="#83d9c1"/>
+<use xlink:href="#cell" x="831" y="287.067" fill="#83d9c1"/>
+<use xlink:href="#cell" x="936" y="274.943" fill="#81b9ec"/>
+<use xlink:href="#cell" x="908" y="274.943" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="880" y="274.943" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="852" y="274.943" fill="#83d9c1"/>
+<use xlink:href="#cell" x="824" y="274.943" fill="#83d9c1"/>
+<use xlink:href="#cell" x="810" y="274.943" fill="#83d9c1"/>
+<use xlink:href="#cell" x="943" y="262.819" fill="#81b9ec"/>
+<use xlink:href="#cell" x="929" y="262.819" fill="#81b9ec"/>
+<use xlink:href="#cell" x="859" y="262.819" fill="#83d9c1"/>
+<use xlink:href="#cell" x="845" y="262.819" fill="#83d9c1"/>
+<use xlink:href="#cell" x="817" y="262.819" fill="#83d9c1"/>
+<line x1="716" y1="577" x2="683" y2="577" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="679,577 687,573 687,581" fill="#102f44"/>
+<line x1="716" y1="577" x2="749" y2="577" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="753,577 745,581 745,573" fill="#102f44"/>
+<line x1="810" y1="577" x2="777" y2="577" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="773,577 781,573 781,581" fill="#102f44"/>
+<line x1="810" y1="577" x2="843" y2="577" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="847,577 839,581 839,573" fill="#102f44"/>
+<line x1="904" y1="577" x2="871" y2="577" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="867,577 875,573 875,581" fill="#102f44"/>
+<line x1="904" y1="577" x2="937" y2="577" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="941,577 933,581 933,573" fill="#102f44"/>
+<circle cx="716" cy="577" r="9" fill="#ffb341" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="669" cy="577" r="8" fill="#83d9c1" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="763" cy="577" r="8" fill="#83d9c1" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="810" cy="577" r="8" fill="#81b9ec" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="857" cy="577" r="8" fill="#83d9c1" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="904" cy="577" r="8" fill="#81b9ec" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="951" cy="577" r="8" fill="#83d9c1" stroke="#102f44" stroke-width="1.25"/>
+</g>
+<g id="row-4-C1">
+<title>Row 4 (6, 2, 3, 1), asymmetric, 136 hexagons</title>
+<rect x="1080" y="170" width="510" height="458" rx="14" fill="#fff" stroke="#c3d6dd" stroke-width="1.5"/>
+<rect x="1096" y="184" width="44" height="29" rx="5" fill="#102f44"/>
+<text x="1118" y="205" font-size="18" font-weight="700" fill="white" text-anchor="middle">04</text>
+<text x="1228" y="205" font-size="20" font-weight="700" fill="#102f44" text-anchor="middle">(6, 2, 3, 1)</text>
+<text x="1496" y="205" font-size="19" font-weight="600" fill="#486478" text-anchor="middle">Asymmetric</text>
+<use xlink:href="#cell" x="1429.5" y="505.306" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1415.5" y="505.306" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1387.5" y="505.306" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1359.5" y="505.306" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1345.5" y="505.306" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1422.5" y="493.181" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1394.5" y="493.181" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1380.5" y="493.181" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1352.5" y="493.181" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1443.5" y="481.057" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1415.5" y="481.057" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1401.5" y="481.057" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1387.5" y="481.057" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1373.5" y="481.057" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1359.5" y="481.057" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1345.5" y="481.057" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1331.5" y="481.057" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1450.5" y="468.933" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1436.5" y="468.933" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1422.5" y="468.933" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1366.5" y="468.933" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1338.5" y="468.933" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1429.5" y="456.808" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1415.5" y="456.808" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1401.5" y="456.808" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1373.5" y="456.808" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1359.5" y="456.808" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1331.5" y="456.808" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1317.5" y="456.808" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1464.5" y="444.684" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1450.5" y="444.684" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1436.5" y="444.684" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1408.5" y="444.684" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1324.5" y="444.684" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1296.5" y="444.684" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1457.5" y="432.56" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1429.5" y="432.56" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1345.5" y="432.56" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1317.5" y="432.56" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1303.5" y="432.56" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1289.5" y="432.56" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1436.5" y="420.435" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1422.5" y="420.435" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1352.5" y="420.435" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1338.5" y="420.435" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1324.5" y="420.435" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1317.5" y="408.311" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1303.5" y="408.311" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1289.5" y="408.311" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1219.5" y="408.311" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1205.5" y="408.311" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1352.5" y="396.187" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1338.5" y="396.187" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1324.5" y="396.187" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1296.5" y="396.187" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1212.5" y="396.187" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1184.5" y="396.187" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1345.5" y="384.062" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1317.5" y="384.062" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1233.5" y="384.062" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1205.5" y="384.062" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1191.5" y="384.062" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1177.5" y="384.062" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1366.5" y="371.938" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1352.5" y="371.938" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1324.5" y="371.938" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1310.5" y="371.938" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1282.5" y="371.938" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1268.5" y="371.938" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1240.5" y="371.938" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1226.5" y="371.938" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1212.5" y="371.938" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1387.5" y="359.813" fill="#ffb341"/>
+<use xlink:href="#cell" x="1359.5" y="359.813" fill="#ffb341"/>
+<use xlink:href="#cell" x="1303.5" y="359.813" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1275.5" y="359.813" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1219.5" y="359.813" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1205.5" y="359.813" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1191.5" y="359.813" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1394.5" y="347.689" fill="#ffb341"/>
+<use xlink:href="#cell" x="1380.5" y="347.689" fill="#ffb341"/>
+<use xlink:href="#cell" x="1366.5" y="347.689" fill="#ffb341"/>
+<use xlink:href="#cell" x="1352.5" y="347.689" fill="#ffb341"/>
+<use xlink:href="#cell" x="1338.5" y="347.689" fill="#ffb341"/>
+<use xlink:href="#cell" x="1310.5" y="347.689" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1296.5" y="347.689" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1282.5" y="347.689" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1268.5" y="347.689" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1254.5" y="347.689" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1240.5" y="347.689" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1226.5" y="347.689" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1198.5" y="347.689" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1457.5" y="335.565" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1443.5" y="335.565" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1415.5" y="335.565" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1373.5" y="335.565" fill="#ffb341"/>
+<use xlink:href="#cell" x="1345.5" y="335.565" fill="#ffb341"/>
+<use xlink:href="#cell" x="1289.5" y="335.565" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1261.5" y="335.565" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1247.5" y="335.565" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1219.5" y="335.565" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1450.5" y="323.44" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1422.5" y="323.44" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1408.5" y="323.44" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1380.5" y="323.44" fill="#ffb341"/>
+<use xlink:href="#cell" x="1296.5" y="323.44" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1282.5" y="323.44" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1254.5" y="323.44" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1226.5" y="323.44" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1212.5" y="323.44" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1471.5" y="311.316" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1443.5" y="311.316" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1429.5" y="311.316" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1415.5" y="311.316" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1401.5" y="311.316" fill="#ffb341"/>
+<use xlink:href="#cell" x="1387.5" y="311.316" fill="#ffb341"/>
+<use xlink:href="#cell" x="1373.5" y="311.316" fill="#ffb341"/>
+<use xlink:href="#cell" x="1359.5" y="311.316" fill="#ffb341"/>
+<use xlink:href="#cell" x="1478.5" y="299.192" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1464.5" y="299.192" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1450.5" y="299.192" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1394.5" y="299.192" fill="#ffb341"/>
+<use xlink:href="#cell" x="1366.5" y="299.192" fill="#ffb341"/>
+<use xlink:href="#cell" x="1457.5" y="287.067" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1443.5" y="287.067" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1429.5" y="287.067" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1401.5" y="287.067" fill="#ffb341"/>
+<use xlink:href="#cell" x="1387.5" y="287.067" fill="#ffb341"/>
+<use xlink:href="#cell" x="1492.5" y="274.943" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1478.5" y="274.943" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1464.5" y="274.943" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1436.5" y="274.943" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1485.5" y="262.819" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1457.5" y="262.819" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1464.5" y="250.694" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1450.5" y="250.694" fill="#83d9c1"/>
+<line x1="1288" y1="577" x2="1255" y2="577" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="1251,577 1259,573 1259,581" fill="#102f44"/>
+<line x1="1288" y1="577" x2="1321" y2="577" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="1325,577 1317,581 1317,573" fill="#102f44"/>
+<line x1="1382" y1="551" x2="1347.25" y2="570.223" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="1343.75,572.159 1348.814,564.787 1352.687,571.787" fill="#102f44"/>
+<line x1="1382" y1="551" x2="1415" y2="551" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="1419,551 1411,555 1411,547" fill="#102f44"/>
+<line x1="1382" y1="603" x2="1347.25" y2="583.777" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="1343.75,581.841 1352.687,582.213 1348.814,589.213" fill="#102f44"/>
+<line x1="1382" y1="603" x2="1415" y2="603" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="1419,603 1411,607 1411,599" fill="#102f44"/>
+<circle cx="1288" cy="577" r="9" fill="#ffb341" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="1241" cy="577" r="8" fill="#83d9c1" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="1335" cy="577" r="8" fill="#83d9c1" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="1382" cy="551" r="8" fill="#81b9ec" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="1429" cy="551" r="8" fill="#83d9c1" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="1382" cy="603" r="8" fill="#81b9ec" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="1429" cy="603" r="8" fill="#83d9c1" stroke="#102f44" stroke-width="1.25"/>
+</g>
+<g id="row-5-C1">
+<title>Row 5 (6, 3, 3, 1), asymmetric, 136 hexagons</title>
+<rect x="30" y="644" width="510" height="458" rx="14" fill="#fff" stroke="#c3d6dd" stroke-width="1.5"/>
+<rect x="46" y="658" width="44" height="29" rx="5" fill="#102f44"/>
+<text x="68" y="679" font-size="18" font-weight="700" fill="white" text-anchor="middle">05</text>
+<text x="178" y="679" font-size="20" font-weight="700" fill="#102f44" text-anchor="middle">(6, 3, 3, 1)</text>
+<text x="446" y="679" font-size="19" font-weight="600" fill="#486478" text-anchor="middle">Asymmetric</text>
+<use xlink:href="#cell" x="138" y="948.995" fill="#83d9c1"/>
+<use xlink:href="#cell" x="124" y="948.995" fill="#83d9c1"/>
+<use xlink:href="#cell" x="131" y="936.87" fill="#83d9c1"/>
+<use xlink:href="#cell" x="103" y="936.87" fill="#83d9c1"/>
+<use xlink:href="#cell" x="278" y="924.746" fill="#ffb341"/>
+<use xlink:href="#cell" x="264" y="924.746" fill="#ffb341"/>
+<use xlink:href="#cell" x="152" y="924.746" fill="#83d9c1"/>
+<use xlink:href="#cell" x="124" y="924.746" fill="#83d9c1"/>
+<use xlink:href="#cell" x="110" y="924.746" fill="#83d9c1"/>
+<use xlink:href="#cell" x="96" y="924.746" fill="#83d9c1"/>
+<use xlink:href="#cell" x="439" y="912.622" fill="#83d9c1"/>
+<use xlink:href="#cell" x="425" y="912.622" fill="#83d9c1"/>
+<use xlink:href="#cell" x="299" y="912.622" fill="#ffb341"/>
+<use xlink:href="#cell" x="271" y="912.622" fill="#ffb341"/>
+<use xlink:href="#cell" x="201" y="912.622" fill="#81b9ec"/>
+<use xlink:href="#cell" x="187" y="912.622" fill="#81b9ec"/>
+<use xlink:href="#cell" x="159" y="912.622" fill="#83d9c1"/>
+<use xlink:href="#cell" x="145" y="912.622" fill="#83d9c1"/>
+<use xlink:href="#cell" x="131" y="912.622" fill="#83d9c1"/>
+<use xlink:href="#cell" x="432" y="900.497" fill="#83d9c1"/>
+<use xlink:href="#cell" x="404" y="900.497" fill="#83d9c1"/>
+<use xlink:href="#cell" x="306" y="900.497" fill="#ffb341"/>
+<use xlink:href="#cell" x="292" y="900.497" fill="#ffb341"/>
+<use xlink:href="#cell" x="278" y="900.497" fill="#ffb341"/>
+<use xlink:href="#cell" x="250" y="900.497" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="222" y="900.497" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="194" y="900.497" fill="#81b9ec"/>
+<use xlink:href="#cell" x="138" y="900.497" fill="#83d9c1"/>
+<use xlink:href="#cell" x="124" y="900.497" fill="#83d9c1"/>
+<use xlink:href="#cell" x="110" y="900.497" fill="#83d9c1"/>
+<use xlink:href="#cell" x="453" y="888.373" fill="#83d9c1"/>
+<use xlink:href="#cell" x="425" y="888.373" fill="#83d9c1"/>
+<use xlink:href="#cell" x="411" y="888.373" fill="#83d9c1"/>
+<use xlink:href="#cell" x="397" y="888.373" fill="#83d9c1"/>
+<use xlink:href="#cell" x="271" y="888.373" fill="#ffb341"/>
+<use xlink:href="#cell" x="257" y="888.373" fill="#ffb341"/>
+<use xlink:href="#cell" x="243" y="888.373" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="229" y="888.373" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="215" y="888.373" fill="#81b9ec"/>
+<use xlink:href="#cell" x="201" y="888.373" fill="#81b9ec"/>
+<use xlink:href="#cell" x="187" y="888.373" fill="#81b9ec"/>
+<use xlink:href="#cell" x="173" y="888.373" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="159" y="888.373" fill="#83d9c1"/>
+<use xlink:href="#cell" x="145" y="888.373" fill="#83d9c1"/>
+<use xlink:href="#cell" x="117" y="888.373" fill="#83d9c1"/>
+<use xlink:href="#cell" x="460" y="876.249" fill="#83d9c1"/>
+<use xlink:href="#cell" x="446" y="876.249" fill="#83d9c1"/>
+<use xlink:href="#cell" x="432" y="876.249" fill="#83d9c1"/>
+<use xlink:href="#cell" x="306" y="876.249" fill="#ffb341"/>
+<use xlink:href="#cell" x="292" y="876.249" fill="#ffb341"/>
+<use xlink:href="#cell" x="278" y="876.249" fill="#ffb341"/>
+<use xlink:href="#cell" x="208" y="876.249" fill="#81b9ec"/>
+<use xlink:href="#cell" x="180" y="876.249" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="166" y="876.249" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="138" y="876.249" fill="#83d9c1"/>
+<use xlink:href="#cell" x="439" y="864.124" fill="#83d9c1"/>
+<use xlink:href="#cell" x="425" y="864.124" fill="#83d9c1"/>
+<use xlink:href="#cell" x="411" y="864.124" fill="#83d9c1"/>
+<use xlink:href="#cell" x="299" y="864.124" fill="#ffb341"/>
+<use xlink:href="#cell" x="271" y="864.124" fill="#ffb341"/>
+<use xlink:href="#cell" x="257" y="864.124" fill="#ffb341"/>
+<use xlink:href="#cell" x="243" y="864.124" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="215" y="864.124" fill="#81b9ec"/>
+<use xlink:href="#cell" x="201" y="864.124" fill="#81b9ec"/>
+<use xlink:href="#cell" x="173" y="864.124" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="145" y="864.124" fill="#83d9c1"/>
+<use xlink:href="#cell" x="131" y="864.124" fill="#83d9c1"/>
+<use xlink:href="#cell" x="474" y="852" fill="#83d9c1"/>
+<use xlink:href="#cell" x="460" y="852" fill="#83d9c1"/>
+<use xlink:href="#cell" x="446" y="852" fill="#83d9c1"/>
+<use xlink:href="#cell" x="418" y="852" fill="#83d9c1"/>
+<use xlink:href="#cell" x="278" y="852" fill="#ffb341"/>
+<use xlink:href="#cell" x="250" y="852" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="467" y="839.876" fill="#83d9c1"/>
+<use xlink:href="#cell" x="439" y="839.876" fill="#83d9c1"/>
+<use xlink:href="#cell" x="355" y="839.876" fill="#83d9c1"/>
+<use xlink:href="#cell" x="327" y="839.876" fill="#83d9c1"/>
+<use xlink:href="#cell" x="313" y="839.876" fill="#83d9c1"/>
+<use xlink:href="#cell" x="285" y="839.876" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="271" y="839.876" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="243" y="839.876" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="229" y="839.876" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="446" y="827.751" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="432" y="827.751" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="404" y="827.751" fill="#81b9ec"/>
+<use xlink:href="#cell" x="390" y="827.751" fill="#81b9ec"/>
+<use xlink:href="#cell" x="362" y="827.751" fill="#83d9c1"/>
+<use xlink:href="#cell" x="348" y="827.751" fill="#83d9c1"/>
+<use xlink:href="#cell" x="320" y="827.751" fill="#83d9c1"/>
+<use xlink:href="#cell" x="292" y="827.751" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="236" y="827.751" fill="#83d9c1"/>
+<use xlink:href="#cell" x="208" y="827.751" fill="#83d9c1"/>
+<use xlink:href="#cell" x="425" y="815.627" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="397" y="815.627" fill="#81b9ec"/>
+<use xlink:href="#cell" x="341" y="815.627" fill="#83d9c1"/>
+<use xlink:href="#cell" x="327" y="815.627" fill="#83d9c1"/>
+<use xlink:href="#cell" x="299" y="815.627" fill="#83d9c1"/>
+<use xlink:href="#cell" x="285" y="815.627" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="257" y="815.627" fill="#83d9c1"/>
+<use xlink:href="#cell" x="229" y="815.627" fill="#83d9c1"/>
+<use xlink:href="#cell" x="215" y="815.627" fill="#83d9c1"/>
+<use xlink:href="#cell" x="201" y="815.627" fill="#83d9c1"/>
+<use xlink:href="#cell" x="432" y="803.503" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="418" y="803.503" fill="#81b9ec"/>
+<use xlink:href="#cell" x="404" y="803.503" fill="#81b9ec"/>
+<use xlink:href="#cell" x="390" y="803.503" fill="#81b9ec"/>
+<use xlink:href="#cell" x="376" y="803.503" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="362" y="803.503" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="348" y="803.503" fill="#83d9c1"/>
+<use xlink:href="#cell" x="320" y="803.503" fill="#83d9c1"/>
+<use xlink:href="#cell" x="306" y="803.503" fill="#83d9c1"/>
+<use xlink:href="#cell" x="264" y="803.503" fill="#83d9c1"/>
+<use xlink:href="#cell" x="250" y="803.503" fill="#83d9c1"/>
+<use xlink:href="#cell" x="236" y="803.503" fill="#83d9c1"/>
+<use xlink:href="#cell" x="411" y="791.378" fill="#81b9ec"/>
+<use xlink:href="#cell" x="383" y="791.378" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="355" y="791.378" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="327" y="791.378" fill="#83d9c1"/>
+<use xlink:href="#cell" x="299" y="791.378" fill="#83d9c1"/>
+<use xlink:href="#cell" x="285" y="791.378" fill="#83d9c1"/>
+<use xlink:href="#cell" x="229" y="791.378" fill="#83d9c1"/>
+<use xlink:href="#cell" x="215" y="791.378" fill="#83d9c1"/>
+<use xlink:href="#cell" x="201" y="791.378" fill="#83d9c1"/>
+<use xlink:href="#cell" x="418" y="779.254" fill="#81b9ec"/>
+<use xlink:href="#cell" x="404" y="779.254" fill="#81b9ec"/>
+<use xlink:href="#cell" x="334" y="779.254" fill="#83d9c1"/>
+<use xlink:href="#cell" x="320" y="779.254" fill="#83d9c1"/>
+<use xlink:href="#cell" x="292" y="779.254" fill="#83d9c1"/>
+<use xlink:href="#cell" x="264" y="779.254" fill="#83d9c1"/>
+<use xlink:href="#cell" x="250" y="779.254" fill="#83d9c1"/>
+<use xlink:href="#cell" x="236" y="779.254" fill="#83d9c1"/>
+<use xlink:href="#cell" x="208" y="779.254" fill="#83d9c1"/>
+<use xlink:href="#cell" x="257" y="767.13" fill="#83d9c1"/>
+<use xlink:href="#cell" x="229" y="767.13" fill="#83d9c1"/>
+<use xlink:href="#cell" x="236" y="755.005" fill="#83d9c1"/>
+<use xlink:href="#cell" x="222" y="755.005" fill="#83d9c1"/>
+<line x1="308.5" y1="1051" x2="273.75" y2="1031.777" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="270.25,1029.841 279.187,1030.213 275.314,1037.213" fill="#102f44"/>
+<line x1="308.5" y1="1051" x2="273.75" y2="1070.223" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="270.25,1072.159 275.314,1064.787 279.187,1071.787" fill="#102f44"/>
+<line x1="214.5" y1="1077" x2="181.5" y2="1077" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="177.5,1077 185.5,1073 185.5,1081" fill="#102f44"/>
+<line x1="214.5" y1="1077" x2="247.5" y2="1077" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="251.5,1077 243.5,1081 243.5,1073" fill="#102f44"/>
+<line x1="355.5" y1="1051" x2="322.5" y2="1051" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="318.5,1051 326.5,1047 326.5,1055" fill="#102f44"/>
+<line x1="355.5" y1="1051" x2="388.5" y2="1051" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="392.5,1051 384.5,1055 384.5,1047" fill="#102f44"/>
+<circle cx="308.5" cy="1051" r="9" fill="#ffb341" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="261.5" cy="1025" r="8" fill="#83d9c1" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="261.5" cy="1077" r="8" fill="#83d9c1" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="214.5" cy="1077" r="8" fill="#81b9ec" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="167.5" cy="1077" r="8" fill="#83d9c1" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="355.5" cy="1051" r="8" fill="#81b9ec" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="402.5" cy="1051" r="8" fill="#83d9c1" stroke="#102f44" stroke-width="1.25"/>
+</g>
+<g id="row-6-C1">
+<title>Row 6 (6, 3, 3, 2), asymmetric, 136 hexagons</title>
+<rect x="555" y="644" width="510" height="458" rx="14" fill="#fff" stroke="#c3d6dd" stroke-width="1.5"/>
+<rect x="571" y="658" width="44" height="29" rx="5" fill="#102f44"/>
+<text x="593" y="679" font-size="18" font-weight="700" fill="white" text-anchor="middle">06</text>
+<text x="703" y="679" font-size="20" font-weight="700" fill="#102f44" text-anchor="middle">(6, 3, 3, 2)</text>
+<text x="971" y="679" font-size="19" font-weight="600" fill="#486478" text-anchor="middle">Asymmetric</text>
+<use xlink:href="#cell" x="925.5" y="936.87" fill="#83d9c1"/>
+<use xlink:href="#cell" x="897.5" y="936.87" fill="#83d9c1"/>
+<use xlink:href="#cell" x="883.5" y="936.87" fill="#83d9c1"/>
+<use xlink:href="#cell" x="855.5" y="936.87" fill="#83d9c1"/>
+<use xlink:href="#cell" x="799.5" y="936.87" fill="#83d9c1"/>
+<use xlink:href="#cell" x="785.5" y="936.87" fill="#83d9c1"/>
+<use xlink:href="#cell" x="932.5" y="924.746" fill="#83d9c1"/>
+<use xlink:href="#cell" x="918.5" y="924.746" fill="#83d9c1"/>
+<use xlink:href="#cell" x="890.5" y="924.746" fill="#83d9c1"/>
+<use xlink:href="#cell" x="862.5" y="924.746" fill="#83d9c1"/>
+<use xlink:href="#cell" x="848.5" y="924.746" fill="#83d9c1"/>
+<use xlink:href="#cell" x="792.5" y="924.746" fill="#83d9c1"/>
+<use xlink:href="#cell" x="764.5" y="924.746" fill="#83d9c1"/>
+<use xlink:href="#cell" x="911.5" y="912.622" fill="#83d9c1"/>
+<use xlink:href="#cell" x="897.5" y="912.622" fill="#83d9c1"/>
+<use xlink:href="#cell" x="883.5" y="912.622" fill="#83d9c1"/>
+<use xlink:href="#cell" x="869.5" y="912.622" fill="#83d9c1"/>
+<use xlink:href="#cell" x="813.5" y="912.622" fill="#83d9c1"/>
+<use xlink:href="#cell" x="785.5" y="912.622" fill="#83d9c1"/>
+<use xlink:href="#cell" x="771.5" y="912.622" fill="#83d9c1"/>
+<use xlink:href="#cell" x="757.5" y="912.622" fill="#83d9c1"/>
+<use xlink:href="#cell" x="729.5" y="912.622" fill="#83d9c1"/>
+<use xlink:href="#cell" x="701.5" y="912.622" fill="#83d9c1"/>
+<use xlink:href="#cell" x="687.5" y="912.622" fill="#83d9c1"/>
+<use xlink:href="#cell" x="659.5" y="912.622" fill="#83d9c1"/>
+<use xlink:href="#cell" x="946.5" y="900.497" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="932.5" y="900.497" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="918.5" y="900.497" fill="#83d9c1"/>
+<use xlink:href="#cell" x="890.5" y="900.497" fill="#83d9c1"/>
+<use xlink:href="#cell" x="862.5" y="900.497" fill="#83d9c1"/>
+<use xlink:href="#cell" x="848.5" y="900.497" fill="#83d9c1"/>
+<use xlink:href="#cell" x="820.5" y="900.497" fill="#83d9c1"/>
+<use xlink:href="#cell" x="806.5" y="900.497" fill="#83d9c1"/>
+<use xlink:href="#cell" x="792.5" y="900.497" fill="#83d9c1"/>
+<use xlink:href="#cell" x="736.5" y="900.497" fill="#83d9c1"/>
+<use xlink:href="#cell" x="722.5" y="900.497" fill="#83d9c1"/>
+<use xlink:href="#cell" x="694.5" y="900.497" fill="#83d9c1"/>
+<use xlink:href="#cell" x="666.5" y="900.497" fill="#83d9c1"/>
+<use xlink:href="#cell" x="652.5" y="900.497" fill="#83d9c1"/>
+<use xlink:href="#cell" x="939.5" y="888.373" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="925.5" y="888.373" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="897.5" y="888.373" fill="#83d9c1"/>
+<use xlink:href="#cell" x="883.5" y="888.373" fill="#83d9c1"/>
+<use xlink:href="#cell" x="855.5" y="888.373" fill="#83d9c1"/>
+<use xlink:href="#cell" x="785.5" y="888.373" fill="#83d9c1"/>
+<use xlink:href="#cell" x="771.5" y="888.373" fill="#83d9c1"/>
+<use xlink:href="#cell" x="757.5" y="888.373" fill="#83d9c1"/>
+<use xlink:href="#cell" x="715.5" y="888.373" fill="#83d9c1"/>
+<use xlink:href="#cell" x="701.5" y="888.373" fill="#83d9c1"/>
+<use xlink:href="#cell" x="687.5" y="888.373" fill="#83d9c1"/>
+<use xlink:href="#cell" x="673.5" y="888.373" fill="#83d9c1"/>
+<use xlink:href="#cell" x="960.5" y="876.249" fill="#81b9ec"/>
+<use xlink:href="#cell" x="932.5" y="876.249" fill="#81b9ec"/>
+<use xlink:href="#cell" x="820.5" y="876.249" fill="#83d9c1"/>
+<use xlink:href="#cell" x="806.5" y="876.249" fill="#83d9c1"/>
+<use xlink:href="#cell" x="792.5" y="876.249" fill="#83d9c1"/>
+<use xlink:href="#cell" x="764.5" y="876.249" fill="#83d9c1"/>
+<use xlink:href="#cell" x="736.5" y="876.249" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="722.5" y="876.249" fill="#83d9c1"/>
+<use xlink:href="#cell" x="694.5" y="876.249" fill="#83d9c1"/>
+<use xlink:href="#cell" x="666.5" y="876.249" fill="#83d9c1"/>
+<use xlink:href="#cell" x="652.5" y="876.249" fill="#83d9c1"/>
+<use xlink:href="#cell" x="967.5" y="864.124" fill="#81b9ec"/>
+<use xlink:href="#cell" x="953.5" y="864.124" fill="#81b9ec"/>
+<use xlink:href="#cell" x="939.5" y="864.124" fill="#81b9ec"/>
+<use xlink:href="#cell" x="925.5" y="864.124" fill="#81b9ec"/>
+<use xlink:href="#cell" x="911.5" y="864.124" fill="#81b9ec"/>
+<use xlink:href="#cell" x="813.5" y="864.124" fill="#83d9c1"/>
+<use xlink:href="#cell" x="785.5" y="864.124" fill="#83d9c1"/>
+<use xlink:href="#cell" x="729.5" y="864.124" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="701.5" y="864.124" fill="#83d9c1"/>
+<use xlink:href="#cell" x="687.5" y="864.124" fill="#83d9c1"/>
+<use xlink:href="#cell" x="659.5" y="864.124" fill="#83d9c1"/>
+<use xlink:href="#cell" x="946.5" y="852" fill="#81b9ec"/>
+<use xlink:href="#cell" x="918.5" y="852" fill="#81b9ec"/>
+<use xlink:href="#cell" x="792.5" y="852" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="778.5" y="852" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="750.5" y="852" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="736.5" y="852" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="953.5" y="839.876" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="939.5" y="839.876" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="771.5" y="839.876" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="743.5" y="839.876" fill="#ffb341"/>
+<use xlink:href="#cell" x="715.5" y="839.876" fill="#ffb341"/>
+<use xlink:href="#cell" x="932.5" y="827.751" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="904.5" y="827.751" fill="#83d9c1"/>
+<use xlink:href="#cell" x="890.5" y="827.751" fill="#83d9c1"/>
+<use xlink:href="#cell" x="820.5" y="827.751" fill="#81b9ec"/>
+<use xlink:href="#cell" x="806.5" y="827.751" fill="#81b9ec"/>
+<use xlink:href="#cell" x="778.5" y="827.751" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="764.5" y="827.751" fill="#ffb341"/>
+<use xlink:href="#cell" x="736.5" y="827.751" fill="#ffb341"/>
+<use xlink:href="#cell" x="722.5" y="827.751" fill="#ffb341"/>
+<use xlink:href="#cell" x="708.5" y="827.751" fill="#ffb341"/>
+<use xlink:href="#cell" x="939.5" y="815.627" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="925.5" y="815.627" fill="#83d9c1"/>
+<use xlink:href="#cell" x="897.5" y="815.627" fill="#83d9c1"/>
+<use xlink:href="#cell" x="869.5" y="815.627" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="841.5" y="815.627" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="813.5" y="815.627" fill="#81b9ec"/>
+<use xlink:href="#cell" x="757.5" y="815.627" fill="#ffb341"/>
+<use xlink:href="#cell" x="743.5" y="815.627" fill="#ffb341"/>
+<use xlink:href="#cell" x="918.5" y="803.503" fill="#83d9c1"/>
+<use xlink:href="#cell" x="904.5" y="803.503" fill="#83d9c1"/>
+<use xlink:href="#cell" x="876.5" y="803.503" fill="#83d9c1"/>
+<use xlink:href="#cell" x="862.5" y="803.503" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="848.5" y="803.503" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="834.5" y="803.503" fill="#81b9ec"/>
+<use xlink:href="#cell" x="820.5" y="803.503" fill="#81b9ec"/>
+<use xlink:href="#cell" x="806.5" y="803.503" fill="#81b9ec"/>
+<use xlink:href="#cell" x="792.5" y="803.503" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="778.5" y="803.503" fill="#ffb341"/>
+<use xlink:href="#cell" x="764.5" y="803.503" fill="#ffb341"/>
+<use xlink:href="#cell" x="736.5" y="803.503" fill="#ffb341"/>
+<use xlink:href="#cell" x="722.5" y="803.503" fill="#ffb341"/>
+<use xlink:href="#cell" x="939.5" y="791.378" fill="#83d9c1"/>
+<use xlink:href="#cell" x="925.5" y="791.378" fill="#83d9c1"/>
+<use xlink:href="#cell" x="897.5" y="791.378" fill="#83d9c1"/>
+<use xlink:href="#cell" x="883.5" y="791.378" fill="#83d9c1"/>
+<use xlink:href="#cell" x="827.5" y="791.378" fill="#81b9ec"/>
+<use xlink:href="#cell" x="799.5" y="791.378" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="785.5" y="791.378" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="757.5" y="791.378" fill="#ffb341"/>
+<use xlink:href="#cell" x="729.5" y="791.378" fill="#ffb341"/>
+<use xlink:href="#cell" x="932.5" y="779.254" fill="#83d9c1"/>
+<use xlink:href="#cell" x="904.5" y="779.254" fill="#83d9c1"/>
+<use xlink:href="#cell" x="876.5" y="779.254" fill="#83d9c1"/>
+<use xlink:href="#cell" x="862.5" y="779.254" fill="#83d9c1"/>
+<use xlink:href="#cell" x="834.5" y="779.254" fill="#81b9ec"/>
+<use xlink:href="#cell" x="820.5" y="779.254" fill="#81b9ec"/>
+<use xlink:href="#cell" x="792.5" y="779.254" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="764.5" y="779.254" fill="#ffb341"/>
+<use xlink:href="#cell" x="750.5" y="779.254" fill="#ffb341"/>
+<use xlink:href="#cell" x="911.5" y="767.13" fill="#83d9c1"/>
+<use xlink:href="#cell" x="897.5" y="767.13" fill="#83d9c1"/>
+<use xlink:href="#cell" x="869.5" y="767.13" fill="#83d9c1"/>
+<line x1="739.5" y1="1051" x2="704.75" y2="1031.777" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="701.25,1029.841 710.187,1030.213 706.314,1037.213" fill="#102f44"/>
+<line x1="739.5" y1="1051" x2="704.75" y2="1070.223" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="701.25,1072.159 706.314,1064.787 710.187,1071.787" fill="#102f44"/>
+<line x1="786.5" y1="1051" x2="753.5" y2="1051" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="749.5,1051 757.5,1047 757.5,1055" fill="#102f44"/>
+<line x1="786.5" y1="1051" x2="819.5" y2="1051" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="823.5,1051 815.5,1055 815.5,1047" fill="#102f44"/>
+<line x1="880.5" y1="1051" x2="847.5" y2="1051" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="843.5,1051 851.5,1047 851.5,1055" fill="#102f44"/>
+<line x1="880.5" y1="1051" x2="913.5" y2="1051" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="917.5,1051 909.5,1055 909.5,1047" fill="#102f44"/>
+<circle cx="739.5" cy="1051" r="9" fill="#ffb341" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="692.5" cy="1025" r="8" fill="#83d9c1" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="692.5" cy="1077" r="8" fill="#83d9c1" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="786.5" cy="1051" r="8" fill="#81b9ec" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="833.5" cy="1051" r="8" fill="#83d9c1" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="880.5" cy="1051" r="8" fill="#81b9ec" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="927.5" cy="1051" r="8" fill="#83d9c1" stroke="#102f44" stroke-width="1.25"/>
+</g>
+<g id="row-8-C1">
+<title>Row 8 (8, 1, 1, 0), asymmetric, 136 hexagons</title>
+<rect x="1080" y="644" width="510" height="458" rx="14" fill="#fff" stroke="#c3d6dd" stroke-width="1.5"/>
+<rect x="1096" y="658" width="44" height="29" rx="5" fill="#102f44"/>
+<text x="1118" y="679" font-size="18" font-weight="700" fill="white" text-anchor="middle">08</text>
+<text x="1228" y="679" font-size="20" font-weight="700" fill="#102f44" text-anchor="middle">(8, 1, 1, 0)</text>
+<text x="1496" y="679" font-size="19" font-weight="600" fill="#486478" text-anchor="middle">Asymmetric</text>
+<use xlink:href="#cell" x="1496" y="936.87" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1482" y="936.87" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1454" y="936.87" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1517" y="924.746" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1489" y="924.746" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1461" y="924.746" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1447" y="924.746" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1419" y="924.746" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1405" y="924.746" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1335" y="924.746" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1321" y="924.746" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1293" y="924.746" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1524" y="912.622" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1510" y="912.622" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1482" y="912.622" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1468" y="912.622" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1412" y="912.622" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1384" y="912.622" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1356" y="912.622" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1328" y="912.622" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1300" y="912.622" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1286" y="912.622" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1503" y="900.497" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1489" y="900.497" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1461" y="900.497" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1447" y="900.497" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1433" y="900.497" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1419" y="900.497" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1405" y="900.497" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1391" y="900.497" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1377" y="900.497" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1363" y="900.497" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1349" y="900.497" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1321" y="900.497" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1307" y="900.497" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1524" y="888.373" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1510" y="888.373" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1482" y="888.373" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1454" y="888.373" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1426" y="888.373" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1398" y="888.373" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1342" y="888.373" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1328" y="888.373" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1300" y="888.373" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1286" y="888.373" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1517" y="876.249" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1489" y="876.249" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1475" y="876.249" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1405" y="876.249" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1391" y="876.249" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1363" y="876.249" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1349" y="876.249" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1321" y="876.249" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1293" y="876.249" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1167" y="876.249" fill="#ffb341"/>
+<use xlink:href="#cell" x="1153" y="876.249" fill="#ffb341"/>
+<use xlink:href="#cell" x="1125" y="876.249" fill="#ffb341"/>
+<use xlink:href="#cell" x="1538" y="864.124" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1524" y="864.124" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1356" y="864.124" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1328" y="864.124" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1314" y="864.124" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1286" y="864.124" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1272" y="864.124" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1188" y="864.124" fill="#ffb341"/>
+<use xlink:href="#cell" x="1160" y="864.124" fill="#ffb341"/>
+<use xlink:href="#cell" x="1132" y="864.124" fill="#ffb341"/>
+<use xlink:href="#cell" x="1118" y="864.124" fill="#ffb341"/>
+<use xlink:href="#cell" x="1531" y="852" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1503" y="852" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1279" y="852" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1251" y="852" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1223" y="852" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1195" y="852" fill="#ffb341"/>
+<use xlink:href="#cell" x="1181" y="852" fill="#ffb341"/>
+<use xlink:href="#cell" x="1167" y="852" fill="#ffb341"/>
+<use xlink:href="#cell" x="1153" y="852" fill="#ffb341"/>
+<use xlink:href="#cell" x="1139" y="852" fill="#ffb341"/>
+<use xlink:href="#cell" x="1552" y="839.876" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1538" y="839.876" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1524" y="839.876" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1510" y="839.876" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1496" y="839.876" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1300" y="839.876" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1286" y="839.876" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1272" y="839.876" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1258" y="839.876" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1244" y="839.876" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1230" y="839.876" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1216" y="839.876" fill="#ffb341"/>
+<use xlink:href="#cell" x="1174" y="839.876" fill="#ffb341"/>
+<use xlink:href="#cell" x="1132" y="839.876" fill="#ffb341"/>
+<use xlink:href="#cell" x="1118" y="839.876" fill="#ffb341"/>
+<use xlink:href="#cell" x="1545" y="827.751" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1517" y="827.751" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1293" y="827.751" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1265" y="827.751" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1209" y="827.751" fill="#ffb341"/>
+<use xlink:href="#cell" x="1195" y="827.751" fill="#ffb341"/>
+<use xlink:href="#cell" x="1181" y="827.751" fill="#ffb341"/>
+<use xlink:href="#cell" x="1167" y="827.751" fill="#ffb341"/>
+<use xlink:href="#cell" x="1153" y="827.751" fill="#ffb341"/>
+<use xlink:href="#cell" x="1125" y="827.751" fill="#ffb341"/>
+<use xlink:href="#cell" x="1524" y="815.627" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1510" y="815.627" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1482" y="815.627" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1468" y="815.627" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1440" y="815.627" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1272" y="815.627" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1258" y="815.627" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1230" y="815.627" fill="#ffb341"/>
+<use xlink:href="#cell" x="1216" y="815.627" fill="#ffb341"/>
+<use xlink:href="#cell" x="1188" y="815.627" fill="#ffb341"/>
+<use xlink:href="#cell" x="1160" y="815.627" fill="#ffb341"/>
+<use xlink:href="#cell" x="1531" y="803.503" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1517" y="803.503" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1503" y="803.503" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1475" y="803.503" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1447" y="803.503" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1433" y="803.503" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1223" y="803.503" fill="#ffb341"/>
+<use xlink:href="#cell" x="1195" y="803.503" fill="#ffb341"/>
+<use xlink:href="#cell" x="1181" y="803.503" fill="#ffb341"/>
+<use xlink:href="#cell" x="1496" y="791.378" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1482" y="791.378" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1468" y="791.378" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1454" y="791.378" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1517" y="779.254" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1503" y="779.254" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1475" y="779.254" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1447" y="779.254" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1433" y="779.254" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1510" y="767.13" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1482" y="767.13" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1468" y="767.13" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1440" y="767.13" fill="#83d9c1"/>
+<line x1="1241" y1="1051" x2="1208" y2="1051" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="1204,1051 1212,1047 1212,1055" fill="#102f44"/>
+<line x1="1241" y1="1051" x2="1274" y2="1051" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="1278,1051 1270,1055 1270,1047" fill="#102f44"/>
+<line x1="1335" y1="1051" x2="1302" y2="1051" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="1298,1051 1306,1047 1306,1055" fill="#102f44"/>
+<line x1="1335" y1="1051" x2="1368" y2="1051" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="1372,1051 1364,1055 1364,1047" fill="#102f44"/>
+<line x1="1429" y1="1051" x2="1396" y2="1051" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="1392,1051 1400,1047 1400,1055" fill="#102f44"/>
+<line x1="1429" y1="1051" x2="1462" y2="1051" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="1466,1051 1458,1055 1458,1047" fill="#102f44"/>
+<circle cx="1194" cy="1051" r="9" fill="#ffb341" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="1241" cy="1051" r="8" fill="#81b9ec" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="1288" cy="1051" r="8" fill="#83d9c1" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="1335" cy="1051" r="8" fill="#81b9ec" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="1382" cy="1051" r="8" fill="#83d9c1" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="1429" cy="1051" r="8" fill="#81b9ec" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="1476" cy="1051" r="8" fill="#83d9c1" stroke="#102f44" stroke-width="1.25"/>
+</g>
+<g id="row-9-C1">
+<title>Row 9 (8, 1, 2, 0), asymmetric, 136 hexagons</title>
+<rect x="30" y="1118" width="510" height="458" rx="14" fill="#fff" stroke="#c3d6dd" stroke-width="1.5"/>
+<rect x="46" y="1132" width="44" height="29" rx="5" fill="#102f44"/>
+<text x="68" y="1153" font-size="18" font-weight="700" fill="white" text-anchor="middle">09</text>
+<text x="178" y="1153" font-size="20" font-weight="700" fill="#102f44" text-anchor="middle">(8, 1, 2, 0)</text>
+<text x="446" y="1153" font-size="19" font-weight="600" fill="#486478" text-anchor="middle">Asymmetric</text>
+<use xlink:href="#cell" x="393.5" y="1465.43" fill="#83d9c1"/>
+<use xlink:href="#cell" x="365.5" y="1465.43" fill="#83d9c1"/>
+<use xlink:href="#cell" x="351.5" y="1465.43" fill="#83d9c1"/>
+<use xlink:href="#cell" x="323.5" y="1465.43" fill="#83d9c1"/>
+<use xlink:href="#cell" x="400.5" y="1453.306" fill="#83d9c1"/>
+<use xlink:href="#cell" x="386.5" y="1453.306" fill="#83d9c1"/>
+<use xlink:href="#cell" x="358.5" y="1453.306" fill="#83d9c1"/>
+<use xlink:href="#cell" x="330.5" y="1453.306" fill="#83d9c1"/>
+<use xlink:href="#cell" x="316.5" y="1453.306" fill="#83d9c1"/>
+<use xlink:href="#cell" x="379.5" y="1441.181" fill="#83d9c1"/>
+<use xlink:href="#cell" x="365.5" y="1441.181" fill="#83d9c1"/>
+<use xlink:href="#cell" x="351.5" y="1441.181" fill="#83d9c1"/>
+<use xlink:href="#cell" x="337.5" y="1441.181" fill="#83d9c1"/>
+<use xlink:href="#cell" x="414.5" y="1429.057" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="400.5" y="1429.057" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="386.5" y="1429.057" fill="#83d9c1"/>
+<use xlink:href="#cell" x="358.5" y="1429.057" fill="#83d9c1"/>
+<use xlink:href="#cell" x="330.5" y="1429.057" fill="#83d9c1"/>
+<use xlink:href="#cell" x="316.5" y="1429.057" fill="#83d9c1"/>
+<use xlink:href="#cell" x="407.5" y="1416.933" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="393.5" y="1416.933" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="365.5" y="1416.933" fill="#83d9c1"/>
+<use xlink:href="#cell" x="351.5" y="1416.933" fill="#83d9c1"/>
+<use xlink:href="#cell" x="323.5" y="1416.933" fill="#83d9c1"/>
+<use xlink:href="#cell" x="428.5" y="1404.808" fill="#81b9ec"/>
+<use xlink:href="#cell" x="400.5" y="1404.808" fill="#81b9ec"/>
+<use xlink:href="#cell" x="435.5" y="1392.684" fill="#81b9ec"/>
+<use xlink:href="#cell" x="421.5" y="1392.684" fill="#81b9ec"/>
+<use xlink:href="#cell" x="407.5" y="1392.684" fill="#81b9ec"/>
+<use xlink:href="#cell" x="393.5" y="1392.684" fill="#81b9ec"/>
+<use xlink:href="#cell" x="379.5" y="1392.684" fill="#81b9ec"/>
+<use xlink:href="#cell" x="414.5" y="1380.56" fill="#81b9ec"/>
+<use xlink:href="#cell" x="386.5" y="1380.56" fill="#81b9ec"/>
+<use xlink:href="#cell" x="421.5" y="1368.435" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="407.5" y="1368.435" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="239.5" y="1368.435" fill="#ffb341"/>
+<use xlink:href="#cell" x="211.5" y="1368.435" fill="#ffb341"/>
+<use xlink:href="#cell" x="197.5" y="1368.435" fill="#ffb341"/>
+<use xlink:href="#cell" x="400.5" y="1356.311" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="372.5" y="1356.311" fill="#83d9c1"/>
+<use xlink:href="#cell" x="358.5" y="1356.311" fill="#83d9c1"/>
+<use xlink:href="#cell" x="288.5" y="1356.311" fill="#81b9ec"/>
+<use xlink:href="#cell" x="274.5" y="1356.311" fill="#81b9ec"/>
+<use xlink:href="#cell" x="246.5" y="1356.311" fill="#ffb341"/>
+<use xlink:href="#cell" x="232.5" y="1356.311" fill="#ffb341"/>
+<use xlink:href="#cell" x="204.5" y="1356.311" fill="#ffb341"/>
+<use xlink:href="#cell" x="176.5" y="1356.311" fill="#ffb341"/>
+<use xlink:href="#cell" x="407.5" y="1344.187" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="393.5" y="1344.187" fill="#83d9c1"/>
+<use xlink:href="#cell" x="365.5" y="1344.187" fill="#83d9c1"/>
+<use xlink:href="#cell" x="337.5" y="1344.187" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="309.5" y="1344.187" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="281.5" y="1344.187" fill="#81b9ec"/>
+<use xlink:href="#cell" x="225.5" y="1344.187" fill="#ffb341"/>
+<use xlink:href="#cell" x="211.5" y="1344.187" fill="#ffb341"/>
+<use xlink:href="#cell" x="197.5" y="1344.187" fill="#ffb341"/>
+<use xlink:href="#cell" x="183.5" y="1344.187" fill="#ffb341"/>
+<use xlink:href="#cell" x="169.5" y="1344.187" fill="#ffb341"/>
+<use xlink:href="#cell" x="141.5" y="1344.187" fill="#ffb341"/>
+<use xlink:href="#cell" x="386.5" y="1332.062" fill="#83d9c1"/>
+<use xlink:href="#cell" x="372.5" y="1332.062" fill="#83d9c1"/>
+<use xlink:href="#cell" x="344.5" y="1332.062" fill="#83d9c1"/>
+<use xlink:href="#cell" x="330.5" y="1332.062" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="316.5" y="1332.062" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="302.5" y="1332.062" fill="#81b9ec"/>
+<use xlink:href="#cell" x="288.5" y="1332.062" fill="#81b9ec"/>
+<use xlink:href="#cell" x="274.5" y="1332.062" fill="#81b9ec"/>
+<use xlink:href="#cell" x="260.5" y="1332.062" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="246.5" y="1332.062" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="232.5" y="1332.062" fill="#ffb341"/>
+<use xlink:href="#cell" x="190.5" y="1332.062" fill="#ffb341"/>
+<use xlink:href="#cell" x="148.5" y="1332.062" fill="#ffb341"/>
+<use xlink:href="#cell" x="134.5" y="1332.062" fill="#ffb341"/>
+<use xlink:href="#cell" x="407.5" y="1319.938" fill="#83d9c1"/>
+<use xlink:href="#cell" x="393.5" y="1319.938" fill="#83d9c1"/>
+<use xlink:href="#cell" x="365.5" y="1319.938" fill="#83d9c1"/>
+<use xlink:href="#cell" x="351.5" y="1319.938" fill="#83d9c1"/>
+<use xlink:href="#cell" x="295.5" y="1319.938" fill="#81b9ec"/>
+<use xlink:href="#cell" x="267.5" y="1319.938" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="239.5" y="1319.938" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="211.5" y="1319.938" fill="#ffb341"/>
+<use xlink:href="#cell" x="197.5" y="1319.938" fill="#ffb341"/>
+<use xlink:href="#cell" x="183.5" y="1319.938" fill="#ffb341"/>
+<use xlink:href="#cell" x="169.5" y="1319.938" fill="#ffb341"/>
+<use xlink:href="#cell" x="155.5" y="1319.938" fill="#ffb341"/>
+<use xlink:href="#cell" x="400.5" y="1307.813" fill="#83d9c1"/>
+<use xlink:href="#cell" x="372.5" y="1307.813" fill="#83d9c1"/>
+<use xlink:href="#cell" x="344.5" y="1307.813" fill="#83d9c1"/>
+<use xlink:href="#cell" x="330.5" y="1307.813" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="302.5" y="1307.813" fill="#81b9ec"/>
+<use xlink:href="#cell" x="288.5" y="1307.813" fill="#81b9ec"/>
+<use xlink:href="#cell" x="204.5" y="1307.813" fill="#ffb341"/>
+<use xlink:href="#cell" x="176.5" y="1307.813" fill="#ffb341"/>
+<use xlink:href="#cell" x="148.5" y="1307.813" fill="#ffb341"/>
+<use xlink:href="#cell" x="134.5" y="1307.813" fill="#ffb341"/>
+<use xlink:href="#cell" x="379.5" y="1295.689" fill="#83d9c1"/>
+<use xlink:href="#cell" x="365.5" y="1295.689" fill="#83d9c1"/>
+<use xlink:href="#cell" x="337.5" y="1295.689" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="183.5" y="1295.689" fill="#ffb341"/>
+<use xlink:href="#cell" x="169.5" y="1295.689" fill="#ffb341"/>
+<use xlink:href="#cell" x="141.5" y="1295.689" fill="#ffb341"/>
+<use xlink:href="#cell" x="330.5" y="1283.565" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="316.5" y="1283.565" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="351.5" y="1271.44" fill="#81b9ec"/>
+<use xlink:href="#cell" x="323.5" y="1271.44" fill="#81b9ec"/>
+<use xlink:href="#cell" x="358.5" y="1259.316" fill="#81b9ec"/>
+<use xlink:href="#cell" x="344.5" y="1259.316" fill="#81b9ec"/>
+<use xlink:href="#cell" x="330.5" y="1259.316" fill="#81b9ec"/>
+<use xlink:href="#cell" x="316.5" y="1259.316" fill="#81b9ec"/>
+<use xlink:href="#cell" x="302.5" y="1259.316" fill="#81b9ec"/>
+<use xlink:href="#cell" x="337.5" y="1247.192" fill="#81b9ec"/>
+<use xlink:href="#cell" x="309.5" y="1247.192" fill="#81b9ec"/>
+<use xlink:href="#cell" x="414.5" y="1235.067" fill="#83d9c1"/>
+<use xlink:href="#cell" x="386.5" y="1235.067" fill="#83d9c1"/>
+<use xlink:href="#cell" x="372.5" y="1235.067" fill="#83d9c1"/>
+<use xlink:href="#cell" x="344.5" y="1235.067" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="330.5" y="1235.067" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="421.5" y="1222.943" fill="#83d9c1"/>
+<use xlink:href="#cell" x="407.5" y="1222.943" fill="#83d9c1"/>
+<use xlink:href="#cell" x="379.5" y="1222.943" fill="#83d9c1"/>
+<use xlink:href="#cell" x="351.5" y="1222.943" fill="#83d9c1"/>
+<use xlink:href="#cell" x="337.5" y="1222.943" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="323.5" y="1222.943" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="400.5" y="1210.819" fill="#83d9c1"/>
+<use xlink:href="#cell" x="386.5" y="1210.819" fill="#83d9c1"/>
+<use xlink:href="#cell" x="372.5" y="1210.819" fill="#83d9c1"/>
+<use xlink:href="#cell" x="358.5" y="1210.819" fill="#83d9c1"/>
+<use xlink:href="#cell" x="421.5" y="1198.694" fill="#83d9c1"/>
+<use xlink:href="#cell" x="407.5" y="1198.694" fill="#83d9c1"/>
+<use xlink:href="#cell" x="379.5" y="1198.694" fill="#83d9c1"/>
+<use xlink:href="#cell" x="351.5" y="1198.694" fill="#83d9c1"/>
+<use xlink:href="#cell" x="337.5" y="1198.694" fill="#83d9c1"/>
+<use xlink:href="#cell" x="414.5" y="1186.57" fill="#83d9c1"/>
+<use xlink:href="#cell" x="386.5" y="1186.57" fill="#83d9c1"/>
+<use xlink:href="#cell" x="372.5" y="1186.57" fill="#83d9c1"/>
+<use xlink:href="#cell" x="344.5" y="1186.57" fill="#83d9c1"/>
+<line x1="238" y1="1525" x2="205" y2="1525" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="201,1525 209,1521 209,1529" fill="#102f44"/>
+<line x1="238" y1="1525" x2="271" y2="1525" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="275,1525 267,1529 267,1521" fill="#102f44"/>
+<line x1="332" y1="1499" x2="297.25" y2="1518.223" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="293.75,1520.159 298.814,1512.787 302.687,1519.787" fill="#102f44"/>
+<line x1="332" y1="1499" x2="365" y2="1499" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="369,1499 361,1503 361,1495" fill="#102f44"/>
+<line x1="332" y1="1551" x2="297.25" y2="1531.777" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="293.75,1529.841 302.687,1530.213 298.814,1537.213" fill="#102f44"/>
+<line x1="332" y1="1551" x2="365" y2="1551" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="369,1551 361,1555 361,1547" fill="#102f44"/>
+<circle cx="191" cy="1525" r="9" fill="#ffb341" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="238" cy="1525" r="8" fill="#81b9ec" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="285" cy="1525" r="8" fill="#83d9c1" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="332" cy="1499" r="8" fill="#81b9ec" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="379" cy="1499" r="8" fill="#83d9c1" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="332" cy="1551" r="8" fill="#81b9ec" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="379" cy="1551" r="8" fill="#83d9c1" stroke="#102f44" stroke-width="1.25"/>
+</g>
+<g id="row-10-C1">
+<title>Row 10 (8, 2, 2, 0), asymmetric, 136 hexagons</title>
+<rect x="555" y="1118" width="510" height="458" rx="14" fill="#fff" stroke="#c3d6dd" stroke-width="1.5"/>
+<rect x="571" y="1132" width="44" height="29" rx="5" fill="#102f44"/>
+<text x="593" y="1153" font-size="18" font-weight="700" fill="white" text-anchor="middle">10</text>
+<text x="703" y="1153" font-size="20" font-weight="700" fill="#102f44" text-anchor="middle">(8, 2, 2, 0)</text>
+<text x="971" y="1153" font-size="19" font-weight="600" fill="#486478" text-anchor="middle">Asymmetric</text>
+<use xlink:href="#cell" x="677" y="1435.119" fill="#83d9c1"/>
+<use xlink:href="#cell" x="663" y="1435.119" fill="#83d9c1"/>
+<use xlink:href="#cell" x="670" y="1422.995" fill="#83d9c1"/>
+<use xlink:href="#cell" x="642" y="1422.995" fill="#83d9c1"/>
+<use xlink:href="#cell" x="887" y="1410.87" fill="#ffb341"/>
+<use xlink:href="#cell" x="859" y="1410.87" fill="#ffb341"/>
+<use xlink:href="#cell" x="845" y="1410.87" fill="#ffb341"/>
+<use xlink:href="#cell" x="691" y="1410.87" fill="#83d9c1"/>
+<use xlink:href="#cell" x="663" y="1410.87" fill="#83d9c1"/>
+<use xlink:href="#cell" x="649" y="1410.87" fill="#83d9c1"/>
+<use xlink:href="#cell" x="635" y="1410.87" fill="#83d9c1"/>
+<use xlink:href="#cell" x="894" y="1398.746" fill="#ffb341"/>
+<use xlink:href="#cell" x="880" y="1398.746" fill="#ffb341"/>
+<use xlink:href="#cell" x="852" y="1398.746" fill="#ffb341"/>
+<use xlink:href="#cell" x="824" y="1398.746" fill="#ffb341"/>
+<use xlink:href="#cell" x="740" y="1398.746" fill="#81b9ec"/>
+<use xlink:href="#cell" x="726" y="1398.746" fill="#81b9ec"/>
+<use xlink:href="#cell" x="698" y="1398.746" fill="#83d9c1"/>
+<use xlink:href="#cell" x="684" y="1398.746" fill="#83d9c1"/>
+<use xlink:href="#cell" x="670" y="1398.746" fill="#83d9c1"/>
+<use xlink:href="#cell" x="873" y="1386.622" fill="#ffb341"/>
+<use xlink:href="#cell" x="859" y="1386.622" fill="#ffb341"/>
+<use xlink:href="#cell" x="845" y="1386.622" fill="#ffb341"/>
+<use xlink:href="#cell" x="831" y="1386.622" fill="#ffb341"/>
+<use xlink:href="#cell" x="817" y="1386.622" fill="#ffb341"/>
+<use xlink:href="#cell" x="789" y="1386.622" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="761" y="1386.622" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="733" y="1386.622" fill="#81b9ec"/>
+<use xlink:href="#cell" x="677" y="1386.622" fill="#83d9c1"/>
+<use xlink:href="#cell" x="663" y="1386.622" fill="#83d9c1"/>
+<use xlink:href="#cell" x="649" y="1386.622" fill="#83d9c1"/>
+<use xlink:href="#cell" x="894" y="1374.497" fill="#ffb341"/>
+<use xlink:href="#cell" x="880" y="1374.497" fill="#ffb341"/>
+<use xlink:href="#cell" x="838" y="1374.497" fill="#ffb341"/>
+<use xlink:href="#cell" x="796" y="1374.497" fill="#ffb341"/>
+<use xlink:href="#cell" x="782" y="1374.497" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="768" y="1374.497" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="754" y="1374.497" fill="#81b9ec"/>
+<use xlink:href="#cell" x="740" y="1374.497" fill="#81b9ec"/>
+<use xlink:href="#cell" x="726" y="1374.497" fill="#81b9ec"/>
+<use xlink:href="#cell" x="712" y="1374.497" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="698" y="1374.497" fill="#83d9c1"/>
+<use xlink:href="#cell" x="684" y="1374.497" fill="#83d9c1"/>
+<use xlink:href="#cell" x="656" y="1374.497" fill="#83d9c1"/>
+<use xlink:href="#cell" x="887" y="1362.373" fill="#ffb341"/>
+<use xlink:href="#cell" x="859" y="1362.373" fill="#ffb341"/>
+<use xlink:href="#cell" x="845" y="1362.373" fill="#ffb341"/>
+<use xlink:href="#cell" x="831" y="1362.373" fill="#ffb341"/>
+<use xlink:href="#cell" x="817" y="1362.373" fill="#ffb341"/>
+<use xlink:href="#cell" x="803" y="1362.373" fill="#ffb341"/>
+<use xlink:href="#cell" x="747" y="1362.373" fill="#81b9ec"/>
+<use xlink:href="#cell" x="719" y="1362.373" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="705" y="1362.373" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="677" y="1362.373" fill="#83d9c1"/>
+<use xlink:href="#cell" x="950" y="1350.249" fill="#83d9c1"/>
+<use xlink:href="#cell" x="936" y="1350.249" fill="#83d9c1"/>
+<use xlink:href="#cell" x="852" y="1350.249" fill="#ffb341"/>
+<use xlink:href="#cell" x="824" y="1350.249" fill="#ffb341"/>
+<use xlink:href="#cell" x="796" y="1350.249" fill="#ffb341"/>
+<use xlink:href="#cell" x="782" y="1350.249" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="754" y="1350.249" fill="#81b9ec"/>
+<use xlink:href="#cell" x="740" y="1350.249" fill="#81b9ec"/>
+<use xlink:href="#cell" x="712" y="1350.249" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="684" y="1350.249" fill="#83d9c1"/>
+<use xlink:href="#cell" x="670" y="1350.249" fill="#83d9c1"/>
+<use xlink:href="#cell" x="943" y="1338.124" fill="#83d9c1"/>
+<use xlink:href="#cell" x="915" y="1338.124" fill="#83d9c1"/>
+<use xlink:href="#cell" x="831" y="1338.124" fill="#ffb341"/>
+<use xlink:href="#cell" x="817" y="1338.124" fill="#ffb341"/>
+<use xlink:href="#cell" x="789" y="1338.124" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="964" y="1326" fill="#83d9c1"/>
+<use xlink:href="#cell" x="936" y="1326" fill="#83d9c1"/>
+<use xlink:href="#cell" x="922" y="1326" fill="#83d9c1"/>
+<use xlink:href="#cell" x="908" y="1326" fill="#83d9c1"/>
+<use xlink:href="#cell" x="782" y="1326" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="768" y="1326" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="971" y="1313.876" fill="#83d9c1"/>
+<use xlink:href="#cell" x="957" y="1313.876" fill="#83d9c1"/>
+<use xlink:href="#cell" x="943" y="1313.876" fill="#83d9c1"/>
+<use xlink:href="#cell" x="803" y="1313.876" fill="#81b9ec"/>
+<use xlink:href="#cell" x="775" y="1313.876" fill="#81b9ec"/>
+<use xlink:href="#cell" x="950" y="1301.751" fill="#83d9c1"/>
+<use xlink:href="#cell" x="936" y="1301.751" fill="#83d9c1"/>
+<use xlink:href="#cell" x="922" y="1301.751" fill="#83d9c1"/>
+<use xlink:href="#cell" x="810" y="1301.751" fill="#81b9ec"/>
+<use xlink:href="#cell" x="796" y="1301.751" fill="#81b9ec"/>
+<use xlink:href="#cell" x="782" y="1301.751" fill="#81b9ec"/>
+<use xlink:href="#cell" x="768" y="1301.751" fill="#81b9ec"/>
+<use xlink:href="#cell" x="754" y="1301.751" fill="#81b9ec"/>
+<use xlink:href="#cell" x="985" y="1289.627" fill="#83d9c1"/>
+<use xlink:href="#cell" x="971" y="1289.627" fill="#83d9c1"/>
+<use xlink:href="#cell" x="957" y="1289.627" fill="#83d9c1"/>
+<use xlink:href="#cell" x="929" y="1289.627" fill="#83d9c1"/>
+<use xlink:href="#cell" x="789" y="1289.627" fill="#81b9ec"/>
+<use xlink:href="#cell" x="761" y="1289.627" fill="#81b9ec"/>
+<use xlink:href="#cell" x="978" y="1277.503" fill="#83d9c1"/>
+<use xlink:href="#cell" x="950" y="1277.503" fill="#83d9c1"/>
+<use xlink:href="#cell" x="866" y="1277.503" fill="#83d9c1"/>
+<use xlink:href="#cell" x="838" y="1277.503" fill="#83d9c1"/>
+<use xlink:href="#cell" x="824" y="1277.503" fill="#83d9c1"/>
+<use xlink:href="#cell" x="796" y="1277.503" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="782" y="1277.503" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="957" y="1265.378" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="943" y="1265.378" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="915" y="1265.378" fill="#81b9ec"/>
+<use xlink:href="#cell" x="901" y="1265.378" fill="#81b9ec"/>
+<use xlink:href="#cell" x="873" y="1265.378" fill="#83d9c1"/>
+<use xlink:href="#cell" x="859" y="1265.378" fill="#83d9c1"/>
+<use xlink:href="#cell" x="831" y="1265.378" fill="#83d9c1"/>
+<use xlink:href="#cell" x="803" y="1265.378" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="936" y="1253.254" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="908" y="1253.254" fill="#81b9ec"/>
+<use xlink:href="#cell" x="852" y="1253.254" fill="#83d9c1"/>
+<use xlink:href="#cell" x="838" y="1253.254" fill="#83d9c1"/>
+<use xlink:href="#cell" x="810" y="1253.254" fill="#83d9c1"/>
+<use xlink:href="#cell" x="796" y="1253.254" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="943" y="1241.13" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="929" y="1241.13" fill="#81b9ec"/>
+<use xlink:href="#cell" x="915" y="1241.13" fill="#81b9ec"/>
+<use xlink:href="#cell" x="901" y="1241.13" fill="#81b9ec"/>
+<use xlink:href="#cell" x="887" y="1241.13" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="873" y="1241.13" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="859" y="1241.13" fill="#83d9c1"/>
+<use xlink:href="#cell" x="831" y="1241.13" fill="#83d9c1"/>
+<use xlink:href="#cell" x="817" y="1241.13" fill="#83d9c1"/>
+<use xlink:href="#cell" x="922" y="1229.005" fill="#81b9ec"/>
+<use xlink:href="#cell" x="894" y="1229.005" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="866" y="1229.005" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="838" y="1229.005" fill="#83d9c1"/>
+<use xlink:href="#cell" x="810" y="1229.005" fill="#83d9c1"/>
+<use xlink:href="#cell" x="796" y="1229.005" fill="#83d9c1"/>
+<use xlink:href="#cell" x="929" y="1216.881" fill="#81b9ec"/>
+<use xlink:href="#cell" x="915" y="1216.881" fill="#81b9ec"/>
+<use xlink:href="#cell" x="845" y="1216.881" fill="#83d9c1"/>
+<use xlink:href="#cell" x="831" y="1216.881" fill="#83d9c1"/>
+<use xlink:href="#cell" x="803" y="1216.881" fill="#83d9c1"/>
+<line x1="716" y1="1525" x2="683" y2="1525" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="679,1525 687,1521 687,1529" fill="#102f44"/>
+<line x1="716" y1="1525" x2="749" y2="1525" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="753,1525 745,1529 745,1521" fill="#102f44"/>
+<line x1="810" y1="1525" x2="777" y2="1525" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="773,1525 781,1521 781,1529" fill="#102f44"/>
+<line x1="810" y1="1525" x2="843" y2="1525" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="847,1525 839,1529 839,1521" fill="#102f44"/>
+<line x1="904" y1="1525" x2="871" y2="1525" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="867,1525 875,1521 875,1529" fill="#102f44"/>
+<line x1="904" y1="1525" x2="937" y2="1525" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="941,1525 933,1529 933,1521" fill="#102f44"/>
+<circle cx="763" cy="1525" r="9" fill="#ffb341" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="716" cy="1525" r="8" fill="#81b9ec" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="669" cy="1525" r="8" fill="#83d9c1" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="810" cy="1525" r="8" fill="#81b9ec" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="857" cy="1525" r="8" fill="#83d9c1" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="904" cy="1525" r="8" fill="#81b9ec" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="951" cy="1525" r="8" fill="#83d9c1" stroke="#102f44" stroke-width="1.25"/>
+</g>
+<g id="row-11-C1">
+<title>Row 11 (8, 3, 3, 0), asymmetric, 136 hexagons</title>
+<rect x="1080" y="1118" width="510" height="458" rx="14" fill="#fff" stroke="#c3d6dd" stroke-width="1.5"/>
+<rect x="1096" y="1132" width="44" height="29" rx="5" fill="#102f44"/>
+<text x="1118" y="1153" font-size="18" font-weight="700" fill="white" text-anchor="middle">11</text>
+<text x="1228" y="1153" font-size="20" font-weight="700" fill="#102f44" text-anchor="middle">(8, 3, 3, 0)</text>
+<text x="1496" y="1153" font-size="19" font-weight="600" fill="#486478" text-anchor="middle">Asymmetric</text>
+<use xlink:href="#cell" x="1440" y="1459.368" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1426" y="1459.368" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1398" y="1459.368" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1370" y="1459.368" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1356" y="1459.368" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1433" y="1447.244" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1405" y="1447.244" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1391" y="1447.244" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1363" y="1447.244" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1454" y="1435.119" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1426" y="1435.119" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1412" y="1435.119" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1398" y="1435.119" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1384" y="1435.119" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1370" y="1435.119" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1356" y="1435.119" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1342" y="1435.119" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1461" y="1422.995" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1447" y="1422.995" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1433" y="1422.995" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1377" y="1422.995" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1349" y="1422.995" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1440" y="1410.87" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1426" y="1410.87" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1412" y="1410.87" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1384" y="1410.87" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1370" y="1410.87" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1342" y="1410.87" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1328" y="1410.87" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1475" y="1398.746" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1461" y="1398.746" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1447" y="1398.746" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1419" y="1398.746" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1335" y="1398.746" fill="#ffb341"/>
+<use xlink:href="#cell" x="1307" y="1398.746" fill="#ffb341"/>
+<use xlink:href="#cell" x="1468" y="1386.622" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1440" y="1386.622" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1356" y="1386.622" fill="#ffb341"/>
+<use xlink:href="#cell" x="1328" y="1386.622" fill="#ffb341"/>
+<use xlink:href="#cell" x="1314" y="1386.622" fill="#ffb341"/>
+<use xlink:href="#cell" x="1300" y="1386.622" fill="#ffb341"/>
+<use xlink:href="#cell" x="1447" y="1374.497" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1433" y="1374.497" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1363" y="1374.497" fill="#ffb341"/>
+<use xlink:href="#cell" x="1349" y="1374.497" fill="#ffb341"/>
+<use xlink:href="#cell" x="1335" y="1374.497" fill="#ffb341"/>
+<use xlink:href="#cell" x="1342" y="1362.373" fill="#ffb341"/>
+<use xlink:href="#cell" x="1314" y="1362.373" fill="#ffb341"/>
+<use xlink:href="#cell" x="1363" y="1350.249" fill="#ffb341"/>
+<use xlink:href="#cell" x="1349" y="1350.249" fill="#ffb341"/>
+<use xlink:href="#cell" x="1335" y="1350.249" fill="#ffb341"/>
+<use xlink:href="#cell" x="1321" y="1350.249" fill="#ffb341"/>
+<use xlink:href="#cell" x="1307" y="1350.249" fill="#ffb341"/>
+<use xlink:href="#cell" x="1356" y="1338.124" fill="#ffb341"/>
+<use xlink:href="#cell" x="1328" y="1338.124" fill="#ffb341"/>
+<use xlink:href="#cell" x="1335" y="1326" fill="#ffb341"/>
+<use xlink:href="#cell" x="1321" y="1326" fill="#ffb341"/>
+<use xlink:href="#cell" x="1307" y="1326" fill="#ffb341"/>
+<use xlink:href="#cell" x="1237" y="1326" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1223" y="1326" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1370" y="1313.876" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1356" y="1313.876" fill="#ffb341"/>
+<use xlink:href="#cell" x="1342" y="1313.876" fill="#ffb341"/>
+<use xlink:href="#cell" x="1314" y="1313.876" fill="#ffb341"/>
+<use xlink:href="#cell" x="1230" y="1313.876" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1202" y="1313.876" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1363" y="1301.751" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1335" y="1301.751" fill="#ffb341"/>
+<use xlink:href="#cell" x="1251" y="1301.751" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1223" y="1301.751" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1209" y="1301.751" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1195" y="1301.751" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1384" y="1289.627" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1370" y="1289.627" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1342" y="1289.627" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1328" y="1289.627" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1300" y="1289.627" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1286" y="1289.627" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1258" y="1289.627" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1244" y="1289.627" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1230" y="1289.627" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1405" y="1277.503" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1377" y="1277.503" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1321" y="1277.503" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1293" y="1277.503" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1237" y="1277.503" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1223" y="1277.503" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1209" y="1277.503" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1412" y="1265.378" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1398" y="1265.378" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1384" y="1265.378" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1370" y="1265.378" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1356" y="1265.378" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1328" y="1265.378" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1314" y="1265.378" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1300" y="1265.378" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1286" y="1265.378" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1272" y="1265.378" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1258" y="1265.378" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1244" y="1265.378" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1216" y="1265.378" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1391" y="1253.254" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1363" y="1253.254" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1307" y="1253.254" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1279" y="1253.254" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1265" y="1253.254" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1237" y="1253.254" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1468" y="1241.13" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1440" y="1241.13" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1426" y="1241.13" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1398" y="1241.13" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1384" y="1241.13" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1314" y="1241.13" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1300" y="1241.13" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1272" y="1241.13" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1244" y="1241.13" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1230" y="1241.13" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1475" y="1229.005" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1461" y="1229.005" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1433" y="1229.005" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1405" y="1229.005" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1391" y="1229.005" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1377" y="1229.005" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1454" y="1216.881" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1440" y="1216.881" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1426" y="1216.881" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1412" y="1216.881" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1475" y="1204.756" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1461" y="1204.756" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1433" y="1204.756" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1405" y="1204.756" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1391" y="1204.756" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1468" y="1192.632" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1440" y="1192.632" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1426" y="1192.632" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1398" y="1192.632" fill="#83d9c1"/>
+<line x1="1288" y1="1525" x2="1255" y2="1525" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="1251,1525 1259,1521 1259,1529" fill="#102f44"/>
+<line x1="1288" y1="1525" x2="1321" y2="1525" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="1325,1525 1317,1529 1317,1521" fill="#102f44"/>
+<line x1="1382" y1="1499" x2="1347.25" y2="1518.223" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="1343.75,1520.159 1348.814,1512.787 1352.687,1519.787" fill="#102f44"/>
+<line x1="1382" y1="1499" x2="1415" y2="1499" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="1419,1499 1411,1503 1411,1495" fill="#102f44"/>
+<line x1="1382" y1="1551" x2="1347.25" y2="1531.777" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="1343.75,1529.841 1352.687,1530.213 1348.814,1537.213" fill="#102f44"/>
+<line x1="1382" y1="1551" x2="1415" y2="1551" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="1419,1551 1411,1555 1411,1547" fill="#102f44"/>
+<circle cx="1335" cy="1525" r="9" fill="#ffb341" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="1288" cy="1525" r="8" fill="#81b9ec" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="1241" cy="1525" r="8" fill="#83d9c1" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="1382" cy="1499" r="8" fill="#81b9ec" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="1429" cy="1499" r="8" fill="#83d9c1" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="1382" cy="1551" r="8" fill="#81b9ec" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="1429" cy="1551" r="8" fill="#83d9c1" stroke="#102f44" stroke-width="1.25"/>
+</g>
+<text x="810" y="1631" font-size="26" font-weight="700" fill="#102f44" text-anchor="middle">Only rows 02 and 07 can have nontrivial symmetry</text>
+<g id="row-2-C1">
+<title>Row 2 (6, 2, 2, 0), asymmetric, 136 hexagons</title>
+<rect x="30" y="1660" width="510" height="458" rx="14" fill="#fff" stroke="#c3d6dd" stroke-width="1.5"/>
+<rect x="46" y="1674" width="44" height="29" rx="5" fill="#102f44"/>
+<text x="68" y="1695" font-size="18" font-weight="700" fill="white" text-anchor="middle">02</text>
+<text x="178" y="1695" font-size="20" font-weight="700" fill="#102f44" text-anchor="middle">(6, 2, 2, 0)</text>
+<text x="446" y="1695" font-size="19" font-weight="600" fill="#486478" text-anchor="middle">Asymmetric</text>
+<use xlink:href="#cell" x="138" y="1958.933" fill="#83d9c1"/>
+<use xlink:href="#cell" x="124" y="1958.933" fill="#83d9c1"/>
+<use xlink:href="#cell" x="425" y="1946.808" fill="#83d9c1"/>
+<use xlink:href="#cell" x="411" y="1946.808" fill="#83d9c1"/>
+<use xlink:href="#cell" x="383" y="1946.808" fill="#83d9c1"/>
+<use xlink:href="#cell" x="159" y="1946.808" fill="#83d9c1"/>
+<use xlink:href="#cell" x="131" y="1946.808" fill="#83d9c1"/>
+<use xlink:href="#cell" x="446" y="1934.684" fill="#83d9c1"/>
+<use xlink:href="#cell" x="418" y="1934.684" fill="#83d9c1"/>
+<use xlink:href="#cell" x="390" y="1934.684" fill="#83d9c1"/>
+<use xlink:href="#cell" x="376" y="1934.684" fill="#83d9c1"/>
+<use xlink:href="#cell" x="348" y="1934.684" fill="#ffb341"/>
+<use xlink:href="#cell" x="334" y="1934.684" fill="#ffb341"/>
+<use xlink:href="#cell" x="306" y="1934.684" fill="#ffb341"/>
+<use xlink:href="#cell" x="292" y="1934.684" fill="#ffb341"/>
+<use xlink:href="#cell" x="166" y="1934.684" fill="#83d9c1"/>
+<use xlink:href="#cell" x="152" y="1934.684" fill="#83d9c1"/>
+<use xlink:href="#cell" x="138" y="1934.684" fill="#83d9c1"/>
+<use xlink:href="#cell" x="110" y="1934.684" fill="#83d9c1"/>
+<use xlink:href="#cell" x="453" y="1922.56" fill="#83d9c1"/>
+<use xlink:href="#cell" x="439" y="1922.56" fill="#83d9c1"/>
+<use xlink:href="#cell" x="411" y="1922.56" fill="#83d9c1"/>
+<use xlink:href="#cell" x="397" y="1922.56" fill="#83d9c1"/>
+<use xlink:href="#cell" x="341" y="1922.56" fill="#ffb341"/>
+<use xlink:href="#cell" x="299" y="1922.56" fill="#ffb341"/>
+<use xlink:href="#cell" x="271" y="1922.56" fill="#ffb341"/>
+<use xlink:href="#cell" x="131" y="1922.56" fill="#83d9c1"/>
+<use xlink:href="#cell" x="117" y="1922.56" fill="#83d9c1"/>
+<use xlink:href="#cell" x="103" y="1922.56" fill="#83d9c1"/>
+<use xlink:href="#cell" x="432" y="1910.435" fill="#83d9c1"/>
+<use xlink:href="#cell" x="418" y="1910.435" fill="#83d9c1"/>
+<use xlink:href="#cell" x="390" y="1910.435" fill="#83d9c1"/>
+<use xlink:href="#cell" x="376" y="1910.435" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="362" y="1910.435" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="348" y="1910.435" fill="#ffb341"/>
+<use xlink:href="#cell" x="334" y="1910.435" fill="#ffb341"/>
+<use xlink:href="#cell" x="320" y="1910.435" fill="#ffb341"/>
+<use xlink:href="#cell" x="306" y="1910.435" fill="#ffb341"/>
+<use xlink:href="#cell" x="292" y="1910.435" fill="#ffb341"/>
+<use xlink:href="#cell" x="278" y="1910.435" fill="#ffb341"/>
+<use xlink:href="#cell" x="264" y="1910.435" fill="#ffb341"/>
+<use xlink:href="#cell" x="152" y="1910.435" fill="#83d9c1"/>
+<use xlink:href="#cell" x="138" y="1910.435" fill="#83d9c1"/>
+<use xlink:href="#cell" x="124" y="1910.435" fill="#83d9c1"/>
+<use xlink:href="#cell" x="453" y="1898.311" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="439" y="1898.311" fill="#83d9c1"/>
+<use xlink:href="#cell" x="411" y="1898.311" fill="#83d9c1"/>
+<use xlink:href="#cell" x="383" y="1898.311" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="355" y="1898.311" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="327" y="1898.311" fill="#ffb341"/>
+<use xlink:href="#cell" x="285" y="1898.311" fill="#ffb341"/>
+<use xlink:href="#cell" x="145" y="1898.311" fill="#83d9c1"/>
+<use xlink:href="#cell" x="117" y="1898.311" fill="#83d9c1"/>
+<use xlink:href="#cell" x="103" y="1898.311" fill="#83d9c1"/>
+<use xlink:href="#cell" x="89" y="1898.311" fill="#83d9c1"/>
+<use xlink:href="#cell" x="446" y="1886.187" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="418" y="1886.187" fill="#83d9c1"/>
+<use xlink:href="#cell" x="404" y="1886.187" fill="#83d9c1"/>
+<use xlink:href="#cell" x="334" y="1886.187" fill="#ffb341"/>
+<use xlink:href="#cell" x="320" y="1886.187" fill="#ffb341"/>
+<use xlink:href="#cell" x="292" y="1886.187" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="278" y="1886.187" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="250" y="1886.187" fill="#83d9c1"/>
+<use xlink:href="#cell" x="236" y="1886.187" fill="#83d9c1"/>
+<use xlink:href="#cell" x="208" y="1886.187" fill="#83d9c1"/>
+<use xlink:href="#cell" x="124" y="1886.187" fill="#83d9c1"/>
+<use xlink:href="#cell" x="96" y="1886.187" fill="#83d9c1"/>
+<use xlink:href="#cell" x="467" y="1874.062" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="453" y="1874.062" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="271" y="1874.062" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="243" y="1874.062" fill="#83d9c1"/>
+<use xlink:href="#cell" x="215" y="1874.062" fill="#83d9c1"/>
+<use xlink:href="#cell" x="201" y="1874.062" fill="#83d9c1"/>
+<use xlink:href="#cell" x="173" y="1874.062" fill="#81b9ec"/>
+<use xlink:href="#cell" x="159" y="1874.062" fill="#81b9ec"/>
+<use xlink:href="#cell" x="131" y="1874.062" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="117" y="1874.062" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="460" y="1861.938" fill="#81b9ec"/>
+<use xlink:href="#cell" x="432" y="1861.938" fill="#81b9ec"/>
+<use xlink:href="#cell" x="278" y="1861.938" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="264" y="1861.938" fill="#83d9c1"/>
+<use xlink:href="#cell" x="236" y="1861.938" fill="#83d9c1"/>
+<use xlink:href="#cell" x="222" y="1861.938" fill="#83d9c1"/>
+<use xlink:href="#cell" x="166" y="1861.938" fill="#81b9ec"/>
+<use xlink:href="#cell" x="138" y="1861.938" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="481" y="1849.813" fill="#81b9ec"/>
+<use xlink:href="#cell" x="467" y="1849.813" fill="#81b9ec"/>
+<use xlink:href="#cell" x="453" y="1849.813" fill="#81b9ec"/>
+<use xlink:href="#cell" x="439" y="1849.813" fill="#81b9ec"/>
+<use xlink:href="#cell" x="425" y="1849.813" fill="#81b9ec"/>
+<use xlink:href="#cell" x="257" y="1849.813" fill="#83d9c1"/>
+<use xlink:href="#cell" x="243" y="1849.813" fill="#83d9c1"/>
+<use xlink:href="#cell" x="215" y="1849.813" fill="#83d9c1"/>
+<use xlink:href="#cell" x="201" y="1849.813" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="187" y="1849.813" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="173" y="1849.813" fill="#81b9ec"/>
+<use xlink:href="#cell" x="159" y="1849.813" fill="#81b9ec"/>
+<use xlink:href="#cell" x="145" y="1849.813" fill="#81b9ec"/>
+<use xlink:href="#cell" x="131" y="1849.813" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="474" y="1837.689" fill="#81b9ec"/>
+<use xlink:href="#cell" x="446" y="1837.689" fill="#81b9ec"/>
+<use xlink:href="#cell" x="278" y="1837.689" fill="#83d9c1"/>
+<use xlink:href="#cell" x="264" y="1837.689" fill="#83d9c1"/>
+<use xlink:href="#cell" x="236" y="1837.689" fill="#83d9c1"/>
+<use xlink:href="#cell" x="208" y="1837.689" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="180" y="1837.689" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="152" y="1837.689" fill="#81b9ec"/>
+<use xlink:href="#cell" x="453" y="1825.565" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="439" y="1825.565" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="411" y="1825.565" fill="#83d9c1"/>
+<use xlink:href="#cell" x="397" y="1825.565" fill="#83d9c1"/>
+<use xlink:href="#cell" x="369" y="1825.565" fill="#83d9c1"/>
+<use xlink:href="#cell" x="271" y="1825.565" fill="#83d9c1"/>
+<use xlink:href="#cell" x="243" y="1825.565" fill="#83d9c1"/>
+<use xlink:href="#cell" x="229" y="1825.565" fill="#83d9c1"/>
+<use xlink:href="#cell" x="159" y="1825.565" fill="#81b9ec"/>
+<use xlink:href="#cell" x="145" y="1825.565" fill="#81b9ec"/>
+<use xlink:href="#cell" x="460" y="1813.44" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="446" y="1813.44" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="432" y="1813.44" fill="#83d9c1"/>
+<use xlink:href="#cell" x="404" y="1813.44" fill="#83d9c1"/>
+<use xlink:href="#cell" x="376" y="1813.44" fill="#83d9c1"/>
+<use xlink:href="#cell" x="362" y="1813.44" fill="#83d9c1"/>
+<use xlink:href="#cell" x="425" y="1801.316" fill="#83d9c1"/>
+<use xlink:href="#cell" x="411" y="1801.316" fill="#83d9c1"/>
+<use xlink:href="#cell" x="397" y="1801.316" fill="#83d9c1"/>
+<use xlink:href="#cell" x="383" y="1801.316" fill="#83d9c1"/>
+<use xlink:href="#cell" x="446" y="1789.192" fill="#83d9c1"/>
+<use xlink:href="#cell" x="432" y="1789.192" fill="#83d9c1"/>
+<use xlink:href="#cell" x="404" y="1789.192" fill="#83d9c1"/>
+<use xlink:href="#cell" x="376" y="1789.192" fill="#83d9c1"/>
+<use xlink:href="#cell" x="362" y="1789.192" fill="#83d9c1"/>
+<use xlink:href="#cell" x="439" y="1777.067" fill="#83d9c1"/>
+<use xlink:href="#cell" x="411" y="1777.067" fill="#83d9c1"/>
+<use xlink:href="#cell" x="397" y="1777.067" fill="#83d9c1"/>
+<use xlink:href="#cell" x="369" y="1777.067" fill="#83d9c1"/>
+<line x1="285" y1="2067" x2="252" y2="2067" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="248,2067 256,2063 256,2071" fill="#102f44"/>
+<line x1="285" y1="2067" x2="318" y2="2067" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="322,2067 314,2071 314,2063" fill="#102f44"/>
+<line x1="191" y1="2067" x2="158" y2="2067" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="154,2067 162,2063 162,2071" fill="#102f44"/>
+<line x1="191" y1="2067" x2="224" y2="2067" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="228,2067 220,2071 220,2063" fill="#102f44"/>
+<line x1="379" y1="2067" x2="346" y2="2067" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="342,2067 350,2063 350,2071" fill="#102f44"/>
+<line x1="379" y1="2067" x2="412" y2="2067" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="416,2067 408,2071 408,2063" fill="#102f44"/>
+<circle cx="285" cy="2067" r="9" fill="#ffb341" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="238" cy="2067" r="8" fill="#83d9c1" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="191" cy="2067" r="8" fill="#81b9ec" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="144" cy="2067" r="8" fill="#83d9c1" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="332" cy="2067" r="8" fill="#83d9c1" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="379" cy="2067" r="8" fill="#81b9ec" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="426" cy="2067" r="8" fill="#83d9c1" stroke="#102f44" stroke-width="1.25"/>
+</g>
+<g id="row-2-C2-edge">
+<title>Row 2 (6, 2, 2, 0), half-turn, 136 hexagons</title>
+<rect x="555" y="1660" width="510" height="458" rx="14" fill="#fff" stroke="#bd8ca2" stroke-width="1.5"/>
+<rect x="571" y="1674" width="44" height="29" rx="5" fill="#102f44"/>
+<text x="593" y="1695" font-size="18" font-weight="700" fill="white" text-anchor="middle">02</text>
+<text x="703" y="1695" font-size="20" font-weight="700" fill="#102f44" text-anchor="middle">(6, 2, 2, 0)</text>
+<text x="971" y="1695" font-size="19" font-weight="600" fill="#913654" text-anchor="middle">Half-turn</text>
+<use xlink:href="#cell" x="768" y="1952.87" fill="#83d9c1"/>
+<use xlink:href="#cell" x="740" y="1952.87" fill="#83d9c1"/>
+<use xlink:href="#cell" x="726" y="1952.87" fill="#83d9c1"/>
+<use xlink:href="#cell" x="656" y="1952.87" fill="#81b9ec"/>
+<use xlink:href="#cell" x="642" y="1952.87" fill="#81b9ec"/>
+<use xlink:href="#cell" x="775" y="1940.746" fill="#83d9c1"/>
+<use xlink:href="#cell" x="761" y="1940.746" fill="#83d9c1"/>
+<use xlink:href="#cell" x="733" y="1940.746" fill="#83d9c1"/>
+<use xlink:href="#cell" x="705" y="1940.746" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="677" y="1940.746" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="649" y="1940.746" fill="#81b9ec"/>
+<use xlink:href="#cell" x="754" y="1928.622" fill="#83d9c1"/>
+<use xlink:href="#cell" x="740" y="1928.622" fill="#83d9c1"/>
+<use xlink:href="#cell" x="712" y="1928.622" fill="#83d9c1"/>
+<use xlink:href="#cell" x="698" y="1928.622" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="684" y="1928.622" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="670" y="1928.622" fill="#81b9ec"/>
+<use xlink:href="#cell" x="656" y="1928.622" fill="#81b9ec"/>
+<use xlink:href="#cell" x="642" y="1928.622" fill="#81b9ec"/>
+<use xlink:href="#cell" x="628" y="1928.622" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1013" y="1916.497" fill="#83d9c1"/>
+<use xlink:href="#cell" x="999" y="1916.497" fill="#83d9c1"/>
+<use xlink:href="#cell" x="775" y="1916.497" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="761" y="1916.497" fill="#83d9c1"/>
+<use xlink:href="#cell" x="733" y="1916.497" fill="#83d9c1"/>
+<use xlink:href="#cell" x="719" y="1916.497" fill="#83d9c1"/>
+<use xlink:href="#cell" x="663" y="1916.497" fill="#81b9ec"/>
+<use xlink:href="#cell" x="635" y="1916.497" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1006" y="1904.373" fill="#83d9c1"/>
+<use xlink:href="#cell" x="978" y="1904.373" fill="#83d9c1"/>
+<use xlink:href="#cell" x="768" y="1904.373" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="740" y="1904.373" fill="#83d9c1"/>
+<use xlink:href="#cell" x="712" y="1904.373" fill="#83d9c1"/>
+<use xlink:href="#cell" x="698" y="1904.373" fill="#83d9c1"/>
+<use xlink:href="#cell" x="670" y="1904.373" fill="#81b9ec"/>
+<use xlink:href="#cell" x="656" y="1904.373" fill="#81b9ec"/>
+<use xlink:href="#cell" x="628" y="1904.373" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="614" y="1904.373" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1027" y="1892.249" fill="#83d9c1"/>
+<use xlink:href="#cell" x="999" y="1892.249" fill="#83d9c1"/>
+<use xlink:href="#cell" x="985" y="1892.249" fill="#83d9c1"/>
+<use xlink:href="#cell" x="971" y="1892.249" fill="#83d9c1"/>
+<use xlink:href="#cell" x="831" y="1892.249" fill="#ffb341"/>
+<use xlink:href="#cell" x="817" y="1892.249" fill="#ffb341"/>
+<use xlink:href="#cell" x="789" y="1892.249" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="775" y="1892.249" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="747" y="1892.249" fill="#83d9c1"/>
+<use xlink:href="#cell" x="733" y="1892.249" fill="#83d9c1"/>
+<use xlink:href="#cell" x="705" y="1892.249" fill="#83d9c1"/>
+<use xlink:href="#cell" x="621" y="1892.249" fill="#83d9c1"/>
+<use xlink:href="#cell" x="593" y="1892.249" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1034" y="1880.124" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1020" y="1880.124" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1006" y="1880.124" fill="#83d9c1"/>
+<use xlink:href="#cell" x="852" y="1880.124" fill="#ffb341"/>
+<use xlink:href="#cell" x="824" y="1880.124" fill="#ffb341"/>
+<use xlink:href="#cell" x="782" y="1880.124" fill="#ffb341"/>
+<use xlink:href="#cell" x="642" y="1880.124" fill="#83d9c1"/>
+<use xlink:href="#cell" x="614" y="1880.124" fill="#83d9c1"/>
+<use xlink:href="#cell" x="600" y="1880.124" fill="#83d9c1"/>
+<use xlink:href="#cell" x="586" y="1880.124" fill="#83d9c1"/>
+<use xlink:href="#cell" x="999" y="1868" fill="#83d9c1"/>
+<use xlink:href="#cell" x="985" y="1868" fill="#83d9c1"/>
+<use xlink:href="#cell" x="971" y="1868" fill="#83d9c1"/>
+<use xlink:href="#cell" x="859" y="1868" fill="#ffb341"/>
+<use xlink:href="#cell" x="845" y="1868" fill="#ffb341"/>
+<use xlink:href="#cell" x="831" y="1868" fill="#ffb341"/>
+<use xlink:href="#cell" x="817" y="1868" fill="#ffb341"/>
+<use xlink:href="#cell" x="803" y="1868" fill="#ffb341"/>
+<use xlink:href="#cell" x="789" y="1868" fill="#ffb341"/>
+<use xlink:href="#cell" x="775" y="1868" fill="#ffb341"/>
+<use xlink:href="#cell" x="761" y="1868" fill="#ffb341"/>
+<use xlink:href="#cell" x="649" y="1868" fill="#83d9c1"/>
+<use xlink:href="#cell" x="635" y="1868" fill="#83d9c1"/>
+<use xlink:href="#cell" x="621" y="1868" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1034" y="1855.876" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1020" y="1855.876" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1006" y="1855.876" fill="#83d9c1"/>
+<use xlink:href="#cell" x="978" y="1855.876" fill="#83d9c1"/>
+<use xlink:href="#cell" x="838" y="1855.876" fill="#ffb341"/>
+<use xlink:href="#cell" x="796" y="1855.876" fill="#ffb341"/>
+<use xlink:href="#cell" x="768" y="1855.876" fill="#ffb341"/>
+<use xlink:href="#cell" x="614" y="1855.876" fill="#83d9c1"/>
+<use xlink:href="#cell" x="600" y="1855.876" fill="#83d9c1"/>
+<use xlink:href="#cell" x="586" y="1855.876" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1027" y="1843.751" fill="#83d9c1"/>
+<use xlink:href="#cell" x="999" y="1843.751" fill="#83d9c1"/>
+<use xlink:href="#cell" x="915" y="1843.751" fill="#83d9c1"/>
+<use xlink:href="#cell" x="887" y="1843.751" fill="#83d9c1"/>
+<use xlink:href="#cell" x="873" y="1843.751" fill="#83d9c1"/>
+<use xlink:href="#cell" x="845" y="1843.751" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="831" y="1843.751" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="803" y="1843.751" fill="#ffb341"/>
+<use xlink:href="#cell" x="789" y="1843.751" fill="#ffb341"/>
+<use xlink:href="#cell" x="649" y="1843.751" fill="#83d9c1"/>
+<use xlink:href="#cell" x="635" y="1843.751" fill="#83d9c1"/>
+<use xlink:href="#cell" x="621" y="1843.751" fill="#83d9c1"/>
+<use xlink:href="#cell" x="593" y="1843.751" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1006" y="1831.627" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="992" y="1831.627" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="964" y="1831.627" fill="#81b9ec"/>
+<use xlink:href="#cell" x="950" y="1831.627" fill="#81b9ec"/>
+<use xlink:href="#cell" x="922" y="1831.627" fill="#83d9c1"/>
+<use xlink:href="#cell" x="908" y="1831.627" fill="#83d9c1"/>
+<use xlink:href="#cell" x="880" y="1831.627" fill="#83d9c1"/>
+<use xlink:href="#cell" x="852" y="1831.627" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="642" y="1831.627" fill="#83d9c1"/>
+<use xlink:href="#cell" x="614" y="1831.627" fill="#83d9c1"/>
+<use xlink:href="#cell" x="985" y="1819.503" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="957" y="1819.503" fill="#81b9ec"/>
+<use xlink:href="#cell" x="901" y="1819.503" fill="#83d9c1"/>
+<use xlink:href="#cell" x="887" y="1819.503" fill="#83d9c1"/>
+<use xlink:href="#cell" x="859" y="1819.503" fill="#83d9c1"/>
+<use xlink:href="#cell" x="845" y="1819.503" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="621" y="1819.503" fill="#83d9c1"/>
+<use xlink:href="#cell" x="607" y="1819.503" fill="#83d9c1"/>
+<use xlink:href="#cell" x="992" y="1807.378" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="978" y="1807.378" fill="#81b9ec"/>
+<use xlink:href="#cell" x="964" y="1807.378" fill="#81b9ec"/>
+<use xlink:href="#cell" x="950" y="1807.378" fill="#81b9ec"/>
+<use xlink:href="#cell" x="936" y="1807.378" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="922" y="1807.378" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="908" y="1807.378" fill="#83d9c1"/>
+<use xlink:href="#cell" x="880" y="1807.378" fill="#83d9c1"/>
+<use xlink:href="#cell" x="866" y="1807.378" fill="#83d9c1"/>
+<use xlink:href="#cell" x="971" y="1795.254" fill="#81b9ec"/>
+<use xlink:href="#cell" x="943" y="1795.254" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="915" y="1795.254" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="887" y="1795.254" fill="#83d9c1"/>
+<use xlink:href="#cell" x="859" y="1795.254" fill="#83d9c1"/>
+<use xlink:href="#cell" x="845" y="1795.254" fill="#83d9c1"/>
+<use xlink:href="#cell" x="978" y="1783.13" fill="#81b9ec"/>
+<use xlink:href="#cell" x="964" y="1783.13" fill="#81b9ec"/>
+<use xlink:href="#cell" x="894" y="1783.13" fill="#83d9c1"/>
+<use xlink:href="#cell" x="880" y="1783.13" fill="#83d9c1"/>
+<use xlink:href="#cell" x="852" y="1783.13" fill="#83d9c1"/>
+<circle cx="810" cy="1868" r="6" fill="#fff" stroke="#913654" stroke-width="2"/>
+<circle cx="810" cy="1868" r="3" fill="#913654"/>
+<line x1="810" y1="2067" x2="777" y2="2067" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="773,2067 781,2063 781,2071" fill="#102f44"/>
+<line x1="810" y1="2067" x2="843" y2="2067" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="847,2067 839,2071 839,2063" fill="#102f44"/>
+<line x1="716" y1="2067" x2="683" y2="2067" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="679,2067 687,2063 687,2071" fill="#102f44"/>
+<line x1="716" y1="2067" x2="749" y2="2067" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="753,2067 745,2071 745,2063" fill="#102f44"/>
+<line x1="904" y1="2067" x2="871" y2="2067" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="867,2067 875,2063 875,2071" fill="#102f44"/>
+<line x1="904" y1="2067" x2="937" y2="2067" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="941,2067 933,2071 933,2063" fill="#102f44"/>
+<circle cx="810" cy="2067" r="9" fill="#ffb341" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="763" cy="2067" r="8" fill="#83d9c1" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="716" cy="2067" r="8" fill="#81b9ec" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="669" cy="2067" r="8" fill="#83d9c1" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="857" cy="2067" r="8" fill="#83d9c1" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="904" cy="2067" r="8" fill="#81b9ec" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="951" cy="2067" r="8" fill="#83d9c1" stroke="#102f44" stroke-width="1.25"/>
+</g>
+<g id="row-2-Cs-exchange">
+<title>Row 2 (6, 2, 2, 0), reflection, 136 hexagons</title>
+<rect x="1080" y="1660" width="510" height="458" rx="14" fill="#fff" stroke="#bd8ca2" stroke-width="1.5"/>
+<rect x="1096" y="1674" width="44" height="29" rx="5" fill="#102f44"/>
+<text x="1118" y="1695" font-size="18" font-weight="700" fill="white" text-anchor="middle">02</text>
+<text x="1228" y="1695" font-size="20" font-weight="700" fill="#102f44" text-anchor="middle">(6, 2, 2, 0)</text>
+<text x="1496" y="1695" font-size="19" font-weight="600" fill="#913654" text-anchor="middle">Reflection</text>
+<use xlink:href="#cell" x="1328" y="2001.368" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1314" y="2001.368" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1321" y="1989.244" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1293" y="1989.244" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1342" y="1977.119" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1314" y="1977.119" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1300" y="1977.119" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1286" y="1977.119" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1349" y="1964.995" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1335" y="1964.995" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1321" y="1964.995" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1314" y="1952.87" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1300" y="1952.87" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1286" y="1952.87" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1216" y="1952.87" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1202" y="1952.87" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1349" y="1940.746" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1335" y="1940.746" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1321" y="1940.746" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1293" y="1940.746" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1209" y="1940.746" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1181" y="1940.746" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1342" y="1928.622" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1314" y="1928.622" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1230" y="1928.622" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1202" y="1928.622" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1188" y="1928.622" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1174" y="1928.622" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1475" y="1916.497" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1447" y="1916.497" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1433" y="1916.497" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1363" y="1916.497" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1349" y="1916.497" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1321" y="1916.497" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1307" y="1916.497" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1279" y="1916.497" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1265" y="1916.497" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1237" y="1916.497" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1223" y="1916.497" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1209" y="1916.497" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1482" y="1904.373" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1468" y="1904.373" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1440" y="1904.373" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1412" y="1904.373" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1384" y="1904.373" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1356" y="1904.373" fill="#ffb341"/>
+<use xlink:href="#cell" x="1300" y="1904.373" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1272" y="1904.373" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1202" y="1904.373" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1188" y="1904.373" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1174" y="1904.373" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1461" y="1892.249" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1447" y="1892.249" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1419" y="1892.249" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1405" y="1892.249" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1391" y="1892.249" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1377" y="1892.249" fill="#ffb341"/>
+<use xlink:href="#cell" x="1363" y="1892.249" fill="#ffb341"/>
+<use xlink:href="#cell" x="1335" y="1892.249" fill="#ffb341"/>
+<use xlink:href="#cell" x="1307" y="1892.249" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1293" y="1892.249" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1279" y="1892.249" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1265" y="1892.249" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1251" y="1892.249" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1237" y="1892.249" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1223" y="1892.249" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1209" y="1892.249" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1181" y="1892.249" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1482" y="1880.124" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1468" y="1880.124" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1440" y="1880.124" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1426" y="1880.124" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1356" y="1880.124" fill="#ffb341"/>
+<use xlink:href="#cell" x="1342" y="1880.124" fill="#ffb341"/>
+<use xlink:href="#cell" x="1328" y="1880.124" fill="#ffb341"/>
+<use xlink:href="#cell" x="1286" y="1880.124" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1258" y="1880.124" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1230" y="1880.124" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1202" y="1880.124" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1475" y="1868" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1447" y="1868" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1419" y="1868" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1405" y="1868" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1377" y="1868" fill="#ffb341"/>
+<use xlink:href="#cell" x="1363" y="1868" fill="#ffb341"/>
+<use xlink:href="#cell" x="1349" y="1868" fill="#ffb341"/>
+<use xlink:href="#cell" x="1293" y="1868" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1279" y="1868" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1209" y="1868" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1195" y="1868" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1454" y="1855.876" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1440" y="1855.876" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1412" y="1855.876" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1370" y="1855.876" fill="#ffb341"/>
+<use xlink:href="#cell" x="1342" y="1855.876" fill="#ffb341"/>
+<use xlink:href="#cell" x="1328" y="1855.876" fill="#ffb341"/>
+<use xlink:href="#cell" x="1314" y="1855.876" fill="#ffb341"/>
+<use xlink:href="#cell" x="1405" y="1843.751" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1391" y="1843.751" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1349" y="1843.751" fill="#ffb341"/>
+<use xlink:href="#cell" x="1321" y="1843.751" fill="#ffb341"/>
+<use xlink:href="#cell" x="1426" y="1831.627" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1398" y="1831.627" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1356" y="1831.627" fill="#ffb341"/>
+<use xlink:href="#cell" x="1342" y="1831.627" fill="#ffb341"/>
+<use xlink:href="#cell" x="1433" y="1819.503" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1419" y="1819.503" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1405" y="1819.503" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1391" y="1819.503" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1377" y="1819.503" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1412" y="1807.378" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1384" y="1807.378" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1489" y="1795.254" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1461" y="1795.254" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1447" y="1795.254" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1419" y="1795.254" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1405" y="1795.254" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1496" y="1783.13" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1482" y="1783.13" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1454" y="1783.13" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1426" y="1783.13" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1475" y="1771.005" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1461" y="1771.005" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1433" y="1771.005" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1419" y="1771.005" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1496" y="1758.881" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1482" y="1758.881" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1454" y="1758.881" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1440" y="1758.881" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1489" y="1746.756" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1461" y="1746.756" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1433" y="1746.756" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1419" y="1746.756" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1468" y="1734.632" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1454" y="1734.632" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1426" y="1734.632" fill="#83d9c1"/>
+<line x1="1304" y1="1790.058" x2="1408" y2="1970.191" stroke="#fff" stroke-width="4" stroke-dasharray="8 4"/>
+<line x1="1304" y1="1790.058" x2="1408" y2="1970.191" stroke="#913654" stroke-width="2" stroke-dasharray="8 4"/>
+<line x1="1335" y1="2067" x2="1302" y2="2067" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="1298,2067 1306,2063 1306,2071" fill="#102f44"/>
+<line x1="1335" y1="2067" x2="1368" y2="2067" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="1372,2067 1364,2071 1364,2063" fill="#102f44"/>
+<line x1="1241" y1="2067" x2="1208" y2="2067" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="1204,2067 1212,2063 1212,2071" fill="#102f44"/>
+<line x1="1241" y1="2067" x2="1274" y2="2067" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="1278,2067 1270,2071 1270,2063" fill="#102f44"/>
+<line x1="1429" y1="2067" x2="1396" y2="2067" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="1392,2067 1400,2063 1400,2071" fill="#102f44"/>
+<line x1="1429" y1="2067" x2="1462" y2="2067" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="1466,2067 1458,2071 1458,2063" fill="#102f44"/>
+<circle cx="1335" cy="2067" r="9" fill="#ffb341" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="1288" cy="2067" r="8" fill="#83d9c1" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="1241" cy="2067" r="8" fill="#81b9ec" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="1194" cy="2067" r="8" fill="#83d9c1" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="1382" cy="2067" r="8" fill="#83d9c1" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="1429" cy="2067" r="8" fill="#81b9ec" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="1476" cy="2067" r="8" fill="#83d9c1" stroke="#102f44" stroke-width="1.25"/>
+</g>
+<g id="row-7-C1">
+<title>Row 7 (6, 4, 4, 2), asymmetric, 136 hexagons</title>
+<rect x="30" y="2134" width="510" height="458" rx="14" fill="#fff" stroke="#c3d6dd" stroke-width="1.5"/>
+<rect x="46" y="2148" width="44" height="29" rx="5" fill="#102f44"/>
+<text x="68" y="2169" font-size="18" font-weight="700" fill="white" text-anchor="middle">07</text>
+<text x="178" y="2169" font-size="20" font-weight="700" fill="#102f44" text-anchor="middle">(6, 4, 4, 2)</text>
+<text x="446" y="2169" font-size="19" font-weight="600" fill="#486478" text-anchor="middle">Asymmetric</text>
+<use xlink:href="#cell" x="278" y="2457.181" fill="#83d9c1"/>
+<use xlink:href="#cell" x="264" y="2457.181" fill="#83d9c1"/>
+<use xlink:href="#cell" x="299" y="2445.057" fill="#83d9c1"/>
+<use xlink:href="#cell" x="271" y="2445.057" fill="#83d9c1"/>
+<use xlink:href="#cell" x="404" y="2432.933" fill="#83d9c1"/>
+<use xlink:href="#cell" x="376" y="2432.933" fill="#83d9c1"/>
+<use xlink:href="#cell" x="362" y="2432.933" fill="#83d9c1"/>
+<use xlink:href="#cell" x="334" y="2432.933" fill="#83d9c1"/>
+<use xlink:href="#cell" x="306" y="2432.933" fill="#83d9c1"/>
+<use xlink:href="#cell" x="292" y="2432.933" fill="#83d9c1"/>
+<use xlink:href="#cell" x="278" y="2432.933" fill="#83d9c1"/>
+<use xlink:href="#cell" x="250" y="2432.933" fill="#83d9c1"/>
+<use xlink:href="#cell" x="411" y="2420.808" fill="#83d9c1"/>
+<use xlink:href="#cell" x="397" y="2420.808" fill="#83d9c1"/>
+<use xlink:href="#cell" x="369" y="2420.808" fill="#83d9c1"/>
+<use xlink:href="#cell" x="341" y="2420.808" fill="#83d9c1"/>
+<use xlink:href="#cell" x="327" y="2420.808" fill="#83d9c1"/>
+<use xlink:href="#cell" x="271" y="2420.808" fill="#83d9c1"/>
+<use xlink:href="#cell" x="257" y="2420.808" fill="#83d9c1"/>
+<use xlink:href="#cell" x="243" y="2420.808" fill="#83d9c1"/>
+<use xlink:href="#cell" x="390" y="2408.684" fill="#83d9c1"/>
+<use xlink:href="#cell" x="376" y="2408.684" fill="#83d9c1"/>
+<use xlink:href="#cell" x="362" y="2408.684" fill="#83d9c1"/>
+<use xlink:href="#cell" x="348" y="2408.684" fill="#83d9c1"/>
+<use xlink:href="#cell" x="306" y="2408.684" fill="#83d9c1"/>
+<use xlink:href="#cell" x="292" y="2408.684" fill="#83d9c1"/>
+<use xlink:href="#cell" x="278" y="2408.684" fill="#83d9c1"/>
+<use xlink:href="#cell" x="411" y="2396.56" fill="#83d9c1"/>
+<use xlink:href="#cell" x="397" y="2396.56" fill="#83d9c1"/>
+<use xlink:href="#cell" x="369" y="2396.56" fill="#83d9c1"/>
+<use xlink:href="#cell" x="341" y="2396.56" fill="#83d9c1"/>
+<use xlink:href="#cell" x="327" y="2396.56" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="299" y="2396.56" fill="#83d9c1"/>
+<use xlink:href="#cell" x="271" y="2396.56" fill="#83d9c1"/>
+<use xlink:href="#cell" x="257" y="2396.56" fill="#83d9c1"/>
+<use xlink:href="#cell" x="243" y="2396.56" fill="#83d9c1"/>
+<use xlink:href="#cell" x="404" y="2384.435" fill="#83d9c1"/>
+<use xlink:href="#cell" x="376" y="2384.435" fill="#83d9c1"/>
+<use xlink:href="#cell" x="362" y="2384.435" fill="#83d9c1"/>
+<use xlink:href="#cell" x="334" y="2384.435" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="278" y="2384.435" fill="#83d9c1"/>
+<use xlink:href="#cell" x="250" y="2384.435" fill="#83d9c1"/>
+<use xlink:href="#cell" x="327" y="2372.311" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="313" y="2372.311" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="285" y="2372.311" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="271" y="2372.311" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="173" y="2372.311" fill="#83d9c1"/>
+<use xlink:href="#cell" x="159" y="2372.311" fill="#83d9c1"/>
+<use xlink:href="#cell" x="404" y="2360.187" fill="#81b9ec"/>
+<use xlink:href="#cell" x="376" y="2360.187" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="348" y="2360.187" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="320" y="2360.187" fill="#ffb341"/>
+<use xlink:href="#cell" x="292" y="2360.187" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="250" y="2360.187" fill="#81b9ec"/>
+<use xlink:href="#cell" x="222" y="2360.187" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="194" y="2360.187" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="166" y="2360.187" fill="#83d9c1"/>
+<use xlink:href="#cell" x="411" y="2348.062" fill="#81b9ec"/>
+<use xlink:href="#cell" x="397" y="2348.062" fill="#81b9ec"/>
+<use xlink:href="#cell" x="383" y="2348.062" fill="#81b9ec"/>
+<use xlink:href="#cell" x="369" y="2348.062" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="355" y="2348.062" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="341" y="2348.062" fill="#ffb341"/>
+<use xlink:href="#cell" x="327" y="2348.062" fill="#ffb341"/>
+<use xlink:href="#cell" x="299" y="2348.062" fill="#ffb341"/>
+<use xlink:href="#cell" x="285" y="2348.062" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="257" y="2348.062" fill="#81b9ec"/>
+<use xlink:href="#cell" x="243" y="2348.062" fill="#81b9ec"/>
+<use xlink:href="#cell" x="229" y="2348.062" fill="#81b9ec"/>
+<use xlink:href="#cell" x="215" y="2348.062" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="201" y="2348.062" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="187" y="2348.062" fill="#83d9c1"/>
+<use xlink:href="#cell" x="173" y="2348.062" fill="#83d9c1"/>
+<use xlink:href="#cell" x="145" y="2348.062" fill="#83d9c1"/>
+<use xlink:href="#cell" x="390" y="2335.938" fill="#81b9ec"/>
+<use xlink:href="#cell" x="320" y="2335.938" fill="#ffb341"/>
+<use xlink:href="#cell" x="306" y="2335.938" fill="#ffb341"/>
+<use xlink:href="#cell" x="236" y="2335.938" fill="#81b9ec"/>
+<use xlink:href="#cell" x="166" y="2335.938" fill="#83d9c1"/>
+<use xlink:href="#cell" x="152" y="2335.938" fill="#83d9c1"/>
+<use xlink:href="#cell" x="138" y="2335.938" fill="#83d9c1"/>
+<use xlink:href="#cell" x="425" y="2323.813" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="411" y="2323.813" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="397" y="2323.813" fill="#81b9ec"/>
+<use xlink:href="#cell" x="383" y="2323.813" fill="#81b9ec"/>
+<use xlink:href="#cell" x="369" y="2323.813" fill="#81b9ec"/>
+<use xlink:href="#cell" x="341" y="2323.813" fill="#ffb341"/>
+<use xlink:href="#cell" x="327" y="2323.813" fill="#ffb341"/>
+<use xlink:href="#cell" x="299" y="2323.813" fill="#ffb341"/>
+<use xlink:href="#cell" x="285" y="2323.813" fill="#ffb341"/>
+<use xlink:href="#cell" x="271" y="2323.813" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="257" y="2323.813" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="243" y="2323.813" fill="#81b9ec"/>
+<use xlink:href="#cell" x="229" y="2323.813" fill="#81b9ec"/>
+<use xlink:href="#cell" x="215" y="2323.813" fill="#81b9ec"/>
+<use xlink:href="#cell" x="187" y="2323.813" fill="#83d9c1"/>
+<use xlink:href="#cell" x="173" y="2323.813" fill="#83d9c1"/>
+<use xlink:href="#cell" x="159" y="2323.813" fill="#83d9c1"/>
+<use xlink:href="#cell" x="418" y="2311.689" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="404" y="2311.689" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="376" y="2311.689" fill="#81b9ec"/>
+<use xlink:href="#cell" x="334" y="2311.689" fill="#ffb341"/>
+<use xlink:href="#cell" x="306" y="2311.689" fill="#ffb341"/>
+<use xlink:href="#cell" x="278" y="2311.689" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="250" y="2311.689" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="222" y="2311.689" fill="#81b9ec"/>
+<use xlink:href="#cell" x="180" y="2311.689" fill="#83d9c1"/>
+<use xlink:href="#cell" x="152" y="2311.689" fill="#83d9c1"/>
+<use xlink:href="#cell" x="138" y="2311.689" fill="#83d9c1"/>
+<use xlink:href="#cell" x="124" y="2311.689" fill="#83d9c1"/>
+<use xlink:href="#cell" x="439" y="2299.565" fill="#83d9c1"/>
+<use xlink:href="#cell" x="411" y="2299.565" fill="#83d9c1"/>
+<use xlink:href="#cell" x="313" y="2299.565" fill="#ffb341"/>
+<use xlink:href="#cell" x="299" y="2299.565" fill="#ffb341"/>
+<use xlink:href="#cell" x="159" y="2299.565" fill="#83d9c1"/>
+<use xlink:href="#cell" x="131" y="2299.565" fill="#83d9c1"/>
+<use xlink:href="#cell" x="446" y="2287.44" fill="#83d9c1"/>
+<use xlink:href="#cell" x="432" y="2287.44" fill="#83d9c1"/>
+<use xlink:href="#cell" x="418" y="2287.44" fill="#83d9c1"/>
+<use xlink:href="#cell" x="390" y="2287.44" fill="#83d9c1"/>
+<use xlink:href="#cell" x="166" y="2287.44" fill="#83d9c1"/>
+<use xlink:href="#cell" x="152" y="2287.44" fill="#83d9c1"/>
+<use xlink:href="#cell" x="411" y="2275.316" fill="#83d9c1"/>
+<use xlink:href="#cell" x="397" y="2275.316" fill="#83d9c1"/>
+<use xlink:href="#cell" x="383" y="2275.316" fill="#83d9c1"/>
+<use xlink:href="#cell" x="432" y="2263.192" fill="#83d9c1"/>
+<use xlink:href="#cell" x="418" y="2263.192" fill="#83d9c1"/>
+<use xlink:href="#cell" x="404" y="2263.192" fill="#83d9c1"/>
+<use xlink:href="#cell" x="425" y="2251.067" fill="#83d9c1"/>
+<use xlink:href="#cell" x="397" y="2251.067" fill="#83d9c1"/>
+<use xlink:href="#cell" x="383" y="2251.067" fill="#83d9c1"/>
+<use xlink:href="#cell" x="369" y="2251.067" fill="#83d9c1"/>
+<use xlink:href="#cell" x="404" y="2238.943" fill="#83d9c1"/>
+<use xlink:href="#cell" x="376" y="2238.943" fill="#83d9c1"/>
+<use xlink:href="#cell" x="411" y="2226.819" fill="#83d9c1"/>
+<use xlink:href="#cell" x="397" y="2226.819" fill="#83d9c1"/>
+<line x1="285" y1="2541" x2="250.25" y2="2521.777" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="246.75,2519.841 255.687,2520.213 251.814,2527.213" fill="#102f44"/>
+<line x1="285" y1="2541" x2="319.75" y2="2560.223" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="323.25,2562.159 314.313,2561.787 318.186,2554.787" fill="#102f44"/>
+<line x1="238" y1="2567" x2="205" y2="2567" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="201,2567 209,2563 209,2571" fill="#102f44"/>
+<line x1="238" y1="2567" x2="272.75" y2="2547.777" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="276.25,2545.841 271.186,2553.213 267.313,2546.213" fill="#102f44"/>
+<line x1="332" y1="2515" x2="297.25" y2="2534.223" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="293.75,2536.159 298.814,2528.787 302.687,2535.787" fill="#102f44"/>
+<line x1="332" y1="2515" x2="365" y2="2515" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="369,2515 361,2519 361,2511" fill="#102f44"/>
+<circle cx="285" cy="2541" r="9" fill="#ffb341" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="238" cy="2515" r="8" fill="#83d9c1" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="332" cy="2567" r="8" fill="#83d9c1" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="238" cy="2567" r="8" fill="#81b9ec" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="191" cy="2567" r="8" fill="#83d9c1" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="332" cy="2515" r="8" fill="#81b9ec" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="379" cy="2515" r="8" fill="#83d9c1" stroke="#102f44" stroke-width="1.25"/>
+</g>
+<g id="row-7-C2-edge">
+<title>Row 7 (6, 4, 4, 2), half-turn, 136 hexagons</title>
+<rect x="555" y="2134" width="510" height="458" rx="14" fill="#fff" stroke="#bd8ca2" stroke-width="1.5"/>
+<rect x="571" y="2148" width="44" height="29" rx="5" fill="#102f44"/>
+<text x="593" y="2169" font-size="18" font-weight="700" fill="white" text-anchor="middle">07</text>
+<text x="703" y="2169" font-size="20" font-weight="700" fill="#102f44" text-anchor="middle">(6, 4, 4, 2)</text>
+<text x="971" y="2169" font-size="19" font-weight="600" fill="#913654" text-anchor="middle">Half-turn</text>
+<use xlink:href="#cell" x="785.5" y="2469.306" fill="#83d9c1"/>
+<use xlink:href="#cell" x="771.5" y="2469.306" fill="#83d9c1"/>
+<use xlink:href="#cell" x="806.5" y="2457.181" fill="#83d9c1"/>
+<use xlink:href="#cell" x="778.5" y="2457.181" fill="#83d9c1"/>
+<use xlink:href="#cell" x="813.5" y="2445.057" fill="#83d9c1"/>
+<use xlink:href="#cell" x="799.5" y="2445.057" fill="#83d9c1"/>
+<use xlink:href="#cell" x="785.5" y="2445.057" fill="#83d9c1"/>
+<use xlink:href="#cell" x="757.5" y="2445.057" fill="#83d9c1"/>
+<use xlink:href="#cell" x="778.5" y="2432.933" fill="#83d9c1"/>
+<use xlink:href="#cell" x="764.5" y="2432.933" fill="#83d9c1"/>
+<use xlink:href="#cell" x="750.5" y="2432.933" fill="#83d9c1"/>
+<use xlink:href="#cell" x="799.5" y="2420.808" fill="#83d9c1"/>
+<use xlink:href="#cell" x="785.5" y="2420.808" fill="#83d9c1"/>
+<use xlink:href="#cell" x="771.5" y="2420.808" fill="#83d9c1"/>
+<use xlink:href="#cell" x="960.5" y="2408.684" fill="#83d9c1"/>
+<use xlink:href="#cell" x="946.5" y="2408.684" fill="#83d9c1"/>
+<use xlink:href="#cell" x="792.5" y="2408.684" fill="#83d9c1"/>
+<use xlink:href="#cell" x="764.5" y="2408.684" fill="#83d9c1"/>
+<use xlink:href="#cell" x="750.5" y="2408.684" fill="#83d9c1"/>
+<use xlink:href="#cell" x="736.5" y="2408.684" fill="#83d9c1"/>
+<use xlink:href="#cell" x="981.5" y="2396.56" fill="#83d9c1"/>
+<use xlink:href="#cell" x="953.5" y="2396.56" fill="#83d9c1"/>
+<use xlink:href="#cell" x="771.5" y="2396.56" fill="#83d9c1"/>
+<use xlink:href="#cell" x="743.5" y="2396.56" fill="#83d9c1"/>
+<use xlink:href="#cell" x="988.5" y="2384.435" fill="#83d9c1"/>
+<use xlink:href="#cell" x="974.5" y="2384.435" fill="#83d9c1"/>
+<use xlink:href="#cell" x="960.5" y="2384.435" fill="#83d9c1"/>
+<use xlink:href="#cell" x="932.5" y="2384.435" fill="#83d9c1"/>
+<use xlink:href="#cell" x="820.5" y="2384.435" fill="#ffb341"/>
+<use xlink:href="#cell" x="806.5" y="2384.435" fill="#ffb341"/>
+<use xlink:href="#cell" x="778.5" y="2384.435" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="764.5" y="2384.435" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="953.5" y="2372.311" fill="#83d9c1"/>
+<use xlink:href="#cell" x="939.5" y="2372.311" fill="#83d9c1"/>
+<use xlink:href="#cell" x="925.5" y="2372.311" fill="#83d9c1"/>
+<use xlink:href="#cell" x="897.5" y="2372.311" fill="#81b9ec"/>
+<use xlink:href="#cell" x="883.5" y="2372.311" fill="#81b9ec"/>
+<use xlink:href="#cell" x="813.5" y="2372.311" fill="#ffb341"/>
+<use xlink:href="#cell" x="785.5" y="2372.311" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="974.5" y="2360.187" fill="#83d9c1"/>
+<use xlink:href="#cell" x="960.5" y="2360.187" fill="#83d9c1"/>
+<use xlink:href="#cell" x="946.5" y="2360.187" fill="#83d9c1"/>
+<use xlink:href="#cell" x="890.5" y="2360.187" fill="#81b9ec"/>
+<use xlink:href="#cell" x="862.5" y="2360.187" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="834.5" y="2360.187" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="806.5" y="2360.187" fill="#ffb341"/>
+<use xlink:href="#cell" x="792.5" y="2360.187" fill="#ffb341"/>
+<use xlink:href="#cell" x="778.5" y="2360.187" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="750.5" y="2360.187" fill="#81b9ec"/>
+<use xlink:href="#cell" x="736.5" y="2360.187" fill="#81b9ec"/>
+<use xlink:href="#cell" x="708.5" y="2360.187" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="680.5" y="2360.187" fill="#83d9c1"/>
+<use xlink:href="#cell" x="666.5" y="2360.187" fill="#83d9c1"/>
+<use xlink:href="#cell" x="967.5" y="2348.062" fill="#83d9c1"/>
+<use xlink:href="#cell" x="939.5" y="2348.062" fill="#83d9c1"/>
+<use xlink:href="#cell" x="925.5" y="2348.062" fill="#83d9c1"/>
+<use xlink:href="#cell" x="911.5" y="2348.062" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="897.5" y="2348.062" fill="#81b9ec"/>
+<use xlink:href="#cell" x="883.5" y="2348.062" fill="#81b9ec"/>
+<use xlink:href="#cell" x="869.5" y="2348.062" fill="#81b9ec"/>
+<use xlink:href="#cell" x="855.5" y="2348.062" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="841.5" y="2348.062" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="827.5" y="2348.062" fill="#ffb341"/>
+<use xlink:href="#cell" x="813.5" y="2348.062" fill="#ffb341"/>
+<use xlink:href="#cell" x="743.5" y="2348.062" fill="#81b9ec"/>
+<use xlink:href="#cell" x="715.5" y="2348.062" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="701.5" y="2348.062" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="673.5" y="2348.062" fill="#83d9c1"/>
+<use xlink:href="#cell" x="946.5" y="2335.938" fill="#83d9c1"/>
+<use xlink:href="#cell" x="918.5" y="2335.938" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="904.5" y="2335.938" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="876.5" y="2335.938" fill="#81b9ec"/>
+<use xlink:href="#cell" x="806.5" y="2335.938" fill="#ffb341"/>
+<use xlink:href="#cell" x="792.5" y="2335.938" fill="#ffb341"/>
+<use xlink:href="#cell" x="778.5" y="2335.938" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="764.5" y="2335.938" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="750.5" y="2335.938" fill="#81b9ec"/>
+<use xlink:href="#cell" x="736.5" y="2335.938" fill="#81b9ec"/>
+<use xlink:href="#cell" x="722.5" y="2335.938" fill="#81b9ec"/>
+<use xlink:href="#cell" x="708.5" y="2335.938" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="694.5" y="2335.938" fill="#83d9c1"/>
+<use xlink:href="#cell" x="680.5" y="2335.938" fill="#83d9c1"/>
+<use xlink:href="#cell" x="652.5" y="2335.938" fill="#83d9c1"/>
+<use xlink:href="#cell" x="953.5" y="2323.813" fill="#83d9c1"/>
+<use xlink:href="#cell" x="939.5" y="2323.813" fill="#83d9c1"/>
+<use xlink:href="#cell" x="911.5" y="2323.813" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="883.5" y="2323.813" fill="#81b9ec"/>
+<use xlink:href="#cell" x="869.5" y="2323.813" fill="#81b9ec"/>
+<use xlink:href="#cell" x="841.5" y="2323.813" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="827.5" y="2323.813" fill="#ffb341"/>
+<use xlink:href="#cell" x="813.5" y="2323.813" fill="#ffb341"/>
+<use xlink:href="#cell" x="785.5" y="2323.813" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="757.5" y="2323.813" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="729.5" y="2323.813" fill="#81b9ec"/>
+<use xlink:href="#cell" x="673.5" y="2323.813" fill="#83d9c1"/>
+<use xlink:href="#cell" x="659.5" y="2323.813" fill="#83d9c1"/>
+<use xlink:href="#cell" x="645.5" y="2323.813" fill="#83d9c1"/>
+<use xlink:href="#cell" x="834.5" y="2311.689" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="806.5" y="2311.689" fill="#ffb341"/>
+<use xlink:href="#cell" x="736.5" y="2311.689" fill="#81b9ec"/>
+<use xlink:href="#cell" x="722.5" y="2311.689" fill="#81b9ec"/>
+<use xlink:href="#cell" x="694.5" y="2311.689" fill="#83d9c1"/>
+<use xlink:href="#cell" x="680.5" y="2311.689" fill="#83d9c1"/>
+<use xlink:href="#cell" x="666.5" y="2311.689" fill="#83d9c1"/>
+<use xlink:href="#cell" x="855.5" y="2299.565" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="841.5" y="2299.565" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="813.5" y="2299.565" fill="#ffb341"/>
+<use xlink:href="#cell" x="799.5" y="2299.565" fill="#ffb341"/>
+<use xlink:href="#cell" x="687.5" y="2299.565" fill="#83d9c1"/>
+<use xlink:href="#cell" x="659.5" y="2299.565" fill="#83d9c1"/>
+<use xlink:href="#cell" x="645.5" y="2299.565" fill="#83d9c1"/>
+<use xlink:href="#cell" x="631.5" y="2299.565" fill="#83d9c1"/>
+<use xlink:href="#cell" x="876.5" y="2287.44" fill="#83d9c1"/>
+<use xlink:href="#cell" x="848.5" y="2287.44" fill="#83d9c1"/>
+<use xlink:href="#cell" x="666.5" y="2287.44" fill="#83d9c1"/>
+<use xlink:href="#cell" x="638.5" y="2287.44" fill="#83d9c1"/>
+<use xlink:href="#cell" x="883.5" y="2275.316" fill="#83d9c1"/>
+<use xlink:href="#cell" x="869.5" y="2275.316" fill="#83d9c1"/>
+<use xlink:href="#cell" x="855.5" y="2275.316" fill="#83d9c1"/>
+<use xlink:href="#cell" x="827.5" y="2275.316" fill="#83d9c1"/>
+<use xlink:href="#cell" x="673.5" y="2275.316" fill="#83d9c1"/>
+<use xlink:href="#cell" x="659.5" y="2275.316" fill="#83d9c1"/>
+<use xlink:href="#cell" x="848.5" y="2263.192" fill="#83d9c1"/>
+<use xlink:href="#cell" x="834.5" y="2263.192" fill="#83d9c1"/>
+<use xlink:href="#cell" x="820.5" y="2263.192" fill="#83d9c1"/>
+<use xlink:href="#cell" x="869.5" y="2251.067" fill="#83d9c1"/>
+<use xlink:href="#cell" x="855.5" y="2251.067" fill="#83d9c1"/>
+<use xlink:href="#cell" x="841.5" y="2251.067" fill="#83d9c1"/>
+<use xlink:href="#cell" x="862.5" y="2238.943" fill="#83d9c1"/>
+<use xlink:href="#cell" x="834.5" y="2238.943" fill="#83d9c1"/>
+<use xlink:href="#cell" x="820.5" y="2238.943" fill="#83d9c1"/>
+<use xlink:href="#cell" x="806.5" y="2238.943" fill="#83d9c1"/>
+<use xlink:href="#cell" x="841.5" y="2226.819" fill="#83d9c1"/>
+<use xlink:href="#cell" x="813.5" y="2226.819" fill="#83d9c1"/>
+<use xlink:href="#cell" x="848.5" y="2214.694" fill="#83d9c1"/>
+<use xlink:href="#cell" x="834.5" y="2214.694" fill="#83d9c1"/>
+<circle cx="810" cy="2342" r="6" fill="#fff" stroke="#913654" stroke-width="2"/>
+<circle cx="810" cy="2342" r="3" fill="#913654"/>
+<line x1="810" y1="2541" x2="775.25" y2="2521.777" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="771.75,2519.841 780.687,2520.213 776.814,2527.213" fill="#102f44"/>
+<line x1="810" y1="2541" x2="844.75" y2="2560.223" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="848.25,2562.159 839.313,2561.787 843.186,2554.787" fill="#102f44"/>
+<line x1="763" y1="2567" x2="730" y2="2567" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="726,2567 734,2563 734,2571" fill="#102f44"/>
+<line x1="763" y1="2567" x2="797.75" y2="2547.777" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="801.25,2545.841 796.186,2553.213 792.313,2546.213" fill="#102f44"/>
+<line x1="857" y1="2515" x2="822.25" y2="2534.223" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="818.75,2536.159 823.814,2528.787 827.687,2535.787" fill="#102f44"/>
+<line x1="857" y1="2515" x2="890" y2="2515" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="894,2515 886,2519 886,2511" fill="#102f44"/>
+<circle cx="810" cy="2541" r="9" fill="#ffb341" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="763" cy="2515" r="8" fill="#83d9c1" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="857" cy="2567" r="8" fill="#83d9c1" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="763" cy="2567" r="8" fill="#81b9ec" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="716" cy="2567" r="8" fill="#83d9c1" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="857" cy="2515" r="8" fill="#81b9ec" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="904" cy="2515" r="8" fill="#83d9c1" stroke="#102f44" stroke-width="1.25"/>
+</g>
+<g id="row-7-Cs-exchange">
+<title>Row 7 (6, 4, 4, 2), reflection, 136 hexagons</title>
+<rect x="1080" y="2134" width="510" height="458" rx="14" fill="#fff" stroke="#bd8ca2" stroke-width="1.5"/>
+<rect x="1096" y="2148" width="44" height="29" rx="5" fill="#102f44"/>
+<text x="1118" y="2169" font-size="18" font-weight="700" fill="white" text-anchor="middle">07</text>
+<text x="1228" y="2169" font-size="20" font-weight="700" fill="#102f44" text-anchor="middle">(6, 4, 4, 2)</text>
+<text x="1496" y="2169" font-size="19" font-weight="600" fill="#913654" text-anchor="middle">Reflection</text>
+<use xlink:href="#cell" x="1261.5" y="2463.244" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1247.5" y="2463.244" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1408.5" y="2451.119" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1394.5" y="2451.119" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1282.5" y="2451.119" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1254.5" y="2451.119" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1401.5" y="2438.995" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1373.5" y="2438.995" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1345.5" y="2438.995" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1317.5" y="2438.995" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1289.5" y="2438.995" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1275.5" y="2438.995" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1261.5" y="2438.995" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1233.5" y="2438.995" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1422.5" y="2426.87" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1394.5" y="2426.87" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1380.5" y="2426.87" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1366.5" y="2426.87" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1352.5" y="2426.87" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1338.5" y="2426.87" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1324.5" y="2426.87" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1310.5" y="2426.87" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1254.5" y="2426.87" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1240.5" y="2426.87" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1226.5" y="2426.87" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1429.5" y="2414.746" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1415.5" y="2414.746" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1401.5" y="2414.746" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1331.5" y="2414.746" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1289.5" y="2414.746" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1275.5" y="2414.746" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1261.5" y="2414.746" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1408.5" y="2402.622" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1394.5" y="2402.622" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1380.5" y="2402.622" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1352.5" y="2402.622" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1338.5" y="2402.622" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1324.5" y="2402.622" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1310.5" y="2402.622" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1282.5" y="2402.622" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1254.5" y="2402.622" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1240.5" y="2402.622" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1226.5" y="2402.622" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1443.5" y="2390.497" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1429.5" y="2390.497" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1415.5" y="2390.497" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1387.5" y="2390.497" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1345.5" y="2390.497" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1317.5" y="2390.497" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1261.5" y="2390.497" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1233.5" y="2390.497" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1436.5" y="2378.373" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1408.5" y="2378.373" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1310.5" y="2378.373" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1296.5" y="2378.373" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1268.5" y="2378.373" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1254.5" y="2378.373" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1415.5" y="2366.249" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1401.5" y="2366.249" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1331.5" y="2366.249" fill="#ffb341"/>
+<use xlink:href="#cell" x="1303.5" y="2366.249" fill="#ffb341"/>
+<use xlink:href="#cell" x="1275.5" y="2366.249" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1338.5" y="2354.124" fill="#ffb341"/>
+<use xlink:href="#cell" x="1324.5" y="2354.124" fill="#ffb341"/>
+<use xlink:href="#cell" x="1296.5" y="2354.124" fill="#ffb341"/>
+<use xlink:href="#cell" x="1282.5" y="2354.124" fill="#ffb341"/>
+<use xlink:href="#cell" x="1268.5" y="2354.124" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1317.5" y="2342" fill="#ffb341"/>
+<use xlink:href="#cell" x="1303.5" y="2342" fill="#ffb341"/>
+<use xlink:href="#cell" x="1338.5" y="2329.876" fill="#ffb341"/>
+<use xlink:href="#cell" x="1324.5" y="2329.876" fill="#ffb341"/>
+<use xlink:href="#cell" x="1296.5" y="2329.876" fill="#ffb341"/>
+<use xlink:href="#cell" x="1282.5" y="2329.876" fill="#ffb341"/>
+<use xlink:href="#cell" x="1268.5" y="2329.876" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1415.5" y="2317.751" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1401.5" y="2317.751" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1331.5" y="2317.751" fill="#ffb341"/>
+<use xlink:href="#cell" x="1303.5" y="2317.751" fill="#ffb341"/>
+<use xlink:href="#cell" x="1275.5" y="2317.751" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1436.5" y="2305.627" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1408.5" y="2305.627" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1310.5" y="2305.627" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1296.5" y="2305.627" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1268.5" y="2305.627" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1254.5" y="2305.627" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1443.5" y="2293.503" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1429.5" y="2293.503" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1415.5" y="2293.503" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1387.5" y="2293.503" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1345.5" y="2293.503" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1317.5" y="2293.503" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1261.5" y="2293.503" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1233.5" y="2293.503" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1408.5" y="2281.378" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1394.5" y="2281.378" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1380.5" y="2281.378" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1352.5" y="2281.378" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1338.5" y="2281.378" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1324.5" y="2281.378" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1310.5" y="2281.378" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1282.5" y="2281.378" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1254.5" y="2281.378" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1240.5" y="2281.378" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1226.5" y="2281.378" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1429.5" y="2269.254" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1415.5" y="2269.254" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1401.5" y="2269.254" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1331.5" y="2269.254" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1289.5" y="2269.254" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1275.5" y="2269.254" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1261.5" y="2269.254" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1422.5" y="2257.13" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1394.5" y="2257.13" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1380.5" y="2257.13" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1366.5" y="2257.13" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1352.5" y="2257.13" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1338.5" y="2257.13" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1324.5" y="2257.13" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1310.5" y="2257.13" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1254.5" y="2257.13" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1240.5" y="2257.13" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1226.5" y="2257.13" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1401.5" y="2245.005" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1373.5" y="2245.005" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1345.5" y="2245.005" fill="#e6ebf3"/>
+<use xlink:href="#cell" x="1317.5" y="2245.005" fill="#81b9ec"/>
+<use xlink:href="#cell" x="1289.5" y="2245.005" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1275.5" y="2245.005" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1261.5" y="2245.005" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1233.5" y="2245.005" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1408.5" y="2232.881" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1394.5" y="2232.881" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1282.5" y="2232.881" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1254.5" y="2232.881" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1261.5" y="2220.756" fill="#83d9c1"/>
+<use xlink:href="#cell" x="1247.5" y="2220.756" fill="#83d9c1"/>
+<line x1="1213.5" y1="2342" x2="1456.5" y2="2342" stroke="#fff" stroke-width="4" stroke-dasharray="8 4"/>
+<line x1="1213.5" y1="2342" x2="1456.5" y2="2342" stroke="#913654" stroke-width="2" stroke-dasharray="8 4"/>
+<line x1="1335" y1="2541" x2="1300.25" y2="2521.777" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="1296.75,2519.841 1305.687,2520.213 1301.814,2527.213" fill="#102f44"/>
+<line x1="1335" y1="2541" x2="1369.75" y2="2560.223" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="1373.25,2562.159 1364.313,2561.787 1368.186,2554.787" fill="#102f44"/>
+<line x1="1288" y1="2567" x2="1255" y2="2567" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="1251,2567 1259,2563 1259,2571" fill="#102f44"/>
+<line x1="1288" y1="2567" x2="1322.75" y2="2547.777" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="1326.25,2545.841 1321.186,2553.213 1317.313,2546.213" fill="#102f44"/>
+<line x1="1382" y1="2515" x2="1347.25" y2="2534.223" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="1343.75,2536.159 1348.814,2528.787 1352.687,2535.787" fill="#102f44"/>
+<line x1="1382" y1="2515" x2="1415" y2="2515" stroke="#102f44" stroke-width="1.8"/>
+<polygon points="1419,2515 1411,2519 1411,2511" fill="#102f44"/>
+<circle cx="1335" cy="2541" r="9" fill="#ffb341" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="1288" cy="2515" r="8" fill="#83d9c1" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="1382" cy="2567" r="8" fill="#83d9c1" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="1288" cy="2567" r="8" fill="#81b9ec" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="1241" cy="2567" r="8" fill="#83d9c1" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="1382" cy="2515" r="8" fill="#81b9ec" stroke="#102f44" stroke-width="1.25"/>
+<circle cx="1429" cy="2515" r="8" fill="#83d9c1" stroke="#102f44" stroke-width="1.25"/>
+</g>
+</svg>
