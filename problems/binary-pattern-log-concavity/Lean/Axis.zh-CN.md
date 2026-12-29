@@ -1437,6 +1437,10 @@ $3J$ 的[分子恒等式](Patterns/AxisFlowBiFirstPoly.lean)按 $D$ 的幂次分
 
 对边界 $L(X)=X/(1-X)$，令 $K_1=L(x)A(y)+L(y)A(x)$、$K_3=L(x)A(x)B(y)+L(y)A(y)B(x)$。由两个截断长度之和可知[第一个乘子](Patterns/AxisFlowBiMarkStep.lean)稳定。将[两个交叉项](Patterns/AxisFlowBiMarked.lean)一起整理，得到 $\alpha K_3+\beta K_1=I^3 J$ 和 $\beta K_3=I^5 Q$。
 
+**回到得分行。** 记无标记行为 $V_i$，$P_i=V_i(x)V_i(y)$，并令 $Y_i=V_i+bL V_{i-1}$，其中边界权重 $b\ge0$。[路径分解](Patterns/AxisFlowBiPath.lean)把 $P_i$ 拆成稳定因子与 $F$ 的幂的乘积之和。因此 $Y_i(x)Y_i(y)$ 关于 $b$ 的常数项和二次项都能保留所需比较。记一次项系数为 $X_i$。$\alpha X_{i+1}+z\beta X_i$ 的[联合递推](Patterns/AxisFlowBiExchange.lean)中，来自无标记行的三项恰好用到 $K_1$、$I^3 J$ 和 $I^5 Q$。
+
+[两步恒等式](Patterns/AxisFlowBiDescent.lean)把相邻得分行的子式归约到上述比较与早两步的子式乘稳定因子。两个[初始子式](Patterns/AxisFlowBiInitial.lean)均满足强符号条件。因此对任意非负权重、任意个自由部件和任意得分，间距至少二的长度都满足[所需次序](Patterns/AxisFlowBiSeparation.lean)。中心计数为正时，[宽度四的界](Patterns/AxisFlowBiFour.lean)为 $10k^2G\ge-4(k+1)z$。在 $P=K=1$ 时，余下中心满足 $p\ge5$。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

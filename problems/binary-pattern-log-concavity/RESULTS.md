@@ -315,7 +315,7 @@ Lean 稿用 [`Patterns.Weighted.FixedRate.limit`](Lean/Patterns/FixedRateScore.l
 
 **[长度间距判据](Lean/Axis.zh-CN.md#separated)。** 若任意自由部件数下相邻得分行在长度间距至少 2 时保序，则 $p\ge3$ 且中心计数为正时有 $k^2(6p-14)G\ge-4(k+1)z$。借助二元子式和稳定乘子，可归约到零个自由部件。验证待核。
 
-**[宽度四的二元级数](Lean/Axis.zh-CN.md#bivariate)。** 对所有 $m\ge0$，普通核 $\alpha F^m,\beta F^m$ 在对角线上方的系数非负，标记核 $JF^m,QF^m$ 乘任意稳定因子后在间距至少二处的系数非负。验证待核。
+**[宽度四的二元级数](Lean/Axis.zh-CN.md#bivariate)。** 当 $p=4$ 时，相邻得分行在长度间距至少二处保序，因此对所有非负权重和正中心计数有 $10k^2G\ge-4(k+1)z$。在 $P=K=1$ 时仅余 $p\ge5$。验证待核。
 
 **[固定双格数的逐项比较](Lean/Axis.zh-CN.md#pieces)。** 对任意 $p\ge1$，$s+1$ 个自由部件和 $q$ 个有界部件的相邻余量计数比介于 $1+s/(t+1)$ 和 $1+(s+q)/(t+1)$。当 $q\le s+2$ 且满足链接中的两组条件之一，按双格数分组后的相邻项乘积至多是对应中心项乘积的 $64$ 倍。尚须合并需要移动双格的项。
 

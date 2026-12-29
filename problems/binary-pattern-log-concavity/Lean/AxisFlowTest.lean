@@ -1196,3 +1196,12 @@ example : Bi.StrongRun Bi.alpha ∧ Bi.StrongRun Bi.beta ∧
 example : Bi.Stable Bi.markStep := Bi.stable_markStep
 
 example : Bi.Run (Bi.alpha*Bi.markDomino+Bi.beta*Bi.markStep) := Bi.run_marked_first
+
+example {Z : ℝ} (v : Patterns.Weighted.Model Z) : ApartRows v 4 := Bi.apart_four v
+
+example (hp : c.p=4) (hz : 0 ≤ z) (hi : 0 < c.row z c.k) :
+    reference 1 1 z < c.gap z := first_four_strict hp hz hi
+
+example (hz : 0 ≤ z) : z ∈ valid 1 1 ↔
+    ∀ c : Center, 5 ≤ c.p → FirstCheck c z → reference 1 1 z ≤ c.gap z :=
+  first_five_iff hz

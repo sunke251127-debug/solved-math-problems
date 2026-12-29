@@ -1437,6 +1437,10 @@ The [numerator identity](Patterns/AxisFlowBiFirstPoly.lean) for $3J$ groups term
 
 For the boundary $L(X)=X/(1-X)$ put $K_1=L(x)A(y)+L(y)A(x)$ and $K_3=L(x)A(x)B(y)+L(y)A(y)B(x)$. The [first multiplier](Patterns/AxisFlowBiMarkStep.lean) is stable by the sum of the two capped lengths. Grouping [both cross terms](Patterns/AxisFlowBiMarked.lean) gives $\alpha K_3+\beta K_1=I^3 J$ and $\beta K_3=I^5 Q$.
 
+**Return to the score rows.** Write $V_i$ for an unmarked row, $P_i=V_i(x)V_i(y)$ and $Y_i=V_i+bL V_{i-1}$ for boundary weight $b\ge0$. The [path factorization](Patterns/AxisFlowBiPath.lean) splits $P_i$ into products of stable factors and powers of $F$. In $Y_i(x)Y_i(y)$ the constant and quadratic terms in $b$ therefore preserve the required comparisons. Write $X_i$ for the linear coefficient. The [joint recurrence](Patterns/AxisFlowBiExchange.lean) for $\alpha X_{i+1}+z\beta X_i$ uses exactly $K_1$, $I^3 J$ and $I^5 Q$ in the three contributions from unmarked rows.
+
+The [two-step identity](Patterns/AxisFlowBiDescent.lean) reduces the minor of consecutive rows to this comparison plus the earlier minor times a stable factor. Both [initial minors](Patterns/AxisFlowBiInitial.lean) are good. Thus for every nonnegative weight, every number of free parts and every score, lengths separated by at least two satisfy the [required order](Patterns/AxisFlowBiSeparation.lean). The [width-four bound](Patterns/AxisFlowBiFour.lean) is $10k^2G\ge-4(k+1)z$ at a positive central count. For $P=K=1$ the remaining centers have $p\ge5$.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts
