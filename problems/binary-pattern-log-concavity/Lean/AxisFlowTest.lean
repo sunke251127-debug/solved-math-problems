@@ -879,3 +879,17 @@ example (hp : 18 ≤ P) (hw : P ≤ 54) (hk : 1 ≤ K) (hu : K ≤ 123)
     (hj : P < firstOddAtLeast K) :
     ∃ J N, ∀ z, z ∈ valid P K ↔ LongPattern.WindowTest P K J N z :=
   tail_global_list hp hw hk hu hj
+
+example (hp : 1 ≤ P) (hw : P ≤ c.p) (hl : 6 ≤ c.p)
+    (hk : 1000000000 ≤ c.k) (hz : 0 ≤ z) :
+    c.row z (c.k-1)*c.row z (c.k+1)/c.row z c.k^2 ≤
+      2784+152/5*(z/(P:ℝ)^2/(c.k:ℝ)^2) :=
+  loose_ratio hp hw hl hk hz
+
+example (hp : 18 ≤ P) (hw : P ≤ 54) (hk : 1 ≤ K) (hu : K ≤ 123) :
+    valid P K = LongPattern.window P K 999999999999999999 :=
+  middle_exact hp hw hk hu (by norm_num)
+
+example (hp : 18 ≤ P) (hk : 1 ≤ K) (hu : K ≤ 89) :
+    valid P K = LongPattern.window P K 999999999999999999 :=
+  middle_low hp hk hu

@@ -1194,6 +1194,16 @@ $$
 
 因此在 $18\le P\le54$、$1\le K\le123$ 时，每个有界权重区间都可共用[一张有限表](Patterns/AxisFlowTailList.lean)。若 $P<j$，再用一次项上界，就有全轴共用的有限表。此时有效集的分界点有限且为代数数。
 
+### 去掉剩余的权重限制
+
+当 $p\ge6$ 且 $k\ge10^9$ 时，[相邻三列的比值](Patterns/AxisFlowLooseRatio.lean)满足
+$$
+\frac{b_{n,k-1}b_{n,k+1}}{b_{n,k}^2}\le2784+\frac{152z}{5p^2k^2}.
+$$
+这对任意串长都成立。在[全为双格的情形](Patterns/AxisFlowLooseFull.lean)，用幂的二次下界控制两个二项式计数之差的平方。[五类移位的求和](Patterns/AxisFlowLooseProduct.lean)中允许损失十六倍，使其余比较可用到宽度六。
+
+若 $32(j+2)\le k$ 且 $z/P^2\ge1000(k+1)(j+2)$，[奇数列上界](Patterns/AxisFlowLooseExtreme.lean)即给出 $G>D$。配合积分估计，[同一固定得分上限](Patterns/AxisFlowLooseCut.lean)在**所有权重**下都有效，覆盖 $18\le P\le54$、$1\le K\le123$，以及任意 $P\ge18$、$1\le K\le89$。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

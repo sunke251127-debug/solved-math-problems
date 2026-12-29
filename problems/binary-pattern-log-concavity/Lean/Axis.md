@@ -1194,6 +1194,16 @@ The [semicircle comparison](Patterns/AxisFlowFarShort.lean) isolates the depende
 
 For $18\le P\le54$ and $1\le K\le123$, [one finite test](Patterns/AxisFlowTailList.lean) therefore suffices on each bounded weight interval. If $P<j$, the first-order cap supplies a global finite test. In particular the set has finitely many algebraic breakpoints in this last case.
 
+### Removing the remaining weight restriction
+
+For $p\ge6$ and $k\ge10^9$ the [three-column ratio](Patterns/AxisFlowLooseRatio.lean) satisfies
+$$
+\frac{b_{n,k-1}b_{n,k+1}}{b_{n,k}^2}\le2784+\frac{152z}{5p^2k^2}.
+$$
+This holds at all lengths. In the [all-dimer case](Patterns/AxisFlowLooseFull.lean) a quadratic power bound controls the square of the difference of two binomial counts. Allowing a factor of sixteen in the [sum of the five shifts](Patterns/AxisFlowLooseProduct.lean) extends the other estimates down to width six.
+
+At $32(j+2)\le k$ and $z/P^2\ge1000(k+1)(j+2)$ the [odd-column upper bound](Patterns/AxisFlowLooseExtreme.lean) then gives $G>D$. Combining this with the integral estimate gives the [same fixed score ceiling](Patterns/AxisFlowLooseCut.lean) at **all weights** for $18\le P\le54$, $1\le K\le123$, and for every $P\ge18$, $1\le K\le89$.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts
