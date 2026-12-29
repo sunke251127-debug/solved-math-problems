@@ -19,7 +19,8 @@ local infixr:67 " ⊛ " => convolve
 theorem window_ramp_mass (hp : 1 ≤ p) (s q t : ℕ) :
     windowShare p (s+1) q t*boxes p (s+1) (q+1) t =
       windowRamp (p-1) (boxes p s q) t := by
-  simp only [window_share_mul hp,window_ramp_sum,Nat.sub_add_cancel hp,Nat.cast_sub hp,
+  rw [window_share_mul hp]
+  simp only [window_ramp_sum,Nat.sub_add_cancel hp,Nat.cast_sub hp,
     Nat.cast_one,sub_add_cancel,boxes,gate_eval,hitLag]
 
 theorem window_share_nn (hp : 1 ≤ p) (hs : 1 ≤ s) (q t : ℕ) :

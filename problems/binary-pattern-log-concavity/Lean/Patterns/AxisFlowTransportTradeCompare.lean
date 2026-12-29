@@ -34,7 +34,7 @@ theorem trade_compare (hp : 1 ≤ p) (hs : 1 ≤ s) (hq : 1 ≤ q) (hU : 0 < U)
     (mul_le_mul_of_nonneg_right hu (score_rate_pos hp s u v).le)
   apply le_of_mul_le_mul_left _ (show 0 < ((t:ℝ)+1)*(t+2)*X*(X+1) by positivity)
   linarith only [mul_le_mul_of_nonneg_right hH (show 0 ≤ X*(X+1) by positivity),
-    mul_le_mul_of_nonneg_right hh (score_rate_pos hp s u v).le,
+    hh,
     mul_le_mul_of_nonneg_left hr (show 0 ≤ y*((t:ℝ)+1)*(t+2) by positivity)]
 
 end Patterns.Weighted.AxisFlow

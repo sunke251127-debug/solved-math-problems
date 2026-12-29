@@ -23,8 +23,9 @@ theorem window_seven (hx : 0 ≤ x) :
   rcases le_or_gt (5/7:ℝ) x with he|he
   · obtain ⟨u,hu,hr⟩ : ∃ u : ℝ, 0 ≤ u ∧ x=5/7+u :=
       ⟨x-5/7,by linarith,by ring⟩
-    rw [hr,← sub_nonneg]
+    rw [hr]
     norm_num [windowGeometric,Finset.sum_range_succ]
+    rw [← sub_nonneg]
     ring_nf
     positivity
   rcases hx.eq_or_lt with h|h
@@ -34,9 +35,10 @@ theorem window_seven (hx : 0 ≤ x) :
     have hu : 0 ≤ (5/7-x)/x := div_nonneg (sub_nonneg.mpr he.le) h.le
     refine ⟨(5/7-x)/x,hu,(eq_div_iff (by positivity)).mpr ?_⟩
     field_simp <;> ring
-  rw [hr,← sub_nonneg]
+  rw [hr]
   norm_num [windowGeometric,Finset.sum_range_succ]
   field_simp
+  rw [← sub_nonneg]
   ring_nf
   positivity
 

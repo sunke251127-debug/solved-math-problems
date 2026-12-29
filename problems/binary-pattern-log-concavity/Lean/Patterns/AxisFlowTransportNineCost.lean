@@ -26,7 +26,7 @@ theorem nine_short_rate (hk : 4 ≤ k) (hs : k ≤ s) (hq : 1 ≤ q) (hr : q+1 �
   have hl := nine_line_pos hx (by exact_mod_cast hz : (t:ℝ) ≤ 39)
   have hh : 0 < (s:ℝ)+q-1 := by linarith only [hx]
   refine trade_compare (by decide) (by omega) hq hl
-    (nine_right (hr.trans hs) hd ht hu he hv)
+    (nine_right (hr.trans hs) hd ht hu he hv hl)
     (by exact_mod_cast hv : (v:ℝ)+1 ≤ (t:ℝ)+7*d) (trade_scalar hl ?_)
   linarith only [mul_le_mul_of_nonneg_left (nine_head (by omega) hq hd hw ht)
       (show 0 ≤ ((k:ℝ)+1)*(q+1) by positivity),
