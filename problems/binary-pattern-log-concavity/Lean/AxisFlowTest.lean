@@ -856,3 +856,8 @@ example {J : ℕ} (hp : 1 ≤ P) (hk : 1 ≤ K) (hj : firstOddAtLeast K ≤ J)
       ∀ c : Center, c.fits P K → J < c.k → 55 ≤ c.p → Below c →
         0 < c.row z c.k → reference P K z ≤ c.gap z :=
   compact_window hp hk hj hJ hz ht
+
+example (hp : 1 ≤ P) (hk : 1 ≤ K) (hu : K ≤ 11990)
+    (hz : 0 ≤ z) (ht : z ≤ 1187190.2024) :
+    z ∈ valid P K ↔ z ∈ LongPattern.window P K 999999999999999999 :=
+  tail_window hp hk hu (by norm_num) hz ht

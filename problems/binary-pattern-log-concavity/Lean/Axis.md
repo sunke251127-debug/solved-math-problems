@@ -1181,6 +1181,8 @@ Let $e_i$ be the difference between the conditional and zero-order mean decremen
 
 Choose a score ceiling $J$ at least as large as the first retained odd score, with $J+1\ge10^{18}$. The [window equivalence](Patterns/AxisFlowTailWindow.lean) leaves only widths $p\ge55$ and usable lengths $N$ with $4N<3rp$ above the window. Here $r$ counts the slots. A failure in this region supplies the [saddle estimates](Patterns/AxisFlowTailSaddle.lean) without assuming a local minimum.
 
+For $K\le11990$ the [relative integral estimate](Patterns/AxisFlowTailRelative.lean) recovers a factor $1-1/12000$ of the minimum density, times the scale at the actual score. The [reference margin](Patterns/AxisFlowTailMargin.lean) absorbs both losses for $0<z\le1187190.2024$. Thus for $0\le z\le1187190.2024$ the [window alone](Patterns/AxisFlowTailUniversal.lean) is equivalent to validity at every starting width. One may take $J=10^{18}-1$. This bounds the actual score but leaves the width and word length unbounded in the definition of the window.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

@@ -1181,6 +1181,8 @@ $$
 
 取不小于首个保留奇数得分的上限 $J$，并要求 $J+1\ge10^{18}$。[得分窗口等价式](Patterns/AxisFlowTailWindow.lean)在窗口外只保留宽度 $p\ge55$、可用长度 $N$ 满足 $4N<3rp$ 的中心，其中 $r$ 为槽数。这一范围内的违例无需假设局部最小性，即可使用[鞍点估计](Patterns/AxisFlowTailSaddle.lean)。
 
+若 $K\le11990$，[相对积分估计](Patterns/AxisFlowTailRelative.lean)给出的下界为最小密度乘以 $1-1/12000$，再乘实际得分的缩放因子。对 $0<z\le1187190.2024$，[原参照的余量](Patterns/AxisFlowTailMargin.lean)足以覆盖两项损失。因此在 $0\le z\le1187190.2024$ 内，任意起始宽度的有效性均等价于[得分窗口本身](Patterns/AxisFlowTailUniversal.lean)，可取 $J=10^{18}-1$。这里的窗口仅限制实际得分，定义中仍允许任意大的宽度和串长。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

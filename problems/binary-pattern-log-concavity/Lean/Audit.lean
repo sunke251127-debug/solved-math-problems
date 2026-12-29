@@ -9424,3 +9424,17 @@ import Patterns
 #print axioms Patterns.Weighted.AxisFlow.below_saddle
 #print axioms Patterns.Weighted.AxisFlow.wide_saddle
 #print axioms Patterns.Weighted.AxisFlow.compact_window
+#print axioms Patterns.Weighted.AxisFlow.tail_front_exp
+#print axioms Patterns.Weighted.AxisFlow.tail_front_power
+#print axioms Patterns.Weighted.AxisFlow.SaddlePoint.tail_width
+#print axioms Patterns.Weighted.AxisFlow.SaddlePoint.tail_frequency
+#print axioms Patterns.Weighted.AxisFlow.RadialData.tail_margin
+#print axioms Patterns.Weighted.AxisFlow.SaddlePoint.tail_height
+#print axioms Patterns.Weighted.AxisFlow.SaddlePoint.tail_point
+#print axioms Patterns.Weighted.AxisFlow.tail_integral
+#print axioms Patterns.Weighted.AxisFlow.SaddlePoint.tail_test
+#print axioms Patterns.Weighted.AxisFlow.SaddlePoint.tail_bulk
+#print axioms Patterns.Weighted.AxisFlow.tail_reference
+#print axioms Patterns.Weighted.AxisFlow.SaddlePoint.tail_strict
+#print axioms Patterns.Weighted.AxisFlow.tail_universal
+#print axioms Patterns.Weighted.AxisFlow.tail_window

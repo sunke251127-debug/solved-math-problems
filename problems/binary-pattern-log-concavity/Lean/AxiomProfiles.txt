@@ -9415,3 +9415,17 @@ standard Patterns.Weighted.AxisFlow.compact_score
 standard Patterns.Weighted.AxisFlow.below_saddle
 standard Patterns.Weighted.AxisFlow.wide_saddle
 standard Patterns.Weighted.AxisFlow.compact_window
+standard Patterns.Weighted.AxisFlow.tail_front_exp
+standard Patterns.Weighted.AxisFlow.tail_front_power
+standard Patterns.Weighted.AxisFlow.SaddlePoint.tail_width
+standard Patterns.Weighted.AxisFlow.SaddlePoint.tail_frequency
+standard Patterns.Weighted.AxisFlow.RadialData.tail_margin
+standard Patterns.Weighted.AxisFlow.SaddlePoint.tail_height
+standard Patterns.Weighted.AxisFlow.SaddlePoint.tail_point
+standard Patterns.Weighted.AxisFlow.tail_integral
+standard Patterns.Weighted.AxisFlow.SaddlePoint.tail_test
+standard Patterns.Weighted.AxisFlow.SaddlePoint.tail_bulk
+standard Patterns.Weighted.AxisFlow.tail_reference
+standard Patterns.Weighted.AxisFlow.SaddlePoint.tail_strict
+standard Patterns.Weighted.AxisFlow.tail_universal
+standard Patterns.Weighted.AxisFlow.tail_window
