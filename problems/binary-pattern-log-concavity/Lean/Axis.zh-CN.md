@@ -1293,6 +1293,16 @@ $$q(q-1)(m+1)^2x\le(q+2)(q+1)m^2.$$
 
 当 $s\ge7$ 且 $q+1\le s$ 时，平移因子乘以 $1+(2m-q)/(3q(m+1))$ [满足判据](Patterns/AxisFlowUlcCost.lean)。当 $q=2$ 时，右端标记项消失。此时 $g_3(n)\le3g_1(t)$ 对 $n\ge t$ 成立，可在平移因子上[改乘](Patterns/AxisFlowUlcLast.lean) $3m/(m+1)$，仍满足判据。
 
+<a name="ulc-rows"></a>
+## 固定得分的超对数凹性
+
+**证明稿，验证待核。** 固定 $p\ge2$、$s\ge7$、$r\le s+1$ 和任一首边 $b\in\{0,1\}$。对任意串长，令 $w_i$ 为有 $i$ 次额外命中的[实际计数](Patterns/AxisFlowUlcCounts.lean)。[分项公式](Patterns/AxisFlowUlcRead.lean)先合并两项贡献，再应用[相邻比较](Patterns/AxisFlowUlcNeighbor.lean)：
+
+$$i(r-i)w_i^2\ge(i+1)(r-i+1)w_{i-1}w_{i+1}\qquad(1\le i<r).$$
+
+正支撑为空或从零起连续。[对下标距离归纳](Patterns/AxisFlowUlcOrderAll.lean)得到 **HitULC** 定义所要求的全部交叉乘积不等式，包括零行。[代回四个方向](Patterns/AxisFlowUlcRows.lean)时取 $r=k+\rho$ 和 $s=k+d$。因此 $k\ge7$ 时，[配对证明](#hit-pairs)只需再给出 **HitPairs** 就能推出 $G\ge-Az-B/4$。跨得分的配对不等式还需另证。
+
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

@@ -305,6 +305,8 @@ Lean 稿用 [`Patterns.Weighted.FixedRate.limit`](Lean/Patterns/FixedRateScore.l
 
 **[首边项比较](Lean/Axis.zh-CN.md#ulc-boundary)。** 当 $p\ge1$、$q\le s+1$、$n\ge t$ 时，$g_q(n)\le4g_w(t)$，标记项占比的降幅至多为 $1/3$。当 $s\ge7$ 时，二项式因子的比较也覆盖右端没有标记项的情形。验证待核。
 
+**[固定得分的超对数凹性](Lean/Axis.zh-CN.md#ulc-rows)。** 对 $p\ge2$、$s\ge7$、$r\le s+1$，首边合并后的整行满足 $r$ 阶超对数凹性。四方向 $k\ge7$ 时，间隙下界仍需证明跨得分配对。验证待核。
+
 **[固定双格数的逐项比较](Lean/Axis.zh-CN.md#pieces)。** 对任意 $p\ge1$，$s+1$ 个自由部件和 $q$ 个有界部件的相邻余量计数比介于 $1+s/(t+1)$ 和 $1+(s+q)/(t+1)$。当 $q\le s+2$ 且满足链接中的两组条件之一，按双格数分组后的相邻项乘积至多是对应中心项乘积的 $64$ 倍。尚须合并需要移动双格的项。
 
 **[从右邻移走一个双格](Lean/Axis.zh-CN.md#to-left)。** 对 $p\ge55$ 和导读所列两组余量及普通格条件，移到左边的逐项代价至多为 $25$。两边都没有普通格时，若 $p\ge32$、$15(t+p)\le4p(s+2)$、$k\le2(i+1)$，移除一个双格后补回非负权重，逐项代价至多为 $9z/(5(kp)^2)$（$k\ge1$）。

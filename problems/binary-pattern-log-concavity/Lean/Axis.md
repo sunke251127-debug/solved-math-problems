@@ -1293,6 +1293,16 @@ $$q(q-1)(m+1)^2x\le(q+2)(q+1)m^2.$$
 
 When $s\ge7$ and $q+1\le s$, the [test holds](Patterns/AxisFlowUlcCost.lean) for the shift factor multiplied by $1+(2m-q)/(3q(m+1))$. For $q=2$ the right marker disappears. Here $g_3(n)\le3g_1(t)$ for $n\ge t$ gives an [alternative factor](Patterns/AxisFlowUlcLast.lean) of $3m/(m+1)$ multiplying the shift factor, also within the bound.
 
+<a name="ulc-rows"></a>
+## Ultra-log-concavity at a fixed score
+
+**Draft, pending verification.** Fix $p\ge2$, $s\ge7$, $r\le s+1$ and either boundary $b\in\{0,1\}$. For any length, let $w_i$ denote the [literal count](Patterns/AxisFlowUlcCounts.lean) with $i$ extra hits. The [piece formula](Patterns/AxisFlowUlcRead.lean) includes the two contributions before applying [the adjacent comparison](Patterns/AxisFlowUlcNeighbor.lean):
+
+$$i(r-i)w_i^2\ge(i+1)(r-i+1)w_{i-1}w_{i+1}\qquad(1\le i<r).$$
+
+The positive support is empty or starts at zero. [Induction on the index distance](Patterns/AxisFlowUlcOrderAll.lean) yields the full cross-product order defining **HitULC**, including the zero row. The [application to all four directions](Patterns/AxisFlowUlcRows.lean) takes $r=k+\rho$ and $s=k+d$. Thus for $k\ge7$, the [paired comparison](#hit-pairs) only needs **HitPairs** to conclude $G\ge-Az-B/4$. This does not establish the cross-score inequalities themselves.
+
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts
