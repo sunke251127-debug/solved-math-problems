@@ -1215,3 +1215,15 @@ example (hp : 24 ≤ c.p) (hz : 0 ≤ z) (hi : 0 < c.row z c.k) :
 example (hz : 0 ≤ z) : z ∈ valid 1 1 ↔
     ∀ c : Center, 5 ≤ c.p → c.p ≤ 23 → FirstCheck c z → reference 1 1 z ≤ c.gap z :=
   first_widths_iff hz
+
+example {p s q t b : ℕ} (hp : 2 ≤ p) (hs : 2 ≤ s) :
+    scoreRate p s (q+2*b) ((p-1)*b+t) ≤ scoreRate p s q t :=
+  score_rate_delays hp hs q t b
+
+example {p s q t : ℕ} (hp : 5 ≤ p) (hs : 4 ≤ s) :
+    5/6*(p:ℝ)^2 ≤ prevRate p s q t := shift_previous hp hs q t
+
+example (hp : 5 ≤ c.p) (hk : 4 ≤ c.k)
+    (hf : ForwardCertificate c.p c.k (orderAt c) 1 0) :
+    OffHits c 1 0 :=
+  all_off_of_forward hp hk zero_le_one le_rfl (Or.inl le_rfl) hf

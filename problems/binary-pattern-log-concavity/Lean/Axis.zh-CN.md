@@ -1457,6 +1457,12 @@ $$
 与宽度四的比较合用，得到 $P=K=1$ 的[等价判据](Patterns/AxisFlowTransportSmallWide.lean)，仅需考虑 $5\le p\le23$。余下情形仍涉及权重、得分和串长。
 
 
+### 剩余宽度的反向配对
+
+记 $R$ 为得分比率。[位移不等式](Patterns/AxisFlowTransportPairedShift.lean)在 $s\ge2$ 时给出 $R_{s,q+2b}(t+(p-1)b)\le R_{s,q}(t)$。多出 $d=i-j>0$ 次命中时，对侧低分项至少多出 $(p-2)d+1$ 个长度单位。因此当 $p\ge5$ 时可作 $b=\lfloor(3d+1)/4\rfloor$ 次位移。直接比较高分项与对侧低分项的乘积，另一乘积由两个对角不等式控制。所得 [$d^2$ 的系数](Patterns/AxisFlowTransportShiftExcess.lean)至多为
+$$\frac{4+5(q+2)/(k+1)}{(q+1)(q+2)}.$$
+当 $s\ge4$ 时，[前一项比率](Patterns/AxisFlowTransportShiftFloor.lean)至少为 $5p^2/6$，故 $Ap^2\ge15$ 足以处理所有内部反向配对。在边界条件 $A\ge1$ 或 $A(p-1)^2\ge32$ 下，若 $p\ge5$、$k\ge4$ 且 $A,B\ge0$，则[只需正向判据](Patterns/AxisFlowTransportShiftAll.lean)。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

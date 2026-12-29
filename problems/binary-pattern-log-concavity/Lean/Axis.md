@@ -1457,6 +1457,12 @@ For the [last inequality](Patterns/AxisFlowTransportSmallSquare.lean), separate 
 Combined with the width-four comparison, this gives an [equivalent test](Patterns/AxisFlowTransportSmallWide.lean) for $P=K=1$ restricted to $5\le p\le23$. The remaining cases still involve the weight, score and word length.
 
 
+### Reverse pairs for all remaining widths
+
+Write $R$ for the score rate. For $s\ge2$, the [shift inequality](Patterns/AxisFlowTransportPairedShift.lean) gives $R_{s,q+2b}(t+(p-1)b)\le R_{s,q}(t)$. For $d=i-j>0$ extra hits, the opposite lower entry gains at least $(p-2)d+1$ length units. Thus $b=\lfloor(3d+1)/4\rfloor$ shifts fit when $p\ge5$. Compare the upper entry with the opposite lower entry directly, using the two diagonal inequalities to control the other product. The [resulting coefficient](Patterns/AxisFlowTransportShiftExcess.lean) of $d^2$ is at most
+$$\frac{4+5(q+2)/(k+1)}{(q+1)(q+2)}.$$
+For $s\ge4$ the [previous-entry ratio](Patterns/AxisFlowTransportShiftFloor.lean) is at least $5p^2/6$. This pays for every interior reverse pair when $Ap^2\ge15$. Under the edge condition $A\ge1$ or $A(p-1)^2\ge32$, [only the forward certificate](Patterns/AxisFlowTransportShiftAll.lean) remains for $p\ge5$, $k\ge4$ and $A,B\ge0$.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

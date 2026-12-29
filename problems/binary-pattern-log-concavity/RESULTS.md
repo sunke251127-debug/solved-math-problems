@@ -317,7 +317,7 @@ Lean 稿用 [`Patterns.Weighted.FixedRate.limit`](Lean/Patterns/FixedRateScore.l
 
 **[宽度四的二元级数](Lean/Axis.zh-CN.md#bivariate)。** 当 $p=4$ 时，相邻得分行在长度间距至少二处保序，因此对所有非负权重和正中心计数有 $10k^2G\ge-4(k+1)z$。在 $P=K=1$ 时仅余 $p\ge5$。验证待核。
 
-**[首个截断的宽度范围](Lean/Axis.zh-CN.md#first-widths)。** 当 $p\ge24$、$k\ge4$ 时有 $G\ge-512z/(p-1)^2$。在 $P=K=1$ 时仅需检查 $5\le p\le23$，其中 $p\ge15$ 时仅余 $k\le15$。验证待核。
+**[首个截断的宽度范围](Lean/Axis.zh-CN.md#first-widths)。** 当 $p\ge24$、$k\ge4$ 时有 $G\ge-512z/(p-1)^2$。在 $P=K=1$ 时仅需检查 $5\le p\le23$，其中 $p\ge15$ 时仅余 $k\le15$。当 $p\ge5$、$k\ge4$ 时，在边界条件下只需正向比较。验证待核。
 
 **[固定双格数的逐项比较](Lean/Axis.zh-CN.md#pieces)。** 对任意 $p\ge1$，$s+1$ 个自由部件和 $q$ 个有界部件的相邻余量计数比介于 $1+s/(t+1)$ 和 $1+(s+q)/(t+1)$。当 $q\le s+2$ 且满足链接中的两组条件之一，按双格数分组后的相邻项乘积至多是对应中心项乘积的 $64$ 倍。尚须合并需要移动双格的项。
 
