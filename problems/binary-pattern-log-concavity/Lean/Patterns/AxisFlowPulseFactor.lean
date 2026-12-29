@@ -19,7 +19,7 @@ theorem pulse_factor (c : Center) (hx : 0 < x) (hu : x < 1) (hz : 0 < z) (t : �
     (Density.root c.p z x:ℂ)^(slotsAt c-1)*phaseFree x t^frameExtra c*
       frameClock c.p x z t*phaseScale c.p x z t^(slotsAt c-1) =
       phaseFree x t^orderAt c*frameClock c.p x z t^slotsAt c := by
-  have hr := Complex.ofReal_ne_zero.mpr (wave_root_pos c.hp hx hu hz).ne'
+  have hr := Complex.ofReal_ne_zero.mpr (wave_root_pos (show 0 < c.p from c.hp) hx hu hz).ne'
   have hh := congrArg (fun y : ℂ => y^(slotsAt c-1))
     (show (Density.root c.p z x:ℂ)*phaseScale c.p x z t =
       phaseFree x t*frameClock c.p x z t by rw [frame_step,mul_div_cancel₀ _ hr])

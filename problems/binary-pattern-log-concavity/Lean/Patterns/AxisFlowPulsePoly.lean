@@ -19,7 +19,7 @@ theorem pulse_scale_f (S Z H : ℂ) (j : ℕ) :
     waveF (S*H) (Z*H^2) (j+1) = H^j*waveF S Z (j+1) := by
   induction j using Nat.twoStepInduction with
   | zero => simp [waveF]
-  | one => simp [waveF]
+  | one => simp [waveF,mul_comm]
   | more j h₀ h₁ =>
     rw [waveF_step _ _ (j+1),waveF_step S Z (j+1),h₀,h₁,pow_succ H j,pow_add H j 2]
     ring

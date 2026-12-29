@@ -51,7 +51,7 @@ theorem CompactScan.band (h : CompactScan c z x) :
     · exact hl
     · linarith only [hm]
     linarith only [hv,h.radius_floor]
-  have hb := speed_lower c.hp hx hh h.data.weight
+  have hb := speed_lower (show 0 < c.p from c.hp) hx hh h.data.weight
   have hs : 0 ≤ initialSpeed c.p := by unfold initialSpeed; split <;> norm_num
   have ht := h.center.geom_le h.data.weight h.short
   refine ⟨164,h,by decide,le_rfl,?_,?_,?_⟩ <;> push_cast

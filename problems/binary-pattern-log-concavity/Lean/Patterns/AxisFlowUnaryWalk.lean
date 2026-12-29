@@ -14,11 +14,11 @@ open Axis Joint Space Finset
 
 variable {s r j i a b n k m d l : ℕ} {c : Center} {x y z t e u v w X Y A B C D E L R : ℝ}
 
-theorem unary_walk (s n r a : ℕ) : walk 1 s n r a = shifted n s (a+r) := by
+theorem unary_walk (s n r a : ℕ) : Space.walk 1 s n r a = shifted n s (a+r) := by
   induction r generalizing a with
-  | zero => simp [walk]
+  | zero => simp [Space.walk]
   | succ r ih =>
-    rw [walk,sum_range_succ,sum_range_zero,zero_add,ih,show a+0+1+r=a+(r+1) by omega]
+    rw [Space.walk,sum_range_succ,sum_range_zero,zero_add,ih,show a+0+1+r=a+(r+1) by omega]
 
 theorem unary_before (hn : n+i < a+s+r) : core 1 s n r i a = 0 := by
   rw [core,unary_walk,shift_zero (by omega : n < a+i*1+(r-2*i)+s),mul_zero]
@@ -40,7 +40,7 @@ def unaryLead (z : ℝ) (r i : ℕ) := z^i*((r-i).choose i:ℝ)
 theorem unary_start (hn : n+d=a+s+r) (z : ℝ) :
     unaryPart s n r a z d = unaryLead z r d := by
   rw [unaryPart,unaryLead,unary_core (l:=0) (by omega : n+d=a+s+r+0),
-    Nat.choose_zero,Nat.cast_one,mul_one]
+    Nat.choose_zero_right,Nat.cast_one,mul_one]
 
 theorem unary_nonneg (hz : 0 ≤ z) (s n r a i : ℕ) : 0 ≤ unaryPart s n r a z i :=
   mul_nonneg (pow_nonneg hz _) (core_nn _ _ _ _ _ _)

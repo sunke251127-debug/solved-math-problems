@@ -18,7 +18,7 @@ variable {p k n j r i : ℕ} {c : Center} {x y z a b d e t u v w q g l R H M S :
 open scoped Real
 
 theorem PulseData.speed_lower (h : PulseData c z x b) : 1 ≤ speed c.p z x := by
-  have hh := AxisFlow.speed_lower c.hp h.center.1.1 h.center.1.2 h.weight
+  have hh := AxisFlow.speed_lower (show 0 < c.p from c.hp) h.center.1.1 h.center.1.2 h.weight
   have hg := Density.geom_pos h.center.1.1 h.center.1.2
   unfold initialSpeed at hh
   split at hh <;> linarith only [hh,hg]

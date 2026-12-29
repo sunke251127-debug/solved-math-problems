@@ -34,6 +34,6 @@ theorem SaddleAt.test_neg (h : SaddleAt c z x) (hk : 1000000000000000000 ≤ c.k
     (hz : 0 < z) (hi : 0 < c.row z c.k) (hb : 0 ≤ b) (ht : b ≤ 1) (hg : c.gap z ≤ b) :
     testAt c z x b < 0 :=
   test_negative hk hz.le hi hb ht hg h.1.1 h.1.2
-    (Density.base_pos c.hp h.1.1 h.1.2 hz)
+    (Density.base_pos (show 0 < c.p from c.hp) h.1.1 h.1.2 hz)
 
 end Patterns.Weighted.AxisFlow

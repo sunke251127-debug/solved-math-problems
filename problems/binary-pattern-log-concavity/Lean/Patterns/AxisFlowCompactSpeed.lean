@@ -38,7 +38,7 @@ theorem SaddleAt.limit_speed (h : SaddleAt c z x) (hn : c.n < 163*c.k) :
 theorem SaddleAt.geom_le (h : SaddleAt c z x) (hz : 0 < z) (hn : c.n < 163*c.k) :
     Density.geom x ≤ 163 := by
   have hi : 0 ≤ initialSpeed c.p := by unfold initialSpeed; split <;> norm_num
-  exact (le_add_of_nonneg_left hi).trans ((speed_lower c.hp h.1.1 h.1.2 hz).trans
+  exact (le_add_of_nonneg_left hi).trans ((speed_lower (show 0 < c.p from c.hp) h.1.1 h.1.2 hz).trans
     (h.limit_speed hn))
 
 theorem SaddleAt.speed_square (h : SaddleAt c z x) (hz : 0 < z)
@@ -46,7 +46,7 @@ theorem SaddleAt.speed_square (h : SaddleAt c z x) (hz : 0 < z)
     AxisPressure.speed c.p z x^2 ≤ 813*(1+Density.geom x) := by
   have hg := Density.geom_pos h.1.1 h.1.2
   have he : 0 ≤ AxisPressure.speed c.p z x := by rw [h.2]; positivity
-  apply (pow_le_pow_left₀ he (speed_ceiling c.hp hw h.1.1 h.1.2 hz) 2).trans
+  apply (pow_le_pow_left₀ he (speed_ceiling (show 0 < c.p from c.hp) hw h.1.1 h.1.2 hz) 2).trans
   linarith only [hg,mul_le_mul_of_nonneg_left (h.geom_le hz hn) hg.le]
 
 end Patterns.Weighted.AxisFlow

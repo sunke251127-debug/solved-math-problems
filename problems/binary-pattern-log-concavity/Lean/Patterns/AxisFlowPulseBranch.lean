@@ -30,9 +30,8 @@ theorem PhasePair.pulse (h : PhasePair c.p x (Density.share c.p x z) t A B)
     (hn : A ≠ B) (b : ℝ) :
     pulseWave c z x b t = pulseBranch c z x b t A B+pulseBranch c z x b t B A := by
   dsimp only [pulseWave,pulseTile]
-  rw [pulse_both h.lin h.const hn]
-  simp only [pulseBranch,pulseAmp,pulseBoundary,pulseTerm,Complex.ofReal_div,
-    div_eq_mul_inv]
+  rw [pulse_both h.lin h.const hn,Complex.ofReal_div]
+  simp only [pulseBranch,pulseAmp,pulseBoundary,pulseTerm,div_eq_mul_inv]
   ring
 
 theorem pulse_near (c : Center) (hx : 0 < x) (hu : x < 1) (hz : 0 < z)

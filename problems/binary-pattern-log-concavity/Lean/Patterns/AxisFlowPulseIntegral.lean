@@ -44,8 +44,9 @@ theorem SaddleAt.pulse_area (h : SaddleAt c z x) (hz : 0 < z) (b : ℝ) :
   rw [intervalIntegral.integral_const_mul,show (2:ℂ)*π=↑(2*π) by push_cast <;> rfl,
     Complex.div_ofReal_re,Complex.re_ofReal_mul]
   have hp := Real.pi_pos
-  field_simp
-  linarith only [congrArg (fun y => pulseMass c z x*y) (h.pulse_stretch hz (b+1/10^12))]
+  apply mul_left_cancel₀ (show (2:ℝ) ≠ 0 by norm_num)
+  rw [mul_left_comm (2:ℝ) (pulseMass c z x),h.pulse_stretch hz]
+  field_simp <;> ring
 
 theorem SaddleAt.pulse_neg (h : SaddleAt c z x) (hz : 0 < z) (ht : testAt c z x b < 0) :
     pulseArea c z x b < 0 := by

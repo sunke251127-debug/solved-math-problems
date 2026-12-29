@@ -32,13 +32,13 @@ theorem spread_radius (hp : 1 ≤ p) (hx : 0 < x) (hu : x < 1) (hz : 0 < z) :
 
 theorem SaddleAt.total_spread (h : SaddleAt c z x) (hz : 0 < z) :
     waveSD c z x^2 = (slotsAt c:ℝ)*Density.spread c.p x (Density.share c.p x z) := by
-  have hv := h.1.1.le.trans (spread_radius c.hp h.1.1 h.1.2 hz)
+  have hv := h.1.1.le.trans (spread_radius (show 1 ≤ c.p from c.hp) h.1.1 h.1.2 hz)
   rw [waveSD,mul_pow,saddle_scale_sq,Real.sq_sqrt hv]
 
 theorem SaddleAt.radius_spread (h : SaddleAt c z x) (hz : 0 < z) :
     (slotsAt c:ℝ)*x ≤ waveSD c z x^2 := by
   rw [h.total_spread hz]
-  exact mul_le_mul_of_nonneg_left (spread_radius c.hp h.1.1 h.1.2 hz) (slots_pos c).le
+  exact mul_le_mul_of_nonneg_left (spread_radius (show 1 ≤ c.p from c.hp) h.1.1 h.1.2 hz) (slots_pos c).le
 
 def spaced (c : Center) (z x : ℝ) (d : ℕ) (b : ℝ) : Prop :=
   2*c.k+d < c.n ∧ b < (slotsAt c:ℝ)*x ∧ b < waveSD c z x^2

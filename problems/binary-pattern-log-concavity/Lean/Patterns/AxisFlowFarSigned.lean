@@ -41,7 +41,7 @@ theorem FarCandidate.signed_negative (h : FarCandidate P K c z x b) :
   have hz := h.data.weight
   obtain ⟨hx,hu⟩ := h.data.center.1
   have hi := h.obstacle.1.1.rows.2.1
-  have ha := Density.base_pos c.hp hx hu hz
+  have ha := Density.base_pos (show 0 < c.p from c.hp) hx hu hz
   obtain ⟨hs,hr,hv⟩ := slot_range c
   have hh : (slotsAt c:ℝ) ≤ (c.k:ℝ)+1 := by
     exact_mod_cast (by omega : slotsAt c ≤ c.k+1)

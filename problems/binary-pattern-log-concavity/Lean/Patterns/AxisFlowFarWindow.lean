@@ -36,7 +36,7 @@ theorem FarCandidate.window (h : FarCandidate P K c z x b) (hs : ¬LongWord c) :
     · exact hl
     · linarith only [hh]
     linarith only [hv]
-  have ht := speed_lower c.hp h.data.center.1.1 h.data.center.1.2 h.data.weight
+  have ht := speed_lower (show 0 < c.p from c.hp) h.data.center.1.1 h.data.center.1.2 h.data.weight
   have hn : 0 ≤ initialSpeed c.p := by unfold initialSpeed; split <;> norm_num
   have hm : (c.p:ℝ) ≤ 54 := by exact_mod_cast h.data.small
   refine ⟨164,le_rfl,h.data,by decide,?_,?_,?_⟩ <;> push_cast

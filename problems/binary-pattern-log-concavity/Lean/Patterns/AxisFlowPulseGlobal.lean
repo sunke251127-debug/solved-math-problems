@@ -22,7 +22,7 @@ theorem pulse_tile_norm (c : Center) (hx : 0 < x) (hu : x < 1) (hz : 0 < z)
   obtain ⟨hw,hl⟩ := wave_decay hu (arc_norm hx.le t)
   have hd : 0 ≤ frameEdge c z x := zero_le_one.trans (pulse_edge c hx hu hz)
   have hr : (1:ℝ) ≤ slotsAt c := by exact_mod_cast (c.hk.trans (slot_range c).1)
-  exact pulse_poly_norm (w:=waveCut x t) hw hl hd hr hb ht (phase_norm_one _)
+  exact pulse_poly_norm (w:=waveCut x t) hw.le hl hd hr hb ht (phase_norm_one _)
     (fun i => pulse_value_norm c hx hu hz i t) _
 
 theorem pulse_global (c : Center) (hx : 0 < x) (hu : x < 1) (hz : 0 < z)

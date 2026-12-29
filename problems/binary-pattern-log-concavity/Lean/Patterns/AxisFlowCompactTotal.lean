@@ -15,7 +15,7 @@ open Axis Joint Set
 variable {p P K n : ℕ} {c : Center} {x y z a b d t m e g u v : ℝ}
 
 theorem CompactScan.total (h : CompactScan c z x) : 1199 < waveSD c z x^2 := by
-  have hp := c.hp
+  have hp : 1 ≤ c.p := c.hp
   rcases (by omega : c.p=1 ∨ c.p=2 ∨ c.p=3 ∨ 4 ≤ c.p) with he|he|he|he
   · exact (h.one he).2
   · exact lt_trans (by norm_num) (h.two he).2

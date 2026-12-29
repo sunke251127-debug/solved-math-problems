@@ -24,10 +24,10 @@ theorem SaddleAt.profile_excess (h : SaddleAt c z x) (hz : 0 < z)
     (hw : c.p ≤ 54) (hn : c.n < 163*c.k) (ht : z ≤ 1187800) :
     1+3/5000000 < Density.profile c.p x z := by
   obtain ⟨hx,hu⟩ := h.1
-  obtain ⟨he,hf⟩ := Density.share_bounds c.hp hx hu hz
+  obtain ⟨he,hf⟩ := Density.share_bounds (show 0 < c.p from c.hp) hx hu hz
   exact AxisFlow.profile_excess he.le (Density.geom_pos hx hu).le
-    (Density.spread_pos c.hp hx hu he hf) (h.speed_square hz hw hn)
-    (compact_margin c.hp hw hx hu hz ht)
+    (Density.spread_pos (show 0 < c.p from c.hp) hx hu he hf) (h.speed_square hz hw hn)
+    (compact_margin (show 0 < c.p from c.hp) hw hx hu hz ht)
 
 theorem SaddleAt.radius_bound (h : SaddleAt c z x) (hz : 0 < z)
     (hn : c.n < 163*c.k) : x ≤ 163/164 := by

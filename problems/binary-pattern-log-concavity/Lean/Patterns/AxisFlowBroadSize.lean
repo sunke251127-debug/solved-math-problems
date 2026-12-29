@@ -32,7 +32,7 @@ theorem BroadWindow.width (h : BroadWindow c z x b m) : c.p ≤ m :=
 
 theorem BroadWindow.speed_upper (h : BroadWindow c z x b m) :
     speed c.p z x ≤ 2*(m:ℝ) := by
-  have hh := speed_ceiling c.hp h.data.small h.data.center.1.1 h.data.center.1.2 h.data.weight
+  have hh := speed_ceiling (show 0 < c.p from c.hp) h.data.small h.data.center.1.1 h.data.center.1.2 h.data.weight
   have hl : (54:ℝ) ≤ m := by exact_mod_cast h.lower
   linarith only [h.free,hh,hl]
 
