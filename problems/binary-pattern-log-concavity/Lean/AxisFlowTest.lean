@@ -575,3 +575,21 @@ example {P K : ℕ} (hp : 4 ≤ P) (hk : 1000000000000000000 ≤ K)
     ∃ c : Center, c.fits P K ∧ c.p ≤ 54 ∧ ¬LongWord c ∧ ∃ z, 1 < z ∧
       0 < firstCoeff P (firstOddAtLeast K) z ∧ compactEntry P K c z :=
   short_entry_needed hp hk (.inl hu) hn
+
+example {Z : ℝ} (m : Model Z) :
+    0 ≤ spread (tier m 1 18 2 0) 2 ∧ spread (tier m 1 18 2 0) 2 ≤ 1/2 := by
+  have h := deep_variance_bound m (p:=1) (R:=2) (n:=18) (i:=2) (a:=0) (s:=2)
+    le_rfl (by decide) le_rfl (by unfold DeepRoom; decide) le_rfl
+  norm_num at h ⊢
+  exact h
+
+example {P K : ℕ} {c : Center} {z : ℝ} (hp : 1 ≤ P) (hk : 1 ≤ K)
+    (hc : c.fits P K) (hs : 1000000000000000000 ≤ c.k) (hl : DeepWord c)
+    (hz : 1 ≤ z) (hu : z ≤ 1530650) :
+    reference P K z < c.gap z :=
+  deep_compact_long hp hk hc hs hl hz hu
+
+example {K : ℕ} (hk : 1000000000000000000 ≤ K) (hn : ¬AtMostTwo (valid 1 K)) :
+    ∃ c : Center, c.fits 1 K ∧ c.p ≤ 54 ∧ c.n < 163*c.k ∧
+      ∃ z, 1 < z ∧ 0 < firstCoeff 1 (firstOddAtLeast K) z ∧ boundedEntry 1 K c z :=
+  bounded_entry_needed le_rfl hk (.inl (by decide)) hn

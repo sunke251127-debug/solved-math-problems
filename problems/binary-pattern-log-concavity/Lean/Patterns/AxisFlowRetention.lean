@@ -40,31 +40,35 @@ theorem tier_cost (m : Model Z) (hp : 1 ≤ p) (ha : Room p R n i (a+d))
     rw [Nat.cast_succ]
     linarith only [hl,hu]
 
-theorem retained_mass (m : Model Z) (hp : 4 ≤ p) (hr : 1 ≤ R) (hi : i ≤ R)
-    (ha : Room p R n i (a+d)) (hs : s ≤ R) (hd : d ≤ p) :
+theorem deep_retained_mass (m : Model Z) (hp : 1 ≤ p) (hr : 1 ≤ R) (hi : i ≤ R)
+    (ha : DeepRoom p R n i (a+d)) (hs : s ≤ R) (hd : d ≤ p) :
     3*tier m p n i a s ≤ 7*tier m p n i (a+d) s := by
   have hp' : 1 ≤ p := by omega
   have hb := ha.earlier (by omega : a ≤ a+d)
-  have hf := tier_pos m hp' hb (show s ≤ 2*R by omega)
+  have hf := deep_pos m hp' hb (show s ≤ 2*R by omega)
   cases s with
   | zero =>
-    rw [tier_mass m ha,tier_mass m hb]
-    rw [tier_mass m hb] at hf
+    rw [deep_mass m ha,deep_mass m hb]
+    rw [deep_mass m hb] at hf
     linarith
   | succ s =>
-    have hc := tier_cost m hp' ha (show s ≤ 2*R by omega)
-    have hl := ((interlace m hp hr hi n).1 hb (by omega : s ≤ R)).1
-    have ht := tier_pos m hp' hb (show s ≤ 2*R by omega)
+    have hc := tier_cost m hp' ha.basic (show s ≤ 2*R by omega)
+    have hl := ((deep_interlace m hp hr hi n).1 hb (by omega : s ≤ R)).1
+    have ht := deep_pos m hp' hb (show s ≤ 2*R by omega)
     have hu := mul_le_mul_of_nonneg_right hl ht.le
     rw [mean_mul ht,firstMoment] at hu
-    have hh : 7*(d:ℝ)*((s:ℝ)+1) ≤ 4*R*(2*(p:ℝ)-1) := by
+    have hh : 7*(d:ℝ)*((s:ℝ)+1) ≤ 4*R*(2*((max p 4:ℕ):ℝ)-1) := by
       have hh' : (s:ℝ)+1 ≤ R := by exact_mod_cast hs
       have hh'' : (d:ℝ) ≤ p := by exact_mod_cast hd
-      have hq : (4:ℝ) ≤ p := by exact_mod_cast hp
-      nlinarith only [mul_le_mul hh'' hh' (by positivity) (Nat.cast_nonneg _),
-        mul_le_mul_of_nonneg_left hq (Nat.cast_nonneg (α:=ℝ) R)]
+      linarith only [mul_le_mul hh'' hh' (by positivity) (Nat.cast_nonneg _),
+        deep_floor p R]
     apply le_of_mul_le_mul_right _ (show (0:ℝ) < s+1 by positivity)
     linarith only [mul_le_mul_of_nonneg_right hh ht.le,
       mul_le_mul_of_nonneg_right hc (show 0 ≤ (s:ℝ)+1 by positivity),hu]
+
+theorem retained_mass (m : Model Z) (hp : 4 ≤ p) (hr : 1 ≤ R) (hi : i ≤ R)
+    (ha : Room p R n i (a+d)) (hs : s ≤ R) (hd : d ≤ p) :
+    3*tier m p n i a s ≤ 7*tier m p n i (a+d) s :=
+  deep_retained_mass m (by omega) hr hi (ha.deep hp) hs hd
 
 end Patterns.Weighted.AxisFlow

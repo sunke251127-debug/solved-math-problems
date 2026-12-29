@@ -888,6 +888,21 @@ The [two-step recurrence](Patterns/AxisFlowCompactPolynomial.lean) yields $(r+1)
 In the [crossing alternatives](Patterns/AxisFlowCrossingLength.lean) this leaves a long entry only for $p\le3$. At a long exit the [first coefficient](Patterns/AxisFlowRemoteLong.lean) is positive at the actual slot count, $p=P$, $r$ is odd and $25(r+2)<27(j+2)$. These deductions await the build and axiom audit.
 
 
+<a name="all-widths"></a>
+
+## An absolute length bound for entry
+
+The draft [`Patterns.Weighted.AxisFlow.deep_compact_long`](Patterns/AxisFlowCompactLong.lean) extends the [long comparison](#compact-long) to all positive widths. Put $q=\max(p,4)$. For a center above both cutoffs,
+$$
+ k\ge10^{18},\quad N\ge(3r+4)q,\quad 1\le z\le1530650
+ \quad\Longrightarrow\quad G>D_{P,K}(z).
+$$
+
+The [reserve](Patterns/AxisFlowDeepRoom.lean) at offset $a$ for $i$ slots becomes $a+ip+2Rq\le N$. It coincides with the earlier condition for $p\ge4$. The lower bound on the free mean is $R(2q-1)$, while the variance still costs at most $ip^2/4$. In particular, the [diagonal comparison](Patterns/AxisFlowDiagonal.lean) still saves $p/(8N)$. This covers the [shift](Patterns/AxisFlowCompactExpense.lean) even for $p=1$.
+
+Hence, for $K\ge10^{18}$, a candidate entry with $p\le54$ must have $N<(3r+4)q$. Since $r\le k+1$ and $n\le N+1$, the [original length](Patterns/AxisFlowCompactLength.lean) satisfies $n\le162k+378<163k$. The short rows and the high-weight exit remain open. Build and axiom audit pending.
+
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

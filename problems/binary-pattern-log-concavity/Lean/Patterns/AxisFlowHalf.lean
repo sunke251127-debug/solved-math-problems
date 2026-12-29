@@ -34,19 +34,19 @@ theorem Room.last (ha : Room p R n i a) (hb : b ≤ a+i*p) : Room p R n 0 b := b
   rw [zero_add]
   omega
 
-theorem one_retained (m : Model Z) (hp : 4 ≤ p) (hr : 1 ≤ R)
-    (ha : Room p R n 0 (a+1)) (hs : s ≤ R) (hc : 2*(a+s) ≤ n) :
+theorem deep_one_retained (m : Model Z) (hp : 1 ≤ p) (hr : 1 ≤ R)
+    (ha : DeepRoom p R n 0 (a+1)) (hs : s ≤ R) (hc : 2*(a+s) ≤ n) :
     keep n s * tier m p n 0 a s ≤ tier m p n 0 (a+1) s := by
   have hp' : 1 ≤ p := by omega
-  have hn := room_pos hp' hr ha
+  have hn := room_pos hp' hr ha.basic
   have hb := ha.earlier (by omega : a ≤ a+1)
   cases s with
-  | zero => simp [keep,tier_mass m hb,tier_mass m ha]
+  | zero => simp [keep,deep_mass m hb,deep_mass m ha]
   | succ s =>
-    have hf := tier_pos m hp' hb (show s ≤ 2*R by omega)
+    have hf := deep_pos m hp' hb (show s ≤ 2*R by omega)
     have hl := mean_mul hf
-    rw [empty_mean m hp' hb (by omega),firstMoment] at hl
-    have hu := tier_cost m hp' ha (show s ≤ 2*R by omega)
+    rw [deep_mean m hp' hb (by omega),firstMoment] at hl
+    have hu := tier_cost m hp' ha.basic (show s ≤ 2*R by omega)
     rw [Nat.cast_one,one_mul] at hu
     have ht : (n:ℝ) ≤ 2*(((n-a:ℕ):ℝ)-s) := by
       rw [Nat.cast_sub hb.le]
@@ -56,5 +56,10 @@ theorem one_retained (m : Model Z) (hp : 4 ≤ p) (hr : 1 ≤ R)
       le_div_iff₀ (by positivity)]
     linarith only [mul_le_mul_of_nonneg_right hu (Nat.cast_nonneg (α:=ℝ) n),
       mul_le_mul_of_nonneg_right ht hf.le,hl]
+
+theorem one_retained (m : Model Z) (hp : 4 ≤ p) (hr : 1 ≤ R)
+    (ha : Room p R n 0 (a+1)) (hs : s ≤ R) (hc : 2*(a+s) ≤ n) :
+    keep n s * tier m p n 0 a s ≤ tier m p n 0 (a+1) s :=
+  deep_one_retained m (by omega) hr (ha.deep hp) hs hc
 
 end Patterns.Weighted.AxisFlow

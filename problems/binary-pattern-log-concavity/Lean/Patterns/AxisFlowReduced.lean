@@ -39,13 +39,13 @@ theorem reduced_loss {u : ℝ} (hu : 0 < u) {z : ℝ} (hz : 0 ≤ z) (i : ℕ) :
   rw [loss,reduced,mul_pow,div_pow,show (u^2)^i = (u^i)^2 by rw [← pow_mul,← pow_mul,Nat.mul_comm]]
   field_simp
 
-theorem single_lower (m : Model Z) (hp : 4 ≤ p) (hr : 1 ≤ R)
-    (ha : Room p R n (i+1) a) (hs : s ≤ R) (hc : Half p n (i+1) a s)
+theorem deep_single_lower (m : Model Z) (hp : 1 ≤ p) (hr : 1 ≤ R)
+    (ha : DeepRoom p R n (i+1) a) (hs : s ≤ R) (hc : Half p n (i+1) a s)
     {A : ℝ} (hA : 0 ≤ A)
-    (h : ∀ b, Room p R n i b → Half p n i b s →
+    (h : ∀ b, DeepRoom p R n i b → Half p n i b s →
       A*tier m p n 0 (b+i*p/2) s ≤ tier m p n i b s) :
     (p:ℝ)*keep n s*A*tier m p n 0 (a+(i+1)*p/2) s ≤ walk m p n i a s := by
-  have hl := mul_le_mul_of_nonneg_left (rounded_sum m hp hr ha hs hc) hA
+  have hl := mul_le_mul_of_nonneg_left (deep_rounded_sum m hp hr ha hs hc) hA
   have hu : A*(∑ t ∈ range p, tier m p n 0 (a+t+1+i*p/2) s) ≤ walk m p n i a s := by
     rw [mul_sum,walk]
     apply sum_le_sum
@@ -53,5 +53,13 @@ theorem single_lower (m : Model Z) (hp : 4 ≤ p) (hr : 1 ≤ R)
     have hh := mem_range.mp ht
     exact h _ (ha.step (by omega)) (hc.step (by omega))
   linarith only [hl,hu]
+
+theorem single_lower (m : Model Z) (hp : 4 ≤ p) (hr : 1 ≤ R)
+    (ha : Room p R n (i+1) a) (hs : s ≤ R) (hc : Half p n (i+1) a s)
+    {A : ℝ} (hA : 0 ≤ A)
+    (h : ∀ b, Room p R n i b → Half p n i b s →
+      A*tier m p n 0 (b+i*p/2) s ≤ tier m p n i b s) :
+    (p:ℝ)*keep n s*A*tier m p n 0 (a+(i+1)*p/2) s ≤ walk m p n i a s :=
+  deep_single_lower m (by omega) hr (ha.deep hp) hs hc hA (fun b hb => h b hb.basic)
 
 end Patterns.Weighted.AxisFlow

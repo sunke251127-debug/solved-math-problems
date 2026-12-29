@@ -1,4 +1,4 @@
-import Patterns.AxisFlowCapacity
+import Patterns.AxisFlowDeepLength
 import Patterns.AxisFlowEvenFactor
 
 /-!
@@ -46,17 +46,23 @@ theorem common_odd (m : Model Z) (hp : 55 ≤ p) (hr : 279 ≤ r) (ho : r%2=1)
   obtain ⟨i,rfl⟩ : ∃ i, r=i+1 := ⟨r-1,by omega⟩
   exact pay_odd m hp hr ho hl hs hu
 
-theorem restore (m : Model Z) (hp : 4 ≤ p) (hr : 1 ≤ r) (hs : 1 ≤ s) (hd : s ≤ r+1)
-    (hl : (3*r+4)*p ≤ n) (he : Common m p n r s e) :
+theorem deep_restore (m : Model Z) (hp : 1 ≤ p) (hr : 1 ≤ r) (hs : 1 ≤ s) (hd : s ≤ r+1)
+    (hl : (3*r+4)*max p 4 ≤ n) (he : Common m p n r s e) :
     ((s:ℝ)+1)*(row m p (s-1) n (r-1) 0 * row m p (s+1) n (r+1) 0) <
       (s:ℝ)*(1+e)*row m p s n r 0 ^ 2 := by
   obtain ⟨i,rfl⟩ : ∃ i, r=i+1 := ⟨r-1,by omega⟩
   obtain ⟨j,rfl⟩ : ∃ j, s=j+1 := ⟨s-1,by omega⟩
-  have ha : Room p (i+2) n (i+2) 0 := (reserve_long hl).fewer (by omega)
-  have hg := diagonal m hp (by omega : 1 ≤ i+2) (by omega : i+1 ≤ i+2) ha hd
+  have ha : DeepRoom p (i+2) n (i+2) 0 := (deep_reserve (p:=p) hl).fewer (by omega)
+  have hg := deep_diagonal m hp (by omega : 1 ≤ i+2) (by omega : i+1 ≤ i+2) ha hd
   unfold Common at he
   have ht := mul_le_mul_of_nonneg_left he (show 0 ≤ (j:ℝ)+1 by positivity)
   simp only [Nat.add_sub_cancel,Nat.cast_add,Nat.cast_one] at ht ⊢
   linarith only [hg,ht]
+
+theorem restore (m : Model Z) (hp : 4 ≤ p) (hr : 1 ≤ r) (hs : 1 ≤ s) (hd : s ≤ r+1)
+    (hl : (3*r+4)*p ≤ n) (he : Common m p n r s e) :
+    ((s:ℝ)+1)*(row m p (s-1) n (r-1) 0 * row m p (s+1) n (r+1) 0) <
+      (s:ℝ)*(1+e)*row m p s n r 0 ^ 2 :=
+  deep_restore m (by omega) hr hs hd (by rwa [max_eq_left hp]) he
 
 end Patterns.Weighted.AxisFlow

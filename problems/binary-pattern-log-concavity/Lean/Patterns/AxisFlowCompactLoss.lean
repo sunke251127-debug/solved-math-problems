@@ -14,8 +14,8 @@ open Axis AxisBand AxisPressure LocalAxis Joint Low Switch
 
 variable {P K k p n j r s : ℕ} {c : Center} {x y z t a b d e f g m u v w : ℝ}
 
-theorem compact_loss (hj : 1000000000000000000 ≤ j)
-    (hx : 0 ≤ x) (hu : x ≤ 1530650) :
+theorem extended_loss (hj : 1000000000000000000 ≤ j)
+    (hx : 0 ≤ x) (hu : x ≤ 3000000) :
     ((j:ℝ)+1)^2*loss j x ≤ 1/1000 := by
   have hw := (ratio_range (by norm_num : (0:ℝ) < 10^16)).1
   have h₀ : x ≤ 10^7*ratioRoot (10^16)^2 := by
@@ -37,5 +37,10 @@ theorem compact_loss (hj : 1000000000000000000 ≤ j)
     linarith only [pow_le_pow_left₀ (by positivity) h 2]
   have he : 0 ≤ loss j x := by unfold loss; positivity
   linarith only [hl,mul_le_mul_of_nonneg_right hb he]
+
+theorem compact_loss (hj : 1000000000000000000 ≤ j)
+    (hx : 0 ≤ x) (hu : x ≤ 1530650) :
+    ((j:ℝ)+1)^2*loss j x ≤ 1/1000 :=
+  extended_loss hj hx (hu.trans (by norm_num))
 
 end Patterns.Weighted.AxisFlow

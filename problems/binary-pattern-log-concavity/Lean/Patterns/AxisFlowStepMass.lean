@@ -15,21 +15,27 @@ open Finset
 
 variable {Z : ℝ} {m : Model Z} {p R n i j a b c s d : ℕ}
 
-theorem walk_bounds (m : Model Z) (hp : 4 ≤ p) (hr : 1 ≤ R) (hi : i ≤ R)
-    (ha : Room p R n (i+1) a) (hs : s ≤ R) :
+theorem deep_walk_bounds (m : Model Z) (hp : 1 ≤ p) (hr : 1 ≤ R) (hi : i ≤ R)
+    (ha : DeepRoom p R n (i+1) a) (hs : s ≤ R) :
     3*(p:ℝ)/7*tier m p n i a s ≤ walk m p n i a s ∧
     walk m p n i a s ≤ (p:ℝ)*tier m p n i a s := by
   have h (t : ℕ) (ht : t ∈ range p) :
       3/7*tier m p n i a s ≤ tier m p n i (a+t+1) s ∧
       tier m p n i (a+t+1) s ≤ tier m p n i a s := by
     have hb := ha.step (by have := mem_range.mp ht; omega : a+(t+1) ≤ a+p)
-    have he := retained_mass m hp hr hi hb hs (mem_range.mp ht)
+    have he := deep_retained_mass m hp hr hi hb hs (mem_range.mp ht)
     rw [Nat.add_assoc]
-    exact ⟨by linarith only [he],tier_mono m (by omega) hb (by omega)⟩
+    exact ⟨by linarith only [he],tier_mono m (by omega) hb.basic (by omega)⟩
   have hl := sum_le_sum (fun t ht => (h t ht).1)
   have hu := sum_le_sum (fun t ht => (h t ht).2)
   simp only [sum_const,card_range,nsmul_eq_mul] at hl hu
   exact ⟨by unfold walk; linarith only [hl],hu⟩
+
+theorem walk_bounds (m : Model Z) (hp : 4 ≤ p) (hr : 1 ≤ R) (hi : i ≤ R)
+    (ha : Room p R n (i+1) a) (hs : s ≤ R) :
+    3*(p:ℝ)/7*tier m p n i a s ≤ walk m p n i a s ∧
+    walk m p n i a s ≤ (p:ℝ)*tier m p n i a s :=
+  deep_walk_bounds m (by omega) hr hi (ha.deep hp) hs
 
 theorem ordinary_le (m : Model Z) (hp : 4 ≤ p)
     (ha : Room p R n (i+1) a) (hs : s ≤ R) :

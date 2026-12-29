@@ -40,19 +40,25 @@ theorem step_average (p : ℕ) (f : ℕ → ℝ) (hn : ∀ t ∈ range p, 0 ≤ 
   rw [he]
   linarith only [h₁,h₂,hn t ht,hn u hu]
 
-theorem tier_average (m : Model Z) (hp : 4 ≤ p) (hr : 1 ≤ R) (hi : i ≤ R)
-    (ha : Room p R n (i+1) a) (hs : s ≤ R) :
+theorem deep_tier_average (m : Model Z) (hp : 1 ≤ p) (hr : 1 ≤ R) (hi : i ≤ R)
+    (ha : DeepRoom p R n (i+1) a) (hs : s ≤ R) :
     3/10*(p:ℝ)*(∑ t ∈ range p, tier m p n i (a+t+1) s) ≤
     ∑ t ∈ range p, ((t:ℝ)+1)*tier m p n i (a+t+1) s := by
   have hp' : 1 ≤ p := by omega
-  have ht (t : ℕ) (h : t ∈ range p) : Room p R n i (a+(t+1)) :=
+  have ht (t : ℕ) (h : t ∈ range p) : DeepRoom p R n i (a+(t+1)) :=
     ha.step (by have := mem_range.mp h; omega)
   simp only [Nat.add_assoc]
   apply step_average
-  · exact fun t h => (tier_pos m hp' (ht t h) (by omega)).le
+  · exact fun t h => (deep_pos m hp' (ht t h) (by omega)).le
   intro t h u g
-  have hl := tier_mono m hp' (ht t h) (show s ≤ 2*R by omega)
-  have hu := retained_mass m hp hr hi (ht u g) hs (mem_range.mp g)
+  have hl := tier_mono m hp' (ht t h).basic (show s ≤ 2*R by omega)
+  have hu := deep_retained_mass m hp hr hi (ht u g) hs (mem_range.mp g)
   linarith only [hl,hu]
+
+theorem tier_average (m : Model Z) (hp : 4 ≤ p) (hr : 1 ≤ R) (hi : i ≤ R)
+    (ha : Room p R n (i+1) a) (hs : s ≤ R) :
+    3/10*(p:ℝ)*(∑ t ∈ range p, tier m p n i (a+t+1) s) ≤
+    ∑ t ∈ range p, ((t:ℝ)+1)*tier m p n i (a+t+1) s :=
+  deep_tier_average m (by omega) hr hi (ha.deep hp) hs
 
 end Patterns.Weighted.AxisFlow

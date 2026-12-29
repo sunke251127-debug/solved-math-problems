@@ -888,6 +888,21 @@ $$
 在[反例分类](Patterns/AxisFlowCrossingLength.lean)中，长串进入点只可能出现在 $p\le3$。长串退出点的[一次项](Patterns/AxisFlowRemoteLong.lean)在实际槽数处为正，$p=P$，$r$ 为奇数，且 $25(r+2)<27(j+2)$。上述推导待编译和公理审计。
 
 
+<a name="all-widths"></a>
+
+## 进入点的原始串长上界
+
+证明稿 [`Patterns.Weighted.AxisFlow.deep_compact_long`](Patterns/AxisFlowCompactLong.lean) 将[长串比较](#compact-long)推广到全部正宽度。记 $q=\max(p,4)$。若中心达到起点和得分截断，则
+$$
+ k\ge10^{18},\quad N\ge(3r+4)q,\quad 1\le z\le1530650
+ \quad\Longrightarrow\quad G>D_{P,K}(z).
+$$
+
+在偏移 $a$ 和 $i$ 个槽的位置，[长度条件](Patterns/AxisFlowDeepRoom.lean)改为 $a+ip+2Rq\le N$。当 $p\ge4$ 时与原条件相同。自由均值下界为 $R(2q-1)$，方差上界仍为 $ip^2/4$。因此[斜线比较](Patterns/AxisFlowDiagonal.lean)仍保留 $p/(8N)$。[位移代价](Patterns/AxisFlowCompactExpense.lean)在 $p=1$ 时也能抵消。
+
+因此对 $K\ge10^{18}$，若进入点满足 $p\le54$，则必有 $N<(3r+4)q$。由 $r\le k+1$ 与 $n\le N+1$ 得到[原始串长](Patterns/AxisFlowCompactLength.lean)上界 $n\le162k+378<163k$。更短的串和高权重退出点仍待排除。编译与公理审计待核。
+
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

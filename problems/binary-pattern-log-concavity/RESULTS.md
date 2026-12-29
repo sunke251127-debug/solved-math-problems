@@ -263,6 +263,8 @@ Lean 稿用 [`Patterns.Weighted.FixedRate.limit`](Lean/Patterns/FixedRateScore.l
 
 **[长串的低权重比较](Lean/Axis.zh-CN.md#compact-long)。** 记槽数为 $r$、可用长度为 $N$。当 $p\ge4$、$k\ge10^{18}$、$N\ge(3r+4)p$、$1\le z\le1530650$ 时，[代码稿](Lean/Patterns/AxisFlowCompactLong.lean)给出有限行间隙严格大于参考值。高权重长串退出点另须满足 $p=P$、槽数为奇数、$25(r+2)<27(j+2)$，其中 $j$ 是不小于 $K$ 的最小奇数。分文件编译、测试与公理审计待核。
 
+**[进入点的串长上界](Lean/Axis.zh-CN.md#all-widths)。** 对全部 $p\ge1$，把长串条件改为 $N\ge(3r+4)\max(p,4)$，则 $k\ge10^{18}$、$1\le z\le1530650$ 时仍有严格比较。因此大截断反例中的低权重进入点须满足 $n\le162k+378<163k$。该条件保留对实际得分 $k$ 的依赖。[代码稿](Lean/Patterns/AxisFlowCompactLength.lean)待编译与公理审计。
+
 **[固定双格数的逐项比较](Lean/Axis.zh-CN.md#pieces)。** 对任意 $p\ge1$，$s+1$ 个自由部件和 $q$ 个有界部件的相邻余量计数比介于 $1+s/(t+1)$ 和 $1+(s+q)/(t+1)$。当 $q\le s+2$ 且满足链接中的两组条件之一，按双格数分组后的相邻项乘积至多是对应中心项乘积的 $64$ 倍。尚须合并需要移动双格的项。
 
 **[从右邻移走一个双格](Lean/Axis.zh-CN.md#to-left)。** 对 $p\ge55$ 和导读所列两组余量及普通格条件，移到左边的逐项代价至多为 $25$。两边都没有普通格时，若 $p\ge32$、$15(t+p)\le4p(s+2)$、$k\le2(i+1)$，移除一个双格后补回非负权重，逐项代价至多为 $9z/(5(kp)^2)$（$k\ge1$）。
