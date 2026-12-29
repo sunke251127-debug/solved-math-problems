@@ -42,7 +42,7 @@ theorem free_first (hf : Free h F) (hh : 2 ≤ h) : F 1=0 := by
   · exact he.symm
   have ht := hf.upper hp
   have hx : 2 ≤ (h:ℝ) := by exact_mod_cast hh
-  have hu : 0 ≤ available h F 1 :=
+  have hu : 0 ≤ Dimer.available h F 1 :=
     div_nonneg (mul_nonneg (Nat.cast_nonneg _)
       (convolve_nn unit_kernel.nn hf.nn _)) hp.le
   rw [Nat.cast_one] at ht
