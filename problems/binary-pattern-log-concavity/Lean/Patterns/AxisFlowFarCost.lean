@@ -30,13 +30,13 @@ theorem far_outer_scalar (hv : 0 ≤ v) (hh : 0 ≤ H)
       (show 0 ≤ H*v^3 by positivity)]
   linarith only [mul_le_mul_of_nonneg_right hf hp,mul_le_mul_of_nonneg_left hd hh,hh]
 
-theorem FarCandidate.outer_cost (h : FarCandidate P K c z x b) (hm : m ≤ 164)
+theorem FarBand.outer_cost (h : FarBand c z x b) (hm : m ≤ 164)
     (hw : BroadWindow c z x b m) :
     pulseEnd c z x*farOutside c x ≤ Density.profile c.p x z/10^12 :=
   far_outer_scalar (h.data.center.pulse_sd h.data.weight).le hw.height
     h.space.2.1 (h.deviation hm hw).2 h.data.absorb
 
-theorem FarCandidate.inner_cost (h : FarCandidate P K c z x b) (hm : m ≤ 164)
+theorem FarBand.inner_cost (h : FarBand c z x b) (hm : m ≤ 164)
     (hw : BroadWindow c z x b m) (hs : 100000 ≤ (slotsAt c:ℝ)*Density.share c.p x z) :
     pulseEnd c z x*farInside c z x ≤ 1/10^12 := by
   have hv := (h.data.center.pulse_sd h.data.weight).le
@@ -46,6 +46,6 @@ theorem FarCandidate.inner_cost (h : FarCandidate P K c z x b) (hm : m ≤ 164)
   have hn : 0 ≤ farInside c z x := by unfold farInside farDecay; positivity
   apply (mul_le_mul_of_nonneg_right hl hn).trans
   unfold farInside
-  linarith only [far_cost (slots_pos c).le h.share_bounds.1 hs]
+  linarith only [h.cost hs]
 
 end Patterns.Weighted.AxisFlow

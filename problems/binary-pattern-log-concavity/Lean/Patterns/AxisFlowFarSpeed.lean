@@ -38,7 +38,7 @@ theorem FarShort.speed_bounds (h : FarShort P K c z x b) :
     linarith only [mul_le_mul_of_nonneg_left hd he.le,h.tiny]
   have hf : speed c.p z x = (c.p:ℝ)/2+1+Density.geom x-
       Density.share c.p x z*saddleLoss c.p x := saddle_speed _ _ _
-  have hs := h.speed_le h.short
+  have hs := h.arcBand.speed_le h.short
   refine ⟨?_,?_,?_⟩ <;> linarith only [hf,hs,hm,hl,hu,Density.geom_pos hx hy]
 
 theorem FarShort.band (h : FarShort P K c z x b) : BroadWindow c z x b 164 := by

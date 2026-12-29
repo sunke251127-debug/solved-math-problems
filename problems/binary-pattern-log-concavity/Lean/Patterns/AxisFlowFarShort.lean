@@ -17,10 +17,14 @@ variable {P K m p k n j r i s : ℕ} {c : Center} {x y z a b d e t u v w q g l R
 
 open scoped Real
 
-theorem FarCandidate.short_small_share (h : FarCandidate P K c z x b)
-    (hs : ¬LongWord c) :
-    (slotsAt c:ℝ)*Density.share c.p x z < 100000 ∧ 1/10 < x := by
-  suffices he : (slotsAt c:ℝ)*Density.share c.p x z < 100000 from ⟨he,h.radius he.le⟩
+theorem FarCandidate.arcBand (h : FarCandidate P K c z x b) : FarBand c z x b := by
+  refine ⟨h.data,h.negative,h.space,h.margin,?_,far_cost (slots_pos c).le h.share_bounds.1⟩
+  intro hl
+  have hx := h.data.center.1.1
+  linarith only [h.small_spread hl,mul_le_mul_of_nonneg_right h.space.2.1.le hx.le,hx]
+
+theorem FarBand.sparse (h : FarBand c z x b) (hs : ¬LongWord c) :
+    (slotsAt c:ℝ)*Density.share c.p x z < 100000 := by
   obtain ⟨m,hm,hw⟩ := h.window hs
   by_contra! ht
   have ha := h.lower_integral hm hw ht
@@ -28,6 +32,12 @@ theorem FarCandidate.short_small_share (h : FarCandidate P K c z x b)
   have hb := h.center_budget hm hw ht
   have hd := mul_le_mul_of_nonneg_left (h.ratio hm) (add_nonneg hw.height zero_le_one)
   linarith only [ha,hb,hd,h.margin,h.data.ceiling]
+
+theorem FarCandidate.short_small_share (h : FarCandidate P K c z x b)
+    (hs : ¬LongWord c) :
+    (slotsAt c:ℝ)*Density.share c.p x z < 100000 ∧ 1/10 < x := by
+  have he := h.arcBand.sparse hs
+  exact ⟨he,h.radius he.le⟩
 
 theorem FarCandidate.short_needed (h : FarCandidate P K c z x b)
     (hs : ¬LongWord c) :

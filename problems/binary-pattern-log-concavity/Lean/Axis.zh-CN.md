@@ -1190,6 +1190,10 @@ $$
 
 因此当 $P\ge55$ 时，[原有效集](Patterns/AxisFlowTailExact.lean)等于上限为 $10^{18}-1$ 的得分窗口。若还有 $P<j$，全轴可共用一张有限表。另对任意 $P\ge1$ 和 $1\le K\le11990$，[有限表](Patterns/AxisFlowTailBounded.lean)在 $[0,1187190.2024]$ 内统一有效。证明用到紧致性，尚未给出实用的表长，也未将区间数限制为二。
 
+[半圆比较](Patterns/AxisFlowFarShort.lean)单独列出对普通块总占比的要求，可以脱离截断大小使用。当 $18\le p\le54$、$k\ge10^{18}$ 且 $1<z\le2\cdot10^7kp^2$ 时，它给出[短串上得分差为正](Patterns/AxisFlowTailBand.lean)。在紧区间上限以外，[试取第 123 列](Patterns/AxisFlowTailTrial.lean)可知 $P\le54$ 且 $K\le123$ 时原参照为负。
+
+因此在 $18\le P\le54$、$1\le K\le123$ 时，每个有界权重区间都可共用[一张有限表](Patterns/AxisFlowTailList.lean)。若 $P<j$，再用一次项上界，就有全轴共用的有限表。此时有效集的分界点有限且为代数数。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

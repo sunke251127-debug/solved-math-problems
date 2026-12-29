@@ -1190,6 +1190,10 @@ For $K\le11990$ the [relative integral estimate](Patterns/AxisFlowTailRelative.l
 
 For $P\ge55$ the [original validity set](Patterns/AxisFlowTailExact.lean) therefore equals the window up to $10^{18}-1$. When $P<j$ a single finite list works globally. Independently, for every $P\ge1$ and $1\le K\le11990$ a [finite list](Patterns/AxisFlowTailBounded.lean) works uniformly on $[0,1187190.2024]$. The proof uses compactness. It supplies neither a practical list size nor a bound of two on the number of intervals.
 
+The [semicircle comparison](Patterns/AxisFlowFarShort.lean) isolates the dependence on the total share of ordinary tiles. It now applies with no restriction on the cutoff. For $18\le p\le54$, $k\ge10^{18}$ and $1<z\le2\cdot10^7kp^2$, it gives [positivity on short words](Patterns/AxisFlowTailBand.lean). Above the compact ceiling, a [trial at score 123](Patterns/AxisFlowTailTrial.lean) makes the reference negative for $P\le54$ and $K\le123$.
+
+For $18\le P\le54$ and $1\le K\le123$, [one finite test](Patterns/AxisFlowTailList.lean) therefore suffices on each bounded weight interval. If $P<j$, the first-order cap supplies a global finite test. In particular the set has finitely many algebraic breakpoints in this last case.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

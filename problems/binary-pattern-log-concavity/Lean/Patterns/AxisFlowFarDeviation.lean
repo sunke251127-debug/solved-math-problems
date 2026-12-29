@@ -17,7 +17,7 @@ variable {P K m p k n j r i s : ℕ} {c : Center} {x y z a b d e t u v w q g l R
 
 open scoped Real
 
-theorem FarCandidate.deviation (h : FarCandidate P K c z x b) (hm : m ≤ 164)
+theorem FarBand.deviation (h : FarBand c z x b) (hm : m ≤ 164)
     (hw : BroadWindow c z x b m) :
     waveSD c z x ≤ (slotsAt c:ℝ) ∧ waveSD c z x ≤ 10*((slotsAt c:ℝ)*x) := by
   have hr := slots_pos c
@@ -32,7 +32,7 @@ theorem FarCandidate.deviation (h : FarCandidate P K c z x b) (hm : m ≤ 164)
   have hs := h.space.2.1
   have hg : Density.spread c.p x (Density.share c.p x z) ≤ 100*((slotsAt c:ℝ)*x)*x := by
     rcases le_total x (1/1000000000) with hl|hl
-    · linarith only [h.small_spread hl,mul_le_mul_of_nonneg_right hs.le hx.le,hx]
+    · exact h.small_spread hl
     linarith only [hv,mul_le_mul hs.le hl (by norm_num) (by positivity)]
   apply le_of_sq_le_sq _ (by positivity)
   rw [h.data.center.total_spread h.data.weight]

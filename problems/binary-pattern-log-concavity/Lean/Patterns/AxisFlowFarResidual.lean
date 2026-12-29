@@ -30,13 +30,13 @@ theorem far_inside_pos (c : Center) (z x : ℝ) : 0 ≤ farInside c z x := by
 theorem far_waste_pos (c : Center) (z x : ℝ) : 0 ≤ farWaste c z x :=
   add_nonneg (far_outside_pos c x) (far_inside_pos c z x)
 
-theorem FarCandidate.waste (h : FarCandidate P K c z x b) (hm : m ≤ 164)
+theorem FarBand.waste (h : FarBand c z x b) (hm : m ≤ 164)
     (hw : BroadWindow c z x b m) (hs : 100000 ≤ (slotsAt c:ℝ)*Density.share c.p x z) :
     pulseEnd c z x*farWaste c z x ≤ (Density.profile c.p x z+1)/10^12 := by
   unfold farWaste
   linarith only [h.inner_cost hm hw hs,h.outer_cost hm hw]
 
-theorem FarCandidate.outside_read (h : FarCandidate P K c z x b) (hm : m ≤ 164)
+theorem FarBand.outside_read (h : FarBand c z x b) (hm : m ≤ 164)
     (hu : 0 ≤ u) (hh : u ≤ pulseEnd c z x) (hl : 1/20 ≤ (m:ℝ)*(u/waveSD c z x)) :
     |pulseRead c z x (b+1/10^12) u| ≤ farOutside c x := by
   have hw := h.data.center.pulse_sd h.data.weight

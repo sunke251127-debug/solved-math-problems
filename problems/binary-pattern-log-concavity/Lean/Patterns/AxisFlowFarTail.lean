@@ -17,7 +17,7 @@ variable {P K m p k n j r i s : ℕ} {c : Center} {x y z a b d e t u v w q g l R
 
 open scoped Real
 
-theorem FarCandidate.read (h : FarCandidate P K c z x b) (hm : m ≤ 164)
+theorem FarBand.read (h : FarBand c z x b) (hm : m ≤ 164)
     (hw : BroadWindow c z x b m) (hu : 0 ≤ u) (hh : u ≤ pulseEnd c z x) :
     |pulseRead c z x (b+1/10^12) u| ≤
       (Density.profile c.p x z+1)*broadTail u+farWaste c z x := by
@@ -34,7 +34,7 @@ theorem FarCandidate.read (h : FarCandidate P K c z x b) (hm : m ≤ 164)
   unfold farWaste
   constructor <;> linarith only [he.1,he.2,hi.1,hi.2,far_outside_pos c x]
 
-theorem FarCandidate.tail (h : FarCandidate P K c z x b) (hm : m ≤ 164)
+theorem FarBand.tail (h : FarBand c z x b) (hm : m ≤ 164)
     (hw : BroadWindow c z x b m) (hs : 100000 ≤ (slotsAt c:ℝ)*Density.share c.p x z) :
     |(∫ u in (10:ℝ)..pulseEnd c z x, pulseRead c z x (b+1/10^12) u)| ≤
       (Density.profile c.p x z+1)/10^9 := by
@@ -61,7 +61,7 @@ theorem FarCandidate.tail (h : FarCandidate P K c z x b) (hm : m ≤ 164)
   apply (h.read hm hw (by linarith only [ht.1]) ht.2).trans
   exact add_le_add (mul_le_mul_of_nonneg_left (broad_cap ht.1.le) hh) le_rfl
 
-theorem FarCandidate.center_budget (h : FarCandidate P K c z x b) (hm : m ≤ 164)
+theorem FarBand.center_budget (h : FarBand c z x b) (hm : m ≤ 164)
     (hw : BroadWindow c z x b m) (hs : 100000 ≤ (slotsAt c:ℝ)*Density.share c.p x z) :
     (∫ u in (0:ℝ)..10, pulseRead c z x (b+1/10^12) u) < (Density.profile c.p x z+1)/10^9 := by
   have ht := h.negative

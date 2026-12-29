@@ -17,7 +17,7 @@ variable {P K m p k n j r i s : ℕ} {c : Center} {x y z a b d e t u v w q g l R
 
 open scoped Real
 
-theorem FarCandidate.central_read (h : FarCandidate P K c z x b)
+theorem FarBand.central_read (h : FarBand c z x b)
     (hw : BroadWindow c z x b m) (hu : 0 ≤ u) (hl : u ≤ 10) :
     let H := Density.profile c.p x z
     broadModel H b u-(H+1)*broadRatio c z x m^2*broadError u-farWaste c z x ≤
@@ -29,7 +29,7 @@ theorem FarCandidate.central_read (h : FarCandidate P K c z x b)
   unfold farWaste
   linarith only [far_outside_pos c x,(abs_le.mp hd).1,(abs_le.mp he).1]
 
-theorem FarCandidate.lower_integral (h : FarCandidate P K c z x b) (hm : m ≤ 164)
+theorem FarBand.lower_integral (h : FarBand c z x b) (hm : m ≤ 164)
     (hw : BroadWindow c z x b m) (ht : 100000 ≤ (slotsAt c:ℝ)*Density.share c.p x z) :
     let H := Density.profile c.p x z
     let q := broadRatio c z x m

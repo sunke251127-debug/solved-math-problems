@@ -16,14 +16,16 @@ variable {P K m p k n j r i s : ℕ} {c : Center} {x y z a b d e t u v w q g l R
 
 open scoped Real
 
-theorem FarCandidate.inner (h : FarCandidate P K c z x b)
+theorem FarBand.inner (h : FarBand c z x b)
     (hw : BroadWindow c z x b m) (ht : 0 ≤ t) (hp : |t| ≤ π)
     (hl : (m:ℝ)*t ≤ 1/20) (hq : PhasePair c.p x (Density.share c.p x z) t A B) :
     ‖pulseBranch c z x (b+1/10^12) t B A‖ ≤ farInside c z x ∧
       pulseGain c.p x z/2 ≤ ‖A-B‖ := by
   obtain ⟨hb,hd⟩ := hw.secondary ht hp hl hq
   have hk := h.data.large.trans (slot_range c).1
-  have he : 0 ≤ Density.share c.p x z := by linarith only [h.share_bounds.1]
+  have he : 0 ≤ Density.share c.p x z :=
+    (Density.share_bounds (show 0 < c.p from c.hp) h.data.center.1.1 h.data.center.1.2
+      h.data.weight).1.le
   have hh : ‖B^(slotsAt c-1)‖ ≤ farDecay ((slotsAt c:ℝ)*Density.share c.p x z) := by
     rw [norm_pow]
     exact far_power (by omega) he (norm_nonneg _) hb
@@ -32,7 +34,7 @@ theorem FarCandidate.inner (h : FarCandidate P K c z x b)
   exact (h.data.branch_rough hh hd (by linarith only [hb,he]) t).trans_eq
     (by unfold farInside; ring)
 
-theorem FarCandidate.inner_split (h : FarCandidate P K c z x b)
+theorem FarBand.inner_split (h : FarBand c z x b)
     (hw : BroadWindow c z x b m) (hu : 0 ≤ u)
     (hh : u ≤ pulseEnd c z x) (hl : (m:ℝ)*(u/waveSD c z x) ≤ 1/20) :
     let t := u/waveSD c z x

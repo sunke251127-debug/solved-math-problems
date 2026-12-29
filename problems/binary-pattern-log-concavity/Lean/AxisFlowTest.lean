@@ -870,3 +870,12 @@ example (hp : 1 ≤ P) (hk : 1 ≤ K) (hu : K ≤ 11990) :
     ∃ N, ∀ z ∈ Set.Icc (0:ℝ) 1187190.2024,
       z ∈ valid P K ↔ LongPattern.WindowTest P K 999999999999999999 N z :=
   tail_bounded hp hk hu
+
+example {b x : ℝ} (h : FarBand c z x b) (hs : ¬LongWord c) :
+    (slotsAt c:ℝ)*Density.share c.p x z < 100000 :=
+  h.sparse hs
+
+example (hp : 18 ≤ P) (hw : P ≤ 54) (hk : 1 ≤ K) (hu : K ≤ 123)
+    (hj : P < firstOddAtLeast K) :
+    ∃ J N, ∀ z, z ∈ valid P K ↔ LongPattern.WindowTest P K J N z :=
+  tail_global_list hp hw hk hu hj

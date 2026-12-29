@@ -17,8 +17,6 @@ variable {P K m p k n j r i s : ℕ} {c : Center} {x y z a b d e t u v w q g l R
 
 open scoped Real
 
-def farDecay (a : ℝ) := Real.exp (-(a/200))
-
 theorem far_log (ha : 100000 ≤ a) : Real.log a ≤ 15+a/100000 := by
   have hp : 0 < a := by linarith only [ha]
   have hv : Real.log 100000 ≤ 15 := by

@@ -18,7 +18,21 @@ variable {P K m p k n j r i s : ℕ} {c : Center} {x y z a b d e t u v w q g l R
 
 open scoped Real
 
-theorem FarCandidate.speed_le (h : FarCandidate P K c z x b) (hs : ¬LongWord c) :
+def farDecay (a : ℝ) := Real.exp (-(a/200))
+
+/-- Data used by the semicircle comparison. The parameters are
+the actual center and its test level, with no cutoff condition. -/
+structure FarBand (c : Center) (z x b : ℝ) : Prop where
+  data : PulseData c z x b
+  negative : pulseArea c z x b < 0
+  space : spaced c z x 10000000000000 3000000000000
+  margin : b+1/60 < Density.profile c.p x z
+  small_spread : x ≤ 1/1000000000 →
+    Density.spread c.p x (Density.share c.p x z) ≤ 100*((slotsAt c:ℝ)*x)*x
+  cost : 100000 ≤ (slotsAt c:ℝ)*Density.share c.p x z →
+    48*(slotsAt c:ℝ)^2*farDecay ((slotsAt c:ℝ)*Density.share c.p x z) ≤ 1/10^12
+
+theorem FarBand.speed_le (h : FarBand c z x b) (hs : ¬LongWord c) :
     speed c.p z x ≤ 3*(c.p:ℝ)+1/1000000 := by
   have hu : usable c+1 ≤ (3*slotsAt c+4)*c.p := Nat.succ_le_of_lt (lt_of_not_ge hs)
   have hh : (usable c:ℝ)+1 ≤ (3*(slotsAt c:ℝ)+4)*c.p := by exact_mod_cast hu
@@ -27,7 +41,7 @@ theorem FarCandidate.speed_le (h : FarCandidate P K c z x b) (hs : ¬LongWord c)
   rw [h.data.center.balance]
   linarith only [hh,hm,h.data.size]
 
-theorem FarCandidate.window (h : FarCandidate P K c z x b) (hs : ¬LongWord c) :
+theorem FarBand.window (h : FarBand c z x b) (hs : ¬LongWord c) :
     ∃ m : ℕ, m ≤ 164 ∧ BroadWindow c z x b m := by
   have hh := h.data.speed_lower
   have hv := h.space.2.2
@@ -44,14 +58,14 @@ theorem FarCandidate.window (h : FarCandidate P K c z x b) (hs : ¬LongWord c) :
   · linarith only [ht,hl,hn]
   linarith only [hv]
 
-theorem FarCandidate.ratio (h : FarCandidate P K c z x b) (hm : m ≤ 164) :
+theorem FarBand.ratio (h : FarBand c z x b) (hm : m ≤ 164) :
     broadRatio c z x m^2 ≤ 1/100000000 := by
   have hv := h.data.center.pulse_sd h.data.weight
   have hl : (m:ℝ) ≤ 164 := by exact_mod_cast hm
   rw [broadRatio,div_pow,div_le_iff₀ (by positivity)]
   linarith only [h.space.2.2,pow_le_pow_left₀ (Nat.cast_nonneg m) hl 2]
 
-theorem FarCandidate.angle (h : FarCandidate P K c z x b) (hm : m ≤ 164)
+theorem FarBand.angle (h : FarBand c z x b) (hm : m ≤ 164)
     (hu : 0 ≤ u) (hl : u ≤ 40) : (m:ℝ)*(u/waveSD c z x) ≤ 1/20 := by
   have hs : broadRatio c z x m ≤ 1/10000 := by
     by_contra! hh

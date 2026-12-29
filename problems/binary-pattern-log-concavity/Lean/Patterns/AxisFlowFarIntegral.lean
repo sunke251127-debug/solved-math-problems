@@ -33,7 +33,7 @@ theorem FarShort.signed_tail (h : FarShort P K c z x b) :
       intervalIntegral.integral_const,smul_eq_mul]
     have ht := mul_le_mul_of_nonneg_left (broad_integral hv) hh
     unfold M at ht ⊢
-    linarith only [h.outer_cost le_rfl h.band,far_outside_pos c x,h.band.height,ht]
+    linarith only [h.arcBand.outer_cost le_rfl h.band,far_outside_pos c x,h.band.height,ht]
   rw [← Real.norm_eq_abs]
   apply le_trans _ hm
   apply intervalIntegral.norm_integral_le_of_norm_le hv _
