@@ -6,7 +6,7 @@
 
 **仍需外部证明。** [双区间定理](../two-run/critical-function/25-axis.md)的全参数结论还要用短串估计、长模式子族分类和严格区间计算。Lean 已从这些局部假设推出第 2 节的交集公式和区间数上界。下文把假设与无条件定理分列。
 
-**Lean 证明稿，验证待核。** 当 $K\ge10^{18}$ 时，证明稿已覆盖[所有起点](#uniform-cutoff)。形式化仍需处理 $1\le K<10^{18}$ 且 $P\ge1$ 的情形。
+**Lean 证明稿，验证待核。** 新稿覆盖 $K\ge10^{18}$ 的[所有起点](#uniform-cutoff)，以及 $P=K=1$ 的[整条非负射线](#first-ray)。剩余命题的范围为 $1\le K<10^{18}$、$P\ge1$、$P+K\ge3$。
 
 **怎样核验新稿。** [大截断证明稿](#large-cutoff)用到[两根的衰减](#root-decay)、[积分误差](#outer-track)和[单格比例下界](#negative-ratio)。请在 [PR #10](https://github.com/sunke251127-debug/solved-math-problems/pull/10/checks) 核对同一提交的编译、示例与公理审计结果。
 
@@ -1601,6 +1601,24 @@ $$
 * 当 $t\ge X-2$ 时，[常数下界](Patterns/AxisFlowTransportFiveLong.lean) $H\ge125/6$ 已经足够。
 
 由此对 $p=5$、$k\ge4$ 得到 [$G\ge-4z/5$](Patterns/AxisFlowTransportFiveBudget.lean)。汇总所有宽度的严格比较，再结合[大截断定理](Patterns/AxisFlowHighCutoff.lean)，等价的剩余命题只需考虑 $1\le K<10^{18}$、$P\ge1$、$P+K\ge3$。
+
+<a name="diagonal-gain"></a>
+## 固定命中次数时比较相邻得分
+
+**草稿，验证待核。** 对任意正宽度和正得分，记自由阶数为 $s=k+\delta$，得分行中 $z^i$ 的系数为 $b_{k,i}$。对任意串长、四个方向及每个 $i\ge0$，有
+
+$$
+(s+1)b_{k-1,i}b_{k+1,i}\le s b_{k,i}^2 .
+$$
+
+为说明这个因子，记 $R_{s,q}(t)=B_{p,s,q}(t+2)/B_{p,s+1,q+1}(t)$，用 $L$ 表示[窗口一阶矩](Patterns/AxisFlowTransportWindowLevel.lean)。令 $A=L_{s,q}(t+1)$、$B=L_{s+1,q+1}(\max(t-1,0))$。在 $q\le s$、$s\ge1$ 时，增加自由阶数会[降低末项占比](Patterns/AxisFlowPivotShare.lean)，从而有 $A\le2s$、$(s+1)A\le sB$。因此
+
+$$
+\frac{(s+1)A}{A+t+2}\le\frac{sB}{B+t},\qquad
+(s+1)R_{s-1,q}(t)\le sR_{s,q}(t).
+$$
+
+在第一个不等式中清分母可得[第二个不等式](Patterns/AxisFlowPivotRate.lean)。即使右侧增加受限部件、缩短剩余长度，结论仍然成立。按首边拆开的[四个乘积](Patterns/AxisFlowPivotDiagonal.lean)都有同一上界。不同命中次数的乘积还需单独比较。
 
 <a name="pieces"></a>
 

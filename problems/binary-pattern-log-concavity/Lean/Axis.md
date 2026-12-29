@@ -6,7 +6,7 @@
 
 **Separate inputs.** The [all-parameter theorem](../two-run/critical-function/25-axis.md) also uses short-word estimates, a classification for the long extras and interval computations. Given the local hypotheses below, Lean proves the intersection formula and interval count in Section 2 of that argument.
 
-**Lean draft, pending verification.** [All starting widths](#uniform-cutoff) are covered when $K\ge10^{18}$. The open part of the formalization is $1\le K<10^{18}$ with $P\ge1$.
+**Lean draft, pending verification.** The new proofs cover [all starting widths](#uniform-cutoff) for $K\ge10^{18}$ and the [whole ray](#first-ray) at $P=K=1$. The remaining assertion has $1\le K<10^{18}$, $P\ge1$ and $P+K\ge3$.
 
 **Checking the draft.** The [large-cutoff proof](#large-cutoff) uses [root decay](#root-decay), [integral errors](#outer-track) and the [minimum share](#negative-ratio). Check the build, examples and axiom audit for the same commit in [PR #10](https://github.com/sunke251127-debug/solved-math-problems/pull/10/checks).
 
@@ -1601,6 +1601,24 @@ $$
 * For $t\ge X-2$ the [constant bound](Patterns/AxisFlowTransportFiveLong.lean) $H\ge125/6$ suffices.
 
 This gives [$G\ge-4z/5$](Patterns/AxisFlowTransportFiveBudget.lean) for $p=5$ and $k\ge4$. Combining the strict comparisons at every width with the [large cutoff theorem](Patterns/AxisFlowHighCutoff.lean) leaves exactly $1\le K<10^{18}$, $P\ge1$, $P+K\ge3$ in the equivalent remaining assertion.
+
+<a name="diagonal-gain"></a>
+## Comparing scores at a fixed hit count
+
+**Draft, pending verification.** For any positive width and score, let $s=k+\delta$ be the free order and $b_{k,i}$ the coefficient of $z^i$ in the score row. For every length, all four directions and every $i\ge0$,
+
+$$
+(s+1)b_{k-1,i}b_{k+1,i}\le s b_{k,i}^2 .
+$$
+
+To see the gain, write $R_{s,q}(t)=B_{p,s,q}(t+2)/B_{p,s+1,q+1}(t)$ and let $L$ be the [window level](Patterns/AxisFlowTransportWindowLevel.lean). Put $A=L_{s,q}(t+1)$ and $B=L_{s+1,q+1}(\max(t-1,0))$. When $q\le s$ and $s\ge1$, increasing the free order [reduces the endpoint share](Patterns/AxisFlowPivotShare.lean). This gives $A\le2s$ and $(s+1)A\le sB$. Hence
+
+$$
+\frac{(s+1)A}{A+t+2}\le\frac{sB}{B+t},\qquad
+(s+1)R_{s-1,q}(t)\le sR_{s,q}(t).
+$$
+
+The [second inequality](Patterns/AxisFlowPivotRate.lean) follows by clearing denominators in the first. It remains valid when the right side uses more bounded parts and a shorter residual length. The [four products](Patterns/AxisFlowPivotDiagonal.lean) from the first edge obey the same bound. Different hit counts require a separate comparison.
 
 <a name="pieces"></a>
 

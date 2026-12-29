@@ -1353,3 +1353,12 @@ example : AtMostTwo (valid 1 1) := first_shape
 example : FiniteAxis.Universal ↔
     ∀ P K : ℕ, 1 ≤ P → 1 ≤ K → K < 1000000000000000000 →
       3 ≤ P+K → AtMostTwo (valid P K) := universal_remainder
+
+example {p s q w t v : ℕ} (hp : 1 ≤ p) (hs : 1 ≤ s) (hq : q ≤ s)
+    (hw : q ≤ w) (ht : v ≤ t) :
+    ((s:ℝ)+1)*scoreRate p (s-1) q t ≤ s*scoreRate p s w v :=
+  score_rate_gain hp hs hq hw ht
+
+example (i : ℕ) :
+    ((orderAt c:ℝ)+1)*(hitCoeff c (c.k-1) i * hitCoeff c (c.k+1) i) ≤
+      orderAt c * hitCoeff c c.k i ^ 2 := hit_diagonal_gain c i
