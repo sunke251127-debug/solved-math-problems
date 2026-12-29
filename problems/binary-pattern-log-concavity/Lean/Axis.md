@@ -1775,6 +1775,8 @@ Consequently the [whole-ray question](Patterns/AxisFlowPivotRemaining.lean) for 
 
 One part of this reduction also holds at smaller widths. In the reverse comparison, set $d=i-j$, $u=w-2j$ and $a=\max(0,u-1-q-2\lfloor(3d+1)/4\rfloor)$. When $a>0$ the [binomial denominator](Patterns/AxisFlowPivotDelay.lean) has at least $a$ spare positions. Use one factor $1+a/(k+1)$ there and bound the other by a square. This [reverse comparison](Patterns/AxisFlowPivotDelayBudget.lean) at slope $1/3$ only needs $L\ge30$, hence works whenever $p\ge6$ and $2i\le r$. The forward and zero-entry comparisons are separate.
 
+When $2i=r+1$, there is no positive middle term. Iterating the prefix inequality five times reduces this boundary to [$18x(px+1)\le p((1+x)^5-1)$](Patterns/AxisFlowPivotFifth.lean) for $x\ge0$. It holds for $p\ge5$. Together the two arguments [cover all reverse comparisons](Patterns/AxisFlowPivotFifthEdge.lean) for $p\ge6$.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

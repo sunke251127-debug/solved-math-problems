@@ -11051,3 +11051,11 @@ standard Patterns.Weighted.AxisFlow.scaled_shift_slots
 standard Patterns.Weighted.AxisFlow.scaled_shift_budget
 standard Patterns.Weighted.AxisFlow.PairFrame.scaled_reverse
 standard Patterns.Weighted.AxisFlow.PairFrame.six_reverse
+standard Patterns.Weighted.AxisFlow.five_steps
+standard Patterns.Weighted.AxisFlow.fifth_scalar
+standard Patterns.Weighted.AxisFlow.fifth_gate
+standard Patterns.Weighted.AxisFlow.fifth_reverse
+standard Patterns.Weighted.AxisFlow.reverse_fifth_apply
+standard Patterns.Weighted.AxisFlow.PairFrame.fifth_value
+standard Patterns.Weighted.AxisFlow.PairFrame.fifth_edge
+standard Patterns.Weighted.AxisFlow.PairFrame.six_reverse_all

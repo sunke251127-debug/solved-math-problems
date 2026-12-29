@@ -11060,3 +11060,11 @@ import Patterns
 #print axioms Patterns.Weighted.AxisFlow.scaled_shift_budget
 #print axioms Patterns.Weighted.AxisFlow.PairFrame.scaled_reverse
 #print axioms Patterns.Weighted.AxisFlow.PairFrame.six_reverse
+#print axioms Patterns.Weighted.AxisFlow.five_steps
+#print axioms Patterns.Weighted.AxisFlow.fifth_scalar
+#print axioms Patterns.Weighted.AxisFlow.fifth_gate
+#print axioms Patterns.Weighted.AxisFlow.fifth_reverse
+#print axioms Patterns.Weighted.AxisFlow.reverse_fifth_apply
+#print axioms Patterns.Weighted.AxisFlow.PairFrame.fifth_value
+#print axioms Patterns.Weighted.AxisFlow.PairFrame.fifth_edge
+#print axioms Patterns.Weighted.AxisFlow.PairFrame.six_reverse_all

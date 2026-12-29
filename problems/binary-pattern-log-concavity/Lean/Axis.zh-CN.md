@@ -1775,6 +1775,8 @@ $$
 
 其中一部分可以推广到更小的宽度。在反向比较中设 $d=i-j$、$u=w-2j$、$a=\max(0,u-1-q-2\lfloor(3d+1)/4\rfloor)$。当 $a>0$ 时，[二项式系数的分母](Patterns/AxisFlowPivotDelay.lean)至少多出 $a$ 个位置，可以吸收一个因子 $1+a/(k+1)$，另一个因子用平方估计。这样斜率 $1/3$ 的[反向比较](Patterns/AxisFlowPivotDelayBudget.lean)只要求 $L\ge30$，故在 $p\ge6$ 且 $2i\le r$ 时成立。正向比较和零项边界需另证。
 
+当 $2i=r+1$ 时，中间项为零。迭代五次前缀不等式，边界只需对 $x\ge0$ 证明 [$18x(px+1)\le p((1+x)^5-1)$](Patterns/AxisFlowPivotFifth.lean)，这在 $p\ge5$ 时成立。合并两种情形，$p\ge6$ 的[反向比较](Patterns/AxisFlowPivotFifthEdge.lean)全部成立。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较
