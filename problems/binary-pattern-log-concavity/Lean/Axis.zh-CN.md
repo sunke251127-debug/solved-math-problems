@@ -1250,6 +1250,12 @@ $$L(a_i c_j+a_j c_i-2b_i b_j)\le A\frac{(i-j)^2}{i}b_{i-1}b_j+\frac{B}{L}(i-j)^2
 
 两项前提合起来，推出所有非负权重下的正支撑中心都有 $G\ge-Az-B/4$。[平移后的和](Patterns/AxisFlowHitOrder.lean)逐项相消，剩下一项用方差上界 $r/4$ 和 $r\le L$ 控制。[首个截断的判据](Patterns/AxisFlowHitFirst.lean)只要求指定范围内的中心满足 $Az+B/4\le(4z-2)/3$。仍需对所有相关中心证明前述两项前提。
 
+下列[长度估计](Patterns/AxisFlowUlcOrder.lean)不依赖系数配对假设。令 $F_s$ 为一个非负对数凹序列与 $(1-x)^{-s-1}$ 的系数的卷积。原序列的正支撑须从零起且无空档。记 $u_s(t)=F_s(t-1)/F_s(t)$，在 $t=0$ 时分子取零。若 $s\ge4$ 且 $d\ge0$，令 $u=u_s(t)$，则由[平方恒等式](Patterns/AxisFlowUlcSquare.lean)可得
+
+$$s(u_s(t+1)-u)\le(1-u)^2,\qquad (s-2)(u_{s-2}(t+d)-u)\le2u(1-u)+d(1-u)^2.$$
+
+若 $s\ge7$，[剩余系数](Patterns/AxisFlowUlcFloor.lean)还满足 $F_{s-2}(t)\ge(6/7)(1-u)^2 F_s(t)$。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

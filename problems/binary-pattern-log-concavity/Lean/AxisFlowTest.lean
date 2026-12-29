@@ -964,3 +964,14 @@ example (h : HitPairs c.k (4/5) 0 (hitCoeff c (c.k-1)) (hitCoeff c c.k)
     (hitCoeff c (c.k+1))) (hu : HitULC (slotsAt c) (hitCoeff c c.k))
     (hz : 0 ≤ z) (hi : 0 < c.row z c.k) : reference 1 1 z < c.gap z :=
   hit_first h hu hz hi
+
+example {f : ℕ → ℝ} (h : HitBase f) (s t : ℕ) :
+    ((s:ℝ)+2)*(pileRatio f (s+2) (t+1)-pileRatio f (s+2) t) ≤
+      (1-pileRatio f (s+2) t)^2 :=
+  h.ratio_next s t
+
+example {f : ℕ → ℝ} (h : HitBase f) (s t d : ℕ) :
+    ((s:ℝ)+2)*(pileRatio f (s+2) (t+d)-pileRatio f (s+4) t) ≤
+      2*pileRatio f (s+4) t*(1-pileRatio f (s+4) t)+
+        (d:ℝ)*(1-pileRatio f (s+4) t)^2 :=
+  h.peel_block s t d

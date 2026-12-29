@@ -1250,6 +1250,12 @@ $$L(a_i c_j+a_j c_i-2b_i b_j)\le A\frac{(i-j)^2}{i}b_{i-1}b_j+\frac{B}{L}(i-j)^2
 
 Together they imply $G\ge-Az-B/4$ at every nonnegative activity with a positive central row. The [shifted sum](Patterns/AxisFlowHitOrder.lean) telescopes. The remaining sum uses the variance bound $r/4$ and $r\le L$. The [first-cutoff test](Patterns/AxisFlowHitFirst.lean) only needs $Az+B/4\le(4z-2)/3$ at the indicated centers. Proving the two hypotheses for every required center remains open here.
 
+The following [length estimates](Patterns/AxisFlowUlcOrder.lean) require no assumption on the paired coefficients. Write $F_s$ for the convolution of a log-concave nonnegative row with the coefficients of $(1-x)^{-s-1}$. Its positive support must start at zero and have no gaps. Put $u_s(t)=F_s(t-1)/F_s(t)$ with the numerator zero at $t=0$. For $s\ge4$ and $d\ge0$ let $u=u_s(t)$. A [square identity](Patterns/AxisFlowUlcSquare.lean) yields
+
+$$s(u_s(t+1)-u)\le(1-u)^2,\qquad (s-2)(u_{s-2}(t+d)-u)\le2u(1-u)+d(1-u)^2.$$
+
+For $s\ge7$ the [remaining mass](Patterns/AxisFlowUlcFloor.lean) satisfies $F_{s-2}(t)\ge(6/7)(1-u)^2 F_s(t)$.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts
