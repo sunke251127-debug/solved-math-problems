@@ -1429,6 +1429,14 @@ $$
 
 当 $d\ge1$ 时系数分别为 $\min(d-1,p)$ 和 $d-1$、常数项均为零的[两种长度行](Patterns/AxisFlowBiStep.lean)都满足假设，其中包括宽度四的 $\alpha$。同一估计的偶数位置版本处理[短多项式](Patterns/AxisFlowBiPlus.lean) $E_2+2I E_1$。
 
+**第一个标记核。** [部件公式](Patterns/AxisFlowBiTiles.lean)给出普通部件 $A(X)=X^2 S(X)/(1-X)$ 和双格部件 $B(X)=X^6/(1-X)^2$。设 $\alpha=A(y)-A(x)$、$\beta=A(x)B(y)-A(y)B(x)=I^2 E_4/D^2$。记 $W=(x^3 S(y)+y^3 S(x))/D^2$，余下的核为
+$$
+ J=\alpha W+E_4(xS(x)+yS(y))/D^3 .
+$$
+$3J$ 的[分子恒等式](Patterns/AxisFlowBiFirstPoly.lean)按 $D$ 的幂次分组。每个 $E_2-2I E_1$ 都带至少两个几何级数因子，可用无上界长度对处理。[其余各组](Patterns/AxisFlowBiFirstSigns.lean)只用偶次幂差、$J_5$ 和 $E_2+2I E_1$。这样无需有限系数表即可得到[四个符号结论](Patterns/AxisFlowBiFirst.lean)。
+
+对边界 $L(X)=X/(1-X)$，令 $K_1=L(x)A(y)+L(y)A(x)$、$K_3=L(x)A(x)B(y)+L(y)A(y)B(x)$。由两个截断长度之和可知[第一个乘子](Patterns/AxisFlowBiMarkStep.lean)稳定。将[两个交叉项](Patterns/AxisFlowBiMarked.lean)一起整理，得到 $\alpha K_3+\beta K_1=I^3 J$ 和 $\beta K_3=I^5 Q$。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

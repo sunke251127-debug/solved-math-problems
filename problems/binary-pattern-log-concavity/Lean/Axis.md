@@ -1429,6 +1429,14 @@ The [second marked kernel](Patterns/AxisFlowBiSecond.lean) is $Q=E_4(x^3S(y)+y^3
 
 Both [length rows](Patterns/AxisFlowBiStep.lean) with coefficients $\min(d-1,p)$ and $d-1$ for $d\ge1$ satisfy the hypothesis, with zero constant term. This includes $\alpha$ at width four. The even-position version of the same estimate handles [the short polynomial](Patterns/AxisFlowBiPlus.lean) $E_2+2I E_1$.
 
+**The first marked kernel.** The [tile formulas](Patterns/AxisFlowBiTiles.lean) give $A(X)=X^2 S(X)/(1-X)$ for the ordinary step and $B(X)=X^6/(1-X)^2$ for the domino. Set $\alpha=A(y)-A(x)$ and $\beta=A(x)B(y)-A(y)B(x)=I^2 E_4/D^2$. With $W=(x^3 S(y)+y^3 S(x))/D^2$ the remaining kernel is
+$$
+ J=\alpha W+E_4(xS(x)+yS(y))/D^3 .
+$$
+The [numerator identity](Patterns/AxisFlowBiFirstPoly.lean) for $3J$ groups terms by powers of $D$. Every occurrence of $E_2-2I E_1$ includes at least two geometric factors, so it uses the unrestricted pair. The [other groups](Patterns/AxisFlowBiFirstSigns.lean) only use even differences, $J_5$ and $E_2+2I E_1$. This gives [all four signs](Patterns/AxisFlowBiFirst.lean) without a finite table of coefficients.
+
+For the boundary $L(X)=X/(1-X)$ put $K_1=L(x)A(y)+L(y)A(x)$ and $K_3=L(x)A(x)B(y)+L(y)A(y)B(x)$. The [first multiplier](Patterns/AxisFlowBiMarkStep.lean) is stable by the sum of the two capped lengths. Grouping [both cross terms](Patterns/AxisFlowBiMarked.lean) gives $\alpha K_3+\beta K_1=I^3 J$ and $\beta K_3=I^5 Q$.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

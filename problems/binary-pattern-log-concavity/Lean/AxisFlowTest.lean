@@ -1189,3 +1189,10 @@ example (p m : ℕ) :
     Bi.Good (Bi.difference (Patterns.Weighted.Avoid.step p)*Bi.mixFactor^m) := Bi.strong_step p m
 
 example : Bi.StrongRun Bi.plusPair := Bi.strong_plus
+
+example : Bi.StrongRun Bi.alpha ∧ Bi.StrongRun Bi.beta ∧
+    Bi.Run Bi.firstMark ∧ Bi.Run Bi.secondMark := Bi.run_all
+
+example : Bi.Stable Bi.markStep := Bi.stable_markStep
+
+example : Bi.Run (Bi.alpha*Bi.markDomino+Bi.beta*Bi.markStep) := Bi.run_marked_first
