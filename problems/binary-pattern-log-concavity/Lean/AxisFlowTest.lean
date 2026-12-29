@@ -1083,3 +1083,10 @@ example {p k s r w u v a n : ℕ} {A B : ℝ} (h : PairFrame p k s r w u v)
     (hn : n < sliceStart p s r u a) :
     ScoreSlice.Pays k u v A B (rawSlice p s n r u a) (rawSlice p s n w v a) :=
   h.forward_edge hp ha he hl hn
+
+example {p k s r w u v a n : ℕ} {A B : ℝ} (h : PairFrame p k s r w u v)
+    (ha : 12 ≤ A*((p:ℝ)*(p-1:ℝ)))
+    (hl : (rawSlice p s n r u a).reverse (rawSlice p s n w v a))
+    (hi : 2*u=r+1) :
+    ScoreSlice.Pays k u v A B (rawSlice p s n r u a) (rawSlice p s n w v a) :=
+  h.reverse_edge ha hl hi

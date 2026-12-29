@@ -1335,6 +1335,12 @@ $$d^2(d-1)\le\binom{d+5}7,\qquad (d+1)^2d^2(d-1)\le32\binom{d+5}7$$
 
 follow by expanding at $d=5$. For $d=3,4$ keep the [available-site ratio](Patterns/AxisFlowTransportShortEdge.lean) $q/(q+2)$ with $q=r-2i$. The [upper-score comparison](Patterns/AxisFlowTransportEarlyRight.lean) on the other side cancels the remaining factor.
 
+**Reverse edge.** For $p,k\ge4$ the [reverse edge](Patterns/AxisFlowTransportReverseEdge.lean) requires only $Ap(p-1)\ge12$. Write $W(t)=D_{s+1,0}(t)$ and $T=t+p$. [Summing the growth bound twice](Patterns/AxisFlowTransportPrefix.lean) gives
+
+$$2T^2D_{s,1}(T)\ge(p-1)(s+1)(p(s+1)+T)W(t).$$
+
+The [estimate on the other side](Patterns/AxisFlowTransportReverseBoxes.lean) contains the same factor $p(s+1)+T$. It cancels before the multiplicities are compared. For $p\ge5$, $k\ge4$, the forward rate covers this edge too. The [two remaining cases](Patterns/AxisFlowTransportInterior.lean) have positive central counts on both sides.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

@@ -1335,6 +1335,12 @@ $$d^2(d-1)\le\binom{d+5}7,\qquad (d+1)^2d^2(d-1)\le32\binom{d+5}7$$
 
 可在 $d=5$ 处展开证明。当 $d=3,4$ 时，保留[可用位置之比](Patterns/AxisFlowTransportShortEdge.lean) $q/(q+2)$，其中 $q=r-2i$。另一侧的[右邻得分比较](Patterns/AxisFlowTransportEarlyRight.lean)抵消余下因子。
 
+**反向边缘。** 对 $p,k\ge4$，[反向边缘](Patterns/AxisFlowTransportReverseEdge.lean)只需 $Ap(p-1)\ge12$。记 $W(t)=D_{s+1,0}(t)$、$T=t+p$。[两次累加增长下界](Patterns/AxisFlowTransportPrefix.lean)得到
+
+$$2T^2D_{s,1}(T)\ge(p-1)(s+1)(p(s+1)+T)W(t).$$
+
+[另一侧的估计](Patterns/AxisFlowTransportReverseBoxes.lean)含有相同的因子 $p(s+1)+T$，在比较选择数之前就能消掉。对 $p\ge5$、$k\ge4$，正向边缘的系数条件也能覆盖反向边缘。[剩下两种情形](Patterns/AxisFlowTransportInterior.lean)的两侧中间计数都为正。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较
