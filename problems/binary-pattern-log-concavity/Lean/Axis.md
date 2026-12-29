@@ -1935,6 +1935,18 @@ The final step is [the short comparison](Patterns/AxisFlowPackFiveShort.lean). A
 
 The remaining universal statement is equivalent to the interval bound for $1\le K<10^{18}$, $P\ge1$, and $P\ge3\ \lor\ K\ge2$. See [the Lean theorem and the reduction](Patterns/AxisFlowPivotSecondRay.lean).
 
+<a name="third-cutoff"></a>
+
+## Two cutoffs with the same first odd score
+
+Take $P=1$ and $K\in\{2,3\}$. Both references are bounded above for $z\ge1$ by
+
+$$
+T(z)=\frac45\left(1-\frac{4z^3}{(1+2z)^2}\right).
+$$
+
+[Two elementary comparisons](Patterns/AxisFlowTipTarget.lean) give $T(z)\le7/9-z/3$ for $z\ge1$ and $T(z)\le(2-z)/3$ for $z\ge3/2$. The latter lets us use the entire second ray at any width $p\ge2$. The former suffices for $k\ge4$ at [widths two and three](Patterns/AxisFlowTipWords.lean) and for $p\ge6$ by the [six-slot estimate](Patterns/AxisFlowPivotSixLift.lean).
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

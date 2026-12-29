@@ -1743,3 +1743,10 @@ example : AtMostTwo (valid 2 1) := second_shape
 example : FiniteAxis.Universal ↔
     ∀ P K : ℕ, 1 ≤ P → 1 ≤ K → K < 1000000000000000000 →
       (3 ≤ P ∨ 2 ≤ K) → AtMostTwo (valid P K) := universal_after_second
+
+example (hl : 2 ≤ K) (hu : K ≤ 3) (hp : 2 ≤ c.p) (hz : 3/2 ≤ z)
+    (hi : 0 < c.row z c.k) : reference 1 K z < c.gap z :=
+  (Third.below hl hu (by linarith : 1 ≤ z)).trans_lt (Third.far hp hz hi)
+
+example (hp : c.p=3) (hk : 4 ≤ c.k) (hz : 1 ≤ z) (hi : 0 < c.row z c.k) :
+    Third.target z < c.gap z := Third.three hp hk hz hi

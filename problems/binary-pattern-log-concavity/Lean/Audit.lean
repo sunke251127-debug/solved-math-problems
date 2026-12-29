@@ -11375,3 +11375,13 @@ import Patterns
 #print axioms Patterns.Weighted.AxisFlow.second_formula
 #print axioms Patterns.Weighted.AxisFlow.second_shape
 #print axioms Patterns.Weighted.AxisFlow.universal_after_second
+#print axioms Patterns.Weighted.AxisFlow.Third.below
+#print axioms Patterns.Weighted.AxisFlow.Third.line
+#print axioms Patterns.Weighted.AxisFlow.Third.crosses
+#print axioms Patterns.Weighted.AxisFlow.Third.far
+#print axioms Patterns.Weighted.AxisFlow.Third.six
+#print axioms Patterns.Weighted.AxisFlow.Third.score_gain
+#print axioms Patterns.Weighted.AxisFlow.Third.two_gain
+#print axioms Patterns.Weighted.AxisFlow.Third.three_gain
+#print axioms Patterns.Weighted.AxisFlow.Third.two
+#print axioms Patterns.Weighted.AxisFlow.Third.three

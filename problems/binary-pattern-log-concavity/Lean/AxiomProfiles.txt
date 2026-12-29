@@ -11366,3 +11366,13 @@ standard Patterns.Weighted.AxisFlow.second_valid
 standard Patterns.Weighted.AxisFlow.second_formula
 standard Patterns.Weighted.AxisFlow.second_shape
 standard Patterns.Weighted.AxisFlow.universal_after_second
+standard Patterns.Weighted.AxisFlow.Third.below
+standard Patterns.Weighted.AxisFlow.Third.line
+standard Patterns.Weighted.AxisFlow.Third.crosses
+standard Patterns.Weighted.AxisFlow.Third.far
+standard Patterns.Weighted.AxisFlow.Third.six
+standard Patterns.Weighted.AxisFlow.Third.score_gain
+standard Patterns.Weighted.AxisFlow.Third.two_gain
+standard Patterns.Weighted.AxisFlow.Third.three_gain
+standard Patterns.Weighted.AxisFlow.Third.two
+standard Patterns.Weighted.AxisFlow.Third.three

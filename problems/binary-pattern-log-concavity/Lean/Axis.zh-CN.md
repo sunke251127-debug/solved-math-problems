@@ -1935,6 +1935,18 @@ $$
 
 原全称命题等价于只在 $1\le K<10^{18}$、$P\ge1$ 且 $P\ge3\ \lor\ K\ge2$ 的范围内证明区间数上界。见 [Lean 定理与归约](Patterns/AxisFlowPivotSecondRay.lean)。
 
+<a name="third-cutoff"></a>
+
+## 首个奇得分相同的两组参数
+
+取 $P=1$、$K\in\{2,3\}$。当 $z\ge1$ 时，两个参照函数都不超过
+
+$$
+T(z)=\frac45\left(1-\frac{4z^3}{(1+2z)^2}\right).
+$$
+
+[两个初等比较](Patterns/AxisFlowTipTarget.lean)分别给出 $T(z)\le7/9-z/3$（$z\ge1$）和 $T(z)\le(2-z)/3$（$z\ge3/2$）。用后者可在任意宽度 $p\ge2$ 下直接应用第二组参数的全轴定理。用前者可在 $k\ge4$ 时处理[宽度二和三](Patterns/AxisFlowTipWords.lean)，再借助[宽度至少六的估计](Patterns/AxisFlowPivotSixLift.lean)处理 $p\ge6$。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较
