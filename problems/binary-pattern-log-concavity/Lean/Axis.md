@@ -1110,7 +1110,7 @@ $$
 r\eta<10^5,\quad x>1/10,\quad \eta\le10^{-13},\quad r\le10^{63}.
 $$
 
-If the product were larger or equal, the [secondary root and exterior arc](Patterns/AxisFlowFarCost.lean) would cost at most $(H+1)10^{-12}$ in total, where $H$ is the profile. The [central lower bound](Patterns/AxisFlowFarLower.lean) would then exceed the [tail budget](Patterns/AxisFlowFarTail.lean). The small product and long word cases remain open.
+If the product were larger or equal, the [secondary root and exterior arc](Patterns/AxisFlowFarCost.lean) would cost at most $(H+1)10^{-12}$ in total, where $H$ is the profile. The [central lower bound](Patterns/AxisFlowFarLower.lean) would then exceed the [tail budget](Patterns/AxisFlowFarTail.lean).
 
 
 The [short-word prefactor](Patterns/AxisFlowFarExponential.lean) also has an additive bound. Put $j=\min\{i\ge K:i\text{ odd}\}$ and $L=j\,\mathrm{loss}(j,z/P^2)$. The [signed comparison level](Patterns/AxisFlowFarLevel.lean) is $1001/1000-L$. The [word sum](Patterns/AxisFlowFarWords.lean) keeps the final power after pairing the other terms, giving $2\sqrt z\,\eta\ge P-3/25$. In combination with the first odd index this yields
@@ -1122,6 +1122,10 @@ $$
 This controls the coefficient before integrating the second branch.
 
 For the angle estimate, the [variance comparison](Patterns/AxisFlowFarVariance.lean) gives $H\ge1.43$. The [root product](Patterns/AxisFlowFarProduct.lean) retains both geometric factors. With the signed level above, [the second branch](Patterns/AxisFlowFarBranch.lean) has magnitude at most $(L+17/50)\exp(-u^2/2)$ on $0\le u\le10$. On the full inner arc the bound is $4\exp(-u^2/3)$.
+
+The [signed test](Patterns/AxisFlowFarSigned.lean) forces the area to be negative. The two losses [cancel pointwise](Patterns/AxisFlowFarCenter.lean), leaving a comparison level of $1.341$ below the profile floor. The [central integral](Patterns/AxisFlowFarPositive.lean) is at least $(H+1)/100$, while the [absolute tail](Patterns/AxisFlowFarIntegral.lean) is at most $(H+1)/10^8$. This contradiction excludes the short case.
+
+The [resulting reduction](Patterns/AxisFlowFarExclude.lean) requires every remaining violation for $K\ge10^{18}$ to supply a [long word](Patterns/AxisFlowRemoteLong.lean) of width $p=P$ with an odd slot count satisfying $j\le r$ and $25(r+2)<27(j+2)$.
 
 <a name="pieces"></a>
 

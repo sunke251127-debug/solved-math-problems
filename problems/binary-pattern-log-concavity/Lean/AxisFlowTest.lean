@@ -780,3 +780,11 @@ example {x b u : ℝ} {A B : ℂ} (h : FarShort P K c z x b)
     ‖pulseBranch c z x (farLevel P K z+1/10^12) (u/waveSD c z x) B A‖ ≤
       (farLoad P K z+17/50)*bellModel u :=
   h.second_center hu hl hq
+
+example {x b : ℝ} (h : FarShort P K c z x b) : False :=
+  h.impossible
+
+example (hp : 1 ≤ P) (hk : 1000000000000000000 ≤ K) (hn : ¬AtMostTwo (valid P K)) :
+    ∃ (c : Center) (z x b : ℝ), FarCandidate P K c z x b ∧ LongWord c ∧
+      remoteLong P K c z ∧ pulseArea c z x (farLevel P K z) < 0 :=
+  far_long_only hp hk hn

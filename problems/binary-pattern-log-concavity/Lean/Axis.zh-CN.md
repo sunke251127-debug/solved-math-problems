@@ -1110,7 +1110,7 @@ $$
 r\eta<10^5,\quad x>1/10,\quad \eta\le10^{-13},\quad r\le10^{63}.
 $$
 
-若乘积达到或超过上述界限，[次根和外弧](Patterns/AxisFlowFarCost.lean)合计的积分误差至多为 $(H+1)10^{-12}$，其中 $H$ 是剖面值。这时[中心积分下界](Patterns/AxisFlowFarLower.lean)超过[尾积分容许值](Patterns/AxisFlowFarTail.lean)。小乘积和长串两种情形仍待处理。
+若乘积达到或超过上述界限，[次根和外弧](Patterns/AxisFlowFarCost.lean)合计的积分误差至多为 $(H+1)10^{-12}$，其中 $H$ 是剖面值。这时[中心积分下界](Patterns/AxisFlowFarLower.lean)超过[尾积分容许值](Patterns/AxisFlowFarTail.lean)。
 
 
 [短串的次根系数](Patterns/AxisFlowFarExponential.lean)还有一个加法上界。取 $j=\min\{i\ge K:i\text{ odd}\}$ 和 $L=j\,\mathrm{loss}(j,z/P^2)$。[有符号比较值](Patterns/AxisFlowFarLevel.lean)为 $1001/1000-L$。[幂和估计](Patterns/AxisFlowFarWords.lean)将前面的项配对后保留末项，得到 $2\sqrt z\,\eta\ge P-3/25$。结合首个奇数位置的估计可得
@@ -1122,6 +1122,10 @@ $$
 这一步控制次根积分前的系数。
 
 对角度变化，[方差比较](Patterns/AxisFlowFarVariance.lean)给出 $H\ge1.43$。[两根乘积](Patterns/AxisFlowFarProduct.lean)保留了两个几何因子。取上述有符号比较值时，[次根分支](Patterns/AxisFlowFarBranch.lean)的模至多为 $(L+17/50)\exp(-u^2/2)$，适用范围为 $0\le u\le10$。在整个内弧上可用 $4\exp(-u^2/3)$ 控制。
+
+[有符号判据](Patterns/AxisFlowFarSigned.lean)要求积分为负。两处损失项[逐点抵消](Patterns/AxisFlowFarCenter.lean)，留下的比较值 $1.341$ 低于剖面下界。[中心积分](Patterns/AxisFlowFarPositive.lean)至少为 $(H+1)/100$，而[尾积分绝对值](Patterns/AxisFlowFarIntegral.lean)至多为 $(H+1)/10^8$。这个矛盾排除了短串。
+
+[最终归约](Patterns/AxisFlowFarExclude.lean)要求 $K\ge10^{18}$ 时的任何潜在反例都给出一个[长串](Patterns/AxisFlowRemoteLong.lean)，其宽度为 $p=P$，列数为奇数，满足 $j\le r$ 和 $25(r+2)<27(j+2)$。
 
 <a name="pieces"></a>
 
