@@ -10879,3 +10879,15 @@ standard Patterns.Weighted.AxisFlow.RowGrid.checks_valid
 standard Patterns.Weighted.AxisFlow.RowGrid.short_valid
 standard Patterns.Weighted.AxisFlow.RowGrid.triple_valid
 standard Patterns.Weighted.AxisFlow.RowGrid.square_valid
+standard Patterns.Weighted.AxisFlow.RowNewton.mixed_eq
+standard Patterns.Weighted.AxisFlow.RowNewton.mixed_nonneg
+standard Patterns.Weighted.AxisFlow.RowNewton.cone_condition
+standard Patterns.Weighted.AxisFlow.RowNewton.cone_kernel
+standard Patterns.Weighted.AxisFlow.RowNewton.interval_pair
+standard Patterns.Weighted.AxisFlow.RowNewton.interval_cone
+standard Patterns.Weighted.AxisFlow.RowNewton.triple_cone
+standard Patterns.Weighted.AxisFlow.RowNewton.square_cone
+standard Patterns.Weighted.AxisFlow.RowNewton.cone_block
+standard Patterns.Weighted.AxisFlow.RowNewton.short_block
+standard Patterns.Weighted.AxisFlow.RowNewton.triple_block
+standard Patterns.Weighted.AxisFlow.RowNewton.square_block

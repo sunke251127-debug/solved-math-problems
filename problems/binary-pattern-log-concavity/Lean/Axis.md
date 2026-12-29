@@ -1712,6 +1712,8 @@ $$
 
 At $p=4$, the [integer test](Patterns/AxisFlowRowGridCheck.lean) checks the kernel inequality and the mixed terms of the prefix sum inequality at every pair of lengths. For a block of $h$ slots, take $c=4h+1$. Inspect the triangle $i\le j<c$, use forward differences in $j$ for $i<c\le j$, and use the variables $i-c,j-i$ for $c\le i\le j$. The [degree bound](Patterns/AxisFlowRowGridDegree.lean) of $4h+1$ in each variable makes the last two checks finite. The [two- and three-slot lists](Patterns/AxisFlowRowGridSmall.lean) have endpoints $0,4$ and $0,13$. The [four-slot list](Patterns/AxisFlowRowGridFour.lean) uses two parameters in $\{0,13\}$ and identifies swapped pairs. The three prefix sum parameters are $3,5,7$.
 
+The resulting [bilinear inequalities](Patterns/AxisFlowRowGridPolar.lean) pass to nonnegative sums of the corner rows. By [linear interpolation in each variable](Patterns/AxisFlowRowGridInterpolate.lean), a pair with weight in $[0,4]$, a single tile times a pair with weight in $[0,13]$, and two pairs with weights in $[0,13]$ satisfy both [block conditions](Patterns/AxisFlowRowGridBlocks.lean).
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

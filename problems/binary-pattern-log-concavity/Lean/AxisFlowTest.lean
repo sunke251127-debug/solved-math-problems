@@ -1470,3 +1470,11 @@ example : RowGrid.Valid 4 2 3 RowGrid.short := RowGrid.short_valid
 example : RowGrid.Valid 4 3 5 RowGrid.triple := RowGrid.triple_valid
 
 example : RowGrid.Valid 4 4 7 RowGrid.square := RowGrid.square_valid
+
+example {x : ℝ} (hx : 0 ≤ x) (hu : x ≤ 4) :
+    RowNewton.Block 3 (Dimer.pair 4 x) :=
+  RowNewton.short_block hx hu
+
+example {x y : ℝ} (hx : 0 ≤ x) (hu : x ≤ 13) (hy : 0 ≤ y) (hv : y ≤ 13) :
+    RowNewton.Block 7 (Patterns.Conv.convolve (Dimer.pair 4 x) (Dimer.pair 4 y)) :=
+  RowNewton.square_block hx hu hy hv

@@ -10888,3 +10888,15 @@ import Patterns
 #print axioms Patterns.Weighted.AxisFlow.RowGrid.short_valid
 #print axioms Patterns.Weighted.AxisFlow.RowGrid.triple_valid
 #print axioms Patterns.Weighted.AxisFlow.RowGrid.square_valid
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.mixed_eq
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.mixed_nonneg
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.cone_condition
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.cone_kernel
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.interval_pair
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.interval_cone
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.triple_cone
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.square_cone
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.cone_block
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.short_block
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.triple_block
+#print axioms Patterns.Weighted.AxisFlow.RowNewton.square_block
