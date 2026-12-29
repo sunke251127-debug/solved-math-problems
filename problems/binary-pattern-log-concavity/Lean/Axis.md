@@ -1496,6 +1496,15 @@ The four binomial weights are exactly $45,120,210,252$. With $d$ the hit differe
 
 This gives [$G\ge-11z/12$](Patterns/AxisFlowTransportTen.lean) for $p=10$, $k\ge4$. A tie at $P=K=1$ would require $z>45/28$, where this bound is strict against the reference. The [remaining test](Patterns/AxisFlowTransportTenFirst.lean) now uses $5\le p\le9$.
 
+### Width nine
+
+Use the [cubic $F$](Patterns/AxisFlowTransportNinePoly.lean) with weights $36,84,126,126$. For $k\ge4$, $k\le s$, $1\le q<k$, $d\ge1$, the [length argument](Patterns/AxisFlowTransportNineLength.lean) pays the forward cost with slope $8/9$ as soon as $t\ge40$ or $t\ge9d+3$. The thresholds for one, two and three extra hits are $12,21,30$ respectively.
+
+For shorter words put $X=s+q$ and $U=(31X+15-3t)/32$. Splitting at $X-5$ and $X$ gives the [whole-product inequality](Patterns/AxisFlowTransportNineShort.lean)
+$$
+145(X+1)(X+3)X(X-1)(t+3)\le F(X,t)U(U+1)\qquad(0\le t\le39).
+$$
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

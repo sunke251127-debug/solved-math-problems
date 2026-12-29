@@ -1496,6 +1496,15 @@ $$G\ge-15z/16.$$
 
 由此得到 [$G\ge-11z/12$](Patterns/AxisFlowTransportTen.lean)，条件是 $p=10$、$k\ge4$。当 $P=K=1$ 时，若出现等号则 $z>45/28$，在此范围所得下界严格高于参考值。[剩余判据](Patterns/AxisFlowTransportTenFirst.lean)仅涉及 $5\le p\le9$。
 
+### 宽度九
+
+用权重为 $36,84,126,126$ 的[三次式 $F$](Patterns/AxisFlowTransportNinePoly.lean)。设 $k\ge4$、$k\le s$、$1\le q<k$、$d\ge1$。[长度估计](Patterns/AxisFlowTransportNineLength.lean)在 $t\ge40$ 或 $t\ge9d+3$ 时可按斜率 $8/9$ 支付正向代价。多出一、二、三次命中时，阈值依次是 $12,21,30$。
+
+短词取 $X=s+q$、$U=(31X+15-3t)/32$。在 $X-5$ 和 $X$ 处分段，得到[整个乘积的不等式](Patterns/AxisFlowTransportNineShort.lean)
+$$
+145(X+1)(X+3)X(X-1)(t+3)\le F(X,t)U(U+1)\qquad(0\le t\le39).
+$$
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较
