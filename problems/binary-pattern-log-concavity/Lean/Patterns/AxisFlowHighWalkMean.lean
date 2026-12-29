@@ -27,9 +27,9 @@ theorem HighRange.walk_sum (H : HighRange p n r s) (m : Model Z) (hi : i ≤ r) 
   rw [sub_mul,mean_mul hf,firstMoment]
 
 theorem HighRow.walk_distance (H : HighRow m p n r s) (hi : i ≤ r) :
-    (1-loadFactor p n s/10000000)*distance m p n i s ≤ walkDrop m p n i s*walk m p n i 0 s ∧
-    walkDrop m p n i s*walk m p n i 0 s ≤ distance m p n i s := by
-  rw [H.walk_sum m hi,distance,mul_sum]
+    (1-loadFactor p n s/10000000)*Patterns.Weighted.AxisFlow.distance m p n i s ≤ walkDrop m p n i s*walk m p n i 0 s ∧
+    walkDrop m p n i s*walk m p n i 0 s ≤ Patterns.Weighted.AxisFlow.distance m p n i s := by
+  rw [H.walk_sum m hi,Patterns.Weighted.AxisFlow.distance,mul_sum]
   constructor
   · apply sum_le_sum
     intro t ht

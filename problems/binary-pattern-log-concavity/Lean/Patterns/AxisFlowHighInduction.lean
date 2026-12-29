@@ -28,7 +28,8 @@ theorem HighRow.moment_step (H : HighRow m p n r s)
     ring
   rw [he] at hz
   have hd := mul_nonneg m.hz (H.row_pos m ha.pair (hh.trans (Nat.le_succ _))).le
-  have hm := high_mix (i:=i) (Nat.cast_pos.mpr H.r_pos) (H.walk_bounds m ha hh).1 hd
+  have hm := high_mix (i:=i) (Nat.cast_pos.mpr H.r_pos)
+    (by linarith only [H.slots_real]) (H.walk_bounds m ha hh).1 hd
     (fun hi => by rw [← expand_two]; exact H.rare ha hi hh)
   apply (H.around_iff m ha hh).mpr
   rw [expand_two,tier_two,high_around_add,around_scale]

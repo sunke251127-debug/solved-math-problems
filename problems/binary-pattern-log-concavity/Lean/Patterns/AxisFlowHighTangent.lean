@@ -54,6 +54,7 @@ theorem high_loss (m : Model Z) (hb : m.boundary=0)
   have hn : 0 ≤ loss i (m.z/X^2) := by have := m.hz; unfold loss; positivity
   apply le_of_mul_le_mul_right _ (sq_pos_of_pos (mass_pos m i))
   apply (mul_le_mul_of_nonneg_left hm hn).trans_eq
-  rw [mul_left_comm, reduced_loss hx m.hz,mul_comm (scaleLoss m i),mul_assoc,scale_mass m hb]
+  rw [mul_left_comm, reduced_loss hx m.hz,mul_comm (scaleLoss m i),
+    mul_assoc _ (scaleLoss m i),scale_mass m hb]
 
 end Patterns.Weighted.AxisFlow
