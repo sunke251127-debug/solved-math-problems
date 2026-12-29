@@ -1835,6 +1835,13 @@ $$
 
 It is required at every positive center with these parameters. Neither the score nor the word length has an upper bound.
 
+<a name="five-slots"></a>
+## Reverse comparison at width five
+
+**Draft, pending verification.** A single bounded part of width five can be exchanged for two units of delay. The convolution of its indicator with $n+1$ is $6$ at $n=2$ and $5(n-1)$ for $n\ge3$. [The resulting order](Patterns/AxisFlowPivotSingle.lean) persists after adding the other parts. In particular, for $s\ge2$ the [rate](Patterns/AxisFlowPivotSingleRate.lean) at $(q+b,t+2b)$ is at most the rate at $(q,t)$ for every $b\ge0$.
+
+For $p=5$, $k\ge4$, take a pair of admissible rows with hit counts $i>j$, $2i\le r$. Write $q=r-2i$ and $d=i-j$. The [reverse product](Patterns/AxisFlowPivotSingleShift.lean) divided by the central product is at most $(q+1+2d)/(q+1)$ whenever the reverse term is active. The resulting [allowance](Patterns/AxisFlowPivotSingleBudget.lean) has slope $(k+2)/(3(k+2-j))$. This is one direction of the comparison for a pair of coefficients.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

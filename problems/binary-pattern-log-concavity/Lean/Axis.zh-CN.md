@@ -1835,6 +1835,13 @@ $$
 
 比较须对满足这些参数条件的每个正中心成立，得分和串长仍无上界。
 
+<a name="five-slots"></a>
+## 宽度五的反向比较
+
+**证明稿，验证待核。** 一个宽度五的有界变量可换成两个长度单位的位移。其示性函数与 $n+1$ 的卷积在 $n=2$ 处为 $6$，从 $n\ge3$ 起等于 $5(n-1)$。加入其余变量后，[所得的序关系](Patterns/AxisFlowPivotSingle.lean)仍然成立。因此当 $s\ge2$ 时，对所有 $b\ge0$，$(q+b,t+2b)$ 处的[比率](Patterns/AxisFlowPivotSingleRate.lean)不超过 $(q,t)$ 处的比率。
+
+当 $p=5$、$k\ge4$ 时，取一对允许的行，命中次数满足 $i>j$、$2i\le r$。令 $q=r-2i$、$d=i-j$。在反向项起作用时，[反向乘积](Patterns/AxisFlowPivotSingleShift.lean)与中心乘积的比值至多为 $(q+1+2d)/(q+1)$。由此得到斜率为 $(k+2)/(3(k+2-j))$ 的[系数估计](Patterns/AxisFlowPivotSingleBudget.lean)。这一步覆盖系数对的反向比较。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

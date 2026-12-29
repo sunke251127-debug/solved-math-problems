@@ -1638,3 +1638,12 @@ example : valid 2 1 = Set.Ici 0 ↔
     ∀ z : ℝ, 4 < z → ∀ c : Center, c.p=5 → 4 ≤ c.k →
       0 < c.row z c.k → (2-z)/3 ≤ c.gap z :=
   second_five_ray_iff
+
+example {s : ℕ} (hs : 2 ≤ s) (q t b : ℕ) :
+    scoreRate 5 s (q+b) (2*b+t) ≤ scoreRate 5 s q t :=
+  five_delays hs q t b
+
+example {k s r w i j n a : ℕ} (F : PairFrame 5 k s r w i j) (hr : 2*i ≤ r)
+    (hl : (raisedRaw 5 s n r i a).reverse (raisedRaw 5 s n w j a)) :
+    ScoreSlice.Pays k i j (slotSlope k j) 0 (raisedRaw 5 s n r i a) (raisedRaw 5 s n w j a) :=
+  F.five_reverse hr hl
