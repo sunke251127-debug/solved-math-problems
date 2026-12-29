@@ -275,6 +275,8 @@ Lean 稿用 [`Patterns.Weighted.FixedRate.limit`](Lean/Patterns/FixedRateScore.l
 
 **[负积分的统一必要条件](Lean/Axis.zh-CN.md#scaled-test)。** 对 $K\ge10^{18}$，若有第三段，紧区间或高权重分支必有 $rV>1199$、$H>b+3/5000000$ 且归一化半圆积分为负。[多项式公式](Lean/Patterns/AxisFlowPulseValue.lean)允许重根，在标准化变量 $|u|\le100$ 时[两根间距](Lean/Patterns/AxisFlowPulseCentral.lean)至少为 $1/2$。积分下界未完成，验证待核。
 
+**[两个根在半圆上的衰减](Lean/Axis.zh-CN.md#root-decay)。** 在紧区间的剩余候选中，若 $x\le10^{-9}$，则所有 $|t|\le\pi$ 上有 $|A|^{r-1}\le\exp(-u^2/13)$ 与 $|B|^{r-1}\le\exp(-\sigma^2/10)$，这里 $u=\sigma t$。[分开估计两个根](Lean/Patterns/AxisFlowAnglePowers.lean)之前先保留双格砖和两个最短单格砖之间的相位差。验证待核。
+
 **[固定双格数的逐项比较](Lean/Axis.zh-CN.md#pieces)。** 对任意 $p\ge1$，$s+1$ 个自由部件和 $q$ 个有界部件的相邻余量计数比介于 $1+s/(t+1)$ 和 $1+(s+q)/(t+1)$。当 $q\le s+2$ 且满足链接中的两组条件之一，按双格数分组后的相邻项乘积至多是对应中心项乘积的 $64$ 倍。尚须合并需要移动双格的项。
 
 **[从右邻移走一个双格](Lean/Axis.zh-CN.md#to-left)。** 对 $p\ge55$ 和导读所列两组余量及普通格条件，移到左边的逐项代价至多为 $25$。两边都没有普通格时，若 $p\ge32$、$15(t+p)\le4p(s+2)$、$k\le2(i+1)$，移除一个双格后补回非负权重，逐项代价至多为 $9z/(5(kp)^2)$（$k\ge1$）。

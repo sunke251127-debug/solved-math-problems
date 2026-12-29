@@ -994,6 +994,18 @@ The [polynomial form](Patterns/AxisFlowPulseValue.lean) of $W$ works even at a d
 
 For $K\ge10^{18}$ a [third component](Patterns/AxisFlowPulseCases.lean) would force a negative integral with $\sigma>34$ and $H>b+3/5000000$. The compact branch uses $b=1$. The remote branch uses $b=\max(D,0)$. On $|u|\le100$ the [nearer root](Patterns/AxisFlowPulseCentral.lean) satisfies $|A-1|\le2u^2/(3r)$ and $|A-B|\ge1/2$. The sign of the full integral is still needed. Verification pending.
 
+<a name="root-decay"></a>
+
+## Decay of both roots on the semicircle
+
+For an angle $t$, put $X=xe^{it}$ and let $U,V_0$ be the ordinary roots with $U+V_0=X+\cdots+X^p$ and $-UV_0=zX^p$. Compare a dimer of length $p$ with the two shortest singles of total length $2$. The [modulus identity](Patterns/AxisFlowAngleIdentity.lean) and [phase comparison](Patterns/AxisFlowAngleCosine.lean) give a bound for either root, without dividing by the root difference. With $e$ the share and $\lambda$ the positive root at angle zero, the [estimate](Patterns/AxisFlowAngleSuppression.lean) is
+
+$$
+\frac{|U|}{\lambda}\le 1-\frac{e(1-e)}4(1-x)^2(1-\cos((p-2)t)).
+$$
+
+In the compact scan, if $x\le10^{-9}$, the [scaled roots](Patterns/AxisFlowAnglePowers.lean) satisfy $|A|^{r-1}\le\exp(-u^2/13)$ and $|B|^{r-1}\le\exp(-\sigma^2/10)$ throughout $|t|\le\pi$, where $u=\sigma t$ and $A$ is the root closer to one. Verification pending.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

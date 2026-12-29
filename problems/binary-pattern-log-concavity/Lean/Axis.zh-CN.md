@@ -994,6 +994,18 @@ $$
 
 在 $K\ge10^{18}$ 时，若有[第三段](Patterns/AxisFlowPulseCases.lean)，必有负积分且满足 $\sigma>34$ 和 $H>b+3/5000000$。紧区间取 $b=1$，高权重分支取 $b=\max(D,0)$。在 $|u|\le100$ 内，[离一更近的根](Patterns/AxisFlowPulseCentral.lean)满足 $|A-1|\le2u^2/(3r)$ 和 $|A-B|\ge1/2$。还需证明整个积分的符号。验证待核。
 
+<a name="root-decay"></a>
+
+## 半圆上两个根的衰减
+
+对角度 $t$，记 $X=xe^{it}$，原来的两个根 $U,V_0$ 满足 $U+V_0=X+\cdots+X^p$ 和 $-UV_0=zX^p$。将长度 $p$ 的双格砖与总长 $2$ 的两个最短单格砖比较。[模长恒等式](Patterns/AxisFlowAngleIdentity.lean)和[相位比较](Patterns/AxisFlowAngleCosine.lean)给出两个根各自的模长界，全程无需除以根差。记份额为 $e$、零角度的正根为 $\lambda$，则[估计式](Patterns/AxisFlowAngleSuppression.lean)为
+
+$$
+\frac{|U|}{\lambda}\le 1-\frac{e(1-e)}4(1-x)^2(1-\cos((p-2)t)).
+$$
+
+紧区间内若 $x\le10^{-9}$，[归一化后的两个根](Patterns/AxisFlowAnglePowers.lean)满足 $|A|^{r-1}\le\exp(-u^2/13)$ 和 $|B|^{r-1}\le\exp(-\sigma^2/10)$，覆盖整个 $|t|\le\pi$，这里 $u=\sigma t$，离一更近的根记作 $A$。验证待核。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

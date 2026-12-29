@@ -681,3 +681,10 @@ example {x : ℝ} (h : CompactScan c z x) : pulseArea c z x 1 < 0 := h.area
 example {x b : ℝ} (h : SaddleAt c z x) (hz : 0 < z) :
     waveSD c z x * Real.pi * testAt c z x b = pulseMass c z x * pulseArea c z x b :=
   h.pulse_area hz b
+
+example {x t : ℝ} {A B : ℂ} (h : CompactScan c z x) (hu : x ≤ 1/1000000000)
+    (ht : |t| ≤ Real.pi) (q : PhasePair c.p x (Density.share c.p x z) t A B) :
+    ‖A^(slotsAt c-1)‖ ≤ Real.exp (-((waveSD c z x*t)^2/13)) ∧
+    ‖B^(slotsAt c-1)‖ ≤ Real.exp (-(waveSD c z x^2/10)) := by
+  obtain ⟨ha,hb,_⟩ := h.powers hu ht q
+  exact ⟨ha,hb⟩
