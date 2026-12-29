@@ -654,3 +654,9 @@ example (hp : 5 ≤ c.p) (hk : 1000000000000000000 ≤ c.k)
 example (hp : 18 ≤ c.p) (hk : 1000000000000000000 ≤ c.k)
     (hz : 0 ≤ z) (ht : z ≤ 4*(c.k:ℝ)^2) (hn : c.n ≤ 2*c.k+10000000000000) :
     1 < c.gap z := edge_quadratic hp hk hz ht hn
+
+example (hp : c.p = 3) (hk : 1000000000000000000 ≤ c.k) (hz : 0 ≤ z)
+    (hn : c.n ≤ 2*c.k+100000) : 1 < c.gap z := edge_three hp hk hz hn
+
+example {x : ℝ} (h : CompactScan c z x) (hp : c.p = 3) :
+    49000 < waveSD c z x^2 := (h.three hp).2

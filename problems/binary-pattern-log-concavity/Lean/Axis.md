@@ -972,6 +972,8 @@ Assume $k\ge10^{18}$. The [binomial comparison](Patterns/AxisFlowEdgeGap.lean) g
 The [complementary index](Patterns/AxisFlowEdgeReverse.lean) replaces the index of a binomial coefficient by its distance from the upper argument. The error condition then uses $16(d+2)E\le1$. The bounds on the finite counts also apply above width $54$. The upper limit is used only for the radius estimates. Verification pending.
 
 
+At $p=3$, a dimer consumes one unit of excess. The [binomial sum](Patterns/AxisFlowTripleSeries.lean) puts the same factor $z+2$ in the three rows. It cancels in their comparison. The [width-three draft](Patterns/AxisFlowTripleGap.lean) gives $G>1$ for $z\ge0$ and $n\le2k+10^5$. At a contact with $G\le1$ and $0<z\le1187800$, [total variance](Patterns/AxisFlowEdgeTotal.lean) satisfies $rV>49000$. Verification pending.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

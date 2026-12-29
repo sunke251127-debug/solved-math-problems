@@ -972,6 +972,8 @@ $$
 [互补下标](Patterns/AxisFlowEdgeReverse.lean)把二项式系数的下标换成它与上标之差，误差条件因此只需 $16(d+2)E\le1$。有限计数的比较也适用于宽度超过 $54$ 的情况。半径估计用到了这个宽度上界。验证待核。
 
 
+当 $p=3$ 时，一块双格砖恰好多消耗一个单位的长度。[二项式求和](Patterns/AxisFlowTripleSeries.lean)在三行中给出相同因子 $z+2$，比较时可以约去。[宽度 3 的证明稿](Patterns/AxisFlowTripleGap.lean)给出 $G>1$，适用于 $z\ge0$ 和 $n\le2k+10^5$。若接触点满足 $G\le1$ 和 $0<z\le1187800$，则[总方差](Patterns/AxisFlowEdgeTotal.lean)满足 $rV>49000$。验证待核。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较
