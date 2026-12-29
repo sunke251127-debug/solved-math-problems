@@ -1505,6 +1505,10 @@ $$
 145(X+1)(X+3)X(X-1)(t+3)\le F(X,t)U(U+1)\qquad(0\le t\le39).
 $$
 
+保留 $U$ 的作用可从另一侧看出。把另一侧的受限部件数记为 $u$，两格平移后的余量记为 $v$。由 $u+1\ge q+2d$ 和 $v+1\le t+7d$，在 $t\le9d+2$ 时有 $U\le s+1+15u/16-9(v+1)/64$。[两次应用矩估计](Patterns/AxisFlowTransportRateTrade.lean)得到 $(v+1)(v+2)R(s,u,v)\ge U(U+1)$。由于 $513<580\cdot8/9$，这就足够支付代价。
+
+[所得下界](Patterns/AxisFlowTransportNine.lean)为 $G\ge-8z/9$，条件是 $p=9$、$k\ge4$。在 $P=K=1$ 处，若出现等号则 $z>3/2$，此时下界严格高于参考值。[剩余判据](Patterns/AxisFlowTransportNineFirst.lean)仅涉及 $5\le p\le8$。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

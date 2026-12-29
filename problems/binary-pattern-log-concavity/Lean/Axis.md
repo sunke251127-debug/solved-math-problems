@@ -1505,6 +1505,10 @@ $$
 145(X+1)(X+3)X(X-1)(t+3)\le F(X,t)U(U+1)\qquad(0\le t\le39).
 $$
 
+Why retain $U$? Write $u$ for the bounded parts on the other side and $v$ for its delay after the two-slot shift. The inequalities $u+1\ge q+2d$ and $v+1\le t+7d$ give $U\le s+1+15u/16-9(v+1)/64$ when $t\le9d+2$. The [moment trade twice](Patterns/AxisFlowTransportRateTrade.lean) gives $(v+1)(v+2)R(s,u,v)\ge U(U+1)$. This is enough because $513<580\cdot8/9$.
+
+The [resulting bound](Patterns/AxisFlowTransportNine.lean) is $G\ge-8z/9$ for $p=9$ and $k\ge4$. At $P=K=1$ a tie would force $z>3/2$, where this bound exceeds the reference. The [remaining test](Patterns/AxisFlowTransportNineFirst.lean) uses $5\le p\le8$.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

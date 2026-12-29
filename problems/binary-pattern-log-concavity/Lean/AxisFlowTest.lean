@@ -1279,3 +1279,11 @@ example {X Y : ℝ} (hx : 5 ≤ X) (hy : 0 ≤ Y) (hz : Y ≤ 39) :
     145*(X+1)*(X+3)*X*(X-1)*(Y+3) ≤
       ninePoly X Y*nineLine X Y*(nineLine X Y+1) :=
   nine_short hx hy hz
+
+example {z : ℝ} (hp : c.p=9) (hk : 4 ≤ c.k)
+    (hz : 0 ≤ z) (hi : 0 < c.row z c.k) : -(8/9*z) ≤ c.gap z :=
+  nine_gap hp hk hz hi
+
+example {z : ℝ} (hz : 0 ≤ z) : z ∈ valid 1 1 ↔
+    ∀ c : Center, 5 ≤ c.p → c.p ≤ 8 → FirstCheck c z → reference 1 1 z ≤ c.gap z :=
+  first_four_widths_iff hz
