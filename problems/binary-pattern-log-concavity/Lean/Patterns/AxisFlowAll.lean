@@ -16,6 +16,6 @@ import Patterns.AxisFlowRowRateActual
 import Patterns.AxisFlowRowSecondInitial
 import Patterns.AxisFlowPivotRemaining
 import Patterns.AxisFlowPivotScaledTest
-import Patterns.AxisFlowStemEven
+import Patterns.AxisFlowTipRemaining
 
 /-! Weight derivatives of finite rows by shortening a marked occurrence. -/

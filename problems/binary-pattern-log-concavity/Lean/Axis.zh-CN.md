@@ -1957,7 +1957,7 @@ $$
 F_0=1,\quad F_1=1+e(1+X),\quad F_{r+2}=F_{r+1}+z(1+X)F_r.
 $$
 
-当 $z\ge0$ 时，[虚部符号的递推](Patterns/AxisFlowStemSide.lean)证明了[所有根均为实根](Patterns/AxisFlowStemFactor.lean)。多项式在非负轴上为正，因此每个根都为负。[逐次分离一次因子](Patterns/AxisFlowStemSplit.lean)给出阶数为 $\lfloor(r+e)/2\rfloor$ 的 Newton 不等式。当 $r\le n$ 时，[次数生成函数](Patterns/AxisFlowStemSeries.lean)的系数是 $B_{r,s}=[X^s](1+X)^{n-r}F_r$。令 $t=n-r+\lfloor(r+e)/2\rfloor-s$。在 $1\le r\le s+1$、$s,t\ge1$ 且 $B_{r,s}>0$ 时，可得[对角比较](Patterns/AxisFlowStemRectangle.lean)
+当 $z\ge0$ 时，[虚部符号的递推](Patterns/AxisFlowStemSide.lean)证明了[所有根均为实根](Patterns/AxisFlowStemFactor.lean)。多项式在非负轴上为正，因此每个根都为负。[逐次分离一次因子](Patterns/AxisFlowStemSplit.lean)给出阶数为 $\lfloor(r+e)/2\rfloor$ 的 Newton 不等式。当 $r\le n$ 时，[次数生成函数](Patterns/AxisFlowStemSeries.lean)的系数是 $B_{r,s}=[X^s]\,(1+X)^{n-r}F_r$。令 $t=n-r+\lfloor(r+e)/2\rfloor-s$。在 $1\le r\le s+1$、$s,t\ge1$ 且 $B_{r,s}>0$ 时，可得[对角比较](Patterns/AxisFlowStemRectangle.lean)
 
 $$
 (s+1)(t+1)B_{r-1,s-1}B_{r+1,s+1}\le stB_{r-1,s}B_{r+1,s}.
@@ -1974,6 +1974,24 @@ z(s+t)B_{r,s}\ge z^iY\big((i+1)z(s+t)+4t\big).
 $$
 
 对 $e=1$、$r=2i+2$，相应下界为 $B_{r,s}\ge z^iY(z+i+1)$。[消去分母后的多项式](Patterns/AxisFlowStemTest.lean)需要[五组系数检查](Patterns/AxisFlowStemSigns.lean)。奇数行取较大次数时，分别检查 $t=1$ 和 $t\ge2$。区间 $1\le z\le9/2$ 的变量替换包括两个端点。这给出了[奇数行比较](Patterns/AxisFlowStemOdd.lean)与[偶数行比较](Patterns/AxisFlowStemEven.lean)。
+
+<a name="third-interval"></a>
+
+### 截断二和三的精确区间
+
+[宽度一的估计](Patterns/AxisFlowStemWords.lean)补齐了前面的归约。对 $K\in\{2,3\}$，[严格界](Patterns/AxisFlowTipStrict.lean)在整个必要区间内成立。任一合法有限中心的间隙均严格大于下确界，右端点也一样。[共同端点定理](Patterns/AxisFlowTipQuartic.lean)给出
+
+$$
+E(1,2)=E(1,3)=[0,w],\qquad 4.413436023<w<4.413436024,
+$$
+
+其中 $w$ 是方程 $3+16z+30z^2+10z^3-4z^4=0$ 的唯一正根。两个参照函数的常数项不同，但成立集相同。
+
+[剩余的全称命题](Patterns/AxisFlowTipRemaining.lean)要求在正整数 $P,K$ 满足 $K<10^{18}$ 且符合下式时证明区间数上界。
+
+$$
+P\ge3\quad\lor\quad(P=2\ \land\ K\ge2)\quad\lor\quad K\ge4.
+$$
 
 <a name="pieces"></a>
 

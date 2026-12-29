@@ -1787,3 +1787,18 @@ example {s t : ℕ} (hi : 2 ≤ i) (hs : s=2*i+1 ∨ s=2*i+2) (ht : 1 ≤ t)
 example {t k : ℕ} (hi : 1 ≤ i) (hk : k=2*i+1 ∨ k=2*i+2)
     (ht : 1 ≤ t) (hz : 1 ≤ z) : 0 ≤ Stem.evenTest (i:ℝ) k t z :=
   Stem.even_valid hi hk ht hz
+
+example (hl : 2 ≤ K) (hu : K ≤ 3) (hz : z ∈ cap 1 K) :
+    IsGLB (values 1 K z) (reference 1 K z) ∧ reference 1 K z ∉ values 1 K z :=
+  Third.formula hl hu hz
+
+example : ∃! w : ℝ, 0 < w ∧ ScoreThree.small w=0 ∧
+    valid 1 2=Set.Icc 0 w ∧ valid 1 3=Set.Icc 0 w := Third.common
+
+example (hz : 0 < z) (he : ScoreThree.small z=0) :
+    4413436023/1000000000 < z ∧ z < 4413436024/1000000000 := Third.locate hz he
+
+example : FiniteAxis.Universal ↔
+    ∀ P K : ℕ, 1 ≤ P → 1 ≤ K → K < 1000000000000000000 →
+      (3 ≤ P ∨ (P=2 ∧ 2 ≤ K) ∨ 4 ≤ K) → AtMostTwo (valid P K) :=
+  universal_after_third

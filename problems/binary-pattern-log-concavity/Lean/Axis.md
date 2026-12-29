@@ -1957,7 +1957,7 @@ $$
 F_0=1,\quad F_1=1+e(1+X),\quad F_{r+2}=F_{r+1}+z(1+X)F_r.
 $$
 
-For $z\ge0$, [the imaginary part argument](Patterns/AxisFlowStemSide.lean) shows that [every root is real](Patterns/AxisFlowStemFactor.lean), and positivity on the nonnegative axis makes each root negative. [Splitting off linear factors](Patterns/AxisFlowStemSplit.lean) gives a Newton inequality of order $\lfloor(r+e)/2\rfloor$. For $r\le n$, the [degree series](Patterns/AxisFlowStemSeries.lean) has coefficients $B_{r,s}=[X^s](1+X)^{n-r}F_r$. Set $t=n-r+\lfloor(r+e)/2\rfloor-s$. For $1\le r\le s+1$, $s,t\ge1$ and $B_{r,s}>0$, the [diagonal estimate](Patterns/AxisFlowStemRectangle.lean) is
+For $z\ge0$, [the imaginary part argument](Patterns/AxisFlowStemSide.lean) shows that [every root is real](Patterns/AxisFlowStemFactor.lean), and positivity on the nonnegative axis makes each root negative. [Splitting off linear factors](Patterns/AxisFlowStemSplit.lean) gives a Newton inequality of order $\lfloor(r+e)/2\rfloor$. For $r\le n$, the [degree series](Patterns/AxisFlowStemSeries.lean) has coefficients $B_{r,s}=[X^s]\,(1+X)^{n-r}F_r$. Set $t=n-r+\lfloor(r+e)/2\rfloor-s$. For $1\le r\le s+1$, $s,t\ge1$ and $B_{r,s}>0$, the [diagonal estimate](Patterns/AxisFlowStemRectangle.lean) is
 
 $$
 (s+1)(t+1)B_{r-1,s-1}B_{r+1,s+1}\le stB_{r-1,s}B_{r+1,s}.
@@ -1974,6 +1974,24 @@ z(s+t)B_{r,s}\ge z^iY\big((i+1)z(s+t)+4t\big).
 $$
 
 For $e=1$ and $r=2i+2$, the corresponding bound is $B_{r,s}\ge z^iY(z+i+1)$. The [cleared polynomial](Patterns/AxisFlowStemTest.lean) has [five coefficient checks](Patterns/AxisFlowStemSigns.lean). The odd row at the higher degree uses separate checks for $t=1$ and $t\ge2$. The change of variables on $1\le z\le9/2$ includes both endpoints. The results give the [odd comparison](Patterns/AxisFlowStemOdd.lean) and the [even comparison](Patterns/AxisFlowStemEven.lean).
+
+<a name="third-interval"></a>
+
+### Exact interval at cutoffs two and three
+
+[The width-one estimate](Patterns/AxisFlowStemWords.lean) completes the earlier reduction. For $K\in\{2,3\}$ the [strict bound](Patterns/AxisFlowTipStrict.lean) holds throughout the cap. Every admissible finite center lies strictly above the infimum, including at the right endpoint. The [common endpoint theorem](Patterns/AxisFlowTipQuartic.lean) gives
+
+$$
+E(1,2)=E(1,3)=[0,w],\qquad 4.413436023<w<4.413436024,
+$$
+
+where $w$ is the unique positive root of $3+16z+30z^2+10z^3-4z^4=0$. The two sets coincide even though the constant terms in the references differ.
+
+The [remaining universal statement](Patterns/AxisFlowTipRemaining.lean) asks for the interval count for positive integers $P,K$ with $K<10^{18}$ and
+
+$$
+P\ge3\quad\lor\quad(P=2\ \land\ K\ge2)\quad\lor\quad K\ge4.
+$$
 
 <a name="pieces"></a>
 

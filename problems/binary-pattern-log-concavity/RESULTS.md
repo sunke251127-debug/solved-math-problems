@@ -41,7 +41,9 @@ $$
 
 **[大截断覆盖所有正整数起点](Lean/Axis.zh-CN.md#uniform-cutoff)。** [Lean 证明稿](Lean/Patterns/AxisFlowHighCutoff.lean)在 $P\ge1$、$K\ge10^{18}$ 时直接给出原题的双区间上界。编译、示例和公理审计待核。
 
-**[第二组参数的整条非负射线](Lean/Axis.zh-CN.md#second-ray)。** 取 $(P,K)=(2,1)$。对所有 $z\ge0$，下确界为 $(2-z)/3$，每个合法有限中心的间隙都严格大于它。验证待核。[剩余命题](Lean/Patterns/AxisFlowPivotSecondRay.lean)的范围为 $1\le K<10^{18}$、$P\ge1$、$P\ge3\ \lor\ K\ge2$。
+**[第二组参数的整条非负射线](Lean/Axis.zh-CN.md#second-ray)。** 取 $(P,K)=(2,1)$。对所有 $z\ge0$，下确界为 $(2-z)/3$，每个合法有限中心的间隙都严格大于它。验证待核。
+
+**[两个截断的共同端点](Lean/Axis.zh-CN.md#third-interval)。** $E(1,2)=E(1,3)=[0,w]$，其中 $4.413436023<w<4.413436024$，$w$ 为方程 $3+16z+30z^2+10z^3-4z^4=0$ 的唯一正根。整个区间内，有限中心都取不到下确界。验证待核。[剩余的全称命题](Lean/Patterns/AxisFlowTipRemaining.lean)只需覆盖正整数 $P,K$ 中满足 $K<10^{18}$ 且 $P\ge3\ \lor\ (P=2\land K\ge2)\ \lor\ K\ge4$ 的情形。
 
 **从原始计数到双区间归约。** [`Patterns.Weighted.Axis.valid_iff`](Lean/Patterns/AxisWords.lean)与[`Patterns.Weighted.Axis.valid_closed`](Lean/Patterns/AxisClosed.lean)证明逐一比较有限中心的等价性和成立集的闭性。[`Patterns.Weighted.Axis.endpoint`](Lean/Patterns/AxisFailure.lean)证明当首个保留奇数列 $j>P$ 时，所有超过长串根的权重均失效。对剩余 $2\le P\le24$，[`Patterns.Weighted.Axis.Contacts.factor`](Lean/Patterns/AxisRecovery.lean)和[`Patterns.Weighted.Axis.Contacts.two_intervals`](Lean/Patterns/AxisRecovery.lean)在[三组明确的外部输入](Lean/Axis.zh-CN.md#reduction)下给出交集公式和区间数上界。
 
@@ -333,7 +335,7 @@ Lean 稿用 [`Patterns.Weighted.FixedRate.limit`](Lean/Patterns/FixedRateScore.l
 
 **[前缀和的阶乘加权不等式](Lean/Axis.zh-CN.md#row-newton)。** 前缀和判据给出 $p=3$ 的乘积界。对 $(P,K)=(2,1)$，宽度三的正中心在一切 $z\ge0$ 时满足 $G>(2-z)/3$。验证待核。
 
-**[分组后的乘积比较](Lean/Axis.zh-CN.md#row-blocks)。** 在 $(P,K)=(2,1)$ 时，实际宽度 $p=4$ 的有限正中心对所有 $z\ge0$ 满足 $G>(2-z)/3$。只需再检查 $5\le p\le40$、$k\ge4$，其中 $p\ge26$ 时可限于 $k\le15$。验证待核。
+**[分组后的乘积比较](Lean/Axis.zh-CN.md#row-blocks)。** 在 $(P,K)=(2,1)$ 时，实际宽度 $p=4$ 的有限正中心对所有 $z\ge0$ 满足 $G>(2-z)/3$。验证待核。
 
 **[第二组参数到权重四](Lean/Axis.zh-CN.md#adjacent-lengths)。** 在 $(P,K)=(2,1)$ 时，整个区间 $0\le z\le4$ 都有效。每个正的有限中心都严格高于下确界 $(2-z)/3$。验证待核。
 
@@ -341,11 +343,11 @@ Lean 稿用 [`Patterns.Weighted.FixedRate.limit`](Lean/Patterns/FixedRateScore.l
 
 **[从宽度七起的统一估计](Lean/Axis.zh-CN.md#window-slope)。** 当 $p\ge7$ 且 $k\ge4$ 时，四项矩估计给出 $G\ge(k+1)/(k+2)-z/3$，对所有 $z\ge0$ 成立。验证待核。
 
-**[宽度六及以上的比较](Lean/Axis.zh-CN.md#six-slots)。** 当 $p\ge6$ 且 $z\ge0$ 时，每个正有限中心都有 $G>(2-z)/3$。对于 $(P,K)=(2,1)$，整条非负射线是否都有效只需检验 $p=5$、$k\ge4$、$z>4$。验证待核。
+**[宽度六及以上的比较](Lean/Axis.zh-CN.md#six-slots)。** 当 $p\ge6$ 且 $z\ge0$ 时，每个正有限中心都有 $G>(2-z)/3$。验证待核。
 
 **[宽度五的比较](Lean/Axis.zh-CN.md#five-slots)。** 对 $p=5$、$k\ge4$，命中次数的配对比较给出所有 $z\ge0$ 上的 $G>(2-z)/3$。多项式证明用到十一个锥和三类边界。验证待核。
 
-**[首个奇得分为三时的比较](Lean/Axis.zh-CN.md#third-cutoff)。** 对 $P=1$、$K\in\{2,3\}$，只需处理宽度 $p=1$。五组多项式核验给出了 $1\le z\le9/2$ 上最后两类行比较。验证待核。
+**[首个奇得分为三时的比较](Lean/Axis.zh-CN.md#third-cutoff)。** 对 $p=1$、$k\ge4$，在整个 $1\le z\le9/2$ 上有 $G>\tfrac45(1-4z^3/(1+2z)^2)$。验证待核。
 
 **[固定双格数的逐项比较](Lean/Axis.zh-CN.md#pieces)。** 对任意 $p\ge1$，$s+1$ 个自由部件和 $q$ 个有界部件的相邻余量计数比介于 $1+s/(t+1)$ 和 $1+(s+q)/(t+1)$。当 $q\le s+2$ 且满足链接中的两组条件之一，按双格数分组后的相邻项乘积至多是对应中心项乘积的 $64$ 倍。尚须合并需要移动双格的项。
 
