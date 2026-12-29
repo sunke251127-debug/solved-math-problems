@@ -1304,3 +1304,8 @@ example {p s q u t : ℕ} (hp : 5 ≤ p) (hu : p ≤ 8) (hs : 1 ≤ s)
     (s:ℝ)*(windowShare p (s+1) q t-windowShare p (s+1) u (t+(p-2))) ≤
       windowCost p*windowShare p (s+1) q t :=
   window_delay hp hu hs hq t
+
+example {p s q t : ℕ} (hp : 2 ≤ p) (hs : 1 ≤ s) :
+    ((s:ℝ)+1)*(windowPrice p s q t-windowPrice p s (q+2) (t+(p-2))) ≤
+      windowPrice p s q t*windowLast p s (q-1) t :=
+  window_price_delay hp hs q t

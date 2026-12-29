@@ -1542,6 +1542,15 @@ s(a_t-a_{t+p-2})\le c_p a_t .
 $$
 The later window may also have more bounded parts.
 
+### The free part in the denominator
+
+Fix $p\ge2$ and $s\ge1$. Replacing a bounded part by a free one costs the factor $W_q(t)=B_{s+1,q}(t)/B_{s,q+1}(t)$. After adding two bounded parts the comparison at displacement $p-1$ follows from the order of the convolution square. The [missing step](Patterns/AxisFlowTransportWindowPriceDelay.lean) at displacement $p-2$ costs at most
+$$
+(s+1)(W_q(t)-W_{q+2}(t+p-2))\le W_q(t) E,\qquad
+E=\frac{p B_{s,l}(t-p+1)}{B_{s+1,l+1}(t)},\quad l=\max(q-1,0).
+$$
+Both [triangular estimates](Patterns/AxisFlowTransportWindowLastScale.lean) will be used, $(p-1)E\le2a_t$ and $(p+1)E\le2$, with the share taken at index $l$.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

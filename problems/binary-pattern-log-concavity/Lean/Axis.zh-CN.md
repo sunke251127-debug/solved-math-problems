@@ -1542,6 +1542,15 @@ s(a_t-a_{t+p-2})\le c_p a_t .
 $$
 后一个窗口还可以增加受限部件数。
 
+### 分母中的自由部件
+
+取 $p\ge2$、$s\ge1$。用自由部件替换受限部件时产生因子 $W_q(t)=B_{s+1,q}(t)/B_{s,q+1}(t)$。增加两个受限部件后，位移 $p-1$ 的比较由卷积平方的次序得到。当位移为 $p-2$ 时，[少走一步的代价](Patterns/AxisFlowTransportWindowPriceDelay.lean)满足
+$$
+(s+1)(W_q(t)-W_{q+2}(t+p-2))\le W_q(t) E,\qquad
+E=\frac{p B_{s,l}(t-p+1)}{B_{s+1,l+1}(t)},\quad l=\max(q-1,0).
+$$
+后面会用到[两条三角估计](Patterns/AxisFlowTransportWindowLastScale.lean)，即 $(p-1)E\le2a_t$ 和 $(p+1)E\le2$，其中剩余比例取下标 $l$。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较
