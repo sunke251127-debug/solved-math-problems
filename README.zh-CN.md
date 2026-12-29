@@ -56,6 +56,8 @@ $n>0$ 时，Lean 已给出 [$J(4n+3)$ 的精确值](problems/hexagonal-forcing/f
 
 十阶有[32 种带权区域树](problems/hexagonal-forcing/notes/59-十阶最优图的三十二种带权区域树.md)。只看区域格数和共用端数得到 29 种记录，[增加一个邻接判据](problems/hexagonal-forcing/formal/twelve/ProfileTen.lean)恰好区分三对冲突。Lean 证明[树型与对称类型共有 39 种组合](problems/hexagonal-forcing/notes/60-十阶的三十九种树型与对称类型组合.md)，[图册](problems/hexagonal-forcing/data/books10.svg)逐种列出 84 格实例。十阶全部 2,210,800 个几何全等类的计数仍属计算结果。
 
+把三方共用端参数与格点对称类型合并，全部阶数共有 [23 种联合标签](problems/hexagonal-forcing/notes/62-联合分类的二十三种标签和精确周期.md)。有三方共用端的对称图恰有[五族参数](problems/hexagonal-forcing/notes/61-三方共用端与对称性的五族例外.md)。单阶至多 17 类，最少选四阶就能覆盖全部类别。[每类各取一张最小图](problems/hexagonal-forcing/data/joint_gallery.svg)共需 [1,712 格](problems/hexagonal-forcing/notes/63-完整图册的最少阶数和最小总面积.md)。
+
 固定阶数后，联合最优图的[最低项系数即可恢复整张频数表](problems/hexagonal-forcing/formal/twelve/BottomLaw.lean)。[解码方法与极值取等条件](problems/hexagonal-forcing/notes/35-最低项重构与两个极值.md)覆盖任意正整数阶。
 
 [最低项最小间隔与取等对](problems/hexagonal-forcing/notes/36-最低项最小间隔与取等对.md)给出[带误差重构的准确阈值](problems/hexagonal-forcing/formal/twelve/StepLaw.lean)。例如十七阶的最小正差为 128，误差 63 内保证唯一，误差 64 时已有歧义。

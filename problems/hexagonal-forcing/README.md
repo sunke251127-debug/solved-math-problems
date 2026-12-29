@@ -86,6 +86,8 @@ At order 16, [leaf counts](notes/57-普通叶数恒等式与十六阶的十一�
 
 At order 10, the [32 weighted incidence trees](notes/59-十阶最优图的三十二种带权区域树.md) have just 29 size and degree profiles. [One extra bit](formal/twelve/ProfileTen.lean) separates all three ambiguous pairs. Lean proves the exact list of [39 tree and stabilizer pairs](notes/60-十阶的三十九种树型与对称类型组合.md) with a [gallery of witnesses](data/books10.svg). The count of 2,210,800 individual congruence classes at this order is computational.
 
+For every positive order, the junction profile and lattice stabilizer together give [23 possible signatures](notes/62-联合分类的二十三种标签和精确周期.md) across all orders. With a three-way junction, nontrivial symmetry occurs in exactly [five families](notes/61-三方共用端与对称性的五族例外.md). A [minimum gallery](notes/63-完整图册的最少阶数和最小总面积.md) uses [1,712 cells](data/joint_gallery.svg), and four distinct orders suffice to see every signature.
+
 A [single count determines the whole frequency table](formal/twelve/BottomLaw.lean) for joint optima of any fixed positive order. Count just the maximum independent sets with forcing number $k$. The [decoder](code/bottom_counts.py) recovers both the table and, for $k\ge7$, the path reading up to reversal. See [the proof and all extremal readings](notes/35-最低项重构与两个极值.md).
 
 The [sharp spacing theorem](formal/twelve/StepLaw.lean) classifies every closest pair of attainable counts and gives the exact tolerance for integer errors. At order 17 the minimum distance is 128. The [decoder with an error bound](code/bottom_steps.py) recovers one table with a guaranteed error at most 63. See [the formula and equality cases](notes/36-最低项最小间隔与取等对.md).

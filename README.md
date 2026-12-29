@@ -56,6 +56,8 @@ At order 16, [leaf counts](problems/hexagonal-forcing/notes/57-普通叶数恒�
 
 At order 10, the [32 weighted incidence trees](problems/hexagonal-forcing/notes/59-十阶最优图的三十二种带权区域树.md) have just 29 size and degree profiles. [One extra bit](problems/hexagonal-forcing/formal/twelve/ProfileTen.lean) separates all three ambiguous pairs. Lean proves the exact list of [39 tree and stabilizer pairs](problems/hexagonal-forcing/notes/60-十阶的三十九种树型与对称类型组合.md) with a [gallery of witnesses](problems/hexagonal-forcing/data/books10.svg). The count of 2,210,800 individual congruence classes at this order is computational.
 
+For every positive order, the junction profile and lattice stabilizer together give [23 possible signatures](problems/hexagonal-forcing/notes/62-联合分类的二十三种标签和精确周期.md) across all orders. With a three-way junction, nontrivial symmetry occurs in exactly [five families](problems/hexagonal-forcing/notes/61-三方共用端与对称性的五族例外.md). A [minimum gallery](problems/hexagonal-forcing/notes/63-完整图册的最少阶数和最小总面积.md) uses [1,712 cells](problems/hexagonal-forcing/data/joint_gallery.svg), and four distinct orders suffice to see every signature.
+
 For joint optimizers at fixed $k$, [one count suffices](problems/hexagonal-forcing/formal/twelve/BottomLaw.lean) to recover the entire forcing distribution. The [decoder](problems/hexagonal-forcing/code/bottom_counts.py) takes the number of maximum independent sets with forcing number $k$.
 
 [Exact spacing and equality cases](problems/hexagonal-forcing/notes/36-最低项最小间隔与取等对.md) give the [sharp recovery threshold](problems/hexagonal-forcing/formal/twelve/StepLaw.lean) for a noisy count. At order 17 an error of 63 is safe and an error of 64 can be ambiguous.

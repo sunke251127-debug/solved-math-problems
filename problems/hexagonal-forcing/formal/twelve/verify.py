@@ -7465,7 +7465,337 @@ Hex.Honey.Books.exact_sizes
 Hex.Honey.Books.first_filter
 Hex.Honey.Books.second_filter
 Hex.Honey.Books.third_filter
-Hex.Honey.Books.filtered""".split())
+Hex.Honey.Books.filtered
+Hex.Honey.pole_table
+Hex.Honey.pole_marks
+Hex.Honey.SupportedPivot.far
+Hex.Honey.SupportedPivot.recognize
+Hex.Honey.World.Wheel.odd_axis_root
+Hex.Honey.World.Wheel.compelled
+Hex.Honey.World.Wheel.pole_stop
+Hex.Honey.World.Wheel.two_exchange
+Hex.Honey.Ternary.mapped
+Hex.Honey.Ternary.stable
+Hex.Honey.Ternary.border_rigid
+Hex.Honey.World.read_shadow3
+Hex.Honey.World.Wheel.move_shadow3
+Hex.Honey.World.Wheel.shadow_fix
+Hex.Honey.World.shadow_stamp
+Hex.Honey.World.trace_shadow
+Hex.Honey.Ternary.rigid_extension
+Hex.Honey.Ternary.one_trace
+Hex.Honey.Ternary.two_traces
+Hex.Honey.Ternary.joint_sixteen
+Hex.Honey.Ternary.card_periods
+Hex.Honey.Ternary.minimum_orders
+Hex.Honey.Ternary.covers_four
+Hex.Honey.Ternary.covers_progressions
+Hex.Honey.Ternary.smallest_four
+Hex.Honey.Ternary.economical_peak
+Hex.Honey.Ternary.required_roles
+Hex.Honey.Ternary.enough_roles
+Hex.Honey.Ternary.realizes_iff
+Hex.Honey.Ternary.one_label
+Hex.Honey.Ternary.size_strict
+Hex.Honey.Ternary.earliest
+Hex.Honey.Ternary.min_example
+Hex.Honey.Ternary.distinct_slots
+Hex.Honey.Ternary.best_choices
+Hex.Honey.Ternary.debut_valid
+Hex.Honey.Ternary.debut_lower
+Hex.Honey.Ternary.debut_min
+Hex.Honey.Ternary.debut_histogram
+Hex.Honey.Ternary.debut_sum
+Hex.Honey.Ternary.exhibits_move
+Hex.Honey.Ternary.separate_examples
+Hex.Honey.Ternary.select_inj
+Hex.Honey.Ternary.cost_selection
+Hex.Honey.Ternary.gallery_lower
+Hex.Honey.Ternary.gallery_exact
+Hex.Honey.Ternary.role_spec
+Hex.Honey.Ternary.sample_role
+Hex.Honey.Ternary.spare_size
+Hex.Honey.Ternary.cost_bound
+Hex.Honey.Ternary.role_table
+Hex.Honey.Ternary.double_table
+Hex.Honey.Ternary.binary_grid
+Hex.Honey.Ternary.joint_iff
+Hex.Honey.Ternary.forget_grid
+Hex.Honey.Ternary.forget_profile
+Hex.Honey.Ternary.collect_iff
+Hex.Honey.Ternary.all_collected
+Hex.Honey.Ternary.extra_limits
+Hex.Honey.Ternary.roles_range
+Hex.Honey.Ternary.collect_bound
+Hex.Honey.Ternary.collect_eq
+Hex.Honey.Ternary.lower_choices
+Hex.Honey.Ternary.low_five
+Hex.Honey.Ternary.budget_iff
+Hex.Honey.Ternary.move_losses_le
+Hex.Honey.Ternary.move_mode
+Hex.Honey.Ternary.mode_congruent
+Hex.Honey.Ternary.catalogue_size
+Hex.Honey.Ternary.before_eighteen
+Hex.Honey.Ternary.enough_orders
+Hex.Honey.Ternary.four_tables
+Hex.Honey.Ternary.low_tables
+Hex.Honey.Ternary.catalogue_all
+Hex.Honey.Ternary.library_mono
+Hex.Honey.Ternary.in_catalogue
+Hex.Honey.Ternary.catalogue_iff
+Hex.Honey.Ternary.catalogue_complete
+Hex.Honey.Ternary.sample_bounds
+Hex.Honey.Ternary.sample_large
+Hex.Honey.Ternary.sample_mod
+Hex.Honey.Ternary.sample_eq
+Hex.Honey.Ternary.sample_tally
+Hex.Honey.Ternary.joint_card
+Hex.Honey.Ternary.joint_max
+Hex.Honey.Ternary.menu_grid
+Hex.Honey.Ternary.joint_step
+Hex.Honey.Ternary.joint_periods
+Hex.Honey.Ternary.table_sixteen
+Hex.Honey.Ternary.table_fourteen
+Hex.Honey.Ternary.two_supply
+Hex.Honey.Ternary.supply_table
+Hex.Honey.Ternary.supply_edge
+Hex.Honey.Ternary.supply_triple
+Hex.Honey.Ternary.table_check
+Hex.Honey.Ternary.table_peaks
+Hex.Honey.World.Wheel.mirror_eight
+Hex.Honey.Grow.MirrorSeed14E.cell_list
+Hex.Honey.Grow.MirrorSeed14E.shell
+Hex.Honey.Grow.MirrorSeed14E.good
+Hex.Honey.Grow.MirrorSeed14E.payment
+Hex.Honey.Grow.MirrorSeed14E.sheet
+Hex.Honey.Grow.MirrorSeed14E.sharp
+Hex.Honey.Grow.MirrorSeed14E.stable
+Hex.Honey.Grow.MirrorSeed14E.socket0
+Hex.Honey.Grow.MirrorSeed14E.socket1
+Hex.Honey.Grow.MirrorSeed14E.separate
+Hex.Honey.Grow.MirrorSeed14E.launch
+Hex.Honey.Grow.MirrorSeed14E.family
+Hex.Honey.Grow.MirrorSeed14E.table
+Hex.Honey.Grow.MirrorSeed14E.check_due00
+Hex.Honey.Grow.MirrorSeed14E.check_due01
+Hex.Honey.Grow.MirrorSeed14E.check_due10
+Hex.Honey.Grow.MirrorSeed14E.check_due11
+Hex.Honey.Grow.MirrorSeed14E.check_total
+Hex.Honey.Grow.MirrorSeed14H.cell_list
+Hex.Honey.Grow.MirrorSeed14H.shell
+Hex.Honey.Grow.MirrorSeed14H.good
+Hex.Honey.Grow.MirrorSeed14H.payment
+Hex.Honey.Grow.MirrorSeed14H.sheet
+Hex.Honey.Grow.MirrorSeed14H.sharp
+Hex.Honey.Grow.MirrorSeed14H.stable
+Hex.Honey.Grow.MirrorSeed14H.socket0
+Hex.Honey.Grow.MirrorSeed14H.socket1
+Hex.Honey.Grow.MirrorSeed14H.separate
+Hex.Honey.Grow.MirrorSeed14H.launch
+Hex.Honey.Grow.MirrorSeed14H.family
+Hex.Honey.Grow.MirrorSeed14H.table
+Hex.Honey.Grow.MirrorSeed14H.check_due00
+Hex.Honey.Grow.MirrorSeed14H.check_due01
+Hex.Honey.Grow.MirrorSeed14H.check_due10
+Hex.Honey.Grow.MirrorSeed14H.check_due11
+Hex.Honey.Grow.MirrorSeed14H.check_total
+Hex.Honey.Grow.MirrorSeed18E.cell_list
+Hex.Honey.Grow.MirrorSeed18E.shell
+Hex.Honey.Grow.MirrorSeed18E.good
+Hex.Honey.Grow.MirrorSeed18E.payment
+Hex.Honey.Grow.MirrorSeed18E.sheet
+Hex.Honey.Grow.MirrorSeed18E.sharp
+Hex.Honey.Grow.MirrorSeed18E.stable
+Hex.Honey.Grow.MirrorSeed18E.socket0
+Hex.Honey.Grow.MirrorSeed18E.socket1
+Hex.Honey.Grow.MirrorSeed18E.separate
+Hex.Honey.Grow.MirrorSeed18E.launch
+Hex.Honey.Grow.MirrorSeed18E.family
+Hex.Honey.Grow.MirrorSeed18E.table
+Hex.Honey.Grow.MirrorSeed18E.check_due00
+Hex.Honey.Grow.MirrorSeed18E.check_due01
+Hex.Honey.Grow.MirrorSeed18E.check_due10
+Hex.Honey.Grow.MirrorSeed18E.check_due11
+Hex.Honey.Grow.MirrorSeed18E.check_total
+Hex.Honey.Grow.MirrorSeed18H.cell_list
+Hex.Honey.Grow.MirrorSeed18H.shell
+Hex.Honey.Grow.MirrorSeed18H.good
+Hex.Honey.Grow.MirrorSeed18H.payment
+Hex.Honey.Grow.MirrorSeed18H.sheet
+Hex.Honey.Grow.MirrorSeed18H.sharp
+Hex.Honey.Grow.MirrorSeed18H.stable
+Hex.Honey.Grow.MirrorSeed18H.socket0
+Hex.Honey.Grow.MirrorSeed18H.socket1
+Hex.Honey.Grow.MirrorSeed18H.separate
+Hex.Honey.Grow.MirrorSeed18H.launch
+Hex.Honey.Grow.MirrorSeed18H.family
+Hex.Honey.Grow.MirrorSeed18H.table
+Hex.Honey.Grow.MirrorSeed18H.check_due00
+Hex.Honey.Grow.MirrorSeed18H.check_due01
+Hex.Honey.Grow.MirrorSeed18H.check_due10
+Hex.Honey.Grow.MirrorSeed18H.check_due11
+Hex.Honey.Grow.MirrorSeed18H.check_total
+Hex.Honey.Grow.MirrorSeed9P.cell_list
+Hex.Honey.Grow.MirrorSeed9P.shell
+Hex.Honey.Grow.MirrorSeed9P.good
+Hex.Honey.Grow.MirrorSeed9P.payment
+Hex.Honey.Grow.MirrorSeed9P.sheet
+Hex.Honey.Grow.MirrorSeed9P.sharp
+Hex.Honey.Grow.MirrorSeed9P.stable
+Hex.Honey.Grow.MirrorSeed9P.socket0
+Hex.Honey.Grow.MirrorSeed9P.socket1
+Hex.Honey.Grow.MirrorSeed9P.separate
+Hex.Honey.Grow.MirrorSeed9P.launch
+Hex.Honey.Grow.MirrorSeed9P.family
+Hex.Honey.Grow.MirrorSeed9P.table
+Hex.Honey.Grow.MirrorSeed9P.check_due00
+Hex.Honey.Grow.MirrorSeed9P.check_due01
+Hex.Honey.Grow.MirrorSeed9P.check_due10
+Hex.Honey.Grow.MirrorSeed9P.check_due11
+Hex.Honey.Grow.MirrorSeed9P.check_total
+Hex.Honey.World.Wheel.two_pinned
+Hex.Honey.World.Wheel.no_binary_pin
+Hex.Honey.World.Wheel.two_forces_triple
+Hex.Honey.Ternary.plain_of_absent
+Hex.Honey.Ternary.plain_iff
+Hex.Honey.Ternary.strip_zero
+Hex.Honey.Ternary.compulsory
+Hex.Honey.Ternary.binary_rigid
+Hex.Honey.Ternary.plain_signs
+Hex.Honey.World.Wheel.unpinned_four
+Hex.Honey.World.Wheel.single_order
+Hex.Honey.Ternary.pinned_cell
+Hex.Honey.Ternary.off_balance
+Hex.Honey.Legal.rematch
+Hex.Honey.PivotAt.rematch
+Hex.Honey.Ternary.simple_bar
+Hex.Honey.Ternary.plain5
+Hex.Honey.Ternary.plain6
+Hex.Honey.Ternary.wider
+Hex.Honey.Ternary.plain_pair
+Hex.Honey.Ternary.plain_extend
+Hex.Honey.Ternary.twins
+Hex.Honey.fixed_marks
+Hex.Honey.Ternary.ray_step
+Hex.Honey.Ternary.ray_periods
+Hex.Honey.Ternary.action_periods
+Hex.Honey.Grow.oct_blocked
+Hex.Honey.Grow.oct_row
+Hex.Honey.Grow.oct_tint
+Hex.Honey.Grow.TrineW14x2.core0
+Hex.Honey.Grow.TrineW14x2.core1
+Hex.Honey.Grow.TrineW14x2.blocked
+Hex.Honey.Grow.TrineW14x2.rigid_family
+Hex.Honey.Grow.TrineW18x4.core0
+Hex.Honey.Grow.TrineW18x4.core1
+Hex.Honey.Grow.TrineW18x4.blocked
+Hex.Honey.Grow.TrineW18x4.rigid_family
+Hex.Honey.Grow.TrineW9x2.core0
+Hex.Honey.Grow.TrineW9x2.blocked
+Hex.Honey.Grow.TrineW9x2.rigid_family
+Hex.Honey.Ternary.rigid_modes
+Hex.Honey.Ternary.alone
+Hex.Honey.Ternary.restrain
+Hex.Honey.Ternary.read_ray
+Hex.Honey.Ternary.Ray.one
+Hex.Honey.Ternary.no_negative
+Hex.Honey.Ternary.inside_clip
+Hex.Honey.Ternary.inside_shadow
+Hex.Honey.Ternary.axis_touch
+Hex.Honey.Ternary.at_axis
+Hex.Honey.Ternary.strip_two
+Hex.Honey.Ternary.homes
+Hex.Honey.Ternary.strip_four
+Hex.Honey.Ternary.home0
+Hex.Honey.Ternary.home1
+Hex.Honey.Ternary.home2
+Hex.Honey.Ternary.home3
+Hex.Honey.Ternary.home4
+Hex.Honey.Ternary.home5
+Hex.Honey.Ternary.fits_exact
+Hex.Honey.Ternary.block_cross
+Hex.Honey.Ternary.cross_strip
+Hex.Honey.Ternary.strip_unique
+Hex.Honey.Ternary.no_axis_bit
+Hex.Honey.Ternary.unsigned
+Hex.Honey.Ternary.signed_must
+Hex.Honey.Ternary.nontrivial_must
+Hex.Honey.Ternary.shape_triple
+Hex.Honey.Ternary.lower
+Hex.Honey.Ternary.cannot_pair
+Hex.Honey.Ternary.trine_half
+Hex.Honey.Ternary.trine_single
+Hex.Honey.Ternary.three_groups
+Hex.Honey.Grow.even_case_0
+Hex.Honey.Grow.even_case_1
+Hex.Honey.Grow.even_case_2
+Hex.Honey.Grow.even_case_3
+Hex.Honey.Grow.even_case_4
+Hex.Honey.Grow.even_case_5
+Hex.Honey.Grow.even_case_6
+Hex.Honey.Grow.even_case_7
+Hex.Honey.Grow.even_case_8
+Hex.Honey.Grow.even_case_9
+Hex.Honey.Grow.even_case_10
+Hex.Honey.Grow.even_case_11
+Hex.Honey.Grow.even_case_12
+Hex.Honey.Grow.even_case_13
+Hex.Honey.Grow.even_case_14
+Hex.Honey.Grow.even_case_15
+Hex.Honey.Grow.even_case_16
+Hex.Honey.Grow.even_case_17
+Hex.Honey.Grow.even_case_18
+Hex.Honey.Grow.even_case_19
+Hex.Honey.Grow.even_case_20
+Hex.Honey.Grow.even_case_21
+Hex.Honey.Grow.even_case_22
+Hex.Honey.Grow.even_case_23
+Hex.Honey.Grow.even_case_24
+Hex.Honey.Grow.even_case_25
+Hex.Honey.Grow.even_case_26
+Hex.Honey.Grow.even_case_27
+Hex.Honey.Grow.even_case_28
+Hex.Honey.Grow.even_case_29
+Hex.Honey.Grow.even_case_30
+Hex.Honey.Grow.even_case_31
+Hex.Honey.Grow.even_case_32
+Hex.Honey.Grow.even_case_33
+Hex.Honey.Grow.even_case_34
+Hex.Honey.Grow.even_case_35
+Hex.Honey.Grow.even_case_36
+Hex.Honey.Grow.even_case_37
+Hex.Honey.Grow.even_case_38
+Hex.Honey.Grow.even_case_39
+Hex.Honey.Grow.mirror_eights
+Hex.Honey.Ternary.pairs_iff
+Hex.Honey.Ternary.shape_label
+Hex.Honey.Ternary.exists_wheel
+Hex.Honey.Ternary.necessary
+Hex.Honey.Ternary.has_motion
+Hex.Honey.Ternary.reading
+Hex.Honey.World.Wheel.keeps_defect
+Hex.Honey.World.Wheel.keeps_positive
+Hex.Honey.World.Wheel.unique_positive
+Hex.Honey.World.Wheel.even_hubs
+Hex.Honey.World.Wheel.defect_two
+Hex.Honey.World.Wheel.keeps_triple
+Hex.Honey.Ternary.Ray.reach
+Hex.Honey.Ternary.motion_iff
+Hex.Honey.Ternary.nontrivial_iff
+Hex.Honey.Ternary.signed_iff
+Hex.Honey.Ternary.grid_iff
+Hex.Honey.Ternary.Launch.start
+Hex.Honey.Ternary.Launch.grow
+Hex.Honey.Ternary.Launch.all
+Hex.Honey.World.PairAxes.terminal_product
+Hex.Honey.World.PairAxes.no_forks
+Hex.Honey.Ternary.tracks_preserve
+Hex.Honey.Ternary.tracks_exchange
+Hex.Honey.Ternary.tracks_turn
+Hex.Honey.Ternary.Tracks.motion
+Hex.Honey.Ternary.Tracks.whole
+Hex.Honey.World.Wheel.double_order
+Hex.Honey.World.Wheel.switches""".split())
 
 
 def require(test, msg):
@@ -8526,6 +8856,29 @@ TreeTen36DAG TreeTen36Grid TreeTen36Law TreeTen36Map TreeTen36Sym TreeTen37DAG
 TreeTen37Grid TreeTen37Law TreeTen37Map TreeTen37Sym TreeTen38DAG TreeTen38Grid
 TreeTen38Law TreeTen38Map TreeTen38Sym TreeTen39DAG TreeTen39Grid TreeTen39Law
 TreeTen39Map TreeTen39Sym TreeTenTests TreeTenWitnesses WidthBooks WidthFilter
+
+AxialMarks FarPivot ForcedPole ForkMirrorStop ForkObstacle ForkShadow
+ForkStamp ForkTrace ForkTraces JointCounts JointCover JointEquality
+JointExample JointFamily JointFirst JointGallery JointKeys JointLattice
+JointLimit JointLow JointMotion JointPool JointRange JointReduce
+JointSeason JointSixteen JointSupport JointTableCheck MirrorEight MirrorSeed14E
+MirrorSeed14EFit MirrorSeed14EPayment MirrorSeed14EPivot MirrorSeed14EPorts MirrorSeed14ERange MirrorSeed14ETable
+MirrorSeed14Edue00DAG MirrorSeed14Edue01DAG MirrorSeed14Edue10DAG MirrorSeed14Edue11DAG MirrorSeed14EtotalDAG MirrorSeed14H
+MirrorSeed14HFit MirrorSeed14HPayment MirrorSeed14HPivot MirrorSeed14HPorts MirrorSeed14HRange MirrorSeed14HTable
+MirrorSeed14Hdue00DAG MirrorSeed14Hdue01DAG MirrorSeed14Hdue10DAG MirrorSeed14Hdue11DAG MirrorSeed14HtotalDAG MirrorSeed18E
+MirrorSeed18EFit MirrorSeed18EPayment MirrorSeed18EPivot MirrorSeed18EPorts MirrorSeed18ERange MirrorSeed18ETable
+MirrorSeed18Edue00DAG MirrorSeed18Edue01DAG MirrorSeed18Edue10DAG MirrorSeed18Edue11DAG MirrorSeed18EtotalDAG MirrorSeed18H
+MirrorSeed18HFit MirrorSeed18HPayment MirrorSeed18HPivot MirrorSeed18HPorts MirrorSeed18HRange MirrorSeed18HTable
+MirrorSeed18Hdue00DAG MirrorSeed18Hdue01DAG MirrorSeed18Hdue10DAG MirrorSeed18Hdue11DAG MirrorSeed18HtotalDAG MirrorSeed9P
+MirrorSeed9PFit MirrorSeed9PPayment MirrorSeed9PPivot MirrorSeed9PPorts MirrorSeed9PRange MirrorSeed9PTable
+MirrorSeed9Pdue00DAG MirrorSeed9Pdue01DAG MirrorSeed9Pdue10DAG MirrorSeed9Pdue11DAG MirrorSeed9PtotalDAG MirrorTwoRoot
+NoForkStrip NoTrineDetail OneTrineAxis PinUniqueArea PivotChange PlainPins
+PlainTwin PoleTransport RaySeason ReflectEight RigidFork14 RigidFork18
+RigidFork9 RigidTrines SharpenTrine StripAxis StripCross StripGaps
+StripHome0 StripHome1 StripHome2 StripHome3 StripHome4 StripHome5
+StripTest TernaryDetail TernaryGroup TiltEight TrineList TrineMotionRule
+TrineParity TrineRaysExact TrineSpectrum TrineTracks TriplePairStop TwinTracks
+TwoTrineAxes
 """.split())
 EXTRA = PAYLOAD | set(GLUE) | LATE
 
@@ -8705,7 +9058,8 @@ def run():
             if n in LATE:
                 return 5450 if n.startswith(("Inner", "Outer", "PathRack", "PathCross",
                                               "Fork", "UnitLink", "PathWest", "AllInner", "Sample16",
-                                              "TiltTen", "BookStep", "TreeTen")) else 3850
+                                              "TiltTen", "BookStep", "TreeTen", "TiltEight",
+                                              "StripHome", "MirrorSeed", "JointKeys")) else 3850
             if n.startswith(("TenReview","TenRows","TenMark","NineBase","ReviewP10",
                              "Ring9","Band9","Pane9","Rows9","Map9","NineArm","Spin",
                              "SameSeed","SameStep","BoxBase","TwinBase","Mini","SignedCounts","ClassFrequencies",

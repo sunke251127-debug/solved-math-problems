@@ -222,7 +222,7 @@ jobs:
           python3 -B -S -u code/frontier.py --wide "$RUNNER_TEMP/wide" --catalogue
 
   coordinates:
-    name: Check catalogues, symmetry and examples at orders 10 and 16
+    name: Check geometry, order-ten trees and all 23 joint signatures
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     defaults:
@@ -295,6 +295,13 @@ jobs:
           python3 -S code/books10.py --blocks "$RUNNER_TEMP/blocks"
           python3 -S code/gallery10.py
           python3 -S code/lean_ten_trees.py
+
+      - name: Verify every combination of ternary terminals and lattice stabilizers
+        run: |
+          python3 -S code/lean_mirror_eight.py
+          python3 -S code/trine_mirrors.py
+          python3 -S code/lean_trine_mirrors.py
+          python3 -S code/joint_gallery.py --blocks "$RUNNER_TEMP/blocks"
 
       - name: Compare the original coordinate archives and the independent moment tests
         run: |
