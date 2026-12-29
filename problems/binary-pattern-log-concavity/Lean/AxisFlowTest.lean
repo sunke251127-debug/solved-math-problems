@@ -1486,3 +1486,12 @@ example {n : ℕ} (hn : 0 < n) :
 
 example (hz : 0 ≤ z) (hu : z ≤ 16/5) : RowNewton.Certified 4 z :=
   RowNewton.four_certified hz hu
+
+example {Z : ℝ} {m : Model Z} {e : Bool} {p n r s k : ℕ}
+    (hh : Fibre.SmoothPath p m.z) (hp : 4 ≤ p)
+    (hz : 1 ≤ m.z) (he : m.boundary=(e.toNat:ℝ)) (hk : 4 ≤ k)
+    (hr : k ≤ r) (hl : r ≤ s+1) :
+    -m.z*RowNewton.entryAt m p n r s^2 ≤
+      6*((k:ℝ)+1)*(RowNewton.entryAt m p n r s^2-
+        RowNewton.entryAt m p n (r-1) s*RowNewton.entryAt m p n (r+1) s) :=
+  WideRow.fixed_error hh hp hz he hk hr hl

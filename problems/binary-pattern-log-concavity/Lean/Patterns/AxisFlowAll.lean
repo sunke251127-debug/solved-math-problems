@@ -10,5 +10,6 @@ import Patterns.AxisFlowFibreSecond
 import Patterns.AxisFlowRowThreeSecond
 import Patterns.AxisFlowRowScaled
 import Patterns.AxisFlowRowFourAssembly
+import Patterns.AxisFlowRowWideError
 
 /-! Weight derivatives of finite rows by shortening a marked occurrence. -/

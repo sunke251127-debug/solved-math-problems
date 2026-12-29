@@ -1716,6 +1716,14 @@ $$
 
 当 $0\le z\le16/5$ 时，缩放后的谱权重均不超过 $64/5<13$。把因子两两分组，若奇数路径剩下一个因子，就把它与单格合并。在正偶数路径上，完美匹配唯一，故最高项系数为 $1$，可以把[权重不超过一的因子](Patterns/AxisFlowRowSmallFactor.lean)放在最前面。缩放后这个因子的权重至多为 $16/5<4$。这样在 $p=4$ 时可证[任意长度的无标记路径都满足条件](Patterns/AxisFlowRowFourAssembly.lean)。
 
+另一项估计只要求无标记路径满足核条件。记 $B=B_{r,s}$，$H=B_{r-1,s}B_{r+1,s}$。当 $p\ge4$、$z\ge1$、$4\le k\le r\le s+1$ 时，两种边界都满足[同次数估计](Patterns/AxisFlowRowWideError.lean)
+
+$$
+6(k+1)(H-B^2)\le zB^2.
+$$
+
+令 $f_j$ 表示偏移为 $pi+j$ 的二项式系数，记 $T=\sum_{j=1}^{p-1}f_j$。对称偏移配对给出[平方界](Patterns/AxisFlowRowWideSquare.lean) $T^2\ge(p-1)^2 f_0f_p$。若 $r=2i+2$ 且边界为一，[保留首个普通格](Patterns/AxisFlowRowWideExtra.lean)可将下界提高到 $B\ge z^i(i+1)(T+pf_p)$。平方中的交叉项足以控制偶数情形的剩余误差。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

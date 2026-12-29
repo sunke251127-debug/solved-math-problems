@@ -1716,6 +1716,14 @@ The resulting [bilinear inequalities](Patterns/AxisFlowRowGridPolar.lean) pass t
 
 For $0\le z\le16/5$ all spectral weights after scaling are at most $64/5<13$. Group the factors in pairs. One leftover factor on an odd path goes with its single tile. On a positive even path, the leading coefficient is $1$ because the perfect matching is unique. Hence one can put a [factor of weight at most one](Patterns/AxisFlowRowSmallFactor.lean) first, so its scaled weight is at most $16/5<4$. These choices prove the [unmarked path conditions at every length](Patterns/AxisFlowRowFourAssembly.lean) for $p=4$.
 
+A second estimate needs only smooth unmarked paths. Write $B=B_{r,s}$ and $H=B_{r-1,s}B_{r+1,s}$. For $p\ge4$, $z\ge1$, $4\le k\le r\le s+1$ and either boundary, the [fixed-degree estimate](Patterns/AxisFlowRowWideError.lean) is
+
+$$
+6(k+1)(H-B^2)\le zB^2.
+$$
+
+For the endpoint row let $f_j$ be the shifted binomial coefficient at offset $pi+j$ and put $T=\sum_{j=1}^{p-1}f_j$. Pairing reflected offsets gives [the square bound](Patterns/AxisFlowRowWideSquare.lean) $T^2\ge(p-1)^2 f_0f_p$. When $r=2i+2$ and the boundary is one, [keeping the first ordinary tile](Patterns/AxisFlowRowWideExtra.lean) improves the lower bound to $B\ge z^i(i+1)(T+pf_p)$. The mixed term pays for the rest of the even error.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts
