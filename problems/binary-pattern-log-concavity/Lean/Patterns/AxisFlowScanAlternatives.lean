@@ -47,7 +47,7 @@ theorem scan_alternatives (hp : 1 ≤ P) (hk : 1000000000000000000 ≤ K)
         testAt c z x (max (reference P K z) 0) < 0)) := by
   obtain ⟨c,hs,hc,z,hz,ha,⟨ht,hb⟩|⟨hr,hl⟩⟩ := entry_alternatives hp hk hn
   · obtain ⟨x,hx⟩ := compact_scan hk hc hz ht hb
-    exact ⟨c,hs,hc,z,x,hz,ha,hx.center,.inl ⟨hb,hx⟩⟩⟩
+    exact ⟨c,hs,hc,z,x,hz,ha,hx.center,.inl ⟨hb,hx⟩⟩
   obtain ⟨x,hx,hb,hh,hv⟩ := remote_scan hk hc hz hr
   exact ⟨c,hs,hc,z,x,hz,ha,hx,.inr ⟨hr,hl,hb,hh,hv⟩⟩
 

@@ -38,7 +38,8 @@ theorem SaddleAt.limit_speed (h : SaddleAt c z x) (hn : c.n < 163*c.k) :
 theorem SaddleAt.geom_le (h : SaddleAt c z x) (hz : 0 < z) (hn : c.n < 163*c.k) :
     Density.geom x ≤ 163 := by
   have hi : 0 ≤ initialSpeed c.p := by unfold initialSpeed; split <;> norm_num
-  linarith only [hi,speed_lower c.hp h.1.1 h.1.2 hz,h.limit_speed hn]
+  exact (le_add_of_nonneg_left hi).trans ((speed_lower c.hp h.1.1 h.1.2 hz).trans
+    (h.limit_speed hn))
 
 theorem SaddleAt.speed_square (h : SaddleAt c z x) (hz : 0 < z)
     (hw : c.p ≤ 54) (hn : c.n < 163*c.k) :
