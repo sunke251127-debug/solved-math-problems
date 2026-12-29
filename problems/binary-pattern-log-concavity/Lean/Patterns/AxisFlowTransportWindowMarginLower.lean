@@ -22,8 +22,8 @@ theorem window_margin_lower (hp : 5 ≤ p) (hu : p ≤ 8) (hs : 4 ≤ s) :
     2/((p:ℝ)-1)+2*((s:ℝ)-1)/(((s:ℝ)+1)*(p+1)) ≤ windowMargin p s := by
   have hs' : (4:ℝ) ≤ s := by exact_mod_cast hs
   obtain ⟨u,hv,he⟩ : ∃ u : ℝ, 0 ≤ u ∧ (s:ℝ)=4+u := ⟨(s:ℝ)-4,by linarith,by ring⟩
-  rw [← sub_nonneg,windowMargin,windowGain,he,show (4:ℝ)+u-1=3+u by ring]
+  rw [windowMargin,windowGain,he,show (4:ℝ)+u-1=3+u by ring]
   rcases (show p=5 ∨ p=6 ∨ p=7 ∨ p=8 by omega) with e|e|e|e <;> subst p <;>
-    norm_num [windowCost] <;> field_simp <;> ring_nf <;> positivity
+    norm_num [windowCost] <;> field_simp <;> rw [← sub_nonneg] <;> ring_nf <;> positivity
 
 end Patterns.Weighted.AxisFlow

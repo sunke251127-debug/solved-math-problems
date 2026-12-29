@@ -27,7 +27,8 @@ theorem window_level_gain (hp : 5 ≤ p) (hu : p ≤ 8) (hs : 2 ≤ s) (hq : q+2
   have hp' : 1 ≤ p := by omega
   have he := window_delay hp hu (by omega : 1 ≤ s-1)
     (by omega : q-1 ≤ q+2-1) t
-  rw [Nat.sub_add_cancel (by omega : 1 ≤ s),Nat.cast_sub (by omega : 1 ≤ s),Nat.cast_one] at he
+  rw [Nat.sub_add_cancel (by omega : 1 ≤ s),Nat.cast_sub (by omega : 1 ≤ s),Nat.cast_one,
+    show q+2-1=q+1 by omega] at he
   apply le_of_mul_le_mul_left _
     (show 0 < (s:ℝ)-1 by exact sub_pos.mpr (by exact_mod_cast (by omega : 1 < s)))
   rw [windowLevel,windowLevel,Nat.cast_add]

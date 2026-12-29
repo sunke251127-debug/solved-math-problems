@@ -20,6 +20,7 @@ theorem five_cost (hk : 4 ≤ k) (hs : k ≤ s) (hq : 1 ≤ q) (hr : q+1 ≤ k) 
     FiveCost (((k:ℝ)+1)*(q+1)) (prevRate 5 s q t) t := by
   by_cases ht : t=0
   · subst t
+    rw [Nat.cast_zero]
     exact five_start_cost hk hs hq hr
   by_cases hl : t+3 ≤ s+q
   · exact five_short_cost hk hs hq hr (by omega) hl
