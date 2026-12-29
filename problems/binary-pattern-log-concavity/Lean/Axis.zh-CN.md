@@ -1425,6 +1425,10 @@ $$
 
 [第二个标记核](Patterns/AxisFlowBiSecond.lean)为 $Q=E_4(x^3S(y)+y^3S(x))/D^4$。其分子为 $Q_7+I E_6+I^3 E_2+P I^2 E_4+2 I^3 E_4$。因此 $QF^m$ 对所有 $m\ge0$ 满足较弱的条件。
 
+**补偿奇数层。** 设 $a_d\ge0$、$a_1=0$ 且 $a_{2l+1}\le2a_{2l}$。对生成函数之差 $A(y)-A(x)$，[按次数提取](Patterns/AxisFlowBiDifference.lean)得到第 $d$ 层为 $a_d E_d$。在奇数层 $d=2l+1\ge3$，$E_d H^{n+1}$ 中的负移位只出现在 $i=d+2b$。在 $i<j$ 一侧就有 $2b+l\le n$。记 $C_b=\binom nb$，$C_{-1}=0$。计入权重前，前一偶数层的[预留三次项](Patterns/AxisFlowBiPayment.lean)贡献至少 $2(n+1)(C_b-C_{b-1})\ge2\binom{n+1}b$。由[奇数项上界](Patterns/AxisFlowBiOdd.lean)得到乘任意 $F^m$ 后的强符号条件。
+
+当 $d\ge1$ 时系数分别为 $\min(d-1,p)$ 和 $d-1$、常数项均为零的[两种长度行](Patterns/AxisFlowBiStep.lean)都满足假设，其中包括宽度四的 $\alpha$。同一估计的偶数位置版本处理[短多项式](Patterns/AxisFlowBiPlus.lean) $E_2+2I E_1$。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

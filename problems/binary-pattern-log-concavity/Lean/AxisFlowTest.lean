@@ -1184,3 +1184,8 @@ example (F : Bi.Series) (h : ∀ m : ℕ, Bi.Weak (F*Bi.jump^m)) :
 example (m : ℕ) : Bi.Weak (Bi.secondMark*Bi.mixFactor^m) := Bi.run_second m
 
 example : Bi.Run Bi.five ∧ Bi.Run Bi.seven := ⟨Bi.run_five,Bi.run_seven⟩
+
+example (p m : ℕ) :
+    Bi.Good (Bi.difference (Patterns.Weighted.Avoid.step p)*Bi.mixFactor^m) := Bi.strong_step p m
+
+example : Bi.StrongRun Bi.plusPair := Bi.strong_plus

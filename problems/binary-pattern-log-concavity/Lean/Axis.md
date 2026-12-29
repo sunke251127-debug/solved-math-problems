@@ -1425,6 +1425,10 @@ The [remainder](Patterns/AxisFlowBiCross.lean) is a sum of stable products. One 
 
 The [second marked kernel](Patterns/AxisFlowBiSecond.lean) is $Q=E_4(x^3S(y)+y^3S(x))/D^4$. Its numerator is $Q_7+I E_6+I^3 E_2+P I^2 E_4+2 I^3 E_4$. Hence $QF^m$ satisfies the weak condition for all $m\ge0$.
 
+**Paying for the odd layers.** Let $a_d\ge0$, $a_1=0$ and $a_{2l+1}\le2a_{2l}$. For the difference $A(y)-A(x)$ of the generating series, the [degree extraction](Patterns/AxisFlowBiDifference.lean) gives $a_d E_d$ in degree $d$. On the odd layer $d=2l+1\ge3$, the negative shift in $E_d H^{n+1}$ occurs only at $i=d+2b$. On the side $i<j$ this gives $2b+l\le n$. Put $C_b=\binom nb$ with $C_{-1}=0$. The [reserved cubic](Patterns/AxisFlowBiPayment.lean) contributes at least $2(n+1)(C_b-C_{b-1})\ge2\binom{n+1}b$ from the previous even layer, before scaling by its weight. The [odd bound](Patterns/AxisFlowBiOdd.lean) now gives the strong condition after any $F^m$.
+
+Both [length rows](Patterns/AxisFlowBiStep.lean) with coefficients $\min(d-1,p)$ and $d-1$ for $d\ge1$ satisfy the hypothesis, with zero constant term. This includes $\alpha$ at width four. The even-position version of the same estimate handles [the short polynomial](Patterns/AxisFlowBiPlus.lean) $E_2+2I E_1$.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts
