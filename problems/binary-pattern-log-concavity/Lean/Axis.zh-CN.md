@@ -957,6 +957,21 @@ $$
 设 $K\ge10^{18}$。若 $P\le17$ 或 $K\ge\exp(129)$，反例必须有低权重进入点。这些都是必要条件，尚需排除负积分并核验 Lean 稿。
 
 
+<a name="edge-spacing"></a>
+
+## 与最短支撑串长的距离
+
+设 $k\ge10^{18}$。[二项式比较](Patterns/AxisFlowEdgeGap.lean)给出 $G>1$，只要 $n\le2k+d$。若接触点满足 $G\le1$ 且权重为正，[鞍点估计](Patterns/AxisFlowEdgeSpacing.lean)给出 $n>2k+d$ 且 $rV\ge rx>B$。
+
+| 宽度 | 权重 | $d$ | $B$ | 证明稿 |
+|---|---|---|---|---|
+| $4\le p\le54$ | $0\le z\le1187800$ | $4000$ | $1300$ | [宽度四](Patterns/AxisFlowEdgeRule.lean) |
+| $5\le p\le54$ | $0\le z\le1187800$ | $10^7$ | $3\cdot10^6$ | [较大宽度](Patterns/AxisFlowEdgeRule.lean) |
+| $18\le p\le54$ | $0\le z\le4k^2$ | $10^{13}$ | $3\cdot10^{12}$ | [二次权重](Patterns/AxisFlowEdgeRemote.lean) |
+
+[互补下标](Patterns/AxisFlowEdgeReverse.lean)把二项式系数的下标换成它与上标之差，误差条件因此只需 $16(d+2)E\le1$。有限计数的比较也适用于宽度超过 $54$ 的情况。半径估计用到了这个宽度上界。验证待核。
+
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

@@ -642,3 +642,15 @@ example {K : ℕ} (hk : 1000000000000000000 ≤ K)
     (hn : ¬AtMostTwo (valid 1 K)) :
     ∃ c : Center, c.fits 1 K ∧ ∃ z x, boundedEntry 1 K c z ∧ CompactScan c z x :=
   scan_needed le_rfl hk (.inl (by decide)) hn
+
+example (hp : 4 ≤ c.p) (hk : 1000000000000000000 ≤ c.k)
+    (hz : 0 ≤ z) (ht : z ≤ 1187800) (hn : c.n ≤ 2*c.k+4000) :
+    1 < c.gap z := edge_four hp hk hz ht hn
+
+example (hp : 5 ≤ c.p) (hk : 1000000000000000000 ≤ c.k)
+    (hz : 0 ≤ z) (ht : z ≤ 1187800) (hn : c.n ≤ 2*c.k+10000000) :
+    1 < c.gap z := edge_five hp hk hz ht hn
+
+example (hp : 18 ≤ c.p) (hk : 1000000000000000000 ≤ c.k)
+    (hz : 0 ≤ z) (ht : z ≤ 4*(c.k:ℝ)^2) (hn : c.n ≤ 2*c.k+10000000000000) :
+    1 < c.gap z := edge_quadratic hp hk hz ht hn

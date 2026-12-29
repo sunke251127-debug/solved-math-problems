@@ -957,6 +957,21 @@ The [arithmetic mean estimate](Patterns/AxisFlowAverageScore.lean) costs at most
 Fix $K\ge10^{18}$. If $P\le17$ or $K\ge\exp(129)$, every counterexample requires the compact case. These are necessary conditions. Ruling out negative integrals and checking the Lean draft are still pending.
 
 
+<a name="edge-spacing"></a>
+
+## Distances from the shortest supported length
+
+Assume $k\ge10^{18}$. The [binomial comparison](Patterns/AxisFlowEdgeGap.lean) gives $G>1$ for $n\le2k+d$. For a contact with $G\le1$ and positive weight, the [saddle bounds](Patterns/AxisFlowEdgeSpacing.lean) give $n>2k+d$ and $rV\ge rx>B$.
+
+| Width | Weight | $d$ | $B$ | Proof draft |
+|---|---|---|---|---|
+| $4\le p\le54$ | $0\le z\le1187800$ | $4000$ | $1300$ | [Fourth width](Patterns/AxisFlowEdgeRule.lean) |
+| $5\le p\le54$ | $0\le z\le1187800$ | $10^7$ | $3\cdot10^6$ | [Larger widths](Patterns/AxisFlowEdgeRule.lean) |
+| $18\le p\le54$ | $0\le z\le4k^2$ | $10^{13}$ | $3\cdot10^{12}$ | [Quadratic weight](Patterns/AxisFlowEdgeRemote.lean) |
+
+The [complementary index](Patterns/AxisFlowEdgeReverse.lean) replaces the index of a binomial coefficient by its distance from the upper argument. The error condition then uses $16(d+2)E\le1$. The bounds on the finite counts also apply above width $54$. The upper limit is used only for the radius estimates. Verification pending.
+
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

@@ -17,13 +17,16 @@ variable {P K k p n j r s : ℕ} {c : Center} {x y z t a b d e f g m u v w : ℝ
 
 theorem remote_scan (hk : 1000000000000000000 ≤ K) (hc : c.p ≤ 54)
     (hz : 1 < z) (h : remoteObstacle P K c z) :
-    ∃ x, SaddleAt c z x ∧
+    ∃ x, SaddleAt c z x ∧ spaced c z x 10000000000000 3000000000000 ∧
       max (reference P K z) 0+1/60 < Density.profile c.p x z ∧
       testAt c z x (max (reference P K z) 0) < 0 := by
   have hw := zero_lt_one.trans hz
   have he := h.1.1.2.2.1.2.2
   obtain ⟨x,hx,hh⟩ := h.2.2.2.2
-  refine ⟨x,hx,?_,?_⟩
+  have hs := h.1.1.2.2.1.1
+  have ht := remote_quadratic (hs.1.trans hc) hk hs.2 h.2.1
+  have hg := h.1.2.2.1.le.trans (by norm_num : (137:ℝ)/1000 ≤ 1)
+  refine ⟨x,hx,hx.eighteen h.2.2.1 hc (hk.trans hs.2) hw ht hg,?_,?_⟩
   · rw [← he]
     rcases le_total (c.gap z) 0 with ha|ha
     · rw [max_eq_right ha]
@@ -39,13 +42,14 @@ theorem scan_alternatives (hp : 1 ≤ P) (hk : 1000000000000000000 ≤ K)
       0 < firstCoeff P (firstOddAtLeast K) z ∧ SaddleAt c z x ∧
       ((boundedEntry P K c z ∧ CompactScan c z x) ∨
        (remoteObstacle P K c z ∧ (LongWord c → remoteLong P K c z) ∧
+        spaced c z x 10000000000000 3000000000000 ∧
         max (reference P K z) 0+1/60 < Density.profile c.p x z ∧
         testAt c z x (max (reference P K z) 0) < 0)) := by
   obtain ⟨c,hs,hc,z,hz,ha,⟨ht,hb⟩|⟨hr,hl⟩⟩ := entry_alternatives hp hk hn
   · obtain ⟨x,hx⟩ := compact_scan hk hc hz ht hb
     exact ⟨c,hs,hc,z,x,hz,ha,hx.center,.inl ⟨hb,hx⟩⟩⟩
-  obtain ⟨x,hx,hh,hv⟩ := remote_scan hk hc hz hr
-  exact ⟨c,hs,hc,z,x,hz,ha,hx,.inr ⟨hr,hl,hh,hv⟩⟩
+  obtain ⟨x,hx,hb,hh,hv⟩ := remote_scan hk hc hz hr
+  exact ⟨c,hs,hc,z,x,hz,ha,hx,.inr ⟨hr,hl,hb,hh,hv⟩⟩
 
 theorem scan_needed (hp : 1 ≤ P) (hk : 1000000000000000000 ≤ K)
     (hl : P ≤ 17 ∨ Real.exp 129 ≤ (K:ℝ)) (hn : ¬AtMostTwo (valid P K)) :
