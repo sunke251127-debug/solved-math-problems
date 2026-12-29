@@ -1221,6 +1221,23 @@ $$E_j(x,y)=\sum_{i=0}^{\lfloor j/2\rfloor}\frac{x^i y^{j-2i}}{i!(j-2i)!}.$$
 
 对任意 $n$、$p\ge4$、$k\ge10^9$，[三列之比](Patterns/AxisFlowLooseAllRatios.lean)至多为 $C_p(174+1.9z/(P^2k^2))$。除宽度五外，常数都为 $16$。宽度五取 $10^7$。[宽度四移回一对](Patterns/AxisFlowLooseFlat.lean)时，两边的额外长度都不变。[宽度五删去一对](Patterns/AxisFlowLooseFive.lean)时，计数增加一个得分因子。当 $P\le5$ 且 $1\le K\le123$ 时，[试取得分 123](Patterns/AxisFlowLooseFiveExtreme.lean)可覆盖 $z\ge6\cdot10^{12}k$。所以 $4\le P\le54$、$1\le K\le123$ 时，[同一个窗口](Patterns/AxisFlowLooseFourAll.lean) $k<10^{160}$ 对整个非负轴都适用。
 
+<a name="initial-range"></a>
+## 所有起始宽度共用的得分窗口
+
+**证明稿，验证待核。** 记 $j$ 为不小于 $K$ 的第一个奇数。对下表中的任意一组参数，[得分窗口](Patterns/AxisFlowTailAllWidths.lean) $k<10^{160}$ 给出的有效集与原有效集完全相同。
+
+| 起始宽度 | 截断 |
+| --- | --- |
+| $P\ge1$ | $1\le K\le89$ |
+| $1\le P\le54$ | $1\le K\le123$ |
+| $P\ge55$ | $K\ge1$ 且 $(j+1)P\le\max(11556,90(P+35))$ |
+
+实际宽度为二、三时，[行列式估计](Patterns/AxisFlowTailWeakGap.lean)给出 $k^2G\ge-4(k+1)z$。实际宽度为一时，如果一次项条件失败，得分 $j$ 就能给出反例。在一次项允许的范围内，[剩下的比较](Patterns/AxisFlowTailInitial.lean)由有界权重估计或截断为一的结论给出。
+
+[三次式判据](Patterns/AxisFlowTailCap.lean)给出更小的窗口 $k<10^{18}$，适用条件为 $1\le K\le11990$、$P<j$ 且 $(j+2)^3P^2\le4748760(j-P)$。其中包括 $1\le P\le16$、$1\le K\le123$ 且 $P<j$ 的情形。
+
+对表中三组参数，在一次项允许范围的任意有界部分，[一张有限中心表连同参照值](Patterns/AxisFlowTailAllMinima.lean)可确定下确界。若 $P<j$，则整个允许范围共用一张表，有效集只有有限多段，端点都是代数数。仅凭得分窗口还不能断定至多两段。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

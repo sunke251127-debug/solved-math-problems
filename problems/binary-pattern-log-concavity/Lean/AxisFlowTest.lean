@@ -930,3 +930,21 @@ example (hp : 1 ≤ P) (hw : P ≤ c.p)
 example (hk : 1 ≤ K) (hu : K ≤ 123) :
     valid 4 K = LongPattern.window 4 K (10^160-1) :=
   four_window le_rfl (by decide) hk hu (by norm_num)
+
+example (hp : 1 ≤ P) (hk : 1 ≤ K) (hu : K ≤ 89) :
+    valid P K = LongPattern.window P K (10^160-1) :=
+  low_window hp hk hu
+
+example (hp : 1 ≤ P) (hw : P ≤ 16) (hk : 1 ≤ K) (hu : K ≤ 123)
+    (hj : P < firstOddAtLeast K) :
+    valid P K = LongPattern.window P K 999999999999999999 :=
+  sixteen_window hp hw hk hu hj (by norm_num)
+
+example (hp : 1 ≤ P) (hw : P ≤ 54) (hk : 1 ≤ K) (hu : K ≤ 123)
+    (hj : P < firstOddAtLeast K) :
+    ∃ N, ∀ z, z ∈ valid P K ↔ LongPattern.WindowTest P K (10^160-1) N z :=
+  initialRange.global_list (.inl ⟨hp,hw,hu⟩) hk hj
+
+example (hp : 1 ≤ P) (hk : 1 ≤ K) (hu : K ≤ 89) (hj : P < firstOddAtLeast K) :
+    ∃ J N, ∀ z ∈ cap P K, LongPattern.FullList P K J N z :=
+  (initialRange.low hp hu).full_cap hk hj

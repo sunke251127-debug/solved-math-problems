@@ -1221,6 +1221,23 @@ For $4\le p\le54$ and $k\ge10^{160}$, the [comparison with the reference](Patter
 
 For arbitrary $n$, $p\ge4$ and $k\ge10^9$ the [row ratio](Patterns/AxisFlowLooseAllRatios.lean) is bounded by $C_p(174+1.9z/(P^2k^2))$. The constant is $16$ except at width five, where it is $10^7$. [Returning a pair at width four](Patterns/AxisFlowLooseFlat.lean) preserves both excess lengths. [Deleting a pair at width five](Patterns/AxisFlowLooseFive.lean) gains one power of the score. For $P\le5$ and $1\le K\le123$, [testing score 123](Patterns/AxisFlowLooseFiveExtreme.lean) covers $z\ge6\cdot10^{12}k$. Thus for $4\le P\le54$ and $1\le K\le123$ a [single window](Patterns/AxisFlowLooseFourAll.lean) $k<10^{160}$ works on the whole nonnegative axis.
 
+<a name="initial-range"></a>
+## A common window for every starting width
+
+**Draft, pending verification.** Write $j$ for the first odd score at least $K$. The [score window](Patterns/AxisFlowTailAllWidths.lean) $k<10^{160}$ gives exactly the original validity set in each of the following ranges.
+
+| Starting width | Cutoff |
+| --- | --- |
+| $P\ge1$ | $1\le K\le89$ |
+| $1\le P\le54$ | $1\le K\le123$ |
+| $P\ge55$ | $K\ge1$ and $(j+1)P\le\max(11556,90(P+35))$ |
+
+At actual widths two and three the [determinant estimate](Patterns/AxisFlowTailWeakGap.lean) gives $k^2G\ge-4(k+1)z$. At width one a violation of the first-order condition already has a witness at score $j$. On the allowed part of the axis, [the missing comparison](Patterns/AxisFlowTailInitial.lean) follows from the compact estimate or the cutoff-one bound.
+
+The [cubic test](Patterns/AxisFlowTailCap.lean) gives a smaller window $k<10^{18}$ when $1\le K\le11990$, $P<j$ and $(j+2)^3P^2\le4748760(j-P)$. In particular it covers $1\le P\le16$, $1\le K\le123$ and $P<j$.
+
+In the three ranges of the table, one [finite list of centers plus the reference](Patterns/AxisFlowTailAllMinima.lean) determines the infimum on each bounded part of the first-order cap. When $P<j$ one list suffices on the whole cap and the validity set has finitely many pieces with algebraic endpoints. The score window alone leaves the number of components open.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts
