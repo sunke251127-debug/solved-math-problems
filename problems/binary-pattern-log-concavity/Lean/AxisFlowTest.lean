@@ -1750,3 +1750,10 @@ example (hl : 2 ≤ K) (hu : K ≤ 3) (hp : 2 ≤ c.p) (hz : 3/2 ≤ z)
 
 example (hp : c.p=3) (hk : 4 ≤ c.k) (hz : 1 ≤ z) (hi : 0 < c.row z c.k) :
     Third.target z < c.gap z := Third.three hp hk hz hi
+
+example (hp : 2 ≤ c.p) (hk : 4 ≤ c.k) (hz : 1 < z) (hi : 0 < c.row z c.k) :
+    Third.target z < c.gap z := Third.outer hp hk hz hi
+
+example (hl : 2 ≤ K) (hu : K ≤ 3) (hz : z ∈ cap 1 K)
+    (hc : c.fits 1 K) (hi : 0 < c.row z c.k) (hs : c.gap z ≤ reference 1 K z) :
+    c.p=1 ∧ 4 ≤ c.k ∧ 1 < z := Third.only_one hl hu hz hc hi hs

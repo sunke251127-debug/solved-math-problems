@@ -1947,6 +1947,8 @@ $$
 
 [Two elementary comparisons](Patterns/AxisFlowTipTarget.lean) give $T(z)\le7/9-z/3$ for $z\ge1$ and $T(z)\le(2-z)/3$ for $z\ge3/2$. The latter lets us use the entire second ray at any width $p\ge2$. The former suffices for $k\ge4$ at [widths two and three](Patterns/AxisFlowTipWords.lean) and for $p\ge6$ by the [six-slot estimate](Patterns/AxisFlowPivotSixLift.lean).
 
+For $p=4,5$, a nonzero boundary forces the degree to equal $k$. The [Newton comparison](Patterns/AxisFlowTipBudget.lean) can then use one less unit in the diagonal parameter. This gives the [even-row bound](Patterns/AxisFlowTipEvens.lean), including equality in the scalar estimate at $p=5$, $k=4$. For $z>1$ the [strict comparison with the line](Patterns/AxisFlowTipPrice.lean) supplies the remaining strictness. Combining all widths shows that any center meeting or beating the reference inside the necessary cap must have $p=1$, $k\ge4$ and $z>1$. See [the reduction](Patterns/AxisFlowTipOuter.lean).
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

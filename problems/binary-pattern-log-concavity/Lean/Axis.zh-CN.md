@@ -1947,6 +1947,8 @@ $$
 
 [两个初等比较](Patterns/AxisFlowTipTarget.lean)分别给出 $T(z)\le7/9-z/3$（$z\ge1$）和 $T(z)\le(2-z)/3$（$z\ge3/2$）。用后者可在任意宽度 $p\ge2$ 下直接应用第二组参数的全轴定理。用前者可在 $k\ge4$ 时处理[宽度二和三](Patterns/AxisFlowTipWords.lean)，再借助[宽度至少六的估计](Patterns/AxisFlowPivotSixLift.lean)处理 $p\ge6$。
 
+当 $p=4,5$ 且边界项非零时，次数必为 $k$，因此 [Newton 比较](Patterns/AxisFlowTipBudget.lean)中的对角参数可减一。这就给出了[偶数行情形的界](Patterns/AxisFlowTipEvens.lean)，其中 $p=5$、$k=4$ 的系数估计恰好取等。当 $z>1$ 时，[参照函数严格低于直线](Patterns/AxisFlowTipPrice.lean)，补足了最后所需的严格性。合并各宽度后，在必要区间内，任何低于或等于参照值的中心都必须满足 $p=1$、$k\ge4$ 和 $z>1$。见[归约定理](Patterns/AxisFlowTipOuter.lean)。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较
