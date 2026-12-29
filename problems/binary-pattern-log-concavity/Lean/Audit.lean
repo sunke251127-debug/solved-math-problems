@@ -11271,3 +11271,17 @@ import Patterns
 #print axioms Patterns.Weighted.AxisFlow.same_weight
 #print axioms Patterns.Weighted.AxisFlow.same_pay
 #print axioms Patterns.Weighted.AxisFlow.five_same_pay
+#print axioms Patterns.Weighted.AxisFlow.PairFrame.five_zero
+#print axioms Patterns.Weighted.AxisFlow.five_lead
+#print axioms Patterns.Weighted.AxisFlow.PairFrame.five_ahead
+#print axioms Patterns.Weighted.AxisFlow.PairFrame.five_pay_forward
+#print axioms Patterns.Weighted.AxisFlow.five_mean_bound
+#print axioms Patterns.Weighted.AxisFlow.five_mean_range
+#print axioms Patterns.Weighted.AxisFlow.FiveForward.off
+#print axioms Patterns.Weighted.AxisFlow.FiveForward.cut
+#print axioms Patterns.Weighted.AxisFlow.ScoreSlice.Balanced.left
+#print axioms Patterns.Weighted.AxisFlow.ScoreSlice.Balanced.right
+#print axioms Patterns.Weighted.AxisFlow.FiveForward.center
+#print axioms Patterns.Weighted.AxisFlow.FiveForward.test
+#print axioms Patterns.Weighted.AxisFlow.FiveForward.gap
+#print axioms Patterns.Weighted.AxisFlow.FiveForward.ray

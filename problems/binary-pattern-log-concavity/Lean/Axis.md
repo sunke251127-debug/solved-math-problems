@@ -1874,6 +1874,25 @@ $$
 
 Put $b_h=(k+1)\max(0,7/(L+16)-2/(k+1))/h$ for $h>0$ and $b_0=0$, with one common $L$ for each hit total. For $p=5$, $k\ge4$ and positive central products, [the reverse estimate](Patterns/AxisFlowPivotTurnApply.lean) still holds after including this signed term whenever the forward product does not exceed the larger of the reverse and central products. For [equal hit counts](Patterns/AxisFlowPivotSamePay.lean) the two mixed products are averaged before subtracting the correction, including when the slot counts differ by one.
 
+### A sufficient inequality with no weight variable
+
+Let $d=i-j$, $q$ be the number of unused slots, and $t$ the residual length at the larger hit index. For $k\ge4$, $k\le s\le k+1$, $q\ge1$, $k-1\le q+2i\le k+1$, $i>j$, $t\ge0$, take $t+3d/2\le L\le t+3d/2+1$. With $R$ the [previous-hit box ratio](Patterns/AxisFlowTransportPrevious.lean) at $(5,s,q,t)$, put
+
+$$
+Y=\frac q{q+d}\frac{3s+6}{3s+5}
+\frac{(t+3d)(t+3d+1)}{(t+1)(t+2)},\qquad
+A=\frac{(s+1)(k+2)(q+i+1)R}{3s(k+2-j)(k+1)(q+1)(q+2)}.
+$$
+
+The [remaining test](Patterns/AxisFlowPivotForwardTest.lean) asks for the following inequality when $Y\ge1$,
+
+$$
+\left(1+\frac{49}{4(L+72)}\right)\frac{(Y-1)^2}Y\le
+d^2\left(A+\frac{\max(0,7/(L+16)-2/(k+1))}{i+j}\right).
+$$
+
+[The implication](Patterns/AxisFlowPivotMeanRay.lean) from this test to $E(2,1)=[0,\infty)$ is conditional. The upper bound $Y$ for the forward product uses the [last length step](Patterns/AxisFlowPivotPaceAhead.lean). The [mean length](Patterns/AxisFlowPivotMeanPosition.lean) is shared by all four boundary choices.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

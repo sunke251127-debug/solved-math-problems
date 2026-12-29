@@ -11262,3 +11262,17 @@ standard Patterns.Weighted.AxisFlow.five_same_mix
 standard Patterns.Weighted.AxisFlow.same_weight
 standard Patterns.Weighted.AxisFlow.same_pay
 standard Patterns.Weighted.AxisFlow.five_same_pay
+standard Patterns.Weighted.AxisFlow.PairFrame.five_zero
+standard Patterns.Weighted.AxisFlow.five_lead
+standard Patterns.Weighted.AxisFlow.PairFrame.five_ahead
+standard Patterns.Weighted.AxisFlow.PairFrame.five_pay_forward
+standard Patterns.Weighted.AxisFlow.five_mean_bound
+standard Patterns.Weighted.AxisFlow.five_mean_range
+standard Patterns.Weighted.AxisFlow.FiveForward.off
+standard Patterns.Weighted.AxisFlow.FiveForward.cut
+standard Patterns.Weighted.AxisFlow.ScoreSlice.Balanced.left
+standard Patterns.Weighted.AxisFlow.ScoreSlice.Balanced.right
+standard Patterns.Weighted.AxisFlow.FiveForward.center
+standard Patterns.Weighted.AxisFlow.FiveForward.test
+standard Patterns.Weighted.AxisFlow.FiveForward.gap
+standard Patterns.Weighted.AxisFlow.FiveForward.ray

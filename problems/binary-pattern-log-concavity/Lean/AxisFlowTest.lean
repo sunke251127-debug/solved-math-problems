@@ -1697,3 +1697,9 @@ example {k s r w i n a : ℕ} {L : ℝ}
       (t:ℝ)+v ≤ 2*L) :
     (raisedRaw 5 s n r i a).Balanced k i i L (raisedRaw 5 s n w i a) :=
   five_same_pay hk hs hr hw₀ hw hw' hb he hm
+
+example (H : FiveForward) (hp : c.p=5) (hk : 4 ≤ c.k) (hz : 0 ≤ z)
+    (hi : 0 < c.row z c.k) : (2-z)/3 < c.gap z :=
+  H.gap hp hk hz hi
+
+example (H : FiveForward) : valid 2 1 = Set.Ici 0 := H.ray

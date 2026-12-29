@@ -1874,6 +1874,25 @@ $$
 
 当 $h>0$ 时取 $b_h=(k+1)\max(0,7/(L+16)-2/(k+1))/h$，另取 $b_0=0$。同一命中总数使用相同的 $L$。当 $p=5$、$k\ge4$ 且中心乘积为正时，只要正向乘积不超过反向和中心乘积中的较大者，加入带符号的修正项后[反向估计](Patterns/AxisFlowPivotTurnApply.lean)仍然成立。对[相同命中次数](Patterns/AxisFlowPivotSamePay.lean)，先把两个混合乘积平均，再扣除修正项。这也覆盖槽数相差一的情形。
 
+### 不含权重变量的充分条件
+
+令 $d=i-j$，$q$ 为未用槽数，$t$ 为较大命中次数处的剩余长度。取 $k\ge4$、$k\le s\le k+1$、$q\ge1$、$k-1\le q+2i\le k+1$、$i>j$、$t\ge0$，令 $t+3d/2\le L\le t+3d/2+1$。记 $R$ 为 $(5,s,q,t)$ 处的[前一命中项的系数比](Patterns/AxisFlowTransportPrevious.lean)，并记
+
+$$
+Y=\frac q{q+d}\frac{3s+6}{3s+5}
+\frac{(t+3d)(t+3d+1)}{(t+1)(t+2)},\qquad
+A=\frac{(s+1)(k+2)(q+i+1)R}{3s(k+2-j)(k+1)(q+1)(q+2)}.
+$$
+
+[剩余判据](Patterns/AxisFlowPivotForwardTest.lean)要求在 $Y\ge1$ 时满足
+
+$$
+\left(1+\frac{49}{4(L+72)}\right)\frac{(Y-1)^2}Y\le
+d^2\left(A+\frac{\max(0,7/(L+16)-2/(k+1))}{i+j}\right).
+$$
+
+目前已证该条件[推出](Patterns/AxisFlowPivotMeanRay.lean) $E(2,1)=[0,\infty)$，条件本身仍待证。正向乘积的上界 $Y$ 用到了[最后一个长度步](Patterns/AxisFlowPivotPaceAhead.lean)。四种边界选取共用同一[剩余长度均值上界](Patterns/AxisFlowPivotMeanPosition.lean)。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较
