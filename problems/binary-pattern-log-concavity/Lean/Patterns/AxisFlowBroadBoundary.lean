@@ -18,7 +18,7 @@ variable {m p k n j r i s : ℕ} {c : Center} {x y z a b d e t u v w q g l R H M
 open scoped Real
 
 theorem BroadWindow.turn_bound (h : BroadWindow c z x b m) (ht : 0 ≤ t) :
-    |speed c.p z x*t| ≤ 2*((m:ℝ)*t) := by
+    |AxisPressure.speed c.p z x*t| ≤ 2*((m:ℝ)*t) := by
   have hs := zero_le_one.trans h.data.speed_lower
   rw [abs_of_nonneg (mul_nonneg hs ht)]
   linarith only [mul_le_mul_of_nonneg_right h.speed_upper ht]
@@ -33,7 +33,7 @@ theorem BroadWindow.mix (h : BroadWindow c z x b m) (ht : 0 ≤ t)
   have hw := wave_decay hh (arc_norm hx.le t)
   have ha := (hq.cut hp hx hh hz).1.trans hw.2
   have hu : ‖phaseFree x t‖ ≤ 1 := by rw [phase_free_norm hx hh]; exact hw.2
-  have hy : |-speed c.p z x*t| ≤ 2*((m:ℝ)*t) := by rw [neg_mul,abs_neg]; exact h.turn_bound ht
+  have hy : |-AxisPressure.speed c.p z x*t| ≤ 2*((m:ℝ)*t) := by rw [neg_mul,abs_neg]; exact h.turn_bound ht
   have hd := broad_ends (by positivity) hl (frame_extra c).1 (broad_free_near hx hh h.free ht)
     hu (h.distance ht hl hq).2 ha hy
   constructor

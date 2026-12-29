@@ -39,7 +39,7 @@ theorem BroadWindow.kernel (h : BroadWindow c z x b m) (hu : 0 ≤ u)
     let t := u/waveSD c z x
     let d := (m:ℝ)*t
     let H := Density.profile c.p x z
-    let X := broadKernel (slotsAt c) (b+1/10^12) (speed c.p z x*t) A-↑(H*u^2-(b+1/10^12):ℝ)
+    let X := broadKernel (slotsAt c) (b+1/10^12) (AxisPressure.speed c.p z x*t) A-↑(H*u^2-(b+1/10^12):ℝ)
     ‖X‖ ≤ (H+1)*(1+3*u^2)*d ∧ |X.re| ≤ (H+1)*(3+14*u^2)*d^2 := by
   have ht := div_nonneg hu (h.data.center.pulse_sd h.data.weight).le
   have hd := mul_nonneg (Nat.cast_nonneg m) ht
@@ -52,7 +52,7 @@ theorem BroadWindow.kernel (h : BroadWindow c z x b m) (hu : 0 ≤ u)
 
 theorem broad_factor (c : Center) (z x b t : ℝ) (A B : ℂ) :
     pulseBranch c z x b t A B =
-      broadEnvelope c z x t A B*broadKernel (slotsAt c) b (speed c.p z x*t) A := by
+      broadEnvelope c z x t A B*broadKernel (slotsAt c) b (AxisPressure.speed c.p z x*t) A := by
   rw [pulseBranch,tiny_amp_eq,broadEnvelope,broadKernel,frameClock,neg_mul]
   ring
 

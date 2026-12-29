@@ -56,7 +56,7 @@ theorem CompactScan.band (h : CompactScan c z x) :
   have ht := h.center.geom_le h.data.weight h.short
   refine ⟨164,h,by decide,le_rfl,?_,?_,?_⟩ <;> push_cast
   · linarith only [ht]
-  · linarith only [hl,hb,hs]
+  · linarith! only [hl,hb,hs]
   rw [phaseVar]
   linarith only [hl,sq_nonneg (Density.geom x)]
 
