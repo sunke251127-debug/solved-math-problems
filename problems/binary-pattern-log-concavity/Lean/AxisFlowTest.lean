@@ -713,3 +713,8 @@ example {x u : ℝ} {A B : ℂ} (h : CompactScan c z x) (hx : x ≤ 1/1000000000
     (ha : ‖A-1‖ ≤ 2*(u^2/(slotsAt c:ℝ))/3) (hd : pulseGain c.p x z/2 ≤ ‖A-B‖) :
     ‖tinyAmp c z x (u/waveSD c z x) A B-1‖ ≤ 201/100*(u/waveSD c z x)+1/10000 :=
   (h.tiny_envelope hx hu hl hh ha hd).2
+
+example {x : ℝ} (h : CompactScan c z x) : 1/1000000000 < x :=
+  h.radius_floor
+
+example : (∫ u in (0:ℝ)..8, tinyError u) ≤ 1957/2000 := tiny_error_integral

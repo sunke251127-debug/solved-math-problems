@@ -279,6 +279,8 @@ Lean 稿用 [`Patterns.Weighted.FixedRate.limit`](Lean/Patterns/FixedRateScore.l
 
 **[小半径时的三阶余项](Lean/Axis.zh-CN.md#tiny-expansion)。** 紧区间候选满足 $x\le10^{-9}$ 时，令 $v=(1+q)t^2V$。在 $0\le t\le1$ 上，[中心化方程](Lean/Patterns/AxisFlowTinyAverage.lean)的余项至多为 $tv/2$，没有随宽度增长的因子。在 $0\le u\le8$ 上，[主根的幂](Lean/Patterns/AxisFlowTinyWindow.lean)与 $e^{-u^2/2}$ 的误差至多为 $(u/68+1/1000)u^2e^{-u^2/3}$。分离最后的相位后，[振幅](Lean/Patterns/AxisFlowTinyEnvelope.lean)与 $1$ 的距离至多为 $2.01t+10^{-4}$。验证待核。
 
+**[紧区间候选的半径下界](Lean/Axis.zh-CN.md#tiny-exclusion)。** 对 $x\le10^{-9}$，实部积分在 $[0,16]$ 上的下界 $H/10$ 与反例所需的严格上界 $H/50000$ 矛盾。因此 [CompactScan.radius_floor](Lean/Patterns/AxisFlowTinyExclude.lean) 将紧区间分支缩至 $10^{-9}<x\le163/164$。验证待核。
+
 **[固定双格数的逐项比较](Lean/Axis.zh-CN.md#pieces)。** 对任意 $p\ge1$，$s+1$ 个自由部件和 $q$ 个有界部件的相邻余量计数比介于 $1+s/(t+1)$ 和 $1+(s+q)/(t+1)$。当 $q\le s+2$ 且满足链接中的两组条件之一，按双格数分组后的相邻项乘积至多是对应中心项乘积的 $64$ 倍。尚须合并需要移动双格的项。
 
 **[从右邻移走一个双格](Lean/Axis.zh-CN.md#to-left)。** 对 $p\ge55$ 和导读所列两组余量及普通格条件，移到左边的逐项代价至多为 $25$。两边都没有普通格时，若 $p\ge32$、$15(t+p)\le4p(s+2)$、$k\le2(i+1)$，移除一个双格后补回非负权重，逐项代价至多为 $9z/(5(kp)^2)$（$k\ge1$）。

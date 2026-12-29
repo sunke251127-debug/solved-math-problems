@@ -1012,7 +1012,7 @@ $$
 |\Re W(1+10^{-12},u/\sigma)|\le H\big((8u^2+4)e^{-u^2/13}+12\sigma^2e^{-\sigma^2/10}\big).
 $$
 
-The [tail integral](Patterns/AxisFlowCircleBudget.lean) from $16$ to $\pi\sigma$ has absolute value at most $H/50000$. A negative full integral therefore requires the integral on $[0,16]$ to be less than $H/50000$. This last possibility remains to be excluded. Verification pending.
+The [tail integral](Patterns/AxisFlowCircleBudget.lean) from $16$ to $\pi\sigma$ has absolute value at most $H/50000$. A negative full integral therefore requires the integral on $[0,16]$ to be less than $H/50000$. The [radius bound](#tiny-exclusion) below rules this out. Verification pending.
 
 <a name="tiny-expansion"></a>
 ### Cubic error at small radii
@@ -1034,6 +1034,23 @@ $$
 The same argument gives $|A^{r-1}|\le e^{-u^2/4}$ through $u=16$. Verification pending.
 
 In the same interval $0\le u\le8$, remove the final clock $e^{-i\mu t}$ from the boundary amplitude and call the resulting factor $M$. Its two boundary contributions form a [convex combination](Patterns/AxisFlowTinyMix.lean). With $t=u/\sigma$, the [bounds](Patterns/AxisFlowTinyEnvelope.lean) are $|M|\le1.01$ and $|M-1|\le2.01t+10^{-4}$. Verification pending.
+
+<a name="tiny-exclusion"></a>
+### Excluding compact radii up to one billionth
+
+The [radius bound](Patterns/AxisFlowTinyExclude.lean) says that every compact candidate has $x>10^{-9}$. To see the contradiction for smaller radii, let $f(u)$ be the real integrand, with the threshold increased by $10^{-12}$. The [two pointwise bounds](Patterns/AxisFlowTinyCentral.lean) are
+
+$$
+\frac{f(u)}H\ge
+\begin{cases}
+u^2 e^{-u^2/2}-E(u), & 0\le u\le8,\\
+-1/1000, & 8\le u\le16,
+\end{cases}
+\qquad
+E(u)=\frac{22+(16u+77u^3+16u^5)e^{-u^2/3}}{1000}.
+$$
+
+On $[0,8]$ the [Gaussian second moment](Patterns/AxisFlowTinySecond.lean) is at least $11/10$ and the [error integral](Patterns/AxisFlowTinyPrimitive.lean) is at most $1957/2000$. Thus the integral on $[0,16]$ is at least $H/10$, contradicting the strict upper bound $H/50000$. Other radii and the other branches of the conjecture still need proofs. Verification pending.
 
 <a name="pieces"></a>
 

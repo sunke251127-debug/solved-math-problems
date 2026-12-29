@@ -1012,7 +1012,7 @@ $$
 |\Re W(1+10^{-12},u/\sigma)|\le H\big((8u^2+4)e^{-u^2/13}+12\sigma^2e^{-\sigma^2/10}\big).
 $$
 
-从 $16$ 到 $\pi\sigma$ 的[尾积分](Patterns/AxisFlowCircleBudget.lean)绝对值至多为 $H/50000$。因此若全积分为负，$[0,16]$ 上的积分就必须小于 $H/50000$。还需排除这种情况。验证待核。
+从 $16$ 到 $\pi\sigma$ 的[尾积分](Patterns/AxisFlowCircleBudget.lean)绝对值至多为 $H/50000$。因此若全积分为负，$[0,16]$ 上的积分就必须小于 $H/50000$。下文的[半径下界](#tiny-exclusion)排除了这种情况。验证待核。
 
 <a name="tiny-expansion"></a>
 ### 小半径时的三阶余项
@@ -1034,6 +1034,23 @@ $$
 同一论证给出 $|A^{r-1}|\le e^{-u^2/4}$，适用范围一直到 $u=16$。验证待核。
 
 仍取 $0\le u\le8$，从边界振幅中分离出最后的相位 $e^{-i\mu t}$，将剩余因子记为 $M$。两种边界条件的贡献构成[凸组合](Patterns/AxisFlowTinyMix.lean)。取 $t=u/\sigma$，[振幅估计](Patterns/AxisFlowTinyEnvelope.lean)给出 $|M|\le1.01$ 和 $|M-1|\le2.01t+10^{-4}$。验证待核。
+
+<a name="tiny-exclusion"></a>
+### 排除至多十亿分之一的紧区间半径
+
+[半径下界](Patterns/AxisFlowTinyExclude.lean)断言紧区间候选必须满足 $x>10^{-9}$。为说明更小半径上的矛盾，记 $f(u)$ 为将阈值增加 $10^{-12}$ 后的实部被积函数。[两段逐点下界](Patterns/AxisFlowTinyCentral.lean)为
+
+$$
+\frac{f(u)}H\ge
+\begin{cases}
+u^2 e^{-u^2/2}-E(u), & 0\le u\le8,\\
+-1/1000, & 8\le u\le16,
+\end{cases}
+\qquad
+E(u)=\frac{22+(16u+77u^3+16u^5)e^{-u^2/3}}{1000}.
+$$
+
+在 $[0,8]$ 上，[高斯二阶矩](Patterns/AxisFlowTinySecond.lean)至少为 $11/10$，[误差积分](Patterns/AxisFlowTinyPrimitive.lean)至多为 $1957/2000$。因此 $[0,16]$ 上的积分至少为 $H/10$，与严格上界 $H/50000$ 矛盾。其他半径及猜想的其他分支仍需证明。验证待核。
 
 <a name="pieces"></a>
 
