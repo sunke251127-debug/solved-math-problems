@@ -1771,13 +1771,13 @@ For the [forward comparison](Patterns/AxisFlowPivotExactForward.lean), compare t
 
 In the [reverse direction](Patterns/AxisFlowPivotExactReverse.lean), keep $2(m+1)\ge k+1+q$ for $m=r-i$ and $q=r-2i$. As $p\ge18$ implies $L\ge5p^2/6\ge270$, the same slope works. The [combined inequality](Patterns/AxisFlowPivotWider.lean) is $G\ge(k+1)/(s+1)-z/3$ for $k\ge4$ and $z\ge0$. Including the low scores gives $G>(2-z)/3$ at every positive finite center with $p\ge18$.
 
-Consequently the [whole-ray question](Patterns/AxisFlowPivotRemaining.lean) for $(P,K)=(2,1)$ is equivalent to testing $G\ge(2-z)/3$ just for $z>4$, $5\le p\le17$ and $k\ge4$. The thirteen widths still require an argument uniform in score and word length.
+Consequently the [whole-ray question](Patterns/AxisFlowPivotRemaining.lean) for $(P,K)=(2,1)$ is equivalent to testing $G\ge(2-z)/3$ just for $z>4$, $5\le p\le17$ and $k\ge4$. The [geometric estimate](#window-slope) below narrows these thirteen widths to two.
 
 One part of this reduction also holds at smaller widths. In the reverse comparison, set $d=i-j$, $u=w-2j$ and $a=\max(0,u-1-q-2\lfloor(3d+1)/4\rfloor)$. When $a>0$ the [binomial denominator](Patterns/AxisFlowPivotDelay.lean) has at least $a$ spare positions. Use one factor $1+a/(k+1)$ there and bound the other by a square. This [reverse comparison](Patterns/AxisFlowPivotDelayBudget.lean) at slope $1/3$ only needs $L\ge30$, hence works whenever $p\ge6$ and $2i\le r$. The forward and zero-entry comparisons are separate.
 
 When $2i=r+1$, there is no positive middle term. Iterating the prefix inequality five times reduces this boundary to [$18x(px+1)\le p((1+x)^5-1)$](Patterns/AxisFlowPivotFifth.lean) for $x\ge0$. It holds for $p\ge5$. Together the two arguments [cover all reverse comparisons](Patterns/AxisFlowPivotFifthEdge.lean) for $p\ge6$.
 
-Only the two lengths immediately before the middle term becomes positive can yield a forward boundary term. For $p\ge6$ the [binomial factors](Patterns/AxisFlowPivotIncrement.lean) grow at least as fast as $(p-2)^2$. Expanding at $p=6$ therefore gives [both boundary comparisons](Patterns/AxisFlowPivotEarly.lean) throughout this range at slope $1/3$. The forward comparison with positive middle term still requires a bound.
+Only the two lengths immediately before the middle term becomes positive can yield a forward boundary term. For $p\ge6$ the [binomial factors](Patterns/AxisFlowPivotIncrement.lean) grow at least as fast as $(p-2)^2$. Expanding at $p=6$ therefore gives [both boundary comparisons](Patterns/AxisFlowPivotEarly.lean) throughout this range at slope $1/3$. This leaves the forward comparison with positive middle term for the next step.
 
 <a name="window-slope"></a>
 ## A uniform bound for the geometric sum
@@ -1788,7 +1788,7 @@ $$
  p(p-1)(p-2)(1-x)x^m\le (2-4/p)\sum_{i=0}^m(i+1)x^i.
 $$
 
-Divide the sum by $x^m$ for $x>0$ and take its [tangent](Patterns/AxisFlowPivotTangent.lean) at $a=m/(m+2)$. The [slope](Patterns/AxisFlowPivotSlope.lean) follows by telescoping. The [value at contact](Patterns/AxisFlowPivotContact.lean) follows by keeping six terms of $(1+2/m)^m$. The homogeneous proof also covers $x=0$. The comparison of positive middle terms still needs a separate coefficient bound.
+Divide the sum by $x^m$ for $x>0$ and take its [tangent](Patterns/AxisFlowPivotTangent.lean) at $a=m/(m+2)$. The [slope](Patterns/AxisFlowPivotSlope.lean) follows by telescoping. The [value at contact](Patterns/AxisFlowPivotContact.lean) follows by keeping six terms of $(1+2/m)^m$. The homogeneous proof also covers $x=0$. We next convert this estimate to a bound on the coefficient ratios.
 
 At free capacity $s\ge4$ put $R(q,t)=B_{s,q}(t+2)/B_{s+1,q+1}(t)$. If $p\ge5$ and $q+2d\le s$, the [normalized ratio](Patterns/AxisFlowPivotIterate.lean) $(t+1)(t+2)R(q,t)$ does not decrease when $(q,t)$ is replaced by $(q+2d,t+(p-2)d)$. For $p\ge7$ each of the two [level factors](Patterns/AxisFlowPivotGain.lean) gains at least $4/p$ times its window share. Together these pay for the [change in price](Patterns/AxisFlowPivotPrice.lean). The [forward estimate](Patterns/AxisFlowPivotDistortion.lean) now uses the full two length factors.
 
@@ -1807,6 +1807,14 @@ $$
 $$
 
 Here $L$ is the ratio defined in the [moment estimate](#wide-moments). The [four binomial weights](Patterns/AxisFlowPivotSevenWeights.lean) divided by $(p-2)^2$ are bounded below by $1/2,7/5,7/5,21/25$. The final [polynomial comparison](Patterns/AxisFlowPivotSevenSquare.lean) subtracts five nonnegative multiples of squares after shifting $s+q$ by five.
+
+Combining the estimates proves a [strict comparison](Patterns/AxisFlowPivotTwoWidths.lean) for every positive finite center with $p\ge7$ and $z\ge0$. In fact, for $k\ge4$ the [gap bound](Patterns/AxisFlowPivotSevenPay.lean) is $G\ge(k+1)/(s+1)-z/3$ with $s\le k+1$. Smaller scores follow from the low-score argument. For $(P,K)=(2,1)$ validity on the full half-line is therefore equivalent to
+
+$$
+G\ge(2-z)/3\qquad(z>4,\ p\in\{5,6\},\ k\ge4)
+$$
+
+at every positive center. The two remaining widths still allow arbitrary scores and word lengths.
 
 <a name="pieces"></a>
 

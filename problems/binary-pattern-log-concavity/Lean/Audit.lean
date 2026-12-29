@@ -11123,3 +11123,11 @@ import Patterns
 #print axioms Patterns.Weighted.AxisFlow.SevenMoment.slots
 #print axioms Patterns.Weighted.AxisFlow.SevenMoment.length
 #print axioms Patterns.Weighted.AxisFlow.SevenMoment.rate
+#print axioms Patterns.Weighted.AxisFlow.scaled_move_cost
+#print axioms Patterns.Weighted.AxisFlow.PairFrame.raised_move_pay
+#print axioms Patterns.Weighted.AxisFlow.PairFrame.seven_forward
+#print axioms Patterns.Weighted.AxisFlow.lift_seven
+#print axioms Patterns.Weighted.AxisFlow.seven_gap
+#print axioms Patterns.Weighted.AxisFlow.second_seven
+#print axioms Patterns.Weighted.AxisFlow.second_two_widths
+#print axioms Patterns.Weighted.AxisFlow.second_pair_ray_iff

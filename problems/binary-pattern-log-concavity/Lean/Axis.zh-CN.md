@@ -1771,13 +1771,13 @@ $$
 
 在[反向比较](Patterns/AxisFlowPivotExactReverse.lean)中，令 $m=r-i$、$q=r-2i$，保留 $2(m+1)\ge k+1+q$。因 $p\ge18$ 时 $L\ge5p^2/6\ge270$，可用同一斜率。对 $k\ge4$ 和 $z\ge0$，[合并后的不等式](Patterns/AxisFlowPivotWider.lean)为 $G\ge(k+1)/(s+1)-z/3$。再加上低分数情形，对所有 $p\ge18$ 的正有限中心都有 $G>(2-z)/3$。
 
-因此对 $(P,K)=(2,1)$，[整条非负射线都有效](Patterns/AxisFlowPivotRemaining.lean)这一命题等价于只在 $z>4$、$5\le p\le17$、$k\ge4$ 时验证 $G\ge(2-z)/3$。这十三个宽度还需要对分数和词长都适用的论证。
+因此对 $(P,K)=(2,1)$，[整条非负射线都有效](Patterns/AxisFlowPivotRemaining.lean)这一命题等价于只在 $z>4$、$5\le p\le17$、$k\ge4$ 时验证 $G\ge(2-z)/3$。下文的[几何和估计](#window-slope)把这十三个宽度进一步缩到两个。
 
 其中一部分可以推广到更小的宽度。在反向比较中设 $d=i-j$、$u=w-2j$、$a=\max(0,u-1-q-2\lfloor(3d+1)/4\rfloor)$。当 $a>0$ 时，[二项式系数的分母](Patterns/AxisFlowPivotDelay.lean)至少多出 $a$ 个位置，可以吸收一个因子 $1+a/(k+1)$，另一个因子用平方估计。这样斜率 $1/3$ 的[反向比较](Patterns/AxisFlowPivotDelayBudget.lean)只要求 $L\ge30$，故在 $p\ge6$ 且 $2i\le r$ 时成立。正向比较和零项边界需另证。
 
 当 $2i=r+1$ 时，中间项为零。迭代五次前缀不等式，边界只需对 $x\ge0$ 证明 [$18x(px+1)\le p((1+x)^5-1)$](Patterns/AxisFlowPivotFifth.lean)，这在 $p\ge5$ 时成立。合并两种情形，$p\ge6$ 的[反向比较](Patterns/AxisFlowPivotFifthEdge.lean)全部成立。
 
-在中间项首次为正之前，只有紧挨着的两个长度可能贡献正向边界项。当 $p\ge6$ 时，相应的[二项式系数](Patterns/AxisFlowPivotIncrement.lean)至少按 $(p-2)^2$ 的速度增长。因此在 $p=6$ 展开即可得到这段范围内斜率为 $1/3$ 的[两条边界比较](Patterns/AxisFlowPivotEarly.lean)。中间项为正的正向比较还需另证。
+在中间项首次为正之前，只有紧挨着的两个长度可能贡献正向边界项。当 $p\ge6$ 时，相应的[二项式系数](Patterns/AxisFlowPivotIncrement.lean)至少按 $(p-2)^2$ 的速度增长。因此在 $p=6$ 展开即可得到这段范围内斜率为 $1/3$ 的[两条边界比较](Patterns/AxisFlowPivotEarly.lean)。下一步处理中间项为正的正向比较。
 
 <a name="window-slope"></a>
 ## 几何和的统一估计
@@ -1788,7 +1788,7 @@ $$
  p(p-1)(p-2)(1-x)x^m\le (2-4/p)\sum_{i=0}^m(i+1)x^i.
 $$
 
-把右侧的和除以 $x^m$，在 $x>0$ 时取 $a=m/(m+2)$ 处的[切线](Patterns/AxisFlowPivotTangent.lean)。逐项相消可得[斜率](Patterns/AxisFlowPivotSlope.lean)，保留 $(1+2/m)^m$ 的前六项可得[切点处的函数值下界](Patterns/AxisFlowPivotContact.lean)。齐次形式的证明还覆盖 $x=0$。中间项为正时的比较还需要另一个系数估计。
+把右侧的和除以 $x^m$，在 $x>0$ 时取 $a=m/(m+2)$ 处的[切线](Patterns/AxisFlowPivotTangent.lean)。逐项相消可得[斜率](Patterns/AxisFlowPivotSlope.lean)，保留 $(1+2/m)^m$ 的前六项可得[切点处的函数值下界](Patterns/AxisFlowPivotContact.lean)。齐次形式的证明还覆盖 $x=0$。下面用这个估计控制系数比值。
 
 在自由格数 $s\ge4$ 时记 $R(q,t)=B_{s,q}(t+2)/B_{s+1,q+1}(t)$。若 $p\ge5$ 且 $q+2d\le s$，则[归一化比值](Patterns/AxisFlowPivotIterate.lean) $(t+1)(t+2)R(q,t)$ 在把 $(q,t)$ 换成 $(q+2d,t+(p-2)d)$ 时不减。对 $p\ge7$，两个[层因子](Patterns/AxisFlowPivotGain.lean)各自的增量至少是相应窗口占比的 $4/p$ 倍，合起来足以抵消[代价的变化](Patterns/AxisFlowPivotPrice.lean)。所得[正向估计](Patterns/AxisFlowPivotDistortion.lean)保留了两个长度因子。
 
@@ -1807,6 +1807,14 @@ $$
 $$
 
 这里 $L$ 是[矩估计](#wide-moments)中定义的比值。[四个二项式权重](Patterns/AxisFlowPivotSevenWeights.lean)除以 $(p-2)^2$ 后，分别至少为 $1/2,7/5,7/5,21/25$。最后的[多项式比较](Patterns/AxisFlowPivotSevenSquare.lean)把 $s+q$ 平移五个单位，再减去五个带非负因子的平方项。
+
+合并这些估计，得到对 $p\ge7$、$z\ge0$ 的所有正有限中心成立的[严格比较](Patterns/AxisFlowPivotTwoWidths.lean)。具体来说，当 $k\ge4$ 时，[间隙下界](Patterns/AxisFlowPivotSevenPay.lean)为 $G\ge(k+1)/(s+1)-z/3$，其中 $s\le k+1$。更小的得分由低得分结论覆盖。因此对 $(P,K)=(2,1)$，整条非负半轴都有效等价于每个正中心满足
+
+$$
+G\ge(2-z)/3\qquad(z>4,\ p\in\{5,6\},\ k\ge4)
+$$
+
+这两个宽度的得分和串长仍无上界。
 
 <a name="pieces"></a>
 

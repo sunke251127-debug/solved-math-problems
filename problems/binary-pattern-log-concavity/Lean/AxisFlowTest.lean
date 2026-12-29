@@ -1611,3 +1611,13 @@ example (p s q t : ℕ) (hp : 7 ≤ p) (hs : 4 ≤ s) (hq : 1 ≤ q) (hr : q+1 �
     (s:ℝ)*(q+1)*((p:ℝ)-2)^2*(2*(t:ℝ)+p+1)^2 ≤
       1/3*prevRate p s q t*((t:ℝ)+1)*(t+2)*(t+p-1)*(t+p) :=
   SevenMoment.rate hp hs hq hr t
+
+example (hp : 7 ≤ c.p) (hz : 0 ≤ z) (hi : 0 < c.row z c.k) :
+    (2-z)/3 < c.gap z := by
+  rw [← second_reference hz]
+  exact second_seven hp hz hi
+
+example : valid 2 1 = Set.Ici 0 ↔
+    ∀ z : ℝ, 4 < z → ∀ c : Center, (c.p=5 ∨ c.p=6) → 4 ≤ c.k →
+      0 < c.row z c.k → (2-z)/3 ≤ c.gap z :=
+  second_pair_ray_iff
