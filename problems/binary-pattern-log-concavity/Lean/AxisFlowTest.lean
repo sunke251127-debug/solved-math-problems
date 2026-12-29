@@ -807,3 +807,12 @@ example {Z : ℝ} {m : Model Z} {p n r s : ℕ} (h : HighRow m p n r s) :
 example (hp : 1 ≤ P) (hk : 1000000000000000000 ≤ K) (hn : ¬AtMostTwo (valid P K)) :
     ∃ (Z : ℝ) (m : Model Z) (p n r s : ℕ), HighRow m p n r s ∧ ¬highMean m p n r s :=
   high_obstruction hp hk hn
+
+example {Z : ℝ} {m : Model Z} {p n r s a h : ℕ} (H : HighRow m p n r s)
+    (ha : HighPlace p r i a) (hh : h ≤ s) :
+    spread (tier m p n i a) h ≤ 40000000000*(p:ℝ)^2 :=
+  H.variance ha hh
+
+example {Z : ℝ} {m : Model Z} {p n r s : ℕ} (H : HighRow m p n r s) :
+    freeMean (tier m p n (r+1) 0) s ≤ (n:ℝ)-49/100*((p:ℝ)*s) :=
+  H.right_mean

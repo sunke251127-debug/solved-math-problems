@@ -1157,6 +1157,8 @@ $$
 
 [反例的必要条件](Patterns/AxisFlowHighContact.lean)表明，若 $K\ge10^{18}$ 时原命题失败，必有一行违反上述条件中的至少一条。
 
+[第一个均值不等式](Patterns/AxisFlowHighVariance.lean)来自[二阶矩归纳](Patterns/AxisFlowHighInduction.lean)。对递推中每个偶数列，[首步走单格的占比](Patterns/AxisFlowHighRare.lean)至多为 $10^5/r$，双格则不改变中心化耗时。因此方差至多为 $4\cdot10^{10}p^2$，均值离中心至多为 $2\cdot10^5p$，两者均与列数无关。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

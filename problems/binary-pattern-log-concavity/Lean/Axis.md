@@ -1157,6 +1157,8 @@ $$
 
 The [obstruction theorem](Patterns/AxisFlowHighContact.lean) produces a row failing at least one of them from any violation at $K\ge10^{18}$.
 
+The [first mean inequality](Patterns/AxisFlowHighVariance.lean) follows from a [second-moment induction](Patterns/AxisFlowHighInduction.lean). At each intermediate even row the [single-step fraction](Patterns/AxisFlowHighRare.lean) is at most $10^5/r$. A dimer leaves the centered consumption unchanged. This gives variance at most $4\cdot10^{10}p^2$ and a mean displacement of at most $2\cdot10^5p$ from the center, independently of the slot count.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts
