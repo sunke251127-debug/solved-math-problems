@@ -725,3 +725,7 @@ example {z' x : ℝ} (h : CompactScan c z' x) : ∃ m : ℕ, CompactBand c z' x 
 example {m : ℕ} {x : ℝ} (h : CompactBand c z x m) :
     pulseEnd c z x*broadWaste c ≤ 1/10^12 :=
   h.waste
+
+example {x : ℝ} (h : CompactScan c z x) :
+    (∫ u in (0:ℝ)..10, pulseRead c z x (1+1/10^12) u) < Density.profile c.p x z/10^9 :=
+  h.center_budget

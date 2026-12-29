@@ -1063,6 +1063,14 @@ $$
 
 [外弧](Patterns/AxisFlowBroadOutside.lean)满足 $mt\ge1/20$。[内弧](Patterns/AxisFlowBroadResidual.lean)只保留主根。两段舍去的部分都以 $12r\exp(-r/(8\cdot10^{15}))$ 为绝对值上界。该上界在整个半圆上的[积分](Patterns/AxisFlowBroadDecay.lean)至多为 $10^{-12}$。验证待核。
 
+令 $d=mt$、$v=t^2 V$。当 $0\le d\le1/20$ 时，[主根](Patterns/AxisFlowBroadRoot.lean)满足
+
+$$
+|A-1+v/2|\le8dv/3,\qquad |\Re(A-1+v/2)|\le9d^2v.
+$$
+
+第一式给出 $|A^{r-1}|\le e^{-u^2/3}$。从 $10$ 到 $\pi\sigma$ 的[尾积分](Patterns/AxisFlowBroadBudget.lean)绝对值至多为 $H/10^9$。因此紧区间反例要求 $[0,10]$ 上的积分小于 $H/10^9$。验证待核。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

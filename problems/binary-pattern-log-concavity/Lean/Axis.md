@@ -1063,6 +1063,14 @@ $$
 
 The [outer arc](Patterns/AxisFlowBroadOutside.lean) has $mt\ge1/20$. On the [inner arc](Patterns/AxisFlowBroadResidual.lean), retain only the leading branch. The omitted contribution on either arc is bounded in absolute value by $12r\exp(-r/(8\cdot10^{15}))$. Its [integral bound](Patterns/AxisFlowBroadDecay.lean) over the entire semicircle is $10^{-12}$. Verification pending.
 
+Put $d=mt$ and $v=t^2 V$. When $0\le d\le1/20$ the [leading root](Patterns/AxisFlowBroadRoot.lean) satisfies
+
+$$
+|A-1+v/2|\le8dv/3,\qquad |\Re(A-1+v/2)|\le9d^2v.
+$$
+
+The first estimate gives $|A^{r-1}|\le e^{-u^2/3}$. The absolute value of the [tail integral](Patterns/AxisFlowBroadBudget.lean) from $10$ to $\pi\sigma$ is at most $H/10^9$. A compact counterexample would force the integral on $[0,10]$ below $H/10^9$. Verification pending.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts
