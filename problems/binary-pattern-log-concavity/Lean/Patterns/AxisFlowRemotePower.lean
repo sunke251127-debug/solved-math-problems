@@ -52,7 +52,8 @@ theorem remote_power (hn : 1000000000000000000 ≤ n) :
     Real.log_pow,Real.log_pow,Real.log_one,Nat.cast_ofNat]
   apply (add_le_add (add_le_add (mul_le_mul_of_nonneg_left (remote_log ht)
     (by norm_num : (0:ℝ) ≤ 2)) (mul_le_mul_of_nonneg_left hl hp.le)) hs).trans
-  norm_num at ht ⊢
-  linarith only [ht]
+  have hm : (1000000000000000000:ℝ) ≤ (n:ℝ) := by exact_mod_cast hn
+  norm_num
+  linarith only [hm]
 
 end Patterns.Weighted.AxisFlow
