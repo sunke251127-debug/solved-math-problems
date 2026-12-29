@@ -1463,6 +1463,14 @@ Write $R$ for the score rate. For $s\ge2$, the [shift inequality](Patterns/AxisF
 $$\frac{4+5(q+2)/(k+1)}{(q+1)(q+2)}.$$
 For $s\ge4$ the [previous-entry ratio](Patterns/AxisFlowTransportShiftFloor.lean) is at least $5p^2/6$. This pays for every interior reverse pair when $Ap^2\ge15$. Under the edge condition $A\ge1$ or $A(p-1)^2\ge32$, [only the forward certificate](Patterns/AxisFlowTransportShiftAll.lean) remains for $p\ge5$, $k\ge4$ and $A,B\ge0$.
 
+### Two bounds for the forward comparison
+
+Using the lower entry and the opposite upper entry saves two length units. The displacement is at most $(p-2)d-1$. The [direct test](Patterns/AxisFlowTransportDirectCost.lean) can bound either the variation of the score rate or the whole mixed product. The second option retains the factor $(t+1)(t+2)$ even at $t=0$.
+
+For $B=0$, write $H$ for the previous-entry ratio. A [sufficient condition](Patterns/AxisFlowTransportDirectLength.lean) for the forward comparison is
+$$16(p-2)^2(k+1)(q+1)\le (t+1)^2 A H.$$
+The earlier four terms now give the [stronger bound](Patterns/AxisFlowTransportDirectWide.lean) $G\ge-200(p-2)^2z/(p-1)^4$ for $p\ge15$, $k\ge16$.
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

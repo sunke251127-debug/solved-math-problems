@@ -1463,6 +1463,14 @@ $$
 $$\frac{4+5(q+2)/(k+1)}{(q+1)(q+2)}.$$
 当 $s\ge4$ 时，[前一项比率](Patterns/AxisFlowTransportShiftFloor.lean)至少为 $5p^2/6$，故 $Ap^2\ge15$ 足以处理所有内部反向配对。在边界条件 $A\ge1$ 或 $A(p-1)^2\ge32$ 下，若 $p\ge5$、$k\ge4$ 且 $A,B\ge0$，则[只需正向判据](Patterns/AxisFlowTransportShiftAll.lean)。
 
+### 正向比较的两个界
+
+直接比较低分项与对侧高分项能省下两个长度单位，位移至多为 $(p-2)d-1$。[直接判据](Patterns/AxisFlowTransportDirectCost.lean)可估计得分比率的变化，也可估计整个混合乘积。后一种估计保留因子 $(t+1)(t+2)$，也适用于 $t=0$。
+
+当 $B=0$ 时，记 $H$ 为前一项比率。正向比较的一个[充分条件](Patterns/AxisFlowTransportDirectLength.lean)是
+$$16(p-2)^2(k+1)(q+1)\le (t+1)^2 A H.$$
+使用前面的四项可得[更强的界](Patterns/AxisFlowTransportDirectWide.lean) $G\ge-200(p-2)^2z/(p-1)^4$，适用于 $p\ge15$、$k\ge16$。
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

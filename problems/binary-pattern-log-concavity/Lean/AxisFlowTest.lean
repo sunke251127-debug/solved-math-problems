@@ -1227,3 +1227,13 @@ example (hp : 5 ≤ c.p) (hk : 4 ≤ c.k)
     (hf : ForwardCertificate c.p c.k (orderAt c) 1 0) :
     OffHits c 1 0 :=
   all_off_of_forward hp hk zero_le_one le_rfl (Or.inl le_rfl) hf
+
+example (hp : 5 ≤ c.p) (hk : 4 ≤ c.k) (hz : 0 ≤ z)
+    (hf : DirectCertificate c.p c.k (orderAt c) 1 0) (hi : 0 < c.row z c.k) :
+    -z ≤ c.gap z := by
+  simpa only [one_mul,zero_div,add_zero] using
+    direct_gap hp hk zero_le_one le_rfl (Or.inl le_rfl) hf hz hi
+
+example (hp : 15 ≤ c.p) (hk : 16 ≤ c.k) (hz : 0 ≤ z) (hi : 0 < c.row z c.k) :
+    -(200*((c.p:ℝ)-2)^2/((c.p:ℝ)-1)^4*z) ≤ c.gap z :=
+  direct_wide_gap hp hk hz hi
