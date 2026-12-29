@@ -1268,6 +1268,14 @@ $$M F_s=p^2xF_s+T F_{s-2}\quad(s\ge2).$$
 $$(M^2 F_s)_t F_s(t)-(M F_s)_t^2\le2p^2(Y_{t-1} F_s(t)-Y_t F_s(t-1)).$$
 
 
+为控制交叉项，保留 $x^dT$ 在上升半边的[一阶矩](Patterns/AxisFlowUlcMoment.lean)：
+
+$$\sum_{i=0}^d iT_{i-d}=4\binom{d+4}{5}\ge(28/75)p^2d^2.$$
+
+[对比值估计求和](Patterns/AxisFlowUlcSum.lean)并利用上面的因子 $6/7$，可以扣除至少 $5p^2d^2(1-u)^4F_s(t)/16$，其中 $u=F_s(t-1)/F_s(t)$。[配方](Patterns/AxisFlowUlcSave.lean)后得到所有 $s\ge7$ 和 $t\ge0$ 下的[二次平移上界](Patterns/AxisFlowUlcShift.lean)：
+
+$$(M^2F_s)_t F_s(t)\le\left(1+\frac{5}{3(s-2)}\right)(MF_s)_t^2.$$
+
 <a name="pieces"></a>
 
 ## 不改变双格数时的逐项比较

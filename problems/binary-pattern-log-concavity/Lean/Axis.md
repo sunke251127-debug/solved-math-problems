@@ -1268,6 +1268,14 @@ For $i\le j$, write $A\preceq B$ when $A_i B_j\ge A_j B_i$ for every such pair. 
 $$(M^2 F_s)_t F_s(t)-(M F_s)_t^2\le2p^2(Y_{t-1} F_s(t)-Y_t F_s(t-1)).$$
 
 
+To bound this term, retain the [first moment](Patterns/AxisFlowUlcMoment.lean) on the rising half of $x^dT$:
+
+$$\sum_{i=0}^d iT_{i-d}=4\binom{d+4}{5}\ge(28/75)p^2d^2.$$
+
+[Summing the ratio estimates](Patterns/AxisFlowUlcSum.lean) and using the factor $6/7$ above saves at least $5p^2d^2(1-u)^4F_s(t)/16$, where $u=F_s(t-1)/F_s(t)$. [Completing the square](Patterns/AxisFlowUlcSave.lean) now gives the [two-shift bound](Patterns/AxisFlowUlcShift.lean) for every $s\ge7$ and $t\ge0$:
+
+$$(M^2F_s)_t F_s(t)\le\left(1+\frac{5}{3(s-2)}\right)(MF_s)_t^2.$$
+
 <a name="pieces"></a>
 
 ## Comparing terms at fixed dimer counts

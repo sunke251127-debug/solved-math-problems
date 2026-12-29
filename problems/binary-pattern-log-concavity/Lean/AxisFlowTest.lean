@@ -983,3 +983,14 @@ example (d s : ℕ) (f : ℕ → ℝ) (h : HitBase f) :
 example (d n : ℕ) :
     boxes (d+2) 1 2 n =
       ((d:ℝ)+2)^2*hitLag (d+1) hitRamp n + hitWedge d n := wedge_split d n
+
+example (f : ℕ → ℝ) (h : HitBase f) (s d t : ℕ) (hs : 3 ≤ s) :
+    3*((s:ℝ)+2)*(Patterns.Conv.convolve (hitSquare d)
+        (Patterns.Conv.convolve (hitSquare d) (hitPile f (s+4))) (d+(d+t)) *
+      hitPile f (s+4) t - (Patterns.Conv.convolve (hitSquare d) (hitPile f (s+4)) (d+t))^2) ≤
+      5*(Patterns.Conv.convolve (hitSquare d) (hitPile f (s+4)) (d+t))^2 :=
+  h.two_shifts hs d t
+
+example (d : ℕ) :
+    28/75*((d:ℝ)+2)^2*(d:ℝ)^2 ≤ ∑ i ∈ range (d+1), (i:ℝ)*hitWedge d i :=
+  wedge_floor d
