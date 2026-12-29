@@ -73,6 +73,7 @@ jobs:
           python3 -S code/lean_long_centers.py
           python3 -S code/lean_long_frames.py
           python3 -S code/lean_long_groups.py
+          python3 -S code/lean_trines.py
           python3 -S code/lean_wide_caps.py
           python3 -S code/lean_wide_centers.py
           python3 -S code/lean_wide_frames.py
@@ -101,6 +102,7 @@ jobs:
           print("k=7 witness checked from cells")
           PY
           g++ -std=c++17 -O3 code/blocks.cpp -o "$RUNNER_TEMP/blocks"
+          python3 -S code/lean_junctions.py --blocks "$RUNNER_TEMP/blocks"
           python3 code/offset.py --blocks "$RUNNER_TEMP/blocks"
           python3 -S code/joint_census.py --blocks "$RUNNER_TEMP/blocks"
 

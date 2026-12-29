@@ -20,15 +20,15 @@ theorem first_port (z : T.entrance) : lineStart T.inside 0 := by
   exact z.2 i
 
 theorem initial_change (a : T.Good) (law : R.legal) (arcs : T.links.accounts R hop)
-    (seen : Live T.inside (B 0))
-    (dst : simple R (T.block (B 0)) true)
+    (seen : Live T.inside (B o))
+    (dst : simple R (T.block (B o)) true)
     (fst : Floor R (fullMask m) (fullMask m) k U=true)
-    (snd : Floor R (absent (T.block (B 0))) (absent (T.block (B 0))) k V'=true) :
-    Required T.patch k 0 (fun _ => False) := by
+    (snd : Floor R (absent (T.block (B o))) (absent (T.block (B o))) k V'=true) :
+    Required T.patch k o (fun _ => False) := by
   intro f h S t
   obtain ⟨g,z,s⟩ := T.read a f h
   have l := (T.links.same_states R hop arcs g).mp z
-  let u := T.block (B 0)
+  let u := T.block (B o)
   have v : (S.image T.block).card < k := card_image_le.trans_lt t
   have b : ∃ w, OrderStates R.rel w ∧ (∀ i ∈ S.image T.block, w i=g i) ∧
       (w u=true → g u=true) ∧ w ≠ g := by

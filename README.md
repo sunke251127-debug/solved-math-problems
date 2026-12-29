@@ -34,6 +34,8 @@ For $k=4n+3+r\ge4$ and $0\le r<4$, [Lean proves the secondary minimum](problems/
 
 [All 35,561 area minimizers at eleven](problems/hexagonal-forcing/notes/38-十一阶的全部最优形状与中央接口.md) split into 16 central configurations. Exactly 13,881 have two sources or two sinks at the center. The remaining 21,680 have opposite types, including all 651 joint minimizers. [Lean counts their two groups of 274 and 377](problems/hexagonal-forcing/formal/twelve/SharedResult.lean). [The regions and weights](problems/hexagonal-forcing/notes/39-匹配无关的区域与接口权重.md) are independent of the chosen perfect matching at every order.
 
+[Three-way terminals in area minimizers](problems/hexagonal-forcing/notes/40-最优形状中三方共用端的完整参数表.md) first occur at order nine. Two can occur together from order fourteen in residue class 2 modulo 4, and three can never occur. A negative incidence is possible exactly when $k\ge10$ and $k\equiv2\pmod4$. The [Lean classification](problems/hexagonal-forcing/formal/twelve/TrineResult.lean) gives the complete set of triples of counts and central valency, with least period four starting at order fifteen.
+
 For joint optimizers at fixed $k$, [one count suffices](problems/hexagonal-forcing/formal/twelve/BottomLaw.lean) to recover the entire forcing distribution. The [decoder](problems/hexagonal-forcing/code/bottom_counts.py) takes the number of maximum independent sets with forcing number $k$.
 
 [Exact spacing and equality cases](problems/hexagonal-forcing/notes/36-最低项最小间隔与取等对.md) give the [sharp recovery threshold](problems/hexagonal-forcing/formal/twelve/StepLaw.lean) for a noisy count. At order 17 an error of 63 is safe and an error of 64 can be ambiguous.
