@@ -1356,7 +1356,7 @@ $$g_{s,q+h}(v)\le\frac{(s+h+1)(s+h+2)}{(s+1)(s+2)}g_{s,q}(t).$$
 
 $$(U-V)^2\le16\delta^2 UV.$$
 
-**两个标量判据。** 记 $K=k+1$、$q=r-2i$、$m=r-i$、$Q=(q+1)(q+2)$，令 $H(t)=D_{s,q+2}(t+p-2)/D_{s,q}(t)$。[前一命中数的计数](Patterns/AxisFlowTransportPrevious.lean)满足 $Q b_{i-1}=i(m+1)H(t)b_i$。根据[两个判据](Patterns/AxisFlowTransportCertificate.lean)，设 $p\ge5$、$k\ge11$、$A,B\ge0$ 且满足 $A\ge1$ 或 $A(p-1)^2\ge32$，只需证明
+**两个标量判据。** 记 $K=k+1$、$q=r-2i$、$m=r-i$、$Q=(q+1)(q+2)$，令 $H(t)=D_{s,q+2}(t+p-2)/D_{s,q}(t)$。[前一命中数的计数](Patterns/AxisFlowTransportPrevious.lean)满足 $Q b_{i-1}=i(m+1)H(t)b_i$。根据[两个判据](Patterns/AxisFlowTransportCertificate.lean)，设 $p\ge5$、$k\ge4$、$A,B\ge0$ 且满足 $A\ge1$ 或 $A(p-1)^2\ge32$，只需证明
 
 $$QK^2 x\le AK(m+1)H(t)+BQ.$$
 
@@ -1440,6 +1440,22 @@ $3J$ 的[分子恒等式](Patterns/AxisFlowBiFirstPoly.lean)按 $D$ 的幂次分
 **回到得分行。** 记无标记行为 $V_i$，$P_i=V_i(x)V_i(y)$，并令 $Y_i=V_i+bL V_{i-1}$，其中边界权重 $b\ge0$。[路径分解](Patterns/AxisFlowBiPath.lean)把 $P_i$ 拆成稳定因子与 $F$ 的幂的乘积之和。因此 $Y_i(x)Y_i(y)$ 关于 $b$ 的常数项和二次项都能保留所需比较。记一次项系数为 $X_i$。$\alpha X_{i+1}+z\beta X_i$ 的[联合递推](Patterns/AxisFlowBiExchange.lean)中，来自无标记行的三项恰好用到 $K_1$、$I^3 J$ 和 $I^5 Q$。
 
 [两步恒等式](Patterns/AxisFlowBiDescent.lean)把相邻得分行的子式归约到上述比较与早两步的子式乘稳定因子。两个[初始子式](Patterns/AxisFlowBiInitial.lean)均满足强符号条件。因此对任意非负权重、任意个自由部件和任意得分，间距至少二的长度都满足[所需次序](Patterns/AxisFlowBiSeparation.lean)。中心计数为正时，[宽度四的界](Patterns/AxisFlowBiFour.lean)为 $10k^2G\ge-4(k+1)z$。在 $P=K=1$ 时，余下中心满足 $p\ge5$。
+
+<a name="first-widths"></a>
+## 首个截断的实际宽度上界
+
+**证明稿，验证待核。** [反向比较](Patterns/AxisFlowTransportJoined.lean)同时保留两列的剩余位置数，记为 $U,V$。利用 $U+V\le2(k+1)$ 可去掉原来对较大位置数的限制。这样两个标量判据从 $k\ge4$ 就适用。
+
+对 $p\ge24$ 和 $s\ge k\ge4$，记 $X=t+1$、$Y=(s+1)(p-1)\ge115$。[前缀和](Patterns/AxisFlowTransportSmallTriangle.lean)保留四项得到
+$$
+ \frac{H(t)}{(p-1)^2}\ \ge\
+ \frac12+\frac{13Y}{100X}+\frac{9Y^2}{500X(X+1)}+\frac{Y^3}{800X(X+1)(X+2)}
+ \ \ge\ \frac{Y^2}{32X^2}.
+$$
+[最后一个不等式](Patterns/AxisFlowTransportSmallSquare.lean)分 $1\le X\le4$ 和 $X\ge4$。在后一段，将变量平移四个单位就能判定判别式的符号。取 $A=512/(p-1)^2$ 和 $B=0$ 得 $G\ge-Az$。由于 $A\le1$，且这一宽度范围内首个截断的失效要求 $z>35/16$，所以比较严格成立。
+
+与宽度四的比较合用，得到 $P=K=1$ 的[等价判据](Patterns/AxisFlowTransportSmallWide.lean)，仅需考虑 $5\le p\le23$。余下情形仍涉及权重、得分和串长。
+
 
 <a name="pieces"></a>
 

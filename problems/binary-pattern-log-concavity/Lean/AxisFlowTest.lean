@@ -1109,7 +1109,7 @@ example {p s r t a n : ℕ} (hp : 2 ≤ p) (hi : 1 ≤ i) (hr : 2*i ≤ r)
       (((r-i:ℕ):ℝ)+1)*i*prevRate p s (r-2*i) t*(rawSlice p s n r i a).mid :=
   raw_prev_rate hp hi hr ht
 
-example {A B : ℝ} (hp : 5 ≤ c.p) (hk : 11 ≤ c.k) (ha : 0 ≤ A) (hb : 0 ≤ B)
+example {A B : ℝ} (hp : 5 ≤ c.p) (hk : 4 ≤ c.k) (ha : 0 ≤ A) (hb : 0 ≤ B)
     (he : EdgeRate c.p A)
     (hf : ForwardCertificate c.p c.k (orderAt c) A B)
     (hr : ReverseCertificate c.p c.k (orderAt c) A B)
@@ -1205,3 +1205,13 @@ example (hp : c.p=4) (hz : 0 ≤ z) (hi : 0 < c.row z c.k) :
 example (hz : 0 ≤ z) : z ∈ valid 1 1 ↔
     ∀ c : Center, 5 ≤ c.p → FirstCheck c z → reference 1 1 z ≤ c.gap z :=
   first_five_iff hz
+
+example (hp : 24 ≤ c.p) (hk : 4 ≤ c.k) (hz : 0 ≤ z) (hi : 0 < c.row z c.k) :
+    -(512/((c.p:ℝ)-1)^2*z) ≤ c.gap z := small_wide_gap hp hk hz hi
+
+example (hp : 24 ≤ c.p) (hz : 0 ≤ z) (hi : 0 < c.row z c.k) :
+    reference 1 1 z < c.gap z := first_wide_strict hp hz hi
+
+example (hz : 0 ≤ z) : z ∈ valid 1 1 ↔
+    ∀ c : Center, 5 ≤ c.p → c.p ≤ 23 → FirstCheck c z → reference 1 1 z ≤ c.gap z :=
+  first_widths_iff hz

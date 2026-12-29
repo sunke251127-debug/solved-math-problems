@@ -1356,7 +1356,7 @@ In the other direction assume $s\ge1$, $q+2i\le s+1$ and $t\le v\le t+pi$. Put $
 
 $$(U-V)^2\le16\delta^2 UV.$$
 
-**Two scalar tests.** Let $K=k+1$, $q=r-2i$, $m=r-i$, $Q=(q+1)(q+2)$, and set $H(t)=D_{s,q+2}(t+p-2)/D_{s,q}(t)$. The [exact preceding count](Patterns/AxisFlowTransportPrevious.lean) satisfies $Q b_{i-1}=i(m+1)H(t)b_i$. By [the two tests](Patterns/AxisFlowTransportCertificate.lean), for $p\ge5$, $k\ge11$, $A,B\ge0$ and either $A\ge1$ or $A(p-1)^2\ge32$, it suffices to show
+**Two scalar tests.** Let $K=k+1$, $q=r-2i$, $m=r-i$, $Q=(q+1)(q+2)$, and set $H(t)=D_{s,q+2}(t+p-2)/D_{s,q}(t)$. The [exact preceding count](Patterns/AxisFlowTransportPrevious.lean) satisfies $Q b_{i-1}=i(m+1)H(t)b_i$. By [the two tests](Patterns/AxisFlowTransportCertificate.lean), for $p\ge5$, $k\ge4$, $A,B\ge0$ and either $A\ge1$ or $A(p-1)^2\ge32$, it suffices to show
 
 $$QK^2 x\le AK(m+1)H(t)+BQ.$$
 
@@ -1440,6 +1440,22 @@ For the boundary $L(X)=X/(1-X)$ put $K_1=L(x)A(y)+L(y)A(x)$ and $K_3=L(x)A(x)B(y
 **Return to the score rows.** Write $V_i$ for an unmarked row, $P_i=V_i(x)V_i(y)$ and $Y_i=V_i+bL V_{i-1}$ for boundary weight $b\ge0$. The [path factorization](Patterns/AxisFlowBiPath.lean) splits $P_i$ into products of stable factors and powers of $F$. In $Y_i(x)Y_i(y)$ the constant and quadratic terms in $b$ therefore preserve the required comparisons. Write $X_i$ for the linear coefficient. The [joint recurrence](Patterns/AxisFlowBiExchange.lean) for $\alpha X_{i+1}+z\beta X_i$ uses exactly $K_1$, $I^3 J$ and $I^5 Q$ in the three contributions from unmarked rows.
 
 The [two-step identity](Patterns/AxisFlowBiDescent.lean) reduces the minor of consecutive rows to this comparison plus the earlier minor times a stable factor. Both [initial minors](Patterns/AxisFlowBiInitial.lean) are good. Thus for every nonnegative weight, every number of free parts and every score, lengths separated by at least two satisfy the [required order](Patterns/AxisFlowBiSeparation.lean). The [width-four bound](Patterns/AxisFlowBiFour.lean) is $10k^2G\ge-4(k+1)z$ at a positive central count. For $P=K=1$ the remaining centers have $p\ge5$.
+
+<a name="first-widths"></a>
+## Bounding the actual width at the first cutoff
+
+**Draft, pending verification.** The [reverse comparison](Patterns/AxisFlowTransportJoined.lean) uses both remaining slot counts, say $U,V$. The inequality $U+V\le2(k+1)$ replaces the earlier restriction on the larger count. The two scalar tests thus apply already for $k\ge4$.
+
+For $p\ge24$ and $s\ge k\ge4$ put $X=t+1$, $Y=(s+1)(p-1)\ge115$. Stopping the [prefix sums](Patterns/AxisFlowTransportSmallTriangle.lean) after four terms gives
+$$
+ \frac{H(t)}{(p-1)^2}\ \ge\
+ \frac12+\frac{13Y}{100X}+\frac{9Y^2}{500X(X+1)}+\frac{Y^3}{800X(X+1)(X+2)}
+ \ \ge\ \frac{Y^2}{32X^2}.
+$$
+For the [last inequality](Patterns/AxisFlowTransportSmallSquare.lean), separate $1\le X\le4$ and $X\ge4$. On the latter range the discriminant has the required sign after translating by four. Taking $A=512/(p-1)^2$ and $B=0$ gives $G\ge-Az$. Since $A\le1$ and a failure at the first cutoff requires $z>35/16$, the comparison is strict.
+
+Combined with the width-four comparison, this gives an [equivalent test](Patterns/AxisFlowTransportSmallWide.lean) for $P=K=1$ restricted to $5\le p\le23$. The remaining cases still involve the weight, score and word length.
+
 
 <a name="pieces"></a>
 

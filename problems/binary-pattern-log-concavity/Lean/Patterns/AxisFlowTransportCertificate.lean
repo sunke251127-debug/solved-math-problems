@@ -25,7 +25,7 @@ def ReverseCertificate (p k s : ℕ) (A B : ℝ) : Prop :=
     ScoreBudget p k s q m (t+2) A B (reverseCost k q)
 
 theorem PairFrame.of_certificates (F : PairFrame p k s r w i j) (n a : ℕ)
-    (hp : 5 ≤ p) (hk : 11 ≤ k) (ha : 0 ≤ A) (hb : 0 ≤ B) (he : EdgeRate p A)
+    (hp : 5 ≤ p) (ha : 0 ≤ A) (hb : 0 ≤ B) (he : EdgeRate p A)
     (hf : ForwardCertificate p k s A B) (hr : ReverseCertificate p k s A B) :
     ScoreSlice.Pays k i j A B (rawSlice p s n r i a) (rawSlice p s n w j a) := by
   have hi := F.lt
@@ -38,15 +38,15 @@ theorem PairFrame.of_certificates (F : PairFrame p k s r w i j) (n a : ℕ)
     exact F.forward_budget h ht (hf _ _ _ (by omega) (by omega) (by omega))
   intro h hi' _
   obtain ⟨t,ht⟩ := Nat.exists_eq_add_of_le (F.reverse_range h).2.1
-  exact F.reverse_budget hk hi' h (by omega : n=sliceStart p s r i a+(t+2))
+  exact F.reverse_budget hi' h (by omega : n=sliceStart p s r i a+(t+2))
     (hr _ _ _ (by omega) (by omega))
 
-theorem off_of_certificates (hp : 5 ≤ c.p) (hk : 11 ≤ c.k)
+theorem off_of_certificates (hp : 5 ≤ c.p) (hk : 4 ≤ c.k)
     (ha : 0 ≤ A) (hb : 0 ≤ B) (he : EdgeRate c.p A)
     (hf : ForwardCertificate c.p c.k (orderAt c) A B)
     (hr : ReverseCertificate c.p c.k (orderAt c) A B) : OffHits c A B := by
   apply off_of_frame (by omega) (by omega)
   intro r w i j F
-  exact F.of_certificates _ _ hp hk ha hb he hf hr
+  exact F.of_certificates _ _ hp ha hb he hf hr
 
 end Patterns.Weighted.AxisFlow

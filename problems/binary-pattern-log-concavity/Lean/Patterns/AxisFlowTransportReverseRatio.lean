@@ -17,7 +17,7 @@ variable {p k s n a b i j q w u v t d r m l e h M N : ℕ} {c : Center}
 local infixr:67 " ⊛ " => convolve
 
 theorem PairFrame.reverse_excess (F : PairFrame p k s r w i j)
-    (hk : 11 ≤ k) (hr : 2*i ≤ r)
+    (hr : 2*i ≤ r)
     (hl : (rawSlice p s n r i a).reverse (rawSlice p s n w j a))
     (ht : n=sliceStart p s r i a+(t+2)) :
     let S := rawSlice p s n r i a
@@ -29,16 +29,16 @@ theorem PairFrame.reverse_excess (F : PairFrame p k s r w i j)
   have hV := F.reverse_ready hl hr
   have hU := hs.reverse_order hu hl hV
   have he := F.upper_transfer hr ht (by omega : n=sliceStart p s w j a+(v+2))
-  exact hs.reverse_ratio hu (hV.trans hU) hV (ratio_majorant hV hU.le he (F.upper_cost hk hr))
+  exact hs.reverse_ratio hu (hV.trans hU) hV (ratio_majorant hV hU.le he (F.upper_cost hr))
 
 theorem PairFrame.reverse_budget (F : PairFrame p k s r w i j)
-    (hk : 11 ≤ k) (hr : 2*i ≤ r)
+    (hr : 2*i ≤ r)
     (hl : (rawSlice p s n r i a).reverse (rawSlice p s n w j a))
     (ht : n=sliceStart p s r i a+(t+2))
     (he : ScoreBudget p k s (r-2*i) (r-i) (t+2) A B (reverseCost k (r-2*i))) :
     ScoreSlice.Pays k i j A B (rawSlice p s n r i a) (rawSlice p s n w j a) := by
   obtain ⟨hp,_,_,_,hi⟩ := F.ranges
-  exact ScoreSlice.of_excess (F.raw a n).2 (F.reverse_excess hk hr hl ht)
+  exact ScoreSlice.of_excess (F.raw a n).2 (F.reverse_excess hr hl ht)
     (budget_allows hp hi hr ht he)
 
 end Patterns.Weighted.AxisFlow
