@@ -20,6 +20,10 @@
 
 对任意 $k\ge1$，有负权关联的最优图[没有非恒等的六角格对称](../hexagonal-forcing/formal/twelve/DuoChiral.lean)。负权所在的枢纽及其一处接触格唯一确定。[十阶负权子类](../hexagonal-forcing/notes/42-负权最优图的不对称性与十阶完整分类.md)有 [1,950 个全等类](../hexagonal-forcing/formal/twelve/DuoResult.lean)，禁止镜像后有 [3,900 个定向类](../hexagonal-forcing/formal/twelve/SignedCount.lean)。两项计数均由 Lean 证明，另有[原始档案行号](../hexagonal-forcing/data/negative_join.csv)可逐图核对。
 
+[九阶全部 75 格最优图](../hexagonal-forcing/notes/43-九阶最优形状的完整分类与三十二位判别.md)共有 [82,017 个全等类](../hexagonal-forcing/formal/twelve/NineResults.lean)。154 类有镜轴，156 类有半转，81,707 类只有恒等对称。只允许平移和旋转时有 163,880 类。[32 位判据](../hexagonal-forcing/code/nine_id.py)用格心矩区分这些定向全等类。
+
+当 $k\ge 3$ 时，[具有三重旋转对称的最优图](../hexagonal-forcing/notes/44-三重旋转对称的精确参数谱.md)存在[当且仅当](../hexagonal-forcing/formal/twelve/SpinSpectrum.lean) $k\equiv 3,6\pmod {12}$。这些阶数的最优图都没有六重旋转对称。见[任意阶坐标生成器](../hexagonal-forcing/code/threefold.py)。
+
 固定阶数后，联合最优图的[最低项系数即可恢复整张频数表](../hexagonal-forcing/formal/twelve/BottomLaw.lean)。[解码方法与极值取等条件](../hexagonal-forcing/notes/35-最低项重构与两个极值.md)覆盖任意正整数阶。
 
 [最低项最小间隔与取等对](../hexagonal-forcing/notes/36-最低项最小间隔与取等对.md)给出[带误差重构的准确阈值](../hexagonal-forcing/formal/twelve/StepLaw.lean)。例如十七阶的最小正差为 128，误差 63 内保证唯一，误差 64 时已有歧义。

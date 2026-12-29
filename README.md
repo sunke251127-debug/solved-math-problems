@@ -12,7 +12,7 @@ $$
 H(1)=1,\qquad H(2)=13,\qquad H(k)=\left\lceil\frac{35k-17}{4}\right\rceil\quad (k\ge3).
 $$
 
-All larger sizes occur. The first improvement on $9k-5$ is **57 hexagons at $k=7$**. Lean verifies the threshold, the limit $35/4$ and the sharper minimum with a prescribed source/sink gap. [Lean also classifies all optimal shapes](problems/hexagonal-forcing/formal/SmallResult.lean) for $k=1,2,3,4$ with **1, 1, 4, 8 classes**. The [first pair with the same forcing polynomial](problems/hexagonal-forcing/formal/Collision.lean) occurs at $k=4$. The full area catalogues for $k=9,10,12$ use separate [finite computations](problems/hexagonal-forcing/notes/12-最优形状的树上分类.md).
+All larger sizes occur. The first improvement on $9k-5$ is **57 hexagons at $k=7$**. Lean verifies the threshold, the limit $35/4$ and the sharper minimum with a prescribed source/sink gap. [Lean also classifies all optimal shapes](problems/hexagonal-forcing/formal/SmallResult.lean) for $k=1,2,3,4$ with **1, 1, 4, 8 classes**. The [first pair with the same forcing polynomial](problems/hexagonal-forcing/formal/Collision.lean) occurs at $k=4$. The full area catalogues for $k=10,12$ use separate [finite computations](problems/hexagonal-forcing/notes/12-最优形状的树上分类.md).
 
 [Lean also determines the treewidth](problems/hexagonal-forcing/formal/TightWidth.lean). It is 2 for the single hexagon and 3 at every other minimum size. With one extra hexagon and $k\ge2$, width 3 is always attainable and width 4 is attainable exactly when $k\ge9$. The [joint classification](problems/hexagonal-forcing/notes/18-外层取等与树宽的联合分类.md) covers every size with the minimum number of exterior hexagons.
 
@@ -22,7 +22,7 @@ For $n>0$, the [secondary minimum at $k=4n+3$](problems/hexagonal-forcing/formal
 
 Lean also proves that [all 2,101 shapes minimizing area at $k=8$](problems/hexagonal-forcing/notes/29-八阶全部最优形状的分类.md) split into [six matching-independent classes](problems/hexagonal-forcing/formal/Complete8.lean). Of these shapes, 1,188 have a hub and 913 have three six-terminal regions.
 
-The [complete order-six classification](problems/hexagonal-forcing/formal/twelve/Complete6.lean) gives [4,309 optimal shapes](problems/hexagonal-forcing/notes/31-六阶的完整分类与多区域下界.md), including 11 with the minimum of 512 maximum independent sets. Requiring multiple regions raises that minimum to 2,080, attained by 125 shapes. This completes all four counts of shapes, secondary minima, joint minimizers and joint spectra through $k=8$.
+The [complete order-six classification](problems/hexagonal-forcing/formal/twelve/Complete6.lean) gives [4,309 optimal shapes](problems/hexagonal-forcing/notes/31-六阶的完整分类与多区域下界.md), including 11 with the minimum of 512 maximum independent sets. Requiring multiple regions raises that minimum to 2,080, attained by 125 shapes. This completes all four counts of shapes, secondary minima, joint minimizers and joint spectra through $k=9$.
 
 For $k=4n+3+r\ge4$ and $0\le r<4$, [Lean proves the secondary minimum](problems/hexagonal-forcing/formal/twelve/GeneralJoint.lean) $J(k)=2^r a_n$, with $a_0=64$, $a_1=26880$, $a_{n+2}=416a_{n+1}-256a_n$. From $k=7$ the [nineteen local shapes](problems/hexagonal-forcing/notes/tiles19.svg), the shared ends and the number of 13-cell regions [characterize joint minimizers](problems/hexagonal-forcing/notes/32-所有余类的次级极值与十九种截短格形.md).
 
@@ -39,6 +39,10 @@ For $k=4n+3+r\ge4$ and $0\le r<4$, [Lean proves the secondary minimum](problems/
 At $k=9$ and 75 cells, [minimizers with a three-way terminal](problems/hexagonal-forcing/notes/41-九阶最优形状中三方共用端的全部全等类.md) form [exactly 5,561 congruence classes](problems/hexagonal-forcing/formal/twelve/NonaResult.lean). Lean verifies four families of sizes 1,022, 1,694, 1,809 and 1,036 and proves that every such shape has exactly one representative.
 
 For every $k\ge 1$, [a negative incidence rules out every nonidentity grid symmetry](problems/hexagonal-forcing/formal/twelve/DuoChiral.lean). A unique marked contact fixes the 13-cell hub. At $k=10$ the [negative subclass](problems/hexagonal-forcing/notes/42-负权最优图的不对称性与十阶完整分类.md) gives [1,950 congruence classes](problems/hexagonal-forcing/formal/twelve/DuoResult.lean) or [3,900 classes under translations and rotations](problems/hexagonal-forcing/formal/twelve/SignedCount.lean). Both counts are proved in Lean. The [archive index](problems/hexagonal-forcing/data/negative_join.csv) also identifies each representative by coordinates.
+
+At $k=9$, [all 75-cell minimizers](problems/hexagonal-forcing/notes/43-九阶最优形状的完整分类与三十二位判别.md) form [82,017 congruence classes](problems/hexagonal-forcing/formal/twelve/NineResults.lean). Exactly 154 have a mirror, 156 have a half-turn and 81,707 have trivial symmetry. With reflections excluded there are 163,880 classes. [A 32-bit label](problems/hexagonal-forcing/code/nine_id.py) distinguishes the oriented classes using moments of the cell centers.
+
+For $k\ge 3$, [a minimizer with a $120^\circ$ rotation exists](problems/hexagonal-forcing/formal/twelve/SpinSpectrum.lean) exactly when $k\equiv 3,6\pmod{12}$. No minimizer in this range has a $60^\circ$ rotation. See [the proof for all orders](problems/hexagonal-forcing/notes/44-三重旋转对称的精确参数谱.md) and [coordinate generator](problems/hexagonal-forcing/code/threefold.py).
 
 For joint optimizers at fixed $k$, [one count suffices](problems/hexagonal-forcing/formal/twelve/BottomLaw.lean) to recover the entire forcing distribution. The [decoder](problems/hexagonal-forcing/code/bottom_counts.py) takes the number of maximum independent sets with forcing number $k$.
 

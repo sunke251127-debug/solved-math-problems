@@ -20,7 +20,7 @@ theorem common_joint {b : D.Block} (n : i ≠ r) (m : b ∈ D.sites i) (a : b �
   exact ⟨⟨b,x⟩,(D.near_shared m).mpr z,(D.near_shared a).mpr y,rfl⟩
 
 namespace Leg
-variable {D} {P : D.Area → Prop} (x : D.Leg j t d P) {b : D.Block}
+variable {D} {P : D.Area → Prop} {w : ℕ} (x : D.Leg j t d P w) {b : D.Block}
 
 noncomputable def tail := D.wing x.hub x.tip x.post
 noncomputable def body := D.branchBody x.hub t ∪ x.tail
@@ -80,7 +80,7 @@ theorem labels {p : Pt} {v : V} (g : p ∈ x.cells) (l : v ∈ corners p) :
   (mem_union.mp g).imp (fun m => D.wing_label x.inside m l)
     (fun m => D.wing_label x.edge.near m l)
 
-theorem separate {Q : D.Area → Prop} (y : D.Leg j u e Q) (a : D.Binary) (ne : t ≠ u) :
+theorem separate {Q : D.Area → Prop} {w' : ℕ} (y : D.Leg j u e Q w') (a : D.Binary) (ne : t ≠ u) :
     Apart x.cells y.cells := by
   have dist : x.hub ≠ y.hub := by
     intro z

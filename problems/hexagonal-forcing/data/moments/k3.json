@@ -1,0 +1,31 @@
+{
+  "counts": {
+    "classes": 4,
+    "cubic_false_half": 0,
+    "cubic_false_mirror": 2,
+    "direct": 6,
+    "largest_norm_fibre": 1,
+    "quartic_false_mirror": 0,
+    "quartic_norms": 4,
+    "zero_quartic": 1
+  },
+  "example": {
+    "cubic_false_mirror": [
+      "6",
+      1
+    ]
+  },
+  "groups": {
+    "6": {
+      "dihedral_3": 1,
+      "half": 2,
+      "half_and_mirrors": 1
+    }
+  },
+  "k": 3,
+  "symmetry": {
+    "dihedral_3": 1,
+    "half": 2,
+    "half_and_mirrors": 1
+  }
+}

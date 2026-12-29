@@ -138,7 +138,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+        part: [11, 16, 17, 18, 19, 20, 21, 12, 13, 14, 15, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     defaults:
@@ -156,7 +156,7 @@ jobs:
       - name: Load pinned Lean and mathlib
         run: bash bootstrap.sh
 
-      - name: Compile a disjoint part and replay its entire import closure
+      - name: Compile one part and replay its entire import closure
         run: |
           bin="$(lean --print-prefix)/bin"
           python3 -u twelve/verify.py piece --part ${{ matrix.part }} --bundles "$RUNNER_TEMP/hex" \
@@ -175,7 +175,7 @@ jobs:
     name: Full classification and axiom checks
     needs: [lean, pages]
     runs-on: ubuntu-24.04
-    timeout-minutes: 150
+    timeout-minutes: 235
     defaults:
       run:
         shell: bash
@@ -197,7 +197,7 @@ jobs:
           path: ${{ runner.temp }}/hex
           merge-multiple: false
 
-      - name: Verify membership and digests, compile and replay the last 19 modules
+      - name: Verify membership and digests, compile and replay the last 55 modules
         run: |
           bin="$(lean --print-prefix)/bin"
           python3 -u twelve/verify.py join --bundles "$RUNNER_TEMP/hex" \
@@ -220,3 +220,34 @@ jobs:
         run: |
           g++ -std=c++17 -O3 -DWIDE_MASK code/graphcheck.cpp -o "$RUNNER_TEMP/wide"
           python3 -B -S -u code/frontier.py --wide "$RUNNER_TEMP/wide" --catalogue
+
+  coordinates:
+    name: Regenerate order-nine certificates and verify rotation witnesses
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+        working-directory: problems/hexagonal-forcing
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0 # v6.0.3
+        with:
+          persist-credentials: false
+
+      - name: Check local conditional costs, full coverage tables and the threefold family
+        run: |
+          python3 -S code/lean_nine_ends.py
+          python3 -S code/lean_nine_centers.py
+          python3 -S code/lean_nine_arms.py
+          python3 -S code/lean_nine_frames.py
+          python3 -S code/lean_nine_groups.py
+          python3 -S code/lean_threefold.py
+          python3 -S code/nine_id.py --test
+          python3 -S code/threefold.py --test
+
+      - name: Compare the original coordinate archives and the independent moment tests
+        run: |
+          python3 -S code/shape_moments.py --all-motions 9
+          python3 -S code/shape_moments.py 3 4 5 6 7 8 10 11 12

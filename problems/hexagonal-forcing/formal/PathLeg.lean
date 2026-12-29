@@ -10,10 +10,11 @@ set_option autoImplicit false
 variable (D : World) {i j h r : D.Area} {t u v : D.Gate} {k d e p : ℕ}
 set_option maxHeartbeats 1800000
 
--- The last parameter records exactly which outer tips are allowed.
+-- The predicate records exactly which outer tips are allowed.
 -- All geometry uses the size and the exclusion from the hubs.
+-- Expose the width also for a short tip on the path at order nine.
 structure Leg (j : D.Area) (t : D.Gate) (d : ℕ)
-    (P : D.Area → Prop := fun i => D.LeafFee i d) where
+    (P : D.Area → Prop := fun i => D.LeafFee i d) (width : ℕ := 22+9*d) where
   hub : D.Area
   tip : D.Area
   post : D.Gate
@@ -23,7 +24,7 @@ structure Leg (j : D.Area) (t : D.Gate) (d : ℕ)
   edge : D.JoinAt hub tip post
   leaf : P tip
   outside : tip ∉ D.hubs
-  area : (D.clip tip).card=22+9*d
+  area : (D.clip tip).card=width
   apart : tip ≠ j
   diff : hub ≠ j
   color : D.hue t.val ≠ D.hue post.val

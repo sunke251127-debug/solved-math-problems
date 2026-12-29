@@ -1,8 +1,8 @@
 """Kernel replay for the contact and extremal tables, with optional distribution.
 
 Use 'plan' to check the dependency partition. A core build runs check.py
-with --replay --export DIR. Build each part (0 through 16) with 'piece'.
-The final 'join' requires all 18 same-source bundles. 'local' builds
+with --replay --export DIR. Build each part (0 through 21) with 'piece'.
+The final 'join' requires all 23 same-source bundles. 'local' builds
 everything in one empty directory and uses a single --fresh replay.
 All compilation modes need Lean and mathlib 4.28.0, never a network.
 """
@@ -23,11 +23,13 @@ BASE = PAGE.parent
 PROJECT = runpy.run_path(str(BASE/"check.py"))
 ROOT = set(PROJECT["NAMES"])
 PAGES = 11
-PARTS = PAGES+6
+PARTS = PAGES+11
 SIZE = {10: 60, 11: 157, 12: 411, 13: 1097}
 TABLES = [f"Table{n}" for n in SIZE]
 GLUE = TABLES + ["Complete6", "ChartJoin", "GeneralJoint", "MomentLaw", "JointWings", "BottomLaw", "StepLaw",
-                 "Line000", "Line010", "Line100", "DeepKeys", "LongResult", "WideResult", "SharedResult", "LastAudit"]
+                 "Line000", "Line010", "Line100", "DeepKeys", "LongResult", "WideResult", "SharedResult",
+                 "NineCollection"] + ["Test9p"+format(i, "05b").translate(str.maketrans("01","12")) for i in range(32)] + [
+                 "NineKeys", "NineCoverage", "NineResults", "LastAudit"]
 PART_NAMES = [f"part{i}" for i in range(PARTS)]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 CLAIMS = set("""Hex.Honey.Grow.table10
@@ -892,7 +894,255 @@ Hex.Honey.Grow.SignedList.complete
 Hex.Honey.Grow.SignedList.count
 Hex.Honey.Grow.SignedList.count_iff
 Hex.Honey.Grow.all_short_costs
-Hex.Honey.Grow.all_long_costs""".split())
+Hex.Honey.Grow.all_long_costs
+Hex.Honey.ThreeArms.Block.attach
+Hex.Honey.ThreeArms.Block.branches
+Hex.Honey.ThreeArms.Centre.rotates
+Hex.Honey.ThreeArms.Centre.flower_optimal
+Hex.Honey.ThreeArms.Centre.realizes
+Hex.Honey.ThreeArms.rotate
+Hex.Honey.ThreeArms.turn_three
+Hex.Honey.ThreeArms.turn_union
+Hex.Honey.ThreeArms.turn_card
+Hex.Honey.ThreeArms.turn_branch
+Hex.Honey.ThreeArms.rise_branch
+Hex.Honey.ThreeArms.gap
+Hex.Honey.ThreeArms.rotate_apart
+Hex.Honey.ThreeArms.first_gap
+Hex.Honey.ThreeArms.outside
+Hex.Honey.Grow.Band9ES.witness
+Hex.Honey.Grow.Band9ES.cover
+Hex.Honey.Grow.Band9FS.witness
+Hex.Honey.Grow.Band9FS.cover
+Hex.Honey.Grow.Band9HD.witness
+Hex.Honey.Grow.Band9HD.cover
+Hex.Honey.Grow.Band9HE.witness
+Hex.Honey.Grow.Band9HE.cover
+Hex.Honey.Grow.Band9SB.witness
+Hex.Honey.Grow.Band9SB.cover
+Hex.Honey.Grow.Band9SE.witness
+Hex.Honey.Grow.Band9SE.cover
+Hex.Honey.Grow.Band9SF.witness
+Hex.Honey.Grow.Band9SF.cover
+Hex.Honey.Grow.Band9TR.witness
+Hex.Honey.Grow.Analysis.card_mem
+Hex.Honey.Grow.Analysis.extra_mem
+Hex.Honey.Grow.Analysis.extra_separate
+Hex.Honey.Grow.Analysis.direct_separate
+Hex.Honey.Grow.Analysis.direct_cover
+Hex.Honey.Grow.Analysis.direct_count
+Hex.Honey.Renewal.join
+Hex.Honey.QuotientData.CenterTable.renewal
+Hex.Honey.Grow.NineBook.witness
+Hex.Honey.Grow.NineBook.coverage
+Hex.Honey.Grow.NineBook.unique
+Hex.Honey.Grow.report9
+Hex.Honey.Grow.complete9
+Hex.Honey.Grow.N_nine
+Hex.Honey.Grow.direct_nine
+Hex.Honey.Grow.mirror_nine
+Hex.Honey.Grow.half_nine
+Hex.Honey.Grow.rigid_nine
+Hex.Honey.Grow.nine_symmetries
+Hex.Honey.Grow.mirror_or_half
+Hex.Honey.Grow.classify_nine
+Hex.Honey.Grow.classify_nine_direct
+Hex.Honey.World.NineMiddle.sep
+Hex.Honey.World.NineMiddle.small
+Hex.Honey.World.NineMiddle.six
+Hex.Honey.World.NineMiddle.unit
+Hex.Honey.World.NineMiddle.edge
+Hex.Honey.World.NineMiddle.visible
+Hex.Honey.World.NineMiddle.bent
+Hex.Honey.World.binary_of_no_triples
+Hex.Honey.World.joint_sum_two
+Hex.Honey.World.joint_cost_one
+Hex.Honey.World.joint_cost_two
+Hex.Honey.World.binary_leaf_flat
+Hex.Honey.World.hub_only_zero
+Hex.Honey.World.nine_ends
+Hex.Honey.World.six_long
+Hex.Honey.World.five_regions
+Hex.Honey.World.four_regions
+Hex.Honey.World.five_centre
+Hex.Honey.World.eight_centre
+Hex.Honey.World.four_centre
+Hex.Honey.World.full_six
+Hex.Honey.World.double_zero
+Hex.Honey.World.bare_six
+Hex.Honey.World.bare_eight
+Hex.Honey.Charge.Pruned.keep
+Hex.Honey.World.pair_at
+Hex.Honey.World.NineMiddle.one_side
+Hex.Honey.World.NineMiddle.orient
+Hex.Honey.World.NineMiddle.single_bend
+Hex.Honey.World.ninth_binary
+Hex.Honey.World.two_joint_centre
+Hex.Honey.World.flat_frame_order
+Hex.Honey.World.ninth_flat
+Hex.Honey.World.flat_area
+Hex.Honey.World.three_regions
+Hex.Honey.QuotientData.credit_right
+Hex.Honey.QuotientData.CenterTable.half
+Hex.Honey.HalfCredit.fork
+Hex.Honey.Grow.sound_half
+Hex.Honey.Grow.ten_marked
+Hex.Honey.World.ten_leaf
+Hex.Honey.World.BentNine.distinct
+Hex.Honey.World.BentNine.short
+Hex.Honey.World.NineMiddle.two_arms
+Hex.Honey.World.NineMiddle.double_bend
+Hex.Honey.World.locate_middle
+Hex.Honey.World.ninth_positive
+Hex.Honey.World.BentNine.branch_side
+Hex.Honey.World.BentNine.leaf_clear
+Hex.Honey.World.BentNine.reached
+Hex.Honey.World.BentNine.two_paths
+Hex.Honey.Grow.extend_leads
+Hex.Honey.Grow.extend_hub
+Hex.Honey.Grow.cover_nine
+Hex.Honey.Grow.chart_route
+Hex.Honey.Grow.by_chart
+Hex.Honey.Grow.Leads.mono
+Hex.Honey.Grow.no_left
+Hex.Honey.Grow.no_right
+Hex.Honey.World.leaf_side
+Hex.Honey.World.twin_leaves
+Hex.Honey.World.TwoSides.swap
+Hex.Honey.World.TwoSides.locate
+Hex.Honey.World.Key.inactive_missing
+Hex.Honey.World.Key.prices
+Hex.Honey.World.ten_clip
+Hex.Honey.Quartic.possible
+Hex.Honey.Quartic.turning
+Hex.Honey.Quartic.moved
+Hex.Honey.Quartic.oriented
+Hex.Honey.Quartic.pose
+Hex.Honey.Quartic.obstructs_flip
+Hex.Honey.Quartic.obstructs_turn
+Hex.Honey.Congruent.fourth
+Hex.Honey.Grow.QPage.add
+Hex.Honey.Grow.QPage.cover
+Hex.Honey.Grow.QPage.book
+Hex.Honey.Grow.QBook.add
+Hex.Honey.Grow.QBook.total
+Hex.Honey.Grow.QBook.complete
+Hex.Honey.Grow.QBook.analysis
+Hex.Honey.Grow.Analysis.signs
+Hex.Honey.Grow.Analysis.filter_count
+Hex.Honey.Grow.Analysis.mirror_iff
+Hex.Honey.Grow.Analysis.mirror_count
+Hex.Honey.Grow.Analysis.half_count
+Hex.Honey.Quartic.residue_bound
+Hex.Honey.Quartic.signed_bound
+Hex.Honey.Quartic.label_as_residue
+Hex.Honey.Quartic.direct_label
+Hex.Honey.Quartic.direct_test
+Hex.Honey.Grow.QBook.residue_iff
+Hex.Honey.Grow.QBook.signed_iff
+Hex.Honey.Grow.QBook.empty_book
+Hex.Honey.Quartic.eval3_add
+Hex.Honey.Quartic.eval3_one
+Hex.Honey.Quartic.eval3_list
+Hex.Honey.Quartic.exact_cubic
+Hex.Honey.Quartic.obstructs_half
+Hex.Honey.Quartic.half_move
+Hex.Honey.Quartic.mirror_move
+Hex.Honey.Quartic.axis_move
+Hex.Honey.Quartic.phase_zero
+Hex.Honey.Quartic.cubic_move
+Hex.Honey.Quartic.Signs.move
+Hex.Honey.ParityMotion.zero_of_flip
+Hex.Honey.Quartic.Signs.only_half
+Hex.Honey.Quartic.checked_ok
+Hex.Honey.Quartic.table_exact
+Hex.Honey.Quartic.Measured.add
+Hex.Honey.Quartic.Measured.make
+Hex.Honey.Grow.QBook.report
+Hex.Honey.Grow.FullReport.tests
+Hex.Honey.Grow.FullReport.symmetry_counts
+Hex.Honey.Pose.zero_translation
+Hex.Honey.Quartic.Signs.nonempty
+Hex.Honey.Quartic.Signs.rigidity
+Hex.Honey.Quartic.Signs.either
+Hex.Honey.Grow.Analysis.spin_iff
+Hex.Honey.Grow.Analysis.disjoint_tests
+Hex.Honey.Grow.Analysis.asymmetric_count
+Hex.Honey.Quartic.read_append
+Hex.Honey.Quartic.read_info
+Hex.Honey.Quartic.eval_add
+Hex.Honey.Quartic.eval_one
+Hex.Honey.Quartic.eval_list
+Hex.Honey.Quartic.exact_moment
+Hex.Honey.Quartic.equal_label
+Hex.Honey.release_end
+Hex.Honey.Grow.review_app
+Hex.Honey.Grow.review_six
+Hex.Honey.Grow.addP10_checked
+Hex.Honey.no_sixth
+Hex.Honey.optimal_rotation
+Hex.Honey.threefold_no_half
+Hex.Honey.Pose.spin_map
+Hex.Honey.Pose.spin_keep
+Hex.Honey.Sixth.triangular
+Hex.Honey.Sixth.buried_cell
+Hex.Honey.Grow.SpinEnd86.shell
+Hex.Honey.Grow.SpinEnd86.table
+Hex.Honey.Grow.SpinEnd86.seed
+Hex.Honey.Grow.SpinHub.shell
+Hex.Honey.Grow.SpinHub.table
+Hex.Honey.Grow.SpinHub.sharp
+Hex.Honey.Grow.SpinHub.rotation
+Hex.Honey.Grow.SpinHub.socket0
+Hex.Honey.Grow.SpinHub.socket1
+Hex.Honey.Grow.SpinHub.socket2
+Hex.Honey.Grow.SpinHub.payment
+Hex.Honey.Grow.SpinHub.origin
+Hex.Honey.Grow.SpinSix.shell
+Hex.Honey.Grow.SpinSix.table
+Hex.Honey.Grow.SpinSix.sharp
+Hex.Honey.Grow.SpinSix.rotation
+Hex.Honey.threefold_optima
+Hex.Honey.Grow.SpinStep98.shell
+Hex.Honey.Grow.SpinStep98.table
+Hex.Honey.Grow.SpinStep98.seed
+Hex.Honey.Grow.SpinStep98.socket0
+Hex.Honey.Grow.SpinStep98.payment
+Hex.Honey.Grow.SpinStep98.step
+Hex.Honey.Grow.allTenMarks
+Hex.Honey.World.ThirdTurn.fixed_ports
+Hex.Honey.World.ThirdTurn.no_defect
+Hex.Honey.World.ThirdTurn.no_triples
+Hex.Honey.World.ThirdTurn.free_terminals
+Hex.Honey.World.core_move
+Hex.Honey.World.ThirdTurn.central_area
+Hex.Honey.World.ThirdTurn.center_size
+Hex.Honey.World.ThirdTurn.fixed_cell
+Hex.Honey.World.ThirdTurn.unique_center
+Hex.Honey.ThirdAction.inj
+Hex.Honey.ThirdAction.sum_three
+Hex.Honey.ThirdAction.card_three
+Hex.Honey.Triangular.cycles
+Hex.Honey.Triangular.unique
+Hex.Honey.Triangular.no_pair
+Hex.Honey.World.ThirdTurn.divisibility
+Hex.Honey.threefold_residue
+Hex.Honey.threefold_no_triples
+Hex.Honey.World.ThirdTurn.area
+Hex.Honey.World.ThirdTurn.port
+Hex.Honey.World.ThirdTurn.room
+Hex.Honey.World.ThirdTurn.clip_size
+Hex.Honey.World.ThirdTurn.triple_image
+Hex.Honey.World.ThirdTurn.area_action
+Hex.Honey.World.ThirdTurn.gate_action
+Hex.Honey.World.ThirdTurn.port_size
+Hex.Honey.World.ThirdTurn.no_edge
+Hex.Honey.ThreeCredit.first
+Hex.Honey.ThreeCredit.fork
+Hex.Honey.QuotientData.Socket.charge
+Hex.Honey.QuotientData.CenterTable.discount
+Hex.Honey.QuotientData.CenterTable.optimal_floor
+Hex.Honey.QuotientData.CenterTable.three""".split())
 
 
 def require(test, msg):
@@ -1280,6 +1530,373 @@ Empty10c5p0 Empty10c5p1 DuoResult AllCostsTen
     # Check the same 64 leaves in smaller Lean environments.
     owners[PART_NAMES[PAGES+5]].update("""Keys11p1111 Keys11p1112 Keys11p1121 Keys11p1122 Keys11p1211 Keys11p1212 Keys11p1221 Keys11p1222 Keys11p2111 Keys11p2112 Keys11p2121 Keys11p2122 Keys11p2211 Keys11p2212 Keys11p2221 Keys11p2222""".split())
     owners[PART_NAMES[PAGES]].update("""Keys9p11 Keys9p12 Keys9p21 Keys9p22 Keys10p1 Keys10p2""".split())
+    # Compile each new root together with all transitive imports.
+    # Only one owner can export each module. Common dependencies are
+    # recompiled and replayed in every part that needs them.
+    tag = PART_NAMES[17]
+    groups[tag].extend(["Band9HD", "Band9HE", "TenMarked", "ReviewP10"])
+    owners[tag].update("""
+Band9HD Band9HE Map9HD0p0x1 Map9HD0p0x2 Map9HE0p0x1 Map9HE0p0x2
+NineArmP10g0 NineArmP10g1 NineArmP10g10 NineArmP10g100 NineArmP10g101 NineArmP10g102
+NineArmP10g103 NineArmP10g104 NineArmP10g105 NineArmP10g106 NineArmP10g107 NineArmP10g108
+NineArmP10g109 NineArmP10g11 NineArmP10g110 NineArmP10g111 NineArmP10g112 NineArmP10g113
+NineArmP10g114 NineArmP10g115 NineArmP10g116 NineArmP10g117 NineArmP10g118 NineArmP10g119
+NineArmP10g12 NineArmP10g120 NineArmP10g121 NineArmP10g122 NineArmP10g123 NineArmP10g124
+NineArmP10g125 NineArmP10g126 NineArmP10g127 NineArmP10g128 NineArmP10g129 NineArmP10g13
+NineArmP10g130 NineArmP10g14 NineArmP10g15 NineArmP10g16 NineArmP10g17 NineArmP10g18
+NineArmP10g19 NineArmP10g2 NineArmP10g20 NineArmP10g21 NineArmP10g22 NineArmP10g23
+NineArmP10g24 NineArmP10g25 NineArmP10g26 NineArmP10g27 NineArmP10g28 NineArmP10g29
+NineArmP10g3 NineArmP10g30 NineArmP10g31 NineArmP10g32 NineArmP10g33 NineArmP10g34
+NineArmP10g35 NineArmP10g36 NineArmP10g37 NineArmP10g38 NineArmP10g39 NineArmP10g4
+NineArmP10g40 NineArmP10g41 NineArmP10g42 NineArmP10g43 NineArmP10g44 NineArmP10g45
+NineArmP10g46 NineArmP10g47 NineArmP10g48 NineArmP10g49 NineArmP10g5 NineArmP10g50
+NineArmP10g51 NineArmP10g52 NineArmP10g53 NineArmP10g54 NineArmP10g55 NineArmP10g56
+NineArmP10g57 NineArmP10g58 NineArmP10g59 NineArmP10g6 NineArmP10g60 NineArmP10g61
+NineArmP10g62 NineArmP10g63 NineArmP10g64 NineArmP10g65 NineArmP10g66 NineArmP10g67
+NineArmP10g68 NineArmP10g69 NineArmP10g7 NineArmP10g70 NineArmP10g71 NineArmP10g72
+NineArmP10g73 NineArmP10g74 NineArmP10g75 NineArmP10g76 NineArmP10g77 NineArmP10g78
+NineArmP10g79 NineArmP10g8 NineArmP10g80 NineArmP10g81 NineArmP10g82 NineArmP10g83
+NineArmP10g84 NineArmP10g85 NineArmP10g86 NineArmP10g87 NineArmP10g88 NineArmP10g89
+NineArmP10g9 NineArmP10g90 NineArmP10g91 NineArmP10g92 NineArmP10g93 NineArmP10g94
+NineArmP10g95 NineArmP10g96 NineArmP10g97 NineArmP10g98 NineArmP10g99 NinthDesk
+NinthFloors NinthHalf NinthLeaves NinthSides NinthTariff NinthTen
+Pane9HD0u0n0 Pane9HD0u0n0r0 Pane9HD0u0n0r108 Pane9HD0u0n0r12 Pane9HD0u0n0r120 Pane9HD0u0n0r132
+Pane9HD0u0n0r144 Pane9HD0u0n0r156 Pane9HD0u0n0r168 Pane9HD0u0n0r180 Pane9HD0u0n0r192 Pane9HD0u0n0r204
+Pane9HD0u0n0r216 Pane9HD0u0n0r228 Pane9HD0u0n0r24 Pane9HD0u0n0r240 Pane9HD0u0n0r252 Pane9HD0u0n0r36
+Pane9HD0u0n0r48 Pane9HD0u0n0r60 Pane9HD0u0n0r72 Pane9HD0u0n0r84 Pane9HD0u0n0r96 Pane9HD0u1n1
+Pane9HD0u1n1r0 Pane9HD0u1n1r12 Pane9HD0u2n2 Pane9HD0u2n2r0 Pane9HD0u2n2r12 Pane9HE0u0n3
+Pane9HE0u0n3r0 Pane9HE0u0n3r12 Pane9HE0u0n3r24 Pane9HE0u0n3r36 Pane9HE0u0n3r48 Pane9HE0u1n4
+Pane9HE0u1n4r0 Pane9HE0u1n4r12 Pane9HE0u1n4r24 Pane9HE0u1n4r36 Pane9HE0u1n4r48 Pane9HE0u2n5
+Pane9HE0u2n5r0 Pane9HE0u2n5r12 Pane9HE0u2n5r24 Pane9HE0u2n5r36 Pane9HE0u2n5r48 Quartic
+QuarticBook QuarticCubic QuarticProof QuarticRows ReviewAppend ReviewP10
+Rows9HD0p0x1r0 Rows9HD0p0x1r11 Rows9HD0p0x1r110 Rows9HD0p0x1r121 Rows9HD0p0x1r132 Rows9HD0p0x1r144
+Rows9HD0p0x1r155 Rows9HD0p0x1r166 Rows9HD0p0x1r177 Rows9HD0p0x1r188 Rows9HD0p0x1r199 Rows9HD0p0x1r210
+Rows9HD0p0x1r22 Rows9HD0p0x1r222 Rows9HD0p0x1r233 Rows9HD0p0x1r244 Rows9HD0p0x1r255 Rows9HD0p0x1r33
+Rows9HD0p0x1r44 Rows9HD0p0x1r55 Rows9HD0p0x1r66 Rows9HD0p0x1r77 Rows9HD0p0x1r88 Rows9HD0p0x1r99
+Rows9HD0p0x2r0 Rows9HD0p0x2r109 Rows9HD0p0x2r12 Rows9HD0p0x2r122 Rows9HD0p0x2r134 Rows9HD0p0x2r146
+Rows9HD0p0x2r158 Rows9HD0p0x2r171 Rows9HD0p0x2r184 Rows9HD0p0x2r197 Rows9HD0p0x2r218 Rows9HD0p0x2r239
+Rows9HD0p0x2r24 Rows9HD0p0x2r260 Rows9HD0p0x2r36 Rows9HD0p0x2r48 Rows9HD0p0x2r61 Rows9HD0p0x2r72
+Rows9HD0p0x2r85 Rows9HD0p0x2r97 Rows9HE0p0x1r0 Rows9HE0p0x1r11 Rows9HE0p0x1r14 Rows9HE0p0x1r18
+Rows9HE0p0x1r2 Rows9HE0p0x1r22 Rows9HE0p0x1r27 Rows9HE0p0x1r32 Rows9HE0p0x1r37 Rows9HE0p0x1r42
+Rows9HE0p0x1r47 Rows9HE0p0x1r5 Rows9HE0p0x1r8 Rows9HE0p0x2r0 Rows9HE0p0x2r10 Rows9HE0p0x2r14
+Rows9HE0p0x2r19 Rows9HE0p0x2r24 Rows9HE0p0x2r29 Rows9HE0p0x2r3 Rows9HE0p0x2r34 Rows9HE0p0x2r39
+Rows9HE0p0x2r44 Rows9HE0p0x2r49 Rows9HE0p0x2r6 TailsP10 TenBranches TenMark0
+TenMark1 TenMark10 TenMark11 TenMark12 TenMark13 TenMark14
+TenMark15 TenMark16 TenMark17 TenMark18 TenMark19 TenMark2
+TenMark20 TenMark21 TenMark22 TenMark23 TenMark24 TenMark25
+TenMark26 TenMark27 TenMark28 TenMark3 TenMark4 TenMark5
+TenMark6 TenMark7 TenMark8 TenMark9 TenMarked TenReview0
+TenReview1 TenReview2 TenReview3 TenReview4 TenReview4x0 TenReview4x1
+TenReview4x2 TenReview4x3 TenReview4x4 TenReview4x5 TenReview5 TenReview5x0
+TenReview5x1 TenReview5x2 TenReview5x3 TenReview5x4 TenReview5x5 TenReview6
+TenReview6x0 TenReview6x1 TenReview6x2 TenReview6x3 TenReview6x4 TenReview6x5
+TenReview7 TenReview8 TenReview8x0 TenReview8x1 TenReview8x2 TenReview8x3
+TenReview8x4 TenReview8x5 TenReview9 TenRows0 TenRows1 TenRows2
+TenRows3 TenRows4
+""".split())
+    tag = PART_NAMES[18]
+    groups[tag].extend(["Band9ES", "Band9TR"])
+    owners[tag].update("""
+Band9ES Band9TR Map9ES0p0x4 Map9ES0p0x5 Map9ES0p0x6 Map9ES0p0x7
+Map9ES0p2x5 Map9ES0p2x6 Map9ES10p0x4 Map9ES10p0x5 Map9ES10p0x6 Map9ES10p0x7
+Map9ES10p1x4 Map9ES10p1x5 Map9ES10p1x6 Map9ES10p1x7 Map9ES10p2x4 Map9ES10p2x5
+Map9ES10p2x6 Map9ES11p0x4 Map9ES11p0x5 Map9ES11p1x4 Map9ES11p1x5 Map9ES11p2x5
+Map9ES11p3x5 Map9ES13p0x4 Map9ES13p0x5 Map9ES13p1x4 Map9ES13p1x5 Map9ES13p2x5
+Map9ES13p3x5 Map9ES14p0x4 Map9ES14p0x5 Map9ES14p0x7 Map9ES14p1x4 Map9ES14p1x7
+Map9ES14p2x4 Map9ES15p0x5 Map9ES15p0x6 Map9ES15p1x5 Map9ES15p1x6 Map9ES15p2x5
+Map9ES15p2x6 Map9ES17p0x4 Map9ES17p0x5 Map9ES17p1x4 Map9ES17p1x5 Map9ES19p0x5
+Map9ES19p0x6 Map9ES19p1x5 Map9ES1p0x4 Map9ES1p0x5 Map9ES1p0x6 Map9ES1p0x7
+Map9ES1p1x4 Map9ES1p1x5 Map9ES1p1x6 Map9ES1p1x7 Map9ES1p2x4 Map9ES1p2x6
+Map9ES1p2x7 Map9ES1p3x4 Map9ES1p3x6 Map9ES1p3x7 Map9ES2p0x4 Map9ES2p0x5
+Map9ES2p0x6 Map9ES2p0x7 Map9ES2p1x4 Map9ES2p1x5 Map9ES2p1x6 Map9ES2p2x4
+Map9ES2p2x6 Map9ES2p3x4 Map9ES3p0x4 Map9ES3p0x5 Map9ES3p0x6 Map9ES3p0x7
+Map9ES3p1x4 Map9ES3p1x5 Map9ES3p1x7 Map9ES3p2x5 Map9ES4p0x4 Map9ES4p0x5
+Map9ES4p0x6 Map9ES4p0x7 Map9ES4p1x4 Map9ES4p1x5 Map9ES4p1x6 Map9ES4p1x7
+Map9ES4p2x4 Map9ES4p2x7 Map9ES4p3x5 Map9ES4p3x6 Map9ES5p0x4 Map9ES5p0x5
+Map9ES5p0x6 Map9ES5p0x7 Map9ES5p1x4 Map9ES5p1x5 Map9ES5p1x7 Map9ES6p0x4
+Map9ES6p0x5 Map9ES6p0x6 Map9ES6p0x7 Map9ES6p1x4 Map9ES6p1x5 Map9ES6p1x7
+Map9ES6p2x4 Map9ES6p2x5 Map9ES6p3x4 Map9ES7p0x4 Map9ES7p0x5 Map9ES7p0x6
+Map9ES7p0x7 Map9ES7p1x4 Map9ES7p1x5 Map9ES7p1x7 Map9ES7p2x5 Map9ES9p0x4
+Map9ES9p0x5 Map9ES9p1x4 Map9ES9p1x5 Map9ES9p3x4 Map9ES9p3x5 Map9TR1p0x1
+Map9TR2p0x1 Map9TR3p0x1 Map9TR4p0x1 NineBaseES0 NineBaseES0p0x4 NineBaseES0p0x5
+NineBaseES0p0x6 NineBaseES0p0x7 NineBaseES0p2x5 NineBaseES0p2x6 NineBaseES1 NineBaseES10
+NineBaseES10p0x4 NineBaseES10p0x5 NineBaseES10p0x6 NineBaseES10p0x7 NineBaseES10p1x4 NineBaseES10p1x5
+NineBaseES10p1x6 NineBaseES10p1x7 NineBaseES10p2x4 NineBaseES10p2x5 NineBaseES10p2x6 NineBaseES11
+NineBaseES11p0x4 NineBaseES11p0x5 NineBaseES11p1x4 NineBaseES11p1x5 NineBaseES11p2x5 NineBaseES11p3x5
+NineBaseES12 NineBaseES13 NineBaseES13p0x4 NineBaseES13p0x5 NineBaseES13p1x4 NineBaseES13p1x5
+NineBaseES13p2x5 NineBaseES13p3x5 NineBaseES14 NineBaseES14p0x4 NineBaseES14p0x5 NineBaseES14p0x7
+NineBaseES14p1x4 NineBaseES14p1x7 NineBaseES14p2x4 NineBaseES15 NineBaseES15p0x5 NineBaseES15p0x6
+NineBaseES15p1x5 NineBaseES15p1x6 NineBaseES15p2x5 NineBaseES15p2x6 NineBaseES16 NineBaseES17
+NineBaseES17p0x4 NineBaseES17p0x5 NineBaseES17p1x4 NineBaseES17p1x5 NineBaseES18 NineBaseES19
+NineBaseES19p0x5 NineBaseES19p0x6 NineBaseES19p1x5 NineBaseES1p0x4 NineBaseES1p0x5 NineBaseES1p0x6
+NineBaseES1p0x7 NineBaseES1p1x4 NineBaseES1p1x5 NineBaseES1p1x6 NineBaseES1p1x7 NineBaseES1p2x4
+NineBaseES1p2x6 NineBaseES1p2x7 NineBaseES1p3x4 NineBaseES1p3x6 NineBaseES1p3x7 NineBaseES2
+NineBaseES2p0x4 NineBaseES2p0x5 NineBaseES2p0x6 NineBaseES2p0x7 NineBaseES2p1x4 NineBaseES2p1x5
+NineBaseES2p1x6 NineBaseES2p2x4 NineBaseES2p2x6 NineBaseES2p3x4 NineBaseES3 NineBaseES3p0x4
+NineBaseES3p0x5 NineBaseES3p0x6 NineBaseES3p0x7 NineBaseES3p1x4 NineBaseES3p1x5 NineBaseES3p1x7
+NineBaseES3p2x5 NineBaseES4 NineBaseES4p0x4 NineBaseES4p0x5 NineBaseES4p0x6 NineBaseES4p0x7
+NineBaseES4p1x4 NineBaseES4p1x5 NineBaseES4p1x6 NineBaseES4p1x7 NineBaseES4p2x4 NineBaseES4p2x7
+NineBaseES4p3x5 NineBaseES4p3x6 NineBaseES5 NineBaseES5p0x4 NineBaseES5p0x5 NineBaseES5p0x6
+NineBaseES5p0x7 NineBaseES5p1x4 NineBaseES5p1x5 NineBaseES5p1x7 NineBaseES6 NineBaseES6p0x4
+NineBaseES6p0x5 NineBaseES6p0x6 NineBaseES6p0x7 NineBaseES6p1x4 NineBaseES6p1x5 NineBaseES6p1x7
+NineBaseES6p2x4 NineBaseES6p2x5 NineBaseES6p3x4 NineBaseES7 NineBaseES7p0x4 NineBaseES7p0x5
+NineBaseES7p0x6 NineBaseES7p0x7 NineBaseES7p1x4 NineBaseES7p1x5 NineBaseES7p1x7 NineBaseES7p2x5
+NineBaseES8 NineBaseES9 NineBaseES9p0x4 NineBaseES9p0x5 NineBaseES9p1x4 NineBaseES9p1x5
+NineBaseES9p3x4 NineBaseES9p3x5 NinthRoute Pane9ES0u0n31 Pane9ES0u0n31r0 Pane9ES0u0n31r12
+Pane9ES0u4n32 Pane9ES0u4n32r0 Pane9ES0u4n32r12 Pane9ES0u7n33 Pane9ES0u7n33r0 Pane9ES0u7n33r12
+Pane9ES10u0n88 Pane9ES10u0n88r0 Pane9ES10u0n88r12 Pane9ES10u1n93 Pane9ES10u4n89 Pane9ES10u5n90
+Pane9ES10u6n91 Pane9ES10u6n91r0 Pane9ES10u6n91r12 Pane9ES10u7n92 Pane9ES11u0n94 Pane9ES11u0n94r0
+Pane9ES11u0n94r12 Pane9ES11u1n97 Pane9ES11u2n98 Pane9ES11u3n99 Pane9ES11u4n95 Pane9ES11u5n96
+Pane9ES13u0n100 Pane9ES13u0n100r0 Pane9ES13u0n100r12 Pane9ES13u1n103 Pane9ES13u2n104 Pane9ES13u2n104r0
+Pane9ES13u2n104r12 Pane9ES13u4n101 Pane9ES13u5n102 Pane9ES14u0n105 Pane9ES14u1n109 Pane9ES14u1n109r0
+Pane9ES14u1n109r12 Pane9ES14u2n111 Pane9ES14u4n106 Pane9ES14u4n112 Pane9ES14u5n107 Pane9ES14u7n108
+Pane9ES14u7n108r0 Pane9ES14u7n108r12 Pane9ES14u7n110 Pane9ES14u7n110r0 Pane9ES14u7n110r12 Pane9ES15u0n113
+Pane9ES15u1n115 Pane9ES15u1n115r0 Pane9ES15u1n115r12 Pane9ES15u5n114 Pane9ES15u5n114r0 Pane9ES15u5n114r12
+Pane9ES17u1n116 Pane9ES17u1n116r0 Pane9ES17u1n116r12 Pane9ES17u4n117 Pane9ES17u5n118 Pane9ES19u0n119
+Pane9ES19u0n119r0 Pane9ES19u0n119r12 Pane9ES19u1n122 Pane9ES19u5n120 Pane9ES19u6n121 Pane9ES19u6n121r0
+Pane9ES19u6n121r12 Pane9ES1u0n34 Pane9ES1u0n34r0 Pane9ES1u0n34r12 Pane9ES1u1n38 Pane9ES1u2n39
+Pane9ES1u2n39r0 Pane9ES1u2n39r12 Pane9ES1u4n35 Pane9ES1u5n36 Pane9ES1u6n37 Pane9ES1u6n37r0
+Pane9ES1u6n37r12 Pane9ES2u0n40 Pane9ES2u0n40r0 Pane9ES2u0n40r12 Pane9ES2u1n45 Pane9ES2u1n45r0
+Pane9ES2u1n45r12 Pane9ES2u2n46 Pane9ES2u3n47 Pane9ES2u4n41 Pane9ES2u5n42 Pane9ES2u5n42r0
+Pane9ES2u5n42r12 Pane9ES2u6n43 Pane9ES2u7n44 Pane9ES2u7n44r0 Pane9ES2u7n44r12 Pane9ES3u0n48
+Pane9ES3u0n48r0 Pane9ES3u0n48r12 Pane9ES3u1n53 Pane9ES3u2n54 Pane9ES3u4n49 Pane9ES3u5n50
+Pane9ES3u6n51 Pane9ES3u6n51r0 Pane9ES3u6n51r12 Pane9ES3u7n52 Pane9ES4u0n55 Pane9ES4u1n60
+Pane9ES4u2n61 Pane9ES4u2n61r0 Pane9ES4u2n61r12 Pane9ES4u3n62 Pane9ES4u4n56 Pane9ES4u5n57
+Pane9ES4u5n57r0 Pane9ES4u5n57r12 Pane9ES4u6n58 Pane9ES4u7n59 Pane9ES5u0n63 Pane9ES5u1n67
+Pane9ES5u4n64 Pane9ES5u5n65 Pane9ES5u5n65r0 Pane9ES5u5n65r12 Pane9ES5u6n66 Pane9ES6u0n68
+Pane9ES6u0n68r0 Pane9ES6u0n68r12 Pane9ES6u1n72 Pane9ES6u2n74 Pane9ES6u5n69 Pane9ES6u5n75
+Pane9ES6u6n70 Pane9ES6u6n70r0 Pane9ES6u6n70r12 Pane9ES6u7n71 Pane9ES6u7n73 Pane9ES7u0n76
+Pane9ES7u1n81 Pane9ES7u1n81r0 Pane9ES7u1n81r12 Pane9ES7u2n83 Pane9ES7u2n83r0 Pane9ES7u2n83r12
+Pane9ES7u4n77 Pane9ES7u4n77r0 Pane9ES7u4n77r12 Pane9ES7u4n82 Pane9ES7u4n82r0 Pane9ES7u4n82r12
+Pane9ES7u5n78 Pane9ES7u5n78r0 Pane9ES7u5n78r12 Pane9ES7u5n84 Pane9ES7u5n84r0 Pane9ES7u5n84r12
+Pane9ES7u6n79 Pane9ES7u7n80 Pane9ES9u0n85 Pane9ES9u1n87 Pane9ES9u4n86 QuarticClass
+QuarticCode QuarticMove Ring9ES0 Ring9ES1 Ring9ES10 Ring9ES11
+Ring9ES12 Ring9ES13 Ring9ES14 Ring9ES15 Ring9ES16 Ring9ES17
+Ring9ES18 Ring9ES19 Ring9ES2 Ring9ES3 Ring9ES4 Ring9ES5
+Ring9ES6 Ring9ES7 Ring9ES8 Ring9ES9 Rows9ES0p0x4r0 Rows9ES0p0x7r0
+Rows9ES10p0x4r0 Rows9ES10p0x5r0 Rows9ES10p0x6r0 Rows9ES10p0x6r11 Rows9ES10p0x7r0 Rows9ES10p1x4r0
+Rows9ES10p1x5r0 Rows9ES10p1x6r0 Rows9ES10p1x7r0 Rows9ES11p0x4r0 Rows9ES11p0x5r0 Rows9ES11p1x4r0
+Rows9ES11p1x5r0 Rows9ES11p2x5r0 Rows9ES11p3x5r0 Rows9ES13p0x4r0 Rows9ES13p0x5r0 Rows9ES13p1x4r0
+Rows9ES13p1x5r0 Rows9ES13p2x5r0 Rows9ES14p0x4r0 Rows9ES14p0x5r0 Rows9ES14p0x7r0 Rows9ES14p1x4r0
+Rows9ES14p1x7r0 Rows9ES14p2x4r0 Rows9ES15p0x5r0 Rows9ES15p1x5r0 Rows9ES15p1x5r11 Rows9ES17p1x4r0
+Rows9ES17p1x5r0 Rows9ES19p0x5r0 Rows9ES19p0x6r0 Rows9ES19p1x5r0 Rows9ES1p0x4r0 Rows9ES1p0x5r0
+Rows9ES1p0x6r0 Rows9ES1p0x6r11 Rows9ES1p1x4r0 Rows9ES1p1x5r0 Rows9ES1p1x6r0 Rows9ES1p2x4r0
+Rows9ES1p2x6r0 Rows9ES2p0x4r0 Rows9ES2p0x5r0 Rows9ES2p0x6r0 Rows9ES2p0x7r0 Rows9ES2p1x4r0
+Rows9ES2p1x5r0 Rows9ES2p1x6r0 Rows9ES2p2x4r0 Rows9ES2p2x6r0 Rows9ES2p3x4r0 Rows9ES3p0x4r0
+Rows9ES3p0x5r0 Rows9ES3p0x6r0 Rows9ES3p0x7r0 Rows9ES3p1x4r0 Rows9ES3p1x5r0 Rows9ES3p1x7r0
+Rows9ES3p2x5r0 Rows9ES4p0x4r0 Rows9ES4p0x5r0 Rows9ES4p0x6r0 Rows9ES4p0x7r0 Rows9ES4p1x4r0
+Rows9ES4p1x5r0 Rows9ES4p1x6r0 Rows9ES4p1x7r0 Rows9ES4p2x4r0 Rows9ES4p2x7r0 Rows9ES4p3x5r0
+Rows9ES4p3x6r0 Rows9ES5p0x4r0 Rows9ES5p0x5r0 Rows9ES5p0x6r0 Rows9ES5p1x4r0 Rows9ES5p1x5r0
+Rows9ES6p0x5r0 Rows9ES6p0x6r0 Rows9ES6p0x7r0 Rows9ES6p1x5r0 Rows9ES6p1x7r0 Rows9ES6p2x5r0
+Rows9ES7p0x4r0 Rows9ES7p0x5r0 Rows9ES7p0x6r0 Rows9ES7p0x7r0 Rows9ES7p1x4r0 Rows9ES7p1x5r0
+Rows9ES7p1x7r0 Rows9ES7p2x5r0 Rows9ES9p0x4r0 Rows9ES9p1x4r0 Rows9TR1p0x1r0 Rows9TR1p0x1r12
+Rows9TR1p0x1r17 Rows9TR1p0x1r22 Rows9TR1p0x1r27 Rows9TR1p0x1r3 Rows9TR1p0x1r32 Rows9TR1p0x1r37
+Rows9TR1p0x1r42 Rows9TR1p0x1r47 Rows9TR1p0x1r8 Rows9TR2p0x1r0 Rows9TR2p0x1r10 Rows9TR2p0x1r15
+Rows9TR2p0x1r20 Rows9TR2p0x1r24 Rows9TR2p0x1r27 Rows9TR2p0x1r30 Rows9TR2p0x1r33 Rows9TR2p0x1r36
+Rows9TR2p0x1r39 Rows9TR2p0x1r42 Rows9TR2p0x1r45 Rows9TR2p0x1r5 Rows9TR3p0x1r0 Rows9TR3p0x1r13
+Rows9TR3p0x1r19 Rows9TR3p0x1r23 Rows9TR3p0x1r26 Rows9TR3p0x1r29 Rows9TR3p0x1r32 Rows9TR3p0x1r35
+Rows9TR3p0x1r38 Rows9TR3p0x1r4 Rows9TR3p0x1r41 Rows9TR3p0x1r44 Rows9TR3p0x1r47 Rows9TR3p0x1r9
+Rows9TR4p0x1r0 Rows9TR4p0x1r13 Rows9TR4p0x1r20 Rows9TR4p0x1r28 Rows9TR4p0x1r34 Rows9TR4p0x1r40
+Rows9TR4p0x1r46 Rows9TR4p0x1r7
+""".split())
+    tag = PART_NAMES[19]
+    groups[tag].extend(["Band9SB"])
+    owners[tag].update("""
+Band9SB Map9SB0p0x1 Map9SB0p0x2 Map9SB0p0x3 Map9SB1p0x1 Map9SB1p0x2
+Map9SB1p0x3 Map9SB1p0x4 Map9SB1p0x5 Map9SB1p1x0 Map9SB1p1x2 Map9SB1p1x3
+Map9SB1p1x4 Map9SB1p1x5 Map9SB1p2x0 Map9SB1p2x1 Map9SB1p2x3 Map9SB1p2x4
+Map9SB1p2x5 Map9SB3p0x1 Map9SB3p0x2 Map9SB3p0x3 Map9SB3p0x4 Map9SB3p0x5
+NineArmVg0 NineArmVg1 NineArmVg10 NineArmVg2 NineArmVg3 NineArmVg4
+NineArmVg5 NineArmVg6 NineArmVg7 NineArmVg8 NineArmVg9 NineBaseSF0
+NineBaseSF0p0x1 NineBaseSF0p0x2 NineBaseSF0p0x3 NineBaseSF1 NineBaseSF1p0x1 NineBaseSF1p0x2
+NineBaseSF1p0x3 NineBaseSF1p0x4 NineBaseSF1p0x5 NineBaseSF1p1x0 NineBaseSF1p1x2 NineBaseSF1p1x3
+NineBaseSF1p1x4 NineBaseSF1p1x5 NineBaseSF1p2x0 NineBaseSF1p2x1 NineBaseSF1p2x3 NineBaseSF1p2x4
+NineBaseSF1p2x5 NineBaseSF2 NineBaseSF3 NineBaseSF3p0x1 NineBaseSF3p0x2 NineBaseSF3p0x3
+NineBaseSF3p0x4 NineBaseSF3p0x5 NineBaseSF4 Pane9SB0u0n153 Pane9SB0u0n153r0 Pane9SB0u0n153r12
+Pane9SB0u0n153r24 Pane9SB0u0n153r36 Pane9SB1u0n154 Pane9SB1u0n154r0 Pane9SB1u0n154r12 Pane9SB1u1n155
+Pane9SB1u2n156 Pane9SB1u2n156r0 Pane9SB1u2n156r12 Pane9SB1u2n156r24 Pane9SB1u2n156r36 Pane9SB3u0n157
+Pane9SB3u0n157r0 Pane9SB3u0n157r12 Pane9SF0u1n135 Pane9SF0u1n135r0 Pane9SF0u1n135r12 Pane9SF0u1n135r24
+Pane9SF0u1n135r36 Pane9SF0u1n135r48 Pane9SF0u1n135r60 Pane9SF0u1n135r72 Pane9SF0u1n135r84 Pane9SF0u2n136
+Pane9SF0u2n136r0 Pane9SF0u2n136r12 Pane9SF0u2n136r24 Pane9SF0u2n136r36 Pane9SF0u2n136r48 Pane9SF0u2n136r60
+Pane9SF0u2n136r72 Pane9SF0u2n136r84 Pane9SF0u3n137 Pane9SF0u3n137r0 Pane9SF0u3n137r12 Pane9SF0u3n137r24
+Pane9SF0u3n137r36 Pane9SF0u3n137r48 Pane9SF0u3n137r60 Pane9SF0u3n137r72 Pane9SF0u3n137r84 Pane9SF1u0n145
+Pane9SF1u0n145r0 Pane9SF1u0n145r12 Pane9SF1u0n145r24 Pane9SF1u0n145r36 Pane9SF1u0n145r48 Pane9SF1u1n139
+Pane9SF1u1n139r0 Pane9SF1u1n139r12 Pane9SF1u2n140 Pane9SF1u2n140r0 Pane9SF1u2n140r12 Pane9SF1u2n140r24
+Pane9SF1u2n140r36 Pane9SF1u2n140r48 Pane9SF1u2n140r60 Pane9SF1u2n140r72 Pane9SF1u2n140r84 Pane9SF1u3n141
+Pane9SF1u3n141r0 Pane9SF1u3n141r12 Pane9SF1u4n142 Pane9SF1u4n142r0 Pane9SF1u4n142r12 Pane9SF1u4n142r24
+Pane9SF1u4n142r36 Pane9SF1u4n142r48 Pane9SF1u4n142r60 Pane9SF1u4n142r72 Pane9SF1u4n142r84 Pane9SF1u5n143
+Pane9SF1u5n143r0 Pane9SF1u5n143r12 Pane9SF1u5n143r24 Pane9SF1u5n143r36 Pane9SF1u5n143r48 Pane9SF3u1n148
+Pane9SF3u1n148r0 Pane9SF3u1n148r12 Pane9SF3u1n148r24 Pane9SF3u1n148r36 Pane9SF3u1n148r48 Pane9SF3u2n149
+Pane9SF3u2n149r0 Pane9SF3u2n149r12 Pane9SF3u2n149r24 Pane9SF3u2n149r36 Pane9SF3u2n149r48 Pane9SF3u3n150
+Pane9SF3u3n150r0 Pane9SF3u3n150r12 Pane9SF3u3n150r24 Pane9SF3u3n150r36 Pane9SF3u3n150r48 Pane9SF3u4n151
+Pane9SF3u4n151r0 Pane9SF3u4n151r12 Pane9SF3u4n151r24 Pane9SF3u4n151r36 Pane9SF3u4n151r48 Pane9SF3u5n152
+Pane9SF3u5n152r0 Pane9SF3u5n152r12 Pane9SF3u5n152r24 Pane9SF3u5n152r36 Pane9SF3u5n152r48 Ring9SB0
+Ring9SB1 Ring9SB2 Ring9SB3 Ring9SB4 Rows9SB0p0x1r0 Rows9SB0p0x1r1
+Rows9SB0p0x1r10 Rows9SB0p0x1r11 Rows9SB0p0x1r13 Rows9SB0p0x1r14 Rows9SB0p0x1r15 Rows9SB0p0x1r17
+Rows9SB0p0x1r19 Rows9SB0p0x1r2 Rows9SB0p0x1r20 Rows9SB0p0x1r21 Rows9SB0p0x1r22 Rows9SB0p0x1r23
+Rows9SB0p0x1r24 Rows9SB0p0x1r25 Rows9SB0p0x1r27 Rows9SB0p0x1r28 Rows9SB0p0x1r29 Rows9SB0p0x1r3
+Rows9SB0p0x1r30 Rows9SB0p0x1r31 Rows9SB0p0x1r32 Rows9SB0p0x1r33 Rows9SB0p0x1r34 Rows9SB0p0x1r35
+Rows9SB0p0x1r36 Rows9SB0p0x1r37 Rows9SB0p0x1r38 Rows9SB0p0x1r39 Rows9SB0p0x1r4 Rows9SB0p0x1r40
+Rows9SB0p0x1r41 Rows9SB0p0x1r5 Rows9SB0p0x1r6 Rows9SB0p0x1r8 Rows9SB0p0x1r9 Rows9SB0p0x2r0
+Rows9SB0p0x2r1 Rows9SB0p0x2r10 Rows9SB0p0x2r11 Rows9SB0p0x2r12 Rows9SB0p0x2r13 Rows9SB0p0x2r14
+Rows9SB0p0x2r15 Rows9SB0p0x2r16 Rows9SB0p0x2r17 Rows9SB0p0x2r18 Rows9SB0p0x2r19 Rows9SB0p0x2r2
+Rows9SB0p0x2r21 Rows9SB0p0x2r23 Rows9SB0p0x2r25 Rows9SB0p0x2r27 Rows9SB0p0x2r29 Rows9SB0p0x2r3
+Rows9SB0p0x2r32 Rows9SB0p0x2r35 Rows9SB0p0x2r38 Rows9SB0p0x2r4 Rows9SB0p0x2r41 Rows9SB0p0x2r5
+Rows9SB0p0x2r6 Rows9SB0p0x2r7 Rows9SB0p0x2r8 Rows9SB0p0x3r0 Rows9SB0p0x3r1 Rows9SB0p0x3r10
+Rows9SB0p0x3r11 Rows9SB0p0x3r12 Rows9SB0p0x3r13 Rows9SB0p0x3r14 Rows9SB0p0x3r15 Rows9SB0p0x3r16
+Rows9SB0p0x3r17 Rows9SB0p0x3r18 Rows9SB0p0x3r19 Rows9SB0p0x3r2 Rows9SB0p0x3r20 Rows9SB0p0x3r21
+Rows9SB0p0x3r22 Rows9SB0p0x3r23 Rows9SB0p0x3r24 Rows9SB0p0x3r25 Rows9SB0p0x3r26 Rows9SB0p0x3r27
+Rows9SB0p0x3r28 Rows9SB0p0x3r29 Rows9SB0p0x3r3 Rows9SB0p0x3r30 Rows9SB0p0x3r31 Rows9SB0p0x3r32
+Rows9SB0p0x3r33 Rows9SB0p0x3r34 Rows9SB0p0x3r35 Rows9SB0p0x3r36 Rows9SB0p0x3r37 Rows9SB0p0x3r38
+Rows9SB0p0x3r39 Rows9SB0p0x3r4 Rows9SB0p0x3r40 Rows9SB0p0x3r41 Rows9SB0p0x3r5 Rows9SB0p0x3r6
+Rows9SB0p0x3r7 Rows9SB0p0x3r8 Rows9SB0p0x3r9 Rows9SB1p0x1r0 Rows9SB1p0x1r12 Rows9SB1p0x1r18
+Rows9SB1p0x1r6 Rows9SB1p0x2r0 Rows9SB1p0x2r1 Rows9SB1p0x2r10 Rows9SB1p0x2r11 Rows9SB1p0x2r12
+Rows9SB1p0x2r14 Rows9SB1p0x2r15 Rows9SB1p0x2r16 Rows9SB1p0x2r17 Rows9SB1p0x2r18 Rows9SB1p0x2r19
+Rows9SB1p0x2r2 Rows9SB1p0x2r20 Rows9SB1p0x2r21 Rows9SB1p0x2r22 Rows9SB1p0x2r23 Rows9SB1p0x2r3
+Rows9SB1p0x2r4 Rows9SB1p0x2r5 Rows9SB1p0x2r6 Rows9SB1p0x2r7 Rows9SB1p0x2r8 Rows9SB1p0x2r9
+Rows9SB1p0x3r0 Rows9SB1p0x3r17 Rows9SB1p0x3r6 Rows9SB1p0x4r0 Rows9SB1p0x4r10 Rows9SB1p0x4r12
+Rows9SB1p0x4r13 Rows9SB1p0x4r14 Rows9SB1p0x4r15 Rows9SB1p0x4r16 Rows9SB1p0x4r17 Rows9SB1p0x4r18
+Rows9SB1p0x4r19 Rows9SB1p0x4r2 Rows9SB1p0x4r20 Rows9SB1p0x4r21 Rows9SB1p0x4r22 Rows9SB1p0x4r4
+Rows9SB1p0x4r6 Rows9SB1p0x4r8 Rows9SB1p0x5r0 Rows9SB1p0x5r12 Rows9SB1p0x5r15 Rows9SB1p0x5r18
+Rows9SB1p0x5r21 Rows9SB1p0x5r3 Rows9SB1p0x5r6 Rows9SB1p0x5r9 Rows9SB1p1x0r0 Rows9SB1p1x0r3
+Rows9SB1p1x0r6 Rows9SB1p1x0r9 Rows9SB1p1x2r0 Rows9SB1p1x2r1 Rows9SB1p1x2r10 Rows9SB1p1x2r11
+Rows9SB1p1x2r2 Rows9SB1p1x2r3 Rows9SB1p1x2r4 Rows9SB1p1x2r5 Rows9SB1p1x2r6 Rows9SB1p1x2r7
+Rows9SB1p1x2r8 Rows9SB1p1x2r9 Rows9SB1p1x3r0 Rows9SB1p1x3r6 Rows9SB1p1x4r0 Rows9SB1p1x4r10
+Rows9SB1p1x4r2 Rows9SB1p1x4r4 Rows9SB1p1x4r6 Rows9SB1p1x4r8 Rows9SB1p1x5r0 Rows9SB1p1x5r10
+Rows9SB1p1x5r5 Rows9SB1p2x0r0 Rows9SB1p2x0r12 Rows9SB1p2x0r15 Rows9SB1p2x0r18 Rows9SB1p2x0r21
+Rows9SB1p2x0r24 Rows9SB1p2x0r27 Rows9SB1p2x0r3 Rows9SB1p2x0r30 Rows9SB1p2x0r33 Rows9SB1p2x0r36
+Rows9SB1p2x0r39 Rows9SB1p2x0r6 Rows9SB1p2x0r9 Rows9SB1p2x1r0 Rows9SB1p2x1r12 Rows9SB1p2x1r18
+Rows9SB1p2x1r24 Rows9SB1p2x1r30 Rows9SB1p2x1r36 Rows9SB1p2x1r6 Rows9SB1p2x3r0 Rows9SB1p2x3r14
+Rows9SB1p2x3r22 Rows9SB1p2x3r29 Rows9SB1p2x3r35 Rows9SB1p2x3r41 Rows9SB1p2x3r6 Rows9SB1p2x4r0
+Rows9SB1p2x4r1 Rows9SB1p2x4r10 Rows9SB1p2x4r11 Rows9SB1p2x4r12 Rows9SB1p2x4r13 Rows9SB1p2x4r14
+Rows9SB1p2x4r15 Rows9SB1p2x4r16 Rows9SB1p2x4r17 Rows9SB1p2x4r18 Rows9SB1p2x4r19 Rows9SB1p2x4r2
+Rows9SB1p2x4r20 Rows9SB1p2x4r21 Rows9SB1p2x4r22 Rows9SB1p2x4r23 Rows9SB1p2x4r24 Rows9SB1p2x4r25
+Rows9SB1p2x4r26 Rows9SB1p2x4r27 Rows9SB1p2x4r28 Rows9SB1p2x4r29 Rows9SB1p2x4r3 Rows9SB1p2x4r30
+Rows9SB1p2x4r31 Rows9SB1p2x4r32 Rows9SB1p2x4r33 Rows9SB1p2x4r34 Rows9SB1p2x4r35 Rows9SB1p2x4r36
+Rows9SB1p2x4r37 Rows9SB1p2x4r38 Rows9SB1p2x4r39 Rows9SB1p2x4r4 Rows9SB1p2x4r40 Rows9SB1p2x4r41
+Rows9SB1p2x4r5 Rows9SB1p2x4r6 Rows9SB1p2x4r7 Rows9SB1p2x4r8 Rows9SB1p2x4r9 Rows9SB1p2x5r0
+Rows9SB1p2x5r13 Rows9SB1p2x5r16 Rows9SB1p2x5r19 Rows9SB1p2x5r24 Rows9SB1p2x5r29 Rows9SB1p2x5r3
+Rows9SB1p2x5r34 Rows9SB1p2x5r39 Rows9SB1p2x5r6 Rows9SB1p2x5r9 Rows9SB3p0x1r0 Rows9SB3p0x1r12
+Rows9SB3p0x1r15 Rows9SB3p0x1r18 Rows9SB3p0x1r21 Rows9SB3p0x1r3 Rows9SB3p0x1r6 Rows9SB3p0x1r9
+Rows9SB3p0x2r0 Rows9SB3p0x2r12 Rows9SB3p0x2r15 Rows9SB3p0x2r18 Rows9SB3p0x2r21 Rows9SB3p0x2r3
+Rows9SB3p0x2r6 Rows9SB3p0x2r9 Rows9SB3p0x3r0 Rows9SB3p0x3r10 Rows9SB3p0x3r15 Rows9SB3p0x3r20
+Rows9SB3p0x3r3 Rows9SB3p0x3r6 Rows9SB3p0x4r0 Rows9SB3p0x4r10 Rows9SB3p0x4r14 Rows9SB3p0x4r17
+Rows9SB3p0x4r20 Rows9SB3p0x4r5 Rows9SB3p0x5r0 Rows9SB3p0x5r12 Rows9SB3p0x5r15 Rows9SB3p0x5r18
+Rows9SB3p0x5r21 Rows9SB3p0x5r3 Rows9SB3p0x5r6 Rows9SB3p0x5r9 TailsV
+""".split())
+    tag = PART_NAMES[20]
+    groups[tag].extend(["Band9SF", "Band9FS"])
+    owners[tag].update("""
+Band9FS Band9SF Map9FS0p2x0 Map9FS0p2x1 Map9FS1p2x0 Map9FS1p2x1
+Map9FS1p2x4 Map9FS1p3x0 Map9FS1p3x1 Map9FS1p3x4 Map9FS2p0x3 Map9FS2p1x3
+Map9SF0p0x1 Map9SF0p0x2 Map9SF0p0x3 Map9SF1p0x1 Map9SF1p0x2 Map9SF1p0x3
+Map9SF1p0x4 Map9SF1p0x5 Map9SF1p1x0 Map9SF1p1x2 Map9SF1p1x3 Map9SF1p1x4
+Map9SF1p1x5 Map9SF1p2x0 Map9SF1p2x1 Map9SF1p2x3 Map9SF1p2x4 Map9SF1p2x5
+Map9SF3p0x1 Map9SF3p0x2 Map9SF3p0x3 Map9SF3p0x4 Map9SF3p0x5 NineArm5g0
+NineArm5g1 NineArm5g2 NineArm5g3 NineArm5g4 NineArmWg0 NineArmWg1
+NineArmWg10 NineArmWg11 NineArmWg12 NineArmWg13 NineArmWg14 NineArmWg15
+NineArmWg16 NineArmWg17 NineArmWg18 NineArmWg19 NineArmWg2 NineArmWg3
+NineArmWg4 NineArmWg5 NineArmWg6 NineArmWg7 NineArmWg8 NineArmWg9
+NineBaseFS0 NineBaseFS0p2x0 NineBaseFS0p2x1 NineBaseFS1 NineBaseFS1p2x0 NineBaseFS1p2x1
+NineBaseFS1p2x4 NineBaseFS1p3x0 NineBaseFS1p3x1 NineBaseFS1p3x4 NineBaseFS2 NineBaseFS2p0x3
+NineBaseFS2p1x3 Pane9FS0u0n124 Pane9FS0u0n124r0 Pane9FS0u0n124r12 Pane9FS0u0n124r24 Pane9FS0u0n124r36
+Pane9FS0u0n124r48 Pane9FS0u0n124r60 Pane9FS0u0n124r72 Pane9FS0u0n124r84 Pane9FS0u1n125 Pane9FS0u1n125r0
+Pane9FS0u1n125r12 Pane9FS0u1n125r24 Pane9FS0u1n125r36 Pane9FS0u1n125r48 Pane9FS0u1n125r60 Pane9FS0u1n125r72
+Pane9FS0u1n125r84 Pane9FS0u2n123 Pane9FS1u0n127 Pane9FS1u0n127r0 Pane9FS1u0n127r12 Pane9FS1u0n127r24
+Pane9FS1u0n127r36 Pane9FS1u0n127r48 Pane9FS1u0n127r60 Pane9FS1u1n128 Pane9FS1u1n128r0 Pane9FS1u1n128r12
+Pane9FS1u1n128r24 Pane9FS1u1n128r36 Pane9FS1u1n128r48 Pane9FS1u1n128r60 Pane9FS1u1n128r72 Pane9FS1u1n128r84
+Pane9FS1u2n126 Pane9FS1u3n130 Pane9FS1u3n130r0 Pane9FS1u3n130r12 Pane9FS1u4n129 Pane9FS1u4n129r0
+Pane9FS1u4n129r12 Pane9FS1u4n129r24 Pane9FS1u4n129r36 Pane9FS1u4n129r48 Pane9FS1u4n129r60 Pane9FS1u4n129r72
+Pane9FS1u4n129r84 Pane9FS2u0n131 Pane9FS2u0n131r0 Pane9FS2u0n131r12 Pane9FS2u1n133 Pane9FS2u3n132
+Pane9FS2u3n132r0 Pane9FS2u3n132r108 Pane9FS2u3n132r12 Pane9FS2u3n132r120 Pane9FS2u3n132r132 Pane9FS2u3n132r144
+Pane9FS2u3n132r156 Pane9FS2u3n132r24 Pane9FS2u3n132r36 Pane9FS2u3n132r48 Pane9FS2u3n132r60 Pane9FS2u3n132r72
+Pane9FS2u3n132r84 Pane9FS2u3n132r96 Pane9SF0u0n134 Pane9SF0u0n134r0 Pane9SF0u0n134r12 Pane9SF1u0n138
+Pane9SF1u1n144 Pane9SF1u2n146 Pane9SF1u2n146r0 Pane9SF1u2n146r12 Pane9SF3u0n147 Ring9FS0
+Ring9FS1 Ring9FS2 Ring9SF0 Ring9SF1 Ring9SF2 Ring9SF3
+Ring9SF4 Rows9FS0p2x0r0 Rows9FS0p2x0r10 Rows9FS0p2x0r2 Rows9FS0p2x0r4 Rows9FS0p2x0r6
+Rows9FS0p2x0r8 Rows9FS0p2x1r0 Rows9FS0p2x1r1 Rows9FS0p2x1r10 Rows9FS0p2x1r2 Rows9FS0p2x1r3
+Rows9FS0p2x1r4 Rows9FS0p2x1r5 Rows9FS0p2x1r6 Rows9FS0p2x1r7 Rows9FS0p2x1r8 Rows9FS0p2x1r9
+Rows9FS1p2x0r0 Rows9FS1p2x0r3 Rows9FS1p2x0r6 Rows9FS1p2x0r9 Rows9FS1p2x1r0 Rows9FS1p2x1r1
+Rows9FS1p2x1r10 Rows9FS1p2x1r2 Rows9FS1p2x1r3 Rows9FS1p2x1r4 Rows9FS1p2x1r5 Rows9FS1p2x1r6
+Rows9FS1p2x1r7 Rows9FS1p2x1r8 Rows9FS1p2x1r9 Rows9FS1p2x4r0 Rows9FS1p2x4r1 Rows9FS1p2x4r10
+Rows9FS1p2x4r2 Rows9FS1p2x4r3 Rows9FS1p2x4r4 Rows9FS1p2x4r5 Rows9FS1p2x4r6 Rows9FS1p2x4r7
+Rows9FS1p2x4r8 Rows9FS1p2x4r9 Rows9FS1p3x0r0 Rows9FS1p3x0r10 Rows9FS1p3x0r12 Rows9FS1p3x0r2
+Rows9FS1p3x0r4 Rows9FS1p3x0r6 Rows9FS1p3x0r8 Rows9FS1p3x1r0 Rows9FS1p3x1r10 Rows9FS1p3x1r12
+Rows9FS1p3x1r3 Rows9FS1p3x1r6 Rows9FS1p3x1r8 Rows9FS1p3x4r0 Rows9FS1p3x4r1 Rows9FS1p3x4r10
+Rows9FS1p3x4r11 Rows9FS1p3x4r12 Rows9FS1p3x4r2 Rows9FS1p3x4r3 Rows9FS1p3x4r4 Rows9FS1p3x4r5
+Rows9FS1p3x4r6 Rows9FS1p3x4r7 Rows9FS1p3x4r8 Rows9FS1p3x4r9 Rows9FS2p0x3r0 Rows9FS2p0x3r1
+Rows9FS2p0x3r10 Rows9FS2p0x3r11 Rows9FS2p0x3r12 Rows9FS2p0x3r2 Rows9FS2p0x3r3 Rows9FS2p0x3r4
+Rows9FS2p0x3r5 Rows9FS2p0x3r6 Rows9FS2p0x3r7 Rows9FS2p0x3r8 Rows9FS2p0x3r9 Rows9FS2p1x3r0
+Rows9FS2p1x3r1 Rows9FS2p1x3r10 Rows9FS2p1x3r2 Rows9FS2p1x3r3 Rows9FS2p1x3r4 Rows9FS2p1x3r5
+Rows9FS2p1x3r6 Rows9FS2p1x3r7 Rows9FS2p1x3r8 Rows9FS2p1x3r9 Rows9SF0p0x1r0 Rows9SF0p0x1r1
+Rows9SF0p0x1r10 Rows9SF0p0x1r11 Rows9SF0p0x1r12 Rows9SF0p0x1r13 Rows9SF0p0x1r14 Rows9SF0p0x1r15
+Rows9SF0p0x1r16 Rows9SF0p0x1r2 Rows9SF0p0x1r3 Rows9SF0p0x1r4 Rows9SF0p0x1r5 Rows9SF0p0x1r7
+Rows9SF0p0x1r8 Rows9SF0p0x1r9 Rows9SF0p0x2r0 Rows9SF0p0x2r1 Rows9SF0p0x2r11 Rows9SF0p0x2r14
+Rows9SF0p0x2r2 Rows9SF0p0x2r3 Rows9SF0p0x2r5 Rows9SF0p0x2r6 Rows9SF0p0x2r7 Rows9SF0p0x2r9
+Rows9SF0p0x3r0 Rows9SF0p0x3r1 Rows9SF0p0x3r10 Rows9SF0p0x3r11 Rows9SF0p0x3r12 Rows9SF0p0x3r13
+Rows9SF0p0x3r14 Rows9SF0p0x3r15 Rows9SF0p0x3r16 Rows9SF0p0x3r2 Rows9SF0p0x3r3 Rows9SF0p0x3r4
+Rows9SF0p0x3r5 Rows9SF0p0x3r6 Rows9SF0p0x3r7 Rows9SF0p0x3r8 Rows9SF0p0x3r9 Rows9SF1p0x1r0
+Rows9SF1p0x1r6 Rows9SF1p0x2r0 Rows9SF1p0x2r1 Rows9SF1p0x2r2 Rows9SF1p0x2r3 Rows9SF1p0x2r4
+Rows9SF1p0x2r5 Rows9SF1p0x2r6 Rows9SF1p0x2r7 Rows9SF1p0x2r8 Rows9SF1p0x2r9 Rows9SF1p0x3r0
+Rows9SF1p0x4r0 Rows9SF1p0x4r2 Rows9SF1p0x4r4 Rows9SF1p0x4r6 Rows9SF1p0x4r7 Rows9SF1p0x4r8
+Rows9SF1p0x4r9 Rows9SF1p0x5r0 Rows9SF1p0x5r3 Rows9SF1p0x5r6 Rows9SF1p0x5r9 Rows9SF1p1x0r0
+Rows9SF1p1x0r3 Rows9SF1p1x2r0 Rows9SF1p1x2r1 Rows9SF1p1x2r2 Rows9SF1p1x2r3 Rows9SF1p1x2r4
+Rows9SF1p1x3r0 Rows9SF1p1x4r0 Rows9SF1p1x4r2 Rows9SF1p1x4r4 Rows9SF1p1x5r0 Rows9SF1p2x0r0
+Rows9SF1p2x0r12 Rows9SF1p2x0r15 Rows9SF1p2x0r3 Rows9SF1p2x0r6 Rows9SF1p2x0r9 Rows9SF1p2x1r0
+Rows9SF1p2x1r12 Rows9SF1p2x1r6 Rows9SF1p2x3r0 Rows9SF1p2x3r14 Rows9SF1p2x3r8 Rows9SF1p2x4r0
+Rows9SF1p2x4r1 Rows9SF1p2x4r10 Rows9SF1p2x4r11 Rows9SF1p2x4r12 Rows9SF1p2x4r13 Rows9SF1p2x4r14
+Rows9SF1p2x4r15 Rows9SF1p2x4r16 Rows9SF1p2x4r2 Rows9SF1p2x4r3 Rows9SF1p2x4r4 Rows9SF1p2x4r5
+Rows9SF1p2x4r6 Rows9SF1p2x4r7 Rows9SF1p2x4r8 Rows9SF1p2x4r9 Rows9SF1p2x5r0 Rows9SF1p2x5r11
+Rows9SF1p2x5r16 Rows9SF1p2x5r3 Rows9SF1p2x5r6 Rows9SF3p0x1r0 Rows9SF3p0x1r3 Rows9SF3p0x1r6
+Rows9SF3p0x1r9 Rows9SF3p0x2r0 Rows9SF3p0x2r3 Rows9SF3p0x2r6 Rows9SF3p0x2r9 Rows9SF3p0x3r0
+Rows9SF3p0x3r3 Rows9SF3p0x3r8 Rows9SF3p0x4r0 Rows9SF3p0x4r5 Rows9SF3p0x4r8 Rows9SF3p0x5r0
+Rows9SF3p0x5r3 Rows9SF3p0x5r6 Rows9SF3p0x5r9 Tails5
+""".split())
+    tag = PART_NAMES[21]
+    groups[tag].extend(["Band9SE", "NinthRecovery", "QuarticReport", "SpinSpectrum"])
+    owners[tag].update("""
+ArmGrow ArmJoin ArmSector Band9SE DirectTwin JoinRenewal
+LeadFloor Map9SE0p0x3 Map9SE0p0x4 Map9SE0p0x5 Map9SE0p2x3 Map9SE0p2x4
+Map9SE1p0x3 Map9SE1p0x4 Map9SE1p0x5 Map9SE1p1x3 Map9SE1p1x4 Map9SE1p1x5
+Map9SE1p2x3 Map9SE1p2x5 Map9SE2p0x3 Map9SE2p0x4 Map9SE2p0x5 Map9SE2p1x3
+Map9SE2p1x4 Map9SE2p1x5 Map9SE2p2x3 Map9SE2p2x5 Map9SE3p0x3 Map9SE3p0x4
+Map9SE3p0x5 Map9SE4p0x3 Map9SE4p0x4 Map9SE4p0x5 Map9SE4p1x3 Map9SE4p1x4
+Map9SE4p1x5 Map9SE4p2x4 Map9SE4p2x5 NineBaseSE0 NineBaseSE0p0x3 NineBaseSE0p0x4
+NineBaseSE0p0x5 NineBaseSE0p2x3 NineBaseSE0p2x4 NineBaseSE1 NineBaseSE1p0x3 NineBaseSE1p0x4
+NineBaseSE1p0x5 NineBaseSE1p1x3 NineBaseSE1p1x4 NineBaseSE1p1x5 NineBaseSE1p2x3 NineBaseSE1p2x5
+NineBaseSE2 NineBaseSE2p0x3 NineBaseSE2p0x4 NineBaseSE2p0x5 NineBaseSE2p1x3 NineBaseSE2p1x4
+NineBaseSE2p1x5 NineBaseSE2p2x3 NineBaseSE2p2x5 NineBaseSE3 NineBaseSE3p0x3 NineBaseSE3p0x4
+NineBaseSE3p0x5 NineBaseSE4 NineBaseSE4p0x3 NineBaseSE4p0x4 NineBaseSE4p0x5 NineBaseSE4p1x3
+NineBaseSE4p1x4 NineBaseSE4p1x5 NineBaseSE4p2x4 NineBaseSE4p2x5 NinthArm NinthBalance
+NinthBendCover NinthCore NinthFive NinthFlat NinthFlatCover NinthPair
+NinthPositive NinthReach NinthRecovery Pane9SE0u0n6 Pane9SE0u0n6r0 Pane9SE0u0n6r12
+Pane9SE0u0n6r24 Pane9SE0u0n6r36 Pane9SE0u0n6r48 Pane9SE0u3n7 Pane9SE0u3n7r0 Pane9SE0u3n7r12
+Pane9SE0u5n8 Pane9SE0u5n8r0 Pane9SE0u5n8r12 Pane9SE1u0n9 Pane9SE1u0n9r0 Pane9SE1u0n9r12
+Pane9SE1u1n13 Pane9SE1u2n14 Pane9SE1u2n14r0 Pane9SE1u2n14r12 Pane9SE1u2n14r24 Pane9SE1u2n14r36
+Pane9SE1u2n14r48 Pane9SE1u3n10 Pane9SE1u4n11 Pane9SE1u4n11r0 Pane9SE1u4n11r12 Pane9SE1u5n12
+Pane9SE2u0n15 Pane9SE2u0n15r0 Pane9SE2u0n15r12 Pane9SE2u0n15r24 Pane9SE2u0n15r36 Pane9SE2u0n15r48
+Pane9SE2u1n19 Pane9SE2u1n19r0 Pane9SE2u1n19r12 Pane9SE2u1n19r24 Pane9SE2u2n20 Pane9SE2u2n20r0
+Pane9SE2u2n20r12 Pane9SE2u3n16 Pane9SE2u4n17 Pane9SE2u5n18 Pane9SE2u5n18r0 Pane9SE2u5n18r12
+Pane9SE3u0n21 Pane9SE3u0n21r0 Pane9SE3u0n21r12 Pane9SE3u3n22 Pane9SE3u4n23 Pane9SE3u5n24
+Pane9SE4u0n25 Pane9SE4u0n25r0 Pane9SE4u0n25r12 Pane9SE4u0n25r24 Pane9SE4u0n25r36 Pane9SE4u0n25r48
+Pane9SE4u1n29 Pane9SE4u1n29r0 Pane9SE4u1n29r12 Pane9SE4u1n29r24 Pane9SE4u1n29r36 Pane9SE4u2n30
+Pane9SE4u3n26 Pane9SE4u4n27 Pane9SE4u5n28 Pane9SE4u5n28r0 Pane9SE4u5n28r12 QuarticReport
+QuarticRigid RenewArm Review5 ReviewV Ring9SE0 Ring9SE1
+Ring9SE2 Ring9SE3 Ring9SE4 Rows9SE0p0x3r0 Rows9SE0p0x3r12 Rows9SE0p0x3r24
+Rows9SE0p0x3r37 Rows9SE0p0x5r0 Rows9SE0p0x5r11 Rows9SE0p0x5r22 Rows9SE0p0x5r33 Rows9SE0p0x5r44
+Rows9SE1p0x3r0 Rows9SE1p0x4r0 Rows9SE1p0x4r21 Rows9SE1p0x5r0 Rows9SE1p1x3r0 Rows9SE1p1x4r0
+Rows9SE1p1x5r0 Rows9SE1p2x3r0 Rows9SE1p2x5r0 Rows9SE2p0x3r0 Rows9SE2p0x3r16 Rows9SE2p0x3r32
+Rows9SE2p0x3r48 Rows9SE2p0x4r0 Rows9SE2p0x5r0 Rows9SE2p0x5r11 Rows9SE2p0x5r22 Rows9SE2p0x5r33
+Rows9SE2p0x5r44 Rows9SE2p1x3r0 Rows9SE2p1x3r16 Rows9SE2p1x4r0 Rows9SE2p1x5r0 Rows9SE2p1x5r11
+Rows9SE2p1x5r22 Rows9SE2p2x3r0 Rows9SE2p2x3r16 Rows9SE2p2x5r0 Rows9SE3p0x3r0 Rows9SE3p0x4r0
+Rows9SE3p0x5r0 Rows9SE4p0x3r0 Rows9SE4p0x4r0 Rows9SE4p0x4r13 Rows9SE4p0x4r26 Rows9SE4p0x4r39
+Rows9SE4p0x5r0 Rows9SE4p0x5r11 Rows9SE4p0x5r22 Rows9SE4p0x5r33 Rows9SE4p0x5r44 Rows9SE4p1x3r0
+Rows9SE4p1x4r0 Rows9SE4p1x4r13 Rows9SE4p1x4r26 Rows9SE4p1x4r39 Rows9SE4p1x5r0 Rows9SE4p1x5r11
+Rows9SE4p1x5r22 Rows9SE4p1x5r33 Rows9SE4p2x4r0 Rows9SE4p2x5r0 SixthExclude SixthTurn
+SpinEnd86 SpinHub SpinSix SpinSpectrum SpinStep98 SpursV
+ThirdAreas ThirdCore ThirdCycle ThirdOrder ThirdPlace ThreeSocket
+TollFloor TollWhole TripleFloor
+""".split())
     return owners, groups
 
 
@@ -1331,7 +1948,13 @@ def inventory():
     require(EXTRA <= final_scope, "A certificate module is not imported by LastAudit")
     for tag, batch in GROUPS.items():
         reached = closure(batch, edges) - ROOT
-        require(reached == OWN[tag], f"Wrong imports in {tag}: {reached ^ OWN[tag]}")
+        if tag in PART_NAMES[:17]:
+            require(reached == OWN[tag], f"Wrong imports in {tag}: {reached ^ OWN[tag]}")
+        else:
+            require(OWN[tag] <= reached <= PAYLOAD,
+                    f"Missing or circular imports in {tag}: {(OWN[tag]-reached) | (reached-PAYLOAD)}")
+            prior = set.union(*(OWN[t] for t in PART_NAMES[:PART_NAMES.index(tag)]))
+            require(reached - prior == OWN[tag], f"Wrong source ownership: {tag}")
     require(not (set(GLUE) & PAYLOAD), "Unexpected overlap in final modules")
     print(f"{len(ROOT)} core modules, {len(PAYLOAD)} table pieces, {len(GLUE)} joining modules.")
     print("Source digest", digest.hexdigest(), flush=True)
@@ -1401,7 +2024,7 @@ def run():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("mode",choices=["plan", "piece", "join", "local"])
     p.add_argument("--part",type=int,choices=range(PARTS))
-    p.add_argument("--bundles",type=Path,help="Parent of core, part0, ..., part16")
+    p.add_argument("--bundles",type=Path,help="Parent of core, part0, ..., part21")
     p.add_argument("--mathlib",type=Path,default=PROJECT["LOCAL"]/"mathlib4-v4.28.0")
     tool = PROJECT["DEFAULT_LEAN"]
     p.add_argument("--lean",default=str(tool) if tool.is_file() else shutil.which("lean"))
@@ -1440,6 +2063,9 @@ def run():
         env["PATH"] = os.pathsep.join([str(lean.parent),env.get("PATH","")])
         env["LEAN_PATH"] = os.pathsep.join(map(str,[work,lib,*paths]))
         def memory(n):
+            if n.startswith(("TenReview","TenRows","TenMark","NineBase","ReviewP10",
+                             "Ring9","Band9","Pane9","Rows9","Map9","NineArm","Spin")):
+                return 5350
             if n.startswith("Case13x"):
                 return 5600
             if n.startswith("Extend"):

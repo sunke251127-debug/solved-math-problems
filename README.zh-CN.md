@@ -12,7 +12,7 @@ $$
 H(1)=1,\qquad H(2)=13,\qquad H(k)=\left\lceil\frac{35k-17}{4}\right\rceil\quad(k\ge3).
 $$
 
-每个更大的整数规模都可实现。**首次小于 $9k-5$ 是 $k=7$ 时的 57 面图**。Lean 验证了精确阈值、极限 $35/4$ 以及附加源汇差条件的极值。[Lean 完整分类](problems/hexagonal-forcing/formal/SmallResult.lean)给出 $k=1,2,3,4$ 时分别有 **1、1、4、8 种最优形状**。[首对同谱形状](problems/hexagonal-forcing/notes/17-最优形状与强迫谱的形式化.md)出现在 $k=4$。$k=9,10,12$ 的全部面积最优目录依赖[有限计算](problems/hexagonal-forcing/notes/12-最优形状的树上分类.md)。
+每个更大的整数规模都可实现。**首次小于 $9k-5$ 是 $k=7$ 时的 57 面图**。Lean 验证了精确阈值、极限 $35/4$ 以及附加源汇差条件的极值。[Lean 完整分类](problems/hexagonal-forcing/formal/SmallResult.lean)给出 $k=1,2,3,4$ 时分别有 **1、1、4、8 种最优形状**。[首对同谱形状](problems/hexagonal-forcing/notes/17-最优形状与强迫谱的形式化.md)出现在 $k=4$。$k=10,12$ 的全部面积最优目录依赖[有限计算](problems/hexagonal-forcing/notes/12-最优形状的树上分类.md)。
 
 [Lean 还证明了树宽的精确分类](problems/hexagonal-forcing/formal/TightWidth.lean)。最优规模下，单格的树宽为 2，其余均为 3。多用一格且 $k\ge2$ 时，树宽 3 总能达到，树宽 4 当且仅当 $k\ge9$ 才能达到。[联合分类](problems/hexagonal-forcing/notes/18-外层取等与树宽的联合分类.md)覆盖所有外层格数最少的规模。
 
@@ -22,7 +22,7 @@ $n>0$ 时，Lean 已给出 [$J(4n+3)$ 的精确值](problems/hexagonal-forcing/f
 
 八阶[全部 2,101 类最小格数图](problems/hexagonal-forcing/notes/29-八阶全部最优形状的分类.md)的 [Lean 分类](problems/hexagonal-forcing/formal/Complete8.lean)给出 1,188 类枢纽型与 913 类三六端型。细分的六个组不随完美匹配的选择而改变。
 
-[六阶最优图](problems/hexagonal-forcing/notes/31-六阶的完整分类与多区域下界.md)的 [Lean 完整分类](problems/hexagonal-forcing/formal/twelve/Complete6.lean)给出 4,309 类，恰有 11 类达到最大独立集总数的最小值 512。限定多个区域后最小值为 2,080，恰有 125 类取等。至此一至八阶的最优图数、次级极值、联合最优图数与联合最优谱数均有形式化证明。
+[六阶最优图](problems/hexagonal-forcing/notes/31-六阶的完整分类与多区域下界.md)的 [Lean 完整分类](problems/hexagonal-forcing/formal/twelve/Complete6.lean)给出 4,309 类，恰有 11 类达到最大独立集总数的最小值 512。限定多个区域后最小值为 2,080，恰有 125 类取等。至此一至九阶的最优图数、次级极值、联合最优图数与联合最优谱数均有形式化证明。
 
 对 $k=4n+3+r\ge4$、$0\le r<4$，[Lean 证明](problems/hexagonal-forcing/formal/twelve/GeneralJoint.lean)最大独立集总数的最小值为 $J(k)=2^r a_n$，其中 $a_0=64$，$a_1=26880$，$a_{n+2}=416a_{n+1}-256a_n$。当 $k\ge7$ 时，[十九种截短图](problems/hexagonal-forcing/notes/tiles19.svg)、共享端类型与 13 格区数给出[联合取等判据](problems/hexagonal-forcing/notes/32-所有余类的次级极值与十九种截短格形.md)。
 
@@ -39,6 +39,10 @@ $n>0$ 时，Lean 已给出 [$J(4n+3)$ 的精确值](problems/hexagonal-forcing/f
 在 $k=9$、75 格的面积最优图中，[含三方共用端的形状](problems/hexagonal-forcing/notes/41-九阶最优形状中三方共用端的全部全等类.md)恰有 [5,561 个全等类](problems/hexagonal-forcing/formal/twelve/NonaResult.lean)。Lean 证明四组代表的大小分别为 1,022、1,694、1,809、1,036，并证明任一合格图与其中唯一一个代表全等。
 
 对任意 $k\ge1$，有负权关联的最优图[没有非恒等的六角格对称](problems/hexagonal-forcing/formal/twelve/DuoChiral.lean)。负权所在的枢纽及其一处接触格唯一确定。[十阶负权子类](problems/hexagonal-forcing/notes/42-负权最优图的不对称性与十阶完整分类.md)有 [1,950 个全等类](problems/hexagonal-forcing/formal/twelve/DuoResult.lean)，禁止镜像后有 [3,900 个定向类](problems/hexagonal-forcing/formal/twelve/SignedCount.lean)。两项计数均由 Lean 证明，另有[原始档案行号](problems/hexagonal-forcing/data/negative_join.csv)可逐图核对。
+
+[九阶全部 75 格最优图](problems/hexagonal-forcing/notes/43-九阶最优形状的完整分类与三十二位判别.md)共有 [82,017 个全等类](problems/hexagonal-forcing/formal/twelve/NineResults.lean)。154 类有镜轴，156 类有半转，81,707 类只有恒等对称。只允许平移和旋转时有 163,880 类。[32 位判据](problems/hexagonal-forcing/code/nine_id.py)用格心矩区分这些定向全等类。
+
+当 $k\ge 3$ 时，[具有三重旋转对称的最优图](problems/hexagonal-forcing/notes/44-三重旋转对称的精确参数谱.md)存在[当且仅当](problems/hexagonal-forcing/formal/twelve/SpinSpectrum.lean) $k\equiv 3,6\pmod {12}$。这些阶数的最优图都没有六重旋转对称。见[任意阶坐标生成器](problems/hexagonal-forcing/code/threefold.py)。
 
 固定阶数后，联合最优图的[最低项系数即可恢复整张频数表](problems/hexagonal-forcing/formal/twelve/BottomLaw.lean)。[解码方法与极值取等条件](problems/hexagonal-forcing/notes/35-最低项重构与两个极值.md)覆盖任意正整数阶。
 

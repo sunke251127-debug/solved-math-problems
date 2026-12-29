@@ -9,7 +9,7 @@ variable (D : World) {i j h r : D.Area} {t u v : D.Gate} {k d e p : ℕ}
 set_option maxHeartbeats 480000
 
 namespace Leg
-variable {D} {P : D.Area → Prop} (x : D.Leg j t d P)
+variable {D} {P : D.Area → Prop} {w : ℕ} (x : D.Leg j t d P w)
 
 theorem pieces : Disjoint (D.wing j x.hub t) x.tail := by
   apply disjoint_union_left.mpr
@@ -18,19 +18,18 @@ theorem pieces : Disjoint (D.wing j x.hub t) x.tail := by
     Disjoint.mono_left sdiff_subset x.off_room.symm.disj⟩
 
 theorem sizes (hk : 3≤k) (a : Optimal D.A k) :
-    x.cells ⊆ D.A ∧ x.cells.card=35+9*d := by
+    x.cells ⊆ D.A ∧ x.cells.card=13+w := by
   obtain ⟨y,m⟩ := D.wing_size (D.trim_optimal hk a t) x.pair x.inside x.parent
   obtain ⟨z,r⟩ := D.wing_size (D.trim_optimal hk a x.post) x.edge.count
     x.edge.near x.edge.parent
   refine ⟨union_subset y z,?_⟩
   rw [cells,card_union_of_disjoint x.pieces,tail,m,r,(D.clip_counts hk a x.hub).2.1 x.small,
     x.area]
-  omega
 
 theorem clear (b : D.Binary) : Disjoint (D.clip j) x.cells :=
   disjoint_union_right.mpr ⟨D.wing_disjoint x.diff x.inside x.parent,(x.tip_far b).symm.disj⟩
 
-theorem all {Q : D.Area → Prop} (y : D.Leg j u e Q) (hk : 3≤k) (a : Optimal D.A k)
+theorem all {Q : D.Area → Prop} (x : D.Leg j t d P) (y : D.Leg j u e Q) (hk : 3≤k) (a : Optimal D.A k)
     (w : k=11+d+p+e) (s : d+p+e≤3) (c : (D.clip j).card=22+9*p) (b : D.Binary) (ne : t≠u) :
     D.A=D.clip j ∪ x.cells ∪ y.cells := by
   obtain ⟨z,m⟩ := x.sizes hk a

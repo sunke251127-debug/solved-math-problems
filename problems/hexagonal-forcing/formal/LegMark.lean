@@ -11,7 +11,7 @@ variable (D : World) {i j h r : D.Area} {t u v : D.Gate} {k d e p : ℕ}
 set_option maxHeartbeats 480000
 
 namespace Leg
-variable {D} {P : D.Area → Prop} (x : D.Leg j t d P) {B C S : Stock}
+variable {D} {P : D.Area → Prop} {w : ℕ} (x : D.Leg j t d P w) {B C S : Stock}
 
 def Represents (S : Stock) :=
   ∀ F, D.Dock x.hub t F → ∃ X ∈ S, x.body=X.toFinset.image F.f
