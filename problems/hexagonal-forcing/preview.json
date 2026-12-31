@@ -1,11 +1,33 @@
 {
-  "waves": {
+  "partials": {
+    "generate": [
+      "lean_packets"
+    ],
     "roots": [
-      "Surf27AEnd",
-      "Surf27BEnd",
-      "Surf24AEnd",
-      "Surf24BEnd",
-      "HarborTotals"
+      "ReefBaseBook1x0",
+      "ReefBaseBook1x3",
+      "GableBaseBook1x0",
+      "GableCostBook2x0",
+      "CliffFixedBook2x0",
+      "ReefLargeBook1x0",
+      "CliffTagBook4x0",
+      "CliffPayBook3x0",
+      "CliffTwoBook1x0",
+      "ReefPanelBook2x0",
+      "ReefLinkBook4x0",
+      "GablePanelBook2x0",
+      "GableTagBook3x0",
+      "ReefFeeBook2x0"
+    ]
+  },
+  "radial": {
+    "generate": [
+      "lean_radial"
+    ],
+    "roots": [
+      "Rook*Plan",
+      "RadialRead",
+      "RadialLoads"
     ]
   }
 }

@@ -27,6 +27,17 @@ ShoreTree11 ShoreTree12 ShoreTree24 ShoreTree25 ShoreTree26 ShoreTree31
 """.split())
 DUAL = ("GablePanel", "ReefPanel", "GableTag", "GableCost", "CliffDeep",
         "ReefBase", "GableBase", "GablePass")
+# Each cap bounds the number of independent sources per Lean process.
+# Proofs with many kernel reductions are cut more finely than data tables.
+CAP = {
+    "CliffArm": 1, "CliffIn": 28, "CliffFixed": 2, "CliffFringe": 14, "CliffOut": 4,
+    "CliffDeep": 4, "CliffTag": 3, "CliffLeft": 8, "CliffRight": 6, "CliffTwo": 5,
+    "CliffLink": 4, "CliffPay": 2, "CliffPage": 8, "ReefTips": 5, "ReefBase": 2,
+    "ReefTriple": 4, "ReefLarge": 3, "ReefLink": 6, "ReefCover": 1, "ReefBunch": 14,
+    "ReefPage": 8, "ReefPanel": 6, "ReefFee": 6, "ReefRoll": 2, "GableBase": 3,
+    "GableCost": 5, "GablePanel": 8, "GableTag": 2, "GableAtlas": 2, "GablePass": 3,
+    "GablePair": 8,
+}
 IMPORT = re.compile(r"^import (\w+)\n", re.M)
 
 
@@ -52,7 +63,7 @@ def packets(raw):
         for n in names:
             v = len(raw[n]) + 1900*len(re.findall(r"^(?:theorem|lemma) ", raw[n], re.M))
             if members and (size+v > (210000 if n.startswith(DUAL) else 280000)
-                            or len(members) >= 28):
+                            or len(members) >= CAP[re.match("[A-Za-z]+", n)[0]]):
                 yield members
                 members, size = [], 0
             members.append(n)
