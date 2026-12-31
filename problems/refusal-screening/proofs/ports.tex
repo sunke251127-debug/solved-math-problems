@@ -1,0 +1,352 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx,xcolor,enumitem,microtype,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{17354B}
+\definecolor{sea}{HTML}{096A62}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea,
+pdftitle={Superquadratic screening before the first offer},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{ink}\small Superquadratic screening}
+\fancyhead[R]{\color{ink}\small Research manuscript}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\N}{\mathbb N}
+\newcommand{\bn}[1]{\binom{#1}{2}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\floor}[1]{\lfloor#1\rfloor}
+\newcommand{\ceil}[1]{\lceil#1\rceil}
+\newcommand{\sep}{\smallskip\noindent}
+\setlist{leftmargin=1.5em,itemsep=2pt,topsep=4pt}
+\setlength{\emergencystretch}{1.45em}
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\om}{\omega'_2}
+\newcommand{\hh}{\mathrm{dist}}
+\newcommand{\crl}{\mathcal C}
+\newcommand{\dif}{\mathbin{\setminus}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\pp}{\mathrm{P}}
+\newcommand{\up}{\uparrow}
+\newcommand{\dn}{\downarrow}
+\begin{document}
+\begin{center}
+{\color{ink}\LARGE\bfseries Superquadratic screening\\[3pt]before the first offer\par}
+\vspace{8pt}
+{\large Induced matchings and critical vertices of rooted paths\par}
+\vspace{10pt}
+{\small Research manuscript \quad $\cdot$ \quad 31 December 2026\par}
+\end{center}
+\begin{abstract}
+An unknown set of at most $r$ vertices is unavailable. One can check an arbitrary fixed list before traversing a directed acyclic graph. An offer to the next vertex is free but acceptance commits the move. We ask for the smallest list guaranteeing a given path gain whenever full information guarantees it. We construct instances requiring at least $r^{3-o(1)}$ checks at every fixed gain threshold $T\ge5$, and at least $r^{4-o(1)}$ at $T\ge8$. Both results hold for strict rankings in a student assignment problem with one quota increased by one. On unit-length acyclic graphs the latter threshold drops to seven. The same construction forces many vertices to occur in every subgraph preserving the answer to a rooted path hitting question. The proof uses the classical equal-norm construction of induced matchings. A selection mechanism makes individual pairs of matching edges indispensable under a common deletion budget. The exponents here are lower bounds.
+\end{abstract}
+\section{Model and results}
+In a finite directed acyclic graph with source $s$, let all arc gains be positive integers. A world is a fixed set $F$ of at most $r$ vertices other than $s$. A vertex in $F$ refuses, and all others accept. A paid inquiry reveals the answer for any vertex. All inquiries are made in one batch before the first offer. A free offer goes to an immediate successor. A refusal leaves the current vertex unchanged. Acceptance moves to that successor and earns the gain. We start at $s$, and the aim is to reach gain $T$ in every world. No return to an earlier vertex is allowed.
+
+Write $F_r(G)$ for the smallest, over the worlds, of the largest gain available on a path from $s$ avoiding $F$. Denote by $B_1(G;r,T)$ the smallest list size for a deterministic winning policy. We study
+\[
+ W_1(r,T)=\sup_{G:\ F_r(G)\ge T}B_1(G;r,T).
+\]
+There is no extra requirement to optimize the world with no refusals. In particular $T$ measures gain, not the optimum for a different information schedule.
+
+\begin{theorem}\label{th:main}
+For fixed $T$ and all sufficiently large $r$, put $L=\log_2 r$. Then
+\begin{align}
+ W_1(r,T)&\ \ge\ r^3\, 2^{-28 L^{2/3}} &&(T\ge 5), \label{eq:cub}\\
+ W_1(r,T)&\ \ge\ r^4\, 2^{-40 L^{2/3}} &&(T\ge 7). \label{eq:quart}
+\end{align}
+Both estimates hold even on graphs with unit gains. The first also holds for strict student preferences with one extra place. The second holds in this assignment model for $T\ge8$. In each claim one can require $F_r(G)=T$.
+\end{theorem}
+
+The constants in the error exponents are intentionally loose. For small $r$ the finite construction below is more informative. A universal quadratic upper bound for each fixed threshold is impossible, even with a source and a path constraint. Neither inequality asserts a matching upper bound.
+
+A path certificate is its set of vertices, omitting $s$ and stopping upon first reaching $T$. Let $\tau(G,T)$ be the minimum number of non-source vertices meeting every certificate. Equivalently, $\tau>r$ means $F_r\ge T$.
+
+\begin{theorem}\label{th:sub}
+For all sufficiently large $k$ there is a unit-length acyclic graph $G$ with $\tau(G,T)=k+1$ for which every subgraph $H$ containing $s$ with $\tau(H,T)>k$ must keep at least
+\[
+  k^3\,2^{-28(\log_2 k)^{2/3}}\quad (T\ge5),
+  \qquad\text{or}\qquad
+  k^4\,2^{-40(\log_2 k)^{2/3}}\quad (T\ge7)
+\]
+specified non-source vertices, respectively. Each such vertex lies in some minimum transversal of $G$.
+\end{theorem}
+This concerns deletion of vertices and arcs with the same budget and source. It gives no lower bound against arbitrary equivalent encodings, replacement graphs, or a change in the budget.
+
+\paragraph{Context.}
+Any certificate has size at most $T$. A minimal subfamily requiring $r$ hits has transversal number $r$ and is critical under edge removal. Padding shorter edges to size $T$ by fresh private points preserves the transversal number of each subfamily. The order bound of Gy\'arf\'as, Lehel and Tuza~\cite{glt} gives $W_1(r,T)=O_T(r^{T-1})$ for $T\ge2$. Indeed, inquire about the real support. If no certificate in it survives, $r$ refusals are known and full information is available. At $T=3$ a companion argument~\cite{cube} gives $W_1(r,3)=(1/2+o(1))r^2$. Here the task is to implement much larger critical configurations \emph{as paths}. A general hypergraph construction does not suffice, since a prefix and a suffix meeting at a vertex can be spliced. The proof keeps track of exactly when a splice has enough gain.
+
+The use of many edge-disjoint induced matchings comes from Ruzsa and Szemer\'edi~\cite{rs}, with the equal-norm idea of Behrend~\cite{behrend}. See also~\cite{ams,sg}. The reduction below needs control of the number of refusals spent both on specifying a matching and on excluding local paths. Ordinary path vertex cover kernels, for example~\cite{pvc}, concern a different path family and may use operations beyond taking a subgraph.
+
+\section{From critical vertices to a paid list}\label{sec:transfer}
+We first separate the information argument from the graph construction. Say that a component with its own source has parameters $(B,M)$ if the following hold.
+\begin{enumerate}[label=(\roman*)]
+\item At most $B$ refusals always leave a successful path.
+\item There are $M$ distinct marked vertices, none an immediate successor of $s$. For every such $x$ there are $B$ refusals $F_x$ disjoint from all marks with no successful path avoiding $F_x\cup\{x\}$.
+\end{enumerate}
+In particular $\tau=B+1$ and all successful paths after $F_x$ use $x$. There may be several such paths.
+
+\begin{lemma}\label{l:game}
+For $r\ge2B+2$, a component as above gives $W_1(r,T)\ge M$ with $F_r=T$. For $k\ge B$, a single component suffices to force all $M$ marks in any subgraph as in Theorem~\ref{th:sub}.
+\end{lemma}
+\begin{proof}
+Take two disjoint copies sharing only $s$. Put $r_0=2B+1$ and add $r-r_0$ disjoint paths of $T$ unit arcs starting at $s$, called rows. The transversal number is $2(B+1)+r-r_0=r+1$. One can kill both copies and all but one row with $r$ refusals. This gives the claimed equality for $F_r$.
+
+Suppose a list misses a mark in each copy. In the first world impose the two sets $F_x$ for those marks, together with a refusal at the first vertex of every row. There are $r-1$ refusals. Run the policy. Its first acceptance must be in a copy. In a second world additionally refuse the omitted mark of that copy. The paid replies and all free replies through the first acceptance are identical. The selected copy can no longer succeed, and the other copy cannot be reached. Both worlds are fixed inputs. The second is defined using the deterministic policy on the first. The same proof works if the answers off the marks are revealed at no cost \emph{after the list has been chosen}.
+
+For the subgraph assertion take one copy and $k-B$ rows. If $x$ is missing, $F_x$ and one vertex per row, intersected with the remaining vertex set, hit every successful path at cost at most $k$. In the original graph add $x$ to obtain a minimum transversal containing it.
+\end{proof}
+
+A convenient way to construct one component uses two sides. Each side has some \emph{local} ways to succeed and a set of indices called terminals. In a given world a terminal may be active. Each side has a cost $P$ such that
+\begin{enumerate}[label=(\alph*)]
+\item if no local success is possible then at least $P$ vertices on that side refuse,
+\item in this case, at equality, some terminal is active,
+\item for each prescribed terminal there are exactly $P$ refusals on the side with no local success and only this terminal active.
+\end{enumerate}
+Use one new marked vertex for each ordered pair consisting of a left and a right terminal. The component must permit local success, and when there is none it must succeed exactly when two active terminals have a surviving common mark. Then
+\begin{equation}\label{eq:product}
+        B=P_{\rm left}+P_{\rm right},\qquad
+        M=(\#\text{left terminals})(\#\text{right terminals}).
+\end{equation}
+Indeed, if neither side succeeds locally within $B$ refusals, both pay exactly their costs and no mark can fail. To isolate a mark, use (c) on its two sides. We will also introduce extra vertices for some graph realizations. For (i) it will be enough that failures of extra vertices can be charged to old vertices. For (ii) we use no such failures.
+
+A small left side consists of $n$ ordinary vertices $A_i$. Any two survivors suffice locally, and every survivor is an active terminal. Thus $P=n-1$. We now construct a side with far more terminals.
+
+\section{Selecting an edge of an induced matching}\label{sec:selector}
+Let a base bipartite graph have parts indexed by the same $b$-element set $\Sigma$. Its edges are the disjoint union of $b$ induced matchings $M^0_t$ of the same positive size $a$, one for each $t\in\Sigma$. Induced means that the only edges of the whole graph between the two endpoint sets of $M^0_t$ are the designated matching edges.
+
+Take the coordinatewise product of $h\ge1$ copies. Both parts and the set of colors are now indexed by $K=\Sigma^h$. Use
+\[
+                  n=b^h,\qquad q=a^h.
+\]
+Color $k$ gives the set of pairs whose $j$th coordinates form an edge of $M^0_{k_j}$ for every $j$. This is an induced matching $M_k$ of size $q$, since any cross edge between its endpoint sets is a matching edge in each coordinate. Each edge belongs to just one color. Index $M_k$ arbitrarily by $0\le i<q$, and write $u_e,v_e$ for the two endpoints of $e=(k,i)$.
+
+\subsection{Vertices and tests for success}
+There are four sets of ordinary vertices $U_x,V_x,Z_x,D_x$, each indexed by $K$, and a port $p_e$ for each edge. The $nq$ terminals are indexed by the edges. For each coordinate $j$ use $2n$ copies of a set of $b$ additional ordinary vertices, one per letter. These are the selectors. Declare the following pairs to be in conflict. If both ends survive, there is local success.
+\begin{enumerate}
+\item In the same coordinate, options bearing distinct letters conflict, whether in one copy or in different copies.
+\item If a letter $t$ is selected in coordinate $j$, it conflicts with $U_x$ and $Z_x$ when $x_j$ is not a first endpoint of $M^0_t$. It conflicts with $V_x$ when $x_j$ is not a second endpoint of $M^0_t$. Here a letter is selected if its option survives.
+\item Distinct $D$ vertices conflict, as do distinct $Z$ vertices. Also $Z_x$ conflicts with $U_x$.
+\end{enumerate}
+There is one further kind of local success. Using a vertex name for its survival indicator, it is
+\begin{equation}\label{eq:local}
+           U_{u_e}\ \wedge\ p_e\ \wedge\ (V_{v_e}\vee D_k)
+                 \quad\text{for some }e=(k,i).
+\end{equation}
+We call a terminal \emph{active} if $p_e$ and $D_k$ survive. The pair $p_e,V_{v_e}$ will enable a lower gain path, called the weak use of that port. Neither use requires $U_{u_e}$.
+
+\begin{lemma}\label{l:price}
+This side satisfies (a)--(c) with $nq$ terminals and cost
+\begin{equation}\label{eq:price}
+                 C=2nh(b-1),\qquad P=C+2(n-1)+2n-q .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Assume no local success. Each copy loses at least $b-1$ options, for a total of at least $C$. At most one $D$ and one $Z$ survive. If in any coordinate every copy is empty, the additional cost of $2n$ already makes the total strictly larger than $P$, since $q>0$.
+
+Otherwise the surviving letters determine a single word $k$ by rule 1. By rule 2 only first endpoints of $M_k$ are possible for $U,Z$ and only second endpoints for $V$. This costs $2(n-q)$ refusals in $U,V$. For each edge $e$ of $M_k$, at least one member of the triple
+\[
+                     U_{u_e},\quad V_{v_e},\quad p_e
+\]
+must refuse by~\eqref{eq:local}. These $q$ triples are disjoint. Their cost and the preceding terms give $P$.
+
+At equality exactly one $D_{k'}$ and one $Z_x$ survive. The point $x$ is the first endpoint of an edge $e=(k,i)$. Since $U_x$ refuses, the other two members of its triple survive. If $k'=k$ this gives an active terminal. If $k'\ne k$, all ports in $M_{k'}$ survive, since the count used every refusal and included ports only in $M_k$. This proves (b) without assuming the two colors agree.
+
+For (c) prescribe $e=(k,i)$. In every copy of coordinate $j$ keep just letter $k_j$. Keep just $D_k$ and $Z_{u_e}$ in their respective sets. Keep all first endpoints of $M_k$ except $u_e$, and all second endpoints. Refuse just the other $q-1$ ports in $M_k$, keeping \emph{every port outside this matching}. The cost is $P$ and there is no conflict. Any edge with both endpoints surviving must belong to $M_k$ by inducedness, and its port refuses. An edge with $D_k$ and its port surviving must be $e$, whose first endpoint refuses. Thus~\eqref{eq:local} never holds, and exactly $e$ is active.
+\end{proof}
+
+\paragraph{Why the auxiliary sets matter.}
+Choosing a color by a single clique can fail, as deleting the whole clique costs only one more refusal. Repetition at each coordinate makes erasing all evidence of even a single letter too costly. Conversely, the separate clique $D$ is allowed to select a different word. The argument at equality makes that harmless. The $Z$ clique prevents equality with every port of the selected matching missing.
+
+\section{Weighted paths and genuine rankings}\label{sec:weighted}
+All ordinary vertices, including the small left side when used, have a direct incoming arc from $s$. No port or mark does. Direct gains are one, with the sole exception specified below. Realize each conflict by a single arc of gain at least $T-1$. Within a selector coordinate use a total order of the options. Direct selectors toward $U,V,Z$, direct $Z_x$ toward $U_x$, and orient each ordinary clique by a total order. Use a clique on the small side. Conflict endpoints are ordinary, so each surviving conflict gives success. In the absence of such a pair no live path uses a conflict arc.
+
+There is a mark $b_{ef}$ for every pair of terminals, with two unit arcs
+\begin{equation}\label{eq:join}
+          \text{left port }p_e\ \longrightarrow\ b_{ef}\
+                      \longrightarrow\ \text{right port }p_f .
+\end{equation}
+When the left side is small, replace the left port by $A_e$. Other than the arcs explicitly listed there are no arcs. The graph is acyclic. Put selectors first, then $Z$ in each side, put the left $D,V$ before left ports and left $U$ after them, and put the right $U$ before right ports and right $D,V$ after them. Marks go between the two port sets. Within each group respect the clique orders.
+
+\subsection{One large side, $T\ge5$}
+Use a small left and a large right side. On the right, $V$ has direct gain two. For $f=(k,i)$ use
+\[
+ U_{u_f}\xrightarrow{T-2}p_f,\qquad
+ p_f\xrightarrow{1}V_{v_f},\qquad p_f\xrightarrow{T-3+i}D_k .
+\]
+Without surviving conflicts, an internal approach from $U$ gives $T-1$ upon reaching the port. Either exit now suffices, precisely~\eqref{eq:local}. An approach through a mark arrives with gain three. The $V$ exit gives four, too little, and the $D$ exit gives at least $T$. Neither $D$ nor $V$ can continue except along conflicts. The $D$ gains vary to accommodate different predecessors in a strict ranking. Thus
+\[
+                    B=n-1+P,\qquad M=n^2q .
+\]
+
+\subsection{Two large sides, $T\ge7$}
+Use two separate large sides. Subscripts refer to the edge of the current side. The arcs are
+\begin{align*}
+\text{left:}\qquad&
+ V_{v_e}\xrightarrow{1}p_e,\quad D_k\xrightarrow{2}p_e,\quad
+ p_e\xrightarrow{T-2}U_{u_e},\\
+\text{right:}\qquad&
+ U_{u_f}\xrightarrow{5}p_f,\quad
+ p_f\xrightarrow{T-6}V_{v_f},\quad p_f\xrightarrow{T-5}D_{k'} .
+\end{align*}
+The two arrival gains at $p_e$ are two and three. Both reach $T$ via $U$. The internal approach to $p_f$ gives six, below $T$ and sufficient with either exit. Through a mark the total gains are
+\[
+\begin{array}{c|cc}
+ &V\text{ on right}&D\text{ on right}\\ \hline
+ V\text{ on left}&T-2&T-1\\
+ D\text{ on left}&T-1&T
+\end{array}
+\]
+and no prefix through the mark already suffices. Hence the only successful join uses two active terminals. The parameters are
+\begin{equation}\label{eq:dbl}
+                      B=2P,\qquad M=(nq)^2.
+\end{equation}
+For a strict realization when $T\ge8$, replace the final right arc to $D_{k'}$ by
+\[
+                p_f\xrightarrow{1}g_f\xrightarrow{T-6}D_{k'} .
+\]
+Each $g_f$ is private. A failed $g_f$ can be charged to $p_f$, since any surviving path after the latter deletion can be lifted. In the isolating worlds no $g_f$ fails. The largest arrival gain at $g_f$ is seven when no conflict survives, so there is no new early success. This last check would fail for $T=7$.
+
+\subsection{Implementation by strict project lists}\label{sec:ranking}
+Each student has one old unit-capacity project $P_x$ and may only move to a higher ranked project. Gain is rank improvement. A supervisor group has an upper quota. An initially full group with $j$ students holding distinct projects may have one extra idle project, usable when one of those students leaves. The expanding group starts at quota one with an immobile holder and an empty project $p$. Only this quota increases, by one. The following rules specify the strict lists.
+\begin{enumerate}
+\item A direct arc is an entry for $p$. An ordinary arc $x\to y$ puts $P_x$ on the list of $y$. In either case use the indicated gain above the old project.
+\item For several predecessors to expose one idle project, place them in a common full group with exactly their old projects and that extra project. Put the idle project, instead of the predecessors' projects for these arcs, at the common gain on the recipient's list.
+\item In this way group all marks having a fixed right port, for the arc to that port. Group left ports by their first endpoint, for the arc to $U$. Group right ports by their second endpoint, for the arc to $V$. In the two-large-side case group the extra $g_f$ by color, for the arc to the corresponding right $D$. All other students have singleton full groups, apart from the expanding group.
+\end{enumerate}
+The groups in rule 3 are disjoint. No student receives two distinct projects at the same improvement. In the first construction right $V$ uses gains two and one, and right $D_k$ uses one and the distinct gains $T-3+i$. In the second construction a left port uses one and two. Left $U$, right $V$ and right $D$ have direct gain one and an idle gain strictly greater than one. Right ports have incoming gains one and $T-2$ or five, as appropriate. Assign the incoming conflict gains at each recipient distinctly, above all these entries and at least $T-1$. Fill any unused ranks by projects with immobile holders in their own singleton groups. The same filler projects can be used on different lists. The old project is last.
+
+Before expansion the original assignment is the unique complete assignment. In topological order, a better old project is held by a student already forced, and any better idle project belongs to a group all of whose old holders have already been forced. The immobile holders start the induction. After expansion the first move consumes $p$. Each departure enables the old project and any idle project of its group. Along a path in these constructions at most one member of each pooled group can move, since the pooled members occupy the same stage and are incomparable. Thus every path is executable. Conversely the single vacancy allows only these moves in sequence. An immobile holder never moves and gives no extra opportunity. This proves the claimed realization. There is no uniform small bound on list lengths in this construction.
+
+\section{A unit-length implementation}\label{sec:unit}
+We now discard the extra $g_f$ and use only unit arcs. Here the aim is a graph statement, without a simultaneous strict ranking assertion. A link of length $\ell$ is a directed chain with $\ell$ unit arcs and fresh internal vertices. A tail of length $\ell$ has that many new vertices and ends at a sink. All auxiliaries are private to their specified chain or tail. A zero tail is omitted.
+
+Keep the same original vertices, conflicts, and joins. Write $D_R$ for the $D$ clique on the right. The following table lists all links, including entries from the source. A dash means absent.
+\begin{center}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Link or tail & One large side, $T\ge5$ & Two large sides, $T\ge7$\\
+\midrule
+$s$ to ordinary vertices outside $D_R$ &1&1\\
+$s$ to each vertex of $D_R$ &3&5\\
+Each conflict within $D_R$ &1&1\\
+Each other conflict & $T-1$ & $T-1$\\
+Each arc of the join~\eqref{eq:join} &1&1\\
+Left $V$ to its port &--&1\\
+Left $D$ to its port &--&2\\
+Left port to its $U$ &--&1\\
+Tail from each left $U$ &--&$T-3$\\
+Right $U$ to its port &$T-2$&5\\
+Right port to its $V$ or $D$ &1&1\\
+Tail from each right $V$ &0&$T-7$\\
+Tail from each right $D$ &$T-4$&$T-6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{lemma}\label{l:unit}
+These unit graphs have the parameters of Sections~\ref{sec:selector}--\ref{sec:weighted}.
+\end{lemma}
+\begin{proof}
+Given any set of failures, keep failures of original vertices. Charge a failure internal to a link to its destination, and a failure on a tail to its owner. Take a union, so the count does not increase. Every desired intact sequence in the charged model can be realized with the original failures. For local conflicts outside $D_R$ the source arc and the conflict link give $T$. Inside $D_R$ use the entry link, the one conflict arc and the terminal tail, giving $3+1+T-4=T$ or $5+1+T-6=T$. In the single large side the internal arrival at the port is $T-1$, and the two exits both work. From the small side, arrival at the port has length three, so the $D_R$ exit and tail suffice. With two large sides an internal path on the left via $V$ has length $2+1+T-3=T$, and via $D$ is longer. On the right an internal arrival has length six, sufficient with either exit and tail. A join between active terminals gives $3+2+1+T-6=T$. We may stop as soon as $T$ is reached. This proves viability.
+
+For isolation, use just the specified old refusals and the single additional failed mark. Since all auxiliary vertices survive, an incomplete link approaching a failed old vertex must be considered. No surviving conflict exists. A conflict origin outside $D_R$ can only have been reached by a direct arc of length one, since all its other incoming links, if any, are conflicts. Thus a failed far endpoint permits length at most $1+(T-2)=T-1$. The only conflict origins that may be reached by longer nonconflict paths are in $D_R$, and their conflict links contain no internal vertices.
+
+Direct entry to a right $D$ followed by its own tail gives $T-1$. Other direct entries with tails give less than $T$. A left approach stopped before its port has length at most two. An approach from a right $U$ stopped at or before its port has length at most $T-1$ or six. The other nonconflict links except the entries to $D_R$ have length one. With local successes excluded, an intact internal approach cannot continue through a successful exit. On a join with just one large side, the weak exit ends at four. With two large sides the four complete join lengths are those in Section~\ref{sec:weighted}. No strong pair can use its mark. Incomplete joins, including those interrupted by the failed mark, stop too early. This proves isolation for every mark.
+\end{proof}
+
+The special treatment of $D_R$ is essential for this argument. For example, if every conflict is instead made a link of length $T-1$, a surviving right $D$ reached at depth five can continue $T-2$ more steps toward a failed later $D$. This can destroy isolation even though the conflict itself is absent. Replacing every large arc gain by a chain without checking interruptions is unsafe.
+
+\section{Quantitative parameters}\label{sec:scaling}
+Here we give a self-contained choice of the base graph. For integer $d\ge4$ let $m=2^d$, $\Sigma=(\Z/(2m)\Z)^d$, and $b=(2m)^d$. In $\{0,\ldots,m-1\}^d$ take a largest level set $S$ of the squared Euclidean norm. By averaging,
+\begin{equation}\label{eq:norm}
+                a=|S|\ge\frac{m^d}{dm^2+1}
+                 \ge 2^{d^2-3d}.
+\end{equation}
+The last inequality uses $d+1\le2^d$. If $x+y=2z$ in $\Sigma$ with $x,y,z\in S$, each coordinate on both sides is between zero and $2m-2$, so the equality holds over the integers. Strict convexity gives $x=y=z$.
+
+For each $t\in\Sigma$ take the pairs
+\[
+                     (t+x,t-x),\qquad x\in S .
+\]
+They form a matching. If a first endpoint from $x$ and a second endpoint from $y$ in this matching form an edge of color $u$ from $z$, subtracting the two coordinates gives $x+y=2z$. Hence $x=y=z$ and $u=t$. This simultaneously proves inducedness and disjointness. It does not require division by two in the ambient group. This is the classical progression-free principle~\cite{behrend,rs,ams}.
+
+Now use $h=d$. We get $n=2^{d^3+d^2}$ and $q\ge2^{d^3-3d^2}$. Thus the two mark counts are at least
+\begin{equation}\label{eq:marks}
+                n^2 q\ge 2^{3d^3-d^2},
+                \qquad (nq)^2\ge 2^{4d^3-4d^2}.
+\end{equation}
+In either case
+\begin{equation}\label{eq:cap}
+                 2B+2\le8dnb\le2^{d^3+3d^2}.
+\end{equation}
+Indeed $P=2nd(b-1)+4n-2-q$ and $B=n-1+P$ or $2P$. Use $8d\le2^{3+d}$ and $3+2d\le d^2$. The product is useful here because the selector cost depends on $b$, not the full alphabet of $n$ words.
+
+\begin{proof}[Proof of Theorems~\ref{th:main} and~\ref{th:sub}]
+For $r\ge2^{112}$ take the largest integer $d\ge4$ with $2^{d^3+3d^2}\le r$. By~\eqref{eq:cap} Lemma~\ref{l:game} applies. Also
+\[
+ d^3\le L=\log_2 r < (d+1)^3+3(d+1)^2\le d^3+9d^2 .
+\]
+Combining~\eqref{eq:marks} with $d^2\le L^{2/3}$ gives both displayed bounds. The same choice with $k$ in place of $r$ gives Theorem~\ref{th:sub}. For strict assignments the two components and rows share just the expanding group. The rows have singleton groups, each student ranking the preceding project first and their own project second. Use $p$ at a row head. This preserves the graph calculation and the exact floor.
+\end{proof}
+
+\paragraph{Magnitudes.}
+For every fixed $\varepsilon>0$, the first inequality eventually implies $W_1(r,T)\ge r^{3-\varepsilon}$ at $T\ge5$. The second implies $W_1(r,T)\ge r^{4-\varepsilon}$ in its stated regimes. Comparing with the general critical-family upper bound gives a gap even at $T=5$. It would be incorrect to read a cubic or quartic asymptotic equivalence from these estimates.
+
+\section{An elementary finite alternative}\label{sec:lanes}
+In the strict weighted model one can already exceed quadratic growth without a progression-free set. Here is a separate construction, useful for checking the role of the selector.
+
+\begin{prop}\label{p:lanes}
+For integers $l\ge1$, $T\ge5$ and $r\ge10l^2-4$, there are strict instances with $F_r=T$ and $B_1\ge2l^5$.
+\end{prop}
+\begin{proof}
+Use a small side with $2l^2$ vertices. On the right take $l$ disjoint copies of $K_{l,l}$ on $U,V$. Color $(a,b)\in[l]^2$ consists of the edge in position $(a,b)$ in every copy, with $[l]=\{1,\ldots,l\}$. Use one port per edge. Use a $D$ clique on the $l^2$ colors and a $Z$ clique of size $l$, with $Z_j$ conflicting with all of $U$ in copy $j$. Within each copy make its $U$ vertices a conflict clique and its $V$ vertices another conflict clique. There are no coordinate selectors. Use~\eqref{eq:local} and the paths of the one-large-side construction, with the $l$ positions within a color indexed from zero. The extra conflicts are single arcs, ordered consistently within each clique. Their gains can be distinct as before.
+
+In each copy at most one $U$ and one $V$ survive without local success. If both survive, the port of their pair must refuse. This costs at least $2l-1$ in each copy, so the whole right side costs at least
+\[
+        (l^2-1)+(l-1)+l(2l-1)=3l^2-2 .
+\]
+At equality the surviving $Z_j$ rules out all $U$ in copy $j$, so that copy spends nothing on ports. The port of the surviving color in copy $j$ is active. To isolate this port choose just this $Z_j$ and this color. In every other copy keep exactly the two endpoints of the desired color and refuse its port. In copy $j$ keep just one $V$ and no $U$. There are no further port refusals. This verifies the three conditions. The weighted proof and strict rankings work unchanged because no live conflict can be traversed in the isolating world. Now $B=5l^2-3$ and $M=2l^5$. Apply Lemma~\ref{l:game}.
+\end{proof}
+The proposition alone implies $\Omega(r^{5/2})$. Its short argument illustrates a weaker separation with simpler constants. The additional conflict cliques in this variant are not used in the unit-length proof.
+
+\section{Scope of checking and open problems}\label{sec:checks}
+The accompanying code builds the path instances rather than testing only the counting formulas. In 16 weighted examples the strict lists were converted back to the graph, and all 3,540 marked vertices were tested by comparing longest paths before and after their deletion in the prescribed worlds. For 10 unit examples there were 1,738 such checks. For 10 of the weighted and eight of the unit examples all successful prefixes were also enumerated and their minimum hitting number computed by a separate include-or-exclude algorithm. Every computed minimum equaled $B+1$. Five additional examples for Section~\ref{sec:lanes} give 2,664 mark checks and three exact minima. All are constructed examples.
+
+Eight Lean modules beginning with \texttt{Port} include proofs of the finite counting and isolation lemmas for the abstract status model, the cost of inconsistent or missing choices, the matching product, the modular construction, the arithmetic estimates and the obstruction to leaving a mark unpaid in each copy. The abstract obstruction assumes that a chosen component must remain feasible when its unasked mark fails and the observed answers are unchanged. The status condition used in the counting proof is a necessary condition for a side without a local success. For isolation one must realize specific statuses. In particular, the maps between the concrete path game and the abstraction, the assignment implementation, the unit chains, the variant in Section~\ref{sec:lanes}, and the final conversion to real logarithms remain paper arguments. Neither the checks nor the literature comparison constitute independent refereeing.
+
+For the gain-four case there is a quadratic lower bound from ordered bridges~\cite{cube}. The mechanisms here require extra gain to distinguish a weak from a strong continuation. We do not resolve the exponent for gain four. For larger targets the sharp exponents and the effect of bounding the length of each strict list also merit study.
+
+\begin{thebibliography}{99}
+\small\raggedright\setlength{\itemsep}{4pt}
+\bibitem{ams} N. Alon, A. Moitra and B. Sudakov.
+\href{https://arxiv.org/abs/1111.0253}{Nearly complete graphs decomposable into large induced matchings and their applications}. arXiv:1111.0253v2. See the historical discussion in the introduction.
+\bibitem{behrend} F.~A. Behrend.
+\href{https://doi.org/10.1073/pnas.32.12.331}{On sets of integers which contain no three terms in arithmetical progression}.
+\emph{Proceedings of the National Academy of Sciences} 32 (1946), 331--332.
+\bibitem{pvc} R. \v{C}erven\'y, P. Choudhary and O. Such\'y.
+\href{https://arxiv.org/abs/2107.12245}{On kernels for $d$-Path Vertex Cover}.
+arXiv:2107.12245v3, 2022.
+\bibitem{glt} A. Gy\'arf\'as, J. Lehel and Zs. Tuza.
+\href{https://users.renyi.hu/~gyarfas/Cikkek/15_GyarfasLehelTuza_UpperBoundOnTheOrderofTauCriticalHypergraphs.pdf}{Upper bound on the order of $\tau$-critical hypergraphs}.
+\emph{Journal of Combinatorial Theory, Series B} 33 (1982), 161--165.
+\bibitem{rs} I.~Z. Ruzsa and E. Szemer\'edi.
+Triple systems with no six points carrying three triangles.
+In \emph{Combinatorics}, Vol.~II, Colloquia Mathematica Societatis J\'anos Bolyai 18 (1978), 939--945.
+\bibitem{sg} C. Shangguan and G.~N. Ge.
+\href{https://doi.org/10.1360/SSM-2022-0008}{Sparse hypergraphs: From theory to applications} (in Chinese). \emph{Scientia Sinica Mathematica} 53 (2023), 187--216.
+\bibitem{cube} Companion manuscript.
+\emph{A sharp screening cost for a guaranteed gain of three}. 2026.
+\end{thebibliography}
+\end{document}

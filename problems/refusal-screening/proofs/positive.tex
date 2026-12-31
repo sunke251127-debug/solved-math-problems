@@ -1,0 +1,392 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx,xcolor,enumitem,microtype,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{17354B}
+\definecolor{sea}{HTML}{096A62}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea,
+pdftitle={Buying an intact path with a bounded number of failures},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{ink}\small Buying an intact path}
+\fancyhead[R]{\color{ink}\small Research manuscript}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\N}{\mathbb N}
+\newcommand{\bn}[1]{\binom{#1}{2}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\floor}[1]{\lfloor#1\rfloor}
+\newcommand{\ceil}[1]{\lceil#1\rceil}
+\newcommand{\sep}{\smallskip\noindent}
+\setlist{leftmargin=1.5em,itemsep=2pt,topsep=4pt}
+\setlength{\emergencystretch}{1.45em}
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\T}{\mathcal T}
+\newcommand{\D}{D}
+\newcommand{\mc}{\mathsf{C}}
+\newcommand{\Fail}{\mathsf{N}}
+\newcommand{\Yes}{\mathsf{Y}}
+\newcommand{\sg}{\mathsf{S}}
+\newcommand{\hh}{H_k(n)}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\sub}[2]{\binom{#1}{#2}}
+\newcommand{\kt}{\kappa_k}
+\newcommand{\gn}{\gamma_k}
+\newcommand{\sz}[1]{\left|#1\right|}
+\newcommand{\E}{E}
+\newcommand{\CV}{\mathcal V}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\ZZ}{Z}
+\newcommand{\bx}{\mathsf X}
+\newcommand{\tar}{\mathcal H}
+\newcommand{\HH}[2]{\mathcal H_{#1}(#2)}
+\begin{document}
+\noindent{\color{sea}\sffamily\small SEARCH IN TREES \enspace / \enspace EXTREMAL SET SYSTEMS}\par
+\vspace{6pt}
+\noindent{\LARGE\bfseries Buying an intact path with\\[3pt]a bounded number of failures}\par
+\vspace{5pt}
+\noindent{\small Research draft\quad$\cdot$\quad 31 December 2026\quad$\cdot$\quad For independent review}
+\vspace{9pt}
+\begin{abstract}
+One must buy all vertices of some root-to-leaf path consisting of successes. At most $h-1$ vertices can fail, and each batch is chosen before any of its outcomes are seen. For paths of $n$ vertices and optimal sequential cost $h+n-1$, we determine the sharp total cost for every batch count. The answer is a symmetric recursion on an $h$ by $n$ rectangle. A forest built by a simple recursion attains it for all batch counts at once. We deduce exact results for arbitrary monotone covering with no gain on failure. For example, when $a=h+n-1$ and at most $p\ge\max(h,n)-1$ batches are allowed, the sharp cost is $a+(a-1-p)_+$. We give an independent first-query bound for the one-batch problem and close its finite gap when $n\le4$.
+\end{abstract}
+
+\section{Introduction}
+In the covering model considered by Yoo~\cite{yoo}, a purchased probe reveals a bit and supplies a known vector of gains determined by that bit. We study the case of zero gain on failure. A fixed unknown set of at most $f$ labels fails. The aim is to purchase enough successful labels for a monotone criterion. The total cost is the worst number of labels paid for, with deterministic decisions and unit costs. A batch costs its full size, and answers arrive only after commitment. Stopping early is allowed. All instances are finite, feasible and require at least one successful purchase.
+
+Write $A$ for the optimal sequential cost and $A_p$ for the optimal cost using at most $p$ batches. For given $f$ and $A=a$, put
+\[
+              h=f+1,\qquad n=a-f,\qquad a=h+n-1.
+\]
+Any unfinished policy can be made to spend all outstanding failures and still need a success, so $n\ge1$. We use $\ZZ_p(h,n)$ for the maximum of $A_p$ over all such instances with no failure credit. Our convention makes $h$ one more than the failure budget.
+
+A certificate is a set whose successful purchase suffices. The problem is to obtain an intact certificate. Conversely, any nonempty family of nonempty certificates describes an ordinary unit set cover, possibly with exponentially many demands. For every inclusion-maximal set $D$ containing no certificate, require a success in the complement of $D$. The successful purchases meet all these demands if and only if they contain a certificate. Thus our general results apply with exactly the same worst values to arbitrary increasing Boolean criteria and to zero-credit unit set cover with unrestricted incidence.
+
+\paragraph{Main statements.}
+When the certificates are the root-to-leaf paths in a forest, with distinct vertex labels and $n$ vertices per path, the bound $a\ge h+n-1$ is automatic. We characterize the case of equality and prove an exact formula for every $p$. In contrast to the general set problem, the following recursion counts each rectangle cell only once. Put $E_p(h,0)=E_p(0,n)=0$ and $E_0(h,n)=+\infty$ for $hn>0$. For $p\ge1$ define
+\begin{equation}\label{eq:E}
+ E_p(h,n)=\min_{q\in\mathbb Z_{\ge0}}
+ \left\{q+\#\{(i,j)\in[h]\times[n]: E_{p-1}(i,j)>q\}\right\}.
+\end{equation}
+Here $[k]=\{1,\ldots,k\}$. The entries are symmetric and nondecreasing in each dimension, by induction. For $p=1$ the value is $hn$.
+
+\begin{theorem}\label{th:forest}
+Every feasible forest with paths of exactly $n$ vertices and $A=h+n-1$ has
+\[
+                         A_p=E_p(h,n)\qquad(p\ge1).
+\]
+There exists such a forest for every $h,n\ge1$. The lower bound holds for arbitrary rooted forests of minimum path length $n$, even when their sequential cost is higher.
+\end{theorem}
+
+\begin{theorem}\label{th:tail}
+For all $h,n,p\ge1$,
+\[
+ \ZZ_p(h,n)\ge E_p(h,n)
+       \ge a+\min\{(a-1-p)_+,\min(h,n)-1\}.
+\]
+If $p\ge\max(h,n)-1$ then
+\[
+                  \boxed{\ZZ_p(h,n)=E_p(h,n)=a+(a-1-p)_+.}
+\]
+If $\min(h,n)=1$ then $\ZZ_p(h,n)=a$ for every $p$. Otherwise the least $p$ guaranteeing $A_p=A$ on every instance is $a-1$.
+\end{theorem}
+
+\begin{theorem}\label{th:single}
+Define
+\[
+        M(f,n)=\ZZ_1(f+1,n),\qquad
+        \HH f n=\max_{f\le m<f+n}
+              \left\{m+(f+n-m)\binom mf\right\}.
+\]
+For every $f\ge0$ and $1\le n\le4$,
+\[
+                     M(f,n)=\HH f n.
+\]
+For $n=2$ and all $p$, $\ZZ_p(h,2)=h+\ceil{h/p}$.
+\end{theorem}
+For comparison, the parameter $n$ is a bound on the number of successes at a leaf of an optimal policy, not the number of labels, and $h$ is not a batch count. At $f=2$, $a=4$, arbitrary overlapping supports give $\ZZ_2(3,2)=5$. Laminar success sets need only four purchases at the same parameters~\cite{lam}. A tree of certificates here imposes a different condition from a hierarchy of success sets in the incidence description.
+
+\paragraph{Prior work and scope.}
+The certificate reduction, the construction giving $\HH f n$, the case $f=1$ of the single-batch result, and the leading order for fixed failure budgets are in Yoo~\cite[Sections 4--5]{yoo}. The graph bound at $n=2$ also follows from the classical order bound for transversal-critical graphs~\cite{gl}. The $n=3$ upper bound is implied by the stronger hypergraph assertion in Bai's recent preprint~\cite[Theorem 1.5]{bai}. For $n=4$, Bai~\cite[Theorem 1.1, Table 1 and Section 10]{baiord} reports the critical-hypergraph values at $h=3,4$ and gives the general bound for sufficiently large $h$. In particular the number 26 at $h=4$ is already reported there. Proposition~\ref{pr:26} gives a direct proof in the sequential subclass. Our formula gives 42 at $(n,h)=(4,5)$ for that subclass, leaving the unrestricted hypergraph question in~\cite[Question 10.1]{baiord} open. Our proofs for $n\le4$ are independent of both preprints. In the companion set-pair paper~\cite{isp} we consider the opposite range in which $f$ is fixed and $n$ is large, and also $f=2$ for all $n$. No theorem of that paper is needed for Theorems~\ref{th:forest}--\ref{th:single}.
+
+In parallel path search~\cite{gk} the answers specify the path to be found. Here many intact paths may coexist and the policy may choose any one. In stochastic Boolean function evaluation~\cite{sbfe} the objective and the input laws differ. Here the outcome that a cover exists is promised. One must still pay for the successful vertices that certify it. Accordingly these costs do not apply to models where a known success may be used without payment.
+
+\section{Path certificates}
+The canonical forest $\FF(h,n)$ has $h$ roots indexed in the order $h,h-1,\ldots,1$. The children below root $i$ form $\FF(i,n-1)$, independently and with disjoint labels. At $n=1$ all roots are leaves. This is also the family of positive labels on the paths of a decision tree that stops after $n$ successes and permits $h-1$ failures. Going to the next root in the same list represents another failure. No negative label is needed in a certificate.
+
+\begin{lemma}\label{lem:canon}
+The sequential cost of $\FF(h,n)$ is $h+n-1$. Every forest in the equality case of Theorem~\ref{th:forest} contains $\FF(h,n)$ as a subforest with its paths among the original paths.
+\end{lemma}
+\begin{proof}
+A path needs $n$ successes. Fail the first $h-1$ purchases to obtain the lower bound. In the canonical forest, try the roots in descending index order until the first success, say at $i$. Continue in its subtree, with at most $i-1$ failures left. The policy pays for $n$ successes and at most $h-1$ failures.
+
+Now suppose the sequential budget is exactly $h+n-1$. In every reachable unfinished history fewer than $n$ successes have been obtained. Otherwise all remaining failures may be spent while at least one success is still needed. Hence the first $n$ successes must form a path. Induct on $h+n$. If $h=1$, take any path. If $n=1$, feasibility requires at least $h$ roots. In the other cases the first queried vertex must be a root. Otherwise accept it and fail one of its strict ancestors. This is a legal fixed input and no path containing that vertex can be completed.
+
+After a failure of that root, the continuation must find a path under another root within $h+n-2$ purchases. After success, the other $n-1$ successful vertices must lie strictly below that root, also with budget $h+n-2$. Project each continuation to the indicated forest by assigning success to all irrelevant labels and simulating them without payment. The failure branch has parameters $(h-1,n)$, the success branch $(h,n-1)$. Both budgets are minimal. Their subforests are disjoint, so induction gives the asserted embedding.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{th:forest}]
+Set $E_{p-1}(i,0)=0$. For a fixed reserve $q$, define
+\[
+       b_i=\min\{b\in\{0,\ldots,n\}:E_{p-1}(i,n-b)\le q\}.
+\]
+Exactly $b_i$ cells in row $i$ of~\eqref{eq:E} exceed $q$. The $b_i$ are nondecreasing in $i$. We induct on $p$, with the zero-batch assertion immediate.
+
+For the upper bound use Lemma~\ref{lem:canon}. In branch $i$ of $\FF(h,n)$, buy the first $b_i$ vertices starting at root $i$ and always taking the child of largest index. Find the first of these prefixes, in descending index order, with no failure. There is one because at most $h-1$ labels fail. An empty prefix is allowed. If its index is $i$, at least $h-i$ failures have been seen, and at most $i-1$ remain. If $b_i>0$, the subtree below its last success has parameters $(i,n-b_i)$ unless the path is complete. If $b_i=0$, the untouched branches from $i$ downwards form $\FF(i,n)$. The induction hypothesis finishes at additional cost at most $q$. Minimize over $q$.
+
+For the lower bound, let an arbitrary first set be $P$, and suppose the remaining budget is $q$. Consider a possible set $D\subseteq P$ of $h-i$ failures, all other first-batch vertices being successes. Every surviving path has length at least $n$. Let $\ell$ be the largest number of its vertices already paid for, maximizing over surviving paths. There is a surviving path by feasibility. If $\ell\ge n$, then $\ell\ge b_i$. Otherwise remove the failed subtrees and contract out the paid successes. Discard empty branches without a surviving terminal. If a residual certificate is a prefix of another, keep the shorter and trim its descendants. This gives a forest of residual paths of minimum length at least $n-\ell$. Conversely every success certificate after the given observation contains such a path. There are still $i-1$ possible failures. The induction hypothesis for the residual forest gives $E_{p-1}(i,n-\ell)\le q$. Again $\ell\ge b_i$.
+
+Start with $D=\varnothing$ and proceed through $i=h,h-1,\ldots,1$. If $b_i=0$, the rest of the sum is zero. Otherwise choose a surviving path with at least $b_i$ paid vertices. Charge its paid vertices and, before the next step, place its \emph{highest paid vertex} in $D$. Every path containing any charged vertex also contains that highest paid vertex. No subsequently surviving path can use a charged vertex. Thus $\abs P\ge\sum_i b_i$. The nested sets $D$ are separate possible observations of the same first batch. They do not change an outcome during a run. This proves the lower bound for a batch placed at arbitrary depths, and completes the induction.
+\end{proof}
+
+For example, the two-batch expression becomes
+\[
+          E_2(h,n)=\min_{q\ge0}\left(q+\sum_{i=1}^h
+                      (n-\floor{q/i})_+\right).
+\]
+For $h=3,n=8$ one may take $q=8$ and buy lengths $6,4,0$ in the three branches. The cost is $18$. To compute~\eqref{eq:E} it suffices to try zero and the distinct finite entries of the preceding table. One may count the new row lengths by binary search. In the upper policy a reserve can be used with fewer failures than its specification permits.
+
+\begin{prop}[Fixed failure budget]\label{pr:slope}
+For fixed $h,p$, $E_p(h,n)=e_{h,p}n+O_{h,p}(1)$, with
+\[
+ e_{h,1}=h,\qquad
+ e_{h,p}=\min_{t\ge0}\left\{t+\sum_{i=1}^h(1-t/e_{i,p-1})_+\right\}.
+\]
+In particular $e_{3,2}=13/6$. At two batches a minimizing $t$ may be chosen as the integer $k\in[h]$ with $\sum_{i=k+1}^h 1/i\le1\le\sum_{i=k}^h 1/i$.
+\end{prop}
+\begin{proof}
+By induction the number of entries in row $i$ exceeding $q$ differs from $(n-q/e_{i,p-1})_+$ by $O_{h,p}(1)$ uniformly in $q$. Indeed, membership can differ only in a bounded interval around the real crossing, since all slopes are positive. Divide by $n$ and minimize. Rounding $nt$ to an integer changes the unscaled objective by a bounded amount. The two-batch claim follows from the one-sided slopes of this piecewise linear function.
+\end{proof}
+
+\section{The range near the sequential budget}\label{sec:tail}
+The next two estimates concern only~\eqref{eq:E}. By Lemma~\ref{lem:canon} and Theorem~\ref{th:forest}, $E_p(h,n)\ge a$. We will use the following direct observation. To prove $E_p(h,n)\ge b$, it suffices to list $b$ distinct cells, with the $j$th cell having preceding value at least $b-j+1$. For a reserve $q<b$, the first $b-q$ cells then exceed $q$.
+
+\begin{lemma}\label{lem:weight}
+Put $W(i,k)=2(i+k)-3-(\abs{i-k}-1)_+$. For $p\ge1$,
+\[
+                        E_p(h,n)+p\ge W(h,n).
+\]
+\end{lemma}
+\begin{proof}
+We construct a list of $W(h,n)-1$ distinct cells in $[h]\times[n]$, whose $j$th weight is at least $W(h,n)-j$, starting with the corner $(h,n)$ when the list is nonempty. Symmetry permits $h\le n$. For $h=1$ use the row in descending order, taking the required initial segment. For $h=n=2$ take the corner, the two neighbors and the opposite corner.
+
+For a square of side $m\ge3$ start with
+\[
+   (m,m),\ (m,m-1),\ (m-1,m),\ (m-1,m-1),\ (m,m-2).
+\]
+Their weight losses from the corner are $0,2,2,4,5$. Append the list for side $m-1$ without its first cell, already used in fourth position. Its initial weight was four smaller, and the indices of its remaining cells increase by four.
+
+For $n=h+1$ with $h\ge2$, use $(h,n),(h,h),(h-1,n)$ of losses $0,2,3$. Append the square list of side $h$ without its first cell. Its indices increase by two, equal to the weight difference. For $n>h+1$ prepend the new corner to the list at $(h,n-1)$, since the weight increases by one. In each case the appended cells are distinct from the new ones.
+
+Induct on $p$, with $E_0$ infinite on positive cells. With $b=W(h,n)-p$ the first $b$ listed cells, if $b>0$, have preceding values at least $W(h,n)-j-(p-1)=b-j+1$. This proves the assertion.
+\end{proof}
+
+\begin{lemma}\label{lem:tail}
+For all positive $h,n,p$,
+\[
+             E_p(h,n)\ge a+\min\{(a-1-p)_+,\min(h,n)-1\}.
+\]
+\end{lemma}
+\begin{proof}
+Induct on $p$ starting with the infinite zero-batch table. Assume $h\le n$ and put $z=\min\{(a-1-p)_+,h-1\}$. For $z=0$ the sequential bound suffices. In the square case Lemma~\ref{lem:weight} gives $E_p\ge2a-1-p\ge a+z$. Hence take $n\ge h+1$, $h\ge2$, $z\ge1$. We need $a+z$ cells in the order specified above.
+
+Start with $(h,n),(h,n-1),(h-1,n),(h-1,n-1)$. The inductive lower bounds at these cells are at least $a+z$, $a+z-1$, $a+z-2$, $a+z-3$, respectively. For example at $(h,n-1)$ the shorter side remains $h$ and the drop in the sequential budget is matched by the drop in the batch count. Continue with
+\[
+             (h,n-d),\quad(h-1,n-d)
+                   \qquad (2\le d\le n-1)
+\]
+in increasing order of $d$. The two extra terms above the sequential budgets in the inductive estimates are at least $z+1-d$ and $z-d$ respectively, using $n\ge h+1$ and $a-1-p\ge z$. At positions $2d+1,2d+2$ this gives at least the required $a+z-2d$ and $a+z-2d-1$.
+
+Stop once $a+z$ cells have been given. If more are needed after these $2n$ entries, their number is $a+z-2n\le h-2$. A third row $h-2$ is then available, with every value at least $h-2$ by the sequential bound. This finishes the list and the induction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:tail}]
+The lower bound follows by taking the canonical forest. For $\min(h,n)=1$, either all probes succeed or the success sets at leaves have size one, in which case $h$ distinct sufficient singletons exist. A single batch costs $a$.
+
+For the upper bound, any two successive decision steps can be simulated in one batch of at most three labels by buying the current query and both possible next queries. Ignore unused answers until needed. If a later query has already been bought, its actual outcome is used for free. This simulates the sequential history on the same fixed input. The last two steps with remaining budget two can be simulated with cost at most two. With no possible failure this is immediate. With one still possible, the next success must finish coverage or the last answer could fail. Buy that label and the backup following its failure. Two remaining failures preclude any unmet demand at budget two.
+
+For $p\ge a-1$ this suffices. Otherwise put $\delta=a-1-p>0$. The assumed range gives $\delta\le\min(h,n)-1$ and $\delta\le p$. If $\delta<p$, simulate $\delta$ pairs at cost at most three per pair, then $p-1-\delta$ single steps and the last two steps. This simulates $a$ purchases at cost at most $a+\delta$.
+
+If $\delta=p$, then $a=2p+1$. Simulate $p-1$ pairs, leaving a sequential budget of three. With one failure left, the success sets at leaves have size at most two and empty intersection. Their union can be reduced to at most four labels by the one-failure bound in~\cite[Theorem 6]{yoo}, also proved below. With two remaining failures three sufficient singletons exist. With none, buy the prescribed continuation. The last batch costs at most four, so $3(p-1)+4=a+\delta$. All simulations use zero failure credit and allow arbitrary overlap of labels between branches.
+\end{proof}
+
+
+\section{All monotone success criteria}
+\subsection{A finite representation}
+The path equality theorem used a forest with distinct vertex labels. To describe the full extremal problem one must also allow coincidences between labels in mutually exclusive branches.
+
+\begin{prop}\label{pr:finite}
+Take the full decision tree $\T(h,n)$ of $n$ successes with at most $h-1$ failures. At an internal node its success child has parameters $(h,n-1)$ and its failure child $(h-1,n)$, suppressing impossible children at $h=1$. Paths end upon $n$ successes. Give every node a label subject only to distinctness along each root-to-leaf decision path. Form one certificate from the positive labels of each such path. Then $\ZZ_p(h,n)$ is the maximum of $A_p$ over all these labellings. Up to renaming there are finitely many.
+\end{prop}
+\begin{proof}
+With distinctness along each path the original bits can always be followed to a leaf within $h+n-1$ purchases. The lower bound follows by failing the first $h-1$ purchases, since each certificate has $n$ distinct labels. This proves the sequential optimum for every labelling.
+
+Conversely, take a sequential policy stopped at first coverage and omit repeat purchases. An unfinished history with $s$ successes and $j$ failures would still have to withstand $h-1-j$ further failures and buy at least one success. Hence $s<n$. Every reached leaf has at most $n$ successes, and its successful labels alone cover. Continue early leaves on fresh labels until $n$ successes have occurred. These extensions fit the budget. This realizes a labelling of $\T(h,n)$.
+
+On an original input simulate a policy for these certificates by granting success to all fresh labels, omitting their payments and retaining the original outcomes elsewhere. Any attained certificate includes the successes of an original covering leaf. This remains sufficient even if the actual input would have taken a different path in the original decision tree, since failures contribute zero. Thus the labelled instance is at least as hard. There are $\binom{h+n}h-1$ internal query nodes, and only the partition of these nodes by label matters.
+\end{proof}
+
+This formula is finite but can be expensive. Importantly, labels on incomparable decision nodes can coincide. Repeated labels are responsible for the difference between~\eqref{eq:E} and general zero-credit covering. For example at $h=3,n=8$, the full distinct tree costs $24$ in one batch, whereas a zero-credit instance at the same $(h,n)$ can require $70$.
+
+\subsection{The first query and the failure branch}
+For $f\ge1$ put
+\[
+  K(f,n)=\max_{0\le c\le n-1}(n-1-c)\binom{f+c}{c}.
+\]
+\begin{lemma}\label{lem:split}
+For positive $n$ and $f\ge1$,
+\[
+                 M(f,n)\le1+M(f-1,n)+K(f,n).
+\]
+\end{lemma}
+\begin{proof}
+Use Proposition~\ref{pr:finite}. Let $x$ be the root. In its failure subtree choose an inclusion-minimal batch $R$ that obtains an intact negative-branch certificate against $f-1$ failures. Its size is at most $M(f-1,n)$, since we can first minimize size. No certificate below the root uses $x$ again.
+
+Buy $x$ and $R$. This handles a failure of $x$. It also works whenever at most $f-1$ failures lie in $R$, independently of $x$. The only unresolved patterns are sets $T\subseteq R$ of exactly $f$ failures hitting every negative-branch certificate contained in $R$. In this case $x$ succeeds. For each such $T$ there is a positive-branch suffix certificate of size $n-1$ avoiding $T$, by following that subtree. Choose an inclusion-minimal family of these suffix certificates $C_i$ such that every unresolved $T$ is avoided by at least one member. If there are no unresolved patterns the bound follows at once.
+
+For each $i$ there is an unresolved $T_i$ that meets all other $C_j$ but misses $C_i$. Thus $(C_i\cap R,T_i)$ form intersecting set pairs in the sense of Bollob\'as~\cite{bol}. In a uniform permutation of $R$ the event that the first set precedes the second has probability $1/\binom{f+c_i}{c_i}$, $c_i=\abs{C_i\cap R}$. Two events cannot hold together, since points in the two cross-intersections would have to occur in opposite orders. Consequently the number of required purchases outside $R\cup\{x\}$ is at most
+\[
+ \sum_i\abs{C_i\setminus R}
+       =\sum_i(n-1-c_i)
+       \le K(f,n)\sum_i\binom{f+c_i}{c_i}^{-1}
+       \le K(f,n).
+\]
+The union is a single batch, fixed before any outcomes. The argument uses the failure branch to locate \emph{all} the witness sets inside an already paid set.
+\end{proof}
+
+\paragraph{The known lower construction.}
+For completeness, Yoo~\cite[Theorems 5 and 7]{yoo} takes $m\ge f$ core labels and $t=f+n-m\ge1$ private labels $P_e$ for each $f$-subset $e$ of the core. Require one success in $e\cup\{y\}$ for each $y\in P_e$. Every demand has exactly $f+1$ providers. Every label is essential in a fixed batch by failing its $f$ companions in a demand. Buying all cores and, if $f$ fail, the single affected private group costs at most $m+t$.
+
+Here is the sequential lower argument. For $m=f$, fail core queries. If a private label is bought, accept it unless it is the last private label and some core remains unbought. In that case fail that private label and all but the last remaining core queried. Thus $f+t$ purchases are forced. For $m>f$ accept the first query, set aside that core if it was a core, and otherwise set aside one core of its indexing set. Demands whose indexing sets omit this core form an untouched smaller instance with the same $t,f$. No label outside this smaller instance can help its demands. Induction gives $m+t$. This proves $M(f,n)\ge\HH f n$ for $f\ge1$. For $f=0$ both values are $n$.
+
+\subsection{A five-point obstruction}
+The only extra step needed to apply Lemma~\ref{lem:split} for $n\le4$ occurs at $(f,n)=(3,4)$. The following argument does not depend on a classification of small intersecting set-pair systems.
+
+\begin{lemma}\label{lem:five}
+Suppose $R$ is a minimum batch consisting of $16$ labels that obtains an intact member of a family of four-sets against two failures. Only members contained in $R$ are considered. There is no five-set $W\subset R$ such that every three-set of $W$ hits all these members.
+\end{lemma}
+\begin{proof}
+Assume such a $W$ exists. Each four-set uses at least three members of $W$, hence at most one outside label. All eleven outside labels occur, by minimality of $R$. For each $y\in R\setminus W$ there is a two-set $F_y\subset R\setminus\{y\}$ meeting every four-set avoiding $y$. Otherwise $R\setminus\{y\}$ suffices. The set can be padded to size two. There must be a four-set containing $y$ and avoiding $F_y$, since $R$ withstands two failures. Denote its other three elements by $S_y\subset W$.
+
+Two outside labels cannot form $F_y$. Indeed, any other outside label different from these two and $y$ occurs in a four-set with exactly that one outside label. If $F_y\subseteq W$ then $S_y=W\setminus F_y$. No other outside label can have this same triple as its chosen $S$, since its four-set must meet $F_y$.
+
+Call $w\in W$ marked if some $F_y=\{w,z\}$ with $z\notin W$. For each marked $w$ fix one such pair of outside labels $y,z$. Any four-set avoiding $w$ has its outside label, if any, in this fixed pair. If four points are marked, every triple $S_u$ misses at least one of these four and the eleven outside labels lie in at most eight positions, impossible.
+
+Let $s\le3$ points be marked. Except for at most $2s$ outside labels, all triples $S_y$ contain every marked point. For such $y$, its $F_y$ must lie inside $W$, since a mixed witness would put a marked point outside $S_y$. These triples are therefore distinct. This allows at most
+\[
+                       2s+\binom{5-s}{3-s}
+\]
+outside labels, giving respectively $10,8,7,7$. None suffices.
+\end{proof}
+
+\begin{lemma}\label{lem:ten}
+If ten distinct pairs $A_i$ have disjoint corresponding triples $T_i$ in the sense $A_i\cap T_i=\varnothing$, and each $T_i$ meets every other $A_j$, the pairs are the edges of a complete graph on five vertices and $T_i$ are their complements in those five vertices.
+\end{lemma}
+\begin{proof}
+This is the $(2,3)$ equality case of the set-pair inequality. Here is a direct check. Regard the pairs as edges, omitting isolated vertices. The degree is at most four, since for an incident edge the other neighbors must all belong to its triple. If a vertex has degree four, every edge not containing it must have both endpoints among its four neighbors, by using its four triples. The six such edges then complete the graph.
+
+Otherwise all degrees are at most three. Every $T_i$ must account for nine edges, so each of its vertices has degree three, and exactly one endpoint of every other edge lies in $T_i$. A leaf is impossible. If its neighbor has another incident edge, the triple for that edge must contain the leaf. If its neighbor also has degree one, a triple for a different edge must contain one of these two leaves. Thus a cycle exists. On deleting a cycle edge, the rest of the cycle must alternate across its triple, with both ends of the deleted edge outside the triple. Hence the cycle has odd length. Every edge must lie on that cycle, because deleting any edge leaves a bipartite graph. This contradicts the even total of ten edges.
+\end{proof}
+
+\begin{prop}\label{pr:26}
+$M(3,4)\le26$.
+\end{prop}
+\begin{proof}
+With $n=4$, Lemma~\ref{lem:split} gives $M(1,4)\le9$ and $M(2,4)\le16$ from $M(0,4)=4$. For $f=3$ its new term is
+\[
+                 K(3,4)=\max\{3,8,10,0\}=10,
+\]
+so the bound is $1+16+10=27$. If a batch of 26 did not suffice, the negative batch $R$ chosen in that proof would have size 16, and the positive suffixes would require all ten outside labels. Equality in the weighted sum forces every $c_i=2$, the unique maximizing index. Each suffix thus adds one label. There are ten pairs $C_i\cap R$ and triples $T_i$ as in Lemma~\ref{lem:ten}. Every three-set of their common five-set $W\subseteq R$ is one of these unresolved patterns and hits every negative certificate contained in $R$. This contradicts Lemma~\ref{lem:five}.
+\end{proof}
+
+\begin{proof}[Proof of the single-batch part of Theorem~\ref{th:single}]
+For $n=1$ the value is $f+1$. For $n=2$ use $K(f,2)=1$ to obtain $M(f,2)\le2f+2$. For $n=3$, $K(f,3)=f+1$ for $f\ge1$. Thus $M(f,3)\le\binom{f+3}2$ by induction. Both bounds are attained at $m=f+n-1$ in the known construction for $f\ge1$.
+
+For $n=4$ the first values $M(1,4)=9$ and $M(2,4)=16$ follow by taking $m=3,4$ respectively and using the bounds above. At $f=3$, $m=6$ gives $26$, sharp by Proposition~\ref{pr:26}. For $f\ge4$,
+\[
+ K(f,4)=\max\{3,2(f+1),\binom{f+2}2\}=\binom{f+2}2.
+\]
+Induction gives $M(f,4)\le f+3+\binom{f+3}3$, attained at $m=f+3$.
+\end{proof}
+
+
+\subsection{Two successes and arbitrary batches}
+\begin{proof}[Proof of the last assertion of Theorem~\ref{th:single}]
+For $p=1$ the value is $2h$. For $p\ge2$, induction gives
+\[
+ E_{p-1}(i,1)=i,\qquad E_{p-1}(i,2)=i+\ceil{i/(p-1)}.
+\]
+Consequently~\eqref{eq:E} minimizes
+\[
+          q+(h-q)_++(h-\floor{q(p-1)/p})_+ .
+\]
+This is nonincreasing up to $q=h$, then nondecreasing. The value at $h$ is $h+\ceil{h/p}$, giving the lower bound.
+
+For the general upper bound let $t=\ceil{h/p}$. In each of the first $p-1$ batches simulate up to $t$ steps on the all-failure branch of the sequential policy, never attempting more than the number of possible remaining failures plus one. After $k$ earlier failures, if a success occurs at position $i$ of the new batch, the simulated residual budget is at most $h+1-k-i$. At most one further success is required in that simulation. More precisely, there are at most $h-k-i$ failures left along this simulated branch. Every residual certificate has size at most one, by the success bound at leaves. If unfinished, buy $h+1-k-i$ sufficient singletons at most, in one batch. Ignore any advance answers, charging only genuinely new labels. The total is at most $k+t+h+1-k-i\le h+t$.
+
+If no such success occurred in $p-1$ batches, then $k=(p-1)t$ failures have been seen. The residual one-batch bound is $2(h-k)$, and $k+2(h-k)\le h+t$. This proves the upper bound. The same arithmetic gives $E_p(2,n)=n+\ceil{n/p}$ by symmetry, though $\ZZ_p(2,n)$ can be larger.
+\end{proof}
+
+\section{Finite bounds and reproducibility}\label{sec:bounds}
+The preceding arguments give lower and upper bounds at arbitrary $(h,n,p)$. To propagate a known one-batch bound through later rounds, use the legitimate decision-tree prefix rule below. It gives an upper bound without assuming that optimal first purchases are prefixes. Put $U_p(h,n)=0$ for zero dimensions. Initialize $U_1$ with Lemma~\ref{lem:split}, using the smaller of its estimate and $\binom{h+n}h-1$. Use the exact values above wherever proved. For $p\ge2$ one can use
+\begin{equation}\label{eq:U}
+ U_p(h,n)=\min_{q\ge0}\left\{ q+
+    \sum_{\substack{1\le i\le h,\ 1\le j\le n\\U_{p-1}(i,j)>q}}
+                     \binom{h+n-i-j}{h-i}\right\}.
+\end{equation}
+As in~\eqref{eq:E}, reserves are integral. In a labelled decision tree of Proposition~\ref{pr:finite}, buy the root and recurse in its children until reaching a subtree with upper bound at most $q$, omitting the root as well if its own bound suffices. The multiplicity displayed in~\eqref{eq:U} counts all occurrences of a state by ordering the past successes and failures. Repetitions can only decrease the cost of the union. Resume at the subtree reached by the observed answers. It has the indicated remaining failure budget and success target. A policy for its positive labels suffices after restoring the successes of the simulated prefix. All actual outcomes on any repeated purchases can be reused. This proves the bound.
+
+The difference between~\eqref{eq:E} and~\eqref{eq:U} is substantive. In~\eqref{eq:E}, alternative paths let us aim for a certificate without tracing an entire decision history. In~\eqref{eq:U}, the same pair of parameters can occur in many separate subtrees.
+
+\paragraph{Additional inputs for the tables.}
+For $h=2$ the companion batch manuscript~\cite[Theorem 6.1]{batch} proves
+\[
+ \ZZ_p(2,n)=n+\min\{t\ge1:n\le(p-1)t+\floor{\sqrt{4t-1}}\}.
+\]
+For $h=3$ we use $M(2,n)=\HH{2}{n}$ from~\cite[Corollary 6.2]{isp}. At $p=2$ a separate laminar lower bound and a sharper asymptotic upper bound are in~\cite{lam}. At $h=3$, $p=2$, with $a=h+n-1$, the resulting finite comparison begins as follows.
+\begin{center}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+$a$&3&4&5&6&7&8&9&10\\
+\midrule
+Path lower bound $E_2$ &3&5&7&9&11&13&16&18\\
+Upper bound $U_2$      &3&5&7&9&12&16&19&23\\
+Laminar success sets, exact &3&4&6&7&9&11&13&16\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular $\ZZ_2(3,3)=7$ and $\ZZ_2(3,4)=9$. The upper proofs for these two values need only the one-batch estimates through $n=4$. For $a=10$ the interval at three batches is $[15,16]$. At four through nine batches, respectively, the lower and upper bounds agree at $13,12,12,12,11,10$. Sharpness at some parameters does not prove the general optimality of~\eqref{eq:U}. In fact $E_2(3,n)$ is linear while $\ZZ_2(3,n)$ is quadratic.
+
+\paragraph{Implementation.}
+The supplementary \texttt{positive.py} tabulates 3,315 parameter triples. The two recursions are implemented separately. For the nine-node trees $(h,n)=(3,2)$ and $(2,3)$ the program enumerates every partition subject to the distinctness condition of Proposition~\ref{pr:finite}. There are 496 partitions for each tree. A direct minimax search on each resulting family of certificate masks uses arbitrary purchase sets and all possible failure subsets. The program includes a separate check of all 4,368 five-sets in one particular 16-label configuration. The proof of Lemma~\ref{lem:five} applies to all configurations and does not use this computation. These results are paper proofs with finite tests. The formal verification of a different bound for general two-batch certificates in~\cite{lam} does not certify the theorems of this paper.
+
+\paragraph{Further questions.}
+How much can identifications of incomparable decision nodes increase the value of~\eqref{eq:E}? In the one-batch problem, can the interaction between the two branches in Lemma~\ref{lem:split} be captured sharply for every $n$? The first nontrivial five-point obstruction illustrates why adding two separately optimized bounds can lose information.
+
+\begin{thebibliography}{99}
+\small\raggedright\setlength{\itemsep}{5pt}
+\bibitem{bai} X. Bai. \href{https://doi.org/10.5281/zenodo.25513378}{A proof of the Szemer\'edi--Petruska conjecture}. Zenodo preprint, December 2026.
+\bibitem{baiord} X. Bai. \href{https://doi.org/10.5281/zenodo.25522003}{The order of $\tau$-critical $r$-uniform hypergraphs}. Zenodo preprint, December 2026.
+\bibitem{bol} B. Bollob\'as. \href{https://doi.org/10.1007/BF01904851}{On generalized graphs}. \emph{Acta Math. Acad. Sci. Hungar.} 16 (1965), 447--452.
+\bibitem{gk} D. Gerbner and B. Keszegh. \href{https://arxiv.org/abs/1104.5098}{Path-search in the pyramid and in other graphs}. arXiv:1104.5098, Section 3.
+\bibitem{gl} A. Gy\'arf\'as and J. Lehel. \href{https://arxiv.org/abs/1908.05225}{Order plus size of $\tau$-critical graphs}. arXiv:1908.05225, introductory discussion.
+\bibitem{sbfe} L. Hellerstein, D. Kletenik, N. Liu and R. T. Witter. \href{https://arxiv.org/abs/2208.03810}{Adaptivity gaps for the stochastic Boolean function evaluation problem}. arXiv:2208.03810.
+\bibitem{yoo} J.-h. Yoo. \href{https://doi.org/10.5281/zenodo.24983454}{The adaptivity gap for covering with a bounded number of failed probes}. Zenodo preprint, \href{https://zenodo.org/records/24983454/files/Adaptive_Cover.pdf}{version 2}, 9 December 2026.
+\bibitem{batch} Companion manuscript. \emph{Exact batch costs under bounded refusals before irreversible offers}. File \texttt{Exact-batch-costs.pdf}, 2026.
+\bibitem{isp} Companion manuscript. \emph{Ground sets and linear stability for intersecting set pairs}. 2026.
+\bibitem{lam} Companion manuscript. \emph{Two batches and two failures in adaptive covering}. 2026.
+\end{thebibliography}
+\end{document}

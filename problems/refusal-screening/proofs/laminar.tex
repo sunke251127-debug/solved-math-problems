@@ -1,0 +1,405 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx,xcolor,enumitem,microtype,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{17354B}
+\definecolor{sea}{HTML}{096A62}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea,
+pdftitle={Two batches and two failures in adaptive covering},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{ink}\small Two batches and two failures}
+\fancyhead[R]{\color{ink}\small Research manuscript}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\N}{\mathbb N}
+\newcommand{\bn}[1]{\binom{#1}{2}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\floor}[1]{\lfloor#1\rfloor}
+\newcommand{\ceil}[1]{\lceil#1\rceil}
+\newcommand{\sep}{\smallskip\noindent}
+\setlist{leftmargin=1.5em,itemsep=2pt,topsep=4pt}
+\setlength{\emergencystretch}{1.45em}
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\T}{\mathcal T}
+\newcommand{\D}{D}
+\newcommand{\mc}{\mathsf{C}}
+\newcommand{\Fail}{\mathsf{N}}
+\newcommand{\Yes}{\mathsf{Y}}
+\newcommand{\sg}{\mathsf{S}}
+\newcommand{\hh}{H_k(n)}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\sub}[2]{\binom{#1}{#2}}
+\newcommand{\kt}{\kappa_k}
+\newcommand{\gn}{\gamma_k}
+\newcommand{\sz}[1]{\left|#1\right|}
+\newcommand{\laa}{\mathsf L}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\cost}{\operatorname{cost}}
+\begin{document}
+\noindent{\color{sea}\sffamily\small EXTREMAL COMBINATORICS \enspace / \enspace ADAPTIVE COVERING}\par
+\vspace{6pt}
+\noindent{\LARGE\bfseries Two batches and two failures\\[3pt]in adaptive covering}\par
+\vspace{5pt}
+\noindent{\small Research draft\quad$\cdot$\quad 31 December 2026\quad$\cdot$\quad For independent review}
+\vspace{9pt}
+\begin{abstract}
+Probes are bought in batches. Each costs one, brings a known contribution on success, and contributes nothing on failure. At most two probes fail. Among instances with sequential minimax cost $a$, we prove that the largest deterministic two-batch cost is $a^2/9+O(a^{3/2})$. The upper bound holds for arbitrary monotone success criteria. Its key step uses the fact that the same certificate must survive two specified failures. We prove a stability result for the certificates. For unit set cover with laminar supports, we give exact finite maxima at every batch count, a polynomial-time two-batch algorithm for any fixed failure budget, and a min--max formula for the sequential cost. The latter identifies the optimal policy for each laminar instance.
+\end{abstract}
+
+\section{Questions and main results}
+A finite set of labels has an unknown fixed subset of at most $f$ failures. Buying a label costs one, reveals its bit and adds its contribution. Only bought labels count. A successful purchase can only help. A failed purchase contributes nothing. A policy must finish with a cover for every failure set. We consider only deterministic policies and positive, feasible, finite instances. A batch is a set paid for in full before its outcomes are observed. The cost is the worst total number bought. Write $A$ for the fully sequential optimum and $A_p$ for the optimum with at most $p$ batches. We never need to buy a label twice.
+
+Yoo~\cite[Theorems 2, 3]{yoo} obtains the order $\Theta_{f,p}(a^{1+\floor{f/p}})$ of the largest $A_p$ at fixed $A=a$. His lower bound works even for laminar unit set cover without rejection credit, and includes a distributional guarantee. For two failures and two batches this gives quadratic growth. His general model allows a failed item to help on other coordinates. The leading constant in that model is different from the one obtained below. We keep the zero-credit hypothesis throughout this paper.
+
+Let $Z(a)$ be the largest $A_2$ with $f=2$ and $A=a$ in zero-credit covering. We can allow an arbitrary increasing Boolean condition on the set of successful purchases. This extension is equivalent to unit set cover without a restriction on the number of demands. For every inclusion-maximal losing set $D$, require one success in its complement. These requirements are necessary and sufficient.
+
+\begin{theorem}\label{th:global}
+For $a\ge3$, setting $w=\floor{a/3}$, define
+\[
+ g(3w)=w^2+w+1,\qquad
+ g(3w+1)=(w+1)^2,\qquad
+ g(3w+2)=w^2+2w+3.
+\]
+Then $g(a)\le Z(a)=a^2/9+O(a^{3/2})$. In particular the limit of $Z(a)/a^2$ is $1/9$.
+\end{theorem}
+\noindent The lower bound here is finite. We do not claim that $Z(a)=g(a)$ for general supports. A useful example of the distinction is given in Section~\ref{sec:finite}.
+
+For unit set cover a label serves a fixed set of demands on success. The family of these sets is \emph{laminar} if any two are disjoint or one contains the other. Different labels with the same support are allowed. Let $\laa_{f,p}(a)$ denote the maximum of $A_p$ in this class at $A=a$. We allow demands with more than $f+1$ providers.
+\begin{theorem}\label{th:lam}
+For arbitrary feasible laminar instances, $A_{f+1}=A$, and $A$ admits the packing formula of Theorem~\ref{th:pack}. For fixed $f\ge1$,
+\[
+        \laa_{f,1}(a)=\left(\frac{a}{f+1}\right)^{f+1}+O_f(a^f).
+\]
+At $f=2$, for all $a\ge3$,
+\begin{align*}
+\laa_{2,1}(a)&=\max_{1\le h\le a-2}
+  \{h(1+l(l+1+\epsilon))+\epsilon\},
+  &&a-h=2l+\epsilon,\quad\epsilon\in\{0,1\},\\
+\laa_{2,2}(a)&=g(a),\qquad \laa_{2,p}(a)=a &&(p\ge3).
+\end{align*}
+\end{theorem}
+The first maximum and the second need not be attained by the same forest. The regular tree in~\cite[Theorem 3]{yoo} supplies the leading-order lower bound. The finite two-batch maximum can require unequal degrees. We also give an algorithm for a specified laminar instance in Section~\ref{sec:dp}.
+
+\paragraph{Scope of the comparison.}
+Our objective differs from expected cost in stochastic submodular cover~\cite{agarwal} and the approximation of a worst-case policy for a specified utility function~\cite{yuan}. The problem concerns a fixed bound on the number of failed labels. No independence or distribution is assumed. Unlike an information-only model, certainty that a label will succeed does not entitle a policy to use it for free. In particular, the numerical bounds here cannot be substituted for the number of optional enquiries before binding offers in a matching problem.
+
+\section{Two batches for a family of certificates}\label{sec:cert}
+A family $\cC$ of sets of labels has rank at most $n$ if every member has size at most $n$. Suppose
+\begin{equation}\label{eq:avoid}
+ \text{for every set of at most two labels, some member of $\cC$ avoids it.}
+\end{equation}
+The goal is to buy a member consisting entirely of successes. Write $T(\cC)$ for the two-batch optimum. An input of the original problem with $A=a$ gives such a family of rank at most $n=a-2$. Indeed, run an optimal sequential policy, stopping at first coverage, and take the sets of successes at its reachable leaves. Just before the last purchase all remaining failures can be assigned to successive purchases. The policy must then still obtain at least one success. If there have been $s$ successes before that last purchase, the cost on this continuation is at least $s+3$. Thus every leaf has at most $a-2$ successes. Every allowed failure set leads to a leaf satisfying~\eqref{eq:avoid}. This is the leaf-cover observation used in~\cite[Sections 5.3--5.4]{yoo}. Obtaining any of these certificates suffices, so $A_2\le T(\cC)$.
+
+\begin{lemma}[Small subfamily with controlled intersection]\label{lem:core}
+Let $\cG$ be a nonempty family of rank at most $n$ and $d\ge0$ an integer. There is a nonempty subfamily of at most $L=1+\floor{n/(d+1)}$ sets whose intersection $X$ satisfies
+\[
+                 \abs{X\setminus C}\le d\qquad(C\in\cG).
+\]
+Its union has size at most $Ln$.
+\end{lemma}
+\begin{proof}
+Begin with one set. While a member omits more than $d$ current intersection elements, insert it. The intersection loses at least $d+1$ elements at each insertion.
+\end{proof}
+
+\begin{lemma}[One remaining failure, cf.~{\cite[Theorem 6]{yoo}}]\label{lem:one}
+If a nonempty family of rank at most $s$ has empty intersection then a fixed batch of at most $\floor{(s+2)^2/4}$ labels obtains a member against one failure.
+\end{lemma}
+\begin{proof}
+An empty member needs no purchases. Otherwise choose an inclusion-minimal subfamily of $m\ge2$ sets with empty intersection. Each set omits a witness in all the other sets. These witnesses are distinct. The union has size at most $m+m(s-m+1)$, which gives the bound. The empty intersection makes this union robust.
+\end{proof}
+
+
+\begin{theorem}[Two-batch certificate bound]\label{th:core}
+Assume~\eqref{eq:avoid} and $\rank(\cC)\le n$, $n\ge1$. Choose $0\le d\le n$ and apply Lemma~\ref{lem:core}. Write $P$ for the union of the selected sets, $X$ for their intersection and $k=\abs X$. If $k=0$, $T(\cC)\le Ln+n$. Otherwise set $s=\min(n,n-k+d)$. Then
+\begin{equation}\label{eq:twoupper}
+ T(\cC)\le Ln+\min\left\{
+ \max\left(n,\floor{\frac{(s+2)^2}{4}}\right),
+ Ln+n+\floor{\frac{(k-1)(s+2d)}2}\right\}.
+\end{equation}
+Consequently $T(\cC)\le n^2/9+O(n^{3/2})$ with an absolute implicit constant.
+\end{theorem}
+\begin{proof}
+The first batch will contain $P$. With two observed failures, a surviving certificate needs at most $n$ new labels and all are known successes. With no failures, a selected certificate is already bought. If the only observed failure lies outside $X$, some original selected certificate is intact. These statements remain true when we buy additional labels in the first batch. This proves the assertion for $k=0$.
+
+For $x\in X$, consider the nonempty family
+\[
+        \cG_x=\{C\setminus P:C\in\cC,\ x\notin C\}.
+\]
+Every original certificate contains at least $k-d$ elements of $X$, so $\cG_x$ has rank at most $s$. It has empty intersection by~\eqref{eq:avoid}. After observing just the failure of $x$, all bought labels other than $x$ are successes. It is enough to obtain one intact member of $\cG_x$.
+
+\smallskip\noindent\textit{First policy.}
+Buy only $P$ initially. In the remaining case use Lemma~\ref{lem:one} on $\cG_x$. This gives the first term of the minimum.
+
+\smallskip\noindent\textit{Second policy.}
+For each $x$, apply Lemma~\ref{lem:core} to $\cG_x$, obtaining a subfamily with intersection $B_x$ and union $Q_x$, where $\abs{Q_x}\le Ln$. Put $U=\bigcup_{x\in X} B_x$. Buy $P\cup U$ initially. If the sole observed failure is $x\in X$, buy $Q_x\setminus U$. Every member of the selected residual family is now paid for, and every member of its intersection succeeded. The possible outstanding failure cannot hit every one of these residual sets. The certificate lifted back to $\cC$ uses only successes in $P$ because it avoids $x$. Thus
+\begin{equation}\label{eq:second}
+        T(\cC)\le \abs P+\abs U+Ln .
+\end{equation}
+
+The gain comes from a simultaneous restriction on the $B_x$. If $x\ne y$ belong to $X$, some \emph{single} certificate avoids both. Its part outside $P$ lies in both $\cG_x$ and $\cG_y$. This set of size at most $s$ misses at most $d$ elements of each intersection. In particular
+\begin{equation}\label{eq:pair}
+                 \abs{B_x\cup B_y}\le s+2d.
+\end{equation}
+Take a largest $B_z$ of size $m\le s$. For every $x\ne z$ the set $B_x\setminus B_z$ has size at most $\min(m,s+2d-m)$. Hence
+\begin{equation}\label{eq:union}
+     \abs U\le m+(k-1)\min(m,s+2d-m)
+             \le n+(k-1)(s+2d)/2.
+\end{equation}
+This proves~\eqref{eq:twoupper}.
+
+Choose $d=\ceil{\sqrt n}$, so $Ln=O(n^{3/2})$. If $k\ge n/3$, the first policy costs at most $(n-k)^2/4+O(n^{3/2})\le n^2/9+O(n^{3/2})$. If $k\le n/3$, the second costs at most $k(n-k)/2+O(n^{3/2})$, with the same upper bound by monotonicity on this interval.
+\end{proof}
+
+\begin{corollary}[Stability of the first two levels]\label{cor:stable}
+Let $n$ tend to infinity along a sequence of families satisfying~\eqref{eq:avoid}, with ranks at most $n$ and $T(\cC)\ge n^2/9-o(n^2)$. Use any of the choices in the preceding proof with $d=\ceil{\sqrt n}$. Then
+\[
+  \abs X=n/3+o(n),\qquad
+  \max_{x\in X}\abs{B_x}=n/3+o(n),\qquad
+  \abs U=n^2/9+o(n^2).
+\]
+There is $X'\subseteq X$ omitting $o(n)$ elements and there are pairwise disjoint sets $D_x\subseteq B_x$, $x\in X'$, of size $n/3+o(n)$ uniformly. For distinct $x,y\in X'$, every certificate $C$ avoiding $x,y$ satisfies
+\[
+               \abs{C\mathbin{\triangle}(X\cup D_x\cup D_y)}=o(n)
+\]
+uniformly in the pair and in $C$.
+\end{corollary}
+\begin{proof}
+For $t=k/n$ the two policy bounds divided by $n^2$ are at most $(1-t)^2/4+o(1)$ and $t(1-t)/2+o(1)$, respectively. Their minimum has unique maximum $1/9$ at $t=1/3$, so $k=n/3+o(n)$. Equations~\eqref{eq:second} and~\eqref{eq:union} force $\abs U=n^2/9+o(n^2)$ and then $\min(m,s+2d-m)=n/3+o(n)$. As $s+2d=2n/3+o(n)$, also $m=n/3+o(n)$.
+
+Assign each element of $U$ to any one $B_x$ containing it. The resulting disjoint sets $D_x$ have total deficit $\sum_x(m-\abs{D_x})=km-\abs U=o(n^2)$. If the deficit is $\eta_n n^2$, discard the indices with deficit greater than $\sqrt{\eta_n}n$ each. At most $\sqrt{\eta_n}n$ are discarded. The three indicated sets are disjoint since every $B_x$ is outside $P$. A certificate avoiding both indices misses at most $d$ elements of each of the three sets. Their union has size $n+o(n)$, and $\abs C\le n$, proving the claim.
+\end{proof}
+
+This gives a necessary structure for near equality. It does not assert a classification of all supports or control certificates of unrestricted size outside $\cC$. For an instance with $A_2$ near the upper bound the conclusion applies, in particular, to the family of leaves of any optimal sequential policy stopped at first coverage.
+
+\subsection{A complementary finite bound}\label{sec:finite}
+For small $a$ a direct simulation is useful. Put $n=a-2$. For an integer $v\ge1$, let
+\[
+             F(v)=\max_{2\le h\le v+1}
+                  \left\{h+(v+2-h)\binom h2\right\},\qquad F(0)=0.
+\]
+We use the two-failure one-batch upper bound of~\cite[Corollary 6.2]{isp}. A residual problem with sequential cost at most $v+2$ needs at most $F(v)$ purchases in one batch. The maximum is increasing in $v$. Alternatively, using the general upper bound $\binom{v+3}3-1$ for $v>0$ from~\cite[Theorem 1]{yoo} removes any reliance on the companion manuscript.
+
+For integers $0\le b,u\le n$, put $j=\min(b,n-u)$. We have
+\begin{equation}\label{eq:small}
+ Z(a)\le b+\frac{j(2(n-u)-j+1)}2+
+             \max\left\{F(n-b),n,\floor{(u+2)^2/4}\right\}.
+\end{equation}
+Simulate the first $b$ purchases on the full success path, stopping sooner if it ends. For its $i$th included label, follow the branch where this label is the first failure. Add to the first batch the next $\max(0,n-i+1-u)$ purchases along the all-success continuation, stopping sooner if it ends. This requires at most the displayed arithmetic sum of extra purchases. Equal labels are charged only once.
+
+With two failures observed we can use an intact leaf certificate at cost at most $n$ more. If the original prefix is intact, its residual sequential budget is at most $n-b+2$ unless already finished. Apply the one-batch bound to that residual problem, ignoring advance answers. This is valid even if some extra label has failed. The fixed batch works against every placement of at most two failures outside the prefix. Previously bought labels keep their outcomes and need not be bought again.
+
+Otherwise with just one failure observed, say at position $i$, the sequential simulation has either finished or used at least $n-u$ successes. Starting at the simulated history, the remaining leaf certificates have rank at most $u$, with empty intersection because one more failure is allowed. Lemma~\ref{lem:one} applies, again omitting repeat purchases. With $a=10$, the choice $b=4,u=6$ gives $16\le Z(10)\le23$, using the lower construction proved below. The path construction of~\cite[Section 2]{path} improves the general lower bound to $18$ at these parameters, separating it from the laminar maximum $16$. The independent choice $b=8,u=5$ gives an upper bound of $26$ without~\cite{isp}. Neither~\eqref{eq:small} nor~\cite{isp} is required for Theorems~\ref{th:global} and~\ref{th:lam}.
+
+
+\section{Sequential cost of a laminar system}\label{sec:pack}
+We return to any $f\ge1$. Discard empty supports and order the rest by inclusion, breaking ties between identical supports by an arbitrary chain of labels. This gives a rooted forest. A demand belongs to a chain through the forest, starting at a root. Feasibility is equivalent to every demand having at least $f+1$ providers. Truncate at depth $f+1$, counting roots at depth one. The children of every internal node of the truncated forest partition its support. Multiple demands with the same truncated chain can be represented by one for purposes of the truncated problem.
+
+Write $h$ for the number of roots and $d(v)$ for the number of children at each internal node of the truncated forest. Call a set $W$ of internal nodes closed if it contains the ancestors of its members. The empty set is closed. For a demand set $B$, let $m(B)$ be the number of original labels meeting $B$ in at least two demands. Equal supports count with multiplicity. Define $\beta_f=\max\{\abs B:m(B)\le f\}$.
+
+\begin{theorem}[Packing and expansion]\label{th:pack}
+For each feasible laminar instance,
+\[
+       A=A_{f+1}=f+\beta_f
+         =h+\max_{\substack{W\ {\rm closed}\\ \abs W=f}}
+                                  \ \sum_{v\in W}d(v).
+\]
+Truncation preserves $A$ and cannot decrease any $A_p$. Thus for extremal questions at fixed $A$ we may assume exactly $f+1$ providers per demand.
+\end{theorem}
+\begin{proof}
+First $A\ge f+\beta_f$ holds for arbitrary unit set covers. Fix a maximizing nonempty $B$. Track the set of still-uncovered members of $B$, the unspent failure budget $r$, and the number $u$ of unqueried labels meeting at least two of those outstanding demands. Initially $u\le r=f$. Fail a query meeting two or more outstanding demands. Both $u$ and $r$ then drop by one. For any other query, fail it if $r>u$ and otherwise accept it. The invariant $u\le r$ persists because success can only decrease $u$. Each success covers at most one outstanding demand. Immediately before the last such success, exactly one demand is outstanding, so $u=0$ and a success is given only if $r=0$. This forces $f$ failures and at least $\abs B$ successes. The answers are consistent with a fixed failure set by accepting every unqueried label. This adversary allows arbitrary query orders.
+
+For a closed $W$ of size $f$, start with all roots as frontier and expand every vertex of $W$ in ancestor order, replacing it with its children. The resulting cells partition the demands and number $h+\sum_{v\in W}(d(v)-1)$. Choose one demand per cell. Every original label outside $W$, including a deeper discarded label, lies within one frontier cell. Thus the chosen set witnesses
+\[
+        f+\beta_f\ge h+\sum_{v\in W}d(v).
+\]
+Conversely, buy all roots and then buy the children of every failed node in the previous batch. This covers by batch $f+1$. The internal failures form a closed set of size at most $f$. Any such set can be extended to size $f$ by adding a highest unused internal vertex, since a root-to-leaf path alone contains $f$ internal vertices. Consequently every cost is at most the displayed expansion maximum. All inequalities are equalities. This policy uses only the truncated forest, and a truncated policy works in the original instance.
+\end{proof}
+
+\begin{corollary}\label{cor:oneall}
+For fixed $f\ge1$ and $a\ge f+1$,
+\[
+      \laa_{f,1}(a)\le \sum_{i=1}^{f+1}(a/i)^i
+             =\left(\frac a{f+1}\right)^{f+1}+O_f(a^f),
+\]
+with matching leading term.
+\end{corollary}
+\begin{proof}
+In the truncated forest every label is necessary in a fixed batch. On a demand below it the other $f$ labels may all fail. Choose a uniform root and then a uniform child at each step until depth $i$. Put $M=h\prod_{v}d(v)$ over the $i-1$ strict ancestors of the reached vertex. The probability of each depth-$i$ vertex is the reciprocal of its corresponding $M$, so $\mathbb E M$ equals the number of vertices at that depth. By Theorem~\ref{th:pack} the $i$ factors sum to at most $a$, by extending the ancestor set if needed. The arithmetic-geometric mean inequality gives $M\le(a/i)^i$.
+
+For the lower bound use Yoo's construction~\cite[Theorem 3]{yoo}. Take $q=\floor{a/(f+1)}$ roots, $q$ children at every internal vertex above depth $f$, and $a-fq\ge q$ children at depth $f$. A closed set of size $f$ containing a vertex at depth $f$ must be exactly its ancestor chain including itself. Thus the expansion maximum gives $A=a$. The bottom level has $q^f(a-fq)$ vertices.
+\end{proof}
+
+\section{The finite laminar maxima for two failures}\label{sec:lam2}
+In the three-level truncation write $x_i$ for root $i$, $y_{ik}$ for its $j_i\ge1$ children, and $t_{ik}\ge1$ for the number of private leaves below $y_{ik}$. Each leaf demand requires one of its three labels. A group means a child and all its private leaves. Put $J=\sum_i j_i$. Theorem~\ref{th:pack} gives
+\begin{equation}\label{eq:R}
+           R=a-h=\max\left\{\max_{i\ne i'}(j_i+j_{i'}),
+                                \max_{i,k}(j_i+t_{ik})\right\},
+\end{equation}
+where the pair term is omitted at $h=1$. In particular $R\ge2$.
+
+\subsection{One batch}
+Every label of the truncated instance is necessary. Its size is at most
+\[
+             h+\sum_{i=1}^h j_i(R+1-j_i).
+\]
+Write $R=2l+\epsilon$ with $\epsilon\in\{0,1\}$. If $R=2l$, each quadratic is maximized at $l$ and $l+1$. If $R=2l+1$, it is maximized at $l+1$, with gain one over $l$. At most one $j_i$ can exceed $l$ by~\eqref{eq:R}. For fixed $h$ this proves the first bound in Theorem~\ref{th:lam}. It is attained by $j_1=l+\epsilon$, $j_i=l$ otherwise and $t_{ik}=R-j_i$. All these numbers are positive and~\eqref{eq:R} holds with equality.
+
+\subsection{Two batches, upper bound}
+Two policies give respective bounds
+\begin{align}
+ U&=h+\floor{(R+1)^2/4},\label{eq:roots}\\
+ V&=J+1+\max_{i,k}t_{ik}.\label{eq:children}
+\end{align}
+For~\eqref{eq:roots} start with the roots. If exactly one root fails, buy its children and their leaves. This costs at most $j_i(R+1-j_i)$ more. If two fail, only their children are needed and their number is at most $R$. For~\eqref{eq:children} start with all children. One failure needs its root and private leaves. Two failures need at most two roots.
+
+For $h\ge3$, remove from $J$ a term $j_i$ belonging to a group with maximum $t_{ik}$. The sum of the other $h-1\ge2$ terms is at most $(h-1)l+\epsilon$. Indeed, if one exceeds $l$ by $c>0$, every other term is at most $l+\epsilon-c$. Hence
+\[
+                V\le (h+1)l+2\epsilon+1=:V_0.
+\]
+For fixed $a$, $U$ is nonincreasing with $h$. On increasing $h$ by one, $V_0$ changes by $l-h$ when $R$ is even, and by $l-2$ when $R$ is odd. In each range for $V_0$ in the following table these differences are nonnegative up to the stated endpoint. Only nonempty ranges with $h\ge3$ are used.
+\[
+\begin{array}{c|cc|cc}
+ a &\text{use }V_0& \text{endpoint value}&\text{use }U&\text{endpoint value}\\\hline
+ 3w& h\le w &w^2+w+1& h\ge w+1 &w^2+w+1\\
+ 3w+1& h\le w &w^2+w+3& h\ge w+1 &(w+1)^2\\
+ 3w+2& h\le w+1 &w^2+2w+3& h\ge w+2 &w^2+2w+2
+\end{array}
+\]
+Each applicable bound is at most $g(a)$.
+
+For $h=1$, $V\le a$. For $h=2$ and $R=2,3$, $U$ gives $4,6$. When $h=2$ and $R\ge4$, assume $j_1\le j_2$. If $j_2\le R-2$, $V\le2R-1$. Otherwise $j_2=R-1$ and $j_1=1$. Every child of $x_2$ has one leaf. Buy $x_2$, the sole child of $x_1$, and all but two children of $x_2$. These are $R-1$ purchases. If $x_2$ alone fails, buy the two untouched groups at cost four. If just the sole child of $x_1$ fails, buy $x_1$ and its leaves at cost at most $R$. Any other single failure does no harm. With two failures including $x_2$, buy the two untouched children and at most one other label, either $x_1$ or the leaf of a failed child. If $x_2$ succeeds and two labels fail, $x_1$ suffices. Thus $2R-1=2a-5$ is an upper bound, at most $g(a)$ for $a\ge6$ by substitution.
+
+
+\subsection{Two batches, matching constructions}\label{sec:lower}
+Here $t_{ik}=t_i$ within a given root. Use the following instances, writing $(j,t)$ for children per root and leaves per child.
+\[
+\begin{array}{c|c|c|c|c}
+ a &\text{ordinary roots}& (j,t)\text{ ordinary}&\text{exceptional root}&J\\\hline
+ 3w   &w   &(w,w)&\text{none}&w^2\\
+ 3w+1 &w+1 &(w,w)&\text{none}&w(w+1)\\
+ 3w+2 &w   &(w,w+1)&(w+1,w)&w(w+1)+1
+\end{array}
+\]
+Equation~\eqref{eq:R} gives $A=a$ in each case. Write $t$ for the ordinary leaf count. The target is $J+t+1=g(a)$. We allow an arbitrary first batch $P$, including partial private purchases. For an uncovered demand with $q$ failures still possible, a final batch must contain at least $q+1$ of its as yet unbought providers. This is also sufficient by applying the condition to each demand.
+
+Let $r$ count the bought roots, $b_i$ the nonroot purchases in tree $i$, and put
+\[
+ m_i=(j_i-b_i)_+,\qquad K=\max_i m_i,\qquad
+ E=\sum_i(b_i-j_i)_+,\qquad
+ \abs P=J+r-\sum_i m_i+E.
+\]
+At least $m_i$ groups under root $i$ are entirely untouched.
+
+\paragraph{All deficits zero.}
+Choose an ordinary tree $i$ and a group therein with the fewest purchases. Outside this group and its root, at least $J-1$ nonroot labels are already bought. Indeed, the chosen group has at most $b_i/j_i$ purchases, so the others in this tree have at least $j_i-1$.
+
+There exists a first outcome forcing purchase of the entire group and its root, a total of $t+2$ labels. Call the root and the child the two heads. If any leaf in the group is unbought, fail all bought heads and accept everything else. This leaf has as many unbought heads as failures still possible. It needs both its own label and every unbought head. The same applies to every other unbought leaf in the group. If all leaves were bought but some head was not, fail one leaf and all bought heads. This forces any remaining heads. If everything was bought there is nothing to show. Thus the cost is at least $J+t+1$.
+
+\paragraph{A positive largest deficit.}
+Take $i$ attaining $K\ge1$, preferring an ordinary root in a tie. Set $r'=r+\mathbf 1_{\{x_i\notin P\}}$. Fail only $x_i$ if it was bought, and otherwise give no first-batch failure. Each untouched group in tree $i$ must be bought in full, together with $x_i$ if still unbought. Indeed if $x_i$ failed, one failure remains, and if unbought, two remain. For each other unbought root $x_l$, every untouched group needs at least one new nonroot label because at least one failure is still possible. Counting just these purchases gives a total at least
+\begin{align*}
+ &\abs P+(t_i+1)K+(r'-r)+
+               \sum_{l\ne i,\ x_l\notin P} m_l\\
+ &\qquad=J+E+r'+(t_i+1-r')K+
+               \sum_{l\ne i,\ x_l\in P}(K-m_l).
+\end{align*}
+For ordinary $i$, $r'\le h\le t_i+1$, giving the target. Otherwise $i$ is the exceptional root and the unique maximizer. Now $t_i=w$, $h=w+1$ and the sum is at least $r'-1$. The lower bound is therefore at least
+\[
+              J+w+E+r'+(w+1-r')(K-1).
+\]
+This is at least $J+w+2$ unless $E=0$, $r'=1$ and $K=1$.
+
+In the remaining case all ordinary roots are unbought, with exactly $j_l$ nonroot purchases under each. Choose an ordinary group with at most one purchase. Its root is unbought, and it has $w+1\ge2$ leaves. Fail its child if bought, accepting everything else. The argument with an unbought leaf forces the whole group and its root, for $t+2$ purchases. Outside them at least $J-2+r$ purchases are already committed. If $r=1$ this suffices. If $r=0$ the exceptional tree has an untouched group and its root is unbought. At least one additional label in that tree is necessary. This proves the target in the final case.
+
+Theorem~\ref{th:lam} follows. In conjunction with Theorem~\ref{th:core} and $n=a-2$, the lower construction also completes Theorem~\ref{th:global}. In fact the rank-only problem~\eqref{eq:avoid} has the same sharp leading coefficient. Use the leaf certificates of the sequential policy on these forests. Obtaining such a certificate can only be harder than covering the forest.
+
+\begin{center}
+\begin{tabular}{r|rrrrrrrrrrrr}
+\toprule
+$a$&3&4&5&6&7&8&9&10&11&12&13&14\\
+\midrule
+$\laa_{2,1}$ &3&6&9&14&21&28&39&52&65&84&105&126\\
+$\laa_{2,2}$ &3&4&6&7&9&11&13&16&18&21&25&27\\
+$\laa_{2,3}$ &3&4&5&6&7&8&9&10&11&12&13&14\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Two batches on a given forest}\label{sec:dp}
+\begin{theorem}\label{th:algorithm}
+For every fixed $f$, the deterministic two-batch cost $A_2$ of any given laminar unit set cover can be computed in time polynomial in the input size.
+\end{theorem}
+\begin{proof}
+Keep the untruncated forest. Add an unlabelled terminal for each demand, directly under its deepest provider. Each vertex then represents a disjoint union of descendant demand sets, possibly with an additional label buying the whole union. With $z$ first-batch failures globally, the last batch must and need only buy $f-z+1$ new providers of each still-uncovered demand.
+
+For any subforest and fixed local first batch of size $b$, store $b$ and entries $L(q,z)$ for $q\ge1$, $z\ge0$, $q+z\le f+1$. An entry is the worst, over exactly $z$ failures of this local batch, of the minimum number of additional purchases within this subforest providing $q$ unbought labels per still-uncovered demand. It is $-\infty$ if $z>b$, $+\infty$ if a possible outcome makes the requirement impossible, and zero for an attainable entry with no outstanding demand in any of its outcomes. Here $q$ allows for purchases above this subforest, and $z$ is local until the final step.
+
+An unlabelled terminal has $b=0$, $L(q,0)=+\infty$. Join two disjoint subforests by adding their $b$ values and taking
+\[
+       L(q,z)=\max_{\substack{z_1+z_2=z\\0\le z_i\le b_i}}
+                       (L_1(q,z_1)+L_2(q,z_2)).
+\]
+The maximum of an empty list is $-\infty$. Costs add for a fixed split and the two local worst outcomes can occur together.
+
+Add a common parent label to a forest with entries $L$. If bought initially, increase $b$ by one. The new value is zero for $z=0$, and $L(q,z-1)$ for $z\ge1$. In fact a parent success covers everything and a parent failure is always possible for $1\le z\le b+1$ using the old $b$. If unbought, retain $b$ and set
+\[
+ v=L(\max(1,q-1),z),\qquad
+ L'(q,z)=
+ \begin{cases}
+ v,&v\le0,\\
+ 1,&v>0,\ q=1,\\
+ 1+v,&v>0,\ q\ge2 .
+ \end{cases}
+\]
+For an outstanding demand, an optimal feasible last purchase can include the parent. Replace any purchased descendant by it if necessary. This cannot decrease the multiplicity supplied to any demand. Once the parent is selected the requirement decreases by one on all outstanding demands. For $q=1$ only the existence of such a demand matters. The rule preserves impossibility for $q\ge2$ when even the reduced requirement cannot be met.
+
+Enumerate these vectors bottom up, retaining one copy of each, and return the minimum of
+\[
+                    b+\max_{0\le z\le f} L(f+1-z,z)
+\]
+at the full forest. The recurrences also permit deletion of any componentwise dominated vector, including its first coordinate $b$. Indeed all operations are monotone on attainable entries with $-\infty$ for unattainable histories. Reducing $b$ can only remove possible splits. With $N$ labels each entry is an integer from $0$ to $N$ or one of two infinities. There are at most $(N+3)^{1+(f+1)(f+2)/2}$ different vectors per subproblem. Binary joins and the two choices at a parent give polynomial time for each fixed $f$. Recording predecessors recovers a first batch, after which the final multicover can be found by choosing highest available providers first.
+\end{proof}
+
+\section{Verification and limitations}
+\paragraph{Formal bound.}
+A variant of Theorem~\ref{th:core} has a proof in Lean. The relevant declaration is \texttt{Screening.BatchTwo.sharpLead}. For every family of finite sets of natural numbers satisfying~\eqref{eq:avoid} and of rank at most $n$, it gives
+\[
+       T(\cC)\le
+            \floor{\frac{n^2+(36\floor{\sqrt n}+27)n}{9}} .
+\]
+For clarity, the formal predicate uses an initial set $I$ and a final superset $H$. The latter is chosen for each observation $R\subseteq I$, $\abs R\le2$, and must work for every actual failure set $D$ with $D\cap I=R$ and $\abs D\le2$. This charges $\abs H$ purchases. The second batch consists of $H\setminus I$.
+
+Here is the small difference between the written and mechanized proofs. Use $d=\floor{\sqrt n}$ and $s=n-k+d$. Instead of Lemma~\ref{lem:one} the first policy buys $Q_x$ and, for each $y\in B_x$, adds a residual certificate avoiding $y$. Each such additional certificate has at most $s+d-\abs{B_x}$ elements outside $B_x$, since it misses at most $d$ elements inside. This costs at most $Ln+(s+d)^2/4$ more. The second policy uses the slightly relaxed estimate $\abs U\le n+k(s+2d)/2$. The split at $3k=n$ and $L\le d+1$ give the displayed inequality. The formal statement does not use the one-batch set-pair manuscript. The reduction to leaf certificates, stability, laminar results, and the finite refinement in Section~\ref{sec:finite} are paper arguments.
+
+\paragraph{Checks and open cases.}
+The accompanying program \texttt{laminar.py} tests the dynamic program on all 7,259 unlabelled forests with paths of three labels and at most 22 labels in total. Through 13 labels the final answer is also checked by a separate search on the incidence matrix. A second sweep compares sequential play, packings, truncation and both batch costs on 1,994 small forests, including unequal depths. The closed upper envelopes are checked through $a=1200$ and the dynamic program evaluates both extremal constructions through $a=24$. These finite tests do not prove the universal statements. We leave open the finite value of $Z(a)$ for arbitrary supports and whether the error term of Theorem~\ref{th:global} can be reduced to $O(a)$.
+
+\begin{thebibliography}{9}
+\small\raggedright\setlength{\itemsep}{5pt}
+\bibitem{agarwal} A. Agarwal, S. Assadi and S. Khanna.
+\href{https://agarpit.github.io/papers/stochastic_submodular-cover_2019.pdf}{Stochastic submodular cover with limited adaptivity}. SODA, 2019.
+\bibitem{isp} Companion manuscript.
+\emph{Ground sets and linear stability for intersecting set pairs}. Research draft, 2026, Corollary 6.2. Used only for a finite improvement in Section~\ref{sec:finite}.
+\bibitem{path} Companion manuscript.
+\emph{Buying an intact path with a bounded number of failures}. Research draft, 2026, Theorem 1.1.
+\bibitem{yoo} J.-h. Yoo.
+\href{https://doi.org/10.5281/zenodo.24983454}{The adaptivity gap for covering with a bounded number of failed probes}.
+Zenodo preprint, 2026. Theorem numbers follow the
+\href{https://zenodo.org/records/24983454/files/Adaptive_Cover.pdf}{second version}, 9 December 2026, especially pp.~10--15 and 18.
+\bibitem{yuan} J. Yuan and S. Tang.
+\href{https://arxiv.org/abs/2210.13694}{Worst-case adaptive submodular cover}. arXiv:2210.13694v3, 2023.
+\end{thebibliography}
+\end{document}

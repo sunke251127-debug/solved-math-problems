@@ -1,0 +1,606 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx,xcolor,enumitem,microtype,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{17354B}
+\definecolor{sea}{HTML}{096A62}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea,
+pdftitle={Exact batch costs under bounded refusals},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{ink}\small Exact batch costs under bounded refusals}
+\fancyhead[R]{\color{ink}\small Research manuscript}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\N}{\mathbb N}
+\newcommand{\bn}[1]{\binom{#1}{2}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\floor}[1]{\lfloor#1\rfloor}
+\newcommand{\ceil}[1]{\lceil#1\rceil}
+\newcommand{\sep}{\smallskip\noindent}
+\setlist{leftmargin=1.5em,itemsep=2pt,topsep=4pt}
+\setlength{\emergencystretch}{1.45em}
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\T}{\mathcal T}
+\newcommand{\D}{D}
+\newcommand{\mc}{\mathsf{C}}
+\newcommand{\Fail}{\mathsf{N}}
+\newcommand{\Yes}{\mathsf{Y}}
+\newcommand{\sg}{\mathsf{S}}
+\begin{document}
+\begin{center}
+{\color{ink}\LARGE\bfseries Exact batch costs under bounded refusals\\[4pt] before irreversible offers\par}
+\vspace{9pt}
+{\small Research draft \quad $\cdot$ \quad 31 December 2026\par}
+\end{center}
+\begin{abstract}
+A paid inquiry reveals whether a vertex will accept an offer. An actual offer reveals the same answer for free but binds on acceptance. At most $r$ vertices refuse. Suppose the best fully adaptive preliminary protocol has worst-case cost $b$. What budget suffices if the inquiries must fit in $p$ batches before any offer? We give an exact finite recurrence for the largest possible optimum for every $r,b,p$. One strict student--project instance for each $(r,b)$ attains it simultaneously for all $p$, with one new supervisory place and unit gains. The one-batch answer is $\sum_{j=1}^r\binom{b}{j}$. For $r=2$ we obtain a closed threshold and show that $b$ batches can be necessary to avoid any surcharge. The lower bound permits queries anywhere in a tree, requiring payment only along the positive suffix after the last negative. We derive a two-term asymptotic expansion for fixed $r,p$. For Yoo's deterministic covering problem with rejection credit, we also give an exact finite answer for every failure cap, sequential cost and batch limit. The same covering tree attains it for all batch limits. A two-parameter restriction argument yields the lower bound and a symmetry in the failure cap. With one failure and no rejection credit, we obtain a different exact formula.
+\end{abstract}
+
+\section{What is fixed in the comparison?}
+A coordinator can sound out a student privately or offer an immediately available place. Only a formal acceptance changes the vacancy. A chain can continue through the place released by the accepting student. Fix a minimum amount of improvement that must be guaranteed. If a fully adaptive preliminary protocol needs $b$ inquiries, a department running only $p$ rounds of preliminary contact faces a different resource question. For example, with two possible refusals and $b=4$, the exact worst budgets for one through four rounds are $10,5,5,4$. With three possible refusals they are $14,6,5,4$.
+
+\paragraph{Model.}
+Let $G$ be a finite directed acyclic graph with source $s$. Every other vertex represents a person and each arc carries a positive integral gain. An unknown fixed set $F$ of at most $r$ people will refuse all eligible offers. A paid probe of a person reveals membership in $F$. A free offer to an outgoing neighbor $v$ leaves the current position unchanged if $v\in F$ and traverses that arc immediately otherwise. Nothing is revoked. The objective is to earn total gain at least $T\ge1$ in every world. We restrict attention to feasible instances. One may additionally require a longest path in the no-refusal world. All results on preliminary costs hold for either objective, evaluated consistently throughout the comparison.
+
+A deterministic finite policy uses at most $p$ batches of probes, observing the answers to each batch before selecting the next. All batches are complete before \emph{any} offer, even one that would be refused. Offers may depend on all information observed so far. Write $B_p$ for the least worst-case number of probes in total, $B_\infty$ for the corresponding unrestricted preliminary optimum, and $A$ for the optimum if probes can also occur between offers. Repeated inquiries are unnecessary. We fix $r$ and $B_\infty=b$ and allow the graph, its size and $T$ to vary. A bound at fixed $T$ or a ratio relative to $A$ is a separate question. There is no exogenous cap on a batch's size.
+
+\subsection{A finite recurrence}
+A tree $\T(k,n)$ is empty if $kn=0$. Otherwise it has a root with positive subtree $\T(k,n-1)$ and negative subtree $\T(k-1,n-1)$. A missing subtree requires no further payment. The number of nodes is
+\[
+    N(k,n)=\sum_{j=1}^{k}\binom{n}{j}.
+\]
+This follows from Pascal's identity or by recording fewer than $k$ negative positions before each node. We count a node even when the two continuations are empty.
+
+Set $\D_p(k,n)=0$ if $kn=0$, including $p=0$, and $\D_0(k,n)=\infty$ otherwise. Given the previous table, let $H_{p,q}(k,n)$ count the nodes whose own rooted subtree $\T(i,h)$ satisfies $\D_{p-1}(i,h)>q$. For $p\ge1$ define
+\begin{align}
+ H_{p,q}(k,n)&=
+ \begin{cases}
+ 0&\text{if }\D_{p-1}(k,n)\le q,\\
+ 1+H_{p,q}(k,n-1)+H_{p,q}(k-1,n-1)&\text{otherwise},
+ \end{cases}\label{eq:h}\\
+ \D_p(k,n)&=\min_{q\in\mathbb Z_{\ge0}}\bigl(H_{p,q}(k,n)+q\bigr).
+ \label{eq:d}
+\end{align}
+The parameter $q$ reserves the cost of all batches \emph{after} the first. We call a node counted by $H$ heavy for that choice of $p,q$.
+
+\begin{theorem}[Exact finite cost]\label{th:main}
+For all positive integers $r,p$ and nonnegative integers $b$,
+\[
+   \boxed{\displaystyle\max_{I:\ B_\infty(I)=b} B_p(I)=\D_p(r,b).}
+\]
+For every $b\ge1$ there is one attaining instance for all $p$, with $A=B_\infty=b$. It is a quota increase by one from an efficient complete assignment, with strict lists of length at most two and unit gains. Every complete path earns the same $T=2N(r,b)$, feasible after any $r$ refusals. For $b=0$ a free protocol suffices in every case.
+\end{theorem}
+
+\paragraph{Boundary cases and computation.}
+One has $\D_1(r,b)=N(r,b)$ and $\D_p(1,b)=b$. Both indices $k,n$ are monotone for each table. Indeed the trees nest in these indices, and if the previous costs are monotone, so are the counts for fixed $q$. Each heavy set is closed under taking ancestors. Equations~\eqref{eq:h}--\eqref{eq:d} are therefore consistent with the node-count definition. The minimum needs only $0$ and the finite values in the previous table, since between them the counts are constant. A full table up to $(r,b,p)$ uses $O(pr^2b^2)$ arithmetic operations by processing a whole layer for each threshold and keeping running minima. The entries require $O(b+1)$ bits, with a separate symbol for infinity. One may cap $p$ at $b$ for $b>0$, since a singleton schedule already fits in that many rounds. These computations take the value of $b$ as input. Computing an arbitrary instance's $B_\infty$ is a separate problem.
+
+\subsection{Prior work and distinctions}\label{sec:prior}
+Pre-screening and irreversible choices have well-established precedents. McElfresh et al.~\cite{mc} study batch and sequential testing in policy-constrained kidney exchange, including partial execution of chains. Query-commit matching~\cite{mol} forces commitment on a successful test. Remote sensing in the Canadian traveler problem~\cite{bnaya} distinguishes paid remote and local information. Those objectives and observation rules differ from the guaranteed gain after a fixed set of vertex refusals considered here.
+
+Gerbner and Keszegh~\cite[Theorem 3]{gk} and Abbasi~\cite{abb} study parallel queries that follow a hidden path in a complete tree, bounding rounds for a prescribed per-round capacity. Gerbner and Keszegh also explain why exploring from the root may be suboptimal on other trees. We allow arbitrary batch sizes under a \emph{total} budget. The tree is generally incomplete. The weaker requirement used for our lower bound charges only for a final suffix, even when the policy never identifies the path.
+
+The closest comparison we located is Yoo's preprint~\cite{yoo}. There each purchased probe supplies an outcome-dependent nonnegative vector and the purchased vectors must cover all demands. A final failure may leave many purchases necessary. In the present game all remaining bits become known after the $r$th refusal and offers are free. Yoo's Proposition~1 expands a tree in groups of failures, Theorem~2 gives matching growth orders for covering, and Theorem~4 obtains the limiting factor $p/(p-1)$ at one failure. The growth exponents in the two settings coincide after shifting the failure parameter. The finite recurrence, its lower bound under the suffix requirement, and its realization using binding offers are the central claims here. Theorem~\ref{th:rect} determines the exact deterministic extremum in the general covering model itself. The history bound and the example are Yoo's, while our argument must handle unrestricted first batches and stays in that original model. Section~\ref{sec:zero} treats the additional one-failure question from Section~8 of~\cite{yoo} with failure gains set to zero.
+
+
+\section{An upper bound and a weaker task attaining it}
+\subsection{Simulating a preliminary policy}
+Unfold an optimal preliminary policy into singleton probes. A probe whose answer is already known can be simulated without payment. On an actual path this leaves at most $b$ queries, and after $r$ distinct negatives there is no further need to probe. Hence its probe tree embeds as a pruning of $\T(r,b)$, possibly with different nodes carrying the same label on different histories.
+
+Choose a minimizing $q$ in~\eqref{eq:d} and query the distinct labels on all heavy nodes in the first batch. Simulate the original preliminary policy, revealing cached answers only when requested, until it ends or reaches a light subtree. The latter has remaining cost at most $q$ with $p-1$ batches by induction. Cached answers can only help. At $p=1$ the entire tree is heavy. Finally execute the policy's offers. This proves the upper bound with the original objective intact.
+
+\subsection{A suffix requirement}
+Label the nodes of $\T(k,n)$ distinctly. Choose a downward walk from the root, taking one child at each step until depth $n$ is reached. A negative step is allowed only when the current first parameter is at least two. A positive step is always allowed. Mark as negative exactly the nodes from which the walk takes a negative step. All other nodes, including those off the walk, are positive. The last step is part of the word even though it leads out of the tree. There are at most $k-1$ negative labels.
+
+A query buys one node and reveals its sign. A policy must buy every node on the walk \emph{strictly after the last negative step}, or the whole walk if there is no negative. It need not buy the negative nodes, identify the walk, or cover the earlier positive portion. Denote the minimum worst total in $p$ batches by $S_p(k,n)$. This requirement will be forced by a graph with up to $k$ refusals. The extra possible refusal matters in the proof.
+
+\begin{theorem}\label{th:suffix}
+For every $p,k,n$, $S_p(k,n)=\D_p(k,n)$.
+\end{theorem}
+\begin{proof}
+The upper bound follows by asking the heavy nodes and following the walk until reaching a light subtree, as above. With zero batches the all-positive word forces the claimed boundary condition. Suppose the result holds for $p-1$, and a first batch marks a set $Q$ of queried nodes with at most $q$ further payments available on every input. Here a mark records a purchase, regardless of the sign. We show that
+\begin{equation}\label{eq:heavy-lower}
+                    |Q|\ge H_{p,q}(k,n).
+\end{equation}
+
+\paragraph{Surviving copies.}
+For each subtree $U=\T(i,h)$ consider the marks in $U$. We can skip a root by following its positive child and assigning the skipped root a positive sign. Alternatively we can retain an unmarked root and form copies in its two children. Only the positive child is needed at $i=1$. The maximum height obtained by these operations with first parameter $i$ is $z(U)$. Empty trees have height zero. If $y$ and $w$ are the heights in the positive and negative children, setting $w=h-1$ when $i=1$, then
+\[
+ z(U)=
+ \begin{cases}
+ y&\text{if its root is marked},\\
+ \max\{y,1+\min(y,w)\}&\text{otherwise}.
+ \end{cases}
+\]
+A taller copy can always be shortened by deleting bottom levels.
+
+For every nonempty $U$ we have $\D_{p-1}(i,z(U))\le q$. Indeed, fix a walk prefix leading to $U$, including its necessary negative ancestors. Place any word of $\T(i,z(U))$ in the surviving copy, inserting positive steps along skipped paths and extending by positives at the end. All other signs outside the copy are fixed. All words so obtained have identical answers throughout the first batch, because no retained node was bought. Every required node of the smaller word remains in the required suffix of the larger word. The residual policy can be simulated with the same $p-1$ batches by paying only for queries in the copy and answering all others by their constants. This proves the assertion by induction. It also explains why guessing a deep node before its ancestors is allowed in~\eqref{eq:heavy-lower}.
+
+\paragraph{Counting arbitrary marks.}
+Put $m_i(h)=\max\{d\le h:\D_{p-1}(i,d)\le q\}$. It is defined since $d=0$ is feasible. The preceding paragraph gives $z(U)\le m_i(h)$. With $C(U)=|Q\cap U|$ and $H(U)=H_{p,q}(i,h)$ we prove
+\begin{equation}\label{eq:potential}
+                  C(U)+z(U)\ \ge\ H(U)+m_i(h)
+\end{equation}
+by induction on height. For the empty tree use zero for both sides, with the convention $m_0(h)=0$ when treating a missing child. For a nonempty tree, write $d=m_i(h-1)$, and denote the child counts by subscripts $Y,N$. By induction and $z\le m$, each excess $e_j=C_j-H_j$ is nonnegative. Also
+\[
+         e_Y+y\ge d,\qquad e_N+w\ge d.
+\]
+The second inequality uses $m_{i-1}(h-1)\ge d$ for $i>1$, and uses $w=h-1$ with zero counts for $i=1$. A marked root contributes one and retains height $y$. An unmarked root has height at least $1+\min(y,w)$. Either way
+\[
+             C(U)+z(U)\ \ge\ 1+H_Y+H_N+d.
+\]
+If the root is heavy, $m_i(h)=d$, giving~\eqref{eq:potential}. Otherwise $m_i(h)=h$, $d=h-1$ by monotonicity, and $H(U)=0$. This proves the potential inequality in both cases. Subtracting $z(U)\le m_i(h)$ at the root proves~\eqref{eq:heavy-lower}.
+
+For a budget $B$ take $q=B-|Q|$. Then $B\ge H_{p,q}(k,n)+q\ge\D_p(k,n)$, completing the induction.
+\end{proof}
+
+\section{Forcing the suffix by binding offers}\label{sec:force}
+We construct a graph $G(k,n)$ with one block for each node of $\T(k,n)$. An entry or exit is a boundary between layers and costs no move. Each actual move visits one student and has gain one. Every available entrance to a block is accessible from each preceding exit. A width-$a$ layer contains $a$ interchangeable vertices. Consecutive layers are fully joined when the construction calls for a transition between them.
+
+\paragraph{A two-move component.}
+Write $M_k$ for two disjoint copies of $K_{k,k}$ directed from middle vertices to terminal vertices. One first chooses a middle vertex and must then take a terminal from its copy. With at most $k-1$ refusals it is safe to use either copy without any probe. With $k$ possible refusals, one probe of a terminal suffices. If it refuses, use the other copy. If it accepts, offer the middle vertices of its copy in turn and then use the probed terminal. Should all those middle vertices refuse, the other copy is intact. Conversely, with no information a chosen middle may accept while all $k$ terminals in its copy refuse.
+
+\paragraph{Recursive construction.}
+If $kn=0$ the graph has no moves. Otherwise let the two disjoint child graphs be
+\[
+                  Y=G(k,n-1),\qquad Z=G(k-1,n-1).
+\]
+For $k=1$, use $M_1$ followed by $Y$. For $k\ge2$ the current block has two entrances.
+\begin{enumerate}
+\item One can choose a vertex in a layer of width $k+1$. From it one can offer a distinguished student $x$ or a vertex in a layer $R$ of width $k-1$. Accepting $x$ leads through $2N(k-1,n-1)$ layers of width $k+1$, bypassing $Z$. Reaching $R$ leads into $Z$.
+\item Alternatively enter a fresh $M_k$. Every terminal of either copy leads into the \emph{same} $Z$ as $R$.
+\end{enumerate}
+After the bypass or the completion of $Z$, continue through $Y$. The block consists of the listed local vertices, excluding both child graphs. The two-step entrances have the same length. The bypass has the length of $Z$, so every full path has exactly $2N(k,n)$ moves. Insisting on this gain forces completion, including in each mandatory subgraph. There is no way to leave a chosen entrance prematurely.
+\begin{figure}[htb]
+\centering\includegraphics[width=.995\linewidth]{block.pdf}
+\caption{A block for $k\ge2$. The upper padding skips $Z$ and has the same length. The lower two routes share $Z$. Dashed borders indicate recursive subgraphs.}\label{fig:block}
+\end{figure}
+
+\begin{lemma}\label{lem:free}
+For $G(k,n)$, $k\ge1$, at most $k-1$ refusals within that graph permit completion with offers alone. With at most $k$ refusals a preliminary protocol of cost at most $n$ suffices.
+\end{lemma}
+\begin{proof}
+Induct on $n$. The empty case is immediate. At $k=1$ use the rule for $M_1$ and repeat in $Y$, with no probes in the zero-refusal case. For $k\ge2$ and at most $k-1$ refusals, take the wide entrance and offer $x$. If it accepts, use the bypass. If it refuses, at most $k-2$ further failures are possible in $R$ and $Z$, so both can be completed by offers. In either case $Y$ is safe by induction.
+
+With the full allowance, probe $x$ first. On a positive answer prepare $Y$ recursively. At execution use the wide entrance, $x$, the bypass, and the prepared $Y$. On a negative answer prepare $Z$ recursively. Enter through $M_k$, safe because $x$ is outside it, complete the prepared $Z$, and use $Y$ without any probe there. Both recursive preparations cost at most $n-1$ and finish before the first offer.
+\end{proof}
+
+
+\begin{lemma}\label{lem:transfer}
+Every winning preliminary protocol on $G(r,b)$ gives a suffix policy on $\T(r,b)$ with no more batches or worst-case payments. Also $A\ge b$ on this graph.
+\end{lemma}
+\begin{proof}
+On a word in the suffix problem, let exactly the distinguished students $x$ of its negative steps refuse. The word never takes a negative step at first parameter one. A query anywhere in a block can be simulated by purchasing its tree node once, reporting a refusal only for its $x$ when the sign is negative. This simulation is valid within batches. The word gives a fixed set of at most $r-1$ refusals.
+
+Consider any block of the required suffix, with parameter $i$. All $r-i$ negative steps are ancestors of that block. It must be reached. Every positive child $Y$ lies on every completion of its parent's graph. A negative step forbids that parent's $x$, so the route must include its child $Z$. These facts apply inductively, even if the actual route visits extra child graphs on the way. All vertices within the suffix block accept in this world.
+
+Suppose no member of this block was probed. At the block's first accepted offer, if it is a middle vertex of $M_i$, add exactly the $i$ terminals of that copy to the failure set. If it is a wide-entrance vertex, add $x$ and all $i-1$ vertices of $R$. Either modification respects the budget, changes neither the preliminary answers nor the execution through the chosen acceptance, and makes completion impossible. At $i=1$ only the first case is present. Thus every required block is purchased, proving the transfer.
+
+On the all-positive world the same argument applies even to interleaving. In each of the $b$ successive positive-child blocks, at least one local probe must precede the first acceptance there. Any inquiry later than that acceptance is too late to undo the trap. These blocks are disjoint.
+\end{proof}
+
+Lemmas~\ref{lem:free} and~\ref{lem:transfer} give $b=A=B_\infty$ and $B_p\ge S_p(r,b)$ for the constructed graph. The simulation upper bound and Theorem~\ref{th:suffix} prove Theorem~\ref{th:main} on graphs.
+
+\paragraph{Exact project realization.}
+Use unit-capacity projects and upper quotas on groups of projects. A group with $a$ students initially has quota $a$, their $a$ distinct old projects, and one idle project. A successor ranks the relevant preceding group's idle project first and their own old project second. At a join, put all departing vertices with the same set of successors in one group, even when they arrived through different groups. In particular $R$ and the terminals of $M_k$ share a group at the entrance to $Z$. The exits of $Z$ and of the bypass share the group at the entrance to $Y$. At an empty child just identify the corresponding exit boundaries. Every vertex has a single predecessor group. The first group initially has quota one, an immobile student with just one acceptable project, and an idle project. Increase this group's quota by one.
+
+The groups are topologically ordered. The immobile student's place forces the next students to use their own projects before the increase, and induction forces the original complete allocation. Thus it is Pareto efficient. During execution each move takes an idle project, frees the mover's old place, and makes the next group's idle project accessible. No one else wants a released old project. Every available strict improvement corresponds exactly to a legal arc. This completes the ranked realization.
+
+\section{Consequences of the recurrence}\label{sec:orders}
+\subsection{Two refusals}
+Write
+\[
+ u(t)=\max\{u\in\mathbb Z_{\ge1}:\bn u\le t\}
+     =\floor{\frac{1+\sqrt{1+8t}}{2}}.
+\]
+\begin{corollary}\label{co:two}
+For $b\ge1$ and $p\ge1$,
+\[
+ \D_p(2,b)=b+\min\{t\in\mathbb Z_{\ge0}: b\le(p-1)(t+1)+u(t)\}.
+\]
+In particular $\D_1(2,b)=b(b+1)/2$. For every $r\ge2$, $\D_p(r,b)=b$ if and only if $p\ge b$.
+\end{corollary}
+\begin{proof}
+On the all-positive path of the probe tree there are $b$ positions, padding shorter paths if needed. The first refusal at $i$ leaves at most $b-i$ further probes on a single positive continuation. After a second refusal the world is known, so this continuation can be bought in one list. Reserve the last $u=\min(b,u(t))$ positions. Divide the other positions consecutively into at most $p-1$ batches of size at most $t+1$. If a refusal occurs in such a batch at position $i$, buy the requisite continuation in the next batch. At most $t$ positions in the interrupted batch were wasted. Otherwise buy the last $u$ positions and all their possible continuations in the final batch. This adds at most $\bn u$ probes to $b$.
+
+For necessity use only the suffix task. All $b$ positive-path positions must be bought on the all-positive input. Label positions $i=1,\ldots,b-1$ by $c=b-i$. Let $K_j$ count these positions bought through batch $j$ on that input, and $R_j$ comprise the unbought labels and zero. Thus $|R_j|=b-K_j$. Pad stopped policies with empty batches. If $c>0$ belongs to $R_{j-1}$, a sole negative at $i$ preserves all purchases through batch $j$ and requires the $c$ distinct nodes of its negative subtree. Hence $K_j+c\le b+t$ for $j<p$. All labels in $R_{j-1}$ therefore lie in $[0,|R_j|+t]$. This gives
+\[
+             |R_{j-1}|\le |R_j|+t+1.
+\]
+A position still unbought before the last batch can be the sole negative without changing any purchases. Its entire negative subtree must be bought on the all-positive input. These subtrees are disjoint from one another and from the $b$ basic positions. Thus
+\[
+        \bn{|R_{p-1}|}\ \le\ \sum_{c\in R_{p-1}}c\ \le\ t .
+\]
+Telescoping proves the threshold. Setting $t=0$ gives $p\ge b$. Monotonicity in $r$ and the singleton schedule give the last assertion.
+\end{proof}
+
+\begin{table}[htbp]\centering
+\caption{Exact worst total at a fixed unrestricted preliminary budget. A dash indicates that the singleton schedule is already sufficient at a smaller $p$.}
+\label{tab:cost}
+\begin{tabular}{@{}rr|rrrrrrrr@{}}
+\toprule
+$r$ & $b$ & $p=1$ & 2 & 3 & 4 & 5 & 6 & 7 & 8\\
+\midrule
+2 & 4 & 10 & 5 & 5 & 4 & -- & -- & -- & --\\
+3 & 4 & 14 & 6 & 5 & 4 & -- & -- & -- & --\\
+4 & 4 & 15 & 6 & 5 & 4 & -- & -- & -- & --\\
+2 & 8 & 36 & 12 & 10 & 9 & 9 & 9 & 9 & 8\\
+3 & 8 & 92 & 21 & 13 & 11 & 10 & 10 & 9 & 8\\
+4 & 8 & 162 & 26 & 16 & 12 & 11 & 10 & 9 & 8\\
+8 & 8 & 255 & 30 & 17 & 12 & 11 & 10 & 9 & 8\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At fixed $p\ge2$, Corollary~\ref{co:two} gives $\D_p(2,b)=p b/(p-1)-\Theta_p(\sqrt b)$. Indeed the least surcharge grows linearly in $b$ and the step of $(p-1)(t+1)+u(t)$ is at most $p$. This quantifies the saving from using the final batch for both remaining positions and their alternative continuations.
+
+\subsection{Many refusals}
+For $r\ge b$ the tree is complete. Writing $b=ap+d$, $0\le d<p$, gives
+\[
+  \D_p(r,b)=(p-d)(2^a-1)+d(2^{a+1}-1).
+\]
+Indeed all nodes at one depth have the same remaining value. A first heavy batch is a complete set of initial levels. Equivalently minimize $\sum_j(2^{h_j}-1)$ over $p$ nonnegative integral depths summing to $b$. Any such partition is feasible, and the recurrence attains its optimum by such a partition. Balancing any two depths differing by at least two decreases the sum.
+
+
+\subsection{Counting by the number of negative steps}\label{sec:counting}
+For $p\ge2$, set $L_i(q)=\max\{h\in[0,b]\cap\mathbb Z:\D_{p-1}(i,h)\le q\}$, with $L_0(q)=b$. A node at depth $z$ after exactly $i$ negatives has remaining height $b-z$ and first parameter $r-i$. Summing $\binom zi$ for the heavy depths gives
+\begin{equation}\label{eq:sum}
+ \D_p(r,b)=\min_{q\ge0}\left\{q+\sum_{i=0}^{r-1}
+      \binom{b-L_{r-i}(q)}{i+1}\right\},
+\end{equation}
+where $q$ is integral. This identity also speeds up large tables.
+
+For example, compute all heights $n\le b$ at once. Use the same $L_i$ capped at $b$, replacing each upper binomial argument by $(n-L_{r-i}(q))_+$, where $x_+=\max(0,x)$. Sort the candidate columns $q$ once. The difference between consecutive rows in any column is a sum of nonnegative terms of the form $\binom{n-L_i(q)}j$ for $n\ge L_i(q)$ and zero otherwise. It is nonincreasing in $q$. Thus the first minimizing column cannot move left as $n$ increases. To see this, if a later column strictly beats an earlier one, the difference between their costs cannot rise at subsequent rows. Scan a middle row, then recurse on either side, restricting the column ranges at the minimizing column. For a fixed first parameter this uses $O(rb\log(b+2))$ entries across $O(\log(b+2))$ levels, since only splitting endpoints are repeated between ranges. Precomputing the cutoffs by monotone scans and binomials by Pascal's rule gives $O(pr^3 b\log((r+1)(b+2)))$ arithmetic operations for the whole table. This is useful for fixed small $r$ and large $b$.
+
+\subsection{The leading constant and the first saving}
+The growth order for the parallel covering problem is known~\cite[Theorem 2]{yoo}. The following expansion determines a constant and, except at one residue class, a nonzero lower-order term. Its proof uses the finite recurrence. Section~\ref{sec:yoo} transfers the expansion back to covering.
+
+\begin{theorem}\label{th:expansion}
+Fix $r,p\ge1$. Put
+\[
+ d=\ceil{r/p},\quad \ell=dp-r+1\in[1,p],\quad
+ m=b/\ell,\quad \beta=\frac{d}{d+1},\quad \eta=d-1+\beta.
+\]
+Then, as $b\to\infty$,
+\begin{equation}\label{eq:asym}
+ d!\,\D_p(r,b)=p m^d-c_{p,\ell}m^\eta+o(b^\eta),\qquad
+ c_{p,\ell}=d(d+1)^{1/(d+1)}\,\frac{p(p-\ell)}{\ell(\ell+1)}.
+\end{equation}
+When $\ell=p$ the error is $O(b^{d-1})$.
+\end{theorem}
+
+In particular, for $r\le p$ the leading term is $pb/(p-r+1)$. With $r=3$ and $p=2$ it is $b^2/4$. With $r=4$ and $p=2$ the first two terms are $b^2-3^{1/3}b^{5/3}$.
+
+\begin{proof}
+Induct on $p$, proving the statement for all fixed positive $r$ together. For $p=1$, expand $N(r,b)$. In the induction step use the shorthand $V_i(x)=d!\,\D_{p-1}(i,x)$, including $V_0=0$. For a column $q$ in~\eqref{eq:sum} put $Q=d!q$, $h=L_{r-d+1}(q)$ and $z=L_{r-d}(q)$. The term with $i=d-1$, after multiplication by $d!$, is $(b-h)^d+O(b^{d-1})$, uniformly in the column. All terms with $i<d-1$ together are $O(b^{d-1})$. If $r>d$, the next term is $d!\binom{b-z}{d+1}$. Every subsequent term is nonnegative. If $Q\ge V_{r-d}(b)$, all terms with $i\ge d$ vanish by monotonicity.
+
+The induction hypothesis gives the following estimates. The first has degree $d$ when $\ell<p$ and smaller degree when $\ell=p$.
+\begin{align}
+ V_{r-d}(x)&=
+ \begin{cases}
+ (p-1)(x/\ell)^d-c_0(x/\ell)^\eta+o(x^\eta),&\ell<p,\\
+ O((1+x)^{d-1}),&\ell=p ,
+ \end{cases}\label{eq:V0}\\
+ V_{r-d+1}(x)&=
+ \begin{cases}
+ (p-1)(x/(\ell-1))^d-c_1(x/(\ell-1))^\eta+o(x^\eta),&\ell>1,\\
+ \dfrac{x^{d+1}}{(d+1)(p-1)^d}(1+o(1)),&\ell=1 .
+ \end{cases}\label{eq:V1}
+\end{align}
+Here $c_0=c_{p-1,\ell}$ when used, and $c_1=c_{p-1,\ell-1}$ when used, with the same $d$ as in the theorem. For $\ell=p>1$ the first line of~\eqref{eq:V1} has $c_1=0$ and error $O((1+x)^{d-1})$. When a varying argument $0\le x\le b$ is used in a little-oh remainder of order $x^\eta$, the uniform error is $o(b^\eta)$ by separating a bounded initial interval.
+
+\paragraph{The case $\ell=p$.}
+For the upper bound take $a=\floor{(\ell-1)m}$ and $Q=\max\{V_{r-d}(b),V_{r-d+1}(a)\}$. This is a valid multiple of $d!$, and $h\ge a$. This gives $pm^d+O(b^{d-1})$. For any column $Q\ge V_{r-d+1}(h)$. Adding $(b-h)^d$ and using convexity on $\ell-1$ copies of $h/(\ell-1)$ and one of $b-h$ gives the lower bound with the same error.
+
+\paragraph{A lower bound for $1\le\ell<p$.}
+A preliminary upper estimate $pm^d+O(b^\eta)$ follows by taking the same $Q$ and $a$ as above, with $a=0$ when $\ell=1$. Take an optimal column. Its nonnegative terms give $Q=O(b^d)$ and $b-z=O(b^\beta)$ by the term of degree $d+1$. Thus $Q\ge V_{r-d}(z)=(p-1)m^d+O(b^\eta)$ in the sense of a lower estimate.
+
+If $\ell=1$, equation~\eqref{eq:V1} implies $h=O(b^\beta)$, so $Q+(b-h)^d\ge pm^d-O(b^\eta)$. If $\ell>1$, put $\lambda=(\ell-1)/(p-1)$. Lower-bound $Q$ by the convex combination of $V_{r-d}(z)$ and $V_{r-d+1}(h)$ with weights $1-\lambda,\lambda$. The leading terms, together with $(b-h)^d$, give
+\[
+ (p-\ell)m^d +(\ell-1)\left(\frac{h}{\ell-1}\right)^d+(b-h)^d
+ \ \ge\ p m^d .
+\]
+Again $Q+(b-h)^d\ge pm^d-O(b^\eta)$. In both cases this leaves only $O(b^\eta)$ for $d!\binom{b-z}{d+1}$. Hence $b-z=O(1+b^{\eta/(d+1)})=o(b^\beta)$ and
+\[
+                  Q\ge(p-1)m^d-c_0 m^\eta+o(b^\eta).
+\]
+
+For $\ell>1$, the above convex combination can lose at most $O(b^\eta)$ compared with $Q$. Both weights are positive and the two quantities being averaged are at most $Q$. This forces $V_{r-d+1}(h)=(p-1)m^d+O(b^\eta)$, and $h/(\ell-1)=m+o(b)$. Repeat the convexity bound, now retaining the terms of order $m^\eta$. It gives the claimed lower bound with coefficient $(1-\lambda)c_0+\lambda c_1$. For $\ell=1$ the preliminary upper estimate and $h=O(b^\beta)$ imply $Q=(p-1)m^d+O(b^\eta)$. From $V_{r-d+1}(h)\le Q$ we obtain
+\[
+      h\le (C+o(1))m^\beta,\qquad C=(p-1)(d+1)^{1/(d+1)} .
+\]
+Expansion of $(b-h)^d$ gives coefficient $c_0+dC$ in this case.
+
+\paragraph{Matching columns.}
+If $1<\ell<p$, choose
+\[
+ a=\floor{(\ell-1)m+\frac{(\ell-1)(c_1-c_0)}{d(p-1)}m^\beta},
+ \qquad Q=\max\{V_{r-d}(b), V_{r-d+1}(a)\}.
+\]
+For large $b$, $0\le a\le b$. Both arguments of the maximum equal $(p-1)m^d-c_0m^\eta+o(b^\eta)$ by expansion. The choice gives $h\ge a$, with all terms beyond $i=d-1$ zero. Expanding $(b-a)^d$ supplies exactly the additional saving $\lambda(c_1-c_0)m^\eta$. If $\ell=1$, set $Q=V_{r-d}(b)$. Monotone inversion of~\eqref{eq:V1} gives $h=(C+o(1))m^\beta$, by testing $(C\pm\varepsilon)m^\beta$ for each small fixed $\varepsilon>0$. This attains the other lower bound. Finally
+\[
+ c_{p,\ell}=(1-\lambda)c_{p-1,\ell}+\lambda c_{p-1,\ell-1}
+ \quad(1<\ell<p),\qquad
+ c_{p,1}=c_{p-1,1}+dC
+\]
+by substitution, with $c_{p,p}=0$. This proves the stated coefficient.
+\end{proof}
+\section{An exact result in the covering model}\label{sec:yoo}
+We now answer the finite deterministic question in Yoo~\cite[Sections 2--4]{yoo} for all failure budgets and batch limits in the general model. A purchase costs one and yields a nonnegative vector depending on a fixed success or failure bit. For each coordinate at most one of the two outcomes of a probe contributes positively. All demands must be met by purchased probes. Even a known success must be purchased to obtain its contribution. There can be at most $f$ failures in the entire input. We use Yoo's original data restrictions. Our lower bound uses unit demands and binary contributions, including contributions on failure.
+
+Write $a$ for the sequential optimum. Let $C_{f,p}(a)$ be the maximum optimal total in $p$ batches at these values of $f,a$, the quantity denoted $H_{f,p}(a)$ in~\cite{yoo}. Use
+\[
+             k=f+1,\qquad s=a-f .
+\]
+Both are positive. Include $f=0$ by $C_{0,p}(a)=a$. Write $\mathcal R(i,h)$ for the tree empty at $ih=0$, with positive child $\mathcal R(i,h-1)$ and negative child $\mathcal R(i-1,h)$ otherwise. Its size is $n(i,h)=\binom{i+h}{i}-1$. Define $\rho$ by the same heavy-node recurrence as~\eqref{eq:h}--\eqref{eq:d}, now on $\mathcal R$. Thus empty costs are zero, nonempty zero-round costs are infinite, and for $p\ge1$
+\begin{align}
+ J_{p,q}(i,h)&=
+ \begin{cases}
+ 0&\text{if }\rho_{p-1}(i,h)\le q,\\
+ 1+J_{p,q}(i,h-1)+J_{p,q}(i-1,h)&\text{otherwise},
+ \end{cases}\label{eq:J}\\
+ \rho_p(i,h)&=\min_{q\in\mathbb Z_{\ge0}}\bigl(q+J_{p,q}(i,h)\bigr).
+ \label{eq:rho}
+\end{align}
+In particular $\rho_1=n$. The tables are nondecreasing in both indices by inclusion of rooted trees. More generally a pruned tree has no larger recurrence value, by induction on the round count. A chain costs its length, so $\rho_p(i,h)\ge i+h-1$ for $ih>0$ by the longest chain.
+
+\begin{theorem}[Exact covering cost]\label{th:rect}
+For every $a>f\ge0$ and $p\ge1$,
+\[
+               \boxed{ C_{f,p}(a)=\rho_p(f+1,a-f). }
+\]
+The single instance from Yoo~\cite[Theorem 1]{yoo} attains the maximum for every $p$. In particular $C_{f,p}(a)=C_{a-f-1,p}(a)$.
+\end{theorem}
+
+At $p=1$ the value $\binom{a+1}{f+1}-1$ also equals the largest second-side union in a skew set-pair system with sides $f,a-f$ by Fang, Feng and Wang~\cite[Theorem 1.4]{ffw}. Their skew condition requires cross-intersection only in increasing index order. The coincidence of these integers does not supply a bound for arbitrary batches of purchases.
+
+\paragraph{Upper bound and the extremal example.}
+We recall the history argument of~\cite[pp.~6--7]{yoo}. In a sequential policy stopping upon coverage, suppose an unfinished history has $u$ successes and $v$ failures. One coordinate is unmet. On each next purchase some outcome adds zero to this coordinate. Thus $f-v$ further purchases cannot guarantee completion, giving $a-u-v>f-v$ and $u<s$. The tree of an optimal policy embeds in $\mathcal R(k,s)$. Simulating the heavy nodes as in Section~2 proves the upper bound. Inferred successes still cost one each. Extra purchases do not decrease any gain.
+
+Yoo's example is recursive. At $i=1$ take $h$ private probes, each meeting just its own unit demand on success. At $h=0$ require nothing. At $i\ge2$, $h\ge1$ use disjoint copies of the positive and negative children. A new root probe covers all demands in the negative child on success and all in the positive child on failure. These are its only contributions. It has sequential optimum $k+s-1$ at $(k,s)$ by~\cite[Theorem 1]{yoo}. Equivalently the root-first policy meets this budget, and the one-batch lower bound below combined with the history count rules out a smaller one. Symmetry of~\eqref{eq:J}--\eqref{eq:rho} in the two indices gives the last assertion of the theorem once the lower bound is proved.
+
+\subsection{Why a second induction is needed}
+An unqueried root of $\mathcal R(i,h)$ needs a negative child of the \emph{same} second parameter, unlike $\T(i,h)$. The cutoffs of two adjacent rows can be equal. For example with one round left and reserve $3$, both rows $2$ and $3$ allow just one column. Retaining the root and one column in each child cannot produce two columns at the parent. We will lower the first parameter as well and charge the failures used to do this.
+
+For the proof enlarge the class of examples. An instance of type $(i,h)$, $i\ge1$, has the same recursion except that at $i=1$, $h>0$, we allow any finite unit-demand binary system obeying disjoint support in which the all-success input is coverable and requires at least $h$ purchases. The parameter $i$ allows $i-1$ failures. We need only lower bounds for this class. A type with $h=0$ is empty. All labels and demands of sibling systems are disjoint. By induction the all-success cost is at least $h$ at every type. The positive child requires $h-1$ purchases and meeting the negative child's demands requires an additional purchase in that child or at the root. Thus one can view a type $(i,h)$ as type $(j,h)$ for any $1\le j\le i$, by stopping the structural recursion at rank one. One can also shorten the second parameter by restricting to demands and their corresponding labels. At rank one simply weaken the all-success bound, and at height zero discard everything.
+
+\paragraph{Restrictions and payments.}
+In a restriction, keep some unbought labels and some demands. Fix all other labels and grant their contributions at no charge, including previously purchased ones. The retained demands must still be unmet. An algorithm on the large instance gives one on the restriction by simulating discarded purchases at their fixed signs and suppressing empty batches. If a restriction of type $(j,t)$ uses at most $i-j$ fixed failures inside a type $(i,h)$, every assignment of at most $j-1$ failures on the retained labels is legal. In particular this is a reduction with a fixed input, even when the original algorithm guesses labels far below the root. In what follows a restriction \emph{after} a batch fixes all labels of that batch, so their whole answer vector is common to every input of the smaller problem. We call a restriction positive if all discarded labels in the current subtree are fixed positive.
+
+\begin{lemma}\label{lem:single}
+A fixed batch covering a type $(i,h)$ against $i-1$ failures costs at least $n(i,h)$. If $h>0$, a fixed batch covering against $i$ failures costs at least $n(i,h)+1$.
+\end{lemma}
+\begin{proof}
+For the second claim, deleting any one purchase from an $i$-failure cover leaves an $(i-1)$-failure cover. If some demand then failed, choose a sign of the deleted label giving it zero, using at most one more failure. This argument applies once the first claim at that type is known.
+
+Prove both claims together by induction. The first is immediate at $i=1$ or $h=0$. Otherwise the positive child needs $n(i,h-1)$ purchases by fixing the root positive, and the negative child needs $n(i-1,h)$ by fixing it negative. If the root is omitted, the negative child must itself withstand $i-1$ failures, since the omitted root earns nothing. By the second claim for that child it needs an extra purchase. In either case the total is at least $1+n(i,h-1)+n(i-1,h)$.
+\end{proof}
+
+\subsection{The two restrictions}
+We prove the lower bound $\rho_p(i,h)$ for every type by induction on $p$. Lemma~\ref{lem:single} gives $p=1$. For $p\ge2$ mark the labels of an arbitrary first batch $Q$. Suppose at most $q$ more payments are available on every input in the $p-1$ remaining batches. At $q=0$ Lemma~\ref{lem:single} already gives the result. Let $q\ge1$ and fix
+\[
+       m_i=\max\{d\ge0:\rho_{p-1}(i,d)\le q\}.
+\]
+These numbers are finite and nonincreasing in $i$, with $m_1=q$ and $m_i<q$ for $i>1$. In any subtree of type $(i,h)$ a restriction after $Q$ to type $(j,t)$ with at most $i-j$ local fixed failures must have $t\le m_j$. Indeed, fix the prefix leading there, using one failure for each drop of rank and giving zero outside credit to the followed child. Set the other external labels positive. Apply the restriction argument and the induction hypothesis on $p$. Different restrictions may fix different first-batch answers.
+
+Write $C$ for the number of local marks, $J=J_{p,q}(i,h)$, and $e=C-J$ for the excess. We prove the following two assertions together by structural induction.
+\begin{enumerate}[label=(\alph*)]
+\item $e\ge0$. A positive restriction after $Q$ retains type
+                 $(i,\max\{0,\min(h,m_i)-e\})$.
+\item For each $1\le t\le \min(h,m_i+1)$, put
+\[
+       b_i(t)=\#\{1\le u\le i:m_u\ge t\},\qquad j=b_i(t)-e.
+\]
+If $j\ge1$, a restriction after $Q$ retains type $(j,t)$ with at most $i-j$ local fixed failures.
+\end{enumerate}
+Thus (a) pays for a loss of columns on one row, whereas (b) pays for a loss of rows at a fixed column. We use (b) on children to establish (a) at their parent.
+
+The empty case is immediate. For rank one, $J=(h-q)_+$. On positive answers the unpaid all-success cost is at least $h-C$, which cannot exceed $q$ as a lower bound. Hence $e\ge0$ and (a) follows after deleting met demands. In (b) a positive $j$ requires $e=0$ and $t\le q$, so (a) suffices.
+
+Let $i\ge2$ and $h>0$. Use $Y,N$ for the two children. Let $M$ indicate that the root is marked and $\delta=\mathbf1_{\{h>m_i\}}$ that it is heavy. We have
+\begin{equation}
+ e=e_Y+e_N+M-\delta .\label{eq:excess}
+\end{equation}
+By (a) in the children their positive restrictions retain heights $y,w$ with
+\begin{equation}
+ y\ge\min(h-1,m_i)-e_Y,\qquad w\ge\min(h,m_{i-1})-e_N .
+ \label{eq:child}
+\end{equation}
+Following the positive child retains height $y$. With an unmarked root we may also retain height $\min(y+1,w)$ by keeping it and shortening the children.
+
+\paragraph{Proof of (a).}
+If $e<0$ then the root is heavy and unmarked and $e_Y=e_N=0$. Take $t=m_i+1\le h$. Let $b=b_i(t)=b_{i-1}(t)$. We have $1\le b<i$ because $m_i<q=m_1$. By (b) in $N$, retain type $(b,t)$ there using at most $i-1-b$ failures. In $Y$ the positive restriction has height at least $t-1$ and can be viewed at rank $b+1$. Keeping the unmarked root gives type $(b+1,t)$ with at most $i-(b+1)$ fixed failures. This contradicts $m_{b+1}<t$. Hence $e\ge0$.
+
+It remains to obtain the height in (a). If the root is marked,~\eqref{eq:child} gives enough in $Y$ alone by~\eqref{eq:excess}. If the root is light and unmarked, $\min(y+1,w)\ge h-e$. For a heavy unmarked root with $e_N\ge1$, $y\ge m_i-e$. In the remaining case $e_N=0$, $e_Y\ge1$, and $\min(y+1,w)\ge m_i-e$. These are positive restrictions throughout.
+
+\paragraph{Proof of (b).}
+Fix $t$ as in (b) and suppose $j\ge1$. Put $b=b_i(t)$, $I=\mathbf1_{\{m_i\ge t\}}$ and $g=\delta+I-1\in\{0,1\}$. Then
+\begin{align}
+ y&\ge t-1+g-e_Y, \label{eq:yt}\\
+ b_{i-1}(t)-e_N&= j+e_Y+M-g-1. \label{eq:rank}
+\end{align}
+Indeed $h\ge t$ and $m_i\ge t-1$. If $g=1$ then $h>m_i\ge t$. The identity uses $b_{i-1}(t)=b-I$ and~\eqref{eq:excess}.
+
+If $e_Y<g$, follow the positive child with a positive root, obtaining height at least $t$ by~\eqref{eq:yt}, and reduce the rank to $j$. If $e_Y+M\ge g+1$, fix the root negative and follow $N$. Its available rank in~\eqref{eq:rank} is at least $j$. Applying (b) there and reducing rank if necessary costs at most $1+(i-1-j)=i-j$ fixed failures. Unused subtrees in both cases can be fixed positive.
+
+Otherwise $e_Y=g$ and $M=0$. Retain the root and a positive restriction in $Y$ of height $t-1$ at rank $j$. If $j\ge2$,~\eqref{eq:rank} and (b) in $N$ give type $(j-1,t)$ there at a cost of at most $(i-1)-(j-1)=i-j$ failures. This proves the assertion.
+
+Finally suppose $j=1$. We need one unmet demand in $N$, since on all successes a purchase at the root or in $N$ will then be necessary in addition to $t-1$ in $Y$. By~\eqref{eq:rank}, $e_N=b_{i-1}(t)$. The tree $\mathcal R(i-1,h)$ contains at least $b_{i-1}(t)$ light nodes, one at $(u,t)$ for each $u\le i-1$ with $m_u\ge t$. Therefore
+\[
+       C_N=J_N+b_{i-1}(t)\le n(i-1,h).
+\]
+By the second assertion of Lemma~\ref{lem:single}, the marks in $N$ alone cannot cover it against $i-1$ failures. Fix their answers accordingly. Keep all unpaid labels of $N$ and one unmet demand there, along with the unmarked root and the retained positive child. This type at rank one is coverable on all successes, because the root then covers the selected demand. Its all-success cost is at least $t$ and the fixed failure count is at most $i-1$. This proves (b), including its last row.
+
+At the full tree (a) gives $|Q|\ge J_{p,q}(k,s)$. Taking $q$ to be the total budget minus $|Q|$ proves the induction step by~\eqref{eq:rho}, and completes the proof of Theorem~\ref{th:rect}.\hfill$\square$
+
+\subsection{Orders, coefficients and finite rounding}
+\begin{corollary}\label{th:transfer}
+For $a>f\ge0$, $p\ge1$,
+\[
+       \D_p(f+1,a-f)\ \le\ C_{f,p}(a)\ \le\ \D_p(f+1,a).
+\]
+Theorem~\ref{th:expansion} applies to $C_{f,p}(a)$ with $r=f+1$, $b=a$, with the same two coefficients and the same order of remainder.
+\end{corollary}
+\begin{proof}
+As rooted trees $\T(k,s)\subseteq\mathcal R(k,s)\subseteq\T(k,s+k-1)$. The first inclusion holds because the negative step in $\mathcal R$ spends no success. For the second, no path in $\mathcal R$ has more than $s+k-1$ nodes or more than $k-1$ negative edges. Apply recurrence monotonicity and Theorem~\ref{th:rect}. A fixed shift by $f$ changes the leading polynomial by $O(a^{d-1})$ and preserves the correction up to $o(a^\eta)$.
+\end{proof}
+
+Yoo~\cite[Theorem 2]{yoo} obtains the order $a^{1+\lfloor f/p\rfloor}$ for this maximum, with a distributional lower bound for a related randomized question. Corollary~\ref{th:transfer} concerns deterministic optima. In particular for $p\ge f+1$ the limiting ratio is $p/(p-f)$. The case $f=1$ agrees with Yoo's Theorem~4. These coefficients need not carry over when failure always earns zero, as Section~\ref{sec:zero} shows.
+
+For direct computation, the counterpart of the cutoff formula in Section~4 is
+\[
+ J_{p,q}(k,s)=\sum_{i=1}^k
+             \binom{(s-m_i)_++k-i}{k-i+1}\qquad (p\ge2).
+\]
+Indeed, count words with $k-i$ negative steps and fewer than $s-m_i$ positive steps. For example at $f=2$, $a=5$, the costs for $p=1,2,3,4,5$ are $19,8,6,5,5$, respectively.
+
+\subsection{One failed purchase, with exact rounding}
+Set $C_p(a)=C_{1,p}(a)$. Yoo's Theorem~1 gives $C_1(a)$ and Theorem~4 gives the limiting ratio for fixed $p\ge2$. We include an independent proof of the exact rounding, allowing private purchases that precede a branching probe. By the symmetry in Theorem~\ref{th:rect}, the answer also applies at $f=a-2$.
+
+\begin{prop}\label{pr:cover}
+For every $a\ge2$ and $p\ge1$,
+\[
+ C_p(a)=a+\min\{t\in\mathbb Z_{\ge0}:a\le(p-1)(t+1)+u(t+1)\}.
+\]
+\end{prop}
+\begin{proof}
+An optimal sequential policy can stop upon coverage. Its all-positive path has at most $a-1$ purchases, as in Yoo's history rectangle. If a demand were still unmet after $a-1$ successes, the next purchase could give zero on that demand on one of its two outcomes. After a rejection at position $i$, at most $a-i$ further purchases are needed and all their outcomes are fixed. Pad the positive path with empty slots if necessary. Keep $u-1$ positions for the final batch, where $u=\min(a,u(t+1))$. Split the first $a-u$ into at most $p-1$ batches of at most $t+1$ each. A rejection in an early batch costs at most $t$ wasted purchases and permits buying the remaining continuation in a single later batch. Without one, the final batch includes all reserved positions and their possible repairs. The total is at most $(a-1)+\bn u\le a+t$. Nonnegativity permits buying unused repairs.
+
+For the converse, take Yoo's one-failure tree. There are $a-1$ stages, each with a branch $x_i$ and $c_i=a-i$ distinct private probes. Stage $i$ has $c_i$ unit demands. Each is covered by success of $x_i$, by rejection of any $x_j$ with $j<i$, or by success of its own private probe. These are all contributions. Buying branches in order through the first rejection and then the private probes of that stage costs at most $a$. A sole rejection of $x_1$ requires all $a-1$ private probes of stage 1. If $x_1$ is omitted on that run, it is omitted on the all-positive run too. A refusal of the last private probe bought there then requires buying $x_1$ as well. Thus the sequential optimum is $a$.
+
+Consider a policy of budget $a+t$. On its all-positive path let $K_j$ count stages \emph{touched by any purchase} through batch $j$, and $R_j$ be zero together with the sizes of the untouched stages. Hence $|R_j|=a-K_j$. For $c_i\in R_{j-1}$, $j<p$, with $c_i>0$, consider a sole rejection of $x_i$. Purchases through batch $j$ are unchanged. If $x_i$ is ever bought, at least $K_j-1$ other stages have been touched and all $c_i$ private probes are mandatory, so $K_j+c_i\le a+t$.
+
+If $x_i$ is never bought, all $c_i$ private probes must be bought on the all-positive run. Reject the last such private probe in order of batches. Purchases through that batch are unchanged and $x_i$ must now be bought. All other stages still require at least one purchase each because no branch has failed. Consequently $c_i+1+(a-2)\le a+t$, giving $c_i\le t+1$. In either case $c_i\le |R_j|+t$. Thus $|R_{j-1}|\le |R_j|+t+1$.
+
+For every stage untouched before the last batch, both the branch and every private probe must be bought on the all-positive path. Rejecting the branch forces the private probes, and rejecting a private probe forces the branch, with all purchases already fixed. Each of the other stages costs at least one. We obtain
+\[
+ a-1+\bn{|R_{p-1}|}\le a-1+\sum_{c\in R_{p-1}}c\le a+t .
+\]
+The resulting threshold is the claimed one.
+\end{proof}
+
+The difference of one unit inside $u$ matters. At $a=b=3$ with two batches, the covering worst case is three purchases and the offer worst case is four probes. The two payment rules cannot be interchanged.
+
+
+\begin{corollary}[Dependence on the failure cap]\label{co:dual}
+For fixed $a,p$ the sequence $C_{f,p}(a)$ is symmetric and weakly increasing up to its middle. Its maximum is attained at $f=\floor{(a-1)/2}$ and at the reflected value. For every $1\le f\le a-2$ the equality $C_{f,p}(a)=a$ holds exactly when $p\ge a-1$. At $f=0,a-1$ a single batch suffices.
+\end{corollary}
+\begin{proof}
+The recurrence is symmetric. For indices $h\ge i+2$ a balancing step replaces $(i,h)$ by $(i+1,h-1)$. The zero-round cost is nondecreasing under this step. Suppose the same holds at $p-1$. For fixed $q$, induct on the sum of the indices to show that $J_{p,q}$ is also nondecreasing under balancing. Boundary pairs with $i=0$ are immediate. The indicator of a heavy root cannot decrease. In adding the two child counts, the child $(i,h-1)$ is common. The other changes from $(i-1,h)$ to $(i+1,h-2)$, at least as balanced after allowing reflection. This proves the assertion for $J$, hence for the minimum in~\eqref{eq:rho}.
+
+Thus the smallest interior value is the one at $f=1$. Proposition~\ref{pr:cover} at $t=0$ requires $a\le p+1$. Conversely follow the tree one node at a time until either index reaches one. Before that boundary the sum of the indices is at least four. Thus at most $k+s-3$ singleton purchases precede the final chain, which can be bought in one batch. This uses at most $k+s-2=a-1$ batches and at most $a$ purchases. At an endpoint the whole tree is a chain.
+\end{proof}
+
+\section{One failure when rejection gives no credit}\label{sec:zero}
+Here a failed purchase adds zero in every coordinate. Let $Z_p(a)$ be the maximum $p$-batch cost at sequential optimum $a$ with at most one failure. Yoo~\cite[Theorem 6]{yoo} determines $Z_1(a)$ and asks in Section~8 for the limiting factor with more batches. We give a finite answer. The construction for this result may depend on $p$.
+
+\begin{theorem}\label{th:zero}
+For $a\ge2$, put $n=a-1$. Then
+\[
+ \boxed{ Z_p(a)=n+\min\{t\in\mathbb Z_{\ge1}:
+           n\le(p-1)t+\floor{\sqrt{4t-1}}\}. }
+\]
+Binary gains and unit demands with at most three sources per demand suffice. For fixed $p\ge2$,
+\[
+ Z_p(a)=\frac{p}{p-1}a-\frac{2}{(p-1)^{3/2}}\sqrt a+O_p(1).
+\]
+\end{theorem}
+
+\begin{proof}
+We first recall the one-batch bound~\cite[Theorem 6]{yoo}. At the leaves of a sequential policy of cost at most $s+1$, stopped at first coverage, every successful cover has at most $s$ labels. On an all-positive run, being unfinished after $s$ purchases would permit failure on the next one. On a run with a purchased failure the count is immediate. Choose an inclusion-minimal family of leaf covers with empty intersection. Such a family exists since any one label may fail. Its union is a valid fixed batch. If there are $k$ members, minimality gives $k$ distinct labels, each missing from just the corresponding cover. Thus the union costs at most $k+k(s-k+1)\le\floor{(s+2)^2/4}$. With no residual demand one may simply stop. For sharpness at $s=n$, take $k=\floor{(n+2)/2}$ stars with $a-k$ leaves each and require a success on an endpoint of every edge. A fixed batch must buy all labels. Buying centers until a failure and repairing the failed star gives sequential cost at most $a$. The strict increase of the one-batch bound rules out a smaller sequential optimum.
+
+\paragraph{The last batch.}
+Take $t$ satisfying the displayed condition. Simulate up to $(p-1)t$ purchases of an optimal policy on its all-success path, in successive batches of size at most $t$. A failure ends the uncertainty. At most $t-1$ purchases are wasted in its batch, and the remaining continuation fits into one more batch for a total of at most $a+t-1=n+t$. Without a failure, if unfinished, the residual sequential budget is $s+1$, where $s=n-(p-1)t\ge1$. The preceding bound gives total cost at most
+\[
+              n-s+\floor{(s+2)^2/4}=n+1+\floor{s^2/4}\le n+t .
+\]
+For nonnegative $s$ the last inequality is equivalent to $s^2\le4t-1$. This also handles $p=1$.
+
+\paragraph{A family forcing the last batch.}
+It suffices to disprove budget $n+t$ for each $t\ge1$ failing the condition when $p\ge2$. If no such $t$ exists, cost $a$ is attained, for example, by demanding one success in every pair of $a$ labels. Define
+\[
+ b=n-(p-1)t,\quad E=(p-2)t+1,\quad d=n-E+1=t+b,\quad
+ w=\floor{(b-2)/2},\quad c=n-E-w .
+\]
+Here $b\ge2$, $c\ge2$ and $d>t+w$. Use disjoint sets of labels
+\[
+\begin{gathered}
+ X=\{x_1,\ldots,x_E\},\qquad |Z|=d,\qquad P=\{p_1,\ldots,p_{E-1}\},\\
+ U=\{u_1,\ldots,u_c\},\qquad |Y_i|=w+1\quad(1\le i\le c).
+\end{gathered}
+\]
+Each set below requires the purchase of at least one successful member.
+\[
+ \{x_i,z\}\ (i\le E,\ z\in Z),\qquad
+ \{x_i,p_j\}\ (1\le i\le j<E),\qquad
+ \{z,u_i,y\}\ (z\in Z,\ i\le c,\ y\in Y_i).
+\]
+Query $X$ in order. On failure of $x_i$ buy $Z$ and $p_i,\ldots,p_{E-1}$, for a total of $n+1$. If all succeed, buy $U$ and in case of a failure at $u_i$ buy $Y_i$. This also costs at most $n+1$.
+
+On the all-success input no policy of budget $n+t$ can finish buying $Z$. Fail the last purchased member of $Z$, with ties broken arbitrarily. All $d$ purchases are already committed. Every member of $X$ and at least one label of each group $\{u_i\}\cup Y_i$ are now necessary, giving $d+n-w>n+t$. This argument also applies to a sequential policy of cost at most $n$. Such a policy must buy $x_1$ on its all-success path. Failing $x_1$ forces all $d+E-1=n$ labels in $Z\cup P$ in addition to $x_1$. Hence the sequential optimum is exactly $a$.
+
+\paragraph{Allowing early repairs.}
+On the all-success path let $K_j$ count purchases in $X\cup U\cup\bigcup_iY_i$ through batch $j$, including any private purchases. We claim $K_j\le jt$ for $0\le j\le p-1$. Before batch $j$ at most $(j-1)t\le E-1$ such purchases have been made. Let $i$ be the first unpurchased index of $X$, so $i\le K_{j-1}+1$. On the input failing just $x_i$, commitments through batch $j$ are unchanged even if $x_i$ is still unbought. All $n-i+1$ labels in $Z\cup\{p_i,\ldots,p_{E-1}\}$ are necessary, disjoint from the $K_j$ purchases. Thus $K_j\le t+i-1\le t+K_{j-1}$.
+
+Before the last batch all of $X$ must have been purchased. Otherwise a failure at an untouched $x_i$ forces all of $Z$ with the same final commitments, which is impossible on the all-success path. At least
+\[
+                     E+c-K_{p-1}\ge b-w
+\]
+groups $\{u_i\}\cup Y_i$ remain untouched. Each such group must be bought in full in the final batch. Indeed, some $z$ is absent, and a failure at either endpoint of the resulting pair $\{u_i,y\}$ forces the other. Earlier groups cost at least one each. The total is therefore at least
+\[
+      n-w+(b-w)(w+1)=n+1+\floor{b^2/4}>n+t.
+\]
+This proves the formula. For the expansion, put $l=p-1$. The threshold is the least positive integer with $n\le lt+\sqrt{4t-1}$. Solving for the real crossing and rounding up gives $t=n/l-2\sqrt n/l^{3/2}+O_l(1)$.
+\end{proof}
+
+For example $a=10$ gives $Z_1=30$ and $Z_2=14$, compared with $54$ and $15$ in the general model. The limit at one failure agrees in the two models. The first correction differs. The construction above uses overlapping sets and does not settle a laminar-only version. For multiple failures without rejection credit, a separate manuscript~\cite{isp} treats the one-batch cost using intersecting set pairs.
+
+\section{Validation and limits}
+The accompanying standard-library Python program computes the recurrence without constructing the extremal graph. A separate solver enumerates batches on the suffix game, allowing arbitrary subsets of the remaining informative or required labels. In ten small trees of up to 15 nodes, all tested batch limits agree. The program also constructs strict project profiles, verifies layer transitions and replays the policy for each $p=1,\ldots,b$ on each allowed failure set in ten instances. This gives 2,187,185 instance--world pairs and 4,846,869 policy executions. For four small profiles, independent minimax search on explicit fixed worlds checks the optima, including interleaving. These computations test the definitions and construction. The extremal proof is analytic.
+
+For the covering result, a separate minimax program enumerates arbitrary first purchases, including purchases of private probes and simultaneous failures. It tests 24 combinations of parameters with up to 19 labels. The formula for the last fixed batch uses the one-coordinate test of~\cite[Section 3.1]{yoo}. All 24 optima agree with Theorem~\ref{th:rect}. The rectangular cutoff formula, the direct recursion and the symmetry check agree on a further grid of 960 entries. For Theorem~\ref{th:zero}, a separate exhaustive algorithm solves 24 subset games with up to 16 labels, minimizing over all first batches. It determines the sequential cost from scratch. The threshold also agrees with direct minimization over the residual size in 1,920 cases.
+
+The Lean 4 development models a fixed word by its negative and required node addresses. The theorem \texttt{Screening.Suffix.exactBatches} proves, for arbitrary natural numbers $p,B,k,n$, that a policy of total cost at most $B$ exists in this suffix game if and only if the budget version of~\eqref{eq:h}--\eqref{eq:d} holds. In this version, one existentially chooses $q$ and requires $H_{p,q}+q\le B$. The code proves both directions, including projection through an arbitrary first batch and construction of heavy batches. The reduction from offers to the suffix game, the implementation by project quotas, and the computation of the numerical tables are separate from this formal statement.
+
+The covering argument is separately formalized. A test $A(P,N)$ says that purchases with successes $P$ and failures $N$ cover all demands. The structure \texttt{Law} requires monotonicity and
+\[
+ A(P\cup\{x\},N)\ \wedge\ A(P,N\cup\{x\})\quad\Longrightarrow\quad A(P,N).
+\]
+The vector model satisfies this implication by applying the zero-contribution outcome separately to each coordinate. The formal upper bound applies to all tests with these laws. Here the predicate may be evaluated on overlapping sets for the algebra, using both sums. Actual histories have disjoint sets. In \texttt{Screening.Rect}, \texttt{twoCuts} proves the simultaneous restriction argument, including zero reserves. \texttt{coverLower} and \texttt{coverUpper} give the two budget inequalities. The theorem \texttt{exactCover} constructs a single finite binary system, certifies its sequential optimum and proves the budget equivalence at every round count. The theorems \texttt{minimaxCover} and \texttt{dual} express the extremal result and reflection in this formal model. The asymptotic expansion, balanced-order corollary, the translation of the vector data into the two laws and Section~\ref{sec:zero} are paper arguments.
+
+Theorem~\ref{th:main} takes a worst case conditional on $b$. An individual application can cost less. Achieving that worst case in our construction requires a target growing with $N(r,b)$. Determining exact simultaneous bounds at fixed target and fixed preliminary optimum remains open here. If private answers can change, offers can be revoked or rejection depends on the offered project, the suffix construction and even the decision-tree upper bound require re-examination.
+
+\begin{thebibliography}{9}
+\small\raggedright\setlength{\itemsep}{6pt}
+\bibitem{abb} S. Abbasi.
+\href{https://combinatorialpress.com/article/ars/Volume%20100/volume-100-paper-31.pdf}{Effect of parallelism on the efficiency of binary tree search}.
+\emph{Ars Combinatoria} 100 (2011).
+\bibitem{bnaya} Z. Bnaya, A. Felner and S. E. Shimony.
+\href{https://ijcai.org/proceedings/2009/0080.pdf}{Canadian traveler problem with remote sensing}. IJCAI, 2009.
+\bibitem{ffw} Y. Fang, T. Feng and X. Wang.
+\href{https://arxiv.org/abs/2604.27334}{The maximum size of the partial ground set of skew Bollob\'as systems}.
+\href{https://doi.org/10.1007/s10474-026-01594-y}{\emph{Acta Math. Hungar.} (2026)}. Theorems 1.3--1.4 and final discussion of the arXiv version.
+\bibitem{gk} D. Gerbner and B. Keszegh.
+\href{https://arxiv.org/abs/1104.5098}{Path-search in the pyramid and in other graphs}.
+arXiv:1104.5098, Section 3. Published in 2012, \href{https://doi.org/10.1080/15598608.2012.673885}{journal version}.
+\bibitem{mc} D. McElfresh, M. Curry, T. Sandholm and J. Dickerson.
+\href{https://proceedings.neurips.cc/paper/2020/file/1bda4c789c38754f639a376716c5859f-Paper.pdf}{Improving policy-constrained kidney exchange via pre-screening}. NeurIPS, 2020.
+\bibitem{mol} M. Molinaro and R. Ravi.
+\href{https://arxiv.org/abs/1110.0990}{The query-commit problem}. arXiv:1110.0990, 2011.
+\bibitem{isp} Companion manuscript. \emph{Ground sets and linear stability for intersecting set pairs}. Included with this manuscript, 2026.
+\bibitem{yoo} J.-h. Yoo.
+\href{https://doi.org/10.5281/zenodo.24983454}{The adaptivity gap for covering with a bounded number of failed probes}.
+Zenodo preprint, 2026. Version used for theorem numbers and page references is the
+\href{https://zenodo.org/records/24983454/files/Adaptive_Cover.pdf}{PDF in record 24983454}, especially pp.~6--9, 11--14 and 18.
+\end{thebibliography}
+\end{document}

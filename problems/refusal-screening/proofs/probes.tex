@@ -1,0 +1,568 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx,xcolor,enumitem,microtype,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{17354B}
+\definecolor{sea}{HTML}{096A62}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea,
+pdftitle={The price of screening before irreversible path decisions},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{ink}\small Screening before irreversible decisions}
+\fancyhead[R]{\color{ink}\small Research manuscript}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\N}{\mathbb N}
+\newcommand{\bn}[1]{\binom{#1}{2}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\floor}[1]{\lfloor#1\rfloor}
+\newcommand{\ceil}[1]{\lceil#1\rceil}
+\newcommand{\sep}{\smallskip\noindent}
+\setlist{leftmargin=1.5em,itemsep=2pt,topsep=4pt}
+\setlength{\emergencystretch}{1.45em}
+\allowdisplaybreaks
+\raggedbottom
+\begin{document}
+\begin{center}
+{\color{ink}\LARGE\bfseries The price of screening before\\[3pt] irreversible path decisions\par}
+\vspace{7pt}
+{\large Bounded vertex failures and a student--project application\par}
+\vspace{6pt}
+{\small Anonymous working draft \quad $\cdot$ \quad 31 December 2026\par}
+\end{center}
+\begin{abstract}
+An offer reveals a vertex's availability and commits the decision maker to that vertex if it is available. A paid probe reveals the same bit without commitment. We minimize worst-case probes subject to a guaranteed path gain $T$ under at most $r$ fixed vertex failures. For positive integral gains, the worst interleaved cost is $r(T-1)$. The same bound holds when all probes precede the first offer and enough batches are allowed. On individual instances these timing rules can be far apart. With two failures the largest ratio of a single batch to interleaving is exactly $T-1$. The same ratio holds even with unlimited preliminary batches. We give an exact scheduling test for any number of batches at two failures and record a sharp one-batch result from the accompanying note. For fixed $T$ and growing $r$, the worst one-batch cost is $(2+o(1))r$ at $T=2$ and $(1/2+o(1))r^2$ at $T=3$ by the companion note~\cite{ham}. The lower bounds hold for strict rankings with one additional place. At $T=5$ a companion construction~\cite{ports} requires at least $r^{3-o(1)}$ probes. A counterfactual replay of public preferences isolates cases where four preliminary batches strictly improve on three. We give formal verification boundaries and separate the general results from examples and extensions.
+\end{abstract}
+
+\section{The decision and the guarantees}
+Increasing a supervisor's quota by one can start a chain of improvements. A student may take a newly feasible project, freeing a place for another student. Some students will decline any change. A coordinator can ask about willingness in advance or make a formal, immediately binding offer. A refusal consumes no place. A successful offer fixes the next place that is available. The additional communication cost of interest is the number of preliminary inquiries, even when they are made during execution. Formal offers may themselves take time. We set their cost to zero to isolate this particular resource.
+
+Let $G$ be a finite directed acyclic graph with source $s$ and student vertices $V$. Each arc has positive integral gain $w$. A hidden fixed set $F\subseteq V$, $\abs F\le r$, specifies all refusals. A student outside $F$ accepts every eligible improvement. An offer along an outgoing arc to $v$ either leaves the current vertex unchanged if $v\in F$, or immediately traverses the arc otherwise. A probe of any $v$ costs one, gives the same answer, and causes no move. Answers can be cached. There is no revision, side entry into a path, or post-acceptance failure. We consider deterministic finite strategies. All bounds concern the largest cost on a possible transcript.
+
+Write $D_F(v)$ for the maximum additional gain from $v$ avoiding $F$ on future moves, allowing the empty extension. Set
+\[
+  L=D_\varnothing(s),\qquad F_r=\min_{\abs F\le r}D_F(s).
+\]
+The objective is gain at least an integer $T$ with $1\le T\le F_r$. The joint objective also requires $L$ if $F=\varnothing$. An infeasible threshold remains infeasible even with full information. The attained gain is a sum of rank differences in our application. It equals the number of moves only for unit gains.
+
+Let $A$ denote the minimum cost when paid probes and offers can be interleaved. Write $B_p$ for the minimum cost with at most $p\ge1$ preliminary batches. Each batch is a list fixed before any answer in that batch. All batches end \emph{before the first formal offer}, even if that offer would fail. Let $B_\infty$ allow an arbitrary number of preliminary batches. Superscript $+$ denotes the joint objective. In either version,
+\[
+ A\le B_\infty\le B_{p+1}\le B_p\le B_1.
+\]
+Later offers can depend on every observed answer even when $p=1$. Paying more than once for the same vertex is unnecessary.
+
+\paragraph{Scope of the results.}
+Section~\ref{sec:price} compares costs \emph{on the same instance}. Section~\ref{sec:absolute} takes separate suprema over all feasible instances. These operations give different answers. Section~\ref{sec:solve} treats two failures computationally. Section~\ref{sec:limits} studies the one-batch extremum as $r$ grows. The appendices give exact examples with two and three batches, a round hierarchy under a specified structural assumption, and a broader ordered-set model.
+
+\subsection{Related work and the boundary of the question}
+For a different normalization, fix $B_\infty=b$ and let the threshold vary. Our companion manuscript~\cite{comp} determines the exact largest $B_p$ for every $r,b,p$. Its argument concerns batched tree queries and uses the comparison with Yoo's covering model~\cite{yoo}. Here we hold $T$ fixed in most of the extremal results and allow $B_\infty$ to vary.
+
+The single-stage and sequential pre-screening models of McElfresh et al.~\cite{mc} already allow rejections and evaluate partially executed chains up to a failed edge. They optimize expected value under a matching policy and distinguish pre-match and post-match failures. Blom, Hojny and Smeulders~\cite{blom} treat adversarial vertex failures and subsequent rematching. Recoverable robustness with prior commitments is itself established~\cite{homm}. Our question charges for learning a fixed vertex bit before a binding offer, with no rematching of accepted vertices. The performance criterion is the minimum worst-case information cost at a prescribed floor.
+
+Paid remote sensing and local observation occur together in the Canadian traveler literature~\cite{bnaya}. Local observation there need not force an immediate move along a newly observed open edge. Online replacement paths~\cite{adji} study route cost under late information. Exploratory testing of uncertain connectivity~\cite{fu} optimizes expected testing cost. Query-commit matching~\cite{mol} binds a successful tested edge. In our model two actions on the same unknown vertex have different commitment effects. Decision-dependent information discovery~\cite{vay} provides a general optimization framework for such choices.
+
+The certificate product bound for deterministic decision trees~\cite[Theorem 11 and Corollary 2]{bdw} is relevant to repeated attempts. Here ordinary Boolean feasibility is constant on promised inputs. The task is to \emph{execute} a witness. Stochastic Boolean evaluation~\cite{hell} and parallel-query algorithms for explorable uncertainty~\cite{erl} also distinguish information schedules under other benchmarks. Our claims concern the explicit game above. We make no priority claim for the use of pre-screening, search in rounds, certificate retries, or critical hypergraphs.
+
+\subsection{From ranked projects to paths}\label{sec:real}
+A complete initial assignment gives each student one acceptable project, with strict preferences. Each project has capacity one and belongs to a single supervisor with an upper quota. The old assignment is Pareto efficient among complete assignments. Exactly one quota increases by one. A new assignment keeps each student's old project or gives a strictly preferred one. Initially idle means unassigned in the old assignment.
+
+From $s$ expose the initially idle projects of the enlarged group. From student $v$ expose the old project of $v$ and all initially idle projects of its supervisor. Draw an arc to every student who prefers an exposed project to their old one. Keep the largest rank gain and its project when there are parallel choices. Retain self-loops in the cycle test.
+
+\begin{prop}\label{pr:dag}
+The graph is acyclic. Every path from $s$ can be carried out in order. Every feasible weak improvement can be realized on a path with the same movers and at least its total gain. Fixing the assignments of $F$ amounts to deleting those vertices.
+\end{prop}
+\begin{proof}
+Before merging parallel arcs, choose a shortest directed cycle if one exists. Each previously occupied project is exposed by only one vertex. Two uses of an idle project would have departures in the same group. Redirect the later departure to the earlier recipient to obtain a shorter cycle, possibly a loop. Thus the shortest cycle uses distinct projects. Its simultaneous exchange preserves the number assigned to each supervisor and improves all movers, a contradiction.
+
+On a path, a second exposure of an already used idle project would give a back arc to its earlier recipient. Reuse of an old project would require repeating its departure. Each move therefore consumes one newly available place and releases the next. An old project passed over in favor of a same-group idle project cannot be used later. Another release in that group would give the same back arc.
+
+For the reverse direction assign each mover a predecessor. A previously occupied project forces its old holder. For each originally full group the number of new receipts is at most its number of departures plus one for the enlarged group, counting within-group changes on both sides. Assign the remaining receipts injectively to unused departures in that group, with $s$ available once in the enlarged group. In an originally slack group no student could prefer an idle project, by efficiency. Thus every mover has one predecessor and each departure has at most one successor. Acyclicity leaves a single path from $s$ or no moves. Keeping the best parallel arc preserves its legality by the preceding argument. No fixed student can serve as a departure or a recipient.
+\end{proof}
+
+For clarity the lower examples also have direct realizations. In all constructions the enlarged group initially has quota one, a student with a unique acceptable project, and an idle project $p$. A first mover prefers $p$ to their own project. A singleton or a layer of $k$ students can expose a common idle project in a group of quota $k$, initially filled by their distinct old projects. Each successor ranks that idle project immediately above their own. This realizes a complete bipartite transition with unit gains. A different group is used for each layer. No other projects are acceptable unless specified. Induction from the initially filled enlarged group forces every old assignment in these constructions. This also proves efficiency.
+
+\section{The exact price of early screening at two failures}\label{sec:price}
+
+\begin{theorem}\label{th:price}
+For $r=2$ and $T\ge2$,
+\[
+  \max_{G:\ F_2\ge T,\ A>0}\frac{B_1}{A}
+  =\max_{G:\ F_2\ge T,\ A>0}\frac{B_\infty}{A}
+  =T-1.
+\]
+The statement holds with all costs replaced by their joint versions. It already holds on unit-gain project instances with $F_2=L=T$. If $A=0$ then $B_1=0$.
+\end{theorem}
+
+\begin{lemma}\label{lem:one}
+With at most one further failure, the remaining paid probes of a winning strategy can be moved into one batch without increasing its worst-case cost.
+\end{lemma}
+\begin{proof}
+Collect the paid probes in the continuation where every unresolved vertex answers yes. Known negatives need no probe. Ask the collected list before resuming. Simulate the original strategy until its first newly learned refusal, hiding any answers the strategy would not yet have seen. From that refusal onward every unresolved answer is positive. Thus the remaining probes can be simulated for free. If a refusal never occurs, the collected list covers the entire simulation.
+\end{proof}
+
+\begin{lemma}\label{lem:quadratic}
+At a history with no negative answers, let $t\ge1$ be the remaining floor and suppose some continuation wins with two possible failures. One batch of at most $t(t-1)$ probes suffices.
+\end{lemma}
+\begin{proof}
+Take a continuation in the all-positive world, respecting the nominal objective if imposed. Stop its first segment as soon as it earns $t$. This segment has a head and at most $t-1$ further vertices. For each further vertex choose a successful segment avoiding both that vertex and the head, except that already known positives need never be excluded. Such a segment exists by applying the winning strategy to the fixed world where precisely the two still-unknown members of that pair refuse. If there is no further vertex, prepare one alternative avoiding the head alone. Each segment can be truncated at the floor.
+
+Ask the non-head vertices of every segment. Try the original segment first and then the alternatives. Skip a segment with a known refusal, otherwise offer its head. A positive answer secures the entire segment. If all attempts fail, at least two distinct refusals have been observed. Indeed each possible single refusal on the original segment is avoided by an alternative. All remaining answers are therefore known and a successful continuation exists from the unchanged position. The number of segments is at most $t$ for $t\ge2$. For $t=1$ all their tails are empty. If the original segment succeeds, follow its nominal suffix until the first refusal or its end.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{th:price}]
+Consider a continuation with no refusals observed, remaining floor $t$, and interleaved budget $b$. We show that one batch costs at most $b\max(0,t-1)$. The claim for $t\le0$ follows by following an all-positive continuation until a refusal, if necessary. The case $t=1$ follows from Lemma~\ref{lem:quadratic}. Budget zero needs no conversion. For $t\ge2$ and $b\ge t$ the same lemma applies.
+
+It remains to handle $1\le b<t$. Induct on the finite strategy tree, deleting queries with known answers when appropriate. A formal offer, if accepted, decreases $t$ by at least one. Induction gives a list of length at most $b(t-2)$ for that branch. A new refusal leaves at most one further failure, so Lemma~\ref{lem:one} gives a list of size at most $b$ for the other branch. Take the union before the offer. If the first action is a paid probe, include that probe and the two branch lists. Their total is bounded by
+\[
+    1+(b-1)(t-1)+(b-1) \le b(t-1)
+    \quad\text{since } b\le t-1.
+\]
+In either case information from the unused branch can be ignored. This proves the upper bound and also shows why the cost of an affirmative formal offer cannot be counted as a probe.
+\end{proof}
+
+\subsection{A matching lower bound with two fixed refusals}\label{sec:comb}
+Use a main path of $T-2$ moves $x_1,\ldots,x_{T-2}$. At its end one must choose a middle vertex from either of two disjoint copies of $K_{2,2}$ and then an adjacent terminal in the chosen copy. More generally, write $M_k$ for two disjoint copies of $K_{k,k}$ entered from their middle sides. The following two-move observation will be useful.
+
+With at most $k\ge1$ failures, one probe suffices in $M_k$. Probe a terminal of the first copy. If it accepts, try the $k$ middle vertices there, then use the probed terminal. If all $k$ middles refuse, use the second copy. If the probe itself fails, at most $k-1$ failures remain and the second copy has an available vertex on both sides. With no probes and all vertices unknown, an adversary can accept the first middle and refuse its $k$ terminals.
+
+Immediately before $x_i$, introduce two other possible moves $a_i,b_i$. Put $d_i=T-i\ge2$. After $a_i$ place $d_i-2$ successive layers of width two followed by $M_1$. After $b_i$ place a single chain of $d_i$ further moves. All layers are fully joined to the next one, except for the prescribed separation of the two copies in $M_k$. Different side branches share no vertices. All moves have unit gain. Every full path has exactly $T$ moves. Section~\ref{sec:real} realizes the graph using strict rankings of length at most two.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.95\linewidth]{comb.pdf}
+\caption{A stage with $T-i=3$. Taking $a_i$ before learning of a refusal requires positive information in the gate, middle and terminal layers. After $x_i$ refuses, one terminal probe suffices on that branch.}
+\label{fig:comb}
+\end{figure}
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{th:price}]
+Offer each $x_i$ in turn. On its refusal try $a_i$ and then $b_i$ if needed. After $a_i$ succeeds there is at most one remaining failure. Traverse the width-two layers by offers and use the one-probe rule for $M_1$. After both refusals the chain following $b_i$ is safe. If the main path succeeds, use the rule for $M_2$. This proves $A\le1$ and $L=F_2=T$. One preliminary batch of $T-1$ probes can cover all indicated terminal probes.
+
+For the lower bound, consider the list $Y$ of all paid vertices on the all-positive preliminary transcript, regardless of the number of batches. The same transcript occurs whenever $F\cap Y=\varnothing$. At stage $i$ let $R_i$ consist of $x_i$ and the entirety of the two side branches at that stage. These sets and the final $M_2$ are disjoint.
+
+Suppose the all-positive execution follows $x_i$. Then $Y$ must meet $R_i$. Otherwise set $x_i$ to no. The earlier accepted prefix is unchanged. Every completion on either side branch has a last terminal forced by its penultimate vertex. Make that previously untested terminal the second refusal. Up to the commitment to the penultimate vertex, all replies remain unchanged, and the full length is now unattainable.
+
+Suppose instead that the first departure from the main path is to $a_i$ or $b_i$. Each of its $d_i$ remaining layers has at most two vertices and meets every completion. If a whole layer is untested, let exactly that layer fail. The strategy still commits to this departure and cannot finish. Thus $Y$ has at least $(i-1)+d_i=T-1$ members. If there is no departure, the $T-2$ earlier sets must all be met and the final $M_2$ requires one further probe. In all cases $B_\infty\ge T-1$. This excludes $A=0$ and establishes equality for every batch limit.
+\end{proof}
+
+\section{Absolute costs and the timing of probes}\label{sec:absolute}
+
+\begin{theorem}\label{th:univ}
+Fix $r\ge0$ and $T\ge1$. Over all instances with $F_r\ge T$, each of $A,B_\infty$ and $B_{\max(1,r)}$ has maximum $r(T-1)$. The same is true for the joint objective. For $r\ge1$, $T>1$, it suffices to use
+\[
+ \min\left\{r,\ 1+\floor{\frac{\log r}{-\log(1-1/T)}}\right\}
+\]
+preliminary batches at this total budget.
+\end{theorem}
+
+\begin{proof}
+Call a path truncated upon first reaching $T$ a certificate. It contains at most $T$ students. Maintain a set $R$ of distinct vertices treated as refusals for planning, initially empty. For a certificate avoiding $R$, probe its tail, meaning every vertex after the first. If a tail member refuses, add one such vertex to $R$. If the tail is clear, reserve the whole certificate for later and add its head to $R$ as a hypothetical refusal. Ignore any other answers for the purpose of updating $R$ and use cached answers on repeated tests. For $R=\varnothing$ take a prefix of a nominal optimum first.
+
+After $r$ additions, choose a final certificate avoiding $R$ and make no further probes. Try reserved heads in their original order. On the first acceptance, execute the confirmed tail. If all reserved heads refuse, every member of $R$ is an actual refusal. The last certificate is therefore clear. A reserved head already known to be positive makes the later contingency unreachable. On the empty failure set the first certificate succeeds and its nominal suffix can be completed. For $r=0$ take a nominal path immediately, and for $T=1$ all tails are empty.
+
+For the batch refinement put $k=r-\abs R$. At the start of a batch select up to $k$ pairwise disjoint certificates avoiding $R$, greedily until maximal or capped. Their tail probes are simultaneous. Unless capped, their union meets every remaining certificate, so it contains at least $k+1$ vertices by $F_r\ge T$. Thus at least $\min(k,\ceil{(k+1)/T})$ certificates are handled together. Their contributions to $R$ are distinct. When $k>0$ the next value is at most $(1-1/T)k$. Once this real bound falls below one the integer budget is exhausted. The first packing can contain the chosen nominal prefix.
+
+For sharpness take $r+1$ disjoint rows of $T$ vertices, with only the first vertex of each row accessible from the source. All gains are one. While fewer than $r$ refusals have been given, refuse the last distinct vertex examined in each newly completed row and accept every earlier examination. A winning strategy cannot accept a row head with an unresolved tail member while one refusal is still possible. That member could be made a refusal, stranding the path. Thus every failed row accounts for at least $T-1$ positive paid probes, and no row can succeed before $r$ failures. The answers extend to a fixed failure set by making all remaining vertices positive. The construction in Section~\ref{sec:real} applies with singleton layers.
+\end{proof}
+
+The theorem is a worst-case result across instances. For the rows a single batch can attain the bound by preparing $r$ tails. For the example of Section~\ref{sec:comb} a single interleaved probe suffices on every instance in the family, even though each preliminary protocol costs $T-1$.
+
+\subsection{The one-batch maximum at two failures}
+
+\begin{prop}[Companion note~\cite{joint}, Theorem 1.1]\label{pr:detours}
+Over positive integral DAGs with $F_2\ge T$,
+\[
+   \max B_1^+=\max\{2(T-1),\floor{(5T-7)/2}\}.
+\]
+When the instances arise from the strict ranked quota model of Section~\ref{sec:real}, the answer is
+\[
+   \max B_1^+=\max\{2(T-1),\floor{(5T-9)/2}\}.
+\]
+For the floor alone, both maxima lie between $\tfrac52T-O(\sqrt T)$ and $\tfrac52T$.
+\end{prop}
+
+The full proof and constructive algorithm are in~\cite{joint}. A longest path is marked up to its first attainment of $T$. Between two marked positions one keeps a jump when a single replacement segment, with the original prefix and suffix restored, reaches the floor. Projecting routes avoiding any two positions gives three internally disjoint paths in this auxiliary graph by directed Menger, except for an immediate direct jump. The jumps cover each marked position at least twice. Splitting the interval cover and selecting the smaller list gives the leading coefficient. The proof counts the savings from free first offers and handles the remaining cases where the three paths together visit very few internal positions. It never requires the three projected paths themselves to earn $T$ when all their jumps are concatenated.
+
+A strict example at $T=20$ has a unique longest route of gain $22$ and a one-batch optimum of $45$ under the joint objective. The same instance costs $37$ for the floor alone. The gap between the two displays comes from the fact that two distinct projects on one student's strict list cannot give the same gain. The general graph can have equal gains from the source and from a reachable predecessor. The companion note proves the source-gain condition in the assignment model, constructs the sharp examples, and gives the separate serial construction for the floor.
+
+\section{Exact computation for two failures}\label{sec:solve}
+
+We give an algorithm that outputs costs for every preliminary round limit and for interleaving. It uses inclusion-minimal sets of already confirmed positives. The implementation does not assume a polynomial bound on their size. No polynomial-time claim is intended. Throughout this section $r=2$. Write $\min_{\subseteq}$ for deletion of duplicates and strict supersets. For a family $\mathcal D$ write $\mathcal D\preceq Y$ if some member is contained in $Y$. An empty family denotes impossibility and $\{\varnothing\}$ denotes success with no more information.
+
+\subsection{What is enough after all probes stop?}
+Let $\cC_x(v,t)$ be the family at vertex $v$ with known refusal $x$, at most one further refusal and remaining floor $t$. Its members are minimal sets of positive vertices sufficient for a strategy using offers alone. Let $\cG(v,t,\ell)$ be the analogous family with no known refusal, up to two failures and remaining nominal target $\ell$ in the empty world. Use $\ell=0$ to omit the nominal goal. In the recurrence, $w_y=w(v,y)$.
+\begin{align}
+ \cC_x(v,t)&=\min_{\subseteq}\!\!
+ \bigcup_{y\in N^+(v)\setminus\{x\}}
+ \{C\cup I_y : C\in\cC_x(y,t-w_y)\}, \label{eq:c}\\
+ I_y&=\begin{cases}\{y\}&D_{\{x,y\}}(v)<t,\\
+          \varnothing&\text{otherwise},\end{cases}\notag\\
+ \cG(v,t,\ell)&=\min_{\subseteq}\!\!
+ \bigcup_{y\in N^+(v)}
+ \{M\cup H : M\in\cG(y,t-w_y,\ell-w_y),\
+             H\in\{\{y\}\}\cup\cC_y(v,t)\}.\label{eq:g}
+\end{align}
+First discard impossible states, namely $D_{\{x\}}(v)<t$ in~\eqref{eq:c} and $D_\varnothing(v)<\max(t,\ell)$ in~\eqref{eq:g}. Otherwise use $\{\varnothing\}$ when $t\le0$. A nominal suffix can then be followed until it ends or a refusal occurs.
+
+\begin{lemma}\label{lem:anti}
+Equations~\eqref{eq:c}--\eqref{eq:g} characterize the minimal positive sets exactly.
+\end{lemma}
+\begin{proof}
+At an offer to $y$, the positive branch moves to $y$. In a DAG its newly confirmed status cannot affect the remaining path. In the single-remaining-failure case, a negative reply leaves perfect information. Such a reply must be ruled out in advance exactly when $D_{\{x,y\}}(v)<t$. This gives~\eqref{eq:c}. With two failures, either $y$ is already confirmed or the negative branch needs a member of $\cC_y(v,t)$. Both branches must be covered at once, giving the union of requirements in~\eqref{eq:g}. Induction in reverse topological order, first for $\cC$ and then for $\cG$, proves necessity and sufficiency.
+\end{proof}
+
+\subsection{Scheduling the preliminary batches}
+Fix a candidate set $U$ of probes on the all-positive transcript. It must contain a member of $\cG(s,T,\ell)$. For $x\in U$ define the following quantities, with a minimum over the empty family treated as infinity.
+\[
+  c_x(S)=\min_{C\in\cC_x(s,T)}|C\setminus S|,\quad
+  h_x(S)=|S|+c_x(S)=\min_{C\in\cC_x(s,T)}|S\cup C|.
+\]
+Write $D(U)=\{x\in U:c_x(U)>0\}$ for the students whose refusal requires a further probe.
+Here $S$ is the union of all batches through the batch that first reports the refusal $x$. Every other tested student is positive when $x$ is the only negative. No certificate $C$ includes $x$.
+
+\begin{theorem}\label{th:peel}
+For a fixed $U$ and a budget $b\ge |U|$, the following procedure decides feasibility for any positive round limit $p$.
+\begin{enumerate}
+\item Put all of $U\setminus D(U)$ in the last batch, initially reserving that round even if the list is empty. Set $S=D(U)$.
+\item Place $E=\{x\in S:h_x(S)\le b\}$ in the latest still available earlier batch and replace $S$ by $S\setminus E$. Repeat until $S$ is empty. A nonempty $S$ with $E=\varnothing$, or the need for more than $p$ batches, means failure.
+\end{enumerate}
+Consequently
+\begin{align}
+ B_1&=\min\{|U|:\cG(s,T,\ell)\preceq U,\ D(U)=\varnothing\},\notag\\
+ B_2&=\min_{U:\cG(s,T,\ell)\preceq U}
+       \max\bigl\{|U|,\ \max_{x\in D(U)} h_x(D(U))\bigr\}.\label{eq:b2}
+\end{align}
+Use zero for an empty inner maximum. The formulas use joint costs when $\ell=L$.
+\end{theorem}
+\begin{proof}
+Two negatives in a batch reveal the entire failure set. With exactly one negative $x$ and at least one batch left, the minimum additional cost is $c_x(S)$. For necessity follow the branch with no further negatives. The resulting positive set must cover $\cC_x(s,T)$ by Lemma~\ref{lem:anti}. For sufficiency probe the missing members of a minimizing certificate. A second rejection yields perfect information and $F_2\ge T$ guarantees recovery from the source. A first refusal in the final batch must already have $c_x(U)=0$.
+
+Moving all such final-batch candidates to the last round weakly decreases each earlier prefix. Each $h_x$ is monotone under inclusion. At each remaining step every probe that could have been in the latest remaining round lies in $E$, and moving the others in $E$ there also preserves all earlier constraints. Backward induction proves optimality. An empty last batch reserves the opportunity to probe in a contingency. A protocol that finishes early can be padded by empty rounds.
+\end{proof}
+
+To enumerate candidates, start from every minimal root member. From $U$ branch to inclusion-minimal extensions $U\cup C$ over all $x\in D(U)$ and $C\in\cC_x(s,T)$. If a strict superset repairs no current bad vertex, its residual set contains $D(U)$ and its schedule can be restricted to the earlier residual set. It cannot improve the cost. Every improving superset hence contains a generated extension. This proves the pruning used in the implementation. For static optimization alone it is enough to choose one bad vertex, since all must be repaired. Testing $p=b$ covers arbitrary preliminary adaptivity at a positive integer budget $b$, as there are at most $b$ nonempty rounds on a branch.
+
+\subsection{Interleaving}
+At a state with one known refusal $x$ and positives $Y$, any $z\ne x$ with $D_{\{x,z\}}(v)<t$ must already lie in $Y$, or an admissible world makes the problem impossible. If $D_{\{x\}}(v)\ge t$ and this condition holds, the exact future cost is $\min_{C\in\cC_x(v,t)}|C\setminus Y|$. Follow the all-positive continuation for necessity and ask the missing members for sufficiency. A second refusal is now safe by the stated condition.
+
+With no observed refusal, branch over every legal offer or untested probe. Both answers must succeed within the residual budget. A probe decrements the budget in both branches, and an accepted offer decreases the remaining gains and moves the current vertex. The previous paragraph evaluates each first negative branch. Tests outside the reachable suffix are dispensable, since the adversary may always put all remaining failures inside it. The separate solver enumerates fixed failure worlds directly and recursively partitions them by each observed answer.
+
+
+\section{The one-batch extremum as failures grow}\label{sec:limits}
+Let $W(r,T)=\sup_{F_r\ge T}B_1$ for the floor objective on positive integral DAGs. The same orders below hold when one restricts to the ranked assignments of Section~\ref{sec:real}.
+\begin{theorem}\label{th:phase}
+As $r$ tends to infinity,
+\begin{align*}
+ 2r-O(\sqrt r)&\le W(r,2)\le 2r,\\
+ \tfrac12r^2-O(r^{2-1/256})&\le W(r,3)\le \tfrac12r^2+O(r^{5/3}).
+\end{align*}
+For each fixed $T\ge4$, $W(r,T)=\Omega_T(r^2)$ and $W(r,T)=O_T(r^{T-1})$. For $T\ge5$ the lower bound improves to $r^{3-o(1)}$, and for $T\ge8$ to $r^{4-o(1)}$, by~\cite{ports}. The latter already holds for unit-gain DAGs at $T=7$.
+\end{theorem}
+
+\subsection{The support of critical hypergraphs}
+Take the sets of student vertices of the certificates in Theorem~\ref{th:univ} as hyperedges. The transversal number $\tau$ is at least $r+1$, since no $r$ refusals can hit them all. For $r\ge1$, take a subfamily minimal with $\tau\ge r$ and trim isolated vertices. Removing an edge lowers $\tau$ by at most one. Thus this subfamily has $\tau=r$ and is edge-critical for $\tau$. Padding smaller edges with distinct private dummy vertices up to size $T$ preserves $\tau$ in every subfamily. A dummy in a transversal can be replaced by an original vertex of its edge.
+
+Probe all original vertices in the support of this critical family. A clear edge gives an executable path in its original order. If every edge is hit, at least $r$ distinct refusals have been certified. The remaining world is then known. This argument uses $\tau=r$ in the reduced family and $\tau\ge r+1$ in the full family. Using the latter number for both loses information.
+
+The Erd\H{o}s--Gallai bound gives support size at most $2r$ for graphs~\cite{eg}. For triples use the published asymptotic bound of K\'ezdy and Lehel~\cite{kl}. For general fixed rank use Gy\'arf\'as, Lehel and Tuza~\cite[Theorem 2]{glt}. These are inherited extremal bounds. Two recent preprints of Bai~\cite{bai1,bai2} claim stronger bounds for triples and general uniformity. We do not rely on those claims. The contribution here is the stopping rule at $r$ certified failures and the timing lower bounds below.
+
+\subsection{An exact disjoint-component principle}
+A component has entry arcs from $s$ and no arcs to other components. Its capacity against failure is described by $\tau_i$, the minimum number of refusals hitting all of its certificates. Call a list \emph{complete in component $i$} if it probes every vertex that occurs after the head on any certificate there. Let $c_i$ be the number of such vertices and let $b_i$ be the one-batch cost of that component alone with failure budget $\tau_i-1$.
+\begin{lemma}\label{lem:compose}
+Suppose that for every incomplete list in component $i$ there exists a set of $\tau_i-1$ refusals leaving just one successful ordered certificate, with some unprobed non-head vertex on it. If $r+1=\sum_i\tau_i$, then
+\[
+       B_1=\min_j\left(b_j+\sum_{i\ne j} c_i\right).
+\]
+\end{lemma}
+\begin{proof}
+If two components are incomplete, leave one such certificate in each and hit all certificates in the others with minimum transversals. This spends $r-1$ refusals. On this fixed world the strategy must eventually accept a first move on one of the surviving certificates. Add one refusal at an unprobed non-head vertex of that certificate. The paid replies and all offers up to the first acceptance are unchanged. The accepted component has no successful continuation. Consequently at most one component is incomplete. To lower-bound the cost in the remaining component, fix minimum transversals in all the others. Their replies can be simulated, and accepting there would lose. This leaves the full local problem with $\tau_j-1$ failures. A complete list is itself sufficient for that local problem.
+
+Conversely, reserve component $j$. In every other component try the heads of all certificates with confirmed tails until one succeeds. If none succeeds, each such component contains at least $\tau_i$ refusals. At most $\tau_j-1$ refusals remain in the reserved component. Its optimal list, already paid for in the same batch, suffices.
+\end{proof}
+
+\paragraph{Odd cycles.}
+In component $i$ take an odd cycle of length $2k_i+1$, $k_i\ge1$. Orient each edge from the smaller to the larger label and let $s$ reach all students. Use gain one on entry and any positive gain on internal arcs. For a direct realization give each vertex its own supervisor and rank its predecessors' old projects in some strict order above $p$, with its own project last. The required floor is two. A certificate is precisely an oriented edge with its entry. The underlying graph contains a cycle and the directed graph is acyclic.
+
+Here $\tau_i=k_i+1$ and $c_i=2k_i$. Given an untested destination, select an edge entering it. Delete alternate vertices along the remaining path around the cycle, starting and ending with the neighbors of the selected edge. Exactly $k_i$ deletions leave only this edge, as required by Lemma~\ref{lem:compose}.
+
+For a single component write $k=k_i$. The local cost is $k-1$. For the upper bound prepare the $k-1$ disjoint edges $(3,4),(5,6),\ldots,(2k-1,2k)$ by probing their destinations. If all attempts fail, at most one refusal remains. Offer vertex 1, which has two untouched successors. If it refuses, all failures are known. For the lower bound, even with interleaving, an adversary can refuse each new probe and accept the first formal move. With a budget below $k-1$, at least two failures remain and all as-yet untested successors can refuse. This argument applies to the whole graph with $r$ in place of $k$.
+
+Thus for $r+1=\sum_i(k_i+1)$,
+\begin{equation}\label{eq:rings}
+ B_1=2\sum_i k_i-\max_i k_i-1,\qquad A=B_2=r-1 .
+\end{equation}
+For the two-batch upper bound reserve one component as above. On every other cycle use $k_i$ disjoint edges in the first batch. Mark the destination of each failed tail and the head of each clear tail as provisionally unavailable. Some edge avoids the $k_i$ marks. Prepare its destination in the second batch. If the $k_i$ initial options and this last one all fail, at least $k_i+1$ refusals have occurred there. This costs at most $k_i+1$ probes. Two seven-cycles already give $r=7$ and costs $8$ versus $6$. For the asymptotic lower bound choose a number of cycles of order $\sqrt r$ and distribute $\sum_i k_i=r+1-\#\text{cycles}$ as evenly as possible.
+
+\paragraph{Subdivided complete graphs.}
+In a component on $m\ge2$ ordered core vertices, let $s$ reach each core and replace each increasing pair $i<j$ by a directed chain through $d\ge1$ private vertices. Give entry and internal steps gain one, and entry into the second core gain two. Set $T=d+2$. A successful initial segment must complete a bridge to a second core, at which point it earns $d+3$. The assignment realization is given in Appendix~\ref{sec:bridge}. The underlying triples for $d=1$ are the familiar private-vertex construction~\cite[Remark 1]{glt}. Placing that private vertex \emph{between} the two cores matters for the game.
+
+Each failed private chain can be replaced in a transversal by one of its endpoints. Hence $\tau=m-1$, and $c=m-1+d\bn m$. Leaving precisely the two endpoints of any incomplete bridge alive isolates it at cost $m-2$. Two components of balanced sizes $m_1+m_2=r+3$ force full payment in at least one component. With $d=1$ this gives $r^2/8-O(r)$, and with $d=T-2$ it gives the stated quadratic lower bound for larger fixed targets. The sharper constant at three uses a different core graph.
+
+\paragraph{Closing the leading gap at three.}
+For completeness we give the reduction to the companion counting lemma~\cite[Theorem 4.2]{ham}. Use $m=r+3$ different binary words of length $k=\lceil\log_2 m\rceil$ as cores. Subdivide only the pairs at distance at most $2k/3$. Every three cores include a pair since their total distance is at most $2k$. The transversal number is therefore at least $m-2$. For $d=1$, two edges with untested private vertices must touch, meaning they share an endpoint or an edge joins the endpoint sets. Otherwise remove all but their four cores and use the last refusal on the chosen branch, as in Lemma~\ref{lem:compose}. The untested edges therefore form a strong clique. The companion lemma bounds twice its size by $(81/80)^3(3.987)^k$, and each core has at most $1.9^k$ non-neighbors. This gives the new lower bound, completing Theorem~\ref{th:phase}. The companion note also gives a two-batch cost at most $3r$ on every target-three instance.
+
+In these examples a target can be smaller than the offline guarantee. If equality $F_r=T$ is desired for the asymptotic lower bounds, add one disjoint unit-gain row of length $T$ and increase the failure budget by one. Covering the old components makes the row the only way to succeed. Conversely, fixing a refusal on the row restores the original lower bound. The shift does not affect the leading orders.
+
+
+\section{Counterfactual replay and validation}\label{sec:data}
+We use the six Glasgow cohorts from 2009/10 to 2014/15 in PrefLib 00038 with active supervisor limits~\cite{pref,kims}. We use the strict incomplete lists and the associated project maps and quotas. Each positive quota below its group's project count is increased separately by one. The data record preferences, not our constructed baselines, refusals, responses to screening, or outcomes of a quota increase. Our statistical unit is a baseline--quota combination. The same cohort contributes many such combinations.
+
+\paragraph{Two reference rules.}
+First minimize the worst assigned rank among complete allocations and, subject to this, minimize total rank. Enumerate all ties. A second rule minimizes total rank with no first-stage rank cap. For both rules solve the floor problem at $T=F_r$ for every $r\ge2$ up to the first zero floor. The first rule yields 34 baselines and 622 quota combinations. The second yields 56 and 880. Positive floors occur in respectively $34,23,8,3,2$ and $49,21,12,4,2$ combinations for $r=2,\ldots,6$. In all these positive cases the three costs $A,B_1,B_2$ coincide under each objective. We found no timing advantage under either reference rule.
+
+\paragraph{Exploratory sensitivity analysis.}
+For each cohort generate 512 reproducible student orders using the portable hash ordering in the code. For each order minimize the lexicographic vector of ranks in that order subject to a complete feasible allocation. The implementation uses exact positional weights of radix one above the longest list and dummy rows for supervisor quotas. It retains every draw and identifies repeated baselines. Of 3,072 draws, 3,007 baselines are distinct within their cohorts. There are 56,832 quota combinations, 56,143 distinct. At $r=2$ we obtain 4,761 positive floors, 4,737 distinct. Table~\ref{tab:replay} uses all positive combinations. None of the strict single-batch gaps are duplicate baseline--quota pairs.
+
+\begin{table}[htbp]\centering
+\caption{Sensitivity to screening time in the 4,761 positive two-failure cases. Entries count cases. The last four columns compare with interleaving for the same objective.}
+\label{tab:replay}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Objective & $A>0$ & $B_1>A$ & $B_2>A$ & $B_3>A$ & $B_\infty>A$\\
+\midrule
+Floor only & 992 & 42 & 16 & 13 & 13\\
+Floor and nominal & 1,748 & 121 & 69 & 66 & 65\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The last cohort accounts for 40 of the 42 floor gaps and 112 of the 121 joint gaps. The aggregate differences $B_1-A$ are 44 and 129 probes respectively. These are differences in worst-case guarantees across dependent counterfactuals. They are unsuitable as estimates of observed communication savings or prevalence in another institution. The priority analysis was exploratory after the reference rules yielded ties.
+
+\paragraph{Why a fourth batch can help even with two failures.}
+Take 2014/15, draw 42, supervisor 28, using the zero-based draw and supervisor labels in the files. Student labels are one-based row numbers. Here $F_2=11$, $L=15$ and the joint costs are
+\[
+       (A^+,B_1^+,B_2^+,B_3^+,B_4^+)=(4,6,5,5,4).
+\]
+On the positive transcript ask $25,8,46,49$ in that order, one per batch. On the first refusal replace the entire unasked suffix by a single batch as in Table~\ref{tab:four}. A second refusal identifies the world.
+
+\begin{table}[htbp]\centering
+\caption{A four-batch preliminary protocol. The suffix is conditional on the first refusal.}
+\label{tab:four}
+\begin{tabular}{@{}llcr@{}}
+\toprule
+First refusal & Replacement list & Paid so far & Total probes\\
+\midrule
+25 & $2,49,46$ & 1 & 4\\
+8 & $20,12$ & 2 & 4\\
+46 & $20$ & 3 & 4\\
+49 & empty & 4 & 4\\
+None & empty & 4 & 4\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The small certificate in Theorem~\ref{th:peel} lets the round separation be checked explicitly. The only minimal root sets of size at most four are $\{8,2,49,46\}$ and $\{8,25,49,46\}$. In the former all four vertices are bad, so no first refusal can occur in a final nonempty batch within budget four. In the latter the final batch can contain only 49. On $S=\{8,25,46\}$ the values of $h_x(S)$ in that order are $5,5,4$. On $\{8,25\}$ they are $4,5$. The remaining vertex 25 requires four including its own probe. This forces at least four rounds for budget four. The entire minimum positive families are supplied as data. Direct world enumeration independently gives the five displayed costs.
+
+For the floor alone in the same cohort and group, draw 200 gives $F_2=11$, $L=22$ and $(A,B_1,B_2,B_3)=(3,4,4,3)$. Ask $29,27,40$ in sequence. Replace the remainder by $\{23,40\}$ if 29 refuses, by $\{23\}$ if 27 is the first refusal, and by the empty set otherwise. Both protocols have been replayed on all $1+51+\bn{51}=1,327$ refusal sets, with offers chosen only from observed answers.
+
+\paragraph{Independent checks.}
+The fixed-world solver branches on possible transcripts and the second solver operates on minimal positive sets. They agree on 11,766 graph--target--objective comparisons, including all forward unit-weight graphs on three to five vertices with every vertex initially accessible. Each comparison includes $A,B_1,B_2,B_3,B_\infty$. The ordered-bridge list test of Appendix~\ref{sec:bridge} was compared with 140,288 list--objective pairs on small graphs. Four policies on ten ordered-bridge instances were replayed in 410,120 fixed worlds. Additional replays cover the comb, odd cycles and disjoint components. Large separated-arm cases use stress tests, explicitly distinguished from enumeration.
+
+The accompanying Lean files formalize an abstract strategy game, the universal minimax theorem under a bounded-certificate hypothesis, an $r$-batch upper bound, the floor-only ratio upper bound, and the preliminary lower bound given a structural certificate for the comb. They also verify extremal and round-count arithmetic. The ranked realizations, the concrete structural certificate, the logarithmic packing refinement, the two-batch adversary in Appendix~\ref{sec:bridge}, and the empirical computations are separate mathematical or computational arguments. No claim of end-to-end formal verification is made.
+
+\section{Limitations and open questions}
+The unit of uncertainty is a student with one fixed response to every improvement. Project-specific refusals, changed preferences after a probe, revocable offers, simultaneous quota increases and probabilistic objectives all change the game. Rankings provide an ordinal scoring rule, with no inference of comparable utility across students. The examples demonstrate how to certify a particular protocol, contingent on its inputs and the willingness assumption.
+
+At two failures both the ratio and the absolute joint maximum are exact. The floor-only maximum has leading coefficient $5/2$ but an undetermined finite correction. For $T=3$ the one-batch leading constant is $1/2$ by~\cite{ham}. For two batches we have only $2r$ to $3r$ as universal extremal bounds. The exponents at $T\ge4$ remain open here even with~\cite{ports}. The companion manuscript~\cite{comp} proves that for any $r\ge2$ and unrestricted preliminary optimum $b\ge1$, exactly $b$ batches can be necessary to attain $b$. For $r=2$ its worst one-batch cost at fixed $b$ is $b(b+1)/2$. There is no contradiction with the linear bound in $T$. The target of the extremal family grows with $b$. A sharp bound fixing $T$ and $b$ simultaneously remains open here.
+
+\appendix
+
+
+\section{A family with exact costs for one, two and three batches}\label{sec:bridge}
+Let $m=r+2$ with $r\ge1$. In a single ordered component each increasing pair $i<j$ has private bridge $x_1^{ij},\ldots,x_d^{ij}$. The only successors along the bridge are its next vertices and then $j$. Set $T=d+3$ for this appendix. The same floor-only costs apply at $T=d+2$ since exactly the same prefixes first attain either threshold.
+
+For an explicit realization give each core $i$ an old project $P_i$ in its own unit group. Each private student prefers the immediately preceding student's old project to their own and lists no others. For $j>1$ place the $j-1$ last private students entering $j$ together under a supervisor of quota $j-1$ with an idle project $X_j$. All other private students have singleton groups. Core $j>1$ ranks $X_j$ above $p$ above $P_j$. Core 1 ranks $p$ above $P_1$. Include the immobile holder in the enlarged group as in Section~\ref{sec:real}. Induct on core order, forcing each core and then the private chains leaving it. Hence the old complete assignment is unique. One bridge earns $d+2$ after its source. Thus $L=1+(m-1)(d+2)$ and $F_r=d+3$. For the latter equality, deleting $r$ cores leaves only two and $\tau=m-1$ ensures survival.
+
+\begin{theorem}\label{th:bridge}
+For $d\ge2$ the exact floor-only costs are
+\begin{align}
+ A=B_3&=rd, & B_2&=rd+\mathbf 1_{\{r\ge4\}},\label{eq:three}\\
+ B_1&=r+\min_{1\le q\le\floor{m/2}}\left\{(d-1)\bn{m-q}+d\bn q\right\}.\label{eq:one}
+\end{align}
+Formula~\eqref{eq:one} holds also for $d=1$. For fixed $d\ge2$ its leading term is $d(d-1)r^2/(2(2d-1))$. In the joint version $A^+=rd$ and $B_1^+$ is given by adding $\mathbf1_{\{q>1\}}$ \emph{inside} the minimum in~\eqref{eq:one}. Equation~\eqref{eq:three} makes no assertion about $B_2^+$ or $B_3^+$.
+\end{theorem}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.90\linewidth]{costs.pdf}
+\caption{Exact costs on the ordered component for $d=2$. For $r\ge4$ the two-batch curve is exactly one above the three-batch curve. At $r=4$ the three costs are $12,9,8$.}
+\end{figure}
+
+\subsection{Interleaving and its charging argument}\label{sec:charge}
+Offer the cores in increasing order until the first acceptance $i$. With $k$ refusals still possible there are $k+1$ later candidates. For each of the first $k$ bridges out of $i$, test its destination and its private vertices except $x_1$. A fully positive tail permits an offer to $x_1$. Every failed option reveals a distinct refusal. If necessary the last option is then safe. With no failures choose $j=2$ after $i=1$ and continue in order, attaining $L$. The cost is at most $rd$.
+
+Conversely answer yes on all cores and refuse the last distinct private vertex examined on each bridge, until $r$ failures have been produced. Remember all answers. With a refusal still possible a winning policy cannot accept $x_1$ unless all remaining vertices through the next core are confirmed positive. If an unresolved one refused, the unique continuation would fail. This safety condition is about all worlds consistent with the history, even though the transcript we are constructing answers yes on cores. No bridge can be completed before $r$ failures. Each failed bridge costs $d$ paid tests if all its private vertices were probed. If the last private examination is a free offer, it must be to $x_1$ because no bridge has yet been entered. The other $d-1$ private probes and the positive destination probe pay the same charge. These destination charges are distinct since all such offers follow commitment to the same core. This proves the lower bound. A batch can be exposed in any fixed internal order for this adversary, since the list is already fixed.
+
+\subsection{An exact criterion for a single list}
+For a list $Q$ say that $ij$ is \emph{prepared} if $j,x_2^{ij},\ldots,x_d^{ij}$ all belong to $Q$, and \emph{full} if also $x_1^{ij}\in Q$. The terms describe membership in $Q$, regardless of replies.
+\begin{lemma}\label{lem:triple}
+A list works for the floor if and only if every triple $i<j<k$ satisfies
+\[
+    ij\text{ prepared}\quad\text{or}\quad ik\text{ prepared}
+          \quad\text{or}\quad jk\text{ full}. \tag{C}
+\]
+\end{lemma}
+\begin{proof}
+Let all cores outside a given triple refuse and every private vertex accept. This leaves one spare refusal. Starting at $k$ cannot work. Starting at $j$ requires the sole surviving bridge to be full, because after accepting $j$ even its first private vertex can cause failure. Starting at $i$ requires at least one prepared bridge. On the all-positive private transcript, the first private offer accepted on a viable bridge must have its entire remaining tail confirmed. Otherwise an unprobed member could refuse. Entering a bridge with an already failed destination cannot help.
+
+Conversely remove known failed cores and disregard bridges with a known failed private vertex. Let $h$ be the number of remaining cores, $l$ the number of damaged bridges between them, and $k$ the remaining refusal allowance. Then $k\le h-2-l$. If an intact full bridge exists, try its source and restart upon rejection. Otherwise let $v$ be the earliest remaining core and let $q$ count its unprepared outgoing pairs among the remaining cores, including damaged pairs. All $\bn q$ pairs between their destinations are full by (C), so they are damaged. Consequently $v$ has at least
+\[
+  h-1-q-l+\bn q\ \ge\ h-2-l\ \ge\ k
+\]
+intact prepared outgoing pairs. Offer $v$ and restart if it refuses. If it accepts, try the first private vertices of these prepared bridges. At most $k$ can fail. After $k$ rejections any still intact outgoing bridge is safe, and there were initially at least $h-1-l\ge k+1$ intact ones. This also treats $k=0$.
+\end{proof}
+
+\paragraph{Counting labels.}
+At least $m-2=r$ cores must be tested, since three untested cores violate (C). Put an undirected edge at each unprepared pair and orient it by the increasing order. Write $e$ for the edge count and $D$ for the maximum forward degree. Condition (C) gives a triangle-free graph and at least $\bn D$ full pairs. If $D\le\floor{m/2}$, delete the first $m-2D$ vertices in order, losing at most $D$ edges each. The remaining triangle-free graph on $2D$ vertices has at most $D^2$ edges by Mantel's bound. For completeness, the neighbors of a vertex of maximum degree $\Delta$ form an independent set, so summing the degrees outside this set bounds the edge count by $\Delta(n-\Delta)\le n^2/4$. Thus $e\le D(m-D)$. If $D>\floor{m/2}$ use $e\le\floor{m^2/4}$ directly.
+
+Taking $q=\min(D,\floor{m/2})$, the paid private vertices number at least
+\[
+  (d-1)\bigl(\bn m-e\bigr)+\bn D
+       \ \ge\ (d-1)\bn{m-q}+d\bn q.
+\]
+The option $q=0$ never improves on $q=1$. Conversely split the order into the first $m-q$ and the last $q$ vertices. Prepare every pair within the first group and fully test every pair within the second. Test all cores except the first of each group. Any triple either starts with two vertices in the first group, or ends with two in the second. This proves~\eqref{eq:one}. Minimizing the leading quadratic over $q/m$ gives the stated coefficient.
+
+\paragraph{The nominal constraint.}
+On the all-positive transcript one must take $1$ and the bridge $12$ first. For $d\ge2$, this requires $12$ prepared and either a full bridge from $1$ or at least $r$ prepared bridges from $1$. Indeed an unknown tail can stop the forced first bridge after commitment. If no bridge from $1$ is full, the adversary can refuse the first private vertex of each prepared option until none remains. With one spare refusal every unprepared option is then unsafe. These conditions also suffice. If a paid reply is negative revert to (C). Otherwise try $12$ first and use a full alternative or the prepared alternatives if needed. After a successful $12$ continue in order until a refusal or the end.
+
+The two-group construction meets this extra condition with one more probe on $12$ for $q>1$, and already meets it when $q=1$. For the reverse direction suppose a floor-optimal list suffices and $q=1$ is not a minimizer. Equality in the count above forces $D=q\ge2$, $e=q(m-q)$ and exactly $\bn q$ full pairs. These full pairs lie between the forward neighbors of a maximum forward-degree vertex, so none starts at 1. The first vertex has forward degree $q$ by the deletion bound when $m>2q$. When $m=2q$, deleting it leaves at most $\floor{(m-1)^2/4}$ edges, giving the same conclusion. Thus only $m-1-q<r$ outgoing pairs from 1 are prepared. This proves the nominal formula by integrality.
+
+\subsection{Two and three preliminary batches}
+A simple two-batch protocol first tests every core except $m$. Let $i$ be the earliest positive one. For each other positive tested core $j$, test the $d-1$ private tail vertices on $ij$. This costs at most $r+1+r(d-1)=rd+1$. Each failed option consumes a distinct refusal. If they all fail, the known negative cores plus the failed options exhaust the budget and $im$ is clear.
+
+For a sharper protocol first probe $m$. If it is positive, ask every private vertex on the $r-1$ bridges $im$ with $1\le i<r$ and the $d-1$ private tail vertices on $rm$. Together with $m$ this costs $rd$. Try these sources in order, skipping damaged bridges. If the $r$th source accepts but its first private vertex refuses, all failures are known and $r$ can still move to $r+1$. If all $r$ candidates fail before any source accepts, use $(r+1)m$. If $m$ was negative use the simple two-batch protocol with parameter $r-1$ for a total of at most $1+(r-1)d+1\le rd$. For $r=2,3$ one can instead use the single list of~\eqref{eq:one} in that negative branch, costing at most $rd-1$ after the first test. For $r=1$ use~\eqref{eq:one} directly.
+
+\subsection{Why four or more failures require an extra probe in two batches}\label{sec:hard}
+Suppose there were a two-batch preliminary protocol with cost at most $rd$. Remove duplicate tests. Use the adversary of Section~\ref{sec:charge}. Each of its $r$ failures requires $d$ disjoint paid charges, so every paid item on this transcript must be charged. No paid examination is available after the first offer.
+
+\paragraph{Claim 1.} On this transcript at most one core has been probed. Suppose that $a\ge2$ core probes are charged. Each is the destination of a distinct rejected free $x_1$ offer from the first accepted core $i$. Thus there were $r-a$ failed bridges from paid tests alone, no probe of $i$, and all nonfailed private tests outside the failed bridges are on those $a$ outgoing tails of $i$. Change $i$ to a refusal instead of an acceptance. The preliminary answers are unchanged and at least one refusal is still available. No other source has a usable prepared tail. Every undamaged outgoing bridge at such a source has an untested private tail vertex since $d\ge2$. In the world with just the recorded failures and $i$ negative, the next accepted source must eventually enter an undamaged bridge. Its untested tail member can be made a refusal without changing the prefix through that entry. This is impossible.
+
+\paragraph{Claim 2.} The first batch cannot contain a core. By Claim 1 there could only be one, say $j$. Give it a negative reply and give every first-batch private test a positive reply. The combined list of the two batches is now fixed. For every triple of the remaining $m-1$ cores, reject all other cores, including $j$, leaving one spare refusal. These worlds agree with the first-batch answers. In the proof of (C) the spare refusal is placed only at an untested vertex, so it also preserves those answers. Consequently the combined list on the remaining component must satisfy (C). Its total cost including $j$ is at least $1+f_d(r-1)$, where $f_d(u)$ denotes~\eqref{eq:one} at parameter $u$. For $d\ge2$, $f_d(3)=4d$ and $f_d(u+1)\ge f_d(u)+d$ for $u\ge3$. For the latter remove a vertex from the larger part of an optimal split, reordering the two sizes if necessary. This saves at least $1+(d-1)$ and placing the smaller coefficient on the larger part cannot increase the cost. Thus $1+f_d(r-1)>rd$ for $r\ge4$.
+
+\paragraph{Claim 3.} The first batch cannot contain all $d$ private vertices of any bridge. Suppose it does, on a bridge into $j$. Fix $j$ secretly negative, give positive answers on every private vertex of an incident bridge and run the last-private adversary on all nonincident bridges up to $r-1$ refusals. All other cores answer yes. A successful path must use a nonincident bridge. Before $r-1$ nonincident failures it cannot enter such a bridge, by the same safety and last-private rules. In particular, offering $j$ cannot supply a successful bridge involving $j$.
+
+The $r-1$ nonincident failures require $d(r-1)$ paid charges even if $j$ is discovered. The initial $d$ incident probes use every remaining unit. Hence $j$ is unprobed and no other incident private vertex is tested. It cannot be offered as a starting core before the first commitment. If $j$ accepted instead, an untested private tail on its first chosen exit could fail, since even after $r-1$ observed failures one more is possible. A sink $j$ would fail immediately. Nor can a bridge into $j$ be used successfully in the fixed negative world. Thus $j$ remains hidden. After the $r-1$ nonincident refusals, every paid private test on a nonincident bridge belongs to a bridge already failed, including tails charged to free first-vertex refusals. There is still one possible unobserved failure. No undamaged nonincident bridge can be safely entered, since $d\ge2$. The only prepared private chain into $j$ has an unconfirmed, actually negative destination. This contradicts success.
+
+By Claims 2 and 3 the first batch consists of partial private tests only. The ordinary last-private adversary answers yes to all of them. The second list is fixed on this branch and by Claim 1 contains at most one core. In fact it must contain at least $r$. Otherwise make every tested core negative and all private tests positive. At least one spare refusal is left, every viable destination is untested, and it can refuse after the bridge is entered. This contradiction completes the proof of Theorem~\ref{th:bridge}.
+
+
+\section{A sharp round hierarchy under a separated-arm assumption}\label{sec:round}
+Consider a class of floor instances with the following witnessed interleaved protocol. Offer distinct initial choices $h_1,\ldots,h_{r+1}$ in order until one accepts. If the first acceptance is $h_i$, $i\le r$, the protocol may probe a designated vertex $z_i$ immediately and subsequently use only offers. An arm that needs no probe can omit it. The last arm needs none. Continuations and designated probes involve no initial choice, and every earlier rejection is the only prior information needed at the first acceptance. The separated examples below have disjoint arms. The upper bound only needs separation of the continuation from the initial choices. The assumed placement of the probe is essential. The comb of Section~\ref{sec:comb} is outside this restricted class.
+
+For $p\ge1$, $b\ge0$, define
+\[
+ P_p(b)=\max\left\{z\prod_{j=1}^{p-1}(a_j+1):
+       z,a_j\in\mathbb Z_{\ge0},\quad z+\sum_j a_j\le b\right\}.
+\]
+\begin{theorem}
+On this class the maximum of $B_p$ is $\min\{b:P_p(b)\ge r\}$ for $r\ge1$. The same examples attain equality for every $p$ and have $A=1$. In particular the maxima of $B_1,B_2,B_\infty$ are respectively
+\[
+     r,\qquad \ceil{2\sqrt r}-1,\qquad 1+\ceil{\log_2 r}.
+\]
+\end{theorem}
+\begin{proof}
+Choose positive factors with product at least $r$. Search the index interval $[1,r]$, reducing its length in round $j$ to at most the ceiling of the old length divided by $a_j+1$. Split it into consecutive nearly equal blocks. Probe the heads at the right boundaries of all but the last block. Keep the block ending at the first positive boundary or the final block when none is positive. Split into fewer blocks if needed.
+
+The actual sequence of answers need not be monotone. The invariant for the retained interval $[l,u]$ is only that $l=1$ or $h_{l-1}$ was negative, and $u=r$ or $h_u$ was positive. In the final batch probe the designated vertices for the at most $z$ retained indices. Now make the original offers. If the first acceptance $i$ lies inside the interval the required answer is available. If $i>u$, necessarily $i=r+1$. If $i<l$, then $i<l-1$ since $h_{l-1}$ is negative. This later refusal is outside the current arm, so at most $r-i$ failures can remain in the arm, one below the local allowance $r-i+1$. Simulate a negative answer at $z_i$ by suppressing it in subsequent offers. Even if $z_i$ was actually positive, the simulated arm has at most $r-i+1$ failures and every actual acceptance is valid. This proves the upper bound.
+
+For the lower bound choose $H=r$ and $T=H+3$. Arm $i$ starts with $h_i$ and contains $H$ layers of width $k_i+1$, where $k_i=r+1-i$. These lead to $M_{k_i}$ from Section~\ref{sec:comb} when $k_i>0$ and to a single two-vertex chain otherwise. All arcs have gain one. The one designated probe can be taken before the layers, since it tests a terminal and the layers are traversable by free offers. This proves $A\le1$ and $F_r=L=T$. Use fresh supervisor groups as in Section~\ref{sec:real}.
+
+Consider the $r$ threshold worlds indexed by $j=1,\ldots,r$, with precisely $h_1,\ldots,h_{j-1}$ negative. Suppose a preliminary protocol has budget $b<r$. On the transcript for $j$ it must commit to $h_j$. If it first commits to $h_i$ with $i>j$, one of the $H$ layers of that arm was untouched. Its width $k_i+1$ is at most $k_j$. Failing that entire layer preserves all replies through commitment yet blocks success. In arm $j$ a probe at some non-head vertex is necessary. Otherwise fail all $k_j$ terminals of the copy chosen by the first middle acceptance. This also shows that zero probes are insufficient.
+
+A head probe is a threshold comparison. A non-head probe in this family of worlds always returns yes and can mark at most one required index. If a batch makes $a$ comparisons and $s$ marks, its comparison answers partition the possible thresholds into at most $a+1$ cells. Remove the at most $s$ indices marked already. On each cell the remaining rounds can cover at most $P_{p-1}(b-a-s)$ additional indices by induction. At $p=1$ at most $b$ marks are possible. For $p>1$ the total is at most
+\[
+ s+(a+1)P_{p-1}(b-a-s)\le (a+1)P_{p-1}(b-a)\le P_p(b).
+\]
+For the first inequality move the $s$ marks to the last factor of an optimal residual product, increasing it by at least $s$. This proof allows mixed batches. When $b\ge r$ the lower implication $P_p(b)\ge r$ is immediate.
+
+At fixed $p$ put the $p$ factors as close as possible, with sum $b+p-1$. Transferring one from a larger to a smaller factor improves the product when they differ by at least two. This gives the first two formulas. Since $a+1\le2^a$ and $z\le2^{z-1}$ for $z\ge1$, the unrestricted maximum product for $b\ge1$ is $2^{b-1}$, attained by binary comparisons and one final mark.
+\end{proof}
+Equal-block comparison search and the associated product calculation are classical~\cite{snir,bran}. The issue here is enforcing a mark despite the availability of binding offers and handling nonmonotone replies in the upper bound.
+
+\section{Arbitrary ordered menus and the role of path structure}
+In a more general game the feasible outcomes are words of length at most $T$ with distinct letters. A formal offer must extend the accepted prefix to another prefix of some word. The world and probe rules are unchanged. The one-batch extremum in this class is $\Theta_T(r^{T-1})$ for fixed $T\ge2$. The critical-family upper bound of Section~\ref{sec:limits} applies verbatim.
+
+For a lower example use the underlying set system of Gy\'arf\'as, Lehel and Tuza~\cite[Remark 1]{glt}. Fix $m=r+T-1$ core letters. For every $(T-1)$-set $S$ of cores take one word consisting of $S$ in increasing order followed by a private terminal $y_S$. Write $\mathcal T(m,T,T-1)$ for the minimum size of a collection of $(T-1)$-sets such that each $T$-set contains one. For this ordered menu
+\[
+      \mathcal T(m,T,T-1)\ \le B_1\le\ \mathcal T(m,T,T-1)+m .
+\]
+Indeed with $h\ge T-1$ surviving cores there are at most $h-(T-1)$ remaining failures and more than this many candidate words. Fix all but any $T$ cores negative, using $r-1$ failures. If no terminal indexed by a subset of these cores has been tested, fail the terminal of the word the strategy would complete. The entire committed core prefix determines a unique terminal, so the strategy loses. Thus the tested terminals must form the indicated covering family.
+
+Conversely test all cores and the terminals of a minimum covering family. Among $h\ge T$ surviving cores its induced family still meets every $T$-set by containment. It has transversal number at least $h-T+1$, since deleting fewer cores would leave a $T$-set. It has at least that many edges. Either a tested word is clear or all remaining failures have been exposed. When $h=T-1$ the failure budget is already exhausted. Counting $T$-sets per covered $(T-1)$-set gives $\mathcal T(m,T,T-1)\ge\binom m{T-1}/T$. This proves the order claim without evaluating a Tur\'an number.
+
+This ordered-menu example retains a full prefix to determine the terminal. In a DAG, histories merging at one vertex have the same available successors. The higher-rank menu lower bound cannot simply be transferred to the project graph.
+
+
+\begin{thebibliography}{99}
+\small\raggedright\setlength{\itemsep}{2pt}
+\bibitem{adji} D. Adjiashvili, G. Oriolo and M. Senatore.
+\href{https://link.springer.com/chapter/10.1007/978-3-642-40450-4_1}{The online replacement path problem}.
+ESA, 2013.
+\bibitem{bai1} X. Bai.
+\href{https://doi.org/10.5281/zenodo.25513378}{A proof of the Szemer\'edi--Petruska conjecture}.
+Zenodo preprint, 22 December 2026.
+\bibitem{bai2} X. Bai.
+\href{https://doi.org/10.5281/zenodo.25522003}{The order of $\tau$-critical $r$-uniform hypergraphs}.
+Zenodo preprint, 22 December 2026.
+\bibitem{blom} D. Blom, C. Hojny and B. Smeulders.
+\href{https://arxiv.org/abs/2105.08565}{Cutting plane approaches for the robust kidney exchange problem}.
+arXiv:2105.08565, 2021. See also the
+\href{https://research.tue.nl/files/313142928/1-s2.0-S0305054823003349-main.pdf}{journal version}.
+\bibitem{bnaya} Z. Bnaya, A. Felner and S. E. Shimony.
+\href{https://ijcai.org/proceedings/2009/0080.pdf}{Canadian traveler problem with remote sensing}. IJCAI, 2009.
+\bibitem{bran} S. Br\^anzei, D. Paparas and N. Recker.
+\href{https://arxiv.org/abs/2012.00738}{Searching, sorting, and cake cutting in rounds}.
+arXiv:2012.00738, Section 2.1.
+\bibitem{bdw} H. Buhrman and R. de Wolf.
+\href{https://homepages.cwi.nl/~rdewolf/publ/other/tcs.pdf}{Complexity measures and decision tree complexity: A survey}.
+\emph{Theoretical Computer Science} 288 (2002), 21--43. Numbering follows the linked author manuscript.
+\bibitem{comp} \emph{Exact batch costs under bounded refusals before irreversible offers}. Companion manuscript in this research package, 2026. See Theorem 1.1 and Corollary 4.1.
+\bibitem{erl} T. Erlebach, M. Hoffmann and M. Santos de Lima.
+\href{https://link.springer.com/article/10.1007/s00453-022-01035-6}{Round-competitive algorithms for uncertainty problems with parallel queries}.
+\emph{Algorithmica} 85 (2023), 406--443.
+\bibitem{fu} L. Fu, X. Fu, Z. Xu, Q. Peng, X. Wang and S. Lu.
+\href{https://www.cs.sjtu.edu.cn/~fu-ly/paper/TON_uncertain_graph.pdf}{Determining source-destination connectivity in uncertain networks: Modeling and solutions}.
+\emph{IEEE/ACM Transactions on Networking}, 2017.
+\bibitem{eg} A. Gy\'arf\'as and J. Lehel.
+\href{https://arxiv.org/abs/1908.05225}{Order plus size of $\tau$-critical graphs}.
+arXiv:1908.05225, 2019. See the introduction for the Erd\H{o}s--Gallai vertex bound.
+\bibitem{glt} A. Gy\'arf\'as, J. Lehel and Zs. Tuza.
+\href{https://users.renyi.hu/~gyarfas/Cikkek/15_GyarfasLehelTuza_UpperBoundOnTheOrderofTauCriticalHypergraphs.pdf}{Upper bound on the order of $\tau$-critical hypergraphs}.
+\emph{Journal of Combinatorial Theory, Series B} 33 (1982), 161--165.
+\bibitem{ports} \emph{Superquadratic screening before the first offer}. Companion manuscript, 2026.
+\bibitem{ham} \emph{A sharp screening cost for a guaranteed gain of three}. Companion manuscript in this research package, 2026.
+\bibitem{hell} L. Hellerstein, D. Kletenik, N. Liu and R. T. Witter.
+\href{https://arxiv.org/abs/2208.03810}{Adaptivity gaps for the stochastic Boolean function evaluation problem}.
+arXiv:2208.03810, 2022.
+\bibitem{homm} F. Hommelsheim et al.
+\href{https://link.springer.com/article/10.1007/s10107-026-02385-7}{Recoverable robust optimization with commitment}.
+\emph{Mathematical Programming}, published online 2026.
+\bibitem{kl} A. E. K\'ezdy and J. Lehel.
+\href{https://arxiv.org/abs/2208.11573}{An asymptotic resolution of a conjecture of Szemer\'edi and Petruska}.
+\emph{Discrete Mathematics} 346 (2023), 113469. See also their
+\href{https://arxiv.org/abs/2204.02859}{equivalence argument}.
+\bibitem{kims} A. Kwanashie, R. W. Irving, D. F. Manlove and C. T. S. Sng.
+\href{https://eprints.gla.ac.uk/105144/}{Profile-based optimal matchings in the student/project allocation problem}.
+IWOCA 2014, Springer, 2015.
+\bibitem{joint} \emph{One batch before irreversible offers with two possible refusals}. Companion note in this research package, 2026. Theorem 1.1 and Proposition 4.1.
+\bibitem{mc} D. McElfresh, M. Curry, T. Sandholm and J. Dickerson.
+\href{https://proceedings.neurips.cc/paper/2020/hash/1bda4c789c38754f639a376716c5859f-Abstract.html}{Improving policy-constrained kidney exchange via pre-screening}.
+NeurIPS, 2020. See the \href{https://proceedings.neurips.cc/paper/2020/file/1bda4c789c38754f639a376716c5859f-Paper.pdf}{model and objectives on pp.~3--4}.
+\bibitem{mol} M. Molinaro and R. Ravi.
+\href{https://arxiv.org/abs/1110.0990}{The query-commit problem}. arXiv:1110.0990, 2011.
+\bibitem{pref} PrefLib. \href{https://preflib.github.io/PrefLib-Jekyll/dataset/00038}{Project bidding data}, series 00038, donated by David Manlove. Strict lists and capacity files 3--8.
+\bibitem{snir} M. Snir.
+\href{https://snir.cs.illinois.edu/listed/J13.pdf}{On parallel searching}. \emph{SIAM Journal on Computing} 14 (1985), no.~3, Section 2.
+\bibitem{vay} P. Vayanos, A. Georghiou and H. Yu.
+\href{https://arxiv.org/abs/2004.08490}{Robust optimization with decision-dependent information discovery}.
+arXiv:2004.08490, 2020.
+\bibitem{yoo} J.-h. Yoo.
+\href{https://doi.org/10.5281/zenodo.24983454}{The adaptivity gap for covering with a bounded number of failed probes}. Zenodo preprint, version 2, 2026.
+\end{thebibliography}
+\end{document}

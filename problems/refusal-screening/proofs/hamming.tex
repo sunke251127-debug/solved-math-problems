@@ -1,0 +1,388 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx,xcolor,enumitem,microtype,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{17354B}
+\definecolor{sea}{HTML}{096A62}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea,
+pdftitle={A sharp screening cost for a guaranteed gain of three},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{ink}\small A gain of three}
+\fancyhead[R]{\color{ink}\small Research manuscript}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\N}{\mathbb N}
+\newcommand{\bn}[1]{\binom{#1}{2}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\floor}[1]{\lfloor#1\rfloor}
+\newcommand{\ceil}[1]{\lceil#1\rceil}
+\newcommand{\sep}{\smallskip\noindent}
+\setlist{leftmargin=1.5em,itemsep=2pt,topsep=4pt}
+\setlength{\emergencystretch}{1.45em}
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\om}{\omega'_2}
+\newcommand{\hh}{\mathrm{dist}}
+\newcommand{\crl}{\mathcal C}
+\begin{document}
+\begin{center}
+{\color{ink}\LARGE\bfseries A sharp screening cost\\[4pt]for a guaranteed gain of three\par}
+\vspace{10pt}
+{\small Research manuscript \quad $\cdot$ \quad 31 December 2026\par}
+\end{center}
+\begin{abstract}
+At most $r$ vertices refuse. A paid inquiry discloses a vertex's status, whereas a free offer binds on acceptance. For a guaranteed path gain of three in a positive integral acyclic graph, we prove that the largest minimum size of a fixed inquiry list is $r^2/2+O(r^{2-1/256})$. The upper bound follows from the order of transversal-critical triple systems. For the lower bound we construct ordered paths from a dense graph of independence number two. The edges whose intermediate vertices have not all been checked must form a strong clique. A direct product estimate on a binary cube makes every such clique subquadratic. The instances are realizable by a one-place quota increase with at most three strictly ranked projects per student. On the same instances two batches cost $(1+o(1))r$, and on every instance with target three they cost at most $3r$. We also give sharp five- and seven-core tests for one fixed list on ordered bridges. A computer-assisted example with 13 refusals has exact costs 53 and 15 for one and two batches.
+\end{abstract}
+
+\section{Question and results}
+Let a finite directed acyclic graph have a source $s$, positive integer arc gains and an unknown fixed set of at most $r$ refusing vertices other than $s$. A paid inquiry about any vertex reveals its status without changing the current vertex. Offering to a successor is free. Refusal permits another offer from the same vertex. Acceptance moves to the successor, earning the arc gain and precluding any return. All actions on the same person use the same status. We study deterministic strategies guaranteed to attain gain at least $T$. Assume feasibility with full information in every world, written $F_r\ge T$.
+
+Let $A$ be the optimal worst-case number of inquiries when offers and inquiries may alternate. Let $B_p$ be the corresponding cost with at most $p$ batches of inquiries, all preceding the first offer. Within a batch the list is fixed and all its entries are paid. The second list can depend on all answers to the first. Put
+\[
+             W_p(r,T)=\sup\{B_p(G):F_r(G)\ge T\}.
+\]
+The objective here is only the floor, with no requirement to maximize gain in the absence of refusals. The earlier manuscript~\cite{report} gives two disjoint complete components with a lower bound $r^2/8-O(r)$ at $T=3$. We replace those components by one ordered core graph.
+
+\begin{theorem}\label{th:main}
+For $r\ge1$,
+\[
+ \tfrac12 r^2-O(r^{2-1/256})\ \le W_1(r,3)
+ \ \le\ \tbinom{r+2}{2}+O(r^{5/3}),\qquad
+ 2r\le W_2(r,3)\le3r.
+\]
+All four bounds hold also if restricted to strict student--project assignments as specified in Section~\ref{sec:rank}. They remain valid if the offline guaranteed gain is required to be exactly three.
+\end{theorem}
+
+\begin{theorem}\label{th:family}
+For every fixed integer $d\ge1$ there are strict instances, one for each $r\ge1$, with target $T=d+2$ such that
+\begin{align}
+ B_1&=\tfrac d2 r^2+O_d(r^{2-1/256}),&
+ dr&\le A\le B_2\le dr+O_d(r^{1-1/256}).
+ \label{eq:cost}
+\end{align}
+Thus $B_1/B_2=(1/2+o(1))r$ on this family. The same ratio holds with $A$ in the denominator.
+\end{theorem}
+Theorem~\ref{th:family} at $d>1$ gives lower bounds on $W_1(r,d+2)$. We have no matching universal upper bound there. The displayed error exponent is a convenient rational value. It gives slow convergence, so the asymptotic coefficient alone should not be used to set a budget at moderate $r$.
+
+Section~\ref{sec:last} gives a local obstruction theorem for fixed lists and a test for the final list after arbitrary paid replies. Section~\ref{sec:finite} provides the finite example and a reproducible exclusion of every two-batch policy of cost at most 14, including mixed first lists.
+
+\paragraph{Where earlier results enter.}
+The general upper bound uses K\'ezdy and Lehel~\cite{kl,equiv}. Replacing each core pair by a triple containing a private point is classical~\cite[Remark 1]{glt}. The notion of a strong clique is standard~\cite{strong}. We use a particular placement of the private point and the incompatibility of two unchecked edges. Section~\ref{sec:cube} bounds the resulting strong cliques on an explicit graph. Section~\ref{sec:prior} describes an alternative existence argument from recent work on connected matchings. The argument below is independent of recent preprint claims.
+
+\section{How much can two batches change?}\label{sec:upper}
+A certificate is the vertex set of a path from $s$, stopped at its first attainment of the target and omitting $s$. Keep one path order with each set. Each certificate has at most $T$ vertices since each arc gains at least one. The transversal number $\tau$ of this family is at least $r+1$. Here a transversal meets every member. Full information is used to assert existence of a path, not to select the list.
+
+\begin{lemma}\label{l:red}
+With $f\ge1$ refusals still possible, suppose the required family on untested vertices has rank at most $k$ and transversal number at least $f$. One batch of $f$ tests either identifies all refusals, confirms a certificate, or reduces the rank to $k-1$ while keeping transversal number at least the remaining allowance.
+\end{lemma}
+\begin{proof}
+Pass to an inclusion-minimal subfamily of transversal number at least $f$. It has transversal number exactly $f$ since adding one nonempty edge increases the number by at most one. Test a minimum transversal. Delete edges hit by the $b$ negative replies, and remove all tested vertices from surviving edges. A surviving empty edge means that the original certificate is confirmed. Otherwise every edge has shortened. A transversal of the new family, together with the $b$ negatives, meets the old subfamily, so the new number is at least $f-b$. Should $b=f$, use the original graph with the now known world.
+\end{proof}
+
+\begin{prop}\label{p:rank}
+For $T\ge2$, $W_{T-1}(r,T)\le Tr$. In the corresponding problem of buying successful items, with at most $r$ failed purchases, no contribution from failure, and certificates of size at most $T$ with $\tau\ge r+1$, the maximum optimal cost using $T-1$ batches is exactly $T(r+1)$ when no sequential budget is prescribed.
+\end{prop}
+\begin{proof}
+Use Lemma~\ref{l:red} at most $T-2$ times. At rank two choose a minimal subfamily at the current threshold $f$. Its support has size at most $2f$ by the Erd\H{o}s--Gallai theorem~\cite{eg}. Indeed singleton edges can be extended with distinct dummy vertices, preserving the transversal number of every subfamily, since a dummy can be replaced by its real endpoint. Test the original support. If no clear edge results, $f$ further refusals are certified and the original graph can be used with full information. The total is at most $(T-2)r+2r$.
+
+For purchases, keep the threshold one more than the actual remaining allowance throughout. The subfamily and rank arguments are unchanged, and the last batch must produce a clear edge. When zero failures remain we must still pay to buy the promised items. The same proof with starting threshold $r+1$ gives $T(r+1)$. Disjoint certificates on $r+1$ rows of size $T$ attain it. Refuse the last untested label of each of the first $r$ completed rows and accept every other purchase. Expose any batch in a fixed order to define this consistent input. The rows are feasible even if $r$ items fail.
+\end{proof}
+
+For one batch at $T=3$, take a minimal subfamily at threshold $r$ and pad to uniformity three with new private labels. It is transversal-critical. Its order is at most $\binom{r+2}2+O(r^{5/3})$ by~\cite{kl,equiv}. Testing all real vertices in this support works by the same stopping rule. The family of $r+1$ disjoint paths with three unit steps gives $A\ge2r$. To see this, before all failures have been used, a winning policy cannot accept a row head with either of the other two vertices unresolved. Refuse the last distinct vertex examined in each newly completed row. Each of the first $r$ such rows costs at least two paid tests. Before a row is completed no acceptance of a head can safely terminate this argument. These rows are strict assignments using the singleton groups of Section~\ref{sec:rank}.
+
+\section{Private vertices on ordered edges}\label{sec:bridges}
+Fix $m=r+3$ and an undirected graph $G$ on $m$ linearly ordered core vertices, with independence number at most two. Create a source with an arc of gain one to every core. For each $ij\in E(G)$ with $i<j$, make a private directed chain
+\[
+                 i\ \to\ x_1^{ij}\ \to\ \cdots\ \to\ x_d^{ij}\ \to\ j .
+\]
+Give each step gain one except for the last step into $j$, of gain two. All private vertices are distinct. There are no other arcs. Before a second core is reached the gain is at most $d+1$. Reaching it gives $d+3$, so the first bridge is necessary and sufficient for $T=d+2$.
+
+In any world let $h$ be the number of surviving cores. At most $h-3$ private vertices fail. Every set of three cores contains an edge, so the surviving graph has vertex cover number at least $h-2$, hence at least that many edges. Some bridge survives, proving $F_r\ge T$.
+
+Two edges \emph{touch} if they intersect or some edge joins an endpoint of one to an endpoint of the other. A strong clique is a set of pairwise touching edges. Let $\om(G)$ denote its largest size. The definition uses the ambient graph, including edges outside the selected set.
+
+\begin{lemma}\label{l:touch}
+A successful list must ask all private vertices on at least $|E(G)|-\om(G)$ bridges. In particular
+\[
+                        B_1\ge d\bigl(|E(G)|-\om(G)\bigr).
+\]
+\end{lemma}
+\begin{proof}
+Suppose two non-touching edges each have an unchecked private vertex. Refuse all but their four cores and no private vertex. This uses $m-4=r-1$ refusals. Every successful play must begin with an acceptance at the smaller endpoint of one of the two edges. Once this occurs the only possible second surviving core is its partner. Now form a second fixed world by additionally refusing an unchecked private vertex of this particular bridge. The initial paid replies and every free offer up to the first acceptance are unchanged. The required second core is unreachable. This contradiction works even if the coordinator is shown all core statuses for free. Hence the bridges with any unchecked private vertex form a strong clique.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.96\linewidth]{induced.pdf}
+\caption{Two non-touching edges in the four-bit example from Section~\ref{sec:cube}. The four cores all accept. The two unused source arcs to the right endpoints are suppressed. If neither $u$ nor $v$ is asked, a refusal on the selected branch defeats the strategy.}
+\label{fig:conflict}
+\end{figure}
+
+\begin{lemma}\label{l:two}
+Write $\Delta^-$ for the largest number of non-neighbors of a core, excluding itself. For this construction
+\[
+               dr\le A\le B_2\le m+(d-1)(m-1)+\Delta^- .
+\]
+\end{lemma}
+\begin{proof}
+In the first batch ask all $m$ cores. Let $a$ be the earliest of the $h$ survivors, with $q$ non-neighbors among the other survivors. Those $q$ vertices form a clique since $G$ has independence number at most two. From within this clique choose $(q-1)_+$ distinct edges. In the second batch ask all $d$ private vertices of each chosen edge. For every surviving neighbor $j$ of $a$, ask $x_2^{aj},\ldots,x_d^{aj}$. This costs
+\[
+ m+d(q-1)_+ +(d-1)(h-1-q)\le m+(d-1)(m-1)+\Delta^- .
+\]
+Use a clear clique edge if possible. Otherwise each of the chosen edges has consumed a distinct private failure. There are $(q-1)_++h-1-q\ge h-2$ candidate edges altogether, more than the possible private failures. Some $aj$ is thus intact. Accept $a$, and for each $aj$ with a confirmed tail offer to its first private vertex until acceptance. Its remainder and destination have already been cleared. If $a$ has no surviving neighbor, a clear clique edge was compulsory.
+
+For the lower bound, all cores accept. On each bridge refuse the last distinct private vertex examined until $r$ refusals have been recorded, and otherwise answer positively. A concurrent batch can be exposed in a fixed order. While a refusal is still possible a winning play cannot accept $x_1$ before every subsequent private vertex and the destination have been confirmed. If one were unknown it could refuse in a world consistent with the history. In particular a successful play needs $r$ damaged bridges before any bridge can be completed. For each damage discovered solely by inquiries the cost is $d$. If the last examination is a free offer, it must be to $x_1$, since accepting $x_1$ earlier would have been unsafe. Charge the other $d-1$ private inquiries and the inquiry confirming the destination. These destinations are distinct since all such offers are from the same first accepted core. No charged destination is itself a private vertex. The transcript is realized by fixing the recorded refusals and making all others positive.
+\end{proof}
+
+\section{A dense graph with small strong cliques}\label{sec:cube}
+Take $k=\lceil\log_2 m\rceil$ and any $m$ distinct binary strings of length $k$. Join different strings when their Hamming distance is at most $2k/3$. Among three binary strings the sum of pairwise distances is at most $2k$, since each coordinate contributes at most two. Thus every three vertices contain an edge. For $w=5/4$ the number of non-neighbors of any vertex is at most
+\begin{equation}\label{eq:holes}
+ \sum_{3j>2k}\binom kj\le\left(\frac{1+w^3}{w^2}\right)^k
+                         \le (19/10)^k .
+\end{equation}
+The distance threshold and the perimeter observation are elementary, compare~\cite{mr}. We give the separation estimate explicitly to make the constants and machine proof reproducible. Much stronger geometric information is available from the isoperimetry of the cube~\cite{harper}.
+
+\begin{lemma}[Separation]\label{l:sep}
+Let $X,Y\subseteq\{0,1\}^k$ and $t\ge1$. If $0\le L\le t^{\hh(x,y)}$ for every $x\in X,y\in Y$, then
+\[
+                    L|X||Y|\le (2+t+t^{-1})^k .
+\]
+\end{lemma}
+\begin{proof}
+The zero-dimensional case is immediate. Split each family by its last coordinate. Let $p,q$ and $v,w$ be the two resulting sizes for $X$ and $Y$ respectively, and $M=(2+t+t^{-1})^{k-1}$. Induction on equal last bits gives $Lpv,Lqw\le M$, and on unequal bits with parameter $L/t$ gives $a=Lpw\le tM$ and $b=Lqv\le tM$. Since $ab\le M^2$,
+\[
+    0\le(tM-a)(tM-b)\le(tM)^2-tM(a+b)+M^2.
+\]
+Therefore $a+b\le(t+t^{-1})M$. Adding the diagonal terms proves the claim.
+\end{proof}
+
+\begin{theorem}\label{th:strong}
+Every induced subgraph $G$ of the $k$-cube distance graph just defined satisfies
+\[
+                  2\om(G)\le (81/80)^3 (3987/1000)^k .
+\]
+\end{theorem}
+\begin{proof}
+Count both orders of each edge in a strong clique. Group the ordered pairs $(x,x\oplus D)$ by their common difference mask $D\subseteq[k]$, where $\oplus$ flips the indicated bits. Let $X_D$ be their set of first endpoints. Write $j=|D|$. For $x,y\in X_D$, the four cross distances take only the two values
+\[
+                 \hh(x,y),\qquad \hh(x,y\oplus D).
+\]
+One is at most $2k/3$ because the edges touch. This includes a shared endpoint, when one distance vanishes.
+
+Take a mask $W$ consisting of every coordinate outside $D$ and $\lceil j/2\rceil$ coordinates in $D$. For any $y$, the point $y\oplus W$ has distance at least $k-\lceil j/2\rceil$ from both $y$ and $y\oplus D$. By the triangle inequality,
+\[
+       \hh(x,y\oplus W)\ge k/3-\lceil j/2\rceil
+                    \ge k/3-j/2-1/2 .
+\]
+The crucial point is that the same translate works for all ordered edges in this difference class. For $z=81/80$, apply Lemma~\ref{l:sep} to $X_D$ and its translate with
+\[
+     t=z^{12},\qquad L=z^{4k}/z^{6j+6}.
+\]
+The translate need not consist of vertices of the chosen induced subgraph. A negative distance lower bound merely gives $L<1$, which is allowed. The two families have equal size, so
+\[
+ |X_D|\le z^3 (z^3)^j\left((z^6+z^{-6})/z^2\right)^k.
+\]
+Sum over $D$ and use $(z^6+z^{-6})(1+z^3)/z^2<3987/1000$ by rational arithmetic. The sum is twice the original strong clique size.
+\end{proof}
+
+\paragraph{From a cube to a list.}
+With $m=r+3$ and $k=\lceil\log_2m\rceil$, Lemma~\ref{l:touch}, Theorem~\ref{th:strong} and~\eqref{eq:holes} give the finite lower bound
+\begin{equation}\label{eq:machine}
+  2B_1\ \ge\ d\left(m^2-m-m(19/10)^k-(81/80)^3(3987/1000)^k\right).
+\end{equation}
+The estimate is useful asymptotically even though its right side may be negative at small sizes. The inequalities $(19/10)^{256}<2^{255}$ and $(3987/1000)^{256}<2^{511}$ follow by taking integer powers and clearing denominators. Since $2^k<2m$, the two error terms have order $O(m^{2-1/256})$. Asking every vertex costs at most $m+d\binom m2$. The two-batch estimate follows from Lemma~\ref{l:two} with $\Delta^-\le(19/10)^k$. This proves~\eqref{eq:cost} in the graph model.
+
+\section{Strict student preferences and exactly specified floors}\label{sec:rank}
+Use a complete initial allocation to unit-capacity projects, grouped by supervisor with upper quotas. Only moves to strictly preferred projects are allowed. The gain is the reduction in rank on the student's strict list. The student's availability is a single bit for the entire process. Increase just one supervisor's quota by one.
+
+Start the expanding group with an immobile student holding the only occupied project and an empty project $p$. The original quota is one. Give each core $i$ its own singleton group with its old project $P_i$. For every directed edge $ij$ make $d$ private students, each ranking the preceding student's old project above their own, with no other acceptable projects. For each $j$ with at least one entering edge, place all last private students of entering bridges in one group whose quota is their number. Give them distinct old projects and include an extra vacant project $X_j$ in that group. Other private students have singleton groups. Core $j$ ranks $X_j$, then $p$, then $P_j$ in descending preference order, skipping $X_j$ when no such group exists.
+
+Before expansion $p$ is unavailable. Process the cores in increasing order. Once a core is forced into its own project, all private students on its outgoing bridges are forced into theirs. Thus all last students entering the next core have filled their group's original quota, so $X_j$ is unavailable. This proves uniqueness of the initial complete assignment. After expansion exactly the core students can take $p$. A core departure opens its old project to the first private student on any outgoing bridge. No other improvement is then available. Successive private departures enable just the next student, with the last releasing capacity for the destination core to take $X_j$. This earns two ranks. Every earlier move earns one. There is only one available improving vacancy throughout. This realizes the graph with lists of length at most three. Unit rows use only singleton groups after the starting group, and each student ranks the predecessor's project, or $p$ at entry, above their own.
+
+For the lower bound under $F_r=T$ use the construction with refusal cap $r-1$ and add one disjoint unit row of length $T$ entering through the same $p$. Use a noncomplete core graph, by including opposite binary strings. With $r$ refusals one can delete all but two nonadjacent cores, leaving only the row capable of the target. On the other hand, hitting the row leaves at most $r-1$ failures in the graph. Fix its first student negative to simulate any successful list on the original instance. The lost unit of failure budget does not change the leading term. For $r=1$ disjoint rows suffice. Together with Section~\ref{sec:upper} this proves Theorem~\ref{th:main}. The family in Theorem~\ref{th:family} uses the unaugmented instance.
+
+
+\section{Checking a list on ordered bridges}\label{sec:last}
+The preceding estimate on the number of unchecked bridges is only necessary. This section gives exact tests for the entire family of Section~\ref{sec:bridges}, with $\alpha(G)\le2$, $m=r+3$, $d\ge1$. A bridge $ij$ is \emph{prepared} by a list if its destination $j$ and $x_2^{ij},\ldots,x_d^{ij}$ are on the list. It is \emph{full} if $x_1^{ij}$ is also listed. Neither definition includes its starting core. These terms initially refer to list membership, before seeing any answers.
+
+\begin{theorem}\label{th:test}
+One fixed list works if and only if for every set $S$ of $h\ge3$ cores the induced graph contains a full edge or some $v\in S$ has
+\begin{equation}\label{eq:stars}
+ d_v\ge h-2,\qquad c_v\ge h-3,
+\end{equation}
+where $d_v,c_v$ count respectively all outgoing edges and prepared outgoing edges within $S$. It is enough to check $4\le h\le5$ for $d=1$ and $4\le h\le7$ in general. Both cutoffs are sharp.
+\end{theorem}
+
+\begin{proof}
+Suppose no edge in $S$ is full. Refuse the cores outside $S$, with everyone else positive. The first accepted core $v$ is in $S$, and $f=h-3$ additional refusals are possible. With at most $f$ outgoing edges in $S$, one could refuse a single unasked member other than $v$ on each such edge. This preserves all paid answers and the offers through acceptance of $v$. In particular a previously offered and rejected core was outside $S$. This contradicts success.
+
+If fewer than $f$ edges from $v$ are prepared, refuse the unasked first private vertex on each prepared edge. At least one refusal is left. A successful continuation must eventually enter an unprepared bridge to a core in $S$. After its first private acceptance there is no alternative. Some later private vertex or its destination was unasked. Refusing it as well preserves the earlier history through that acceptance. The two changes define fixed inputs, even if the first private vertex of the unprepared edge was tested. This proves necessity. The same argument works for any remaining budget $f$ once damaged edges and refused cores are removed, provided the first accepted core is being tested for safety on the indicated input.
+
+Conversely, before the first acceptance discard all known negative cores. For each bridge with a known private refusal discard one of its endpoints, ignoring repetitions. With $f$ further refusals possible the retained set has at least $f+3$ cores. If there is a full edge, try its source. Otherwise choose $v$ by~\eqref{eq:stars} and try it. On a refusal count it and repeat the computation. If the source of a full edge accepts, complete that edge. In the other case, offer $x_1$ on $f$ distinct prepared exits in order. Acceptance ensures a clear suffix. After $f$ rejections all remaining vertices of a spare exit are safe.
+
+For the cutoff, a triple always passes. In any failing set only the earliest two vertices $a,b$ could have met the degree condition. Call a later vertex bad for a given start if the corresponding edge is missing or unprepared. Failure at $a$ is witnessed by two non-neighbors or three bad vertices, and failure at $b$ by one non-neighbor or two bad vertices. Keep $a,b$ and both witness sets. No full edge is created by restriction. This gives the bound seven.
+
+For $d=1$, each untested core after $b$ is bad for both. If there are at least two, retain two. Either $a$ now has two non-neighbors, or one more bad vertex suffices, since a third bad vertex exists in the original set whenever these two do not witness failure at $a$. If there is at most one untested core after $b$, failure at $b$ requires a non-neighbor. Retain one. For $a$ keep two non-neighbors if possible. Otherwise its three bad vertices must include $b$, since there is at most one later untested core and at most one non-neighbor. At most two more vertices suffice.
+
+For sharpness, label from zero, test every core and no $x_1$. At $d=1$ take $K_5$ minus $02,03,14$. At $d=2$ take $K_7$ and test every $x_2$ except on $02,03,04,15,16$. In each case the entire set fails. In the five-vertex example a failing set must keep both $2,3$ if it starts at $0$, and with $1$ second must also keep $4$. Starting at $1$ or taking a later second vertex cannot fail. In the seven-vertex example failure requires both displayed groups of missing tests, hence all seven vertices.
+\end{proof}
+
+In particular, after linear preprocessing of the chains, a one-batch list can be verified in $O(m^5)$ time at $d=1$ and $O(m^7)$ in general. Here is a different criterion needed when earlier batches may already have fixed some positive answers.
+
+\begin{theorem}[Last batch]\label{th:last}
+Fix any consistent history of paid inquiries before offers begin. Let $X$ be the positive cores, $L$ the untested cores and $z$ the number of negative private vertices. Consider a proposed final batch. Evaluate preparation and fullness using the union of all lists, including the proposed batch. For every
+\[
+            X\subseteq S\subseteq X\cup L,\qquad f=|S|-3-z\ge0
+\]
+use the induced edges of $S$ after deleting edges with a previously known private refusal. Compute $d_v,c_v$ there. Let $b_v$ count the full edges there \emph{not} leaving $v$. The batch works exactly when for each such $S$ at least one of the following holds.
+\begin{enumerate}[label=(\roman*)]
+\item There is a full edge with all private vertices confirmed positive \emph{before} this batch.
+\item Some $v\in S$ satisfies
+\begin{equation}\label{eq:last}
+            d_v+b_v\ge f+1,\qquad c_v+b_v\ge f.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For necessity fix the core survivors to be $S$. If (i) fails, every full edge counted has a private vertex in the new batch. Write $p$ for the number of these edges and $p_v=p-b_v$ for the number leaving $v$. If $p>f$, both inequalities hold because $d_v\ge c_v\ge p_v$. Otherwise refuse one newly tested private vertex on each such edge, with all other unassigned answers positive. This is consistent and leaves $f-p$ failures to spare. There is no surviving full edge. The necessity argument above at the first acceptance gives $d_v-p_v\ge f-p+1$ and $c_v-p_v\ge f-p$, proving~\eqref{eq:last}.
+
+For sufficiency, after all paid replies, take $S$ to include every core not known negative. Recompute this set after each rejected initial offer. Let $u$ count the newly reported private negatives, including any on edges outside $S$. Exactly $f-u$ further refusals are possible. A surviving full edge allows its source to be tried. Otherwise (i) is impossible and every full edge counted in (ii) has sustained a new private refusal. At least $b_v$ of these were off the outgoing edges of $v$. Thus at most $u-b_v$ outgoing edges of $v$ have been lost. There are at least $f-u+1$ available exits, of which at least $f-u$ have confirmed suffixes. The same offer rule as before works. No earlier positive core has been discarded.
+\end{proof}
+
+\paragraph{Checks of both equivalences.}
+The program \texttt{ordered\_check.py} compares Theorem~\ref{th:test} with an explicit fixed-world game on every list in every labeled graph with $\alpha=2$ at $(m,d)=(4,1),(4,2),(5,1)$. Of 1,534,656 lists exactly 833,494 win. Separately, \texttt{last\_batch.py} compares Theorem~\ref{th:last} with recursion on the actual free offers. It covers all consistent histories of paid statuses and all disjoint final lists on the four-core graphs at $d=1$, on the four-core graphs with two edges at $d=2$, and on the five-core graphs with four edges at $d=1$, always with $\alpha=2$. All 2,603,259 comparisons agree.
+
+
+\section{An exact finite separation}\label{sec:finite}
+The bound~\eqref{eq:machine} is weak for small $m$. We give a finite example on the four-bit cube. Its ordered graph has vertices $0,\ldots,15$, in numerical order. Join distinct labels differing in one or two bits. This graph is the complement of the 5-regular Clebsch graph in~\cite[Section 3.3.1]{clebsch}. Indeed the linear involution which complements the bits of odd-weight words and fixes the others takes distances one and four to three and four. We use the numerical order specified above, not a relabeling by this involution.
+
+\begin{theorem}[Computer assisted]\label{th:16}
+For this graph with $d=1$, $r=13$ and $T=3$, the exact optimal worst-case costs are
+\[
+                           B_1=53,\qquad B_2=15 .
+\]
+The ranked assignment has 16 cores, 80 private students and one immobile student. These are values for the given artificial instance.
+\end{theorem}
+
+\paragraph{One batch.}
+The two ends of any edge have exactly two common non-neighbors, which are themselves adjacent. This follows also by taking one end to be zero and checking masks of weight one and two. Hence every edge conflicts with exactly one other edge in the sense of Lemma~\ref{l:touch}. The 40 disjoint pairs require at least 40 private inquiries. Among the 15 cores after zero at most two can be untested. Otherwise they and zero give a four-set without a prepared edge, contradicting Theorem~\ref{th:test}. This adds 13.
+
+For equality test every core except $0,1,6$. Number the 80 edges from zero in lexicographic order of their increasing endpoint pairs. Test the private student of each edge with index in the following inclusive ranges.
+\[
+ \begin{gathered}
+ 10\text{--}14,\ 17,\ 18,\ 31,\ 33,\ 38,\ 40,\ 43\text{--}46,\\
+ 50\text{--}67,\ 71\text{--}74,\ 77\text{--}79 .
+ \end{gathered}
+\]
+The program \texttt{clebsch.py} checks all 65,399 sets $S$ of size at least three by~\eqref{eq:stars}. The list was located by integer optimization. Verification uses only integer set operations and does not rely on an optimizer.
+
+\paragraph{Two batches suffice at 15.}
+Test the ten cores
+\[
+             K=(3,4,5,7,8,9,10,11,13,14)
+\]
+and write $X$ for the positive subset, $L=(0,1,2,6,12,15)$ for the other cores. For each $X$, choose at most five further tests consisting of $W\subseteq L\setminus\{0\}$ and private tests on edges with destination in $X\cup W$. Search by decreasing $|W|$ and then lexicographically. Use~\eqref{eq:last} on all $S=X\cup D$, $D\subseteq L$, $|S|\ge4$. There are no previous private answers. Each $S$ requires, for some $v$, at least
+\[
+             \max(0,|S|-2-d_v, |S|-3-c_v)
+\]
+selected edges of $S$ not leaving $v$. This is a finite list generation rule. For a constraint still unmet, branch on adding a member of any viable option, discarding options with insufficient available edges or budget. One feasible list is found for each of the $2^{10}$ replies.
+
+The supplied decision table records these lists. A separate program reads the ranked instance and table, without using the generating search. At each free decision it tries a surviving fully confirmed exit first. Failing that, it uses the first core with more available exits than possible failures and at least that many confirmed suffixes. It explores all 32,752 admissible paid transcripts (16 others have too many refusals), with 47,552 trials of initial cores and 90,869 positive continuations. A refusal at an unknown first private vertex consumes one remaining failure, and its acceptance has a guaranteed continuation. Thus the table itself is a certificate.
+
+\paragraph{No two batches suffice at 14.}
+The first list may mix core and private tests. Enumerate its core part $K$ only, writing $L$ for its complement. We may discard repeated tests. The following are \emph{necessary} tests, so a relaxation enlarging the opportunities for the strategy is harmless.
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item For nonempty $X\subseteq K$, let exactly $X$ answer positively among \emph{all} paid tests, including the second list. This uses at most $14-|X|$ refusals. For any $Z\subseteq L$ with $|Z|<|X|$ also refuse the cores of $Z$ and let everyone else accept. At least $f=|X|-1-|Z|$ further failures are possible. No live bridge is full. Even counting all edges of $T=(L\cup X)\setminus Z$, ignoring private damage and even retaining second-batch negative cores there, the first acceptance must be at some $v\in T$ satisfying
+\[
+                  |N^+(v)\cap T|\ge f+1,\qquad |N^+(v)\cap X|\ge f .
+\]
+This is the necessity argument for~\eqref{eq:stars} applied to the actual surviving graph and then relaxed. In particular $|K|>10$ is impossible by taking $X=K$ and $Z=\varnothing$. To find further exclusions start at $Z=\varnothing$. If no $v$ qualifies, exclude $K$. If one in $X$ qualifies, abandon this search for this $X$. Otherwise add the least qualifying $v$ to $Z$ and repeat while $|Z|<|X|$. A complete search for $Z$ is unnecessary.
+
+\item Now use a different reply. All first cores refuse and all first private vertices accept. Put $t=|L|\ge6$. On every set $S\subseteq L$ of size at least four the combined list must satisfy the necessary local conditions of Theorem~\ref{th:test}. The counterexamples there refuse all outside cores and change only untested private or core statuses inside, so preserve the first replies. As in the one-batch proof, at least $t-3$ paid destinations in $L\setminus\{\min L\}$ are needed. Thus at most one private test can be used, including any already made. Two conflicting pairs wholly in $L$ are impossible.
+
+For reproducibility, the filters, applied in the following order, give these numbers of eliminated core sets.
+\begin{center}
+\begin{tabular}{@{}lr@{}}\toprule
+Filter & Eliminated\\\midrule
+$|K|>10$ & 6,885\\
+Two or more conflicting pairs in $L$ & 32,681\\
+Step 1 with $X=K$ & 25,120\\
+Step 1 for proper subsets of sizes $2,\ldots,|K|-1$ & 654\\
+\bottomrule\end{tabular}
+\end{center}
+For each of the remaining 196 sets enumerate $t-3$ tested destinations with at most one private test, or $t-2$ destinations without one. A private test must be on an edge ending at a tested destination common to the requirements of all four- and five-sets failing~\eqref{eq:stars}. In other words the same edge must belong to each of those induced graphs. Tests anywhere else can be ignored. Only
+\[
+                L=\{0,1,2,3,4,8,9,10,11\}
+\]
+remains.
+
+\item Use the first reply positive on core 7 and every first private test, negative on all other first cores. Beyond the seven first cores, at most seven tests are available in total. Enumerate $Y\subseteq L\setminus\{0\}$ of size at most seven (255 choices). For every $S\subseteq L\cup\{7\}$ containing $7$ with $|S|\ge4$, count as prepared the edges ending at $Y\cup\{7\}$. If~\eqref{eq:stars} fails for all $v$, the paid private edges must hit the set of prepared edges inside $S$. These are necessary conditions since the same all-positive private inputs and unasked modifications preserve the first reply.
+
+An empty demand rejects $Y$. For the other cases choose a shortest unmet demand and branch on paying for each of its edges, deleting all demands hit thereby. Stop at $7-|Y|$ edges. No $Y$ succeeds. This contradicts a cost of 14.
+\end{enumerate}
+
+\paragraph{Independent computation paths.}
+The lower bound is reproduced by \texttt{clebsch\_lower.py}. A second implementation, \texttt{clebsch\_dual.py}, generates edges by flipping bits, first excludes 55,823 core sets by the all-$K$ positive test, then 9,666 by the negative-core test and 46 by other first replies. It removes all currently eligible heads at once in its witness search. In the last step it transposes the demands, computing the sets of requirements met by each edge and forming unions of at most $7-|Y|$ such sets. There are 176 cases with an impossible individual requirement and 79 remaining union computations. Both implementations give the same exclusion. This completes the proof of Theorem~\ref{th:16}.
+
+\section{Prior constructions and limits of verification}\label{sec:prior}
+\paragraph{A distinction from connected matchings.}
+In the standard connected-matching problem, selected edges must be disjoint as well as pairwise touching. Chen and Deng~\cite{chen} study graphs of independence number two in this setting. Work of OpenAI~\cite{oai} and the subsequent preprint of Ryan~\cite[Theorem 1.2]{ryan} is particularly relevant. The latter asserts that for every $\beta>0$ there exist arbitrarily large $m$-vertex graphs with $\alpha\le2$ and connected matching number below $\beta m$. This statement alone would give a qualitative route to our graph requirement.
+
+Indeed a maximal matching inside a strong clique meets all its edges, giving $\om(G)\le 2\beta m^2$. The non-neighbors of a vertex form a clique, so their number is at most $2\beta m+1$. For all larger orders one can replace each vertex by a nearly equally sized clique, preserving all cross adjacencies. A strong clique projects on its cross edges to a strong clique of the original graph. With new order $n$ this bounds its size by
+\[
+           2\beta m^2\lceil n/m\rceil^2 + m\binom{\lceil n/m\rceil}{2}.
+\]
+The maximum missing degree is at most $(2\beta m+1)\lceil n/m\rceil$. Choosing $\beta$ small, then $m$ large, and finally letting $n$ grow suffices for the leading coefficient. We thus do not claim qualitative existence in isolation. The direct cube argument requires no connected-matching theorem and gives a rate for the different quantity used here. Our bound for strong cliques is subquadratic, which by itself gives no sublinear bound on connected matchings.
+
+\paragraph{Finite checks.}
+The script \texttt{hamming.py} considers all $40+387+5788=6215$ labeled graphs with independence number exactly two on four through six cores, for both $d=1,2$. It checks 498,976 choices of graph, length and surviving core set. Additional enumeration covers 358,351 private-failure cases, including a deterministic sample at order six. For all four- and five-core graphs the fixed-world solver~\cite{report} rejects each of the 540 lists omitting just one private vertex on each member of an induced matching of size two. It permits any free offer order. It also computes 91 one-batch optima on the indicated small graphs with such a matching. The mask check uses every difference mask through dimension 18 and every second difference through dimension 8. These checks do not enter the asymptotic proof.
+
+\paragraph{Formal scope.}
+The accompanying five Lean files beginning with \texttt{Cube} prove the separation estimate, the perimeter property, the translated-family and strong-clique bounds and the finite list inequality for an abstract four-survivor condition. Specifically, \texttt{Screening.Cube.bridge} assumes distinct private labels across unordered edges. On every four-set, after fixing all paid private replies positive, some first core must allow a completion for each single unasked private refusal. Even reversing directions and choosing the rest with full information is allowed in this necessary condition. The formal conclusion is~\eqref{eq:machine} with the number of paid private labels on the left. The map from the assignment game to that condition, the two-batch policies, the cited extremal theorem and asymptotic conversion remain paper arguments. There has been no independent refereeing.
+
+\paragraph{Open cases.}
+We do not know whether $W_2(r,3)/r$ has a limit. Every limit point lies in $[2,3]$. The companion manuscript~\cite{ports} rules out a quadratic bound at every fixed $T\ge5$ using induced matchings. The gap to the general $O_T(r^{T-1})$ upper bound~\cite{glt} persists. The exponent at $T=4$ remains open here.
+
+\begin{thebibliography}{99}
+\small\raggedright\setlength{\itemsep}{4pt}
+\bibitem{strong} W. Cames van Batenburg, R.~J. Kang and F. Pirot.
+\href{https://arxiv.org/abs/1903.06087}{Strong cliques and forbidden cycles}. arXiv:1903.06087. See the definition of a strong clique.
+\bibitem{chen} R. Chen and Z. Deng.
+\href{https://arxiv.org/abs/2409.05920}{Connected matching in graphs with independence number two}. arXiv:2409.05920, 2024.
+\bibitem{clebsch} J. Costa, E. Luu, D.~R. Wood and J.~H. Yip.
+\href{https://arxiv.org/abs/2512.17114v2}{Verifying Hadwiger's conjecture for examples of graphs with $\alpha(G)=2$}. arXiv:2512.17114v2, 2025. See p.~28.
+\bibitem{eg} A. Gy\'arf\'as and J. Lehel.
+\href{https://arxiv.org/abs/1908.05225}{Order plus size of $\tau$-critical graphs}. arXiv:1908.05225, 2019. See the introduction for the Erd\H{o}s--Gallai bound.
+\bibitem{glt} A. Gy\'arf\'as, J. Lehel and Zs. Tuza.
+\href{https://users.renyi.hu/~gyarfas/Cikkek/15_GyarfasLehelTuza_UpperBoundOnTheOrderofTauCriticalHypergraphs.pdf}{Upper bound on the order of $\tau$-critical hypergraphs}.
+\emph{Journal of Combinatorial Theory, Series B} 33 (1982), 161--165.
+\bibitem{harper} L.~H. Harper.
+\href{https://doi.org/10.1016/S0021-9800(66)80059-5}{Optimal numberings and isoperimetric problems on graphs}.
+\emph{Journal of Combinatorial Theory} 1 (1966), 385--393.
+\bibitem{kl} A.~E. K\'ezdy and J. Lehel.
+\href{https://doi.org/10.1016/j.disc.2023.113469}{An asymptotic resolution of a conjecture of Szemer\'edi and Petruska}.
+\emph{Discrete Mathematics} 346 (2023), 113469.
+\bibitem{equiv} A.~E. K\'ezdy and J. Lehel.
+\href{https://arxiv.org/abs/2204.02859}{The equivalence of the Szemer\'edi and Petruska conjecture and the maximum order of $3$-uniform $\tau$-critical hypergraphs}. arXiv:2204.02859.
+\bibitem{mr} P. Mukkamala and A. Ravi.
+\href{https://arxiv.org/abs/2506.18782}{Triangle-free subsets of the $r$-distance graph of the hypercube}.
+\emph{Discrete Mathematics and Theoretical Computer Science} 28:3 (2026), article 28.
+\bibitem{oai} OpenAI.
+\href{https://github.com/openai/math/tree/main/preprints/A-counterexample-to-Hadwigers-conjecture-September-23-2026}{A counterexample to Hadwiger's conjecture}. Research manuscript, 23 September 2026.
+\bibitem{ryan} J. Ryan.
+\href{https://doi.org/10.5281/zenodo.24527010}{The Duchet--Meyniel bound is asymptotically sharp for graphs with independence number two}. Zenodo preprint, 25 November 2026.
+\bibitem{ports} \emph{Superquadratic screening before the first offer}. Companion manuscript, 2026.
+\bibitem{report} Companion manuscript.
+\emph{The price of screening before irreversible path decisions}. 2026. Sections on ranked assignments and the one-batch extremum.
+\end{thebibliography}
+\end{document}

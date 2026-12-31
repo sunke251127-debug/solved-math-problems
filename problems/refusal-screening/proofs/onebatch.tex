@@ -1,0 +1,340 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx,xcolor,enumitem,microtype,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{17354B}
+\definecolor{sea}{HTML}{096A62}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea,
+pdftitle={One batch with two refusals},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{ink}\small One batch with two refusals}
+\fancyhead[R]{\color{ink}\small Research manuscript}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\N}{\mathbb N}
+\newcommand{\bn}[1]{\binom{#1}{2}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\floor}[1]{\lfloor#1\rfloor}
+\newcommand{\ceil}[1]{\lceil#1\rceil}
+\newcommand{\sep}{\smallskip\noindent}
+\setlist{leftmargin=1.5em,itemsep=2pt,topsep=4pt}
+\setlength{\emergencystretch}{1.45em}
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\T}{\mathcal T}
+\newcommand{\D}{D}
+\newcommand{\mc}{\mathsf{C}}
+\newcommand{\Fail}{\mathsf{N}}
+\newcommand{\Yes}{\mathsf{Y}}
+\newcommand{\sg}{\mathsf{S}}
+
+\newcommand{\aux}{\mathcal P}
+\newcommand{\cost}{\mathsf w}
+\newcommand{\price}[2]{\cost(#1,#2)}
+\newcommand{\sn}{\mathsf{S}}
+\begin{document}
+\begin{center}
+{\color{ink}\LARGE\bfseries One batch before irreversible offers\\[4pt]with two possible refusals\par}
+\vspace{9pt}
+{\small Research draft \quad $\cdot$ \quad 31 December 2026\par}
+\end{center}
+\begin{abstract}
+Consider a positive integral directed acyclic graph. Before taking a path, a decision maker may ask a single fixed list of vertices about their availability. Local offers are free but bind on success. At most two vertices may be unavailable. Suppose a gain of $T$ is always feasible offline. Requiring this gain in every world and a longest path with no failures, we determine the largest possible minimum list size. For $T\ge 5$ the answer is $\floor{(5T-7)/2}$. A local restriction on arc gains, forced by strict ordinal preferences in a quota expansion, reduces the answer by one for every $T\ge5$. We give sharp constructions, including an instance with only two acceptable projects per mobile student. Without the no-failure optimality condition the leading coefficient remains $5/2$. The upper bound projects replacement segments onto a single longest path, uses three internally disjoint paths in the projection, and makes one additional local decision in the sparse cases.
+\end{abstract}
+
+\section{The question and the answers}
+A formal offer to a student reveals whether that student will move into a newly available project. Acceptance changes the vacancy immediately. A preliminary inquiry can reveal the same bit without changing anyone's assignment. We ask for the size of a single list selected in advance. A decision maker who can update the list after an answer has a different resource.
+
+Formally, let $G$ be a finite directed acyclic graph with source $s$ and positive integral arc gains. In a hidden set $F$ of at most two vertices other than $s$, all offers are refused. Everyone else accepts. Select a set of probes before any offer. Every probe costs one and reveals its vertex's bit. After seeing the entire answer vector, start at $s$. An offer to a successor costs nothing. A refusal leaves the current vertex unchanged, an acceptance immediately traverses the arc, and gains add along the path. No further probing, backtracking or revocation is allowed. Policies are deterministic.
+
+Write $L$ for the longest path gain from $s$ and assume that after deleting any two or fewer student vertices some path from $s$ still has gain at least the positive integer $T$. The \emph{floor} objective requires at least $T$ in every world. The \emph{joint} objective additionally requires $L$ when $F=\varnothing$. Denote their minimum list sizes by $B_1,B_1^+$. We take maxima over all such graphs at a given $T$. A useful subclass satisfies the source-gain condition
+\begin{equation}\label{eq:src}
+   s\to v,\ u\to v,\ u\ne s,\ u\text{ reachable}
+    \quad\Longrightarrow\quad w(s,v)\ne w(u,v).
+\end{equation}
+
+\begin{theorem}\label{th:two}
+For every positive integer $T$,
+\begin{align}
+ \max B_1^+ &=\max\left\{2(T-1),\floor{\frac{5T-7}{2}}\right\},
+       \label{eq:gen}\\
+ \max_{\eqref{eq:src}} B_1^+ &=\max\left\{2(T-1),\floor{\frac{5T-9}{2}}\right\}.
+       \label{eq:strict}
+\end{align}
+The second equality remains true when restricted to the ranked project instances of Section~\ref{sec:rank}. For the floor objective, in all three classes,
+\begin{equation}\label{eq:floor}
+      \tfrac52 T-O(\sqrt T)\ \le\ \max B_1\ \le\ \tfrac52 T .
+\end{equation}
+\end{theorem}
+
+\noindent The maxima refer to minimum list size, allowing any subsequent strategy. At $T=20$ the two exact joint maxima are $46$ and $45$. Both bounds are constructive. The additive error in~\eqref{eq:floor} is left open.
+
+\paragraph{Context.}
+McElfresh et al.~\cite{mc} study advance tests of uncertain exchange chains. Query-commit matching~\cite{mol} and remote sensing in the Canadian traveler problem~\cite{bnaya} separate different parts of the observation and commitment rules. Here a formal offer is free and binding, and the guarantee is worst-case over a fixed failure set. Length-constrained connectivity needs care. Baier et al.~\cite{baier} analyze the separation between length-bounded cuts and flows. Li et al.~\cite{li} study length-constrained disjoint paths in a DAG. We use ordinary directed Menger only after projection. Our projected paths need not lift to three disjoint successful paths. The discussion concerns the one-batch setting in the companion report~\cite{report}.
+
+\subsection{Strict ranks and one added place}\label{sec:rank}
+Each unit-capacity project belongs to one group with a supervisory quota. Start from a Pareto-efficient complete assignment and increase one group's quota by one. A move must be a strict improvement. Its gain is the difference in list positions. From $s$ make the initially idle projects of the enlarged group available. After a mover leaves a group, expose the mover's old project and the group's initially idle projects. The graph uses the best available rank gain on parallel arcs. This is the path representation in~\cite[Section 1]{report}. In particular the original assignment admits no cycle of improvements.
+
+Condition~\eqref{eq:src} is necessary here. On a student's strict list, equal gains identify the very same project. A project exposed initially and again after $u$ would have to be an originally idle project of the enlarged group, so $u$ would originally belong to that group. A path from $s$ ending at such a $u$ would be feasible even at the old quota, since its last departure cancels the added place. It would strictly improve every mover, a contradiction. We will use only~\eqref{eq:src} in the sharper upper bound. The lower examples admit direct strict realizations.
+
+\section{Projecting replacements onto a longest path}
+Call a path stopped at the first time its gain reaches $T$ a \emph{route}. Its first student is its head and all later students form its tail. Every route has at most $T$ moves.
+
+\begin{lemma}[Ready routes]\label{lem:ready}
+Suppose a family of routes includes the beginning of a longest path, and no student belongs to every route. Probing the union of the tails suffices for the joint objective.
+\end{lemma}
+\begin{proof}
+Try the nominal route first. Skip a route with an observed refusal. Otherwise offer its head. Acceptance secures the confirmed tail. On the nominal route continue to the end of the longest path or to the first refusal after reaching $T$. If no route can be taken, at least two distinct refusals have been observed, since one vertex cannot meet the whole family. The position is still $s$. The remaining world is then known and a feasible route can be executed.
+\end{proof}
+In particular a nominal route and a disjoint route cost at most $2(T-1)$ together.
+
+Fix a longest path $P=(s=v_0,v_1,\ldots,v_l)$ with prefix gains $a_i$ and let $h$ be the first index with $a_h\ge T$. Put $\alpha_i=\min(a_i,T)$ for $0\le i\le h$ and $\alpha_{h+1}=T$. The prefix to each $v_i$ and the suffix from it are optimal, since a better segment could be spliced in a DAG. In particular $h\le T$ and $\alpha_i-\alpha_{i-1}\ge1$ for $1\le i\le h$.
+
+\paragraph{The auxiliary graph.}
+Use vertices $0,1,\ldots,h,h+1$, with last vertex an artificial sink. Include every consecutive arc. Let $P_0=\{v_1,\ldots,v_h\}$. For $0\le j<k-1$ and $k\le h$ consider a maximum-gain segment from $v_j$ to $v_k$ with interior outside $P_0$. If it exists, prepend the original prefix to $v_j$ and append the nominal suffix from $v_k$. Include the jump $(j,k)$ if the resulting path reaches $T$ and first does so at $v_k$ or later. If it reaches $T$ before $v_k$, use the terminal rule below instead.
+For $j<h$ include $(j,h+1)$ whenever after the prefix through $v_j$ a continuation outside $P_0$ reaches $T$. Keep one witnessing route for each jump, truncated at $T$. A jump $(j,k)$ avoids $v_{j+1},\ldots,v_{k-1}$. Consecutive arcs require no witness.
+
+Any two indices in $1,\ldots,h$ can be avoided by a path from $0$ to $h+1$. Take a successful original route avoiding their vertices and list its visits to $P_0$ in order. For each gap, replacement of the original prefix, segment and suffix by the maximizing choices cannot reduce the total gain. A gap ending earlier at $T$ gives the terminal arc, avoiding all later indices as well. A final portion outside $P_0$ gives the same kind of terminal arc. Reaching $v_h$ allows the last consecutive arc. The argument applies to one or zero deleted indices too.
+
+A direct arc $(0,h+1)$ gives a disjoint route and ends the proof of both upper bounds. Otherwise the directed vertex form of Menger's theorem~\cite[Theorem 3]{menger} gives three internally disjoint projected paths. This is the only use of the theorem. Each jump gives an interval of skipped indices. Every index is skipped by at least two of the three paths. Thus we have a twofold interval cover.
+
+
+\subsection{Charging one jump}
+Allow $T-1$ probes for vertices $v_2,\ldots,v_{\min(l,T)}$. This includes the nominal tail and possibly some later vertices. For a jump $e=(j,k)$ write $\cost(e)$ for the number of vertices of its witness tail outside that allowance. For consecutive arcs put $\cost=0$. Write
+\[
+      c(j,k)=\alpha_k-\alpha_j-\mathbf1_{\{k\le h\}},
+      \qquad \sigma(j,k)=c(j,k)-\price jk .
+\]
+Here $\sigma$ records a saving relative to the charge. The ordinary consecutive arcs can also have savings.
+
+\begin{lemma}\label{lem:price}
+All savings are nonnegative. A jump $(0,k)$ with $k\le h$ and at least one interior vertex saves at least one.
+\end{lemma}
+\begin{proof}
+For a terminal jump all vertices after $v_j$ number at most $T-a_j$. For an internal jump let $d$ be the number of interior vertices. It has $d+1$ moves to rejoin. Optimality of the prefix gives $d\le a_k-a_j-1$, and the convention that $T$ is not reached before $v_k$ gives $d\le T-a_j-1$. There can be further charges if the route follows $P$ to an index $u>T$. In that case
+\[
+  j+d+1+u-k\le T,\qquad
+  d+u-T\le k-j-1\le \alpha_k-\alpha_j-1 .
+\]
+These bounds include the first interior vertex, which costs nothing if $j=0$ and $d>0$. Consecutive arcs have nonnegative charge.
+\end{proof}
+
+Let $M$ be the total number of internal vertices in the three projected paths. Adding the charges $c$ over them gives exactly $3T-M$ by telescoping. Split a twofold cover by intervals into two covers by sorting the intervals by left endpoint and assigning each to the color with the smaller current maximum right endpoint. Initialize both maxima to zero. The two maxima track the two largest right endpoints encountered, with multiplicity. By the time all left endpoints at most $i$ have been processed, both maxima are at least $i$. This elementary one-dimensional cover decomposition is included for completeness. See~\cite{pach} for the general subject. For either color, the associated witness routes together with the nominal route meet Lemma~\ref{lem:ready}. The only possible common vertices would be on the nominal route, and each is skipped somewhere.
+
+\section{Two jumps that together cover the main route}
+Suppose the selected jumps include
+\[
+      A=(0,k),\qquad D=(j,h+1),\qquad 1\le j<k\le h .
+\]
+They cover every index. Use the same letters for their witness routes. In estimating the list for this pair, call $T-1+c(A)+c(D)$ its allowance. A saving for the pair means a reduction in this allowance. It includes any savings of its constituent arcs.
+
+\begin{lemma}[One local decision]\label{lem:pair}
+The pair always saves at least one. If $k=j+1$, a budget of $2(T-1)$ suffices for the whole instance.
+\end{lemma}
+\begin{proof}
+If $A$ has an interior vertex the first assertion follows from Lemma~\ref{lem:price}. Otherwise its head is $v_k$ and it then follows $P$. If $A$ intersects $D$, any common student must be past $v_h$ on $P$. Such a student is either already in the nominal allowance, saving one from the $T-a_j$ possible charges on $D$, or charged in both tails. Pay for the union only.
+
+Here is a more general rule used also below. Suppose $A,D$ are disjoint and either $k>j+1$ or $A$ starts directly at $v_k$. From the union of the three tails omit $v_{j+1}$. This vertex is in neither alternative tail. With one known refusal, choose an alternative free of known refusals. Its tail is confirmed. If its head refuses too, the entire world is known at the source. Two already known refusals require no guessing. With all probes positive, follow $P$. If $v_1$ refuses, use $A$, with the same recourse on a second refusal. If $v_{j+1}$ refuses after arrival at $v_j$, the entire terminal continuation of $D$ has been confirmed. Otherwise the nominal route succeeds and can be continued. This proves the first assertion.
+
+When $k=j+1$, the tails of $A,D$ already contain the nominal tail, apart from a possible missing $v_k$ if it is the head of $A$. In the latter case use the preceding rule if the alternatives are disjoint. If they intersect, the common student is in both tails and pays for including $v_k$. Thus at most $2(T-1)$ probes suffice.
+\end{proof}
+
+\paragraph{Selecting the pair.}
+Order the $M$ internal projected vertices by index. Call consecutive entries $j<k$ of this ordered list usable if $j$ is last on its own path and $k$ first on its own path. They need not be consecutive integers. For a usable pair the two displayed jumps exist. Removing them leaves an interval cover. Indeed, any index skipped by both is strictly between them, hence occurs on none of the paths and was skipped three times. All other indices lose at most one covering interval.
+
+When $M=3$, all three interior vertices are singletons on their paths. The two gaps give two disjoint pairs of jumps, hence two covers. When $M=4$ one path has two internal vertices. At most one gap is disqualified by its left entry and one by its right entry. At least one usable pair remains. We can use that pair as one cover and all remaining jumps as the other.
+
+\paragraph{General upper bound.}
+For $M\ge5$, split the twofold cover and choose the cheaper list. For $M=4$ save one on a usable pair. For $M=3$ save one on each of the two pairs. In all cases the sum of the two list sizes is at most
+\[
+             2(T-1)+3T-5.
+\]
+Choosing the cheaper list proves the upper bound in~\eqref{eq:gen}. The direct-arc case is already covered by $2(T-1)$.
+
+\subsection{Savings under distinct source gains}
+For the rest of the upper bound assume~\eqref{eq:src}. A start jump $(0,k)$, $1<k\le h$, saves at least one except possibly when
+\begin{equation}\label{eq:last}
+                  k=h=T,\qquad a_h>T.
+\end{equation}
+Indeed only a direct start at $v_k$ needs checking. Its extra suffix charge is at most $k-1$. To give no saving one needs $\alpha_k=k$ and a route with $T$ moves reaching $v_{T+k-1}$. Its first move has gain one. If $a_k=k$, the original incoming arc has gain one too, contradicting~\eqref{eq:src}. The remaining possibility is~\eqref{eq:last}.
+
+\begin{lemma}[A score-preserving jump]\label{lem:optimal}
+If a start jump to $v_k$ attains the optimal prefix gain $a_k$ and a terminal jump leaves $v_j$ with $j<k$, the whole instance costs at most $2(T-1)$.
+\end{lemma}
+\begin{proof}
+The start jump followed by the original suffix gives another longest path. Its route skips the main prefix through $j$. If disjoint from the terminal witness, apply Lemma~\ref{lem:ready}. Any intersection must be off $P_0$, before the start jump rejoins at $v_k$ and after the terminal jump leaves $v_j$. Follow the new longest path to that intersection and then take the terminal continuation. The prefix to the intersection is optimal, so this route succeeds and avoids $P_0$ entirely. Use it with the original nominal route.
+\end{proof}
+
+\begin{lemma}\label{lem:strictpair}
+Assume a list of size $2(T-1)$ has not already been obtained. A pair as in Lemma~\ref{lem:pair} with $a_k=\alpha_k$ saves at least two under~\eqref{eq:src}. If $k<h$ and $a_h>T$, it saves at least three.
+\end{lemma}
+\begin{proof}
+By Lemmas~\ref{lem:pair} and~\ref{lem:optimal} we may take $k\ge j+2$ and a start jump with a strictly suboptimal gain to $v_k$. Let $g$ be its first gain and $d$ its number of interior vertices. Write $\varepsilon=1$ if $a_h>T$ and $0$ otherwise. We show
+\begin{equation}\label{eq:strictprice}
+ \sigma(A)\ \ge\ 1+\varepsilon+\mathbf1_{\{d>0,\ g>1\}} .
+\end{equation}
+If $d>0$ and no index beyond $T$ is charged, $d+g\le a_k-1$, so $\price0k\le d-1\le a_k-g-2$. If $d=0$ with no such suffix, the price is zero and $a_k\ge k\ge3$.
+
+Suppose an index $u>T$ is reached. All moves before $v_u$ have total gain at most $T-1$. In addition to one per move, the first move contributes $g-1$ extra and the portion from $v_k$ to $v_h$ contributes $(a_h-h)-(a_k-k)$ extra. The two portions are disjoint. Hence
+\[
+       d+u-T\le a_k-1-(g-1)-(a_h-h).
+\]
+For $d>0$ subtract one for the free head, proving~\eqref{eq:strictprice}. For a direct start we need $(g-1)+(a_h-h)\ge1+\varepsilon$. If $g=1$, the incoming nominal gain at $v_k$ is at least two by~\eqref{eq:src}. Thus $a_h-h\ge1$. In the overshoot case $k<h$, this extra nominal gain already before $h$ implies $h<T$ and $a_h-h\ge2$. If $g>1$ the assertion follows immediately.
+
+If $A,D$ are disjoint, Lemma~\ref{lem:pair}'s omission rule saves another unit beyond their individual savings. A common student charged on both tails also saves one, as does any student of the terminal continuation within the nominal allowance. The only remaining intersection can be the off-path head of $A$, so $d>0$. If $g>1$ the last term in~\eqref{eq:strictprice} suffices. Otherwise $D$ reaches this head by an arc of gain at least two, by~\eqref{eq:src}. This cannot be its last move. A prefix to the head already reaching $T$ could be extended to $v_k$ with gain greater than $T\ge a_k$. Consequently the terminal continuation reaches $T$ in at most $T-a_j-1$ moves and saves the required unit.
+\end{proof}
+
+
+\subsection{Completing the strict upper bound}
+We need savings of $7-M$ from the two covers together, relative to $2(T-1)+3T-M$. Whenever a $2(T-1)$ solution is available we are done.
+
+For $M\ge5$, at least two paths start with jumps. Each such jump saves one except for~\eqref{eq:last}. Only at $M=5$ can the exception leave a shortfall. The path starting at $h$ then has just one internal vertex. The two largest internal indices form a usable pair ending at $h$. Use this pair as one cover, saving one by Lemma~\ref{lem:pair}. The other nontrivial start remains among the other jumps and saves one as required.
+
+For $M=3$ use both adjacent pairs. If $a_h=T$, Lemma~\ref{lem:strictpair} saves two on each. If $a_h>T$, the earlier pair ends strictly before $h$ and saves at least three. The other saves one.
+
+For $M=4$, if $a_h=T$, a usable pair saves two and a different start jump saves one. When $a_h>T$, any usable pair ending below $h$ saves three on its own. It remains to treat an overshoot where every usable pair ends at $h$. Then $h$ is a singleton on its path. The other indices $a<b<c<h$ must be paired as $(a,c)$ on one path with $b$ alone on the other. Indeed, pairing the first two or the last two would leave a usable gap below $h$. The pair of jumps $(0,h),(c,h+1)$ saves one. We need two more from the remaining arcs. If $a>1$, the starts to $a$ and $b$ suffice. If $a=1$ and $a_1>1$, use the savings on $(0,1)$ and $(0,b)$.
+
+Assume therefore $a=a_1=1$. Suppose $(0,b)$ saves exactly one and $(1,c)$ saves zero, since a larger saving finishes the proof. Both jumps must preserve the optimal prefix scores. For $(0,b)$ the calculation of~\eqref{eq:strictprice} uses only a suboptimal prefix and $b\ge3$, which would give at least two. If $b=2$, the same calculation applies for a nonempty interior or a charged suffix past $T$. A direct start with gain below $a_2$ and price zero could save exactly one only at $a_2=2$, contrary to~\eqref{eq:src}. For $(1,c)$ let $d$ count its interior vertices. If $u>T$ is reached, the earlier move count with the extra gains from $v_c$ to $v_h$ gives $d+u-T\le a_c-2-(a_h-h)<a_c-2$. Without such a suffix, zero saving requires $d=a_c-2$, forcing the prefix through $v_c$ to be optimal.
+
+Write $K$ for the optimal start to $v_b$, $J$ for the optimal segment from $v_1$ to $v_c$, and $D_b$ for the terminal continuation after $v_b$. One nominal route takes $v_1,J$ and then follows $P$. A successful alternative takes $K,D_b$. Disjoint routes finish the proof. If $J$ meets $K$, switch from $K$ to $J$ at their intersection. Both prefixes there are optimal. This gives an optimal start to $v_c$ avoiding the earlier main vertices, so Lemma~\ref{lem:optimal} applies with terminal departure $b$. If $J$ meets $D_b$, switch from $J$ to $D_b$ there. This gives a successful terminal continuation from $v_1$ avoiding the remaining main vertices, so use Lemma~\ref{lem:optimal} with $K$. These are the only possible intersections. This completes~\eqref{eq:strict}'s upper bound.
+
+\paragraph{Algorithm.}
+For each departure position, longest-path dynamic programming with the other vertices of $P_0$ treated as possible endpoints but forbidden interior vertices gives the segments and terminal option. The time is $O((h+1)(|V|+|E|))$ using predecessor pointers. Split the projected internal vertices with unit capacities and augment three times. The projected graph has $O(h^2)$ arcs. Recover only the selected witnesses, order intervals and apply the rules just proved. Comparing the candidate list sizes also handles unused jumps. When a longest route is changed, execute that route first. No reply is used in selecting the list.
+
+\section{Sharpness}
+Three disjoint chains of $T$ students with unit gains give $2(T-1)$ in both objectives. At the first attempted chain in a transcript with no observed refusals, its entire tail must already be known positive. Otherwise acceptance of the head followed by a hidden refusal can strand the path. If the head is known positive as well, it cost an extra probe. To see the full bound without assuming the head unprobed, refuse the last distinct vertex examined in each newly completed chain, and accept earlier examinations, until two refusals have occurred. With a refusal still possible, executing a head with an unresolved tail can never be safe. Each failed chain therefore accounts for at least $T-1$ positive probes, whether the last examination was an offer or a probe. This gives a fixed input by filling all unexamined bits positively. Conversely, preparing two tails suffices. These chains have a direct two-choice realization as below.
+
+\subsection{A chain with two additional entry points}
+For $T\ge3$, take a main chain $v_1,\ldots,v_{2T-1}$ with all gains one, accessible at $v_1,v_j,v_T$ directly from $s$, where $2\le j<T$. At $v_1$ and $v_j$ add exits to separate private chains $D$ and $B$, respectively, each with $T-1$ further vertices. Three disjoint routes are $v_1D$, $v_jB$ and the suffix from $v_T$. The full main chain is the unique longest path.
+
+\begin{figure}[htb]
+\centering\includegraphics[width=.96\linewidth]{jump.pdf}
+\caption{The general lower example. The three possible initial offers appear on the main chain. A private exit cannot rejoin it.}\label{fig:jump}
+\end{figure}
+
+On the all-positive run every $v_i$ with $2\le i\le T$, except possibly $v_2$ and $v_{j+1}$, must be probed. If it is unprobed, make it the sole refusal. Its predecessor has already accepted and has no other exit. Also probe a member of each pair $\{v_2,D_1\}$ and $\{v_{j+1},B_1\}$. Otherwise both members of a pair could refuse upon arrival at its fork. This accounts for $T-1$ different probes.
+
+Consider a run with one fixed refusal. On any forced chain that is used, each vertex after the chain's head up to the indispensable stopping position must be probed. If it was not, add it as a second refusal. All observations through entry into the chain are unchanged, and the required gain can no longer be reached. For the following counts, the extra main vertices past $T$ have no further exits.
+\begin{itemize}
+\item Refuse $v_j$. The run uses $D$, forcing $T-2$ probes past its head, or starts at $v_T$, forcing $T-1$ main vertices past $T$.
+\item If the $D$ probes are present, refuse $v_1$. A start at $v_j$ followed by the main chain needs $j-1$ vertices past $T$. The alternative exit $B$ needs $T-2$ probes past its head. A start at $v_T$ needs $T-1$ extra main probes. Every choice adds at least $j-1$ probes to the $D$ probes.
+\item If the $D$ probes are not all present, the $T-1$ extra main probes are present. Refusing $v_T$ forces the use of $B$, which needs at least $T-j-1$ probes after its head even when entered with the largest possible prefix gain.
+\end{itemize}
+These are disjoint additions to the first $T-1$ probes. The resulting bound is
+\[
+         T-1+\min\{T+j-3,\,2T-j-2\}.
+\]
+Taking $j=\floor{(T+1)/2}$ gives~\eqref{eq:gen}. The duplicate incoming unit gains at the later entries violate~\eqref{eq:src}.
+
+\subsection{A sharp strict instance}
+The next block will also be used in series. Its main route traverses five private chains $U,V,W,X,Y$, of respective lengths
+\[
+                    a,\ n,\ 1,\ m,\ 3,\qquad
+          a\in\{1,2\},\quad n,m\ge2.
+\]
+It admits four additional private chains, listed below. A chain's length is its number of new students. All moves have gain one.
+\begin{center}
+\begin{tabular}{cllc}
+\toprule
+Chain & Starts & Continues & Length\\
+\midrule
+$A$ & at the source & into $W$ & $a+n-1$\\
+$B$ & after $W$ & to the exit & $m+2$\\
+$C$ & at the source & into $Y$ & $a+n+m$\\
+$D$ & after $U$ & to the exit & $n+m+3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The full strings of chains are precisely
+\[
+        UVWXY,\quad UVWB,\quad UD,\quad AWXY,\quad AWB,\quad CY .
+\]
+Their lengths are $L,L-1,L-1,L-1,L-2,L-1$, where $L=a+n+m+4$. Set $T=L-2$. Three disjoint routes come from $UD$, $AWB$ and $CY$. The full main route is the unique longest one.
+
+\begin{figure}[htb]
+\centering\includegraphics[width=.965\linewidth]{five.pdf}
+\caption{Private chains in the strict example. An arrow enters the first student of the indicated chain. The three exit points can all lead to the next block.}\label{fig:strict}
+\end{figure}
+
+\begin{prop}\label{prop:unit}
+For this block $B_1^+=2T-3+\min(n,m)$. In particular $a=1$, $n=\floor{(T-3)/2}$, $m=T-3-n$ attain~\eqref{eq:strict} for every $T\ge7$.
+\end{prop}
+\begin{proof}
+The all-positive run forces $T-3$ main probes. These cover $U,V,X$ after their respective first students, the vertex $W$, and $Y_1$. As before at least one member of each of $\{V_1,D_1\}$ and $\{X_1,B_1\}$ must be probed.
+
+Call a bypass prepared if its list includes every vertex from position two through the shortest prefix needed on that bypass. The numbers required after the head for $A,B,C,D$ are, respectively,
+\[
+                     a+n-2,\quad m,\quad T-3,\quad n+m+1 .
+\]
+Indeed $A,C$ must be completed before the target, and for $B,D$ we subtract the greatest possible gain at their fork. Once the chain has been entered, an untested mandatory vertex can be made the second failure. Therefore every bypass used on a one-refusal input is prepared.
+
+Refuse the first vertex of $U$, the vertex $W$, or the first vertex of $Y$, separately. The respective prepared sets must meet $\{A,C\}$, $\{C,D\}$ and $\{B,D\}$. Even the earliest possible stopping position requires $Y_1$ on the main route. The minimal hitting sets are $AD,BC,CD$. Their cheapest cost in the displayed counts is $T-3+\min(n,m)$. One further payment is needed. With $U_1$ refusing, the choices $AWXY$ and $CY$ require $Y_2$ too. The choice $AWB$ forces both $A,B$ prepared, in addition to at least one of $C,D$. It contains $AD$ or $BC$ and also pays for the remaining short bypass, whose cost is at least one. Summing gives the lower bound.
+
+For equality buy the $T-3$ forced main probes and $Y_2$. If $n\le m$, prepare $A,D$ and buy $D_1,X_1$. If $n>m$, prepare $B,C$ and buy $B_1,V_1$. The first list readies two disjoint routes $AWXY$ and $UD$ up to $T$, except for their first students. The second similarly readies $UVWB$ and $CY$. With one observed refusal use a clear route, reverting to full information on a second head refusal. With all probes positive follow the main chain. A refusal at $U_1$ can be handled from the source by the other route. In the first list a refusal at $V_1$ allows the confirmed $D$ continuation. In the second a refusal at $X_1$ allows $B$. These are the only unconfirmed vertices before the target besides $U_1$. Continue the main chain after $T$ for the nominal requirement.
+\end{proof}
+
+
+\paragraph{Realization.}
+Use unit-capacity projects, distinct old projects for all students, and one idle project in each group. Each student on the graph ranks the incoming group's idle project first and their own old project second. A group of $d$ departing students starts with quota $d$. A chain's internal students each have a separate group. For a join, place the last students of the preceding chains together in one group. In particular the entrances of $W$ and $Y$ use the common groups of the last students of $V,A$ and $X,C$ respectively. At the exit the last students of $Y,B,D$ share a group. The initial group has a single immobile student and quota one, increased to two. The old assignment is forced by the order of the groups. At each move only the intended successor group of choices becomes accessible. This proves feasibility, efficiency and strict realization. It works also when the exit of one block becomes the starting group of the next.
+
+\subsection{Removing the nominal requirement}
+Take $q$ blocks in series with lengths $L_i$ summing to $T+2$. Here $T$ is the global floor. Use $a=2$ and split $L_i-6$ as evenly as possible into $n_i,m_i\ge2$. One failure in a block costs at most one unit, because the strings $UD,CY$ are disjoint and each loses just one. Two failures cost at most two by the three disjoint strings. Therefore the global floor is feasible.
+
+On a one-refusal input each block must still contribute at least $L_i-2$, since every other block contributes at most its own $L_j$. The block cannot be omitted. When we create a second failure in an unprobed mandatory interior, it strands the path before even this local minimum has been earned. Consequently the three separate tests at $U_1,W,Y_1$ force at least $L_i-5+\min(n_i,m_i)$ probes in the private bypasses of every block. They use different worlds but the list is the same.
+
+Complete the all-positive walk to the end if necessary. Its loss is at most two, so all but at most two blocks use their main chains. In each such block the $L_i-5$ forced main probes of Proposition~\ref{prop:unit} remain necessary. Making an unprobed one the sole failure prevents reaching even the local minimum. Only the last block could have been stopped early, and all these forced vertices occur by its local minimum. The charges are disjoint, so
+\[
+     B_1\ge \sum_{i=1}^q\bigl(2(L_i-5)+\min(n_i,m_i)\bigr)
+                    -2\max_i L_i .
+\]
+For sufficiently large $T$ take $q=\floor{\sqrt T}$ and balance the lengths to within one. This gives~\eqref{eq:floor} and completes the proof of Theorem~\ref{th:two}.
+
+\section{Checks and boundaries}
+The independent solver in the accompanying files tests a chosen list by partitioning all fixed worlds according to its answer vector, then recursively allowing any free offer. A separate routine computes the minimum list through inclusion-minimal sets of confirmed positives~\cite[Section 4]{report}. The lower formulas are evaluated independently of both solvers.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Example & $T$ & $L$ & Exact $B_1^+$\\
+\midrule
+Main chain with entries $1,10,20$ & 20 & 39 & 46\\
+Strict block $(a,n,m)=(1,8,9)$ & 20 & 22 & 45\\
+Strict block $(a,n,m)=(2,8,8)$ & 20 & 22 & 45\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last block has $B_1=37$ for the floor alone. The difference illustrates why the nominal requirement must be stated when a finite claim is made. Both objectives have leading coefficient $5/2$ across instances.
+
+The checks include 48 chain instances, 18 balanced strict instances and ten additional blocks. The projection algorithm also passes 12,247 graph--target tests. A further 4,472 tests force the original nominal gain to exceed the threshold on its last required step. Among these, 56 change the selected nominal route. A subset of 312 tests was checked by enumerating 155,832 fixed worlds. These are algorithmic checks on small examples. The arguments in this note are mathematical proofs on paper, separate from the Lean development of the batch recurrences.
+
+The floor-only finite maximum remains open here. Unit gains are enough for both lower families, but the extra source entries of the unrestricted example cannot be interpreted as equally ranked new projects in a strict list. The bounds rely on integer gains, a fixed vertex bit across all offers, and irrevocable acceptance. If instead the outcome can change with the project, the disjoint-tail counts do not certify an online policy.
+
+\begin{thebibliography}{9}
+\small\raggedright\setlength{\itemsep}{6pt}
+\bibitem{baier} G. Baier, T. Erlebach, A. Hall, E. K\"ohler, P. Kolman, O. Pangr\'ac, H. Schilling and M. Skutella.
+\href{https://doi.org/10.1145/1868237.1868241}{Length-bounded cuts and flows}.
+\emph{ACM Transactions on Algorithms} 7(1) (2010), article 4.
+\bibitem{bnaya} Z. Bnaya, A. Felner and S. E. Shimony.
+\href{https://ijcai.org/proceedings/2009/0080.pdf}{Canadian traveler problem with remote sensing}. IJCAI, 2009.
+\bibitem{menger} Cornell CS 6820. \href{https://www.cs.cornell.edu/courses/cs6820/2013fa/handouts/flow_applics.pdf}{Combinatorial applications of max-flow}, 2012, Section 3, Theorem 3.
+\bibitem{li} Y. Li, Y. Wu, C. Huang et al.
+\href{https://www.joconline.com.cn/zh/article/doi/10.11959/j.issn.1000-436x.2015145/}{Length-constrained disjoint paths in directed acyclic graphs using Nettree} (in Chinese).
+\emph{Journal on Communications} 36(8) (2015), 38--49.
+\bibitem{mc} D. McElfresh, M. Curry, T. Sandholm and J. Dickerson.
+\href{https://proceedings.neurips.cc/paper/2020/file/1bda4c789c38754f639a376716c5859f-Paper.pdf}{Improving policy-constrained kidney exchange via pre-screening}. NeurIPS, 2020.
+\bibitem{mol} M. Molinaro and R. Ravi.
+\href{https://arxiv.org/abs/1110.0990}{The query-commit problem}. arXiv:1110.0990, 2011.
+\bibitem{pach} J. Pach, D. P\'alv\"olgyi and G. T\'oth.
+\href{https://real.mtak.hu/15290/1/surveyfinal.pdf}{Survey on decomposition of multiple coverings}, 2013 manuscript.
+\bibitem{report} Companion technical report. \emph{The price of screening before irreversible path decisions}. Included with this note, 2026.
+\end{thebibliography}
+\end{document}

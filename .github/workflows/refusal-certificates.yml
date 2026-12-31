@@ -1,0 +1,45 @@
+name: Refusal screening finite certificates
+
+on:
+  push:
+    branches: [main, "proofs/refusal-screening-v1"]
+    paths:
+      - "problems/refusal-screening/checks/**"
+      - "problems/refusal-screening/examples/**"
+      - ".github/workflows/refusal-certificates.yml"
+  pull_request:
+    paths:
+      - "problems/refusal-screening/checks/**"
+      - "problems/refusal-screening/examples/**"
+      - ".github/workflows/refusal-certificates.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  certificates:
+    name: Finite witnesses and independent proof checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+        working-directory: problems/refusal-screening
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0 # v6.0.3
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/refusal-screening/checks
+            problems/refusal-screening/examples
+      - name: Test small hitting sets, ordered pairs, link deficits and transports
+        run: python3 -u checks/run_all.py pairs
+      - name: Validate induced matchings and their path reductions
+        run: python3 -u checks/run_all.py ports
+      - name: Enumerate the one-batch and two-batch witnesses
+        run: python3 -u checks/run_all.py bridges
+      - name: Rebuild the general mathematical certificates and compare their digests
+        run: python3 -u checks/run_all.py general

@@ -1,0 +1,27 @@
+# Finite proof checks
+
+Run the following from [the project directory](../README.md) with CPython 3.10 or later, assertions enabled. Each suite uses only the standard library. GitHub Actions can run these on a hosted runner without using the reader's computer.
+
+```bash
+python3 -B -X utf8 checks/run_all.py pairs
+python3 -B -X utf8 checks/run_all.py bridges
+python3 -B -X utf8 checks/run_all.py ports
+python3 -B -X utf8 checks/run_all.py general
+```
+
+With no suite name the driver runs all four. The [workflow](../../../.github/workflows/refusal-certificates.yml) keeps the stages distinct.
+
+| Suite | Main evidence | Limit |
+|---|---|---|
+| pairs | [Exact optimization over ordered pairs](hit_shadow.py), [threshold reduction and grouping](union_check.py), [weighted closing pairs](exchange_check.py), [nonuniform sweeps](sweep_check.py) | Exhaustive within the sizes specified by the code, with additional seeded tests. It cannot establish an infinite theorem by sampling. |
+| bridges | [Rebuild the finite case](verify_bridges.py), [test the policy](clebsch_play.py), [dual bounds](clebsch_dual.py) | One synthetic example and the finite test families in the paper. The small worst-case histories are enumerated directly. |
+| ports | [Induced matchings and graph checks](verify_ports.py) | Small instances of the constructions, including explicit tests of the modular midpoint argument. |
+| general | [All mathematical programs in the general replay](run_all.py), including [rational](isp2.py) and [integer](isp2_integer.py) versions of the small-side calculation, [two](isp_rigidity.py) [generators](isp_rigidity_integer.py) for tight cases, and the [classification audit](isp_class_audit.py) | Both two-element checks rely on the reductions in Section 5 of [the ground-set paper](../proofs/setpairs.pdf). They are separate implementations of the finite step. |
+
+The general suite reconstructs 55 outputs in an empty temporary directory and compares their SHA-256 digests after converting CRLF to LF. [Reference digests](expected.sha256) and a [selection of the finite certificates](certificates) are provided. The mathematical suite excludes the separate empirical replay on external preferences. The [example files](../examples) encode only a constructed instance. The [formal checker](../formal/README.md) uses a separate workflow.
+
+## Two tests that exclude stronger statements
+
+The family of four triples with masks 7, 25, 224 and 800 has transversal number two. Its minimal transversals of size at most three use ten points. A single split core of the stated form gives at most nine.
+
+In [the transport test](exchange_check.py), the two edges with masks 7 and 25 have witnesses 8 and 2. Both can explain the same bad closing pair with prefix mask 30 and closing point mask 1. They are not one-swap neighbors. Counting inverse choices by counting their present one-swap neighbors would be invalid. The proof uses a different count for sparse incidences.

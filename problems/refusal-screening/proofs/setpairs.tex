@@ -1,0 +1,760 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx,xcolor,enumitem,microtype,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{17354B}
+\definecolor{sea}{HTML}{096A62}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea,
+pdftitle={Ground sets and linear stability for intersecting set pairs},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{ink}\small Intersecting set pairs}
+\fancyhead[R]{\color{ink}\small Research manuscript}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\N}{\mathbb N}
+\newcommand{\bn}[1]{\binom{#1}{2}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\floor}[1]{\lfloor#1\rfloor}
+\newcommand{\ceil}[1]{\lceil#1\rceil}
+\newcommand{\sep}{\smallskip\noindent}
+\setlist{leftmargin=1.5em,itemsep=2pt,topsep=4pt}
+\setlength{\emergencystretch}{1.45em}
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\T}{\mathcal T}
+\newcommand{\D}{D}
+\newcommand{\mc}{\mathsf{C}}
+\newcommand{\Fail}{\mathsf{N}}
+\newcommand{\Yes}{\mathsf{Y}}
+\newcommand{\sg}{\mathsf{S}}
+\newcommand{\hh}{H_k(n)}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\sub}[2]{\binom{#1}{#2}}
+\newcommand{\kt}{\kappa_k}
+\newcommand{\gn}{\gamma_k}
+\newcommand{\sz}[1]{\left|#1\right|}
+\begin{document}
+\begin{center}
+{\color{ink}\LARGE\bfseries Ground sets and linear stability\\[4pt]for intersecting set pairs\par}
+\vspace{10pt}
+{\small Research manuscript \quad $\cdot$ \quad 31 December 2026\par}
+\end{center}
+\begin{abstract}
+For intersecting set pairs of sizes $k,n-k$, we prove Tuza's ground-set formula and uniqueness when $n$ exceeds an explicit quadratic threshold in $k$. When $k=3$, $n\ge222$ suffices. Bai obtained exactness for fixed $k$ and sufficiently large $n$, and for $k=2$ throughout. We use Bai's single closing-pair exchange, count all missing replacements with their permutation weights, and combine a link induction with a sweep through large links and a separate count for rare points. We also show that if at most a fraction $\delta$ of the Bollob\'as bound is lost, some $n$-set misses at most an $O(k^4\delta)$ fraction of its $k$-subsets as first sets. There is no additive error. We include a separate computational check of the two-element case, equality classifications and consequences for transversals and failed purchases.
+\end{abstract}
+
+\section{Statements and background}
+An intersecting set-pair system consists of pairs $(e_i,A_i)$ of finite sets with
+$e_i\cap A_j=\varnothing$ if and only if $i=j$. In particular all $e_i$ are distinct. Write $N_k(n)$ for the largest size of the ground set $\bigcup_i(e_i\cup A_i)$ when $|e_i|=k$ and $|A_i|=n-k$, with $n>k$. The same maximum applies with upper bounds on the two sizes, by separately padding the sets with fresh elements. Put
+\begin{equation}\label{eq:H}
+ W_k(n,h)=h+(n-h)\binom hk,\qquad
+ H_k(n)=\max_{k\le h\le n}W_k(n,h).
+\end{equation}
+Tuza's construction~\cite{tuza,iklls} uses all $k$-subsets $e$ of an $h$-set $U$ and sets $A_e$ consisting of $U\setminus e$ together with $n-h$ new points used only at $e$. This proves $N_k(n)\ge H_k(n)$.
+
+For $k\ge2$ and $n\ge k+2$, the maximizing $h$ is uniquely
+\begin{equation}\label{eq:opt}
+                    h_*=\ceil{\frac{kn}{k+1}} .
+\end{equation}
+Indeed the forward difference is $1+(kn-(k+1)h-1)\binom h{k-1}/k$. It is positive below $h_*$ and negative from $h_*$ onward. In particular $h_*<n$. For the results below use the explicit constants
+\begin{equation}\label{eq:const}
+ c_k=\frac{k(2k+1)}{1-1/(k+1)!},\qquad
+ p_k=\ceil{\left(1+\frac1k\right)^k (c_k+1)},\quad
+ n_0(k)=k+\min\{(k+1)p_k-1,128k^2\}.
+\end{equation}
+This is $O(k^2)$ and is only sufficient. For example, $n_0(3)=222$.
+
+\begin{theorem}[Ground sets]\label{th:G}
+If $k\ge2$ and $n\ge n_0(k)$, then $N_k(n)=H_k(n)$ and every extremal system is Tuza's construction at $h_*$, up to relabeling. Moreover
+\[
+             N_2(n)=h_*+(n-h_*)\binom{h_*}{2}\qquad(n\ge4).
+\]
+When $k=2$ every extremal system is Tuza's construction for $n\ge6$. Proposition~\ref{prop:eq} describes the exceptions at $n=4,5$.
+\end{theorem}
+
+\begin{theorem}[Stability]\label{th:S}
+Let $n>k\ge2$ and let an intersecting set-pair system as above have $m\ge(1-\delta)\binom nk$ pairs, $0\le\delta\le1$. Some $n$-set $U$ contains all but at most
+\[
+                (k+1)c_k \frac{n}{n-k+1}\,\delta\,\binom nk
+\]
+of its possible $k$-subsets as first sets. When $m>0$, $U$ can be chosen among the sets $e_i\cup A_i$.
+\end{theorem}
+
+\paragraph{Comparison with earlier results.}
+Bollob\'as~\cite{bol} bounds the number of pairs. Related weighted inequalities for compositions are studied by Tian and Wu~\cite{tw}. The size of the ground set is a different extremal problem due to Tuza~\cite{tuza}. We follow the notation in~\cite[pp.~1--3]{iklls} after interchanging the two sides, so $N_k(n)$ is their $n(n-k,k)$ in the range $n-k\ge k$. Iarovikova, Kupavskii, Liu, Lobatskii and Shubin~\cite[Theorem 2]{iklls} obtained the asymptotic value throughout that range as the larger parameter grows. Our focus is the dependence of the threshold on the smaller parameter. A claim of exactness for all pairs of parameters would be false. Nagy and Patk\'os~\cite{np} give a larger construction in the balanced regime, as also discussed in~\cite[p.~2]{iklls}.
+
+Bai's public Lean project~\cite{baituza} states the exact integer formula for $k=2$, $n\ge4$, and for $a=n-k\ge500(k+1)!(k+1)^{k+1}$. It includes uniqueness for the latter range and for $k=2$, $a\ge7$. The accompanying text also reports a computational uniqueness result for $a=4,5,6$. We do not claim priority for these results, the fixed-$k$ eventual assertion, or the corresponding numerical critical-hypergraph results. The new threshold in~\eqref{eq:const} for $k=3$ is $a\ge219$ versus $a\ge3{,}072{,}000$ in that project. We use its local exchange and give the details of the subsequent counting.
+
+Bai~\cite[Theorems 1.4--1.5]{bai} studies order plus size with bounded witnesses and a stability estimate for nearly full systems. Theorem~\ref{th:S} gives a linear dependence on the relative loss, as asked in Question~10.4 there, without a $1/(n-k)$ term. We use neither the order-plus-size theorem nor results on critical hypergraphs to prove Theorems~\ref{th:G}--\ref{th:S}. Section~\ref{sec:app} relates the ground-set bound to Bai's Question~10.2 and to the zero-credit fixed-batch problem of Yoo~\cite[Theorem 7 and Section 8]{yoo}.
+
+For a skew system the intersection condition is imposed only for $i<j$. Fang, Wang and Feng~\cite{fwf} determine the full skew union, and Fang, Feng and Wang~\cite{ffw} the partial ones. For sides $2,8$ their respective full and second-side maxima are $174$ and $164$. The ordinary full union here is $70$. Section~\ref{sec:partial} also gives ordinary one-sided consequences. The idea of measuring the deficit in the set-pairs inequality has a long history, including the AZ identities discussed in~\cite{ac}. Our estimate controls a specific count of missing exchanges by this deficit, uniformly in the ambient size.
+
+\section{Missing replacements and unused probability}\label{sec:defect}
+For a family $\F$ of $k$-sets let each $e\in\F$ have a witness $C_e$, disjoint from $e$ and meeting every $g\ne e$ in $\F$. We will use both $C_e=A_e$ and $C_e=A_e\cap\bigcup\F$. Write $U_e=e\cup C_e$, $h_e=|U_e|\le n$ and
+\[
+        \lambda_e=\binom{h_e}{k}^{-1},\qquad S=1-\sum_{e\in\F}\lambda_e.
+\]
+Assign independent uniform times in $[0,1]$ to the points. Ties have probability zero. The event $P_e$ that $e$ precedes $C_e$ has probability $\lambda_e$. These events are disjoint, since $C_e$ meets all other edges. This is the permutation proof of the set-pairs inequality. Call the maximum time on an edge its completion time. On $P_e$, $e$ is the unique edge completing first.
+
+A defect is a triple $(e,y,x)$ with $y\in e$, $x\in C_e$ and
+$e-y+x:=(e\setminus\{y\})\cup\{x\}\notin\F$. Let $D$ count all such triples.
+\begin{lemma}\label{lem:mass}
+For $k\ge2$ one has $D\le \kt n^{k+1}S$, with $\kt=4k(k+1)(4k)^{k+1}$.
+\end{lemma}
+\begin{proof}
+Fix a defect and write $B=e-y+x$. Take $l=1/(4kn)$. Require that the time $u$ of $y$ be at most $l$, that all $k$ elements of $B$ precede $y$, and that every other point of $U_e$ follow $y$. This has probability
+\[
+       \int_0^l u^k(1-u)^{h_e-k-1}\,du
+       \ \ge\ (1-nl)\frac{l^{k+1}}{k+1}.
+\]
+We additionally require that no edge completes strictly before $y$. This step must account for edges using points outside $U_e$.
+
+Condition on the times in $U_e$ satisfying the first requirement. An earlier edge must contain $x$, the only earlier point of $C_e$. It must use $j\ge1$ outside points because $B$ is missing. The other $k-1-j$ points belong to $e\setminus\{y\}$. For any prescribed $k-j$ points, at most $\binom{n-k+j}{j}$ edges contain them. Indeed, restrict to these edges and remove the prescribed points from all of them. Their witnesses still work, so the permutation inequality applies. Independence outside $U_e$ and a union bound now give a conditional probability of an earlier edge at most
+\[
+ \sum_{j=1}^{k-1}\binom{k-1}{j}\binom{n-k+j}{j}l^j
+ \ \le\ (1+nl)^{k-1}-1\ <\ \tfrac12 .
+\]
+The joint event therefore has probability at least $l^{k+1}/(4(k+1))$.
+
+In this event $e$ completes first, possibly tied, and $P_e$ fails because $x$ precedes $y$. No $P_g$ occurs. To count multiplicity, the time ordering determines the last point $y$ of every edge completing first. For any witnessing $e$, the early point $x$ of $C_e$ is unique. Every other witnessing edge must contain that $x$, since it meets $C_e$ and is complete by time $u$. The respective early points are distinct, as each is outside its own edge. Thus each witnessing edge contains $y$ and all the other early points. There are at most $k$ witnesses. Summing their probabilities gives $D l^{k+1}/(4(k+1))\le kS$.
+\end{proof}
+
+
+\paragraph{An alternative finite count.}
+For the machine-checked version we use a second proof with
+$\kt'=k(k+1)(2^k+1)^{k+1}$ in place of $\kt$. No independence estimate is necessary. For any missing $k$-set $B$, group edges $g$ by the subset $g\cap B$. In each nonempty group choose one $f$. Every edge of the group meets $U_f\setminus B$. For $f$ itself this uses $f\ne B$. For every other member the intersection with $C_f$ must be outside $B$, since the entire common trace in $B$ is contained in $f$. Thus some set $V_B$ of at most $2^k n$ points meets every edge outside $B$.
+
+For a defect $(e,y,x)$ with $B=e-y+x$, take $W=U_e\cup V_B$. Require that $e\cup\{x\}$ be the first $k+1$ elements of $W$, with $y$ last among these. No edge can finish before $y$, and the only earlier point of $C_e$ is $x$. The probability is
+\[
+ \frac{1}{(k+1)\binom{|W|}{k+1}}
+    \ge\frac{1}{(k+1)(2^k+1)^{k+1}n^{k+1}}.
+\]
+The same multiplicity argument gives $D\le\kt' n^{k+1}S$. These unweighted proofs are provided for comparison and to describe the scope of the finite verification. The thresholds below use the next weighted estimate.
+
+For later use, put
+\[
+ d(e,y)=\#\{x\in C_e:e-y+x\notin\F\}.
+\]
+All extensions of $e\setminus\{y\}$ to an edge of $\F$ lie in $U_e$, since the added point, unless it is $y$, must meet $C_e$. In particular if $g=e-y+x$ is present, the same extensions lie in $U_g$ and
+\begin{equation}\label{eq:exchange}
+                   |U_e\setminus U_g|\le d(e,y).
+\end{equation}
+Indeed $U_e$ consists precisely of the common $(k-1)$-set, all its possible completing points in the family, and the $d(e,y)$ missing points.
+
+
+\subsection{A polynomial loss estimate}\label{sec:poly}
+Define the weighted defect count
+\[
+     D_*=\sum_{e\in\F}\lambda_e D_e,\qquad
+     D_e=\sum_{y\in e}d(e,y).
+\]
+The next proof uses the closing pairs and the single exchange of Bai~\cite{baituza}, in particular the lemma \texttt{TuzaGen.step}. We give the argument to specify exactly which part is used. We sum over \emph{missing single replacements}, so we need no longer walk. The varying $h_e$ will be important in Section~\ref{sec:points}.
+
+\begin{lemma}\label{lem:wmass}
+For $k\ge2$,
+\begin{equation}\label{eq:wmass}
+          D_*\le c_k n S,\qquad c_k=\frac{k(2k+1)}{1-1/(k+1)!}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The empty family is immediate. Use a random order of the whole ground set, of size $v$. A closing pair $(Y,y)$ records the prefix $Y$ just before some edge is first completed, and its last point $y$. In particular $Y$ contains no edge. Each pair has probability
+\[
+                    w(Y)=\frac{|Y|!\,(v-|Y|-1)!}{v!}.
+\]
+It is good if $Y\cup\{y\}$ contains an edge $e$ and misses $C_e$. Such an edge is unique by cross-intersection. It is bad otherwise. The mass of bad pairs is $S$. For a fixed $e$ and $y\in e$ the mass of good pairs with these data is $\lambda_e/k$.
+
+For each defect $(e,y,x)$ and each good $(Y,y)$ for $e$ assign mass
+\[
+              w(Y)\min\{1, n(|Y|+1)/v\}.
+\]
+This loses at most a fraction $1/(k+1)!$ of the original mass for that defect. Indeed, conditioned on this goodness, the positions of $U_e$ are a uniform $h_e$-subset of the $v$ positions. The conditioning only restricts the relative order inside $U_e$. The rank $t=|Y|+1$ is the $k$th of these positions. For $0\le z\le1$,
+\[
+ \Pr(nt/v<z)\le\binom{h_e}k(z/n)^k\le z^k/k!.
+\]
+This is a union bound on $k$ specified positions from the sample being early, using sampling without replacement. Integrate over $z$ to bound the mean of $(1-nt/v)_+$.
+
+\paragraph{Where to send the mass.}
+Write $Y+x$ for $Y\cup\{x\}$. Use these three outcomes of the single exchange.
+\begin{enumerate}
+\item If $Y+x$ contains no edge, send to $(Y+x,y)$. It closes at $e$ and is bad because $x\in C_e$. A good prefix cannot contain $e$ and be good for another edge.
+\item Otherwise $(Y,x)$ closes. If bad, send to it.
+\item If $(Y,x)$ is good for $g$, then $g$ contains $x$ and some $z\in Y\setminus e$. Otherwise $g=e-y+x$, contrary to the defect. Fix one such $z$ by a deterministic order. Set $W=Y-z+x$. Since $g$ was the only edge in $Y+x$, the set $W$ is independent. Send to $(W,y)$, bad because of $e$ and $x$. Also $(W,z)$ is good for $g$.
+\end{enumerate}
+
+\paragraph{Inverse counts.}
+Two elementary bounds suffice. For fixed $W$, at most $n-k+1$ points $z$ give a good pair $(W,z)$. Indeed, fix one such edge $g$. Each other completing edge must meet $C_g$ outside $W$, so its last point lies in $C_g$. Also, for any bad $(W,y)$, at most $k$ pairs $(e,x)$ have
+\[
+   e\subseteq W+y,\qquad C_e\cap W=\{x\}.
+\]
+Each such $e$ contains $y$ and every other candidate's $x$, by cross-intersection. The choices of $x$ are distinct and different from $y$.
+
+In case 1 the mass sent per preimage is at most $n w(W)$ since the unscaled ratio is $(v-|W|)/|W|$. The second inverse bound gives at most $k$ preimages. In case 2 the first inverse bound gives at most $n-k+1$, since the original good closing point determines $e$. In case 3 the two bounds give at most $k(n-k+1)$ preimages, since $(e,x)$ and $z$ recover the original pair. The last two cases keep prefix size fixed. Hence each bad pair receives at most $(2k+1)n$ times its own mass. This proves~\eqref{eq:wmass}.
+\end{proof}
+
+\section{A linear stability estimate}\label{sec:linear}
+\begin{proof}[Proof of Theorem~\ref{th:S}]
+Take the full witnesses $C_e=A_e$, so $|U_e|=n$ and $S\le\delta$. With $m=0$ or $\delta\ge1/2$ the stated bound is trivial, allowing extra unused ambient points when the family is empty. Assume $m>0$ and $\delta<1/2$.
+
+Start with a uniformly chosen ordered edge, meaning a uniformly chosen member of $\F$ with its elements in uniformly random order. We update positions $j=1,\ldots,k$ once each. At step $j$ write $e$ for the current edge and $y$ for its element at position $j$. Draw a point uniformly from $U_e$ excluding just the entries in positions $1,\ldots,j-1$.
+\begin{itemize}
+\item If the point is in the current tuple, swap its position with position $j$. A swap with itself is allowed.
+\item Otherwise replace $y$ by that point in position $j$ if the resulting edge is present. If absent, record a failed update and leave the tuple unchanged.
+\end{itemize}
+At each fixed $j$ the transition matrix on ordered edges is symmetric. A nontrivial swap has a unique inverse of the same probability $1/(n-j+1)$. For a replacement leading to $g$, the removed point is in $C_g$ by the cross-intersection property. This gives its inverse with exactly the same probability. Hence the tuple is uniform at every step, without conditioning on the absence of failed updates. In particular
+\[
+  \EE d(e,y)=\frac{D}{mk}.
+\]
+By~\eqref{eq:exchange}, before step $j$ the expected number of points lost from the initial set $U_0$ to the current $U_e$ is at most $(j-1)D/(mk)$. This follows by summing the one-step losses. Sets can regain points.
+
+Couple the draws to a uniform ordered sample of $k$ distinct points from $U_0$. Until the first mismatch or failed update, the first $j-1$ positions are the sample so far. Couple the next two uniform draws on the two remaining sets of size $n-j+1$ by matching their intersection and pairing the two differences arbitrarily. This preserves both conditional marginals. After a discrepancy, continue both processes by their own rules. The probability of a first mismatch at $j$ is at most $\EE |U_0\setminus U_e|/(n-j+1)$. A first failed update at $j$ costs at most $\EE d(e,y)/(n-j+1)$ in probability. These are unconditional expectations, since the indicator of agreement so far is at most one. If neither happens, the final tuple is exactly the sample and is an edge. Consequently
+\begin{equation}\label{eq:coupled}
+  \EE\frac{\#\{B\in\binom{U_0}k:B\notin\F\}}{\binom nk}
+    \le \sum_{j=1}^k\frac{jD}{mk(n-j+1)}
+    \le \frac{(k+1)D}{2m(n-k+1)} .
+\end{equation}
+Choose an initial set at least as good as this average. Lemma~\ref{lem:wmass} gives $D=\binom nk D_*\le c_k n\delta\binom nk$. Since $m>\binom nk/2$, this proves the assertion. The relative bound is $O(k^4\delta)$ for every $n>k$ and $O(k^3\delta)$ when $n\ge2k$.
+\end{proof}
+
+The order of dependence on the deficit cannot be improved in general. From a complete system on $n$ points remove a fraction $\delta$ of the pairs, with $\delta\binom nk$ integral. No $n$-set can contain more first sets than remain in the whole system. This forces at least $\delta\binom nk$ missing sets.
+
+
+\paragraph{A second proof by finite counting.}
+We give a version with a larger constant, since it avoids conditional probabilities and can be checked using integer arithmetic. Assume $m>0$. For $0\le j\le k$ let $G_j$ count ordered pairs $(e,T)$ in which $e\in\F$, $T$ is a missing $k$-subset of $U_e$ and $|T\setminus e|\le j$. Then $G_0=0$ and
+\[
+             G_{j+1}\le 2^k(j+1)n^j D+knG_j .
+\]
+Indeed, choose $y\in e\setminus T$. If some $z\in T\setminus e$ gives a missing $e-y+z$, charge the defect $(e,y,z)$. At fixed defect there are at most $2^k$ choices for $T\cap e$ and at most $\sum_{i=0}^j\binom ni\le (j+1)n^j$ choices for the remaining points besides $z$. Otherwise choose any $x\in T\setminus e$ and put $g=e-y+x$. This is an edge. Every $z\in T\setminus g$ belongs to $C_g$, because $e-y+z$ meets $C_g$. Hence $T\subseteq U_g$ and $(g,T)$ is counted by $G_j$. Given $g$, each possible previous edge differs by one exchange, inserting a point of $C_g$. There are at most $kn$ possibilities. These two bounds count every input at least once.
+
+Let $b_0=0$ and $b_{j+1}=2^k(j+1)+kb_j$. Induction gives $nG_j\le b_j D n^j$. Write $q=\binom nk$ and let $t$ be the minimum number of missing $k$-sets inside a $U_e$. Since $mt\le G_k$ and $S=(q-m)/q$, the finite defect count gives
+\[
+        mqt\le b_k\kt' n^{2k}(q-m).
+\]
+Using $n^k\le k^k k!\,q$ and adding $q(q-m)t\le q^2(q-m)$ yields
+\begin{equation}\label{eq:arith}
+        t\le\big[1+b_k\kt'(k^k k!)^2\big](q-m).
+\end{equation}
+In particular the loss is linear in the number of missing pairs. This proves the qualitative conclusion of Theorem~\ref{th:S} with another explicit coefficient.
+
+\section{Counting points on the smaller side}\label{sec:points}
+Now use $V=\bigcup\F$ and $C_e=A_e\cap V$. For $v\in V$ define
+\[
+ h_v=\max_{e\ni v}h_e,\qquad
+ r_v=1-\sum_{e\ni v}\binom{h_e-1}{k-1}^{-1},\qquad
+ D_v=\sum_{e\ni v}\sum_{y\in e\setminus\{v\}}d(e,y).
+\]
+Thus $D_v$ counts only defects keeping $v$. The restricted pairs $(e\setminus\{v\},C_e)$ over $e\ni v$ are again intersecting, so $r_v\ge0$. Direct counting gives
+\begin{equation}\label{eq:debit}
+ \sum_v D_v=(k-1)D,\qquad
+ |V|=\sum_e h_e\lambda_e+\sum_v r_v .
+\end{equation}
+
+\begin{lemma}\label{lem:link}
+For every $v\in V$ we have
+\[
+           r_v\le \frac{(k-1)D_v}{h_v-1}.
+\]
+\end{lemma}
+\begin{proof}
+Fix an edge $e_0$ at $v$ with $h_{e_0}=h_v=h$. Let $Z_v$ consist of the proposed new points $x$ of all defects counted by $D_v$, so $|Z_v|\le D_v$. Every $k$-set $T$ with
+\[
+              v\in T\subseteq U_{e_0}\setminus Z_v
+\]
+is an edge. To see this, choose an edge $g$ containing $v$ with $T\subseteq U_g$ and with $|g\cap T|$ maximal. The starting edge qualifies. If $g\ne T$, choose $y\in g\setminus T$ and $x\in T\setminus g$. Since $y\ne v$ and $x$ is unmarked, $g'=g-y+x$ is present. Every point $z$ of $T$ outside $g'$ also lies outside $g$. As $z\notin Z_v$, the edge $g-y+z$ is present too. Its only possible meeting point with $C_{g'}$ is $z$. Thus $T\subseteq U_{g'}$, contradicting maximality.
+
+In a uniform sample of $k-1$ points from $U_{e_0}\setminus\{v\}$, the probability of encountering a marked point is at most $(k-1)D_v/(h-1)$. Adding $v$ to every unmarked sample gives a distinct edge through $v$. In the sum defining $1-r_v$ each such edge has weight at least $1/\binom{h-1}{k-1}$. This proves the inequality.
+
+\end{proof}
+
+\subsection{A complementary bound inside links}
+The upper bound on defects from Section~\ref{sec:poly} has a useful converse with a different normalization. All systems in the next lemma have a nonempty family. A quotient with zero witness size and zero numerator is read as zero.
+
+\begin{lemma}\label{lem:converse}
+Let $\mathcal E$ be a nonempty family of $q$-sets with cross-intersecting witnesses of sizes $b_e\ge0$. Let $D_e$ count the missing replacements, pairing each removed point of $e$ with an inserted point of its witness. Then
+\[
+        1-\sum_{e\in\mathcal E}\binom{q+b_e}q^{-1}
+                \ \le\ \sum_{e\in\mathcal E}\frac{D_e}{q b_e}.
+\]
+\end{lemma}
+\begin{proof}
+For one edge the right side is one if $b_e>0$, and otherwise the left side is zero. Suppose there are $m\ge2$ edges, so each witness has to meet at least one other edge. When $q=1$, $b_e\ge m-1$ and $D_e=b_e-(m-1)$. Sum $1/m-1/(b_e+1)\le D_e/b_e$ over $e$.
+
+For $q\ge2$, put $X=\bigcup\mathcal E$, $u=|X|\ge q+1$. First intersect the witnesses with $X$, using primes for the resulting sizes $b'_e\ge1$, defects and weights $\lambda'_e=1/\binom{q+b'_e}q$. For each $x\in X$ take the link, deleting $x$ from every edge containing it and keeping the restricted witnesses unchanged. The pairs in the link satisfy the same hypotheses. By induction at rank $q-1$, summing over the links gives
+\[
+ u-\sum_e(q+b'_e)\lambda'_e
+       \ \le\ \sum_e D'_e/b'_e.
+\]
+Each defect is counted in exactly $q-1$ links, and $q/\binom{q+b'_e-1}{q-1}=(q+b'_e)\lambda'_e$. Since $q+b'_e\le u$,
+\[
+    1-\sum_e\lambda'_e\le \frac q u\sum_e R'_e,
+           \qquad R'_e=\frac{D'_e}{q b'_e}.
+\]
+
+To restore the original witnesses let $\theta=1-b'_e/b_e$. Every restored point is outside $X$, so
+\[
+ R_e=\frac{D_e}{q b_e}=\theta+(1-\theta)R'_e,\qquad
+ R_e-\frac q u R'_e\ge\min\{\theta,1-q/u\}.
+\]
+The inequality uses $0\le R'_e\le1$. On the other hand
+\[
+ \lambda'_e-\lambda_e
+   =\lambda'_e\left(1-\prod_{i=1}^q\frac{b'_e+i}{b_e+i}\right)
+   \le \lambda'_e\min\{1,q\theta\}
+   \le \min\{1-q/u,\theta\}.
+\]
+Indeed $\lambda'_e\le1/(q+1)$ and $u\ge q+1$. Adding these inequalities proves the induction.
+\end{proof}
+
+\begin{corollary}\label{co:charge}
+With the notation of~\eqref{eq:debit} and $n>k\ge2$,
+\[
+            \sum_v r_v\le\sum_e\frac{D_e}{h_e-k}
+             \le\frac{\binom nk}{n-k}D_* .
+\]
+\end{corollary}
+\begin{proof}
+Apply Lemma~\ref{lem:converse} to each link at rank $k-1$. In that sum each missing replacement is counted $k-1$ times. For $h\ge k+1$ the ratio $\binom hk/(h-k)$ is nondecreasing by comparison of consecutive terms, since $(k-1)(h-k)\ge1$. The second inequality follows term by term.
+\end{proof}
+
+\subsection{A shorter bound for links with many long witnesses}\label{sec:sweep}
+A density gain will allow us to improve the threshold from cubic to quadratic in $k$. Use $B=n-k$ throughout. In the next lemma the rank is $q$ and $h_e=q+b_e$, where $b_e$ is the witness size within that system. The letter $D$ denotes its total number of defects.
+
+\begin{lemma}[A sweep in a nonuniform system]\label{lem:sweep}
+Suppose $q\ge2$, $B\ge16q$, $b_e\le B$, and let $m_0>0$ count the edges with $b_e\ge B/4$. Then
+\[
+         1-\sum_e\binom{h_e}q^{-1}
+              \ \le\ \frac{75qD}{B m_0}.
+\]
+\end{lemma}
+\begin{proof}
+Start with a uniformly random ordered edge from the $m_0$ indicated edges. Update positions $j=1,\ldots,q$ by the rule of Section~\ref{sec:linear}, using the current $U_e$ at each step. More explicitly, choose from $U_e$ outside the first $j-1$ entries. Swap if the draw is in the tuple and make the indicated replacement otherwise. Stop unsuccessfully if a replacement is missing or the new edge has $b<B/8$. Write $a_{e,j}=h_e-j+1$ for the number of possible draws.
+
+Before step $j$ the unconditional probability of being at any given live tuple on $e$ is at most
+\[
+       \frac{4a_{e,j}}{B m_0 q!}\,
+       \frac{B/8+q}{B/8+q-j+1}
+       \ \le\ \frac{6a_{e,j}}{B m_0 q!}.
+\]
+For $j=1$ this follows from the choice of the start. Each live transition at a fixed step has a unique reverse draw. For replacements this uses the witness of the new edge. Hence there are at most $a_{g,j}$ incoming draws to any ordered $g$. In passing to the next step, $a_{g,j}/a_{g,j+1}$ is at most $(B/8+q-j+1)/(B/8+q-j)$, giving the induction.
+
+The probability of a missing replacement is at most $6D/(B m_0)$ over the whole sweep. Indeed, at each step the missing draws over all ordered tuples number $(q-1)!D$. Let $L^+$ and $L^-$ be the cumulative positive and cumulative negative changes in $h$, taken in absolute value, including the transition on which the size cutoff is crossed. A missing draw contributes zero. Then
+\[
+                        \EE L^+,\ \EE L^- \ \le\ 6D/m_0 .
+\]
+For a move $e-y+x=g$, a decrease is at most $d(e,y)$ by~\eqref{eq:exchange}. There are at most $B$ possible replacements at that position. Sum with the per-draw bound $6/(B m_0q!)$. An increase is bounded in exactly the same sum read in reverse, using $d(g,x)$ and allowing all tuples as possible reverse sources, including tuples below the cutoff. Swaps contribute zero. Reaching the cutoff requires $L^->B/8$, so has probability at most $48D/(B m_0)$.
+
+Fix an ordered start. A successful ordered end on $g$ determines the entire history, since the draw at step $j$ equals the final entry in position $j$. Its conditional probability is $\prod_{j=1}^q a_{e_{j-1},j}^{-1}$, with $e_{j-1}$ the edge before that step. The mass available for this end in the sum on the left, subtracted from one, is $1/(q!\binom{h_g}q)$. The ratio of available mass to path probability is
+\[
+       \prod_{j=1}^q\frac{a_{e_{j-1},j}}{a_{g,j}}
+           \ \ge\ 1-8q L^+/B .
+\]
+Indeed each positive relative loss is at most $8L^+/B$, and factors exceeding one may be replaced by one. Sum over successful ends, then average over starts. The deficit is at most the stopping probability plus $8q\EE L^+/B$, which is at most $(54+48q)D/(Bm_0)\le75qD/(Bm_0)$.
+\end{proof}
+
+\subsection{Counting sparse incidences without a factor of $k$}\label{sec:rare}
+Return to the rank-$k$ family. Write $b_e=h_e-k$, $q=k-1$, $N=\binom nk$, and use the witnesses restricted to $V$. For a point $v$ write
+\[
+       M_v(u)=\#\{e:v\in e,\ b_e\ge u B\}.
+\]
+Call a point sparse here if $M_v(3/4)>0$ but $M_v(1/2)< B/2$.
+
+\begin{lemma}\label{lem:sparse}
+For $k\ge3$ the number of sparse points is at most
+\[
+                   \frac{480}{23}\frac{k^2}{k-1}\frac nB\,N S.
+\]
+\end{lemma}
+\begin{proof}
+For each such point $v$ choose just one edge $e$ containing it with $b_e\ge3B/4$. We count only flags for this chosen incidence. Take a good pair $(Y,y)$ for $e$, with $y\ne v$. Among the points that give good extensions of $Y$ with an edge containing $v$, there are at most $B/2+1$. Indeed, if any has witness smaller than $B/2$, all other extension points belong to that witness. Otherwise use $M_v(1/2)$, since distinct extensions give distinct edges. One of the extensions is $y$ itself. Consequently at least $B/4$ choices $x\in C_e$ do not give a good extension by an edge containing $v$. An extension that closes badly need not correspond to a missing replacement.
+
+Use the three outcomes of Lemma~\ref{lem:wmass}. Here we allow the second outcome even if the replacement is present. The third outcome requires no assumption about swaps, since the good edge $g$ lacks $v$. Scale the mass of each flag by $\min\{1,3n(|Y|+1)/(kv_0)\}$, with $v_0$ the size of the ground set. The same order-statistic argument loses at most $(k/3)^k/(k+1)!\le1/24$ of the mass for a given $e,y$. The last bound holds at $k=3$ and the ratio of consecutive terms is at most $\exp(1)/3<1$. Although the choices of $x$ depend on $Y$, there are always at least $B/4$. Thus each sparse point sends at least
+\[
+                         \frac{23}{24}\frac{q}{kN}\frac B4
+\]
+units of mass.
+
+A fixed bad pair receives at most $5kn$ times its own mass. Indeed, in outcome 1 there are at most $k$ original pairs $(e,x)$, at most $q$ marked points $v$ per pair, and a scaled mass ratio at most $3n/k$. In outcome 2 there are at most $B+1$ original good extensions and at most $q$ marks per extension. In outcome 3 split the charge equally among the
+\[
+           d=|g\cap(Y\setminus e)|=|(e\setminus\{y\})\setminus g|
+\]
+possible choices of $z$. This number is positive since the mark $v$ belongs to the set on the right. Given $(e,x)$ and $z$, the original $Y$ and $g$ are recovered. Thus at most $d$ marks contribute, cancelling the factor $1/d$. This leaves at most $k(B+1)$ times the receiving mass. Adding the three bounds gives the claim. Compare total sent and received mass.
+\end{proof}
+
+\begin{lemma}\label{lem:quadratic}
+If $k\ge16$ and $B\ge128k^2$, then
+\[
+                            \sum_{v\in V}r_v\le35 k N S .
+\]
+\end{lemma}
+\begin{proof}
+In this range $n/B\le1.001$ and $c_k\le2.1 k^2$ in Lemma~\ref{lem:wmass}. Sparse points contribute at most $23kNS$ by Lemma~\ref{lem:sparse} and $r_v\le1$.
+
+For points with $M_v(3/4)=0$, use the converse in the link as in Corollary~\ref{co:charge}. For $1\le b_e<3B/4$,
+\[
+        \frac{\binom{k+b_e}k}{b_e}
+           \ \le\ \frac4{3B}\left(\frac45\right)^k N .
+\]
+Indeed $\binom{k+b}k/b$ is increasing for real $b\ge1$ and $k\ge3$: the first three logarithmic derivative terms already sum to more than $1/b$ at $b=1$ and their products with $b$ increase. Compare at $b=3B/4$, using $(k+3B/4)/(k+B)\le4/5$. Hence these points together contribute at most
+\[
+      \frac{4}{3B}\left(\frac45\right)^k N D_*
+      \ \le\ 2 k N S,
+\]
+using that $k(4/5)^k$ decreases for $k\ge16$.
+
+All remaining points have $M_v(1/2)\ge B/2$. We claim $r_v\le600D_v/B^2$. If $M_v(1/4)\ge qB/8$, apply Lemma~\ref{lem:sweep} to that link. Otherwise consider any edge $e$ at $v$ with $b_e\ge B/2$. Among all $q b_e$ possible replacements keeping $v$, fewer than $qB/8$ lead to an edge with witness size at least $B/4$, since the resulting edges are distinct. For each removed point, if any shorter-witness neighbor occurs, the number of all other extensions of the common $(k-1)$-set besides that neighbor is at most $B/4$. In particular the number of short replacements is at most $B/4$, counting the neighbor but excluding $e$. Thus $e$ supplies at least $qB/8$ defects. Summing over the $B/2$ or more eligible edges gives $D_v\ge q B^2/16$, proving the claim by $r_v\le1$. Finally these points together contribute at most
+\[
+             \frac{600q}{B^2}D
+           \le\frac{600q}{B^2} N c_k n S\le 10 k N S .
+\]
+Adding the three contributions proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:G} for $n\ge n_0(k)$]
+By~\eqref{eq:debit} the full ground set has size at most
+\begin{align}
+ F&=|V|+\sum_e(n-h_e)=\sum_e\lambda_e W_k(n,h_e)+\sum_v r_v \label{eq:F}\\
+  &=\hh-\hh S-\sum_e\lambda_e\big(\hh-W_k(n,h_e)\big)+\sum_v r_v.\notag
+\end{align}
+Assume $\F$ is nonempty. For any positive integer $p\le(n-k+1)/(k+1)$ we have
+\[
+  \frac{\binom{n-p}k}{\binom nk}
+      =\prod_{i=0}^{k-1}\left(1-\frac{p}{n-i}\right)
+      \ge\left(\frac{k}{k+1}\right)^k .
+\]
+If $B=n-k\ge(k+1)p_k-1$, use $p=p_k$ and $h=n-p$. This gives $\hh>(c_k+1)\binom nk$. Also $B\ge k c_k$. Corollary~\ref{co:charge} and Lemma~\ref{lem:wmass} yield
+\[
+      \sum_v r_v\le\frac{c_k n}{n-k}\binom nk S
+           \le(c_k+1)\binom nk S .
+\]
+
+Otherwise $B\ge128 k^2$. This alternative requires $k\ge16$. Indeed $k=2$ is immediate by substitution, and for $3\le k\le15$, $c_k\le 2.5 k^2$ and $p_k\le7.5k^2+4$, so $(k+1)p_k\le128 k^2$. Now take $p=\floor{(B+1)/(k+1)}>105 k$. Since $(1+1/k)^k<3$ this yields $\hh>35 k\binom nk$. Apply Lemma~\ref{lem:quadratic}. In either case $F\le\hh$, with equality requiring $S=0$ and hence $D=0$.
+
+When $D=0$, every single replacement within $U_e$ is possible. The sets $U$ stay unchanged across each replacement by~\eqref{eq:exchange} in both directions. Thus all $k$-subsets of one $U$ occur with witnesses their complements in $U$. There can be no further edge $g$, since its intersection with $U$ is contained in some such $k$-subset and it would miss the corresponding witness. Hence $V=U$. Equality requires $|U|=h_*$ and, for equality in the initial union bound, all points outside $U$ must be private. This proves the equality assertion.
+\end{proof}
+
+
+\section{The case of two-element first sets}\label{sec:two}
+Here $\F$ is the edge set of a simple graph on $V$ without isolated vertices. For each $e$ choose a smallest vertex set $C_e$ disjoint from $e$ meeting all other edges. This may reduce $h_e$, which only increases $F=|V|+\sum_e(n-h_e)$. Conversely this $F$ is attained on the given graph by adding $n-h_e$ private points to each witness. We prove
+\[
+        F\le A(n),\qquad A(3)=4,\qquad A(n)=H_2(n)\quad(n\ge4).
+\]
+For $n=3$ the opposite side consists of distinct singletons. There are at most three, since a two-element first set contains every singleton except its own. Three pairs use three points, two pairs use at most four, and one uses three. This proves the base case. For $n\ge4$ use induction on $n$. A graph with at most one edge satisfies the claim. In particular we may assume $3\le h_e\le n$.
+
+\subsection{Probability charged to an edge}
+Let $e=uv$ have degrees $d\le D'$ at $u,v$, and put $h=h_e$, $t=n-h$. In this section $D'$ is a vertex degree. Write $R$ for the graph's maximum degree. Every neighbor of either endpoint belongs to $U_e$, so $1\le d\le D'\le \min(R,h-1)$ and $R\le n-1$. Give the edge the score
+\[
+          g_e=t+1/d+1/D',\qquad \sum_e g_e=F.
+\]
+For $x\in C_e$ define $r_x=|N(x)\setminus U_e|$, local to $e$, and write $K(z)=1/[z(z-1)(z-2)]$ for $z\ge3$.
+
+\begin{lemma}\label{lem:profit}
+Give each edge probability mass
+\begin{equation}\label{eq:L}
+  L_e=\binom h2^{-1}+
+     \sum_{x\in C_e:\ |N(x)\cap e|=1}K(h+r_x)
+   +4\sum_{x\in C_e:\ |N(x)\cap e|=0}K(h+r_x).
+\end{equation}
+Then $\sum_e L_e\le1$.
+\end{lemma}
+\begin{proof}
+The first terms are the disjoint permutation events $P_e$. For a point $x$ adjacent to just $u$, require that the first three points of $U_e\cup N(x)$ be $x,v$ in either order, followed by $u$. The first edges to complete are exactly $uv$ and $ux$. Indeed $V\setminus U_e$ is independent, has no neighbor in $e$, and all outside neighbors of $x$ are delayed. This event has probability $2K(h+r_x)$ and is disjoint from every $P_g$. It is charged at most twice, once at each of those two edges. The case where $x$ is adjacent just to $v$ is symmetric.
+
+If $x$ is adjacent to neither endpoint, require that the first three points be $x$ and one endpoint, in either order, followed by the other endpoint. There are four orders. The unique first edge is $e$, but $P_e$ fails. Here there is no overlap with the preceding tie events and no double counting, since the early point of $C_e$ is uniquely determined. These contributions give~\eqref{eq:L}.
+\end{proof}
+
+\paragraph{Large $n$.}
+Put $A=A(n)$ and $Q=A+1$. We need only $F<Q$. Each endpoint of degree $j$ contributes $h-1-j$ defects, so
+\begin{equation}\label{eq:rough}
+ L_e\ge\binom h2^{-1}+(2h-2-d-D')K(h+n-1).
+\end{equation}
+For $n\ge400$ we have $A\ge n^3/16$, by taking $h=\floor{2n/3}$ in~\eqref{eq:H}. When $h\le n/3$, $Q/\binom h2> n\ge g_e$. When $h>n/3$, $QK(h+n-1)>1/128\ge1/(h-1)$. For either endpoint $1/j-1/(h-1)\le(h-1-j)/(h-1)$. Since
+$Q/\binom h2>t+2/(h-1)$, we have $g_e<QL_e$ in both cases. Summation gives the result.
+
+\subsection{Restrictions on a potential counterexample}
+For smaller $n$ we give a finite arithmetic certificate. Suppose $F\ge Q$. Denote the numbers of neighbors of $u$ other than $v$, and of $v$ other than $u$, by $a=d-1$ and $b=D'-1$. Let $c$ be the number of common neighbors and put
+\[
+        X=a-c,\qquad Y=b-c,\qquad Z=h-d-D'+c .
+\]
+These are the numbers in $C_e$ adjacent to just $u$, just $v$, and neither. In particular $\max(0,d+D'-h)\le c\le d-1$. Let $i$ and $j$ count the leaves among the $X$ and $Y$ neighbors, respectively.
+
+For each edge $g$ let $t_g=n-h_g$. Define $T_u=\sum_{x\in N(u)\setminus\{v\}}t_{ux}$, and likewise $T_v$. We claim
+\begin{align}
+   T_u&\le P_u:=a\min(n-1-d,t+b),\qquad
+   T_v\le P_v:=b\min(n-1-D',t+a), \label{eq:cap}\\
+   T_u+T_v&\ge B:= A(n)-A(n-1)-1-c-i-j-t .\label{eq:need}
+\end{align}
+For $ux$ the first bound follows from $h_{ux}\ge d+1$. Its witness contains $v$. Replace $v$ by $x$ and add the neighbors of $v$ other than $u$. This is a witness for $uv$, of size at most $|C_{ux}|+b$, since the former exception $ux$ is now hit. Minimality of $C_e$ proves $t_{ux}\le t+b$.
+
+For~\eqref{eq:need} delete $u,v$ and any newly isolated points. At most $c+i+j$ points become isolated, since a remaining point that loses all neighbors was either a common neighbor or a leaf at one endpoint. Each remaining edge loses at least one witness point because its witness hit $uv$. Thus its contribution $t_g$ cannot decrease when replacing $n$ by $n-1$ and minimizing its new witness. By induction
+\[
+     A(n)+1\le F\le A(n-1)+2+c+i+j+t+T_u+T_v .
+\]
+The same estimate holds for an empty remaining graph.
+
+\paragraph{Mass at a specified maximum degree.}
+For any neighbor $x$ of $u$ other than $v$, $U_{ux}$ contains $u$, all $d$ neighbors of $u$, and the $r_x$ outside neighbors of $x$. Thus $r_x\le n-1-d-t_{ux}$. Summing over these $a$ neighbors gives the upper bound
+\[
+               S_u=a(n-1-d)-\max(0,B-P_v)
+\]
+for the sum of their $r_x$. The corresponding bound is
+$S_v=b(n-1-D')-\max(0,B-P_u)$. Among the $X-i$ nonleaves adjacent just to $u$, the mean of $r_x$ is at most
+\[
+             m_u=\min\{R-1,n-1-d,S_u/(X-i)\}
+\]
+if $X>i$. Define $m_v$ by the symmetric formula for $Y-j$. Since $K$ is decreasing and convex for $z\ge3$ (its logarithm is convex), averaging in~\eqref{eq:L} gives $L_e\ge L$, where
+\begin{align}
+ L={}&\binom h2^{-1}+4 Z K(h+R)+(i+j)K(h)\notag\\
+     &\quad +(X-i)K(h+m_u)+(Y-j)K(h+m_v).\label{eq:cert}
+\end{align}
+Omit zero terms with undefined means. All tests depend only on integers and rational numbers.
+
+\subsection{Finite verification}
+Table~\ref{tab:f2} specifies the finite part of the argument. The accompanying standard-library program \texttt{isp2.py} checks every comparison using exact fractions. No graph generation, numerical optimization or floating-point comparison enters this certificate.
+
+\begin{table}[htb]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Range of $n$ & Number of cases & Sufficient comparison\\
+\midrule
+$4,\ldots,12$ & 63 pairs $(n,R)$ & $M-R\eta<Q$ or no degree-$R$ edge\\
+$13,\ldots,93$ & 81 integers & $g_e<QL$ for each admissible edge type\\
+$94,\ldots,399$ & 306 integers & Convex bound from~\eqref{eq:rough}\\
+\bottomrule
+\end{tabular}
+\caption{The finite certificate for two-element first sets.}\label{tab:f2}
+\end{table}
+
+Here is a direct specification of the checks, including the direction of every relaxation.
+\begin{enumerate}
+\item For $94\le n\le399$ and $3\le h\le n$ check
+\[
+ \frac{Q}{\binom h2}-t-\frac{2}{h-1}
+ >2\max\left(0,1-\frac1{h-1}-Q(h-2)K(h+n-1)\right).
+\]
+This implies $g_e<QL_e$ by~\eqref{eq:rough}, maximizing the convex function $1/j-1/(h-1)-Q(h-1-j)K(h+n-1)$ at $j=1,h-1$.
+\item For $13\le n\le93$, set the degree upper bound $R=n-1$. Enumerate $3\le h\le n$, $1\le d\le D'<h$, $\max(0,d+D'-h)\le c\le d-1$, $0\le i\le X$ and $0\le j\le Y$. Discard tuples with $B>P_u+P_v$. Check $g_e<QL$ using~\eqref{eq:cert}. The implementation skips a tuple when a weaker test already suffices. In particular, a lower bound independent of $i,j$ is
+\[
+        \binom h2^{-1}+XK(h+n-1-d)+YK(h+n-1-D')+4ZK(h+n-1).
+\]
+It is affine in $c$ and its minimum is attained at an endpoint. Taking $c+i+j\le h-2$ or $c+i+j\le X+Y+c$ can also rule out~\eqref{eq:need}.
+\item For $4\le n\le12$ repeat the tuple enumeration at each $R=1,\ldots,n-1$ with $D'\le R$. If no tuple has $D'=R$, this maximum degree is impossible. Otherwise let
+\[
+           M=\max g_e/L,\qquad
+           \eta=\min_{D'=R}(ML-g_e),
+\]
+with $M$ taken over all admissible tuples. One may minimize $L$ first at fixed $h,d,D'$. Then $\eta\ge0$, and at least $R$ edges touch a vertex of degree $R$. Hence $F\le M\sum_e L_e-R\eta\le M-R\eta$. Check $M-R\eta<Q$. The smallest margin for the feasible tuple lists in this range is $1/8$, at $n=4,R=2$.
+\end{enumerate}
+These strict comparisons contradict $F\ge Q$. Integrality gives $F\le A(n)$, completing the induction and the proof of Theorem~\ref{th:G}.\hfill$\square$
+
+\subsection{Equality for two-element first sets}\label{sec:rigid}
+For a fixed graph, every maximizing pair system must use minimum witnesses inside $V$ and mutually disjoint sets of new points outside $V$. Thus it suffices to find all graphs with $F=A(n)$. Use the notation $P_j$ for a path with $j$ vertices, $C_j$ for a cycle and $+$ for disjoint union.
+
+\begin{prop}\label{prop:eq}
+For $n\ge6$ the only graph is $K_{h_*}$. The complete lists for the two smaller parameters are
+\[
+\begin{array}{c|l}
+ 4& K_3,\ 2K_2,\ 3K_2,\ K_2+P_3,\ 2P_3,\ P_4\\
+ 5& K_4,\ 2P_3,\ C_5 .
+\end{array}
+\]
+Each graph listed gives equality with any choice of minimum witnesses and distinct private points.
+\end{prop}
+
+\begin{proof}
+Call an edge full if $d=D'=h-1$. On every full edge, $g_e\le A L_e$, with equality exactly at $h=h_*$. If every edge is full, adjacent vertices have the same closed neighborhood. Each component is complete and a witness for an edge in one component contains only points of that component. It follows that there is just one component. Therefore any further equality example has a nonfull edge satisfying
+\[
+                         g_e\ge A L_e.
+\]
+For $n\ge400$ the proof following~\eqref{eq:rough} excludes this by taking $Q=A$ instead of $A+1$. The inequalities for small $h$ and for $AK(h+n-1)$ are still strict. The comparison $A/\binom h2\ge t+2/(h-1)$ can be an equality, but at least one endpoint has a defect on a nonfull edge.
+
+For the remaining $n$, perform the tests of the preceding subsection with $Q=A$ and with the right hand side of~\eqref{eq:need} decreased by one. Where the convex test has zero left side, it suffices that the expression inside the maximum other than zero is strictly negative. Convexity then gives strictness at every endpoint degree less than $h-1$. For $13\le n\le399$ these tests rule out every nonfull edge with $g_e\ge A L_e$.
+
+For $4\le n\le12$ discard a degree $R$ only when impossible or $M-R\eta<A$. Retain candidate nonfull types with $g_e\ge A L$ for the minimum permitted $L$. The only remaining types have $n\le9$ and $h\le6$. For clarity we specify the residual enumeration.
+\begin{enumerate}
+\item For each possible common-neighbor count $c$, order the $h-2$ points of $C_e$ in four groups, common, exclusive at $u$, exclusive at $v$, and adjacent to neither. Enumerate nondecreasing lists of outside degrees $r_x$ in each group. The upper bounds are $R-2,R-1,R-1,R$, respectively. In the last group $r_x\ge1$ by minimality of $C_e$. For every neighbor of $u$ require $r_x\le n-1-d$, and use $D'$ at $v$. Test $g_e\ge AL_e$ with the actual values~\eqref{eq:L}. Test the deletion inequality with each $t_{ux}$ replaced by $\min(n-1-d-r_x,t+b)$ and symmetrically at $v$. Allow every exclusive neighbor with $r_x=0$ to be a leaf.
+\item The points outside $U_e$ form an independent set, each with a nonempty neighborhood in $C_e$ and no neighbor in $e$. List multisets of nonempty subsets of $C_e$ with occurrence counts $r_x$. Each multiset specifies all outside points and their incident edges up to relabeling. Add any graph on $C_e$, keeping the exact maximum degree $R$. This includes every graph under consideration. A candidate may appear more than once.
+\item For each resulting graph compute minimum witnesses afresh, rejecting infeasible graphs. For edge $uv$ the other neighbors of $u,v$ are forced into $C_{uv}$. The remaining uncovered edges need an ordinary minimum vertex cover, found by branching on the two endpoints of one uncovered edge. A preliminary matching of uncovered edges supplies a valid lower bound on its size. Compute $F$ and keep equality.
+\end{enumerate}
+
+The program \texttt{isp\_rigidity.py} uses these steps. The 412 degree lists yield 109,366 multisets and 678,555 graph tests, counting repeated presentations. Only eight presentations remain, yielding the seven noncomplete entries in the displayed lists. The program \texttt{isp\_rigidity\_integer.py} uses the independent integer test of Section~\ref{sec:scope}. It builds the same multisets by adding a witness vertex at a time, splitting each existing neighborhood class by adjacency and introducing new points. For minimum covers it enumerates which kernel points in $U_e$ are left uncovered. If an internal edge is the exception, exactly this edge is induced by those points and all their outside neighbors must be covered. If the exception joins one of those points to an outside point $z$, they must be independent and $z$ must have just that one neighbor among them. Then all their other outside neighbors must be covered. These two criteria give the exact minimum for every exception.
+
+The two implementations give identical degree lists, multisets and graph counts by $(n,R)$. A final direct check of all minimum witnesses for the listed graphs is in \texttt{isp\_class\_audit.py}. For example $P_4$ at $n=4$ has witness sizes $1,2,1$ and gives $4+1+0+1=6$. At $n=5$ each edge of $C_5$ has witness size two, giving $5+5=10$.
+\end{proof}
+
+Graph examples in the lists are familiar from related equality problems. In particular Bai~\cite[Theorem 6.1]{baisp} already obtains $K_4,C_5,2P_3$ for a graph bound on order plus size. Here the different edges are assigned their own minimum witness sizes and the score is $|V|+\sum_e(n-h_e)$.
+
+
+\section{Consequences for failures and transversals}\label{sec:app}
+\subsection{Critical hypergraphs}
+
+A transversal meets every edge. A hypergraph is $\tau$-critical if removing any edge decreases the minimum transversal size $\tau$. Let $v_{\max}(r,t)$ be the maximum number of vertices of an $r$-uniform $\tau$-critical hypergraph with $\tau=t$ and no isolated vertices.
+
+\begin{corollary}\label{co:crit}
+For $t=3$ and every $r\ge2$, and for each fixed $t\ge3$ when $r+t-1\ge n_0(t-1)$,
+\[
+       v_{\max}(r,t)=H_{t-1}(r+t-1).
+\]
+The extremal example is unique up to isomorphism in the latter range and also for $t=3$, $r\ge4$. In particular, for transversal number three put $h=\ceil{2(r+2)/3}$. Then
+\[
+             v_{\max}(r,3)=h+(r+2-h)\binom h2 .
+\]
+\end{corollary}
+\begin{proof}
+Put $k=t-1$, $n=r+k$. For each hyperedge $A$ there is a transversal of size $t-1$ of the other hyperedges, disjoint from $A$. Indeed the transversal number drops by at most one on deleting an edge, and a transversal of the remaining family of size $t-1$ cannot meet $A$. These pairs give the upper bound by Theorem~\ref{th:G}, a reduction due to Tuza~\cite{tuza}.
+
+For equality take the second sets of the construction at $h=h_*$. Write them as $(U\setminus e)\cup P_e$ with $|e|=k$, $|P_e|=n-h\ge1$. Any $k+1$ points of $U$ form a transversal. If a proposed transversal of size $k$ uses $j$ points of $U$, then $\binom{h-j}{k-j}$ edges avoid these points. Since $h\ge k+1$, this is at least $k-j+1$, and the $k-j$ other points can meet at most $k-j$ of them. Thus $\tau=k+1$. Deleting the edge indexed by $e$ makes $e$ itself a transversal. All core points occur, proving the lower bound. For $t=3$ and $r\ge4$ use Proposition~\ref{prop:eq} with $n=r+2\ge6$. In all asserted cases the rigidity statement follows since the system of pairs for a maximum hypergraph must itself be extremal.
+\end{proof}
+
+At $r=t=3$ the two maximizers are already classified by Bai~\cite[Theorem 1.5]{baisp}. They are $K_4$ and $C_5$ with a new private point on each edge. Proposition~\ref{prop:eq} also recovers this case. The remaining first-set graph $2P_3$ gives second sets all met by the two centers, so it cannot work. At $r=2,t=3$ the only maximum graph is a matching with three edges. Indeed the only candidate with four first sets is again $2P_3$, and three second sets with transversal number three must be disjoint.
+
+The classical lower construction with a single private point appears in~\cite{glt}. For fixed $t$ the growing parameter here is the uniformity $r$. The reverse regime, fixed $r$ and sufficiently large $t$, is treated in~\cite[Theorem 1.1]{bai}. The formula in Question~10.2 there uses $s=n-h$. The cases $v_{\max}(4,3)=16$ and $v_{\max}(5,3)=25$ were already reported in its Section~10. When $r=2,3$, earlier results are summarized in~\cite[pp.~2--3,24]{bai}. The corollary covers the whole line $t=3$. The same line is covered by~\cite{baituza}. The improvement here is the threshold when $t$ varies. We do not determine all intermediate pairs $r,t$.
+
+\subsection{Fixed purchases with no contribution on failure}
+A probe, bought at most once, costs one. If successful it gives a known nonnegative integral vector. A failure gives zero. Coordinatewise demands must be attained by purchased probes. Any fixed set of at most $f$ failures is possible. A sequential policy sees each answer before choosing the next purchase. A fixed batch is chosen once before observing any answer. Let $M_f^0(a)$ be the largest possible minimum fixed cost at sequential optimum $a$, in the terminology of~\cite[Theorem 7]{yoo}.
+
+\begin{corollary}\label{co:zero}
+For $f=2$ and all $a\ge3$, and for $f\ge2$ with $a\ge n_0(f)$, one has
+\[
+                     M_f^0(a)=H_f(a).
+\]
+For example, at $a=10$, $f=2$ the answer is $7+3\binom72=70$.
+\end{corollary}
+\begin{proof}
+We give the reduction of Yoo~\cite[Sections 5.1 and 5.4]{yoo} to specify exactly where the ground-set theorem enters. Stop an optimal sequential policy upon coverage. Every leaf has at most $a-f$ successful purchases. Indeed, while a demand remains unmet and $j$ failures have been seen, the next $f-j$ purchases could all fail. This forces fewer than $a-f$ successes in an unfinished history. A final success adds just one. Each leaf's successful purchases alone cover all demands.
+
+These sets of successes have no transversal of size $f$ or less, since any such proposed transversal may be the failure set. Choose a minimal subfamily with this property. Its transversal number is $f+1$ by minimality and the single-edge deletion bound. Its union is a valid fixed batch because one of these covers survives intact. Using transversals of the family with one edge removed, as above, and padding smaller covers to size $a-f$ gives the upper bound $N_f(a)$. If $a=f+1$ the covers are singletons, so $f+1$ labels suffice.
+
+For the lower bound, Yoo's core example uses $h$ core labels and, for each $f$-subset $e$ of the core, $a-h$ private labels. For each such private label require one success from it or $e$. A fixed batch must buy every label, since any $f$ other sources of the same demand can fail. Sequentially try the core, then repair the unique possible fully failed subset. The cost is at most $a$. For completeness, when $h=f$, fail the queried cores up to the last private purchase, accepting earlier private purchases. If all cores were bought, accept the last private purchase. Otherwise fail it and all but the last remaining core in order of purchase. This forces all $a$ purchases within $f$ failures. When $h>f$, let the first purchase succeed and discard a core associated with it, either the purchased core or a member of the purchased private label's index. The demands on subsets avoiding that core form an untouched smaller example. Induction forces another $a-1$ purchases there. This adversary gives a fixed input by setting unused signs positive. Thus the sequential optimum is $a$. Taking $h=h_*$ finishes the proof, with $h=f$ allowed in the boundary case $a=f+1$.
+\end{proof}
+
+These statements refer to the cost of purchasing an actual cover. When a formal offer is free and binding, a confirmed positive can instead be used without paying for the whole certificate. Thus $H_f(a)$ cannot simply be inserted as the inquiry budget for an irreversible assignment problem. A companion manuscript~\cite{rounds} treats that model, and also studies multiple batches when failed purchases can give positive credit.
+
+
+\subsection{Counting the first side only}\label{sec:partial}
+Write $P(a,b)$ for the largest union of the first sets in an ordinary intersecting set-pair system with side sizes $a,b$. This is $n_1(a,b)$ in Tuza~\cite{tuza}, also denoted $n'(a,b)$ in the closing discussion of Fang, Feng and Wang~\cite[p.~5]{ffw}. Padding gives the same value for upper bounds on the sizes.
+
+\begin{corollary}\label{co:partial}
+Suppose $k=2$ and $n\ge4$, or $k\ge2$ and $n\ge n_0(k)$. Then
+\[
+             P(n-k,k)=P(k+1,n-k-1)=H_k(n).
+\]
+In particular $P(3,b)=H_2(b+3)$ for all $b\ge1$. In the ranges $k=2,n\ge6$ and $k\ge2,n\ge n_0(k)$, the systems maximizing either partial union are unique up to relabeling.
+\end{corollary}
+\begin{proof}
+The first value follows from Theorem~\ref{th:G} by swapping sides. Every core point occurs in a second set since $h_*\ge k+1$, and all private points occur there. The first uniqueness statement follows as well. The equality of the two partial maxima is Tuza's symmetry~\cite[Theorem 5]{tuza}.
+
+We prove the second uniqueness statement separately. Put $h=h_*$, $s=n-h\ge2$, and $b=n-k-1$. In a system maximizing $P(k+1,b)$ choose a minimal subfamily whose first sets retain their entire union. Each remaining first set has a point belonging to no other remaining first set. Mark one such point per set and remove it. Group the sets by their remaining $k$-set $e$, giving groups of sizes $m_e$. Write $Z_e$ for the marked points in the group, $V$ for the union of the reduced sets, and $Z$ for the union of the $Z_e$. These sets of marks are disjoint from $V$.
+
+A witness for $e\cup\{z\}$ must include $Z_e\setminus\{z\}$. Its remaining points can be converted to a witness $C_e\subseteq V$ for $e$ among the distinct reduced sets. Replace any marked point of a different group $g$ by any element of $g\setminus e$, delete irrelevant points, and remove duplicates. This works because the marked point occurs in just one selected first set. Thus $|C_e|\le b-m_e+1$. Form the pairs
+\[
+                         (e,C_e\cup Z_e)
+\]
+and pad the second sides to size $b+1$. Their union contains $V\cup Z$, already of size $H_k(n)$. There is no room for any padding. By Theorem~\ref{th:G}, the reduced sets are all $k$-sets of a common $h$-set $V$, and $m_e=s$ for all $e$.
+
+In the original subfamily the witness for $e\cup\{z\}$ has precisely $h-k$ slots left after including the other $s-1$ marks of its group. It must contain each $x\in V\setminus e$. Indeed, fix $y\in e$ and consider the entire group with reduced set $e-y+x$. Avoiding $x$ requires using all $s$ marks of that group. The requirements for distinct $x$ use disjoint slots, and $s\ge2$. Hence all witnesses are forced to be
+\[
+                 (V\setminus e)\cup(Z_e\setminus\{z\}).
+\]
+These pairs are Tuza's Construction 2 in~\cite[Section 2.1]{tuza}.
+
+There can be no omitted first set $T$. Write $j=|T\cap V|$. If $j\le k$, then for every $e$ containing $T\cap V$, the set $T$ needs two marks of $Z_e$ to meet all the corresponding witnesses. But there are $\binom{h-j}{k-j}\ge k+1-j$ such $e$ and just $k+1-j$ available marks. If $T\subseteq V$, its own witness needs all $s$ marks from every $k$-subset of $T$, and at least one further point for each $x\in V\setminus T$ by using groups with reduced sets consisting of $x$ and a fixed $(k-1)$-subset of $T$. This requires at least $(k+1)s+h-k-1>b$ points.
+\end{proof}
+
+For $b\ge4$ one also has $P(3,b)<N_3(b+3)$. Indeed $H_3(n)>H_2(n)$ for $n\ge7$. At $n=7$ the values are 26 and 25. For $n\ge8$ use the optimizer $h\ge6$ of $H_2(n)$ and $\binom h3>\binom h2$. This illustrates the distinction in Tuza's Problem~8(a). Theorem~\ref{th:G} verifies the proposed value in Problem~8(b) for the indicated unbalanced range, including the entire case with smaller side two in that problem. Neither assertion addresses the full problem for both sides varying.
+
+\section{Scope and verification}\label{sec:scope}
+The lower constructions, the reductions for critical hypergraphs and purchase costs, and the symmetry of the partial maximum are prior work. The principal claims to check are the weighted defect count using the exchange of~\cite{baituza}, the converse estimate in links, the resulting quadratic threshold, and linear stability. For the two-element case we give separate verification and explicit exceptions. Our threshold is not asserted to be optimal. For $k\ge3$ the exact finite range below it is not resolved here.
+
+The second certificate, \texttt{isp2\_integer.py}, independently checks all $396$ integers from 4 to 399 by clearing denominators. It uses neither the means in~\eqref{eq:cert} nor leaf enumeration. At fixed $n,R,h,d,D',c$, the drop needed from the deleted edges and newly isolated points is at least $Q-A(n-1)-2-t$. Allow each common neighbor to account for
+\[
+       1+\min(n-1-d,t+b)+\min(n-1-D',t+a)
+\]
+of this drop. For an exclusive neighbor of $u$ enumerate its outside degree $r$ from $0$ to $\min(R-1,n-1-d)$. It accounts for at most
+\[
+       \min(n-1-d-r,t+b)+{\bf1}_{r=0}
+\]
+and contributes $K(h+r)$ to the mass. This allows every vertex with $r=0$ to be a leaf, a relaxation. Use the opposite degrees at $v$. A dynamic program minimizes total mass over choices meeting the remaining required drop. At each step subtract that neighbor's allowed drop from the requirement and add its mass. With no neighbors left the minimum is zero for a nonpositive requirement and infinity otherwise. The base term and the term $4ZK(h+R)$ are added separately. The same maximum-degree argument now applies. After elementary screening, 6,378 local programs suffice. Both certificates share the analytic reductions in Section~\ref{sec:two}.
+
+A separate check, \texttt{isp\_examples.py}, covers 29,260 small systems, 540,642 defects, 211,544 permutations and 460,098 ordered draws across its test ranges. These are implementation checks only.
+
+The Lean 4.28.0 files include \texttt{Screening.Pairs.exactGround} for the maximum over all finite labeled systems, including attainability, under $n\ge\max\{4k,16,16(k-1)^2\kt'\gn\}$, where $\gn=2\cdot4^k k!$. This larger threshold is associated with the unweighted proof. They include \texttt{Screening.Pairs.Sys.stability} for~\eqref{eq:arith}. The finite permutation argument is used in both. The weighted estimate, the link converse, the quadratic threshold, the closed form for $h_*$, rigidity, the estimates using continuous times and coupling, the special proof at $k=2$ for smaller $n$, and the applications have separate mathematical proofs outside that verification. The manuscript has not been independently refereed.
+
+
+\paragraph{Reproducing the calculation.}
+{\raggedright Run the five programs \texttt{isp2.py}, \texttt{isp2\_integer.py}, \texttt{isp\_rigidity.py}, \texttt{isp\_rigidity\_integer.py} and \texttt{isp\_class\_audit.py} in that order with Python 3.10 or later and assertions enabled. No solver or external data are used. The last program compares the two lists of outside degrees and the two generators of multisets, and exhausts all minimum witnesses in the exceptional graphs. As an additional check, the graph counts by size are given below. The maximum degree and local kernel are part of each presentation.\par}
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$n$ & Degree lists & Multisets & Presentations & Noncomplete types attaining $A$ \\
+\midrule
+4 &26&46&40&5\\
+5 &50&79&67&2\\
+6 &51&303&509&0\\
+7 &57&690&1,509&0\\
+8 &211&100,525&656,969&0\\
+9 &17&7,723&19,461&0\\
+\midrule
+Total &412&109,366&678,555&7\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\begin{thebibliography}{99}
+\small\raggedright\setlength{\itemsep}{7pt}
+\bibitem{ac} R. Ahlswede and N. Cai.
+\href{https://www.math.uni-bielefeld.de/ahlswede/homepage/public/80.pdf}{A generalization of the AZ identity}.
+\emph{Combinatorica} 13 (1993), 241--247.
+\bibitem{bai} X. Bai.
+\href{https://doi.org/10.5281/zenodo.25522003}{The order of $\tau$-critical $r$-uniform hypergraphs}.
+Zenodo preprint, 22 December 2026. Especially Theorems 1.1, 1.4, 1.5 and Questions 10.2, 10.4.
+\bibitem{baituza} X. Bai.
+\href{https://github.com/Gtorens/tuza-set-pair-lean/tree/a18b8cc2a4fca632410e3b5d38baa046d12ca637}{Tuza's problem on intersecting set-pair systems in Lean 4}.
+Public project, December 2026. See the README, \texttt{TuzaSetPair/Statements.lean} and the single exchange in
+\href{https://github.com/Gtorens/tuza-set-pair-lean/blob/a18b8cc2a4fca632410e3b5d38baa046d12ca637/TuzaSetPair/General/Walk.lean}{\texttt{General/Walk.lean}}.
+\bibitem{baisp} X. Bai.
+\href{https://doi.org/10.5281/zenodo.25513378}{A proof of the Szemer\'edi--Petruska conjecture}.
+Zenodo preprint, 22 December 2026. Especially Theorems 1.5 and 6.1.
+\bibitem{bol} B. Bollob\'as.
+\href{https://doi.org/10.1007/BF01904851}{On generalized graphs}.
+\emph{Acta Math. Acad. Sci. Hungar.} 16 (1965), 447--452.
+\bibitem{ffw} Y. Fang, T. Feng and X. Wang.
+\href{https://arxiv.org/abs/2604.27334}{The maximum size of the partial ground set of skew Bollob\'as systems}.
+\href{https://doi.org/10.1007/s10474-026-01594-y}{\emph{Acta Math. Hungar.} (2026)}. Theorems 1.3--1.4 and final discussion of the arXiv version.
+\bibitem{fwf} Y. Fang, X. Wang and T. Feng.
+\href{https://doi.org/10.1016/j.disc.2025.114650}{A note on the maximum size of the ground set of skew Bollob\'as systems}.
+\emph{Discrete Math.} 348 (2025), 114650.
+\bibitem{glt} A. Gy\'arf\'as, J. Lehel and Zs. Tuza.
+\href{https://doi.org/10.1016/0095-8956(82)90065-X}{Upper bound on the order of $\tau$-critical hypergraphs}.
+\emph{J. Combin. Theory Ser. B} 33 (1982), 161--165.
+\bibitem{iklls} E. Iarovikova, A. Kupavskii, H. Liu, I. Lobatskii and Y. Shubin.
+\href{https://arxiv.org/abs/2611.36499}{Ground sets of intersecting set-pair systems and maximal intersecting families}.
+arXiv:2611.36499v1, 2026. Especially Construction 2 and Theorem 2.
+\bibitem{np} Z. L. Nagy and B. Patk\'os.
+\href{https://www.combinatorics.org/ojs/index.php/eljc/article/view/v22i1p83}{On the number of maximal intersecting $k$-uniform families and further applications of Tuza's set pair method}.
+\emph{Electron. J. Combin.} 22 (2015), P1.83.
+\bibitem{tw} A. Tian and Y. Wu.
+\href{https://doi.org/10.26493/1855-3974.3506.7a1}{Bollob\'as set pair inequalities for compositions}.
+\emph{Ars Math. Contemp.} 25 (2025), P4.04.
+\bibitem{tuza} Zs. Tuza.
+\href{https://doi.org/10.1016/0095-8956(85)90043-7}{Critical hypergraphs and intersecting set-pair systems}.
+\emph{J. Combin. Theory Ser. B} 39 (1985), 134--145.
+\bibitem{yoo} J.-h. Yoo.
+\href{https://doi.org/10.5281/zenodo.24983454}{The adaptivity gap for covering with a bounded number of failed probes}.
+Zenodo preprint, version 2, 9 December 2026. Especially Theorems 5 and 7 and Section 8.
+\bibitem{rounds} Companion manuscript. \emph{Exact batch costs under bounded refusals before irreversible offers}. Included with this paper, 2026.
+\end{thebibliography}
+\end{document}

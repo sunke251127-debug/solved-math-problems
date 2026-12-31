@@ -1,0 +1,447 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx,xcolor,enumitem,microtype,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{17354B}
+\definecolor{sea}{HTML}{096A62}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea,
+pdftitle={Weighted set pairs and small minimal hitting sets},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{ink}\small Set pairs and small transversals}
+\fancyhead[R]{\color{ink}\small Research manuscript}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\N}{\mathbb N}
+\newcommand{\bn}[1]{\binom{#1}{2}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\floor}[1]{\lfloor#1\rfloor}
+\newcommand{\ceil}[1]{\lceil#1\rceil}
+\newcommand{\sep}{\smallskip\noindent}
+\setlist{leftmargin=1.5em,itemsep=2pt,topsep=4pt}
+\setlength{\emergencystretch}{1.45em}
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\TT}{\mathsf T}
+\newcommand{\DD}{D_{k,t}}
+\newcommand{\bb}{\mathop{\bigwedge}\nolimits}
+\begin{document}
+\begin{center}
+{\color{ink}\LARGE\bfseries Weighted set pairs and the union\\[4pt]of small minimal hitting sets\par}
+\vspace{8pt}
+{\small Research manuscript \quad $\cdot$ \quad 31 December 2026\par}
+\end{center}
+\begin{abstract}
+Let $M_d(K,t)$ be the largest possible number of vertices occurring in inclusion-minimal hitting sets of size at most $K$ in a hypergraph of rank at most $d$ and transversal number $t$. We obtain a sharp asymptotic formula throughout $1\le t\le K$ for $d=3$. If $t/K\to\alpha\in(0,1)$, the leading coefficient of $K^3$ is $\alpha(2-\alpha)^2/16$ up to $\alpha=2/3$, and $(1-\alpha)\alpha^2/2$ thereafter. Near $K=t$ the answer is asymptotic to $(K-t+1)t^2/2$. In particular, the leading term reflects the slack in the budget, as asked by Damaschke and Molokov. We give finite bounds for all ranks and the same one-variable optimization in higher ranks. Our main tool is a weighted skew two-families inequality with lower bounds on the dimensions of intersection with one fixed subspace. We also identify the unrestricted maximum with Tuza's partial ground-set parameter and describe all extremal hypergraphs in the rigid range.
+\end{abstract}
+
+\section{The two problems}
+All hypergraphs here are finite with nonempty edges. A transversal, or hitting set, meets all edges. Let $\tau(\cH)$ be the minimum size of one. Set
+\[
+ U_K(\cH)=\bigcup\{F:F\text{ is an inclusion-minimal transversal of }\cH,\ |F|\le K\}.
+\]
+The distinction between inclusion-minimal and minimum is essential. We write $M_d(K,t)$ for the maximum of $|U_K(\cH)|$ when $\tau(\cH)=t$ and every edge has size at most $d$, and $M_d(K)$ for the maximum over $t$. We take $1\le t\le K$. For $K<t$ the union is empty.
+
+For example, suppose that a fixed list of feasible ways to complete an assignment is given. Each way requires the cooperation of a set of people, an edge of $\cH$. A refusal set blocks all ways precisely when it is a transversal. For every refusal set $R$ with $|R|\le K$,
+\[
+    R\text{ blocks all ways}\quad\Longleftrightarrow\quad
+    R\cap U_K(\cH)\text{ blocks all ways}.
+\]
+Indeed, trim any blocking set to a minimal one. Each person in the union is indispensable to this test, since deleting that person from a witnessing minimal set changes the answer. This identifies the smallest roster of variables on which this Boolean test depends. It gives no automatic bound on the cost of choosing a sequence of irreversible offers, where the order of decisions matters. Nor is every hypergraph necessarily realizable as a family of paths in a given assignment graph.
+
+Damaschke and Molokov~\cite{dm} studied this extremum in the context of combinatorial inference. They proved $M_2(K,t)=t(K-t+2)$, gave a general construction, and asked whether the leading term at rank three could incorporate the factor $K-t$ when $K$ is close to $t$. At $K=t$ the critical-hypergraph contribution persists. We separate it from the remaining vertices.
+
+Put $k=d-1$, $s=K-t$, and take $d\ge3$ unless stated otherwise. Define
+\begin{equation}\label{opt}
+ \DD(h)=\binom hk-\binom{h-t}k,\qquad
+ L_d(K,t)=\max_{1\le m\le s+1}m\DD(K+k-m).
+\end{equation}
+Here $m$ is an integer. Binomial coefficients outside their usual range are zero.
+
+\begin{theorem}\label{main}
+For every fixed $d\ge3$,
+\[
+ L_d(K,t)\ \le\ M_d(K,t)\ \le\ L_d(K,t)+O_d(tK^{d-2})
+\]
+uniformly for $1\le t\le K$. In particular $M_d(K,t)\sim L_d(K,t)$ whenever $K-t\to\infty$. At rank three we have, uniformly in the entire range,
+\[
+                M_3(K,t)=L_3(K,t)\big(1+O(K^{-1/3})\big).
+\]
+The last estimate uses the published asymptotic critical-triple bound of K\'ezdy and Lehel~\cite{kl,equiv}. For higher ranks we state separately the consequence of using a recent preprint.
+\end{theorem}
+The finite bounds are in Theorem~\ref{finite}. The rank-three optimization and its two endpoints are in Corollary~\ref{rankthree}. The unrestricted maximum and its equality cases are discussed in Section~\ref{exact}.
+
+\paragraph{A weighted inequality.}
+Let $T$ be a fixed $t$-dimensional subspace of a finite-dimensional vector space. Use the standard coordinate notation $[n]=\{1,\ldots,n\}$, with $[0]=\varnothing$. For $0\le p,q$, $p+q\le t$, $a\ge p$, $b\ge q$, put
+\begin{align}
+ \cD_{a,b}&=\{I\subseteq[a+b]: |I|=a,\ p\le |I\cap[t]|\le t-q\},\label{D}\\
+ D(a,b)&=|\cD_{a,b}|=\sum_{j=p}^{t-q}\binom{\min(t,a+b)}j
+                       \binom{(a+b-t)_+}{a-j}.\nonumber
+\end{align}
+Here $x_+=\max\{0,x\}$. If $a+b\le t$ the layer is full. It is always nonempty under these conditions.
+
+\begin{theorem}[Weighted pairs with a fixed subspace]\label{wedge}
+Over any field, suppose $(A_i,B_i)_{i=1}^r$ are pairs of subspaces with
+\[
+ A_i\cap B_i=0,\qquad A_i\cap B_j\ne0\quad(i<j).
+\]
+Write $a_i=\dim A_i$, $b_i=\dim B_i$. Suppose $a_i$ is nondecreasing and $b_i$ nonincreasing. If
+\[
+      \dim(A_i\cap T)\ge p,\qquad \dim(B_i\cap T)\ge q\quad(1\le i\le r),
+\]
+then
+\begin{equation}\label{lym}
+                         \sum_{i=1}^r\frac1{D(a_i,b_i)}\le1 .
+\end{equation}
+Equality is possible for every fixed pair of dimensions $a,b$ satisfying the bounds in~\eqref{D}, with an ambient space of sufficiently large dimension.
+\end{theorem}
+For equality take the coordinate pairs $I,[a+b]\setminus I$ for all $I\in\cD_{a,b}$, with $T$ spanned by the first $t$ coordinates. For sets one may simply replace points by independent basis vectors.
+
+\begin{corollary}\label{cover}
+Suppose distinct $k$-sets $I$ all meet a fixed set of size $t\ge1$. Let $C_I$ avoid $I$ and meet all the other $k$-sets. Write $h_I=k+|C_I|$. Then
+\[
+ \sum_I\frac1{\binom{h_I}k-\binom{(h_I-t)_+}k}\le1 .
+\]
+\end{corollary}
+\begin{proof}
+Order the pairs by decreasing witness size and use $p=1,q=0$ in Theorem~\ref{wedge}.
+\end{proof}
+This is the form needed for~\eqref{opt}. Section~\ref{alt} gives a different proof in the graph case. For $t=1$ one recovers the usual bound after deleting a common point. For $k=2$ and $h_I\ge t$, the denominator is $t(h_I-(t+1)/2)$.
+
+\paragraph{Prior work on pairs.}
+The hypotheses on dimension order come from the weighted skew theorem of Scott and Wilmer~\cite[Theorem 4.5]{sw}. Their theorem, over the reals, is recovered at $p=q=0$. Our method also uses projections of exterior powers and growth by upper shadows. Yue, Lv, Sziklai and Wang~\cite[Theorem 1.6]{ylsw} proved the same numerical bound for constant dimensions, exact intersection types $p,q$ and $t\le\min(p+b,a+q)$. Wu, Li, Lu and Feng~\cite[Theorem 1.6]{wllf} obtain a product of binomial coefficients for a direct-sum decomposition, with monotonicity in each part. Here the pairs need not split along a fixed complement of $T$, and their intersection dimensions with $T$ need not be monotone. Our argument tracks normalized ranks on the truncated layers~\eqref{D}. The separate antecedents are important even when using only the set corollary.
+
+\section{Rank growth on truncated layers}\label{proof}
+We give the proof to make explicit both changes of dimension. Order subsets of a given size by colexicographic order. Of two different sets, the one containing the largest point in the symmetric difference comes later. In particular sets avoiding the last coordinate precede the ones using it.
+
+\begin{lemma}[Adjacent layers]\label{match}
+Let $\cP_\ell$ be the $\ell$-subsets of $[u]$ having between $p$ and $t-q$ points in $[t]$. If $\cP_\ell$ and $\cP_{\ell+1}$ are nonempty, there is a coupling of their uniform distributions supported on containments. Consequently the upper shadow of any subfamily of $\cP_\ell$ occupies at least its original fraction of the next layer.
+\end{lemma}
+\begin{proof}
+Write $c=\min(t,u)$, $v=u-c$. The number $J_\ell$ of first-block points in a uniform member of $\cP_\ell$ has masses proportional to $\binom cj\binom v{\ell-j}$ for $p\le j\le t-q$. Its support is an integer interval with endpoints nondecreasing in $\ell$. On the common support the ratio of the next masses to the current masses is proportional to
+\[
+                         \frac{v-\ell+j}{\ell+1-j},
+\]
+increasing in $j$. Thus the two normalized mass functions cross at most once from smaller to larger, including any support tails. It follows that $J_{\ell+1}$ stochastically dominates $J_\ell$. Apply the same argument to the second-block counts $\ell-J_\ell$. Their support endpoints are $\max(0,\ell-c,\ell-t+q)$ and $\min(v,\ell-p)$, also nondecreasing. Thus $J_{\ell+1}$ is stochastically bounded above by $J_\ell+1$. Using the same uniform quantile for the two first-block counts gives
+\[
+                 J_\ell\le J_{\ell+1}\le J_\ell+1.
+\]
+Independently order each block uniformly, and in each take the corresponding initial segments. The larger set contains the smaller. This also proves the shadow assertion.
+\end{proof}
+
+Choose a basis of the ambient space starting with a basis of $T$ and a target of dimension $N\ge\max(t,\dim V,\max_i a_i+\max_i b_i)$. Map the ambient space $V$ to this target by a matrix $P$ of independent variables, subject only to zero entries in rows $>t$ of the first $t$ columns. We work over the field of rational functions in the free entries. This convention also handles finite ground fields. Projection onto the first $n_i=a_i+b_i$ coordinates is injective on $A_i+B_i$. Indeed, for a single pair, a basis of its intersection with $T$ can be sent to distinct initial coordinates, and the other basis vectors to the remaining coordinates, extending the map on $T$ and then on $V$. The resulting determinant is a nonzero polynomial. All the required determinants are therefore nonzero over our field.
+
+For each $A_i$, let $w_i$ be the wedge of the images of one basis. Given any set $E$ of processed indices and a state $a\ge\max_{i\in E}a_i$, $a\ge p$, $b\ge q$, $a+b\le N$, form the space
+\begin{equation}\label{space}
+  W_a(E)=\sum_{i\in E} w_i\wedge\bb^{a-a_i}\mathbb F^N
+        \ \subseteq\ \bb^a\mathbb F^N ,
+\end{equation}
+where $\mathbb F$ is our rational function field. Use the zero space for $E=\varnothing$. Form a matrix of generators in the usual exterior basis, with one column per generator, taking the arbitrary factors in~\eqref{space} from the coordinate basis. Read only the rows in $\cD_{a,b}$ in colex order. Let $\cF_{a,b}(E)$ be its pivot rows, those independent of earlier rows, and let
+\[
+                 \rho_{a,b}(E)=\frac{|\cF_{a,b}(E)|}{D(a,b)}.
+\]
+Every coordinate having fewer than $p$ first-block indices vanishes on $W_a(E)$, since $w_i$ has at least $p$ factors from the first block. Coordinates with more than $t-q$ such indices cannot contribute to a top wedge with the projected $B_j$ at its own state. These two observations explain the asymmetric treatment of the deleted rows.
+
+\begin{lemma}[Shifts within the allowed rows]\label{shift}
+If $I$ is a pivot, $z\in I$, $y\notin I$, $1\le y<z$, and $J=I-z+y$ belongs to the layer, then $J$ is a pivot.
+\end{lemma}
+\begin{proof}
+Add target row $z$ to row $y$ of $P$. This is an invertible substitution of its free variables preserving the prescribed zeros. Thus every prefix rank, and in particular the pivot status of $J$, remains unchanged. Equivalently, apply this shear to the \emph{whole} space~\eqref{space}. Its action on the arbitrary exterior factors is an invertible change of column generators within each block, so it does not affect row dependencies.
+
+Write $R_L$ for an original row. The transformed row at $J$ is $R_J\pm R_I$. Each transformed row earlier than $J$ is either unchanged or of the form $R_L\pm R_{L-y+z}$ with $L<J$, $y\in L$, $z\notin L$. In the latter case $L-y+z<I$ by the colex rule. The replacement cannot increase the first-block count. If it leaves the layer by decreasing that count below $p$, the extra row is zero. All earlier transformed rows thus lie in the span of the original allowed rows before $I$. If $J$ were a nonpivot, so would it be after the shear, forcing $R_I$ into this span. This contradicts the choice of $I$.
+\end{proof}
+
+\begin{lemma}[Two monotone moves]\label{moves}
+For fixed $E$ and valid states,
+\[
+ \rho_{a,b-1}(E)\ge\rho_{a,b}(E),\qquad
+ \rho_{a+1,b}(E)\ge\rho_{a,b}(E).
+\]
+\end{lemma}
+\begin{proof}
+Let $n=a+b$. For the first move, split the allowed layer according to use of $n$. Its part avoiding $n$ is exactly $\cD_{a,b-1}$, an initial segment with unchanged pivots. If $n>t$, deleting $n$ from the other part gives the layer of $(a-1)$-sets on $[n-1]$ with the same bounds on the first block. For $n\le t$ both parts, after deletion where necessary, are full layers by validity of the two states. In either case Lemma~\ref{shift} puts the upper shadow of the shortened pivots into the avoiding pivots. By Lemma~\ref{match} (or its full-layer case) the avoiding pivot density is at least the using density. An empty using part is harmless.
+
+For the second move consider a pivot $I$ at the old state. Some vector in $W_a(E)$ has first nonzero allowed coordinate $I$, by elementary row independence. Wedge it with the coordinate vector $e_z$ for $z\in[n+1]\setminus I$ if $I+z$ is allowed. The result belongs to $W_{a+1}(E)$ and its first nonzero allowed coordinate is $I+z$. Indeed, any possible earlier contribution comes from a coordinate $J<I$, hence from $[n]$. Too few first-block points give zero, and too many cannot become allowed by adding one point. Thus $I+z$ is a pivot. Among rows avoiding $n+1$, Lemma~\ref{match} gives at least the old density whenever that part is nonempty. Among rows using $n+1$, removing it identifies this part with the old layer, so again the density is at least the old one. If $n+1\le t$ this identification holds because the two states give full layers.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{wedge}]
+Start with $E=\varnothing$ at $(a_1,b_1)$, ignoring the vacuous empty system. At state $(a_i,b_i)$ add index $i$ to $E=\{1,\ldots,i-1\}$. Project to the first $a_i+b_i$ coordinates and wedge with a basis wedge of the projected $B_i$. This linear functional on $a_i$-vectors vanishes on the earlier space by cross-intersection. It is nonzero on $w_i$ by injectivity. It vanishes on coordinates with more than $t-q$ first-block entries because $B_i$ has at least $q$ factors from that block. All coordinates with fewer than $p$ entries already vanish on the vectors tested. Hence the new column increases the \emph{restricted} rank by one. This increases $\rho$ by $1/D(a_i,b_i)$. Between indices first raise $a$ to $a_{i+1}$, then reduce $b$ to $b_{i+1}$. Both moves are admissible and cannot decrease $\rho$ by Lemma~\ref{moves}. The final density is at most one.
+\end{proof}
+
+
+\subsection{A separate proof for covered graphs}\label{alt}
+The only instance of Corollary~\ref{cover} needed at rank three is $k=2$. Here is another verification, avoiding both the shifted-row assertion and the truncated shadow coupling. It suffices to work over the reals for a graph.
+
+For any subgraph take generic column vectors for its vertices in $\mathbb R^n$, and let $W$ be the span of the bivectors for the edges. Write $r_n=\dim W$ and $D_n=\binom n2-\binom{(n-t)_+}2$. If $L$ is the span of the vectors at the $t$ covering vertices, then $W\subseteq L\wedge\mathbb R^n$, so $r_n\le D_n$. We claim for $n\ge3$ that
+\begin{equation}\label{alternative}
+                    \frac{r_{n-1}}{D_{n-1}}\ge\frac{r_n}{D_n}.
+\end{equation}
+
+Take a generic direction $v$, project by $\pi:\mathbb R^n\to\mathbb R^n/\langle v\rangle$, and put $E(v)=\{x:v\wedge x\in W\}$. The projected rank is $r_{n-1}$, since the vertex vectors and direction can be chosen jointly generic. In detail, the maximal rank in dimension $n-1$ is attained by some projection of some configuration, by lifting the configuration with last coordinate zero. Nonvanishing minors then give this rank on an open dense set, simultaneously with the other generic ranks. The rank loss is $a=\dim E(v)-1$, since the kernel on bivectors is $v\wedge\mathbb R^n$. Also $a\le u=\min(t,n-1)$: when $t<n$, reduction modulo $L$ shows $E(v)\subseteq L+\langle v\rangle$.
+
+For any $x\in E(v)$ and $w\in\mathbb R^n$ there is a differentiable choice $x(b)\in E(v+bw)$ near $b=0$ with $x(0)=x$. Indeed the matrix of $z\mapsto(v+bw)\wedge z\bmod W$ has locally constant rank at $0$ by genericity of $v$. Keep the free coordinates fixed and solve with a nonsingular minor. Differentiate $(v+bw)\wedge x(b)\in W$ at zero and project by the \emph{fixed} $\pi$. The image of $W$ contains $\pi(w)\wedge\pi(x)$. It therefore has dimension at least
+\[
+ a(n-1)-\binom{a+1}2
+   \ \ge\ a\left(n-1-\frac{u+1}{2}\right)
+   = a\,\frac{D_{n-1}}{D_n-D_{n-1}} .
+\]
+Since $r_n=r_{n-1}+a$, this proves~\eqref{alternative}.
+
+Order the edges by decreasing $|C_I|$. At dimension $2+|C_I|$, adding $I$ to the earlier edges raises the generic rank by one, as witnessed by wedging with the columns of $C_I$. Reducing dimension between additions cannot decrease the normalized rank by~\eqref{alternative}. It is at most one at the end, proving the desired weighted inequality.
+
+\section{Finite bounds with a prescribed transversal number}
+Call a family critical if deleting any one edge lowers its transversal number. Let $v_d(t)$ be the largest possible size of the support (union of the edges) of such a family of rank at most $d$ with transversal number $t$. This is the familiar uniform parameter. To see this, pad each edge separately with new points to size $d$. Any transversal of the padded family can be returned to the original by replacing each new point by a point of its own edge. Transversal numbers of all subfamilies are unchanged. In particular $v_d(t)=O_d(t^{d-1})$ by Gy\'arf\'as, Lehel and Tuza~\cite{glt}.
+
+\begin{lemma}[Threshold reduction]\label{thin}
+For any $K\ge1$, a subfamily $\cG\subseteq\cH$ exists with the following properties.
+\begin{enumerate}
+\item A set of size at most $K-1$ hits $\cG$ if and only if it hits $\cH$.
+\item For each $e\in\cG$, some $B_e$ of size at most $K-1$ avoids $e$ and hits every other edge of $\cG$.
+\item Every inclusion-minimal transversal of $\cH$ of size at most $K$ remains inclusion-minimal for $\cG$. Thus $U_K(\cH)\subseteq\supp\cG$. If $\tau(\cH)=t\le K$, then $\tau(\cG)=t$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Choose a minimal subfamily preserving the tests in the first assertion. If $e$ is removed from it, some test previously failing succeeds, giving $B_e$. For any specified minimal $F$, removal of a point leaves a failing test of size at most $K-1$. Thus $F$ remains minimal. The assertion about $t$ follows by considering all sets of size less than $t$ and a minimum transversal of $\cH$.
+\end{proof}
+
+\begin{theorem}\label{finite}
+For $d=k+1\ge3$, $1\le t\le K$, $s=K-t$, we have
+\begin{align}
+ M_d(K,t)&\ge \max_{1\le m\le s+1}\{h+m\DD(h):h=K+k-m\},\label{lb}\\
+ M_d(K,t)&\le v_d(t)+s\binom{K+k}k,\label{ub1}\\
+ M_d(K,t)&\le v_d(t)+\max_{1\le m\le s}(m+k)\DD(K+k-m),\label{ub2}
+\end{align}
+where the empty maximum in~\eqref{ub2} is zero. In particular $M_d(t,t)=v_d(t)$. The estimate~\eqref{ub1} also holds for $d=2$.
+\end{theorem}
+
+\begin{proof}[Construction for~\eqref{lb}]
+Let $X$ have size $h=K+k-m\ge t+k-1$, with a fixed $t$-subset $T$. For every $k$-subset $I$ of $X$ meeting $T$ introduce a private group $Z_I$ of $m$ new points. Take all edges
+\[
+                    I\cup\{z\},\qquad z\in Z_I.
+\]
+This restricts the core construction in Damaschke and Molokov~\cite[Proposition 13]{dm} to the $k$-sets meeting $T$. The set $T$ hits. Any hitting set can replace its private points by core points in their respective indices at no increase in size. A core set of fewer than $t$ points leaves at least $k$ available points including one of $T$, so misses an edge. Hence $\tau=t$.
+
+Each group $Z_I$ lies in the size-$K$ transversal
+\[
+                         F_I=(X\setminus I)\cup Z_I .
+\]
+Every group point is indispensable. For $x\in X\setminus I$, replace one point of $I$ by $x$ while retaining a point in $T$, possible since $k\ge2$. Any edge of that new group meets $F_I$ just at $x$. Thus $F_I$ is minimal. Points of $T$ occur in $T$ itself. For any other core point $x$ one can choose an index $I$ avoiding it since $h\ge k+1$ whenever such a point exists, except possibly at $t=1$, $h=k$. In that exceptional boundary case the only index is $X$, and every singleton core point is a minimum transversal. This proves~\eqref{lb}.
+\end{proof}
+
+\begin{proof}[Permutation proof of~\eqref{ub1}]
+Take a minimal subfamily of $\cH$ with transversal number $t$ and let $X$ be its support. It is critical, and every hitting set of $\cH$ has at least $t$ points in $X$. Put $Y=U_K(\cH)\setminus X$. For every $y\in Y$, choose a witnessing minimal transversal $F_y$ containing $y$ and an edge $e_y$ meeting $F_y$ only at $y$, using minimality.
+
+In a uniform random order take the event that all of $e_y\setminus\{y\}$ precede all of $F_y$. Among successful indices, if any, take $y$ whose earliest point of $F_y$ is latest. For any other successful $z$, the points of $e_z\setminus\{z\}$ all precede every point of $F_y$. As $F_y$ hits $e_z$, we must have $z\in F_y$. All successful indices lie in $F_y\cap Y$, of size at most $s$. Taking expectations gives the more precise bound
+\begin{equation}\label{weightedgap}
+   \sum_{y\in Y}\binom{|F_y|+|e_y|-1}{|e_y|-1}^{-1}\le s.
+\end{equation}
+This proves~\eqref{ub1}. At $K=t$ the reverse inequality $M_d(t,t)\ge v_d(t)$ follows by taking a critical family. For each edge $e$ a transversal of its deletion of size $t-1$ avoids $e$. Adding any point of $e$ yields a minimum transversal.
+\end{proof}
+
+\begin{proof}[Compression proof of~\eqref{ub2}]
+Apply Lemma~\ref{thin} and work inside $\cG$. Take a minimal subfamily $\cC$ with transversal number $t$, write $X=\supp\cC$, and fix a transversal $T$ of $\cG$ of size $t$. Necessarily $T\subseteq X$. We bound the number of points of $\supp\cG$ outside $X$.
+
+Select an inclusion-minimal subfamily $\cA\subseteq\cG$ covering all those points. For each $e\in\cA$ mark a point $z_e\in e\setminus X$ occurring in no other edge of $\cA$. These marks are distinct. No selected edge belongs to $\cC$. Remove each edge's own mark and pad its remaining points to size $k$ with fresh points separately if needed. Group the edges by their resulting $k$-sets $I$. Denote the marks of a group by $Z_I$ and its size by $m_I$. All $I$ meet $T$, and no mark lies in any $I$.
+
+For a selected edge $e$ of group $I$, its witness $B_e$ from Lemma~\ref{thin} must contain $Z_I\setminus\{z_e\}$. Indeed it avoids $I$ by freshness of all padding. It also meets every edge of $\cC$, hence has at least $t$ points in $X$. This proves
+\[
+                       t+m_I-1\le K-1,\qquad m_I\le s.
+\]
+The extra unit lost here is important. Only groups outside a critical support are counted. For $s=0$ no selection is possible.
+
+Delete the $m_I-1$ compulsory marks from $B_e$. Replace each remaining mark from any other group $J$ by any point of $J\setminus I$. The latter exists since the reduced sets are distinct and have the same size. Discard duplicates. We obtain a witness $C_I$ avoiding $I$, hitting every other reduced set and of size at most $K-m_I$. To check coverage, any selected edge of a different group was met either at an unmarked point of that group or at its own mark. No deleted compulsory mark belonged to it.
+
+By Corollary~\ref{cover} and monotonicity of $\DD$,
+\[
+ \sum_I\frac{1}{\DD(K+k-m_I)}\le1.
+\]
+The number of outside points is at most $\sum_I(m_I+k)$, proving~\eqref{ub2}. This argument neither assumes that every original edge has a private point nor that a subfamily preserving a union preserves $\tau$.
+\end{proof}
+
+\section{Sharp asymptotics}
+\begin{proof}[Proof of Theorem~\ref{main}]
+In~\eqref{ub2} the term with $m$ is at most $L_d(K,t)$. The extra term is at most $k t\binom{K+k-1}{k-1}=O_d(t K^{k-1})$, by counting a point of $T$ and the others. Also $v_d(t)=O_d(t^k)$. This gives the claimed additive error. Uniformly,
+\begin{equation}\label{scale}
+               L_d(K,t)=\Theta_d\big(t(s+1)K^{k-1}\big).
+\end{equation}
+For the lower bound take $m=\ceil{(s+1)/2}$. Then $h=K+k-m\ge K/2$ and $\DD(h)\ge (t/h)\binom hk$, by testing the first point of a random ordered sample. The corresponding upper bound was just proved.
+
+For $k=2$ and $s\ge\sqrt K$ the relative error is $O(K^{-1/2})$. For $s<\sqrt K$ use $m=s+1$ in the lower construction, giving $L_3(K,t)\ge(s+1)\binom{t+1}2$. By~\cite{kl,equiv}, $v_3(t)\le\binom{t+2}2+O(t^{5/3})$. Thus~\eqref{ub1} differs from this lower estimate by at most $O((s+1)^2K+K^{5/3})$. Dividing by $(s+1)\binom{t+1}2$ gives $O(K^{-1/3})$ as asserted.
+\end{proof}
+
+\begin{corollary}\label{rankthree}
+Set $u=K+2-(t+1)/2$ and let $m_*$ be any integer closest to $u/2$ in $[1,s+1]$. Then
+\[
+ L_3(K,t)=t m_*(u-m_*).
+\]
+If $K\to\infty$ and $t/K\to\alpha\in(0,1)$, then
+\[
+ \frac{M_3(K,t)}{K^3}\longrightarrow
+ \begin{cases}
+   \alpha(2-\alpha)^2/16,&0<\alpha\le2/3,\\[2pt]
+   (1-\alpha)\alpha^2/2,&2/3\le\alpha<1.
+ \end{cases}
+\]
+The sharper statements at the endpoints are
+\[
+  M_3(K,t)\sim tK^2/4 \quad(t=o(K)),\qquad
+  M_3(K,t)\sim (s+1)t^2/2 \quad(s=o(K)).
+\]
+\end{corollary}
+\begin{proof}
+In~\eqref{opt}, $h=K+2-m\ge t+1$. Therefore $\DD(h)=t(h-(t+1)/2)$ for $k=2$. Maximizing the resulting concave quadratic proves the first assertion. Its unconstrained maximizer, divided by $K$, tends to $(2-\alpha)/4$. The upper endpoint of the interval, divided by $K$, tends to $1-\alpha$. These coincide at $2/3$. If $t=o(K)$ the cap is eventually inactive, and if $s=o(K)$ it is eventually attained. Apply Theorem~\ref{main}.
+\end{proof}
+
+For example, $K=120$ and $t=60$ give $u=91.5$, $m_*=46$, $h=76$. The construction has $76+46\cdot2730=125{,}656$ relevant points. This is a lower bound for these finite parameters. It is not an exact evaluation of the two-parameter maximum.
+
+\paragraph{Higher ranks.}
+For $t/K\to\alpha\in(0,1)$, the same proof and~\eqref{opt} give
+\[
+  \lim_{K\to\infty}\frac{M_d(K,t)}{K^d}
+  =\frac1{k!}\max_{\alpha\le x\le1}(1-x)\big(x^k-(x-\alpha)^k\big).
+\]
+Indeed $x=h/K$ ranges over a mesh approaching the indicated interval and the polynomial approximation to the binomial coefficients is uniform. For $\alpha\ge k/(k+1)$ the maximum occurs at $\alpha$, since even $(1-x)x^k$ is nonincreasing on that interval and the subtracted term is nonnegative. If $t=o(K)$, use
+\[
+ \DD(h)=\sum_{i=0}^{t-1}\binom{h-1-i}{k-1}
+       =\frac{t h^{k-1}}{(k-1)!}+O_k(t(t+1)K^{k-2})
+\]
+uniformly. Optimizing $h/K$ gives $M_d(K,t)\sim tK^k(k-1)^{k-1}/(k^k(k-1)!)$. For $s=o(t)$ and $s\to\infty$,~\eqref{lb} with $m=s+1$ and~\eqref{ub1} give $M_d(K,t)\sim(s+1)t^k/k!$. For bounded $s$ the same conclusion for $d\ge4$ follows if one uses the asymptotic $v_d(t)\sim t^k/k!$, in particular the stronger result stated by Bai~\cite[Theorem 1.1]{bai}. The rank-three theorem above does not need that preprint.
+
+\section{The unrestricted maximum and equality families}\label{exact}
+Let $P(d,b)$ be the largest union of the first sets in a family of pairs $(e,B_e)$, with $|e|\le d$, $|B_e|\le b$, and $e\cap B_f=\varnothing$ exactly when $e=f$. This is Tuza's ordinary partial ground-set parameter~\cite{tuza}. Upper bounds and exact sizes give the same maximum by private padding.
+
+\begin{prop}\label{duality}
+For all $d,K\ge1$, $M_d(K)=P(d,K-1)$.
+\end{prop}
+\begin{proof}
+Lemma~\ref{thin} proves the upper bound. Conversely, take the family of first sets. For $x\in e$ the set $B_e\cup\{x\}$ meets every edge and meets $e$ only at $x$. Trimming it to a minimal hitting set cannot discard $x$. Thus every point of the union appears. A system containing an empty first set has only that pair and contributes zero.
+\end{proof}
+
+For $k=d-1$, $n=K+k$ put
+\[
+ h=\ceil{\frac{kn}{k+1}},\qquad z=n-h,\qquad
+ c_k=\frac{k(2k+1)}{1-1/(k+1)!},\quad
+ p_k=\ceil{(1+1/k)^k(c_k+1)} .
+\]
+Use the sufficient threshold
+\[
+                   n_0(k)=k+\min\{(k+1)p_k-1,128k^2\}.
+\]
+\begin{corollary}\label{exactcor}
+If $d=3$ and $K\ge1$, or $d\ge3$ and $n\ge n_0(k)$, then
+\[
+                       M_d(K)=h+z\binom hk .
+\]
+In particular for each fixed $d\ge3$ the optimal leading coefficient of $K^d$ is
+\[
+                    \frac{(d-1)^{d-1}}{d^d(d-1)!}.
+\]
+For ranks three and four it equals $2/27$ and $9/512$, respectively.
+\end{corollary}
+\begin{proof}
+For $K\ge2$ apply Proposition~\ref{duality} and the partial maximum in~\cite[Section 6]{isp}. For $K=1$ the only relevant points occur in every edge, so the maximum is $d$. The stated expression agrees. The asymptotic coefficient follows from $h\sim kK/(k+1)$ and $z\sim K/(k+1)$.
+\end{proof}
+
+This numerical consequence has short alternatives. Tuza's symmetry $P(d,K-1)=P(K,d-1)$~\cite[Theorem 5]{tuza} bounds the right-hand side by the maximum \emph{full} ground set with side sizes $K,d-1$. At the optimizing core size, the classical construction covers the full ground set on its large side when $K\ge2$. The results announced and formalized in the public project of Bai~\cite{baituza} therefore already give the exact values at rank three and for each fixed rank and sufficiently large $K$. The asymptotic also follows from~\cite[Theorem 2]{iklls} by the same argument, or from Theorem~\ref{main} by dropping the negative term in~\eqref{opt} and using the full core construction. The lower example and leading coefficient as a lower bound occur in~\cite[Proposition 13]{dm}. The numerical values alone are not the main claim here.
+
+\begin{theorem}[All maximizing hypergraphs in the rigid range]\label{rigid}
+Assume $d=3$, $K\ge4$, or $d\ge3$, $n\ge n_0(k)$. Disregard isolated points. The hypergraphs attaining $M_d(K)$ are precisely the following.
+\begin{enumerate}
+\item On an $h$-set $X$ take every $k$-set $I$ and give it a disjoint private group $Z_I$ of $z$ new vertices. Include all edges $I\cup\{y\}$ for $y\in Z_I$.
+\item Include any collection of $d$-subsets of $X$ as additional edges.
+\end{enumerate}
+In every case $\tau=h-k+1$.
+\end{theorem}
+\begin{proof}
+Let $\cH$ attain the maximum. For its reduction $\cG$ in Lemma~\ref{thin}, the inclusions and bounds
+\[
+       U_K(\cH)\subseteq \supp\cG,\qquad
+       |\supp\cG|\le P(d,K-1)=M_d(K)
+\]
+force equality. Padding a shorter first set by a fresh point would violate the maximum. Pad the second sides privately if necessary. By rigidity of the partial maximum~\cite[Section 6]{isp}, the first sets of $\cG$ are exactly those in step 1. That result also puts all second sets inside the union, so no fresh second-side padding can have been necessary. Here $z\ge2$ and $h\ge k+2$.
+
+Every $y\in Z_I$ occurs in a minimal hitting set $F$ of $\cH$ of size at most $K$. It remains minimal for $\cG$. In $\cG$ there is only one edge containing $y$, forcing $F\cap I=\varnothing$ and $Z_I\subseteq F$. If $\ell$ additional core points $x\notin I$ are omitted, fix one $u\in I$. The $\ell$ distinct groups with indices $I-u+x$ must all lie in $F$. Thus
+\[
+              |F|\ge h-k-\ell+z(1+\ell)=K+(z-1)\ell.
+\]
+This forces $F=F_I=(X\setminus I)\cup Z_I$. In particular every $F_I$ hits every edge of the original $\cH$.
+
+Let $e$ be any edge of $\cH$ with $j=|e\cap X|$. For each $I$ containing $e\cap X$, $e$ must meet $Z_I$. If $j\le k-1$ this requires
+\[
+ \binom{h-j}{k-j}\ge\binom{k-j+2}2>k+1-j
+\]
+noncore points, impossible. If $j=k$, the only possibility is a required edge. If $j=k+1$, the edge lies inside $X$.
+
+Conversely, every $F_I$ remains a transversal when any indicated core edges are added. It was already minimal for the required edges by the replacement argument in~\eqref{lb}. These $F_I$ cover the ground set. Any $h-k+1$ core points hit all edges, and replacing private points by core representatives shows no smaller transversal is possible.
+\end{proof}
+
+\paragraph{A warning on finite interpolation.}
+The sharp first term in Theorem~\ref{main} does not turn~\eqref{lb} into a general finite equality. For example, at $t=1$ coning over a rank-two example gives a useful check. More generally, taking $t$ disjoint copies, each with a new common apex over a rank-$(d-1)$ family, gives
+\[
+                    M_d(K,t)\ge t\big(1+M_{d-1}(K-t+1)\big).
+\]
+Use the other $t-1$ apices and a minimal transversal in the active copy. Every apex occurs in the set of all apices. The sharper finite determination of $M_d(K,t)$ for prescribed $t$ remains open in this manuscript.
+At $d=3$, $K=3$, $t=2$, each copy may use two disjoint graph edges below its apex. The resulting union has ten points, equal to the unrestricted maximum, whereas~\eqref{lb} gives only nine.
+
+\section{What remains to be checked}
+The proof of the weighted inequality is self-contained. Its most sensitive steps are the generic shear in Lemma~\ref{shift} and the passage across two different dimension changes in Lemma~\ref{moves}. The finite two-parameter upper bounds use distinct arguments. Neither uses the rigidity assertion in the companion paper. The exact-maximum classification, in contrast, uses that assertion. The applied interpretation assumes a family of sufficient cooperative sets with no further feasibility constraint on which refusals may occur.
+
+The accompanying Lean files \texttt{HitDual} and \texttt{HitGap} verify the threshold reduction and the two directions of Proposition~\ref{duality} in finite-universe form, as well as the permutation multiplicity argument and~\eqref{weightedgap}. They do not check the exterior-algebra argument or the full asymptotic theorem. Computational tests in the accompanying materials are separate from the proofs. The statements have not been independently refereed.
+
+\begin{thebibliography}{99}
+\small\raggedright\setlength{\itemsep}{4pt}
+\bibitem{bai} X. Bai.
+\href{https://doi.org/10.5281/zenodo.25522003}{The order of $\tau$-critical $r$-uniform hypergraphs}.
+Zenodo preprint, 22 December 2026. Especially Theorems 1.1, 1.4, 1.5 and Questions 10.2, 10.4.
+\bibitem{baituza} X. Bai.
+\href{https://github.com/Gtorens/tuza-set-pair-lean/tree/a18b8cc2a4fca632410e3b5d38baa046d12ca637}{Tuza's problem on intersecting set-pair systems in Lean 4}.
+Public project, December 2026. See the README, \texttt{TuzaSetPair/Statements.lean} and the single exchange in
+\href{https://github.com/Gtorens/tuza-set-pair-lean/blob/a18b8cc2a4fca632410e3b5d38baa046d12ca637/TuzaSetPair/General/Walk.lean}{\texttt{General/Walk.lean}}.
+\bibitem{dm} P. Damaschke and L. Molokov.
+\href{https://doi.org/10.1016/j.jda.2009.01.003}{The union of minimal hitting sets: Parameterized combinatorial bounds and counting}.
+\emph{J. Discrete Algorithms} 7 (2009), 391--401.
+\href{https://www.cse.chalmers.se/~ptr/hskernel.pdf}{Author version}, Theorem 12, Proposition 13, Theorem 18 and the question before Corollary 19, pp.~13--18.
+\bibitem{glt} A. Gy\'arf\'as, J. Lehel and Zs. Tuza.
+\href{https://doi.org/10.1016/0095-8956(82)90065-X}{Upper bound on the order of $\tau$-critical hypergraphs}.
+\emph{J. Combin. Theory Ser. B} 33 (1982), 161--165.
+\bibitem{iklls} E. Iarovikova, A. Kupavskii, H. Liu, I. Lobatskii and Y. Shubin.
+\href{https://arxiv.org/abs/2611.36499}{Ground sets of intersecting set-pair systems and maximal intersecting families}.
+arXiv:2611.36499v1, 2026. Especially Construction 2 and Theorem 2.
+\bibitem{kl} A.~E. K\'ezdy and J. Lehel.
+\href{https://doi.org/10.1016/j.disc.2023.113469}{An asymptotic resolution of a conjecture of Szemer\'edi and Petruska}.
+\emph{Discrete Mathematics} 346 (2023), 113469.
+\bibitem{equiv} A.~E. K\'ezdy and J. Lehel.
+\href{https://arxiv.org/abs/2204.02859}{The equivalence of the Szemer\'edi and Petruska conjecture and the maximum order of $3$-uniform $\tau$-critical hypergraphs}. arXiv:2204.02859.
+\bibitem{sw} A. Scott and E. Wilmer.
+\href{https://doi.org/10.1112/jlms.12484}{Combinatorics in the exterior algebra and the Bollob\'as Two Families Theorem}.
+\emph{J. Lond. Math. Soc.} (2021). See \href{https://arxiv.org/abs/1907.06019}{Theorem 4.5}.
+\bibitem{tuza} Zs. Tuza.
+\href{https://doi.org/10.1016/0095-8956(85)90043-7}{Critical hypergraphs and intersecting set-pair systems}.
+\emph{J. Combin. Theory Ser. B} 39 (1985), 134--145.
+\bibitem{wllf} Y. Wu, Y. Li, L. Lu and L. Feng.
+\href{https://arxiv.org/abs/2603.02698}{Subspace variations of the weighted skew Bollob\'as theorem}.
+arXiv:2603.02698, 2026.
+\bibitem{ylsw} E. Yue, B. Lv, P. Sziklai and K. Wang.
+\href{https://arxiv.org/abs/2408.05630}{A Bollob\'as-type theorem on singular linear spaces}.
+arXiv:2408.05630, 2024.
+\bibitem{isp} Companion manuscript.
+\emph{Ground sets and linear stability for intersecting set pairs}. 2026.
+\end{thebibliography}
+\end{document}

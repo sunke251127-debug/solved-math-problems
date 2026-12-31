@@ -1,0 +1,39 @@
+# Bounded refusals before irreversible decisions
+
+[中文证明索引](RESULTS.md) · [Lean sources](formal) · [Axiom audit](formal/Audit.lean) · [Finite checks](checks) · [Synthetic example](examples/先读案例.md)
+
+This directory contains proof manuscripts and verification material for a research project on ranked assignments. The manuscripts are open to review. They have not undergone external peer review. The proof files were developed with AI assistance. No claim of exclusive priority follows from these deposits.
+
+A fixed refusal set contains at most $r$ people. A preliminary question costs one. An offer is free, and an accepted offer must be honored. Let $T$ be the guaranteed improvement on any allowed refusal set. The joint objective also requires maximum total improvement when nobody refuses. Unless stated otherwise, gains are positive integers and the path graph is acyclic. Costs below are deterministic worst-case costs.
+
+## Results and supporting arguments
+
+* One additional place gives a path problem. The [Chinese reduction](proofs/assignment.zh-CN.md) proves this and the one-refusal test. The [timing paper](proofs/probes.pdf) proves the worst interleaved cost $r(T-1)$ and the same worst cost for unrestricted preliminary batches for $1\le T\le F_r$, where $F_r$ is the minimum, over refusal sets, of the best attainable gain with full information. At $r=2$ and $T\ge2$, the maximum ratio of single-batch to interleaved cost on instances of positive interleaved cost is $T-1$. [Source](proofs/probes.tex)
+* At $r=2$, the exact worst single-batch cost for the joint objective on strict rankings is $\max(2(T-1),\lfloor(5T-9)/2\rfloor)$. Arbitrary acyclic graphs replace $9$ by $7$. [Proof](proofs/onebatch.pdf) · [Source](proofs/onebatch.tex)
+* For a different comparison, fix the optimal cost $b$ with unrestricted preliminary batches. For every $r,p\ge1$ the worst cost with $p$ batches is given by an exact recurrence. With one batch it is $\sum_{j=1}^{\min(r,b)}\binom bj$. A single construction attains the bounds for all $p$. [Proof and covering variant](proofs/rounds.pdf) · [Source](proofs/rounds.tex)
+* At fixed $T=3$ for the floor objective, the worst one-batch cost is $(1/2+o(1))r^2$ and two batches cost at most $3r$. A specific synthetic quota instance has exact one- and two-batch costs $53$ and $15$ at $r=13$. [Proof](proofs/hamming.pdf) · [Source](proofs/hamming.tex) · [Certificate](examples/十六核心证书.json)
+* At fixed $T\ge5$ we obtain a lower bound $r^{3-o(1)}$, and at fixed $T\ge8$ a lower bound $r^{4-o(1)}$, for the single-batch cost with strict rankings. The optimal exponents are not settled here. [Proof](proofs/ports.pdf) · [Source](proofs/ports.tex)
+* For related purchasing problems, [laminar coverage](proofs/laminar.pdf) studies two failures and two batches, and [successful paths](proofs/positive.pdf) studies intact certificates and general monotone success. Purchasing an item is required for it to count. The price of a purchasing policy cannot be transferred directly to a roster of preliminary questions. [Laminar source](proofs/laminar.tex) · [Path source](proofs/positive.tex)
+
+## Extremal set theory
+
+[Ground sets and linear stability](proofs/setpairs.pdf) proves a linear-in-deficit bound for almost full ordinary intersecting set-pair systems, a quadratic sufficient threshold for the full ground-set formula and a finite classification in the two-element case. For side sizes $k,B$, $k\ge2$, $B\ge128k^2$ suffices. The alternative threshold in the paper gives $B\ge219$ at $k=3$. These are sufficient thresholds. [Source](proofs/setpairs.tex)
+
+The source credits the closing-pair exchange and the earlier eventual exact result, including the entire numerical two-element range, to [X. Bai's public project](https://github.com/Gtorens/tuza-set-pair-lean/tree/a18b8cc2a4fca632410e3b5d38baa046d12ca637). The classical construction is due to [Tuza](https://doi.org/10.1016/0095-8956(85)90043-7). The comparisons in the paper distinguish these results from the improved dependence on $k$ and the response to [Bai's Question 10.4](https://doi.org/10.5281/zenodo.25522003).
+
+[Weighted set pairs and small minimal hitting sets](proofs/hitsets.pdf) studies the people whose refusal can be pivotal to blocking all cooperation plans. A plan is a set of required participants. The union of inclusion-minimal blocking sets of size at most $K$ is exactly the set of relevant variables. If each plan has at most three participants and the minimum blocking size is $t$, the maximum size of the union satisfies, uniformly for $1\le t\le K$,
+
+$$
+ M_3(K,t)=\big(1+O(K^{-1/3})\big)
+       \max_{1\le m\le K-t+1}tm\left(K+2-\frac{t+1}{2}-m\right),
+$$
+
+where $m$ is integral. This addresses the near-minimum question of [Damaschke and Molokov](https://doi.org/10.1016/j.jda.2009.01.003). Section 2 supplies an exterior-algebra inequality with one fixed subspace and a separate argument for covered graphs. The two-parameter result is asymptotic. [Source](proofs/hitsets.tex)
+
+## Verification boundary
+
+The [declaration list](formal/Audit.lean) describes the Lean checks. In particular the finite game bounds, selected reductions, parameter inequalities and counting results are proved under the definitions in the sources. The stronger ground-set threshold, full graph constructions, the exterior-algebra arguments and the entire two-parameter formula are separate written proofs. Read [the scope table](RESULTS.md) before citing the formalization.
+
+The [verification guide](checks/README.md) describes the four suites and clean replay. No raw student preference data are included. The ranked witness under [examples](examples) is synthetic. The observational section of the timing manuscript concerns a counterfactual replay of [PrefLib 00038](https://preflib.org/dataset/00038), separate from the proofs. The graph files included with the TeX sources are vector figures for the proofs.
+
+For local typesetting use Tectonic in the [proofs directory](proofs), for example `tectonic hitsets.tex`. No private files are needed to build the nine manuscripts.
