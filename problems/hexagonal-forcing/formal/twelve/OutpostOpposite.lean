@@ -32,7 +32,7 @@ theorem flipped (hk : 3≤k) (a : Optimal D.A k)
   have us : u≠s := by rintro rfl;exact x (Multiset.mem_add.mpr (.inr z))
   have k : D.numRegion u≠3 := by
     intro eq
-    have mem := D.at_fork.mpr eq
+    have mem := (D.at_fork 3).mpr eq
     rw [e] at mem
     simp [ut,us] at mem
   have z' := D.other_width hk a k (by omega) z

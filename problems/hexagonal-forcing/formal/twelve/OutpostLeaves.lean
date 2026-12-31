@@ -31,6 +31,7 @@ theorem split_leaves (p : Strip h 0 a X) (q : Strip h 0 b Y) (t : a<b)
   rw [← m,add_comm,o]
   change (b ::ₘ ((h-(b-a)) ::ₘ (0 : Multiset ℕ))) + _ = _
   rw [Multiset.cons_add,Multiset.cons_add,zero_add]
+  rfl
 
 end Shores.Delta
 end Hex.Honey

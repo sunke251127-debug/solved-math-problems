@@ -36,14 +36,12 @@ theorem split_model (f : Rail h a b R M Z) (v : h=cells n) :
   · unfold cells at v
     unfold Fits
     omega
-  · rw [trace,B,W,Y,X,u]
-  have two (a b : ℕ) : ({a,b} : Multiset ℕ)={a}+{b} := rfl
-  have three (a b c : ℕ) : ({a,b,c} : Multiset ℕ)={a}+({b}+{c}) := rfl
-  have four (a b c d : ℕ) : ({a,b,c,d} : Multiset ℕ)={a}+({b}+({c}+{d})) := rfl
-  have six (a b c d e f : ℕ) : ({a,b,c,d,e,f} : Multiset ℕ)={a}+({b}+{c,d,e,f}) := rfl
+  · rw [trace,B,W,Y,X]
+    exact u
+  have more (a : ℕ) (M : Multiset ℕ) : insert a M={a}+M := rfl
   rw [f.restore,u,face,face,B,A,X,Y,W]
   change ({a,h-a,b,h-(b-a),h-j,h-i} : Multiset ℕ)=_
-  simp only [six,four,three,two]
+  simp only [more]
   ac_rfl
 
 theorem face_triple (p : Fits n x y z) (l : h=cells n) : Triple h (face h x y) := by

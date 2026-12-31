@@ -25,9 +25,8 @@ def measurements (h x y z : ℕ) :=
   branch h x + branch h y + branch h (x+y) + branch h z + branch h (x+z)
 
 theorem frame_swap (h x y z : ℕ) : frame h x y z=frame h x z y := by
-  have pair (a b : ℕ) : ({a,b} : Multiset ℕ)={a}+{b} := rfl
-  have three (a b c : ℕ) : ({a,b,c} : Multiset ℕ)={a}+({b}+{c}) := rfl
-  simp only [frame,face,binary,show x+z+y=x+y+z by omega,three,pair]
+  have more (a : ℕ) (M : Multiset ℕ) : insert a M={a}+M := rfl
+  simp only [frame,face,binary,show x+z+y=x+y+z by omega,more]
   ac_rfl
 
 theorem table_swap (h x y z : ℕ) : measurements h x y z=measurements h x z y := by
@@ -41,7 +40,8 @@ theorem branch_size (h n : ℕ) : (branch h n).card=4*n-2 := by
   | succ n ih =>
     by_cases e : n=0
     · subst n;simp [branch,binary]
-    simp [branch,e,binary,ih] <;> omega
+    simp [branch,e,binary,ih]
+    omega
 
 theorem observations (g : Valid x y z) :
     (measurements h x y z).card=10*total x y z+4 := by

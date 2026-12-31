@@ -20,7 +20,7 @@ theorem pair_away (hk : 3≤k) (a : Optimal D.A k)
   have l := (D.at_joint.mp w).2
   have g : D.numRegion s≠3 := by
     intro eq
-    have mem := D.at_fork.mpr eq
+    have mem := (D.at_fork 3).mpr eq
     rw [e] at mem
     simp [n,m] at mem
   omega

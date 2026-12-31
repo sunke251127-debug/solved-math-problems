@@ -1,15 +1,10 @@
 {
-  "geometry": {
-    "test": [
-      "gable_counts"
-    ]
-  },
-  "pivot": {
+  "limits": {
     "roots": [
-      "GableRead",
-      "ReefMotion",
-      "ReefMoment",
-      "ReefJoin"
+      "FiveIndex",
+      "CinderCensus",
+      "SoleCensus",
+      "AnnualFundamental"
     ]
   }
 }
