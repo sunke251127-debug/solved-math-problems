@@ -49,7 +49,7 @@ pdftitle={Weighted set pairs and small minimal hitting sets},pdfauthor={}}
 {\small Research manuscript \quad $\cdot$ \quad 31 December 2026\par}
 \end{center}
 \begin{abstract}
-Let $M_d(K,t)$ be the largest possible number of vertices occurring in inclusion-minimal hitting sets of size at most $K$ in a hypergraph of rank at most $d$ and transversal number $t$. We obtain a sharp asymptotic formula throughout $1\le t\le K$ for $d=3$. If $t/K\to\alpha\in(0,1)$, the leading coefficient of $K^3$ is $\alpha(2-\alpha)^2/16$ up to $\alpha=2/3$, and $(1-\alpha)\alpha^2/2$ thereafter. Near $K=t$ the answer is asymptotic to $(K-t+1)t^2/2$. In particular, the leading term reflects the slack in the budget, as asked by Damaschke and Molokov. We give finite bounds for all ranks and the same one-variable optimization in higher ranks. Our main tool is a weighted skew two-families inequality with lower bounds on the dimensions of intersection with a fixed subspace. At rank three the gap between our explicit construction and the maximum exceeds the critical-case gap by at most $2t(K-t)$. The inequality extends to a flag of subspaces and gives a uniform estimate under nested participation requirements. We also identify the unrestricted maximum with Tuza's partial ground-set parameter and describe all extremal hypergraphs in the rigid range.
+Let $M_d(K,t)$ be the largest possible number of vertices occurring in inclusion-minimal hitting sets of size at most $K$ in a hypergraph of rank at most $d$ and transversal number $t$. We obtain a sharp asymptotic formula throughout $1\le t\le K$ for $d=3$. If $t/K\to\alpha\in(0,1)$, the leading coefficient of $K^3$ is $\alpha(2-\alpha)^2/16$ up to $\alpha=2/3$, and $(1-\alpha)\alpha^2/2$ thereafter. Near $K=t$ the answer is asymptotic to $(K-t+1)t^2/2$. In particular, the leading term reflects the slack in the budget, as asked by Damaschke and Molokov. We give finite bounds for all ranks and the same one-variable optimization in higher ranks. Our main tool is a weighted skew two-families inequality with lower bounds on the dimensions of intersection with a fixed subspace. At rank three the gap between our explicit construction and the maximum exceeds the critical-case gap by at most $2t(K-t)$. It extends to a flag of subspaces and gives a uniform estimate under nested participation requirements. We also give a polynomial proof for sets by encoding a subset as the roots of a monic polynomial. We also identify the unrestricted maximum with Tuza's partial ground-set parameter and describe all extremal hypergraphs in the rigid range.
 \end{abstract}
 
 \section{The two problems}
@@ -86,7 +86,7 @@ uniformly for $1\le t\le K$. In particular $M_d(K,t)\sim L_d(K,t)$ whenever $K-t
 \]
 The last estimate uses the published asymptotic critical-triple bound of K\'ezdy and Lehel~\cite{kl,equiv}. For higher ranks we state separately the consequence of using a recent preprint.
 \end{theorem}
-The finite bounds are in Theorems~\ref{finite} and~\ref{slack}. The rank-three optimization and its two endpoints are in Corollary~\ref{rankthree}. The unrestricted maximum and its equality cases are discussed in Section~\ref{exact}. Section~\ref{flags} extends the inequality below to a flag and considers lower quotas in nested sets.
+The finite bounds are in Theorems~\ref{finite} and~\ref{slack}. The rank-three optimization and its two endpoints are in Corollary~\ref{rankthree}. The unrestricted maximum and its equality cases are discussed in Section~\ref{exact}. Section~\ref{flags} extends the inequality below to a flag and considers lower quotas in nested sets. Section~\ref{sec:interpolation} gives a second proof for sets. Its first subsection suffices for all the two-parameter estimates.
 
 \paragraph{A weighted inequality.}
 Let $T$ be a fixed $t$-dimensional subspace of a finite-dimensional vector space. Use the standard coordinate notation $[n]=\{1,\ldots,n\}$, with $[0]=\varnothing$. For $0\le p,q$, $p+q\le t$, $a\ge p$, $b\ge q$, put
@@ -547,8 +547,83 @@ Apply Lemma~\ref{thin}. As in the compression proof, select a minimal family cov
 Finally $D(h)/\binom hk$ is nonincreasing in $h\ge k$. To go from a uniform $k$-set on $[h+1]$ to one on $[h]$, replace $h+1$, if present, by a uniformly chosen unused point of $[h]$. The output is uniform by symmetry and no prefix count decreases. Take $m=\ceil{K/2}$ and $h=K+k-m$. Each factor of $\binom hk/\binom Hk$ is at least $1/2$, hence $L\ge K D(H)/2^{k+1}$.
 \end{proof}
 
+\section{A polynomial proof for sets}\label{sec:interpolation}
+Here is an independent proof of the set version of Theorem~\ref{flagth}, including varying sizes on both sides. It uses coefficients of univariate polynomials. In particular, the application to $M_d(K,t)$ does not require the generic shear or the exterior powers of Section~\ref{proof}. The idea of comparing a Hilbert function to the number of all monomials is classical; see for example Boij and Smith~\cite[Theorem 2.1]{bs}. Here the relevant monomials obey several simultaneous prefix constraints.
+
+\subsection{Ranks of evaluations}
+Work over the reals. For a subset $X$ of affine $a$-space, let $h_b(X)$ be the dimension of the space of restrictions to $X$ of polynomials of total degree at most $b$. Set $h_{-1}(X)=0$. Order the monomials first by increasing total degree. At a fixed degree the larger exponent at the \emph{last} differing coordinate comes earlier. Thus monomials in the first $p$ variables alone follow every monomial of the same degree that uses a later variable. This order is preserved by multiplication.
+
+Mark a monomial if on $X$ it is independent of the earlier monomials. Denote the set of marked exponent vectors by $\mathcal B(X)$. The number marked through degree $b$ is $h_b(X)$. The marked vectors form a down-set under coordinatewise order: a dependence for any unmarked monomial can be multiplied by any monomial. Also $\mathcal B(X)\subseteq\mathcal B(Y)$ if $X\subseteq Y$.
+
+\begin{lemma}\label{weak}
+Consider the weak compositions of $b$ into $a+1$ parts, with fixed interval restrictions on the sums of any initial segments of the first $a$ parts. For adjacent nonempty totals $b,b+1$, the uniform distributions can be coupled so the second composition is obtained by increasing one part by one.
+\end{lemma}
+\begin{proof}
+The counts by sum for the first $j$ parts are obtained from the preceding sequence by taking partial sums and truncating to an interval. Starting with one empty composition of zero, the counts have interval support and are log-concave. Indeed if $z_i$ is log-concave with interval support and $Z_i=\sum_{m\le i}z_m$, then
+\[
+ Z_i^2-Z_{i-1}Z_{i+1}=Z_i z_i-Z_{i-1}z_{i+1}\ge0
+\]
+by adding $z_m z_i\ge z_{m-1}z_{i+1}$ over $m\le i$. Truncation preserves the assertion.
+
+Given adjacent totals for a prefix, let $J_b$ be the sum before its last part. Using the previous counts $z_m$, its distribution function at $m\le b$ is $Z_m/Z_b$. One has
+\[
+ \Pr(J_{b+1}\le m)\le\Pr(J_b\le m)\le\Pr(J_{b+1}\le m+1),
+\]
+the second inequality by log-concavity of $Z$. Couple by the same uniform quantile. When the prefix sums agree use the same shorter composition and increase the last part. Otherwise use induction on the shorter prefix, leaving the last part unchanged. The one-part case starts the induction.
+\end{proof}
+
+\paragraph{An interpolation consequence.}
+Let $P_1,\ldots,P_m$ be points on the zero set of a nonzero polynomial of degree $t\ge1$ in $a\ge1$ variables. Suppose $b_1\ge\cdots\ge b_m\ge0$ and there are polynomials of degrees at most $b_i$ vanishing at the earlier points but nonzero at $P_i$. Then
+\begin{equation}\label{sepweighted}
+ \sum_i\frac1{\binom{a+b_i}a-\binom{(a+b_i-t)_+}a}\le1 .
+\end{equation}
+After an invertible linear change, the defining polynomial has a nonzero pure power of the first variable in degree $t$. For any prefix of our points no marked monomial has first exponent at least $t$. Thus the denominator counts all possible exponents up to degree $b_i$ before further dependences, filling the last part of a weak composition with unused degree. Lemma~\ref{weak} and the down-set property show that the fraction of these exponents marked cannot decrease when the degree bound drops. Adding point $i$ at degree $b_i$ increases the rank by one, proving~\eqref{sepweighted}.
+
+This already proves Corollary~\ref{cover} and gives a short route to all the rank-three estimates. Label the ground points by distinct real numbers, and encode a $k$-set $I$ by the coefficients of its monic polynomial
+\[
+   f_I(z)=\prod_{x\in I}(z-x),\qquad
+   f(z)=z^k+c_1+c_2z+\cdots+c_kz^{k-1}.
+\]
+For fixed $x$, $f(x)$ is affine linear in the coefficients. The product of $f(x)$ over the prescribed cover vanishes on every point $f_I$. The product over the witness $C_I$ separates $f_I$ from the other points. Order the indices by nonincreasing witness size. Formula~\eqref{sepweighted} gives exactly the required weights. For triples this argument uses only points and lines in an affine plane.
+
+\subsection{Two-sided restrictions along a chain}
+For the full set assertion relabel the ground set by positive integers so that the prescribed nested sets are $[t_i]$. We work at states $(a,b)$ with $a\ge\max_i p_i$. Regard a monic polynomial of degree $a$ as a point in its coefficient space, as above. Let $Y_a$ be the set of such polynomials with at least $p_i$ distinct roots in $[t_i]$ for every $i$. Let $Z_a\subseteq Y_a$ consist of those having more than $t_i-q_i$ roots in some $[t_i]$. Both sets are finite unions of affine subspaces specified by prescribed roots.
+
+\begin{lemma}\label{polybasis}
+For $Y_a$, marked monomials correspond to exponent vectors $u$ with
+\[
+                   u_1+\cdots+u_{p_i}\le t_i-p_i\quad\text{for all }i .
+\]
+Under the bijection $j_\ell=\ell+\sum_{v\le\ell}u_v$ from exponents of total degree at most $b$ to $a$-sets in $[a+b]$, these are precisely the lower root requirements. For $Z_a$ the marked vectors correspond to those same sets with at least one upper requirement violated.
+\end{lemma}
+\begin{proof}
+For any lower requirement of $p>0$ roots in $[t]$ and any $(t-p+1)$-set $R\subseteq[t]$, the product $\prod_{x\in R}f(x)$ vanishes. In top degree, restricting to the first $p$ variables, these products form a basis of homogeneous polynomials of degree $t-p+1$ in $p$ variables. Indeed, substitute for those variables the coefficients in ascending order of $\prod_{x\in[t]\setminus R}(z-x)$, of degree $p-1$. This kills every other product of the linear parts but not the intended one. There are $\binom t{p-1}$ of them, the dimension. Thus every monomial of degree $t-p+1$ in the first $p$ variables is a last term of a relation, and every multiple is unmarked.
+
+Conversely, each admissible $a$-set $J$ in $[a+b]$ gives the point $f_J$, separated from the other grid points by $\prod_{x\in[a+b]\setminus J}f(x)$ of degree at most $b$. Thus the upper count just obtained is attained for any chain of lower requirements.
+
+The set $Z_a$ is the union of the lower-requirement loci with one extra lower requirement $t_i-q_i+1$ at position $t_i$, ignoring impossible requirements. Its marks include the union of the corresponding marks. For the reverse count, the separating polynomials of \emph{all} grid points form a basis of degree at most $b$ on the full coefficient space. The polynomial for a grid point outside a particular lower-requirement locus vanishes identically on that locus. Indeed some required prefix lacks enough selected roots, so an extra root within this prefix is in the complementary product. A prefix with $t_i>a+b$ cannot fail a feasible lower requirement on this grid. Hence the polynomials for grid points outside the union vanish on the whole union. This proves the matching upper count for $Z_a$.
+\end{proof}
+
+For earlier indices $E$, take $X_a(E)$ to be $Z_a$ together with all monic degree-$a$ multiples of each $f_{A_j}$ for $j\in E$, with $a\ge\max_{j\in E}|A_j|$. We have $Z_a\subseteq X_a(E)\subseteq Y_a$. Suppressing $E$, put
+\[
+ R_{a,b}=h_b(X_a)-h_b(Z_a),\qquad
+ D_{a,b}=h_b(Y_a)-h_b(Z_a)=|\cP(a,b)|.
+\]
+Here the last equality holds for all $b\ge0$. The monomials counted by $D_{a,b}$ correspond to weak compositions of $b$ with the prefix constraints of Lemma~\ref{polybasis} and, whenever $l_i=t_i-q_i+1\le a$, the additional constraints
+$\sum_{v\le l_i}u_v\ge q_i$. Within this set the marks counted by $R_{a,b}$ form a relative down-set, since a divisor that is still allowed cannot belong to $\mathcal B(Z_a)$. Thus $R_{a,b}/D_{a,b}$ cannot decrease on reducing $b$ through nonempty levels, by Lemma~\ref{weak}.
+
+To increase $a$, cut the degree-$(a+1)$ coefficient space by $f(x)=0$ at a fixed label $x$ outside the whole ground set and all prescribed prefixes. The slice of $X_{a+1}$ is identified with $X_a$ by multiplying by $z-x$; the identification and its inverse on the slice are affine linear. Multiplication by $f(x)$ is injective on polynomial functions on $X_{a+1}$, since it vanishes identically on no component. Restricting to the slice therefore gives
+\[
+             h_b(X_{a+1})\ge h_{b-1}(X_{a+1})+h_b(X_a).
+\]
+For $Y,Z$ equality holds whenever $D_{a+1,b}>0$. To see this, split the grid sets according as they avoid or use $a+b+1$. After removing a used last element, all constraints at shorter prefixes are unchanged. For prefixes of size at least $a+b+1$, the lower bounds are automatic and the upper bounds hold even before removal by nonemptiness. Consequently both $R$ and $D$ satisfy the same recursion, with $\ge$ for $R$ and equality for $D$.
+
+It follows inductively in $b$ that $R_{a+1,b}/D_{a+1,b}\ge R_{a,b}/D_{a,b}$ whenever the left denominator is positive. The right denominator is positive by merging the last two parts of the composition. If $D_{a+1,b-1}=0$ discard that term. Otherwise use the inductive inequality at $b-1$ and then monotonicity on reducing $b$. This proves the two moves without exterior algebra.
+
+Finally, when adding index $j$ in its own sizes, $\prod_{x\in B_j}f(x)$ vanishes on $Z_a$ by the second-side quotas and on every earlier component by the skew condition. It is nonzero at $f_{A_j}$. Thus the relative rank increases by one. Between indices first increase $a$ to the next first-side size, then reduce $b$ to the next second-side size. The lower bound on $a$ is maintained. The layers visited are nonempty by the row replacement in the proof of Theorem~\ref{flagth}. Since the initial relative rank is zero and the final normalized relative rank at most one, this proves the set version of that theorem.
+
 \section{What remains to be checked}
-The proof of the weighted inequality is self-contained. Its most sensitive steps are the generic shear in Lemma~\ref{shift} and the passage across two different dimension changes in Lemma~\ref{moves}. The finite two-parameter upper bounds use distinct arguments. Neither uses the rigidity assertion in the companion paper. The exact-maximum classification, in contrast, uses that assertion. The applied interpretation assumes a family of sufficient cooperative sets with no further feasibility constraint on which refusals may occur.
+The main proof of the weighted inequality is self-contained. Its most sensitive steps are the generic shear in Lemma~\ref{shift} and the passage across two different dimension changes in Lemma~\ref{moves}. The polynomial proof is a separate route for set systems. The finite two-parameter bounds do not use the rigidity assertion in the companion paper. The exact-maximum classification, in contrast, uses that assertion. The applied interpretation assumes a family of sufficient cooperative sets with no further feasibility constraint on which refusals may occur.
 
 The accompanying Lean files \texttt{HitDual} and \texttt{HitGap} verify the threshold reduction and the two directions of Proposition~\ref{duality} in finite-universe form, as well as the permutation multiplicity argument and~\eqref{weightedgap}. They do not check the exterior-algebra argument or the full asymptotic theorem. Computational tests in the accompanying materials are separate from the proofs. The statements have not been independently refereed.
 
@@ -567,6 +642,8 @@ Zenodo preprint, 22 December 2026. Especially Theorems 1.1, 1.4, 1.5 and Questio
 \href{https://github.com/Gtorens/tuza-set-pair-lean/tree/a18b8cc2a4fca632410e3b5d38baa046d12ca637}{Tuza's problem on intersecting set-pair systems in Lean 4}.
 Public project, December 2026. See the README, \texttt{TuzaSetPair/Statements.lean} and the single exchange in
 \href{https://github.com/Gtorens/tuza-set-pair-lean/blob/a18b8cc2a4fca632410e3b5d38baa046d12ca637/TuzaSetPair/General/Walk.lean}{\texttt{General/Walk.lean}}.
+\bibitem{bs} M. Boij and G.~G. Smith.
+\href{https://arxiv.org/abs/1404.7341}{Cones of Hilbert functions}. arXiv:1404.7341, Theorem 2.1 and Remark 2.2.
 \bibitem{dm} P. Damaschke and L. Molokov.
 \href{https://doi.org/10.1016/j.jda.2009.01.003}{The union of minimal hitting sets: Parameterized combinatorial bounds and counting}.
 \emph{J. Discrete Algorithms} 7 (2009), 391--401.

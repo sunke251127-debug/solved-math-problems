@@ -30,6 +30,8 @@ $$
 
 where $m$ is integral. This addresses the near-minimum question of [Damaschke and Molokov](https://doi.org/10.1016/j.jda.2009.01.003). Section 2 supplies an exterior-algebra inequality with one fixed subspace and a separate argument for covered graphs. Section 6 treats a full flag of subspaces and proves a uniform asymptotic formula for nested participation quotas without prescribing the minimum blocking size. The two-parameter result is asymptotic. [Source](proofs/hitsets.tex)
 
+For a proof of the application using polynomial interpolation alone, see Section 7.1. Encode a set by the monic polynomial with those roots. Products of evaluations distinguish the points. Section 7.2 also proves the two-sided flag inequality for sets with varying sizes. [Finite checks of the polynomial argument](checks/interpolation_check.py)
+
 For finite parameters let $R_3$ be the maximum in the display with $K+2-m$ added **inside** the maximum. Section 3.1 gives
 
 $$

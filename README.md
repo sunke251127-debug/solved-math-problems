@@ -12,7 +12,7 @@ With at most $r$ fixed refusals and a feasible positive integer target $T$, the 
 
 The manuscripts are available for review. The [weighted inequality for nested subspaces](problems/refusal-screening/proofs/hitsets.pdf) covers any finite chain and any field, assuming the two dimension orders in Section 6. It and the stronger ground-set threshold have written proofs outside the formal checks.
 
-For plans of size at most three, let $t$ be the minimum blocking size and $K\ge t$ the refusal budget. Section 3.1 bounds the gap above the explicit construction by the critical-case gap plus $2t(K-t)$.
+For plans of size at most three, let $t$ be the minimum blocking size and $K\ge t$ the refusal budget. Section 3.1 bounds the gap above the explicit construction by the critical-case gap plus $2t(K-t)$. Section 7 gives a separate polynomial proof of the set inequality used here.
 
 ## Minimum size for forcing a maximum independent set
 
