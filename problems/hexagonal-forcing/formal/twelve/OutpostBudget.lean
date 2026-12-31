@@ -1,4 +1,4 @@
-import DeltaCross
+import OutpostLeaves
 
 /-! Record the entire residual mass at a single port. In addition to testing a missing width itself we use the opposite width. This distinguishes an extra binary occurrence from the visible central occurrence of the same number. -/
 namespace Hex.Honey
@@ -17,6 +17,8 @@ def Opposite (h a b : ℕ) (R : ℕ → ℕ) (M : Multiset ℕ) :=
 
 structure Rail (h a b : ℕ) (R : ℕ → ℕ) (M Z : Multiset ℕ) : Prop
     extends Band h a b M Z where
+  room : a+b+14≤h
+  parts : Leaves h a b Z
   used : 0<R (a+2)
   cost : Outlay h a b R M
   echo : Opposite h a b R M

@@ -26,8 +26,8 @@ theorem price_of_triples (hk : 3≤k) (a : Optimal D.A k) (p : 0<(D.figures r).D
   have e := D.at_area.mpr (D.at_joint.mp (D.root_near hk a p g)).1
   have z := D.core_mass hk a d
   have K : D.massAt r=14 := by omega
+  have R := (D.breadth_pair hk a c e n).1
   have L : D.breadth t r + D.breadth s r < D.A.card := by
-    have := (D.breadth_pair hk a c e n).1
     omega
   have x := D.fork_strip hk a h w f c (z:=0) (by have := (u.2.2 _ f).2;omega) (.inr rfl)
   have y := D.fork_strip hk a h w g e (z:=0) (by have := (u.2.2 _ g).2;omega) (.inr rfl)
@@ -46,9 +46,11 @@ theorem price_of_triples (hk : 3≤k) (a : Optimal D.A k) (p : 0<(D.figures r).D
     exact D.flipped hk a w c e n eq i j v b l o
   have O := D.spare_cost hk a pr eq n K
   rcases remnant h (.inr rfl) L x y v with j|j
-  · exact ⟨_,_,⟨band_of_restore j F G A.1 A.2,
+  · exact ⟨_,_,⟨band_of_restore j F G A.1 A.2,by omega,
+      split_leaves x y j.lt L j.restore,
       D.read_positive hk a (t:=t) (Multiset.mem_map.mpr ⟨r,c,rfl⟩),I,J,O⟩⟩
-  refine ⟨_,_,⟨band_of_restore j F G B.1 B.2,
+  refine ⟨_,_,⟨band_of_restore j F G B.1 B.2,by omega,
+    split_leaves y x j.lt (by omega) (by rw [add_comm];exact j.restore),
     D.read_positive hk a (t:=s) (Multiset.mem_map.mpr ⟨r,e,rfl⟩),?_,?_,?_⟩⟩
   · unfold Outlay at I ⊢
     rwa [add_comm (D.breadth s r) _]
