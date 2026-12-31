@@ -89,7 +89,9 @@ theorem listed {V : List Packet} (w : ∀ p ∈ V, Certified P n m Z W p)
     obtain ⟨p,i,b⟩ := List.mem_flatMap.mp h
     exact (w p i).holds E b
   · refine List.pairwise_flatMap.mpr ⟨fun p i => (w p i).distinct,?_⟩
-    exact List.Pairwise.imp_of_mem (fun p q i j f => cross (w p i) (w q j) f) t
+    refine List.Pairwise.imp_of_mem ?_ t
+    intro p q i j f
+    exact cross (w p i) (w q j) f
   exact total_stats _ _ _ (fun p i => (w p i).stats)
 
 theorem happens {V : List Packet} {p : Packet} (w : Certified P n m Z W p)

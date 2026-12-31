@@ -40,7 +40,9 @@ theorem align_room {c : Bool} {F : Chart c} {B E : List Pt} {g : Pose}
     (e : D.room t.val=E.toFinset.image F.f) (d : aligned B E g=true) :
     D.room t.val=B.toFinset.image (F.comp g.chart).f := by
   change D.room t.val=B.toFinset.image (F.f ∘ g.chart.f)
-  rw [e,← image_image,funext g.action,← map_list,same_iff.mp d]
+  have v := same_iff.mp d
+  rw [map_list] at v
+  rw [e,← image_image,funext g.action,v]
 
 theorem see_arms {c : Bool} {F : Chart c} {R : Triple} (a : Optimal D.A 10)
     (x : D.NineArm t i) (y : D.Blade t j W)

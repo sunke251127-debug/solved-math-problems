@@ -49,7 +49,6 @@ theorem standard_end (a : Optimal D.A 10) (h : state D i=(10,1,0,6,0)) :
   obtain ⟨_,_,v,q,d⟩ := (state_iff a).mp h
   have w := D.fee_cast (by decide) a i
   unfold demand at v
-  unfold gap at w
   have z : D.fee i=0 := by omega
   exact (D.standard_away (by decide) a z).resolve_left (fun t => by
     have := (D.atHub.mp t.1).1

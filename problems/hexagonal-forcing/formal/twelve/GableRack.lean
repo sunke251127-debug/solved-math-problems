@@ -9,7 +9,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 2400000
 
 namespace Grow.Saddle.Gauge.Gable
-open Shores Books
+open Shores Books Rooms Pendants
 variable {A B X Y U V S T R K : Finset Pt} {p q : Pt} {g h : Pose}
   {D E J : List Pt} {s t u v : Seat} {L M N O : List Panel}
   {x y z r : Panel} {b : Bool} {n d e l m k : ℕ} {Z W : Stock}

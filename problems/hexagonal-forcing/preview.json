@@ -1,31 +1,25 @@
 {
-  "forks": {
+  "panels": {
     "generate": [
-      "lean_cliff_stock",
-      "lean_reef_frames",
-      "lean_gable_price",
-      "lean_gable_panels",
-      "lean_gable_cover"
+      "lean_packets"
     ],
     "roots": [
-      "GableWay13",
-      "GableWay20",
-      "GableWay27",
-      "GableWay29",
-      "GableWay32",
-      "GableGap",
+      "CliffComplete",
+      "ReefComplete"
+    ]
+  },
+  "tridents": {
+    "generate": [
+      "lean_packets"
+    ],
+    "roots": [
       "GableJoint",
-      "ReefTriple0",
-      "ReefTriple1",
-      "HearthKeys",
-      "GableBase13c0",
-      "GableBase20c0",
-      "GableBase32c0",
-      "GableTag13g0",
-      "GableTag20g0",
-      "GableTag32g0",
-      "GablePair13c1",
-      "GablePair32c1"
+      "ShoreTree13",
+      "ShoreTree20",
+      "ShoreTree27",
+      "ShoreTree29",
+      "ShoreTree32",
+      "TrellisCounts"
     ]
   }
 }

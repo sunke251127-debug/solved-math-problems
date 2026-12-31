@@ -39,7 +39,7 @@ theorem group10 (o : Optimal A 10) (x : HasTriple A) :
   obtain ⟨v,h,g⟩ := exhibit_entry (D:=D) o
   have e : ¬∀ s ∈ v.1.2, s.length=2 := by
     intro l
-    have r := all_binary o (g.2 D rfl) l t
+    have r := all_binary (x:=v.1) o (g.2.2 D rfl) l t
     rw [D.area_card,(D.at_fork 3).mp n] at r
     contradiction
   have f (m) : (read D.A m).card=v.2.2.count m :=

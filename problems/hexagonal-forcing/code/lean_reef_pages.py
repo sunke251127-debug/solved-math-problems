@@ -222,4 +222,5 @@ def main():
 
 
 if __name__=='__main__':
-    check(main)
+    from lean_packets import main as ledgers
+    check(ledgers)

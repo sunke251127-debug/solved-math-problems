@@ -6,7 +6,7 @@ attached. The final comparison tests all pairs of placements.
 """
 from functools import cache
 from collections import Counter
-from nine_frames import (stock, seats, centres, transforms, tables, spec, FORMS,
+from nine_frames import (stock, seats, centres, transforms, tables, sites_for,
                          match, usable_ids, turn, bump, port)
 from lean_six_tips import all_tails
 from lean_capes import closed
@@ -15,7 +15,7 @@ from lean_trio import triples
 from lean_long_frames import mask
 from lean_cliff_panels import w_ids, left_mask, right_mask
 
-FORMS['Reef']=(7,'6','W',3,1)
+REEF=(7,'6','W',3,1)
 
 
 @cache
@@ -46,7 +46,7 @@ def entries(t):
 def diagram(t,z):
     j,a,i=entries(t)[z]
     if t==12:
-        C,S,P=spec('Reef',j)
+        C,S,P=sites_for(REEF,j)
         return list(C),S,P
     C,S,G,R=ordered(j)
     T=turn(all_tails(2)[i],S[a])

@@ -16,7 +16,7 @@ variable {A B : Finset Pt} {i j : Fin 24} {S T : Finset (Fin 24)} {m n p q : ℕ
 theorem row_twelve : CountsClasses (OfTree 12) 141698 := ShoreTree12.verified.number
 theorem row_twenty_four : CountsClasses (OfTree 24) 55493 := ShoreTree24.verified.number
 
-theorem both_lengths : Sizes HasTwin 197191 394382 :=
+theorem twin_census : Sizes HasTwin 197191 394382 :=
   twin_sizes ShoreTree12.frequencies ShoreTree24.frequencies
 
 end Completion
