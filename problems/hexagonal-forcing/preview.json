@@ -1,26 +1,15 @@
 {
   "geometry": {
-    "generate": [
-      "lean_reef_frames",
-      "lean_reef_panels",
-      "lean_reef_pages"
+    "test": [
+      "gable_counts"
     ]
   },
-  "repeated": {
-    "generate": [
-      "lean_cliff_panels",
-      "lean_reef_frames",
-      "lean_reef_panels",
-      "lean_reef_pages"
-    ],
+  "pivot": {
     "roots": [
-      "ReefBunch24x6",
-      "ReefBunch24x7",
-      "ReefBunch12x0",
+      "GableRead",
+      "ReefMotion",
       "ReefMoment",
-      "ReefJoin",
-      "ReefBase12c3",
-      "ReefTriple0"
+      "ReefJoin"
     ]
   }
 }

@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        task: [geometry, repeated]
+        task: [geometry, pivot]
     defaults:
       run:
         working-directory: problems/hexagonal-forcing
