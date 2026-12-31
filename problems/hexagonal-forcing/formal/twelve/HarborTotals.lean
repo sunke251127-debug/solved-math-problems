@@ -9,7 +9,9 @@ namespace Hex.Honey
 open Finset
 open scoped Classical
 set_option autoImplicit false
-set_option maxHeartbeats 1400000
+-- Match the depth used by the four Port*.start proofs of the same translated boards.
+set_option maxRecDepth 10000
+set_option maxHeartbeats 22000000
 variable {A B : Finset Pt} {g h : Pose} {k : ℕ}
 
 namespace Harbors

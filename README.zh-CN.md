@@ -56,7 +56,9 @@ $n>0$ 时，Lean 已给出 [$J(4n+3)$ 的精确值](problems/hexagonal-forcing/f
 
 十阶有[32 种带权区域树](problems/hexagonal-forcing/notes/59-十阶最优图的三十二种带权区域树.md)。只看区域格数和共用端数得到 29 种记录，[增加一个邻接判据](problems/hexagonal-forcing/formal/twelve/ProfileTen.lean)恰好区分三对冲突。Lean 证明[树型与对称类型共有 39 种组合](problems/hexagonal-forcing/notes/60-十阶的三十九种树型与对称类型组合.md)，[图册](problems/hexagonal-forcing/data/books10.svg)逐种列出 84 格实例。十阶全部 2,210,800 个几何全等类的计数仍属计算结果。
 
-十阶的[八种树型](problems/hexagonal-forcing/notes/72-十阶的对称最优图和八类形状的完整计数.md)覆盖 252,025 个全等类，包含[全部 1,512 个有非平凡对称的类](problems/hexagonal-forcing/formal/twelve/SummitTen.lean)。其中半转 988 类、保色反射 47 类、换色反射 477 类。[全体的下界和保向计数公式](problems/hexagonal-forcing/formal/twelve/SummitAll.lean)为 $N(10)\ge252{,}049$ 和 $2N(10)-524$。
+十阶已有[21 种树型的完整形状分类](problems/hexagonal-forcing/notes/84-四十六格侧的完整计数与二十一型汇总.md)，合计 **997,659** 个全等类，包含[全部 1,512 个非平凡对称类](problems/hexagonal-forcing/formal/twelve/SummitTen.lean)。其中半转 988 类、保色反射 47 类、换色反射 477 类。由[其余 11 型的存在性](problems/hexagonal-forcing/formal/twelve/CrestReport.lean)得 $N(10)\ge997{,}670$。总数 2,210,800 仍属计算结果。判断是否属于这 21 型，[最少需要四项固定读数或三次自适应查询](problems/hexagonal-forcing/notes/85-判定二十一型的最短固定和自适应方案.md)。
+
+把同一三方端的三个单侧格数归为一组。给定完整分布，首次不能唯一恢复这些分组的阶数是 [38](problems/hexagonal-forcing/notes/90-三方端读数分组的首次歧义.md)。两张 [329 格的实图](problems/hexagonal-forcing/data/split38.json)有相同的 94 次读数，但分组不同，最大独立集总数也不同。见[最小性与两图证明](problems/hexagonal-forcing/formal/twelve/SplitCollision.lean)和[互补差额的精确参数谱](problems/hexagonal-forcing/notes/87-互补差额的精确参数谱.md)。
 
 把三方共用端参数与格点对称类型合并，全部阶数共有 [23 种联合标签](problems/hexagonal-forcing/notes/62-联合分类的二十三种标签和精确周期.md)。有三方共用端的对称图恰有[五族参数](problems/hexagonal-forcing/notes/61-三方共用端与对称性的五族例外.md)。单阶至多 17 类，最少选四阶就能覆盖全部类别。[每类各取一张最小图](problems/hexagonal-forcing/data/joint_gallery.svg)共需 [1,712 格](problems/hexagonal-forcing/notes/63-完整图册的最少阶数和最小总面积.md)。
 
