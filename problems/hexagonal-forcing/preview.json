@@ -1,7 +1,14 @@
 {
   "geometry": {
-    "search": [
-      "two_hub"
+    "test": [
+      "reef_counts"
+    ]
+  },
+  "coverage": {
+    "roots": [
+      "ReefWay12",
+      "ReefWay24",
+      "ReefList"
     ]
   }
 }
