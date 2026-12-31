@@ -19,15 +19,15 @@
 
 三个学生层互不相交，须保留相邻层弧能组成的全部路线。令 $t$ 为阻断全部路线所需的最少人数。至多 $t$ 人拒绝时，可能影响判定的人数最多为 $3t$。多允许一人拒绝时，最大值恰为
 
-$
+$$
 \max\{5t,\ 4t+\lfloor t^2/4\rfloor\}.
-$
+$$
 
 若多允许 $1\le s=o(t)$ 人拒绝，最大值的首项为 $st^2/4$。若 $s\ge2,\ t\ge10^4s^2$，精确值为 $(s+3)t+s\lfloor t^2/4\rfloor$。这是充分条件。两种构造均能用每名学生两个严格志愿的课题分配实现。逐人计算时只需做一系列最小割。合成例子中 91 名学生有 83 人能在预算 13 内影响判定，这一数字不能直接用作最少付费征询次数。
 
 第六节还给出有向多重图的推论。允许至多 $f\ge1$ 次点或弧失效，要求保留每一对存活顶点间的可达性。若 $n\ge10^4(f+1)^2$，每个按包含关系极小的保留子图至多有 $(f+1)\lfloor n^2/4\rfloor$ 条弧，平行弧例子达到此界。未声称简单图也能达到。文中区分了[蔡茂诚 1987 年的局部连通度结果](https://sysmath.cjoe.ac.cn/jweb_xtkxysx/CN/Y1987/V7/I2)与上述带重数条件。
 
-[中文证明](proofs/layers.zh-CN.md) · [英文证明](proofs/layers.pdf) · [底稿](proofs/layers.tex) · [91 人验算](examples/三层调剂.md) · [计算程序](checks/layers.py) · [独立复核](checks/layers_check.py) · [带权匹配](checks/ranked_flow.py) · [对照程序](checks/ranked_check.py) · [失效检验](checks/reach_faults.py)
+[中文证明](proofs/layers.zh-CN.md) · [Lean 主定理](formal/RoutePeak.lean) · [逐人判定](formal/RouteSupport.lean) · [英文证明](proofs/layers.pdf) · [底稿](proofs/layers.tex) · [91 人验算](examples/三层调剂.md) · [计算程序](checks/layers.py) · [独立复核](checks/layers_check.py) · [带权匹配](checks/ranked_flow.py) · [对照程序](checks/ranked_check.py) · [失效检验](checks/reach_faults.py)
 
 ## 与多人失效相连的组合问题
 
@@ -66,7 +66,7 @@ $$
 
 ## 机器证明覆盖到哪一步
 
-核验程序逐一重编 81 个 Lean 文件，并检查 224 个声明的公理依赖。所列命题以源文件中的定义和量词为准。
+核验程序逐一重编 101 个 Lean 文件，并检查 336 个声明的公理依赖。所列命题以源文件中的定义和量词为准。
 
 | 入口 | 核对范围 | 需要另读书面证明的部分 |
 |---|---|---|
@@ -77,7 +77,9 @@ $$
 | [HitDual](formal/HitDual.lean)、[HitGap](formal/HitGap.lean) | 小击中集与第一侧并集的等价、临界支撑集外的排列重数界 | 有固定子空间的加权不等式、分组压缩后的统一渐近式 |
 | [PlanePairs](formal/PlanePairs.lean) | 用二元插值得到每个二元组与指定点集相交、见证上限可变时的加权不等式 | 任意秩、嵌套子空间的相应结论 |
 | [TripleError](formal/TripleError.lean)、[TripleSharp](formal/TripleSharp.lean) | 三人以内方案的构造值及与临界子族比较的有限误差界 | 外部临界猜想的精确解，带权图的精细概率估计 |
-| [PackSpan](formal/PackSpan.lean) | 正余量下一致超图中覆盖全部顶点且每个少一元子集至多出现 $s+1$ 次的子族 | 精确区间与全部取等构造，三层网络的书面证明 |
+| [PackSpan](formal/PackSpan.lean) | 正余量下一致超图中覆盖全部顶点且每个少一元子集至多出现 $s+1$ 次的子族 | 精确区间与全部取等构造 |
+| [RoutePeak](formal/RoutePeak.lean)、[RouteSharp](formal/RouteSharp.lean) | 三层网络在 $s=0,1$ 时的精确最大值和全参数下的两种下界。从 [Hall 定理](formal/RouteHall.lean) 推出路线打包 | $s\ge2$ 的一般上界及带权志愿实现 |
+| [RouteSupport](formal/RouteSupport.lean) | 极小割之并、最小决定集合、逐人保护路线判据 | 最大流代码和费用流实现 |
 
 ## 优先权与引用
 

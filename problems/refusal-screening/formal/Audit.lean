@@ -15,6 +15,8 @@ import PortModes
 import HitGap
 import TripleSharp
 import PackSpan
+import RoutePeak
+import RouteSupport
 
 namespace Screening
 
@@ -269,5 +271,117 @@ theorem rowsFrontNecessary (r t p q : ℕ)
 #print axioms Screening.Packing.Base.replace
 #print axioms Screening.Packing.Base.smaller
 #print axioms Screening.Packing.spanning
+#print axioms Screening.Layers.Walk.self
+#print axioms Screening.Layers.Walk.arc
+#print axioms Screening.Layers.Walk.trans
+#print axioms Screening.Layers.Walk.mono
+#print axioms Screening.Layers.Walk.flip
+#print axioms Screening.Layers.Tied.self
+#print axioms Screening.Layers.Tied.swap
+#print axioms Screening.Layers.Tied.trans
+#print axioms Screening.Layers.Tied.delete
+#print axioms Screening.Layers.Roots.iff
+#print axioms Screening.Layers.Roots.idem
+#print axioms Screening.Layers.Roots.flip
+#print axioms Screening.Layers.roots_exist
+#print axioms Screening.Layers.Roots.expand
+#print axioms Screening.Layers.Roots.forest
+#print axioms Screening.Layers.Roots.internal
+#print axioms Screening.Layers.Slim.no_triangle
+#print axioms Screening.Layers.end_cases
+#print axioms Screening.Layers.Slim.inj_side
+#print axioms Screening.Layers.Slim.quarter
+#print axioms Screening.Layers.Roots.step
+#print axioms Screening.Layers.Roots.goes
+#print axioms Screening.Layers.Roots.needed
+#print axioms Screening.Layers.Needed.unique
+#print axioms Screening.Layers.Needed.distinct
+#print axioms Screening.Layers.Needed.no_skip
+#print axioms Screening.Layers.Roots.external
+#print axioms Screening.Layers.Roots.arcs
+#print axioms Screening.Layers.Valid.reduce
+#print axioms Screening.Layers.Seat.three
+#print axioms Screening.Layers.Solo.single
+#print axioms Screening.Layers.Follows.push
+#print axioms Screening.Layers.Follows.tie
+#print axioms Screening.Layers.Solo.tied
+#print axioms Screening.Layers.ArcRows.base
+#print axioms Screening.Layers.ArcRows.rest
+#print axioms Screening.Layers.ArcRows.needed
+#print axioms Screening.Layers.ArcRows.unary
+#print axioms Screening.Layers.shrink_score
+#print axioms Screening.Layers.grow_score
+#print axioms Screening.Layers.Valid.dense
+#print axioms Screening.Layers.Valid.bound
+#print axioms Screening.Layers.Pivotal.witness
+#print axioms Screening.Layers.miss
+#print axioms Screening.Layers.Pack.col
+#print axioms Screening.Layers.in_core
+#print axioms Screening.Layers.Pack.locate
+#print axioms Screening.Layers.core_size
+#print axioms Screening.Layers.pick_core
+#print axioms Screening.Layers.Pack.at_slot
+#print axioms Screening.Layers.Pack.size
+#print axioms Screening.Layers.Pack.extract
+#print axioms Screening.Layers.Pack.min_le
+#print axioms Screening.Layers.Pack.fit
+#print axioms Screening.Layers.Pack.row
+#print axioms Screening.Layers.Pack.rows
+#print axioms Screening.Layers.Rows.avoid
+#print axioms Screening.Layers.Rows.must
+#print axioms Screening.Layers.Rows.diff
+#print axioms Screening.Layers.Rows.sparse
+#print axioms Screening.Layers.Rows.never
+#print axioms Screening.Layers.Rows.solo
+#print axioms Screening.Layers.Rows.at_left
+#print axioms Screening.Layers.Rows.at_right
+#print axioms Screening.Layers.Rows.at_middle
+#print axioms Screening.Layers.Rows.light
+#print axioms Screening.Layers.Rows.valid
+#print axioms Screening.Layers.Pack.zero
+#print axioms Screening.Layers.Pack.one
+#print axioms Screening.Layers.Ends.cut
+#print axioms Screening.Layers.Ends.deficit
+#print axioms Screening.Layers.Ends.assign
+#print axioms Screening.Layers.hop.start
+#print axioms Screening.Layers.hop.finish
+#print axioms Screening.Layers.Ends.link
+#print axioms Screening.Layers.Pack.make
+#print axioms Screening.Layers.Ends.routes
+#print axioms Screening.Layers.Floors.pack
+#print axioms Screening.Layers.Pack.minimum
+#print axioms Screening.Layers.mem_votes
+#print axioms Screening.Layers.Minimum.zero
+#print axioms Screening.Layers.Minimum.one
+#print axioms Screening.Layers.Pivotal.mono
+#print axioms Screening.Layers.pivotal_of
+#print axioms Screening.Layers.all_vote
+#print axioms Screening.Layers.thread
+#print axioms Screening.Layers.weave_cut
+#print axioms Screening.Layers.weave_left
+#print axioms Screening.Layers.weave_right
+#print axioms Screening.Layers.weave_min
+#print axioms Screening.Layers.tree_min
+#print axioms Screening.Layers.tree_middle
+#print axioms Screening.Layers.tree_last
+#print axioms Screening.Layers.tree_full
+#print axioms Screening.Layers.grid_road
+#print axioms Screening.Layers.grid_cut
+#print axioms Screening.Layers.grid_min
+#print axioms Screening.Layers.grid_diag
+#print axioms Screening.Layers.grid_cross
+#print axioms Screening.Layers.grid_full
+#print axioms Screening.Layers.balanced
+#print axioms Screening.Layers.tree_value
+#print axioms Screening.Layers.grid_value
+#print axioms Screening.Layers.Realizes.maximum
+#print axioms Screening.Layers.two_examples
+#print axioms Screening.Layers.exact_zero
+#print axioms Screening.Layers.exact_one
+#print axioms Screening.Layers.Blocks.more
+#print axioms Screening.Layers.Blocks.thin
+#print axioms Screening.Layers.pivotal_iff_irred
+#print axioms Screening.Layers.determines_iff
+#print axioms Screening.Layers.pivotal_iff_protect
 
 end Screening

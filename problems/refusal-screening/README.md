@@ -21,6 +21,8 @@ For three disjoint layers and **all** routes through them, let $t$ be the minimu
 
 Section 6 also gives a sharp bound of $(f+1)\lfloor n^2/4\rfloor$ arcs for inclusion-minimal all-pairs reachability preservers in directed **multigraphs** under up to $f$ mixed vertex or arc faults, $f\ge1,\ n\ge10^4(f+1)^2$. The lower example uses parallel arcs. [Fault checks](checks/reach_faults.py)
 
+The [formal theorem](formal/RoutePeak.lean) covers the two exact values at excess zero and one for all finite three-layer networks. It also constructs both lower bounds for every excess. The [packing proof](formal/RouteHall.lean) derives the needed disjoint paths from finite Hall matching. [Variable relevance](formal/RouteSupport.lean) and the protected-route characterization are formalized separately.
+
 [Proof](proofs/layers.pdf) · [中文证明](proofs/layers.zh-CN.md) · [Source](proofs/layers.tex) · [Worked example](examples/三层调剂.md) · [Threshold calculator](checks/layers.py) · [Independent checks](checks/layers_check.py) · [Weighted matching](checks/ranked_flow.py) · [Matching tests](checks/ranked_check.py)
 
 ## Extremal set theory
@@ -61,7 +63,7 @@ In Lean, [the lower bound](formal/TripleSharp.lean) constructs a family on exact
 
 ## Verification boundary
 
-The [declaration list](formal/Audit.lean) describes the Lean checks. In particular the finite game bounds, selected reductions, parameter inequalities and counting results are proved under the definitions in the sources. The stronger ground-set threshold, full graph constructions, the exterior-algebra arguments and the entire two-parameter formula are separate written proofs. Read [the scope table](RESULTS.md) before citing the formalization.
+The [declaration list](formal/Audit.lean) describes the Lean checks. In particular the finite game bounds, selected reductions, parameter inequalities and counting results are proved under the definitions in the sources. The stronger ground-set threshold, assignment realizations, the exterior-algebra arguments and the entire two-parameter formula are separate written proofs. Read [the scope table](RESULTS.md) before citing the formalization.
 
 The [verification guide](checks/README.md) describes the four suites and clean replay. No raw student preference data are included. The ranked witness under [examples](examples) is synthetic. The observational section of the timing manuscript concerns a counterfactual replay of [PrefLib 00038](https://preflib.org/dataset/00038), separate from the proofs. The graph files included with the TeX sources are vector figures for the proofs.
 

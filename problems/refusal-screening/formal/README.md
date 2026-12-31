@@ -19,4 +19,13 @@ The development separates the decision game, batches, set pairs and minimal hitt
 * [TripleError](TripleError.lean) proves `Screening.Hits.rank_three_error`. In any finite ordered universe, $1\le t\le K$, for an actual critical subfamily $F$ it gives $|U_K|+\binom{t+2}{2}\le |\bigcup F|+R_3(K,t)+2t(K-t)$. See also [the intermediate compression](TripleCount.lean).
 * [PackSpan](PackSpan.lean) proves `Screening.Packing.spanning`. Suppose every edge has size $k+1$, $k\ge1$, every transversal has size at least $t$, and every vertex of the support occurs in a minimal transversal of size at most $t+s$, $s\ge1$. A subfamily spans the support with all $k$-set codegrees at most $s+1$. The proof extends a single exchange of [Bai](https://doi.org/10.5281/zenodo.25522003) by tracking all reachable uncovered vertices.
 
-The [source audit](Audit.lean) now covers 224 declarations in a build of 81 files. The exact capped-weight inequalities, their finite certificates and the three-layer counting theorem are separate from these declarations.
+## Three-layer routes
+
+[RoutePack](RoutePack.lean) defines the model. The function `Net.col` fixes the layer of a vertex, and `Net.join` requires that routes can be spliced at a common middle vertex. A vertex is pivotal when a blocking set within budget stops being a blocking set after this vertex is removed.
+
+* [RouteSupport](RouteSupport.lean) proves `pivotal_iff_irred`, `determines_iff` and `pivotal_iff_protect`. These identify the union of small inclusion-minimal cuts, prove its minimality as a set of variables, and reduce a single membership test to a vertex cut with protected vertices.
+* [RouteHall](RouteHall.lean) and [RouteDisjoint](RouteDisjoint.lean) derive a packing from the lower bound on cut size using Mathlib's finite Hall theorem. No disjoint-path certificate is an input to the final upper bounds.
+* [RouteBound](RouteBound.lean) reduces the outside pivotal vertices to [ternary rows](SeatRows.lean). The [count](SeatBound.lean) uses [two spanning forests](ArcTrees.lean) and [a triangle-free quotient](ArcQuot.lean). [RouteSharp](RouteSharp.lean) proves both bounds for arbitrary finite networks.
+* [RoutePeak](RoutePeak.lean) proves `Screening.Layers.exact_zero` and `Screening.Layers.exact_one`. Each `Peak` includes a universal upper bound and actual finite networks attaining it. The [tree](RouteTree.lean) and [crossing](RouteCross.lean) constructions give both lower bounds for all excesses, including zero.
+
+The [source audit](Audit.lean) covers 336 declarations in a build of 101 files. The checker accepts Lean's explicit reports of no axioms as well as the three standard axioms above. The general upper bounds for excess at least two, the exact capped-weight inequalities, assignment realizations and the implementations of the flow algorithms have separate written arguments or checks.

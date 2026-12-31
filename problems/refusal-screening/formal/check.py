@@ -7,7 +7,7 @@ import tempfile,os,sys,subprocess,re,argparse,shutil
 HERE=Path(__file__).resolve().parent
 BASE=Path(os.environ.get("LOCALAPPDATA","."))/"LeanToolchains"
 LOCAL=BASE/"lean-4.28.0-windows/bin/lean.exe"
-MODULES="Game Upper Lower Sharp Front Order Triple Rounds Sheet Ratio Comb Envelope Universal SuffixGame SuffixLower SuffixUpper RectSys RectRec RectFixed RectCuts RectJoin RectPlay RectCases RectLower RectSeq RectUpper RectBinary RectTools RectTree PairPerm PairBlock PairLoss PairLink PairWeight PairVertex PairSum PairGround PairSharp PairExact PairWalk PairStep PairCount PairStability BatchCore BatchPolicy BatchUnion BatchLimit CubeProduct CubeShift CubeBound CubeLink CubeGame PortCore PortExpose PortGame PortTensor PortPower PortModes PortSphere PortScale HitDual HitGap PlaneTerms PlaneLines PlaneLevels PlaneBound PlanePairs TripleSelect TripleCompress TripleCount TripleBound TripleError TripleCore TripleBuild TripleSharp PackCore PackMove PackWalk PackCount PackSpan Audit".split()
+MODULES="Game Upper Lower Sharp Front Order Triple Rounds Sheet Ratio Comb Envelope Universal SuffixGame SuffixLower SuffixUpper RectSys RectRec RectFixed RectCuts RectJoin RectPlay RectCases RectLower RectSeq RectUpper RectBinary RectTools RectTree PairPerm PairBlock PairLoss PairLink PairWeight PairVertex PairSum PairGround PairSharp PairExact PairWalk PairStep PairCount PairStability BatchCore BatchPolicy BatchUnion BatchLimit CubeProduct CubeShift CubeBound CubeLink CubeGame PortCore PortExpose PortGame PortTensor PortPower PortModes PortSphere PortScale HitDual HitGap PlaneTerms PlaneLines PlaneLevels PlaneBound PlanePairs TripleSelect TripleCompress TripleCount TripleBound TripleError TripleCore TripleBuild TripleSharp PackCore PackMove PackWalk PackCount PackSpan ArcReach ArcTrees ArcTriangle ArcQuot SeatRows SeatArcs SeatBound RoutePack RouteRows RoutePair RouteBound RouteHall RouteDisjoint RouteSharp RouteWeave RouteTree RouteGrid RouteCross RoutePeak RouteSupport Audit".split()
 EXPECTED={"Screening."+s for s in ("adaptiveUpper adaptiveLower Rows.sharp frontUpper "
     "Front.compile minimax rowsFrontNecessary Order.bound Rounds.normalize Rounds.reverse "
     "Rounds.mixed_bound Rounds.binary oneStatic Ratio.square Ratio.price Comb.lastStep Comb.preLower Envelope.threshold Envelope.zeroExtra "
@@ -21,6 +21,19 @@ EXPECTED.update("Screening.Hits."+s for s in "thin keepMinimal privateEdge trim 
 EXPECTED.update("Screening.Plane."+s for s in "Low.extend Low.widen prodX prodY Low.mulX Low.mulY Low.split Low.start Dep.down Dep.mulX Dep.mulY newMark monic pool vanishes truncate Clipped.down mem_marks level_bound count_bound marks_mono missing width_mono relative normalized capacity_pos descend jumps Sep.down density integral inverse_sum capacity_step capacity_mono triangle capacity_formula label_inj root clip_pairs sep_pairs weighted_pairs pack_pairs".split())
 EXPECTED.update("Screening.Hits."+s for s in "Cut.inj Cut.cover Cut.union selection mass_pos mass_sum Cut.forced Cut.replace Cut.compress Cut.marks_bound Cut.star starCover Cut.outside_bound compressed_support Minimum.keep Minimum.localize Minimum.sub rank_three base_two below_profile profile_base compare_next rank_three_error capacity_choose mem_eligible card_eligible eligible_mk covers_core core_minimum mem_fan fan_rank Groups.some Groups.minimum Groups.tag Groups.support group_construction profile_lower".split())
 EXPECTED.update("Screening.Packing."+s for s in "mem_cone mem_support pos_iff out_zero cone_one cone_add cone_trade pick not_edge Best.saturated shift_support Step.card Step.admissible Step.move Step.drift Step.drops Step.stable Base.at_state Base.begin_at Base.low Base.high Base.unchanged Base.always extension Base.active missed_mem Base.faces Base.petal_size Base.private_petal Base.lower Base.replace Base.smaller spanning".split())
+EXPECTED.update("Screening.Layers."+s for s in "Walk.self Walk.arc Walk.trans Walk.mono Walk.flip Tied.self Tied.swap Tied.trans Tied.delete Roots.iff Roots.idem Roots.flip roots_exist Roots.expand Roots.forest Roots.internal Slim.no_triangle end_cases Slim.inj_side Slim.quarter Roots.step Roots.goes Roots.needed Needed.unique Needed.distinct Needed.no_skip Roots.external Roots.arcs Valid.reduce Seat.three Solo.single Follows.push Follows.tie Solo.tied ArcRows.base ArcRows.rest ArcRows.needed ArcRows.unary shrink_score grow_score Valid.dense Valid.bound Pivotal.witness miss Pack.col in_core Pack.locate core_size pick_core Pack.at_slot Pack.size Pack.extract Pack.min_le Pack.fit Pack.row Pack.rows Rows.avoid Rows.must Rows.diff Rows.sparse Rows.never Rows.solo Rows.at_left Rows.at_right Rows.at_middle Rows.light Rows.valid Pack.zero Pack.one Ends.cut Ends.deficit Ends.assign hop.start hop.finish Ends.link Pack.make Ends.routes Floors.pack Pack.minimum mem_votes Minimum.zero Minimum.one Pivotal.mono pivotal_of all_vote thread weave_cut weave_left weave_right weave_min tree_min tree_middle tree_last tree_full grid_road grid_cut grid_min grid_diag grid_cross grid_full balanced tree_value grid_value Realizes.maximum two_examples exact_zero exact_one Blocks.more Blocks.thin pivotal_iff_irred determines_iff pivotal_iff_protect".split())
+
+def reports(stdout,expected):
+    core={"propext","Classical.choice","Quot.sound"}
+    pattern=r"^'([^'\n]+)' (?:depends on axioms: \[([^\]\n]*)\]|does not depend on any axioms)$"
+    pairs=re.findall(pattern,stdout,re.MULTILINE)
+    if len(pairs)!=len(expected) or {name for name,_ in pairs}!=expected:
+        raise ValueError("Missing, duplicate or unexpected Lean axiom reports",pairs)
+    for name,x in pairs:
+        if x and set(x.split(", ")) - core:
+            raise ValueError((name,x))
+    return len(pairs)
+
 def run():
     if not __debug__:raise RuntimeError("Disable -O")
     p=argparse.ArgumentParser()
@@ -57,10 +70,6 @@ def run():
             print(proc.stdout,end="",flush=True)
             if proc.returncode or 'warning:' in proc.stdout:raise RuntimeError(fn)
             print(fn,"PASS",flush=True)
-        pairs=re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]",proc.stdout)
-        assert len(pairs)==len(EXPECTED) and {nm for nm,_ in pairs}==EXPECTED,pairs
-        for nm,x in pairs:
-            if set(x.split(", ")) - {"propext","Classical.choice","Quot.sound"}:
-                raise ValueError((nm,x))
-        print(f"Verified {len(pairs)} axiom reports, only standard axioms.")
+        count=reports(proc.stdout,EXPECTED)
+        print(f"Verified {count} axiom reports, only standard axioms.")
 if __name__=="__main__":run()
