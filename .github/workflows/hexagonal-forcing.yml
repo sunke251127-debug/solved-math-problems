@@ -176,7 +176,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        stage: [0, 7, 11, 12, 13, 14, 15, 16, 6, 8, 9, 10, 2, 3, 4, 5, 1]
+        stage: [0, 7, 11, 12, 13, 14, 15, 16, 6, 8, 9, 10, 17, 22, 23, 2, 3, 4, 5, 1, 21, 18, 19, 20]
     needs: [lean, pages]
     runs-on: ubuntu-24.04
     timeout-minutes: 350
@@ -290,6 +290,30 @@ jobs:
           python3 -S code/side_twins.py --find --exe "$RUNNER_TEMP/blocks"
           python3 -S code/lean_harbor.py
           python3 -S code/lean_harbor_map.py
+
+      - name: Reconstruct the exact incidence catalogues and optimal tests
+        run: |
+          python3 -S code/estuary.py
+          python3 -S code/estuary_examples.py --search --exe "$RUNNER_TEMP/blocks"
+          python3 -S code/estuary_tests.py
+          python3 -S code/lean_estuary.py
+          python3 -S code/lean_estuary_examples.py
+          python3 -S code/lean_estuary_tests.py
+          python3 -S code/canopy.py
+          python3 -S code/canopy_examples.py --find --exe "$RUNNER_TEMP/blocks"
+          python3 -S code/canopy_tests.py
+          python3 -S code/lean_canopy.py
+          python3 -S code/lean_canopy_examples.py
+          python3 -S code/lean_canopy_tests.py
+
+      - name: Rediscover the starting pairs at orders 17, 24 and 27
+        run: |
+          python3 -S code/offshore.py --find --exe "$RUNNER_TEMP/blocks"
+          python3 -S code/lean_offshore.py
+          python3 -S code/lean_surf.py
+          python3 -S code/region_graph.py
+          python3 -S code/order_subsets.py
+          python3 -S code/lean_order_subsets.py
 
   rosters:
     name: Regenerate order-ten classification tables

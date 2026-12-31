@@ -24,7 +24,7 @@ def trace : List Mark := [.block 2 16,.block 2 16,.block 2 17,.block 2 15,.block
 def panes := Quay2c0s2a6r0.panes ++ Quay2c0s2a6r10.panes
 
 theorem ready : Pack hubCells site 3 22 5 panes :=
-  Pack.add Quay2c0s2a6r0.part (Quay2c0s2a6r10.part)
+  Pack.add (Quay2c0s2a6r0.part) Quay2c0s2a6r10.part
 
 theorem accepted : Accepts hubCells site add6 panes :=
   accepts_of trace (by decide +kernel)

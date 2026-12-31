@@ -64,6 +64,8 @@ $n>0$ 时，Lean 已给出 [$J(4n+3)$ 的精确值](problems/hexagonal-forcing/f
 
 三阶起可[从格子恢复带权树](problems/hexagonal-forcing/notes/68-从格子恢复单侧格数和有符号区域树.md)，也可[仅从单侧格数分布反演六个参数](problems/hexagonal-forcing/notes/69-单侧格数的六个参数与最小权重.md)。十阶[自适应识别](problems/hexagonal-forcing/notes/70-十阶区域树的最优自适应识别.md)最坏只需五问，首问 $T_{64}$ 能同时使最坏次数和均匀平均次数最优。[固定测量有 574 种极小方案](problems/hexagonal-forcing/notes/73-十阶固定测量的全部极小方案与容错界.md)，允许缺失一项至少测十项，要纠正一项未知错误至少测十七项。每个 $k=14+4n$、$n\ge0$ 都有[两对不同树型](problems/hexagonal-forcing/notes/71-相同单侧格数分布的无穷多对最优图.md)，每对内部的单侧分布完全相同。
 
+三阶起，[只保留区域格数和普通邻接](problems/hexagonal-forcing/notes/74-从带格数的普通区域图恢复全部边权.md)便能恢复全部关联权重。单侧格数分布对同阶所有最优图都能恢复带权树的[全部阶数](problems/hexagonal-forcing/notes/76-单侧格数能唯一恢复区域树的全部阶数.md)为 $3,\ldots,13,15,16,19,20,23$，合计[134 种实际带权树](problems/hexagonal-forcing/notes/75-可重构各阶的带权区域树完整分类.md)。用[八项固定读数](problems/hexagonal-forcing/notes/77-一百三十四种区域树的最少固定测量.md)就能同时识别阶数和树型，最短方案有 11 种。[任意阶数子集](problems/hexagonal-forcing/notes/78-任意阶数组合的固定测量和最小障碍.md)恰在同时含十阶和十三阶时需要八项。
+
 固定阶数后，联合最优图的[最低项系数即可恢复整张频数表](problems/hexagonal-forcing/formal/twelve/BottomLaw.lean)。[解码方法与极值取等条件](problems/hexagonal-forcing/notes/35-最低项重构与两个极值.md)覆盖任意正整数阶。
 
 [最低项最小间隔与取等对](problems/hexagonal-forcing/notes/36-最低项最小间隔与取等对.md)给出[带误差重构的准确阈值](problems/hexagonal-forcing/formal/twelve/StepLaw.lean)。例如十七阶的最小正差为 128，误差 63 内保证唯一，误差 64 时已有歧义。
