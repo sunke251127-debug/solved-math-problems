@@ -63,7 +63,7 @@ env=os.environ.copy()
 env['PATH']=str(lean.parent)+':'+env['PATH']
 env['LEAN_PATH']=':'.join(map(str,[scratch,lib,*paths]))
 done=set()
-base='7db33ca362ac67079d3ed69b07748f46c8387f1b'
+base='73635f3bc883836e657a5ab763fc0104b0ae0be7'
 changes=subprocess.check_output(['git','diff','--name-only',base,'--','formal'],text=True)
 changed={Path(v).stem for v in changes.splitlines() if v.endswith('.lean')}
 for folder in sorted(bundle.iterdir()):
@@ -85,10 +85,11 @@ while True:
     for n in stale:(scratch/(n+'.olean')).unlink()
     done-=stale
 
+def heavy(n):return n.startswith(('Surf24','Surf27')) and n.endswith(('Book','End','Mark'))
 def compile_one(n):
     start=time.monotonic()
     path=files[n]
-    status=subprocess.run([lean,'-j','1','-DElab.async=false','-M','6300','-o',scratch/(n+'.olean'),path.name],
+    status=subprocess.run([lean,'-j','1','-DElab.async=false','-M','9600' if heavy(n) else '6300','-o',scratch/(n+'.olean'),path.name],
         cwd=path.parent,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
     bad=status.returncode!=0 or 'warning:' in status.stdout
     print(n,'PROBLEM' if bad else 'OK',round(time.monotonic()-start,2),
@@ -104,6 +105,7 @@ with ThreadPoolExecutor(max_workers=2) as pool:
     while True:
         ready=sorted([n for n in todo if edges[n]<=done],key=lambda n:(not n.startswith(('GableWay','GableArms','GableCase','GableSeed','GableLetters','GableJoint','ReefWay','ReefThird','ReefBunch','GableTag','GablePair')),n))
         while len(active)<2 and ready and len(bad)<30:
+            if active and (heavy(ready[0]) or any(heavy(v) for v in active.values())):break
             n=ready.pop(0)
             todo.remove(n)
             active[pool.submit(compile_one,n)]=n

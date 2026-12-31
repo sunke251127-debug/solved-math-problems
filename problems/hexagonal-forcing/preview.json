@@ -1,32 +1,11 @@
 {
-  "tridents": {
-    "generate": [
-      "lean_packets"
-    ],
+  "waves": {
     "roots": [
-      "GableJoint",
-      "ShoreTree13",
-      "ShoreTree20",
-      "ShoreTree27",
-      "ShoreTree29",
-      "ShoreTree32",
-      "TrellisCounts"
-    ]
-  },
-  "bridges": {
-    "generate": [
-      "lean_packets"
-    ],
-    "test": [
-      "outpost_search"
-    ],
-    "roots": [
-      "ReefComplete",
-      "ReefWay24",
-      "ReefRoute",
-      "GableWay*",
-      "GableJoint",
-      "CliffComplete"
+      "Surf27AEnd",
+      "Surf27BEnd",
+      "Surf24AEnd",
+      "Surf24BEnd",
+      "HarborTotals"
     ]
   }
 }

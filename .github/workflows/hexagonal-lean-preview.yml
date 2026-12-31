@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        task: [tridents, bridges]
+        task: [waves]
     defaults:
       run:
         working-directory: problems/hexagonal-forcing
@@ -36,7 +36,7 @@ jobs:
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           github-token: ${{ github.token }}
-          run-id: 52960333100
+          run-id: 52978238918
           path: ${{ runner.temp }}/verified
       - name: Check the new proofs on GitHub
         run: python3 -u -S preview.py ${{ matrix.task }}
