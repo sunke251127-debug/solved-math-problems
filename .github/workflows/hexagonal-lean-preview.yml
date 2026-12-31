@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        task: [signatures, sides]
+        task: [geometry, positions]
     defaults:
       run:
         working-directory: problems/hexagonal-forcing
@@ -29,8 +29,10 @@ jobs:
           fetch-depth: 60
           persist-credentials: false
       - name: Load pinned Lean and mathlib
+        if: matrix.task != 'geometry'
         run: cd formal && bash bootstrap.sh
       - name: Retrieve dependency files from a fixed earlier build
+        if: matrix.task != 'geometry'
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           github-token: ${{ github.token }}

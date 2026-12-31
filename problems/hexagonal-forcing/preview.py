@@ -32,6 +32,10 @@ for script in job.get('generate',[]):
     assert re.fullmatch('lean_[a-z0-9_]+',script)
     subprocess.run(['python3','-S','code/'+script+'.py','--write'],check=True)
 
+if sys.argv[1]=='geometry':
+    print('Coordinate and generator checks complete.')
+    sys.exit(0)
+
 files={x.stem:x.resolve() for d in [BASE,table] for x in d.glob('*.lean')}
 roots=set()
 for p in job['roots']:

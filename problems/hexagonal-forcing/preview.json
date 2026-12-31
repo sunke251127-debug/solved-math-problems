@@ -1,35 +1,29 @@
 {
-  "signatures": {
-    "roots": [
-      "FiveIndex",
-      "CliffList",
-      "CliffMenu"
-    ],
+  "geometry": {
     "test": [
-      "outpost_search",
-      "audit_arms",
-      "five_arms"
-    ]
-  },
-  "sides": {
-    "roots": [
-      "CliffTiny",
-      "CliffDeep11g0",
-      "CliffIn11",
-      "CliffFixed25b0",
-      "CliffFixed26b0",
-      "CliffFixed31b0",
-      "CliffArm",
-      "CliffFringe26n0",
-      "CliffFringe31",
-      "CliffFringe25n3",
-      "CliffPay25g0",
-      "CliffPay26g0",
-      "CliffPay31g0"
+      "four_arms"
     ],
     "generate": [
+      "lean_cliff_pages"
+    ]
+  },
+  "positions": {
+    "generate": [
       "lean_cliff_stock",
-      "lean_cliff_price"
+      "lean_cliff_price",
+      "lean_cliff_panels"
+    ],
+    "roots": [
+      "CliffWay11",
+      "CliffWay25",
+      "CliffWay26",
+      "CliffWay31",
+      "CliffLeft11c1p1b25",
+      "CliffRight1p1s0",
+      "CliffJoin",
+      "CliffTag25g0",
+      "CliffTag26g0",
+      "CliffTag31g0"
     ]
   }
 }
