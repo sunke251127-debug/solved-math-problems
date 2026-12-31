@@ -54,9 +54,45 @@ For $n\ge1$, the [first path theorem](formal/MinimumPath.lean) specializes this 
 
 [Every joint minimizer at $k=4n+3$ for $n>0$ shares the entire distribution](formal/AllJoint.lean). For all positive orders, [two moments determine the entire distribution](formal/twelve/MomentLaw.lean) among joint minimizers. For $k\ge7$ two readings give the same distribution exactly when they agree up to reversal. The [sharp count and separation formulas](notes/33-联合最优谱的重构与二阶矩最小间隔.md) give the number of distributions with each mean and the smallest possible difference between second factorial moments at a common mean. The [order-17 pair](formal/Pair17.lean) attains this gap of 262,144.
 
-[Classifying the joint minima at orders 9 and 10](formal/twelve/JointWings.lean) gives 364 and 1,428 congruence classes. The two spectra at each order account for 234 and 130 classes at nine, then 732 and 696 at ten. The [proof and tables](notes/34-九阶与十阶的联合最优格形.md) include a [coordinate crosswalk](data/wing_join.csv). The full area-only classification in Lean runs through order 8.
+[Classifying the joint minima at orders 9 and 10](formal/twelve/JointWings.lean) gives 364 and 1,428 congruence classes. The two spectra at each order account for 234 and 130 classes at nine, then 732 and 696 at ten. The [proof and tables](notes/34-九阶与十阶的联合最优格形.md) include a [coordinate crosswalk](data/wing_join.csv).
+
+[At orders 11 and 12](formal/twelve/LongResult.lean) there are 651 and 5,592 joint minima. All 651 share a spectrum. At twelve the end and middle positions give 3,694 and 1,898 classes respectively. See the [local inequalities and counts](notes/37-十一阶与十二阶的联合最优格形.md) and [archive index](data/long_join.csv).
+
+[The full area catalogue at eleven](notes/38-十一阶的全部最优形状与中央接口.md) has [35,561 classes](formal/twelve/WideResult.lean), partitioned by the central shape and the two contacts into 16 groups. Of these shapes 13,881 have equal central source/sink types and 21,680 have opposite types. The [joint minimizers](formal/twelve/SharedResult.lean) occupy just two groups in the latter set, with 274 and 377 classes respectively. The [regions, projections and weights](notes/39-匹配无关的区域与接口权重.md) do not depend on which perfect matching is used. Full area catalogues in Lean now cover orders 1–9 and 11.
+
+[Three-way terminals in area minimizers](notes/40-最优形状中三方共用端的完整参数表.md) first occur at order nine. Two can occur together from order fourteen in residue class 2 modulo 4, and three can never occur. A negative incidence is possible exactly when $k\ge10$ and $k\equiv2\pmod4$. The [Lean classification](formal/twelve/TrineResult.lean) gives the complete set of triples of counts and central valency, with least period four starting at order fifteen. The [twelve coordinate sets](data/junctions) generate infinite families under a 35-cell attachment. [Python and C++](code/lean_junctions.py) cross-check their counts.
+
+At $k=9$ and 75 cells, [minimizers with a three-way terminal](notes/41-九阶最优形状中三方共用端的全部全等类.md) form [exactly 5,561 congruence classes](formal/twelve/NonaResult.lean). Lean verifies four families of sizes 1,022, 1,694, 1,809 and 1,036 and proves that every such shape has exactly one representative. A [row index](data/pivot_join.csv) connects these representatives to the coordinate archive.
+
+For every $k\ge 1$, [a negative incidence rules out every nonidentity grid symmetry](formal/twelve/DuoChiral.lean). A unique marked contact fixes the 13-cell hub. At $k=10$ the [negative subclass](notes/42-负权最优图的不对称性与十阶完整分类.md) gives [1,950 congruence classes](formal/twelve/DuoResult.lean) or [3,900 classes under translations and rotations](formal/twelve/SignedCount.lean). Both counts are proved in Lean. The [archive index](data/negative_join.csv) also identifies each representative by coordinates.
+
+At $k=9$, [all 75-cell minimizers](notes/43-九阶最优形状的完整分类与三十二位判别.md) form [82,017 congruence classes](formal/twelve/NineResults.lean). Exactly 154 have a mirror, 156 have a half-turn and 81,707 have trivial symmetry. With reflections excluded there are 163,880 classes. [A 32-bit label](code/nine_id.py) distinguishes the oriented classes using moments of the cell centers.
+
+For $k\ge 3$, [a minimizer with a $120^\circ$ rotation exists](formal/twelve/SpinSpectrum.lean) exactly when $k\equiv 3,6\pmod{12}$. No minimizer in this range has a $60^\circ$ rotation. See [the proof for all orders](notes/44-三重旋转对称的精确参数谱.md) and [coordinate generator](code/threefold.py).
+
+[A threefold minimizer with a reflection](formal/twelve/DihedralSpectrum.lean) exists exactly at $k=3$ or $k\equiv6\pmod{24}$ in this range. [A chiral one](formal/twelve/RotatingOnly.lean) exists at all the threefold orders except $3$. See [both proofs](notes/45-三重旋转最优图的镜轴与手性.md) and [construct either type](code/dihedral.py).
+
+[The complete set of planar symmetry types](notes/47-最优形状的平面对称类型与最小周期.md) has [least period 48 starting at order four](formal/twelve/TypePeriod.lean). [Two perpendicular axes](notes/46-双镜轴最优形状的模十六分类.md) require one of seven residues modulo 16, apart from the single cell. [Classifying the stabilizers inside the lattice isometry group](notes/49-格等距群中稳定子的十种共轭类.md) gives [ten conjugacy classes](formal/twelve/TenModels.lean), all present by order six.
+
+[Distinguishing the two kinds of reflection](notes/48-保色镜轴和换色镜轴的精确分类.md) moves the first periodic order from four to five. Two optimal systems, even at different orders, have [conjugate stabilizers](formal/twelve/GridEquivalence.lean) exactly when all four entries of their label agree. See the [earliest examples](data/stabilizers.svg), [coordinate generator](code/lattice_types.py) and [census](data/grid_types.json). The census finds 3,340 nontrivial stabilizers among 3,127,437 shapes. The per-type frequencies are computational.
+
+At order 12, [five area trees](notes/50-十二阶的五类有向区域树.md) reduce the symmetry problem to two families. Lean proves that [exactly 820 classes have a nonidentity symmetry](formal/twelve/TwelveReport.lean). There are 489 half-turns, 73 colour-preserving reflections and 258 colour-exchanging reflections. The [four-arm atlas](data/stars12.svg) shows all 55 stars.
+
+The [four-arm family](notes/51-四臂星形的五十五个全等类.md) and the [eight-port middle family](notes/52-十二阶的全部对称形状.md) contain 55 and 114,144 classes, respectively. Together they give 228,067 classes when reflections are excluded. An [independent cut test](notes/53-截短图的识别与断点核查.md) compares the exact coordinates against both archives. Its [five numerical profiles](data/cuts12.json) are computational.
+
+[All five families](notes/56-十二阶最优形状的完整计数.md) give [792,236 classes up to isometry](formal/twelve/FullTwelve.lean), or 1,584,141 under translations and rotations. The counts include 32,110 [forks](notes/54-十二阶叉形的三接口分类.md) and 645,927 [paths with an ordinary centre](notes/55-十二阶两类路径与共同中心.md).
+
+At order 16, [leaf counts](notes/57-普通叶数恒等式与十六阶的十一种区域树.md) determine eleven rooted area trees. All eleven admit asymmetric realizations. Two also admit both a half-turn and a colour-exchanging reflection in separate examples. Lean verifies [all fifteen combinations](notes/58-十六阶区域树与格点对称群的十五种组合.md) from [the coordinates](data/sixteen.json) and [the classification theorem](formal/twelve/FifteenPairs.lean) rules out every other combination. The [gallery](data/sixteen.svg) gives one example per combination.
+
+At order 10, the [32 weighted incidence trees](notes/59-十阶最优图的三十二种带权区域树.md) have just 29 size and degree profiles. [One extra bit](formal/twelve/ProfileTen.lean) separates all three ambiguous pairs. Lean proves the exact list of [39 tree and stabilizer pairs](notes/60-十阶的三十九种树型与对称类型组合.md) with a [gallery of witnesses](data/books10.svg). The count of 2,210,800 individual congruence classes at this order is computational.
+
+For every positive order, the junction profile and lattice stabilizer together give [23 possible signatures](notes/62-联合分类的二十三种标签和精确周期.md) across all orders. With a three-way junction, nontrivial symmetry occurs in exactly [five families](notes/61-三方共用端与对称性的五族例外.md). A [minimum gallery](notes/63-完整图册的最少阶数和最小总面积.md) uses [1,712 cells](data/joint_gallery.svg), and four distinct orders suffice to see every signature.
+
+For order two and above, [seven patterns](data/room_windows.svg) identify every terminal from one ring of neighbours. The [recognition theorem](notes/64-七种端形与一圈邻格识别.md) and [exact arity counts](notes/65-正缺陷区域的端数与三类端的联合分布.md) apply to all optima. At order ten, [six fixed side counts](notes/67-十阶带权树的单侧格数与最少测量.md) recover the weighted tree.
 
 A [single count determines the whole frequency table](formal/twelve/BottomLaw.lean) for joint optima of any fixed positive order. Count just the maximum independent sets with forcing number $k$. The [decoder](code/bottom_counts.py) recovers both the table and, for $k\ge7$, the path reading up to reversal. See [the proof and all extremal readings](notes/35-最低项重构与两个极值.md).
+
+The [sharp spacing theorem](formal/twelve/StepLaw.lean) classifies every closest pair of attainable counts and gives the exact tolerance for integer errors. At order 17 the minimum distance is 128. The [decoder with an error bound](code/bottom_steps.py) recovers one table with a guaranteed error at most 63. See [the formula and equality cases](notes/36-最低项最小间隔与取等对.md).
 
 [One extra unit](notes/26-一个余量的形状分类与次级极值.md) gives three region profiles for every optimum at $k=4n+4$, $n>0$. Lean proves [$J(4n+4)=2a_n$](formal/JointExtra.lean) for $n\ge0$ and the [complete path criterion](formal/ExtraPath.lean) for $n>0$.
 
@@ -82,10 +118,10 @@ Even without a perfect matching, [the treewidth is at most $3+c$](formal/Cluster
 
 ## Verification
 
-- [`Hex.Honey.answer`](formal/Direct.lean) starts from finite cell sets and maximum independent sets. [`main_result`](formal/Exact.lean) and [`limit`](formal/Asymptotic.lean) give the period and limit. [Run the 4,673-module Lean check and fresh kernel replay](formal/README.md).
+- [`Hex.Honey.answer`](formal/Direct.lean) starts from finite cell sets and maximum independent sets. [`main_result`](formal/Exact.lean) and [`limit`](formal/Asymptotic.lean) give the period and limit. [Run the 5,995-module Lean check and fresh kernel replay](formal/README.md).
 - With Python 3.10+ and the standard library, `python3 code/chain.py 7 --spectrum` reconstructs the example and its histogram. [The direct vertex-level checker](code/independent.py) also verifies it without contracting matching edges.
 - [A memoized algorithm](code/frontier.py) computes the full forcing histogram from coordinates. Try `python3 code/frontier.py --chain 100` or `python3 code/frontier.py --offset 10 8`. [Lean verifies the recurrence](formal/FrontRecur.lean) and [checks finite certificates from coordinates](formal/SpectrumCheck.lean). The [Python and C++ comparisons](notes/16-强迫谱的状态压缩算法.md) provide additional tests.
-- The complete catalogue through $k=12$ contains 3,127,437 optimal shapes up to translation, rotation and reflection. For $9\le k\le12$ its completeness uses separate structural reductions and finite computations. [Scope and method](notes/12-最优形状的树上分类.md) · [Offline viewer, download the raw HTML](图册.html) · [Reproduction commands](RESULTS.md)
+- The complete catalogue through $k=12$ contains 3,127,437 optimal shapes up to translation, rotation and reflection. For $k=10,12$ its completeness uses separate structural reductions and finite computations. [Scope and method](notes/12-最优形状的树上分类.md) · [Offline viewer, download the raw HTML](图册.html) · [Reproduction commands](RESULTS.md)
 - The general minimum number of maximum independent sets uses a separate [computer-assisted proof](notes/11-最优规模下的最大独立集最少数.md). It is independent of the proof of $H(k)$.
 
 ## Background

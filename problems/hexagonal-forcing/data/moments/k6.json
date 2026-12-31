@@ -1,0 +1,68 @@
+{
+  "counts": {
+    "classes": 4309,
+    "cubic_false_half": 0,
+    "cubic_false_mirror": 52,
+    "direct": 8594,
+    "largest_norm_fibre": 2,
+    "quartic_false_mirror": 1,
+    "quartic_norms": 4308,
+    "zero_quartic": 2
+  },
+  "example": {
+    "cubic_false_mirror": [
+      "12",
+      3
+    ],
+    "quartic_false_mirror": [
+      "12",
+      41
+    ],
+    "quartic_norm_collision": [
+      [
+        "12",
+        41
+      ],
+      [
+        "12",
+        105
+      ]
+    ]
+  },
+  "groups": {
+    "12": {
+      "cyclic_3": 1,
+      "dihedral_3": 1,
+      "half": 19,
+      "half_and_mirrors": 2,
+      "mirror": 10,
+      "trivial": 95
+    },
+    "2-6-6": {
+      "half": 29,
+      "mirror": 11,
+      "trivial": 1567
+    },
+    "5-8": {
+      "trivial": 225
+    },
+    "6-7": {
+      "trivial": 823
+    },
+    "F-2-8": {
+      "trivial": 555
+    },
+    "F-4-6": {
+      "trivial": 971
+    }
+  },
+  "k": 6,
+  "symmetry": {
+    "cyclic_3": 1,
+    "dihedral_3": 1,
+    "half": 48,
+    "half_and_mirrors": 2,
+    "mirror": 21,
+    "trivial": 4236
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "counts": {
+    "classes": 792236,
+    "cubic_false_half": 0,
+    "cubic_false_mirror": 550,
+    "direct": 1584141,
+    "largest_norm_fibre": 2,
+    "quartic_false_mirror": 0,
+    "quartic_norms": 792235,
+    "zero_quartic": 0
+  },
+  "example": {
+    "cubic_false_mirror": [
+      "F-6-6-6-6",
+      57114
+    ],
+    "quartic_norm_collision": [
+      [
+        "F-6-6-6-6",
+        155890
+      ],
+      [
+        "F-6-6-6-6",
+        155891
+      ]
+    ]
+  },
+  "groups": {
+    "F-6-6-6-6": {
+      "half": 10,
+      "trivial": 412646
+    },
+    "F-F-6-6-8": {
+      "half": 479,
+      "mirror": 331,
+      "trivial": 378770
+    }
+  },
+  "k": 12,
+  "symmetry": {
+    "half": 489,
+    "mirror": 331,
+    "trivial": 791416
+  }
+}

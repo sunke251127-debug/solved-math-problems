@@ -1,0 +1,17 @@
+{
+  "by_center": {
+    "1": 420,
+    "2": 622,
+    "3": 642,
+    "4": 266
+  },
+  "stabilizers": [
+    {
+      "rotations": 1,
+      "reflections": 0,
+      "count": 1950
+    }
+  ],
+  "up_to_proper_motion": 3900,
+  "reflection_rows": []
+}

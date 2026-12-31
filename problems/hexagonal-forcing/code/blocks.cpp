@@ -22,7 +22,7 @@
 using namespace std;
 using U=uint64_t;
 using Cell=pair<int,int>;
-static constexpr int V=260, H=120, SHIFT=512, SPACE=512*512, INF=5000;
+static constexpr int V=340, H=160, SHIFT=512, SPACE=512*512, INF=5000;
 inline U bit(int i){assert(i>=0&&i<64);return U(1)<<i;}
 inline int wt(U x){return __builtin_popcountll(x);}
 inline int low(U x){assert(x);return __builtin_ctzll(x);}
@@ -340,6 +340,7 @@ static void canonical(int h,const unsigned char*in){
     }
 }
 
+#ifndef HEX_BLOCKS_LIBRARY
 int main(int argc,char** argv){
 #ifdef _WIN32
     _setmode(_fileno(stdin),_O_BINARY);
@@ -378,3 +379,4 @@ int main(int argc,char** argv){
         G.clear();
     }
 }
+#endif

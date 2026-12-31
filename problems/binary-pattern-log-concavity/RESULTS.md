@@ -8,9 +8,41 @@
 
 [频数表重构与二阶矩最小间隔](../hexagonal-forcing/notes/33-联合最优谱的重构与二阶矩最小间隔.md)给出联合最优图两阶矩判据、各阶不同谱数和均值重数。$k=26$ 时的 28 张谱分成 19 个均值组，大小为 1、2、4 的分别有 12、6、1 组。[一般公式和实例](../hexagonal-forcing/formal/twelve/MomentLaw.lean)均有 Lean 证明。
 
-[联合最优形状的 Lean 分类](../hexagonal-forcing/formal/twelve/JointWings.lean)推进到十阶。九阶 364 类按两种频数表分为 234、130 类，十阶 1,428 类分为 732、696 类。见[几何证书和计数表](../hexagonal-forcing/notes/34-九阶与十阶的联合最优格形.md)。
+[联合最优形状的 Lean 分类](../hexagonal-forcing/formal/twelve/JointWings.lean)给出以下计数。九阶 364 类按两种频数表分为 234、130 类，十阶 1,428 类分为 732、696 类。见[几何证书和计数表](../hexagonal-forcing/notes/34-九阶与十阶的联合最优格形.md)。
+
+[十一阶与十二阶的 Lean 完整联合分类](../hexagonal-forcing/formal/twelve/LongResult.lean)给出十一阶 651 类且同谱。十二阶 5,592 类中，额外费用在端部的有 3,694 类，在中央的有 1,898 类。两组的最低项系数分别为 38,112、37,888。见[拼接计数与逐图索引](../hexagonal-forcing/notes/37-十一阶与十二阶的联合最优格形.md)。
+
+[十一阶的全部 35,561 类面积最优图](../hexagonal-forcing/notes/38-十一阶的全部最优形状与中央接口.md)分成 16 组。中央两处同为源或同为汇的有 13,881 类，异色的有 21,680 类。[Lean 交叉分类](../hexagonal-forcing/formal/twelve/SharedResult.lean)把联合最优图定位到异色中的两组，分别有 274、377 类。[区域、投影和有符号权重](../hexagonal-forcing/notes/39-匹配无关的区域与接口权重.md)在所有阶数上都与完美匹配的选择无关。
+
+[所有阶数的三方共用端分类](../hexagonal-forcing/notes/40-最优形状中三方共用端的完整参数表.md)给出最优形状中三方共用端数、负权关联数和中心端数的[精确参数表](../hexagonal-forcing/formal/twelve/TrineResult.lean)。三方共用端最多两个，首次出现于九阶，首次成对出现于十四阶。负权只在 $k\ge10$ 且 $k\equiv2\pmod4$ 时可能出现，至多一处。参数表从十五阶起以 4 为最小周期。
+
+在 $k=9$、75 格的面积最优图中，[含三方共用端的形状](../hexagonal-forcing/notes/41-九阶最优形状中三方共用端的全部全等类.md)恰有 [5,561 个全等类](../hexagonal-forcing/formal/twelve/NonaResult.lean)。Lean 证明四组代表的大小分别为 1,022、1,694、1,809、1,036，并证明任一合格图与其中唯一一个代表全等。
+
+对任意 $k\ge1$，有负权关联的最优图[没有非恒等的六角格对称](../hexagonal-forcing/formal/twelve/DuoChiral.lean)。负权所在的枢纽及其一处接触格唯一确定。[十阶负权子类](../hexagonal-forcing/notes/42-负权最优图的不对称性与十阶完整分类.md)有 [1,950 个全等类](../hexagonal-forcing/formal/twelve/DuoResult.lean)，禁止镜像后有 [3,900 个定向类](../hexagonal-forcing/formal/twelve/SignedCount.lean)。两项计数均由 Lean 证明，另有[原始档案行号](../hexagonal-forcing/data/negative_join.csv)可逐图核对。
+
+[九阶全部 75 格最优图](../hexagonal-forcing/notes/43-九阶最优形状的完整分类与三十二位判别.md)共有 [82,017 个全等类](../hexagonal-forcing/formal/twelve/NineResults.lean)。154 类有镜轴，156 类有半转，81,707 类只有恒等对称。只允许平移和旋转时有 163,880 类。[32 位判据](../hexagonal-forcing/code/nine_id.py)用格心矩区分这些定向全等类。
+
+当 $k\ge 3$ 时，[具有三重旋转对称的最优图](../hexagonal-forcing/notes/44-三重旋转对称的精确参数谱.md)存在[当且仅当](../hexagonal-forcing/formal/twelve/SpinSpectrum.lean) $k\equiv 3,6\pmod {12}$。这些阶数的最优图都没有六重旋转对称。见[任意阶坐标生成器](../hexagonal-forcing/code/threefold.py)。
+
+其中[有镜轴](../hexagonal-forcing/formal/twelve/DihedralSpectrum.lean)的三重旋转最优图恰在 $k=3$ 或 $k\equiv6\pmod{24}$ 存在。除 $k=3$ 外，其余允许三重旋转的阶数都能实现[无镜轴的例子](../hexagonal-forcing/formal/twelve/RotatingOnly.lean)。参见[证明](../hexagonal-forcing/notes/45-三重旋转最优图的镜轴与手性.md)与[两类构造](../hexagonal-forcing/code/dihedral.py)。
+
+[双镜轴的模十六分类](../hexagonal-forcing/notes/46-双镜轴最优形状的模十六分类.md)补齐了[全部平面对称类型](../hexagonal-forcing/notes/47-最优形状的平面对称类型与最小周期.md)。可实现的类型集合[从四阶起以 48 为最小周期](../hexagonal-forcing/formal/twelve/TypePeriod.lean)。进一步区分[镜轴的颜色作用](../hexagonal-forcing/notes/48-保色镜轴和换色镜轴的精确分类.md)和半转中心后，得到[十种稳定子共轭类](../hexagonal-forcing/notes/49-格等距群中稳定子的十种共轭类.md)，至第六阶全部出现。
+
+十二阶的[五种区域树](../hexagonal-forcing/notes/50-十二阶的五类有向区域树.md)中只有两种可能对称。Lean 证明全部最优形状中[恰有 820 类具有非恒等对称](../hexagonal-forcing/formal/twelve/TwelveReport.lean)，其中 489 类有半转，73 类有保色镜轴，258 类有换色镜轴。[四臂星形图册](../hexagonal-forcing/data/stars12.svg)列出该树型的全部 55 类。
+
+[十二阶完整分类](../hexagonal-forcing/notes/56-十二阶最优形状的完整计数.md)给出[792,236 个全等类和 1,584,141 个保向类](../hexagonal-forcing/formal/twelve/FullTwelve.lean)。其中[叉形](../hexagonal-forcing/notes/54-十二阶叉形的三接口分类.md)有 32,110 类，两种[中点为普通区域的路径](../hexagonal-forcing/notes/55-十二阶两类路径与共同中心.md)合计 645,927 类。
+
+十六阶的[十一种有向区域树](../hexagonal-forcing/notes/57-普通叶数恒等式与十六阶的十一种区域树.md)都能实现无对称图。其中两种还各有半转和换色反射的例子。[十五种组合](../hexagonal-forcing/notes/58-十六阶区域树与格点对称群的十五种组合.md)均已从[每张 136 格的坐标](../hexagonal-forcing/data/sixteen.json)给出 [Lean 证明](../hexagonal-forcing/formal/twelve/FifteenPairs.lean)。[图册](../hexagonal-forcing/data/sixteen.svg)每种列一例。
+
+十阶有[32 种带权区域树](../hexagonal-forcing/notes/59-十阶最优图的三十二种带权区域树.md)。只看区域格数和共用端数得到 29 种记录，[增加一个邻接判据](../hexagonal-forcing/formal/twelve/ProfileTen.lean)恰好区分三对冲突。Lean 证明[树型与对称类型共有 39 种组合](../hexagonal-forcing/notes/60-十阶的三十九种树型与对称类型组合.md)，[图册](../hexagonal-forcing/data/books10.svg)逐种列出 84 格实例。十阶全部 2,210,800 个几何全等类的计数仍属计算结果。
+
+把三方共用端参数与格点对称类型合并，全部阶数共有 [23 种联合标签](../hexagonal-forcing/notes/62-联合分类的二十三种标签和精确周期.md)。有三方共用端的对称图恰有[五族参数](../hexagonal-forcing/notes/61-三方共用端与对称性的五族例外.md)。单阶至多 17 类，最少选四阶就能覆盖全部类别。[每类各取一张最小图](../hexagonal-forcing/data/joint_gallery.svg)共需 [1,712 格](../hexagonal-forcing/notes/63-完整图册的最少阶数和最小总面积.md)。
+
+二阶起，只看一圈邻格就能认出[七种端形](../hexagonal-forcing/notes/64-七种端形与一圈邻格识别.md)，并有[三类端数量的联合公式](../hexagonal-forcing/notes/65-正缺陷区域的端数与三类端的联合分布.md)。[九阶含三方端的 5,561 类](../hexagonal-forcing/notes/66-九阶三方端细分与坐标档复核.md)按端形分成 1,022、1,694、2,845 类。十阶预选[六个单侧格数](../hexagonal-forcing/notes/67-十阶带权树的单侧格数与最少测量.md)就能从计数恢复带权树，且六个最少。
 
 固定阶数后，联合最优图的[最低项系数即可恢复整张频数表](../hexagonal-forcing/formal/twelve/BottomLaw.lean)。[解码方法与极值取等条件](../hexagonal-forcing/notes/35-最低项重构与两个极值.md)覆盖任意正整数阶。
+
+[最低项最小间隔与取等对](../hexagonal-forcing/notes/36-最低项最小间隔与取等对.md)给出[带误差重构的准确阈值](../hexagonal-forcing/formal/twelve/StepLaw.lean)。例如十七阶的最小正差为 128，误差 63 内保证唯一，误差 64 时已有歧义。
 
 **第一次阅读**　[用路径图和子集复算一个串](matchings.zh-CN.md) · [English walkthrough](matchings.md) · [双向编码测试](verify_matchings.py) · [从游程求和到有限锐界](main-theorem.md#all-cutoffs)
 
