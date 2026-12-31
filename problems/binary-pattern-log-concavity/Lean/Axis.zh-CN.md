@@ -2003,7 +2003,7 @@ $$
 G\ge 2/3-4z/27\qquad(4\le p\le5,\ k\ge4,\ z>1).
 $$
 
-[剩余范围](Patterns/AxisFlowPathLineRemainder.lean)为 $p=4,\ 4\le k\le14,\ 28/5<z<29$ 和 $p=5,\ k\ge4,\ z>5$。对这两类参数和任意长度，所有正支撑中心都满足上式，当且仅当整条射线成立。
+[路径多项式比较](Patterns/AxisFlowPathLineRemainder.lean)将范围缩小到 $p=4,\ 4\le k\le14,\ 28/5<z<29$ 和 $p=5,\ k\ge4,\ z>5$。下文的[行列式加强界](Patterns/AxisFlowSpareLine.lean)排除了第一类。现在只需检查第二类中任意长度的正支撑中心。
 
 在实际宽度 $p=3$ 时，计入偶数行的[两个额外位置](Patterns/AxisFlowTrioFirst.lean)后，三个连续项的重数为 $1,2,3$。由[平方估计](Patterns/AxisFlowTrioSquares.lean)得到
 
@@ -2033,6 +2033,14 @@ $$
 对宽度四和五，从两端开始[配对路径多项式的根](Patterns/AxisFlowPathPairsArrange.lean)。每对的参数 $x,y$ 满足 $x+y\le5$。若剩下一个参数，偶数长度路径上它至多为一，奇数长度路径上至多为二。
 
 对 $x,y\ge0$ 和 $x+y\le2u$，由 $xy\le u(x+y)/2$ 知 $(x+y,xy)$ 落在以 $(0,0),(2u,0),(2u,u^2)$ 为顶点的[三角形](Patterns/AxisFlowPathLineTriangle.lean)内。每对参数只需检查[三个顶点](Patterns/AxisFlowPathGridFour.lean)及其混合乘积。结合[各分块的估计](Patterns/AxisFlowPathLineIntervals.lean)，得到宽度四到 $28/5$、宽度五到 $5$ 的[严格界](Patterns/AxisFlowPathLineMedium.lean)。宽度四超过 $28/5$ 后，分离子式还覆盖了 $k\ge15$ 或 $z\ge29$ 的情形。
+
+宽度四时，逐步移除双格的过程中可以[保留更多中心行的项](Patterns/AxisFlowSpareRetain.lean)。每个双格至少有十种等长的普通格替换方式。[预留一个有上界的格子](Patterns/AxisFlowSpareCap.lean)还可在[边界估计](Patterns/AxisFlowSpareBoundary.lean)中多计四份。结合分离比较可得
+
+$$
+56(z+5)^2G\ge -5z^3\qquad(p=4,\ k\ge4,\ z\ge0).
+$$
+
+当 $z\ge28/5$ 时，这一下界严格大于 $2/3-4z/27$。由此完成[宽度四在任意长度的证明](Patterns/AxisFlowSpareLine.lean)。
 
 <a name="pieces"></a>
 

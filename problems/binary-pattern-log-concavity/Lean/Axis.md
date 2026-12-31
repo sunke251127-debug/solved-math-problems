@@ -2003,7 +2003,7 @@ $$
 G\ge 2/3-4z/27\qquad(4\le p\le5,\ k\ge4,\ z>1).
 $$
 
-The [remaining ranges](Patterns/AxisFlowPathLineRemainder.lean) are $p=4,\ 4\le k\le14,\ 28/5<z<29$ and $p=5,\ k\ge4,\ z>5$. The inequality on these two ranges, at every length with positive central weight, is equivalent to the full ray.
+The [path comparison](Patterns/AxisFlowPathLineRemainder.lean) restricts this test to $p=4,\ 4\le k\le14,\ 28/5<z<29$ and $p=5,\ k\ge4,\ z>5$. The [stronger determinant bound](Patterns/AxisFlowSpareLine.lean) below removes the first range. Only the width-five condition remains, at every supported length.
 
 At actual width $p=3$, the [two extra positions](Patterns/AxisFlowTrioFirst.lean) in an even row give multiplicities $1,2,3$ for three consecutive terms. Their [square estimate](Patterns/AxisFlowTrioSquares.lean) leads to
 
@@ -2033,6 +2033,14 @@ For a pair of hit counts $i,j$, the remaining correction is a multiple of $(i-j)
 At widths four and five, [pair the roots](Patterns/AxisFlowPathPairsArrange.lean) of the path polynomial starting from the two ends. The parameters $x,y$ of each pair satisfy $x+y\le5$. An unpaired parameter is at most one for an even path and at most two for an odd path.
 
 For $x,y\ge0$ and $x+y\le2u$, the bound $xy\le u(x+y)/2$ puts $(x+y,xy)$ inside the [triangle](Patterns/AxisFlowPathLineTriangle.lean) with vertices $(0,0),(2u,0),(2u,u^2)$. This turns the comparison for a pair into [three finite checks](Patterns/AxisFlowPathGridFour.lean) with their mixed products. The [block estimates](Patterns/AxisFlowPathLineIntervals.lean) then give a [strict bound](Patterns/AxisFlowPathLineMedium.lean) through $28/5$ at width four and through $5$ at width five. The separated minor also covers $k\ge15$ or $z\ge29$ at width four above $28/5$.
+
+At width four one can [retain more of the center row](Patterns/AxisFlowSpareRetain.lean) as the number of doubles decreases. Every double has at least ten replacements by ordinary steps of the same total length. A [reserved capped slot](Patterns/AxisFlowSpareCap.lean) gives four more copies in the [boundary estimate](Patterns/AxisFlowSpareBoundary.lean). Together with the separated comparison this yields
+
+$$
+56(z+5)^2G\ge -5z^3\qquad(p=4,\ k\ge4,\ z\ge0).
+$$
+
+The resulting lower bound exceeds $2/3-4z/27$ for $z\ge28/5$. This [settles width four](Patterns/AxisFlowSpareLine.lean) at every length.
 
 <a name="pieces"></a>
 

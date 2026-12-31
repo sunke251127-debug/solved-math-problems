@@ -1911,3 +1911,22 @@ example (hz : z ∈ Set.Icc (0:ℝ) 5) :
 
 example : valid 3 1 = Set.Ici 0 ↔ PathLine.Four ∧ PathLine.Five :=
   PathLine.remaining
+
+example {Z : ℝ} {p c j b n : ℕ} (m : Model Z) (hp : 4 ≤ p) :
+    m.z^b*(m.z+b*(m.z+10))*ordinary m p (c+2*b) j (n-b*p) ≤
+      m.z*Dimer.tiles m p c (j+1+2*b) n :=
+  Spare.retain m hp c b j n
+
+example (hp : 4 ≤ c.p) (hk : 4 ≤ c.k) (hz : 0 ≤ z)
+    (ha : ApartRows (c.atWeight z hz).model c.p) (hi : 0 < c.row z c.k) :
+    -(5*z^3) ≤ 56*(z+5)^2*c.gap z :=
+  Spare.gap hp hk hz ha hi
+
+example (hp : c.p=4) (hk : 4 ≤ c.k) (hz : 0 ≤ z) (hi : 0 < c.row z c.k) :
+    2/3-4*z/27 < c.gap z :=
+  Spare.four hp hk hz hi
+
+example : valid 3 1 = Set.Ici 0 ↔
+    ∀ z : ℝ, 5 < z → ∀ c : Center, c.p=5 → 4 ≤ c.k →
+      0 < c.row z c.k → 2/3-4*z/27 ≤ c.gap z :=
+  Spare.just_five
