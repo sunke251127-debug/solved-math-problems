@@ -7,7 +7,7 @@ import tempfile,os,sys,subprocess,re,argparse,shutil
 HERE=Path(__file__).resolve().parent
 BASE=Path(os.environ.get("LOCALAPPDATA","."))/"LeanToolchains"
 LOCAL=BASE/"lean-4.28.0-windows/bin/lean.exe"
-MODULES="Game Upper Lower Sharp Front Order Triple Rounds Sheet Ratio Comb Envelope Universal SuffixGame SuffixLower SuffixUpper RectSys RectRec RectFixed RectCuts RectJoin RectPlay RectCases RectLower RectSeq RectUpper RectBinary RectTools RectTree PairPerm PairBlock PairLoss PairLink PairWeight PairVertex PairSum PairGround PairSharp PairExact PairWalk PairStep PairCount PairStability BatchCore BatchPolicy BatchUnion BatchLimit CubeProduct CubeShift CubeBound CubeLink CubeGame PortCore PortExpose PortGame PortTensor PortPower PortModes PortSphere PortScale HitDual HitGap PlaneTerms PlaneLines PlaneLevels PlaneBound PlanePairs TripleSelect TripleCompress TripleCount TripleBound TripleError TripleCore TripleBuild TripleSharp PackCore PackMove PackWalk PackCount PackSpan ArcReach ArcTrees ArcTriangle ArcQuot SeatRows SeatArcs SeatBound RoutePack RouteRows RoutePair RouteBound RouteHall RouteDisjoint RouteSharp RouteWeave RouteTree RouteGrid RouteCross RoutePeak RouteSupport Audit".split()
+MODULES="Game Upper Lower Sharp Front Order Triple Rounds Sheet Ratio Comb Envelope Universal SuffixGame SuffixLower SuffixUpper RectSys RectRec RectFixed RectCuts RectJoin RectPlay RectCases RectLower RectSeq RectUpper RectBinary RectTools RectTree PairPerm PairBlock PairLoss PairLink PairWeight PairVertex PairSum PairGround PairSharp PairExact PairWalk PairStep PairCount PairStability BatchCore BatchPolicy BatchUnion BatchLimit CubeProduct CubeShift CubeBound CubeLink CubeGame PortCore PortExpose PortGame PortTensor PortPower PortModes PortSphere PortScale HitDual HitGap PlaneTerms PlaneLines PlaneLevels PlaneBound PlanePairs TripleSelect TripleCompress TripleCount TripleBound TripleError TripleCore TripleBuild TripleSharp PackCore PackMove PackWalk PackCount PackSpan ArcReach ArcTrees ArcTriangle ArcQuot SeatRows SeatArcs SeatBound RoutePack RouteRows RoutePair RouteBound RouteHall RouteDisjoint RouteSharp RouteWeave RouteTree RouteGrid RouteCross RoutePeak RouteSupport ArcLimit ArcFault ArcBlock ArcCost ArcParallel Audit".split()
 EXPECTED={"Screening."+s for s in ("adaptiveUpper adaptiveLower Rows.sharp frontUpper "
     "Front.compile minimax rowsFrontNecessary Order.bound Rounds.normalize Rounds.reverse "
     "Rounds.mixed_bound Rounds.binary oneStatic Ratio.square Ratio.price Comb.lastStep Comb.preLower Envelope.threshold Envelope.zeroExtra "
@@ -34,6 +34,7 @@ def reports(stdout,expected):
             raise ValueError((name,x))
     return len(pairs)
 
+EXPECTED.update("Screening.Layers."+s for s in "Needed.bound directed_grid double_star arc_maximum left_mono replace_walk MinimalKeep.local_need local_minimal self_minimal copy_mem forced_copies replace_faults LocalNeed.blocker blocker_local minimal_iff_cost preserver_cost MinimalKeep.copy_bound Needed.parallel fault_lower".split())
 def run():
     if not __debug__:raise RuntimeError("Disable -O")
     p=argparse.ArgumentParser()

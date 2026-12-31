@@ -33,7 +33,9 @@ $$
 
 例如 $t=4,s=20$ 时为 533 人，超过四棵分离的树。$24\le t\le s\le t^2/24$ 时，邻居依次嵌套的构造严格超过此式，故使该式最终成立的充分门槛至少需要二次量级。$t=1,2$ 时任意余量下树形构造最优。[构造和计数复核](checks/large_excess.py)
 
-第六节还给出有向多重图的推论。允许至多 $f\ge1$ 次点或弧失效，要求保留每一对存活顶点间的可达性。若 $n\ge500(f+1)$，每个按包含关系极小的保留子图至多有 $(f+1)\lfloor n^2/4\rfloor$ 条弧，平行弧例子达到此界。未声称简单图也能达到。文中区分了[蔡茂诚 1987 年的局部连通度结果](https://sysmath.cjoe.ac.cn/jweb_xtkxysx/CN/Y1987/V7/I2)与上述带重数条件。
+第六节还给出有向多重图的推论。允许至多 $f\ge1$ 次点或弧失效，要求保留每一对存活顶点间的可达性。若 $n\ge500(f+1)$，每个按包含关系极小的保留子图至多有 $(f+1)\lfloor n^2/4\rfloor$ 条弧，平行弧例子达到此界。未声称简单图也能达到。文中区分了[蔡茂诚 1987 年的局部连通度结果](https://sysmath.cjoe.ac.cn/jweb_xtkxysx/CN/Y1987/V7/I2)与上述带重数条件。[zbMATH 书评](https://zbmath.org/4019097)中对所有不同的有序点对取最大局部连通度，本文的无替代路径条件只检查已有弧。菱形图的四条弧都不能替代，首尾之间却有两条内部点不交的路。
+
+若给定保留子图已能满足混合失效要求，则按包含关系极小当且仅当对每组重数为 $m$ 的弧，能用至多 $f+1-m$ 个内部点阻断同方向、避开整组的全部替代路径。这个[充要条件](formal/ArcCost.lean)、[平行复制下界](formal/ArcParallel.lean)和[无替代路径的弧数极值](formal/ArcLimit.lean)已经形式化。正失效预算的大规模弧数上界仍是书面证明。
 
 [中文证明](proofs/layers.zh-CN.md) · [Lean 主定理](formal/RoutePeak.lean) · [逐人判定](formal/RouteSupport.lean) · [英文证明](proofs/layers.pdf) · [底稿](proofs/layers.tex) · [91 人验算](examples/三层调剂.md) · [计算程序](checks/layers.py) · [独立复核](checks/layers_check.py) · [带权匹配](checks/ranked_flow.py) · [对照程序](checks/ranked_check.py) · [失效检验](checks/reach_faults.py) · [线性门槛复核](checks/linear_charge.py)
 
@@ -74,7 +76,7 @@ $$
 
 ## 机器证明覆盖到哪一步
 
-核验程序逐一重编 101 个 Lean 文件，并检查 336 个声明的公理依赖。所列命题以源文件中的定义和量词为准。
+核验程序逐一重编 106 个 Lean 文件，并检查 355 个声明的公理依赖。所列命题以源文件中的定义和量词为准。
 
 | 入口 | 核对范围 | 需要另读书面证明的部分 |
 |---|---|---|

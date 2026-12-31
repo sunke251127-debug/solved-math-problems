@@ -17,6 +17,7 @@ import TripleSharp
 import PackSpan
 import RoutePeak
 import RouteSupport
+import ArcParallel
 
 namespace Screening
 
@@ -383,5 +384,24 @@ theorem rowsFrontNecessary (r t p q : ℕ)
 #print axioms Screening.Layers.pivotal_iff_irred
 #print axioms Screening.Layers.determines_iff
 #print axioms Screening.Layers.pivotal_iff_protect
+#print axioms Screening.Layers.Needed.bound
+#print axioms Screening.Layers.directed_grid
+#print axioms Screening.Layers.double_star
+#print axioms Screening.Layers.arc_maximum
+#print axioms Screening.Layers.left_mono
+#print axioms Screening.Layers.replace_walk
+#print axioms Screening.Layers.MinimalKeep.local_need
+#print axioms Screening.Layers.local_minimal
+#print axioms Screening.Layers.self_minimal
+#print axioms Screening.Layers.copy_mem
+#print axioms Screening.Layers.forced_copies
+#print axioms Screening.Layers.replace_faults
+#print axioms Screening.Layers.LocalNeed.blocker
+#print axioms Screening.Layers.blocker_local
+#print axioms Screening.Layers.minimal_iff_cost
+#print axioms Screening.Layers.preserver_cost
+#print axioms Screening.Layers.MinimalKeep.copy_bound
+#print axioms Screening.Layers.Needed.parallel
+#print axioms Screening.Layers.fault_lower
 
 end Screening

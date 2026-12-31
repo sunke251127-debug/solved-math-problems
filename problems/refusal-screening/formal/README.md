@@ -28,4 +28,10 @@ The development separates the decision game, batches, set pairs and minimal hitt
 * [RouteBound](RouteBound.lean) reduces the outside pivotal vertices to [ternary rows](SeatRows.lean). The [count](SeatBound.lean) uses [two spanning forests](ArcTrees.lean) and [a triangle-free quotient](ArcQuot.lean). [RouteSharp](RouteSharp.lean) proves both bounds for arbitrary finite networks.
 * [RoutePeak](RoutePeak.lean) proves `Screening.Layers.exact_zero` and `Screening.Layers.exact_one`. Each `Peak` includes a universal upper bound and actual finite networks attaining it. The [tree](RouteTree.lean) and [crossing](RouteCross.lean) constructions give both lower bounds for all excesses, including zero.
 
-The [source audit](Audit.lean) covers 336 declarations in a build of 101 files. The checker accepts Lean's explicit reports of no axioms as well as the three standard axioms above. The general upper bounds for excess at least two, the exact capped-weight inequalities, assignment realizations and the implementations of the flow algorithms have separate written arguments or checks.
+## Reachability under mixed faults
+
+* [ArcLimit](ArcLimit.lean) proves `Needed.bound` and `arc_maximum` for graphs with no detour at any arc. Both extremal families are constructed on actual finite types.
+* [ArcFault](ArcFault.lean) relates inclusion minimality to indispensability for each label on its own ordered pair. [ArcBlock](ArcBlock.lean) charges failed copies and converts the remaining failures to internal vertices.
+* [ArcCost](ArcCost.lean) proves `minimal_iff_cost` for any preserver and `preserver_cost` for a graph used as its own input. The converse uses vertex faults. [ArcParallel](ArcParallel.lean) gives the lower construction for every fault budget. The large-order positive-fault upper bound is outside these statements.
+
+The [source audit](Audit.lean) covers 355 declarations in a build of 106 files. The checker accepts Lean's explicit reports of no axioms as well as the three standard axioms above. The general upper bounds for excess at least two, the exact capped-weight inequalities, assignment realizations and the implementations of the flow algorithms have separate written arguments or checks.
