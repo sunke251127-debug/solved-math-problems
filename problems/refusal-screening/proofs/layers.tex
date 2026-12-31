@@ -62,7 +62,7 @@ pdftitle={Pivotal vertices in three-layer networks},pdfauthor={}}
 \end{center}
 \begin{abstract}
 Consider a directed network with three disjoint internal layers and all arcs pointing to the next layer. Suppose its minimum internal vertex cut has size $t$. The union of the inclusion-minimal cuts of size at most $t+1$ has at most
-$\max\{5t,4t+\lfloor t^2/4\rfloor\}$ vertices. Both terms are attained by explicit networks that arise from ranked assignments with two choices per student. At budget $t+s$ with $1\le s=o(t)$ the sharp leading term is $st^2/4$, uniformly. The proof at excess one uses irredundant conditions on the positions of cuts along disjoint paths. For $s\ge2$ and $t\ge500s$ the maximum is exactly $(s+3)t+s\lfloor t^2/4\rfloor$. We also quantify the loss for a near-extremal network, and prove a sharp weighted bound for digraphs with a small vertex set blocking all detours for each arc. A flow test decides precisely which vertices are pivotal and at which budget they first matter.
+$\max\{5t,4t+\lfloor t^2/4\rfloor\}$ vertices. Both terms are attained by explicit networks that arise from ranked assignments with two choices per student. At budget $t+s$ with $1\le s=o(t)$ the sharp leading term is $st^2/4$, uniformly. The proof at excess one uses irredundant conditions on the positions of cuts along disjoint paths. For $s\ge2$ and $t\ge500s$ the maximum is exactly $(s+3)t+s\lfloor t^2/4\rfloor$. We also quantify the loss for a near-extremal network, and prove a sharp weighted bound for digraphs with a small vertex set blocking all detours for each arc. When $s\ge t(t+1)$ a different exact maximum comes from splitting a minimum cut across the two end layers. Nested neighbourhoods show that this quadratic scale is necessary. A flow test decides precisely which vertices are pivotal and at which budget they first matter.
 \end{abstract}
 
 \section{Which refusals can change feasibility?}
@@ -405,6 +405,150 @@ For mixed faults, condition~\eqref{block} is also sufficient for a multigraph to
 \paragraph{Earlier extremal and algorithmic work.}
 Cai~\cite{cai} gave the two numerical bounds $2(n-1)$ and $\floor{n^2/4}$ with a transition at seven, and an extremal classification for strict digraphs with local connectivity at most one. We checked the journal record and abstract only; we do not presume the same convention at nonadjacent pairs. No novelty is claimed for this numerical comparison or the elementary transitive-reduction bound. Chakraborty and Choudhary~\cite{cc} study pairwise preservation with edge failures, including bounds depending on the number of prescribed pairs. Our corollary asks for a sharp worst-case arc count with all pairs prescribed and parallel arcs allowed. The new ingredient in applying the directed estimate to three layers is the charge for local assignments in Lemma~\ref{pins}. Unweighted arc bounds alone do not count the vertices using a diagonal or first-kind witness.
 
+\section{Large excess and a second transition}\label{other}
+The disjoint trees and the balanced crossings are not the only competitors. We give a different exact formula at the other end of the range. Put
+\[
+        C=s+3,\quad A=C-1,\quad \phi(z)=\lfloor z^2/4\rfloor,
+\]
+and define
+\begin{align}
+ F_{p,q}(s)&=t+A pq+p\phi(C-q)+q\phi(C-p),\qquad p+q=t,\label{pq}\\
+ F(t,s)&=\max_{p+q=t,\ p,q\ge0} F_{p,q}(s) .\notag
+\end{align}
+The split $q=0$ gives exactly the tree value. For example, $F(4,20)=533$ with split $1+3$, whereas the trees give $532$ and the crossings give $172$.
+
+\begin{theorem}\label{highslack}
+For all $t\ge3$ and $s\ge t(t+1)$, one has $P(t,s)=F(t,s)$. For $t=1,2$ the tree value is exact at every excess. On the other hand, if $t\ge24$ and $t\le s\le t^2/24$, then $P(t,s)>F(t,s)$. Thus the order $t^2$ of a sufficient excess for eventual equality with~\eqref{pq} is necessary.
+\end{theorem}
+
+\subsection{A construction with two kinds of end vertices}
+For $t\ge3$, $s\ge t$, put $p$ distinguished left vertices and $q$ distinguished right vertices into $T$, and take all contacts between the parts of $T$. For each $i\in T$, let $d_i$ be its number of contacts in $T$, put $b_i=\lfloor(C-d_i)/2\rfloor$, and give $i$ its own $b_i$ additional neighbours on the opposite side. All contacts go from left to right by way of separate middle vertices. Use $A-b_i$ middle vertices on each private contact at $i$ and $A-b_i-b_j$ on each contact $ij$ within $T$. All counts are positive: $b_i\ge2$, $A-b_i\ge1$ and $A-b_i-b_j\ge \lceil t/2\rceil-1$ for internal contacts. A choice of one private route per $i$ gives a packing of size $t$, and $T$ is a cut.
+
+Every end vertex is pivotal. For a private end at $i$ take the other $t-1$ distinguished vertices together with the $b_i$ private neighbours. For a particular middle vertex of a private contact $ix$, take $T\setminus\{i\}$, the other $b_i-1$ private neighbours, and the whole group on $ix$. For a middle vertex on $ij$ internal to $T$, take $T\setminus\{i,j\}$, all private neighbours of $i$ or $j$, and the group on $ij$. Each of the latter two cuts has size $t+s$, and the vertex under test is indispensable. The total is
+\[
+   t+A pq+\sum_i b_i(C-d_i-b_i)=F_{p,q}(s).
+\]
+All middle vertices have one predecessor and one successor, so the realization by strict preferences in Section~\ref{build} applies verbatim.
+
+\paragraph{Computing the best split.}
+For $t=3$ choose $p=0$. For odd $t\ge5$ choose $p=(t-1)/2$. For even $t\ge4$ choose the largest $p\le t/2$ of the same parity as $C$. These choices need not be unique. To check this, expand
+\begin{equation}\label{paritysplit}
+ 4(F_{p,q}-t)=tC^2+(t-4)pq
+       -p\,\mathbf 1_{C-q\ {\rm odd}}-q\,\mathbf 1_{C-p\ {\rm odd}} .
+\end{equation}
+For even $t$ the penalty is either zero or $t$. Moving one step from balance costs only $t-4$ in the product term. For odd $t\ge5$ moving $j\ge1$ steps away from a most balanced split costs $(t-4)j(j+1)$ while the penalty can improve by at most $j+1$. For $t=3$ compare the two possibilities directly.
+
+\subsection{Reducing to a cover on the end layers}
+We first work with a minimum cut $T$ of size $t$ containing no middle vertex. A reduction at the end removes that restriction. For $t=1,2$ we may also use the rank-three bound of the companion manuscript~\cite[Section 8]{above}, which holds without any layer condition and matches the disjoint trees. We give the main argument for $t\ge3$, $C\ge t^2+t+3$.
+
+Here is the finite reduction, keeping the cover specified. Regard routes as triples. Choose an inclusion-minimal subfamily $\mathcal B$ preserving all blocking tests of size at most $K-1=t+s-1$. Each triple $f\in\mathcal B$ has a set of size at most $K-1$ avoiding $f$ and hitting every other triple of $\mathcal B$. Every pivotal vertex of the original network belongs to its support: on removing this vertex from its witnessing cut some triple of $\mathcal B$ must be missed. Among the triples of $\mathcal B$ choose a minimal subfamily covering its support outside $T$. Mark in each chosen triple one point outside $T$ private to that triple. Delete the marks and group the resulting pairs into edges $e$ of a simple graph with multiplicities $m_e$.
+
+Include all of $T$ as vertices even if some are now isolated. Every edge meets $T$. For each $e$ there is a set $B_e$ of graph vertices disjoint from $e$, of size at most $K-m_e$, hitting every other edge. Indeed use the set for one chosen triple above $e$. It contains the other $m_e-1$ marks on $e$. Delete those marks and replace any mark of a different edge $g$ by a point of $g\setminus e$, dropping unused vertices. This gives the required set. Thus the number of pivotal vertices is at most the number of graph vertices plus $\sum m_e$.
+
+Write $D$ for the graph on $T$, and $S_i$ for the neighbours of $i\in T$ outside $T$, with $b_i=|S_i|$, $d_i=\deg_D(i)$. Now $D$ is bipartite, and we have the additional restriction
+\begin{equation}\label{splitsets}
+     S_i\cap S_j=\varnothing
+       \qquad\text{if }i,j\text{ lie on opposite end layers}.
+\end{equation}
+In fact any common point would have to be a middle vertex. The two triples that supplied the exterior edges would have marks outside $T$. Splicing them at this middle vertex produces a route between the two marks, disjoint from $T$. This uses closure of the \emph{original} routes, not of the chosen subfamily.
+
+Set $g_e$ equal to the positive part of the excess over the following reference weights:
+\[
+ \begin{array}{c|c}
+ \text{edge} & \text{reference weight}\\ \hline
+ ix,\ x\in S_i & A-b_i\\
+ ij,\ i,j\in T & A-b_i-b_j
+ \end{array}
+\]
+These references result from taking all of $T$ except the endpoints and all of their exterior neighbours except the endpoints, using~\eqref{splitsets}. Write
+\[
+  \Gamma=\sum_i b_i-\left|\bigcup_i S_i\right|,\quad
+  h_i=(C-d_i)/2,\quad
+  L_i=\phi(C-d_i)-b_i(C-d_i-b_i)\ge0.
+\]
+In particular $L_i\ge(b_i-h_i)^2-1/4$. The count just obtained gives
+\begin{equation}\label{localquadratic}
+ |U_K|\le t+A|E(D)|+\sum_i\phi(C-d_i)
+              -\Gamma-\sum_i L_i+\sum_e g_e .
+\end{equation}
+
+
+\subsection{Paying for missed cover points}
+We show $\sum_e g_e\le\Gamma+\sum_iL_i$. For a given $e$, call the points of $T\setminus (e\cup B_e)$ missed. Omitting a point saves at most one position, and forces all of its exterior neighbours into $B_e$. On each side separately, subtract from this saving the number of new distinct neighbours forced outside the reference set. There is no double counting across sides by~\eqref{splitsets}. If at most $r$ points on one side can be missed, the size of their union of new neighbours is at least the sum of their individual new-neighbour counts divided by $r$. We can therefore charge a missed point with $v$ new neighbours at most $(1-v/r)_+$, taking positive parts separately. A side with no candidates contributes nothing.
+
+Put $k=t-1$. Allocate $(L_i+L_j)/k$ to each unordered pair $i,j\in T$. Consider first a pair in the same side of size $g\ge2$. Put $r=g-1$, $c=|S_i\cap S_j|$, $u=b_i-c$, $v=b_j-c$, and label so $u\ge v$. On an exterior edge $ix$, point $j$ may be missed only for $x\in S_i\setminus S_j$, since $B_{ix}$ avoids $x$. Its new-neighbour count is $v$. On internal edges incident to $i$, a missed $j$ also has $v$ new neighbours. The other endpoint lies on the opposite side, disjoint from $S_j$ in the sense of~\eqref{splitsets}. Such an omission requires that this endpoint not be adjacent to $j$. The two directions for this internal charge use disjoint subsets of the opposite side. A missed point of an internal edge is charged to the endpoint on its own side. The total for the pair is at most
+\[
+        Q_{ij}=u(1-v/r)_++v(1-u/r)_++(t-g)\,\mathbf 1_{v<r}.
+\]
+The available share of $\Gamma$ is $2c/g$: a point in $d$ sets on this side costs $d-1$ repetitions and $2\binom d2/g\le d-1$.
+
+We verify that $Q_{ij}\le2c/g+(L_i+L_j)/k$. Write $z=1+2/g$. If $v\ge r$ the entire charge vanishes, since both factors $(1-v/r)_+,(1-u/r)_+$ vanish. Otherwise
+\[
+ u(1-v/r)_++v(1-u/r)_+ - 2c/g
+ \le b_i-zb_j +\tfrac r2(1+1/g)^2 .
+\]
+Indeed for $u<r$ the extra term beyond $b_i-zb_j$ is at most $2v(1+1/g-v/r)$. For $u\ge r$ it is at most $2v/g\le2r/g$. The stated bound covers both. Maximizing two linear functions minus their respective squares yields
+\[
+ Q_{ij}-2c/g-(L_i+L_j)/k
+ \le t-g+h_i-zh_j+\tfrac r2(1+1/g)^2
+                  +\tfrac k4(1+z^2)+1/(2k).
+\]
+Use $h_i\le C/2$, $h_j\ge(C-t+g)/2$ and multiply by $g$. With $\ell=t-g$ the resulting expression simplifies to
+\[
+          t^2+t-C-(\ell-1)\bigl(\ell-1/g+1/(2k)\bigr)-1/(2g)\le0 .
+\]
+For $\ell=0$ use $g=t\le2k$, and for $\ell\ge1$ both factors in the product are nonnegative.
+
+For a pair on opposite sides only exterior charges arise. Write $u=b_i\ge v=b_j$. Using the full size of the missed point's side as $r$, the total charge is zero unless $v\le t-2=k-1$. In the latter case it is at most $u+v\le u+k$. Since $h_j\ge(C-k)/2$,
+\[
+ k(u+k)-(L_i+L_j)
+ \le kC/2+5k^2/4+1/2-(C-3k+2)^2/4<0.
+\]
+Here the positive linear term in $u$ was maximized against $(u-h_i)^2$. For the strict inequality, $k\ge2$, $C\ge k^2+3k+5$. The right side decreases in $C$ on this range. Substitution of the left endpoint and multiplication by $-4$ gives
+$k^4-2k^3+3k^2-10k+47>0$.
+This completes the allocation. No share of $\Gamma$ was needed across the two sides.
+
+\paragraph{Filling the graph on $T$.}
+The first three terms of~\eqref{localquadratic} now suffice. Adding an edge between nonadjacent vertices of degrees $d_i,d_j$ changes their total by
+\[
+               A-\lfloor(C-d_i)/2\rfloor-\lfloor(C-d_j)/2\rfloor.
+\]
+This is nonnegative whenever one endpoint already has positive degree. From any nonempty bipartite graph on the given sides we can therefore fill the complete bipartite graph without decreasing the bound. First join all vertices to an original edge's opposite endpoints, then add the remaining edges. For an empty graph the value is the tree term already included in~\eqref{pq}. Thus $|U_K|\le F(t,s)$ when $T$ is on the two end layers.
+
+\paragraph{Removing middle members of $T$.}
+For each of the $m$ middle members $b$ remove all routes through it. The remaining routes are still closed under splicing. Their minimum blocking size is $t-m$, since any cut of these routes can be supplemented by the removed middle points, and the remaining members of $T$ give a cut. Keep the original budget $K$. If a pivotal vertex has a witnessing route that remains, it is still pivotal. A witness through a removed $b$ accounts for at most $1+2K$ vertices for that $b$. Indeed any pivotal predecessor via $b$ requires a cut avoiding $b$ and an associated successor, so \emph{all} predecessors are in the cut. Either there are at most $K$ predecessors or none has such a witness. The successor argument is identical.
+
+For $1\le r\le t$, put $C'=K-r+3\ge C$. We have
+\[
+ F(r,K-r)\ \ge\ F(r-1,K-r+1)+1+2K.
+\]
+Take a maximizing graph on $r-1$ vertices and add one isolated vertex. Changing $C'+1$ to $C'$ on the old graph costs at most
+$|E|+\sum_i(C'+1-d_i)/2=(r-1)(C'+1)/2$.
+The isolated vertex contributes $1+\phi(C')$, and filling the graph can only improve the bound as above. It suffices that
+$C'^2-(2t+6)C'-10t+25\ge0$, which follows from $C'\ge t^2+t+3$, $t\ge3$. Iterate, with $F(0,K)=0$. For residual orders one and two, the tree upper bound is covered by~\eqref{pq}. This proves the eventual equality in Theorem~\ref{highslack}.
+
+\subsection{Why the quadratic order is necessary}
+Suppose $t\ge24$ and $t\le s\le t^2/24$. Take $t$ left vertices and nested initial segments of right vertices, of sizes
+\[
+          b_i=B+i-1,\qquad B=\lfloor(s+4-t)/2\rfloor,\qquad 1\le i\le t.
+\]
+For each $x\le b_i$ let $j=j(x)$ be the first row containing $x$. Take $A-b_i+j-1$ private middle vertices between $i$ and $x$. These numbers are positive since $b_t\le s+1$. The $t$ contacts $(i,b_i)$ give disjoint routes, while the whole left layer is a cut. The right layer is also a minimal cut of size $b_t\le K$. For a middle vertex on $(i,x)$ take its whole group, all right neighbours of $i$ except $x$, and all left vertices from $j$ through $t$ except $i$. Earlier rows have all their neighbours among the selected right vertices. This is a cut of size $K$ witnessing that middle vertex. Again all contacts have private middle groups, so the ranked assignment realization applies.
+
+The total is
+\[
+      V=t+b_t+\sum_i b_i(A-b_i)+t(t^2-1)/6 ,
+\]
+because $\sum_{x\le b_i}(j(x)-1)=i(i-1)/2$. Write $\bar b=B+(t-1)/2$. Then $|\bar b-C/2|\le1/2$ and
+\[
+ V=t+tC^2/4+t(t^2-1)/12
+       -t(\bar b-C/2)^2-(t-1)(\bar b-1/2).
+\]
+Equation~\eqref{paritysplit} gives $F(t,s)\le t+tC^2/4+t^2(t-4)/16$. Consequently
+\[
+ V-F(t,s)\ge t^3/48+t^2/4-t/3-(t-1)(s+2)/2>0,
+\]
+where the last step uses $s\le t^2/24$ and $t\ge24$. For $t=s=24$ this construction gives $5249$ vertices, while $F(24,24)=5113$. No optimality of the nested construction in this interval is asserted.
+
 \section{An exact audit on a given network}\label{algorithm}
 For a route $P$ and $x\in P$, let $\kappa(P,x)$ be the minimum number of internal vertices needed to block all routes after removing $x$, forbidding deletion of the two other vertices in $P$. Use infinity if this is impossible. Define the threshold of $x$ to be the smallest size of a minimal cut containing it, with value infinity for an isolated vertex. Then
 \[
@@ -434,13 +578,14 @@ For completeness the successive shortest path algorithm used in the check starts
 The $91$-student instance has $104$ projects and $37$ supervisors, counting the one with initial quota zero. Before adding a place its optimum is zero, afterwards it is three if nobody refuses. The check solves two matching problems for each of the $91$ threshold witnesses, first with all listed refusals and then with the specified person removed. The score pairs $(0,3),(1,3),(2,3)$ occur $12,12,67$ times respectively for the supplied choice of witnesses. In the smaller network with $t=2,s=1$ and one crossing middle vertex, all $2^9$ refusal sets yield score counts $(128,52,133,199)$ for scores $0,1,2,3$ respectively. The program compares them both with enumerated feasible assignments and with path survival. These are finite tests of the realization.
 
 \paragraph{Formal verification of the finite theorem.}
-The \href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/formal/RoutePeak.lean}{Lean development} proves Theorem~\ref{one} and both constructions in~\eqref{ll} on vertex types with arbitrary finite cardinality. The packing step is derived from the finite Hall theorem. The files also prove the minimality of the relevant set and the protected-route test. The general upper bounds at excess at least two, the realization by preferences and the algorithms are outside this formal statement.
+The \href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/formal/RoutePeak.lean}{Lean development} proves Theorem~\ref{one} and both constructions in~\eqref{ll} on vertex types with arbitrary finite cardinality. The packing step is derived from the finite Hall theorem. The files also prove the minimality of the relevant set and the protected-route test. The additional constructions in Section~\ref{other}, the general upper bounds at excess at least two, the realization by preferences and the algorithms are outside this formal statement.
 
 \paragraph{Limits.}
-The result assumes three disjoint student layers, all routes between consecutive layers and a common target of three unit improvements. A student occupying multiple possible positions, a gain of two in one move or an externally supplied partial list of routes can invalidate the reduction. At $s\ge2$ the finite range below the sufficient threshold in Theorem~\ref{large} is not settled in general. The source and reproducible checks accompany the mathematical proof. They do not constitute an independent referee report.
+The result assumes three disjoint student layers, all routes between consecutive layers and a common target of three unit improvements. A student occupying multiple possible positions, a gain of two in one move or an externally supplied partial list of routes can invalidate the reduction. When $s\ge2$ the interval between the sufficient ranges in Theorems~\ref{large} and~\ref{highslack} is not settled in general. The source and reproducible checks accompany the mathematical proof. They do not constitute an independent referee report.
 
 \begin{thebibliography}{9}
 \small\raggedright\setlength{\itemsep}{4pt}
+\bibitem{above} Companion manuscript, \href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/proofs/above.pdf}{Exact bounds for small minimal transversals above the critical budget}, Section~8 (the cases $t=1,2$).
 \bibitem{agu} A.~V. Aho, M.~R. Garey and J.~D. Ullman.
 \href{https://doi.org/10.1137/0201008}{The transitive reduction of a directed graph}.
 \emph{SIAM J. Comput.} 1 (1972), 131--137.

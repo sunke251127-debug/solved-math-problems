@@ -25,6 +25,14 @@ $$
 
 若多允许 $1\le s=o(t)$ 人拒绝，最大值的首项为 $st^2/4$。若 $s\ge2,\ t\ge500s$，精确值为 $(s+3)t+s\lfloor t^2/4\rfloor$。这是充分条件。式（9）还给出了人数接近上界时缺边、弧权缺额与被删下标的数量估计。两种构造均能用每名学生两个严格志愿的课题分配实现。逐人计算时只需做一系列最小割。合成例子中 91 名学生有 83 人能在预算 13 内影响判定，这一数字不能直接用作最少付费征询次数。
 
+第七节证明另一端的精确值。$t\ge3,\ s\ge t(t+1)$ 时，令 $C=s+3$，$\phi(z)=\lfloor z^2/4\rfloor$，则最大值为
+
+$$
+\max_{p+q=t}\{t+(s+2)pq+p\phi(C-q)+q\phi(C-p)\}.
+$$
+
+例如 $t=4,s=20$ 时为 533 人，超过四棵分离的树。$24\le t\le s\le t^2/24$ 时，邻居依次嵌套的构造严格超过此式，故使该式最终成立的充分门槛至少需要二次量级。$t=1,2$ 时任意余量下树形构造最优。[构造和计数复核](checks/large_excess.py)
+
 第六节还给出有向多重图的推论。允许至多 $f\ge1$ 次点或弧失效，要求保留每一对存活顶点间的可达性。若 $n\ge500(f+1)$，每个按包含关系极小的保留子图至多有 $(f+1)\lfloor n^2/4\rfloor$ 条弧，平行弧例子达到此界。未声称简单图也能达到。文中区分了[蔡茂诚 1987 年的局部连通度结果](https://sysmath.cjoe.ac.cn/jweb_xtkxysx/CN/Y1987/V7/I2)与上述带重数条件。
 
 [中文证明](proofs/layers.zh-CN.md) · [Lean 主定理](formal/RoutePeak.lean) · [逐人判定](formal/RouteSupport.lean) · [英文证明](proofs/layers.pdf) · [底稿](proofs/layers.tex) · [91 人验算](examples/三层调剂.md) · [计算程序](checks/layers.py) · [独立复核](checks/layers_check.py) · [带权匹配](checks/ranked_flow.py) · [对照程序](checks/ranked_check.py) · [失效检验](checks/reach_faults.py) · [线性门槛复核](checks/linear_charge.py)

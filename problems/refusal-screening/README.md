@@ -19,6 +19,14 @@ A fixed refusal set contains at most $r$ people. A preliminary question costs on
 
 For three disjoint layers and **all** routes through them, let $t$ be the minimum number of refusals that destroy every route. At most $3t$ students can change feasibility under a budget of $t$. With one more refusal the sharp maximum becomes $\max\{5t,4t+\lfloor t^2/4\rfloor\}$. For $1\le s=o(t)$ extra refusals the sharp leading term is $st^2/4$. For $s\ge2,\ t\ge500s$ the exact maximum is $(s+3)t+s\lfloor t^2/4\rfloor$. Both constructions arise from strict two-choice assignment instances. Individual thresholds are computable by vertex cuts. In a synthetic 91-student instance 83 responses can matter by budget 13. These numbers count relevant variables. The cost of an irreversible process is a separate question.
 
+Section 7 gives a second exact range. For $t\ge3$ and $s\ge t(t+1)$, put $C=s+3$ and $\phi(z)=\lfloor z^2/4\rfloor$. The maximum equals
+
+$$
+\max_{p+q=t}\bigl[t+(s+2)pq+p\phi(C-q)+q\phi(C-p)\bigr].
+$$
+
+At $t=4,s=20$ this gives 533, one more than the disjoint trees. Nested neighborhoods strictly beat the displayed formula throughout $24\le t\le s\le t^2/24$. At $t=1,2$ the tree answer holds for all budgets. [Large-excess checks](checks/large_excess.py)
+
 Section 6 also gives a sharp bound of $(f+1)\lfloor n^2/4\rfloor$ arcs for inclusion-minimal all-pairs reachability preservers in directed **multigraphs** under up to $f$ mixed vertex or arc faults, $f\ge1,\ n\ge500(f+1)$. The lower example uses parallel arcs. [Fault checks](checks/reach_faults.py) · [Linear threshold and local charges](checks/linear_charge.py)
 
 The [formal theorem](formal/RoutePeak.lean) covers the two exact values at excess zero and one for all finite three-layer networks. It also constructs both lower bounds for every excess. The [packing proof](formal/RouteHall.lean) derives the needed disjoint paths from finite Hall matching. [Variable relevance](formal/RouteSupport.lean) and the protected-route characterization are formalized separately.

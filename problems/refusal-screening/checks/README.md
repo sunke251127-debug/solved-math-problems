@@ -37,3 +37,6 @@ In [the transport test](exchange_check.py), the two edges with masks 7 and 25 ha
 [Detour tests](reach_faults.py) compare minimum internal vertex blockers with explicit failures on 4,825 directed multigraphs, check 32,768 graph-and-partition pairs and verify the balanced constructions. [Local charges](linear_charge.py) checks the rational comparisons for $n\ge500s$, all 15,625 four-vertex supports with directions chosen on double contacts, twelve additional examples, 19,171 directed bipartite supports with double contacts and 16,384 candidate rows at excess two. These tests do not exhaust the parameter range of Section 6 of [the layered proof](../proofs/layers.pdf).
 
 [Two-choice min-cost flow](ranked_flow.py) uses project capacities and supervisory bounds. The [matching checks](ranked_check.py) compare the score to a direct enumeration on all 512 refusal sets of the nine-person instance and on 800 additional seeded scenarios. They also solve the 182 weighted assignments attached to the 91 threshold witnesses. [Synthetic two-choice input](../examples/三层志愿.json).
+
+
+[The large-excess tests](large_excess.py) verify all witnessing cuts for 277 constructions, compute exact edge-wise savings on 11,552 graphs with specified covers, and check the rational and parity identities in Section 7 of the layered proof. The program requires no packages.

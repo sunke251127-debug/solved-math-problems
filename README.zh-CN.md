@@ -12,7 +12,7 @@
 
 本组文稿待同行评阅。[嵌套子空间下的加权集合对不等式](problems/refusal-screening/proofs/hitsets.pdf)允许任意域和有限多层嵌套，要求两侧维数满足第六节的排序条件。一般子空间不等式和改进后的地集门槛是书面证明。[二元集合的插值证明](problems/refusal-screening/formal/PlanePairs.lean)、[三人方案的有限误差界](problems/refusal-screening/formal/TripleError.lean)、[下界构造](problems/refusal-screening/formal/TripleSharp.lean)与[正余量覆盖引理](problems/refusal-screening/formal/PackSpan.lean)已有 Lean 证明。
 
-[正余量下的精确阻断人数界](problems/refusal-screening/proofs/above.pdf)固定每套方案至多需要的合作人数 $k+1$，其中 $k\ge2$。若最少阻断人数 $t$ 充分大，$1\le s\le t/k$，则预算 $t+s$ 下可能影响判定的人数至多为 $t+k-1+(s+1)\binom{t+k-1}{k}$，且可以达到。三人方案在 $t\ge2s,\ s\ge1$ 时仅有 $(t,s)=(2,1)$ 一个例外，其最大值为十。若限定为[三层网络中的完整路径](problems/refusal-screening/proofs/layers.pdf)，则多允许一人拒绝时的精确上界为 $\max\{5t,4t+\lfloor t^2/4\rfloor\}$。若 $s\ge2,\ t\ge500s$，精确值为 $(s+3)t+s\lfloor t^2/4\rfloor$。[中文证明](problems/refusal-screening/proofs/layers.zh-CN.md) · [零余量和一人余量的 Lean 证明](problems/refusal-screening/formal/RoutePeak.lean) · [匹配复算](problems/refusal-screening/examples/三层调剂.md)
+[正余量下的精确阻断人数界](problems/refusal-screening/proofs/above.pdf)固定每套方案至多需要的合作人数 $k+1$，其中 $k\ge2$。若最少阻断人数 $t$ 充分大，$1\le s\le t/k$，则预算 $t+s$ 下可能影响判定的人数至多为 $t+k-1+(s+1)\binom{t+k-1}{k}$，且可以达到。三人方案在 $t\ge2s,\ s\ge1$ 时仅有 $(t,s)=(2,1)$ 一个例外，其最大值为十。若限定为[三层网络中的完整路径](problems/refusal-screening/proofs/layers.pdf)，则多允许一人拒绝时的精确上界为 $\max\{5t,4t+\lfloor t^2/4\rfloor\}$。若 $s\ge2,\ t\ge500s$，精确值为 $(s+3)t+s\lfloor t^2/4\rfloor$。若 $s\ge t(t+1)$，第七节给出另一精确公式，并证明二次量级不可降低。[中文证明](problems/refusal-screening/proofs/layers.zh-CN.md) · [零余量和一人余量的 Lean 证明](problems/refusal-screening/formal/RoutePeak.lean) · [匹配复算](problems/refusal-screening/examples/三层调剂.md)
 
 每套方案至多三人，最少需要 $t$ 人才能阻断全部方案时，预算 $K\ge t$ 下的极值与给定构造之差，至多为预算刚好等于 $t$ 时的差再加 $2t(K-t)$。见极小阻断名单稿第 3.1 节。第 7 节将集合写成多项式的根，另证应用所需的加权不等式。
 
