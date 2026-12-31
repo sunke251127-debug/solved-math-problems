@@ -75,7 +75,8 @@ def second_list(yes):
 
 def write(path):
     with path.open('w',encoding='utf-8-sig',newline='') as f:
-        w=csv.writer(f)
+        # The repository tracks CSV files with LF, including this table.
+        w=csv.writer(f,lineterminator='\n')
         w.writerow(['序号','首批十人回答（是为1）','首批拒绝者','第二批询问','第二批人数'])
         for i in range(1024):
             bits=format(i,'010b')
