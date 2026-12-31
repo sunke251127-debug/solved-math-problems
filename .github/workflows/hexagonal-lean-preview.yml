@@ -1,0 +1,40 @@
+name: Hexagonal Lean preview
+on:
+  push:
+    branches: [research/hexagonal-lean-preview]
+
+# Expedite feedback only. The release workflow receives no artifacts from here.
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 230
+    strategy:
+      fail-fast: false
+      matrix:
+        task: [signatures, sides]
+    defaults:
+      run:
+        working-directory: problems/hexagonal-forcing
+        shell: bash
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      MATHLIB_NO_CACHE_ON_UPDATE: "1"
+    steps:
+      - uses: actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0
+        with:
+          fetch-depth: 60
+          persist-credentials: false
+      - name: Load pinned Lean and mathlib
+        run: cd formal && bash bootstrap.sh
+      - name: Retrieve dependency files from a fixed earlier build
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52960333100
+          path: ${{ runner.temp }}/verified
+      - name: Check the new proofs on GitHub
+        run: python3 -u -S preview.py ${{ matrix.task }}

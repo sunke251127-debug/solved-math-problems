@@ -1,0 +1,35 @@
+{
+  "signatures": {
+    "roots": [
+      "FiveIndex",
+      "CliffList",
+      "CliffMenu"
+    ],
+    "test": [
+      "outpost_search",
+      "audit_arms",
+      "five_arms"
+    ]
+  },
+  "sides": {
+    "roots": [
+      "CliffTiny",
+      "CliffDeep11g0",
+      "CliffIn11",
+      "CliffFixed25b0",
+      "CliffFixed26b0",
+      "CliffFixed31b0",
+      "CliffArm",
+      "CliffFringe26n0",
+      "CliffFringe31",
+      "CliffFringe25n3",
+      "CliffPay25g0",
+      "CliffPay26g0",
+      "CliffPay31g0"
+    ],
+    "generate": [
+      "lean_cliff_stock",
+      "lean_cliff_price"
+    ]
+  }
+}
