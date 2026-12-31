@@ -102,7 +102,7 @@ print('Backlog',sorted(todo)[:100])
 active={}
 with ThreadPoolExecutor(max_workers=2) as pool:
     while True:
-        ready=sorted([n for n in todo if edges[n]<=done],key=lambda n:(not n.startswith(('Outpost','Five','Cliff','Coastline')),n))
+        ready=sorted([n for n in todo if edges[n]<=done],key=lambda n:(not n.startswith(('GableWay','GableArms','GableCase','GableSeed','GableLetters','GableJoint','ReefWay','ReefThird','ReefBunch','GableTag','GablePair')),n))
         while len(active)<2 and ready and len(bad)<30:
             n=ready.pop(0)
             todo.remove(n)

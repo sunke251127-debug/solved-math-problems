@@ -106,7 +106,7 @@ def sieve(seed=0):
     return (len(P)+len(Q),sum(map(len,P+Q)),[list(map(sorted,M)) for M in (P,Q)])
 
 def cover(key):
-    text=parsed("OutpostMenu").split("def "+key+" : Stock := ")[1].split("\n\n")[0].split("\ndef")[0]
+    text=parsed("OutpostMasks").split("def "+key+" : Stock := ")[1].split("\n\n")[0].split("\ndef")[0]
     return [frozenset(X) for X in ast.literal_eval(text)]
 
 def main():

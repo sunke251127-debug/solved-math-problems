@@ -1,36 +1,32 @@
 {
-  "frontier": {
+  "tridents": {
     "generate": [
-      "lean_pollen",
-      "lean_meadow"
-    ],
-    "test": [
-      "triple_oracle",
-      "profile_decks",
-      "repeat_oracle"
+      "lean_packets"
     ],
     "roots": [
-      "PollenFirst*",
-      "PollenCheck4",
-      "PollenCheck5",
-      "PollenCheck6",
-      "RepeatEnd",
-      "MeadowEnd",
-      "PollenNumbers"
+      "GableJoint",
+      "ShoreTree13",
+      "ShoreTree20",
+      "ShoreTree27",
+      "ShoreTree29",
+      "ShoreTree32",
+      "TrellisCounts"
     ]
   },
-  "periods": {
+  "bridges": {
+    "generate": [
+      "lean_packets"
+    ],
     "test": [
-      "triple_totals",
-      "single_hub"
+      "outpost_search"
     ],
     "roots": [
-      "FiveIndex",
-      "CinderCensus",
-      "HearthKeys",
-      "SoleCensus",
-      "AnnualFundamental",
-      "AtlasTotal"
+      "ReefComplete",
+      "ReefWay24",
+      "ReefRoute",
+      "GableWay*",
+      "GableJoint",
+      "CliffComplete"
     ]
   }
 }

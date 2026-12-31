@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        task: [frontier, periods]
+        task: [tridents, bridges]
     defaults:
       run:
         working-directory: problems/hexagonal-forcing
