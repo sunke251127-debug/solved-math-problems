@@ -1,6 +1,6 @@
 import ReedPair
 
-/-! Two detached sides with 20 and 37 cells can occur together in exactly four tree types. -/
+/-! Two detached sides with 29 and 37 cells can occur together in exactly four tree types. -/
 namespace Hex.Honey
 open Finset
 open scoped Classical

@@ -1,8 +1,7 @@
 {
-  "reduction": {
-    "roots": [
-      "CinderOrder",
-      "FiveIndex"
+  "geometry": {
+    "search": [
+      "two_hub"
     ]
   }
 }
