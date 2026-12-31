@@ -14,7 +14,7 @@ The manuscripts are available for review. The [weighted inequality for nested su
 
 [Exact blocking-set union](problems/refusal-screening/proofs/above.pdf). For fixed $k\ge2$ with plans of size at most $k+1$, minimum blocking size $t$ sufficiently large and $1\le s\le t/k$, the maximum at budget $t+s$ is $t+k-1+(s+1)\binom{t+k-1}{k}$. For triples this holds for every $s\ge1,\ t\ge2s$ except $(t,s)=(2,1)$, where the answer is ten. For [three-layer directed paths](problems/refusal-screening/proofs/layers.pdf) the sharp bound at $s=1$ is $\max\{5t,4t+\lfloor t^2/4\rfloor\}$.
 
-For plans of size at most three, let $t$ be the minimum blocking size and $K\ge t$ the refusal budget. Section 3.1 bounds the gap above the explicit construction by the critical-case gap plus $2t(K-t)$. Section 7 gives a separate polynomial proof of the set inequality used here.
+For plans of size at most three, let $t$ be the minimum blocking size and $K\ge t$ the refusal budget. Section 3.1 bounds the gap above the explicit construction by the critical-case gap plus $2t(K-t)$. The [Lean proof](problems/refusal-screening/formal/TripleError.lean) works with the support of an actual critical subfamily. It includes [the lower bound](problems/refusal-screening/formal/TripleSharp.lean) and [bivariate interpolation](problems/refusal-screening/formal/PlanePairs.lean). The [spanning lemma](problems/refusal-screening/formal/PackSpan.lean) applies to every uniformity $k+1\ge2$ at positive slack.
 
 ## Minimum size for forcing a maximum independent set
 

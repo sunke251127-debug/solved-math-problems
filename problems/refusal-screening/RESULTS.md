@@ -64,6 +64,8 @@ $$
 
 ## 机器证明覆盖到哪一步
 
+核验程序逐一重编 81 个 Lean 文件，并检查 224 个声明的公理依赖。所列命题以源文件中的定义和量词为准。
+
 | 入口 | 核对范围 | 需要另读书面证明的部分 |
 |---|---|---|
 | [Audit](formal/Audit.lean)、[Sharp](formal/Sharp.lean)、[Front](formal/Front.lean) | 抽象询问游戏中的上界、下界、合并命题及事前策略 | 真实名额如何转成图，现实可接受性 |
@@ -71,6 +73,9 @@ $$
 | [PairExact](formal/PairExact.lean)、[PairStability](formal/PairStability.lean) | 第一版有限计数所用的充分大门槛及线性稳定性 | 改进到二次门槛的加权证明、更小系数、等号结构与有限分类 |
 | [BatchLimit](formal/BatchLimit.lean)、[CubeGame](formal/CubeGame.lean)、[PortScale](formal/PortScale.lean) | 两批估计、立方体计数、乘积及规模推导等 | 完整图到志愿表的构造及有限案例的枚举证书 |
 | [HitDual](formal/HitDual.lean)、[HitGap](formal/HitGap.lean) | 小击中集与第一侧并集的等价、临界支撑集外的排列重数界 | 有固定子空间的加权不等式、分组压缩后的统一渐近式 |
+| [PlanePairs](formal/PlanePairs.lean) | 用二元插值得到每个二元组与指定点集相交、见证上限可变时的加权不等式 | 任意秩、嵌套子空间的相应结论 |
+| [TripleError](formal/TripleError.lean)、[TripleSharp](formal/TripleSharp.lean) | 三人以内方案的构造值及与临界子族比较的有限误差界 | 外部临界猜想的精确解，带权图的精细概率估计 |
+| [PackSpan](formal/PackSpan.lean) | 正余量下一致超图中覆盖全部顶点且每个少一元子集至多出现 $s+1$ 次的子族 | 精确区间与全部取等构造，三层网络的书面证明 |
 
 ## 优先权与引用
 

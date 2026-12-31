@@ -13,6 +13,8 @@ import CubeGame
 import PortScale
 import PortModes
 import HitGap
+import TripleSharp
+import PackSpan
 
 namespace Screening
 
@@ -152,5 +154,120 @@ theorem rowsFrontNecessary (r t p q : ℕ)
 #print axioms Screening.Hits.weighted
 #print axioms Screening.Hits.outside
 #print axioms Screening.Hits.gap
+
+#print axioms Screening.Plane.Low.extend
+#print axioms Screening.Plane.Low.widen
+#print axioms Screening.Plane.prodX
+#print axioms Screening.Plane.prodY
+#print axioms Screening.Plane.Low.mulX
+#print axioms Screening.Plane.Low.mulY
+#print axioms Screening.Plane.Low.split
+#print axioms Screening.Plane.Low.start
+#print axioms Screening.Plane.Dep.down
+#print axioms Screening.Plane.Dep.mulX
+#print axioms Screening.Plane.Dep.mulY
+#print axioms Screening.Plane.newMark
+#print axioms Screening.Plane.monic
+#print axioms Screening.Plane.pool
+#print axioms Screening.Plane.vanishes
+#print axioms Screening.Plane.truncate
+#print axioms Screening.Plane.Clipped.down
+#print axioms Screening.Plane.mem_marks
+#print axioms Screening.Plane.level_bound
+#print axioms Screening.Plane.count_bound
+#print axioms Screening.Plane.marks_mono
+#print axioms Screening.Plane.missing
+#print axioms Screening.Plane.width_mono
+#print axioms Screening.Plane.relative
+#print axioms Screening.Plane.normalized
+#print axioms Screening.Plane.capacity_pos
+#print axioms Screening.Plane.descend
+#print axioms Screening.Plane.jumps
+#print axioms Screening.Plane.Sep.down
+#print axioms Screening.Plane.density
+#print axioms Screening.Plane.integral
+#print axioms Screening.Plane.inverse_sum
+#print axioms Screening.Plane.capacity_step
+#print axioms Screening.Plane.capacity_mono
+#print axioms Screening.Plane.triangle
+#print axioms Screening.Plane.capacity_formula
+#print axioms Screening.Plane.label_inj
+#print axioms Screening.Plane.root
+#print axioms Screening.Plane.clip_pairs
+#print axioms Screening.Plane.sep_pairs
+#print axioms Screening.Plane.weighted_pairs
+#print axioms Screening.Plane.pack_pairs
+
+#print axioms Screening.Hits.Cut.inj
+#print axioms Screening.Hits.Cut.cover
+#print axioms Screening.Hits.Cut.union
+#print axioms Screening.Hits.selection
+#print axioms Screening.Hits.mass_pos
+#print axioms Screening.Hits.mass_sum
+#print axioms Screening.Hits.Cut.forced
+#print axioms Screening.Hits.Cut.replace
+#print axioms Screening.Hits.Cut.compress
+#print axioms Screening.Hits.Cut.marks_bound
+#print axioms Screening.Hits.Cut.star
+#print axioms Screening.Hits.starCover
+#print axioms Screening.Hits.Cut.outside_bound
+#print axioms Screening.Hits.compressed_support
+#print axioms Screening.Hits.Minimum.keep
+#print axioms Screening.Hits.Minimum.localize
+#print axioms Screening.Hits.Minimum.sub
+#print axioms Screening.Hits.rank_three
+#print axioms Screening.Hits.base_two
+#print axioms Screening.Hits.below_profile
+#print axioms Screening.Hits.profile_base
+#print axioms Screening.Hits.compare_next
+#print axioms Screening.Hits.rank_three_error
+#print axioms Screening.Hits.capacity_choose
+#print axioms Screening.Hits.mem_eligible
+#print axioms Screening.Hits.card_eligible
+#print axioms Screening.Hits.eligible_mk
+#print axioms Screening.Hits.covers_core
+#print axioms Screening.Hits.core_minimum
+#print axioms Screening.Hits.mem_fan
+#print axioms Screening.Hits.fan_rank
+#print axioms Screening.Hits.Groups.some
+#print axioms Screening.Hits.Groups.minimum
+#print axioms Screening.Hits.Groups.tag
+#print axioms Screening.Hits.Groups.support
+#print axioms Screening.Hits.group_construction
+#print axioms Screening.Hits.profile_lower
+
+#print axioms Screening.Packing.mem_cone
+#print axioms Screening.Packing.mem_support
+#print axioms Screening.Packing.pos_iff
+#print axioms Screening.Packing.out_zero
+#print axioms Screening.Packing.cone_one
+#print axioms Screening.Packing.cone_add
+#print axioms Screening.Packing.cone_trade
+#print axioms Screening.Packing.pick
+#print axioms Screening.Packing.not_edge
+#print axioms Screening.Packing.Best.saturated
+#print axioms Screening.Packing.shift_support
+#print axioms Screening.Packing.Step.card
+#print axioms Screening.Packing.Step.admissible
+#print axioms Screening.Packing.Step.move
+#print axioms Screening.Packing.Step.drift
+#print axioms Screening.Packing.Step.drops
+#print axioms Screening.Packing.Step.stable
+#print axioms Screening.Packing.Base.at_state
+#print axioms Screening.Packing.Base.begin_at
+#print axioms Screening.Packing.Base.low
+#print axioms Screening.Packing.Base.high
+#print axioms Screening.Packing.Base.unchanged
+#print axioms Screening.Packing.Base.always
+#print axioms Screening.Packing.extension
+#print axioms Screening.Packing.Base.active
+#print axioms Screening.Packing.missed_mem
+#print axioms Screening.Packing.Base.faces
+#print axioms Screening.Packing.Base.petal_size
+#print axioms Screening.Packing.Base.private_petal
+#print axioms Screening.Packing.Base.lower
+#print axioms Screening.Packing.Base.replace
+#print axioms Screening.Packing.Base.smaller
+#print axioms Screening.Packing.spanning
 
 end Screening

@@ -10,7 +10,7 @@
 
 [全部证明索引](problems/refusal-screening/RESULTS.md) · [任意批数的精确界](problems/refusal-screening/proofs/rounds.pdf) · [地集与线性稳定性](problems/refusal-screening/proofs/setpairs.pdf) · [极小阻断名单](problems/refusal-screening/proofs/hitsets.pdf) · [有限证书](problems/refusal-screening/checks/README.md)
 
-本组文稿待同行评阅。[嵌套子空间下的加权集合对不等式](problems/refusal-screening/proofs/hitsets.pdf)允许任意域和有限多层嵌套，要求两侧维数满足第六节的排序条件。该不等式和改进后的地集门槛另有书面证明，未包含在当前 Lean 核验范围内。
+本组文稿待同行评阅。[嵌套子空间下的加权集合对不等式](problems/refusal-screening/proofs/hitsets.pdf)允许任意域和有限多层嵌套，要求两侧维数满足第六节的排序条件。一般子空间不等式和改进后的地集门槛是书面证明。[二元集合的插值证明](problems/refusal-screening/formal/PlanePairs.lean)、[三人方案的有限误差界](problems/refusal-screening/formal/TripleError.lean)、[下界构造](problems/refusal-screening/formal/TripleSharp.lean)与[正余量覆盖引理](problems/refusal-screening/formal/PackSpan.lean)已有 Lean 证明。
 
 [正余量下的精确阻断人数界](problems/refusal-screening/proofs/above.pdf)固定每套方案至多需要的合作人数 $k+1$，其中 $k\ge2$。若最少阻断人数 $t$ 充分大，$1\le s\le t/k$，则预算 $t+s$ 下可能影响判定的人数至多为 $t+k-1+(s+1)\binom{t+k-1}{k}$，且可以达到。三人方案在 $t\ge2s,\ s\ge1$ 时仅有 $(t,s)=(2,1)$ 一个例外，其最大值为十。若限定为[三层网络中的完整路径](problems/refusal-screening/proofs/layers.pdf)，则多允许一人拒绝时的精确上界为 $\max\{5t,4t+\lfloor t^2/4\rfloor\}$。
 

@@ -55,10 +55,12 @@ $$
 
 This comparison does not require the exact critical bound. If one uses [Bai’s recent triple-system result](https://doi.org/10.5281/zenodo.25513378), the first two terms on the right cancel and $M_3(K,t)\le (1+8/K)R_3(K,t)$.
 
+In Lean, [the lower bound](formal/TripleSharp.lean) constructs a family on exactly $R_3(K,t)$ vertices. The [upper comparison](formal/TripleError.lean) bounds the excess using a critical subfamily of the input, with no appeal to an exact critical-case theorem. It uses [a polynomial inequality for pairs](formal/PlanePairs.lean). The [spanning lemma](formal/PackSpan.lean) in Section 2 of the positive-slack manuscript is also formalized for all uniformities $k+1\ge2$.
+
 ## Verification boundary
 
 The [declaration list](formal/Audit.lean) describes the Lean checks. In particular the finite game bounds, selected reductions, parameter inequalities and counting results are proved under the definitions in the sources. The stronger ground-set threshold, full graph constructions, the exterior-algebra arguments and the entire two-parameter formula are separate written proofs. Read [the scope table](RESULTS.md) before citing the formalization.
 
 The [verification guide](checks/README.md) describes the four suites and clean replay. No raw student preference data are included. The ranked witness under [examples](examples) is synthetic. The observational section of the timing manuscript concerns a counterfactual replay of [PrefLib 00038](https://preflib.org/dataset/00038), separate from the proofs. The graph files included with the TeX sources are vector figures for the proofs.
 
-For local typesetting use Tectonic in the [proofs directory](proofs), for example `tectonic hitsets.tex`. No private files are needed to build the ten manuscripts.
+For local typesetting use Tectonic in the [proofs directory](proofs), for example `tectonic hitsets.tex`. No private files are needed to build the eleven manuscripts.
