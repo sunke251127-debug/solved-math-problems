@@ -250,6 +250,12 @@ def main():
             examine(data,list(map(int,sys.argv[1:])),True)
             return
     assert all(data[k]==v for k,v in test(data).items())
+    if len(sys.argv)==1:
+        # The explicit maps in the proof, including the reflected ray.
+        g,h=parse(data)[2][:2]
+        for a,b in set(S)|{O,V,(1,0),(0,1)}:
+            assert phi((a,b),g)==(b-4,a+9)
+            assert phi((a,b),h)==(12+a+b,-9-a)
     finite()
     print('Four-way extensions',[(i,examine(data,i)) for i in [
         (0,0,0,0),(1,0,0,0),(0,1,0,0),(1,1,1,1),(1,1,3,1),(3,0,2,3)]])

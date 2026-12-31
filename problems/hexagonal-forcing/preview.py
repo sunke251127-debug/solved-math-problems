@@ -26,7 +26,7 @@ scratch=tmp/'preview'
 scratch.mkdir()
 bundle=tmp/'verified'
 for script in job.get('search',[]):
-    assert script in ('two_hub',)
+    assert script in ('two_hub','single_hub')
     subprocess.run(['python3','-u','-S','code/'+script+'.py','--search'],check=True)
 for script in job.get('test',[]):
     assert re.fullmatch('[a-z0-9_]+',script)

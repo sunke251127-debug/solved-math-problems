@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        task: [geometry, reef]
+        task: [geometry, duo]
     defaults:
       run:
         working-directory: problems/hexagonal-forcing

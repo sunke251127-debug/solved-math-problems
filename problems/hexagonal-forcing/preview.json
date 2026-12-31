@@ -1,29 +1,15 @@
 {
   "geometry": {
     "test": [
-      "two_hub",
-      "reef_counts"
+      "two_hub"
     ],
-    "generate": [
-      "lean_reef_frames",
-      "lean_reef_panels",
-      "lean_reef_pages"
+    "search": [
+      "single_hub"
     ]
   },
-  "reef": {
-    "generate": [
-      "lean_cliff_panels",
-      "lean_reef_frames",
-      "lean_reef_panels",
-      "lean_reef_pages"
-    ],
+  "duo": {
     "roots": [
-      "ReefTriple0",
-      "ReefJoin",
-      "ReefPage24c0",
-      "ReefPage12c0",
-      "ReefWay12",
-      "ReefWay24"
+      "HearthKeys"
     ]
   }
 }
