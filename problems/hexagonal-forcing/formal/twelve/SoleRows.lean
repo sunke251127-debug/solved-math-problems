@@ -107,7 +107,7 @@ theorem combined (n : ℕ) :
 
 theorem paired_card (n : ℕ) : (paired n).card=(n+2)^2/4 := by
   match n with
-  | 0 | 1 => rw [paired,strip_card]
+  | 0 | 1 => rw [paired,strip_card]; decide
   | n+2 =>
     rw [paired,append_card,paired_card n,show (n+2+2)^2=(n+2)^2+4*(n+3) by ring]
     omega

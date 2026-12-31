@@ -1,25 +1,32 @@
 {
-  "panels": {
+  "costs": {
     "generate": [
-      "lean_packets"
+      "lean_pollen"
     ],
     "roots": [
-      "CliffComplete",
-      "ReefComplete"
+      "PollenCheck0",
+      "PollenCheck1",
+      "PollenCheck2",
+      "PollenCheck3"
     ]
   },
-  "tridents": {
+  "profiles": {
     "generate": [
-      "lean_packets"
+      "lean_pollen",
+      "lean_meadow"
     ],
     "roots": [
-      "GableJoint",
-      "ShoreTree13",
-      "ShoreTree20",
-      "ShoreTree27",
-      "ShoreTree29",
-      "ShoreTree32",
-      "TrellisCounts"
+      "PollenCheck4",
+      "PollenCheck5",
+      "PollenCheck6",
+      "RepeatPhysical",
+      "RepeatWhole",
+      "RepeatShort",
+      "RepeatPrivate",
+      "RepeatSevere",
+      "RepeatFork*",
+      "MeadowBook*",
+      "PollenNumbers"
     ]
   }
 }

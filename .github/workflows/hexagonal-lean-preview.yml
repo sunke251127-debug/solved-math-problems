@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        task: [panels, tridents]
+        task: [costs, profiles]
     defaults:
       run:
         working-directory: problems/hexagonal-forcing
