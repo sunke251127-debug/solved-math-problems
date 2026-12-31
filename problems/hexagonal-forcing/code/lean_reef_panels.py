@@ -64,16 +64,29 @@ def w_cert(i):
 
 
 def twins(J):
-    from lean_shore_long import name_arm,used30
+    from lean_shore_long import name_arm,used30,arm,longarms,header
     U={}
+    fresh=sorted(J-set(used30()))
+    for p in range(0,len(fresh),3):
+        out=header('LongRows','TailsW','ShoreHooks')+['open Shores Rooms','']
+        for i in fresh[p:p+3]:
+            out.append(arm(3,i,longarms()[i]).replace(f'ReachWx{i}',f'ReefChain35x{i}'))
+            form,z=data(stock('W')[i])
+            out += [f'theorem stampedWx{i} : Hooks 0 basePair.toFinset addWrow{i}.toFinset :=',
+                    f'  from_print (u:={form}) (g:={z}) (by decide +kernel)','']
+        emit(f'ReefFresh{p//3}',out)
     for i in sorted(J-set(w_ids())):
-        assert i in used30(),('new 35-cell extension',i)
         g,h=U.setdefault(w_cert(i),(set(),[]))
-        g.update([name_arm(i)[0],f'ShoreInkWx{used30().index(i)//10}'])
+        if i in fresh:
+            limb=f'ReefChain35x{i}.limb'
+            g.add(f'ReefFresh{fresh.index(i)//3}')
+        else:
+            g.update([name_arm(i)[0],f'ShoreInkWx{used30().index(i)//10}'])
+            limb=name_arm(i)[1]
         slots=dominoes(front|set(stock('W')[i]))
         assert len(slots)==7
         h += [f'theorem bud35x{i} : Wren.Stem addWrow{i} :=',
-              f'  Wren.stem (C:={arr(map(seat,slots))}) {name_arm(i)[1]} stampedWx{i} (by decide +kernel)','',
+              f'  Wren.stem (C:={arr(map(seat,slots))}) {limb} stampedWx{i} (by decide +kernel)','',
               f'theorem doubleMark{i} : Cliff.Twin addWrow{i} :=',
               f'  Cliff.doubled {stamp(stock("W")[i],24)} bud35x{i} (by decide +kernel)','']
     for n,(g,h) in U.items():

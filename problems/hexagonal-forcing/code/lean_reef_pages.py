@@ -93,22 +93,69 @@ def page(t,z):
     return name,sum(n for _,n in parts),bool(parts)
 
 
+def moment(D):
+    return sum((a-x)**2+(b-y)**2+(a-x)*(b-y) for a,b in D for x,y in D)
+
+
+def stacked(t,M):
+    by={}
+    for z,(p,_,s) in enumerate(M):
+        if s:
+            by.setdefault(moment(diagram(t,z)[0]),[]).append(p)
+    U=sum(by.values(),[])
+    ids=[]
+    piles=[]
+    out=[]
+    for i,(m,B) in enumerate(by.items()):
+        piles.append(f'({m},'+arr(h+'.entry' for h in B)+')')
+        sub=f'ReefBunch{t}x{i}'
+        if len(B)>1:
+            print('Joint test',t,m,B)
+        lines=start('ReefMoment',*B)+[f'namespace {sub}','']
+        for p,g in enumerate(B):
+            for q,h in enumerate(B):
+                if p>=q:
+                    continue
+                lines.extend([f'theorem joint{p}x{q} : Reef.separate {g}.entry {h}.entry := by',
+                              f'  apply Reef.cross {g}.all_at {h}.all_at (by decide +kernel)',
+                              '  unfold Reef.tests','  decide +kernel',''])
+        C=arr(h+'.entry' for h in B)
+        lines += [f'theorem sound : Reef.Checked ({m},{C}) := by',
+                  '  constructor',
+                  '  · intro z k','    change z ∈ '+C+' at k',
+                  '    simp only [List.mem_cons,List.not_mem_nil,or_false] at k',
+                  '    rcases k with '+'|'.join('rfl' for _ in B)+' <;> decide +kernel',
+                  '  change List.Pairwise Reef.separate '+C]
+        for p,g in enumerate(B[:-1]):
+            lines+=['  refine List.pairwise_cons.mpr ⟨?_,?_⟩',
+                    '  · intro x v','    simp only [List.mem_cons,List.not_mem_nil,or_false] at v',
+                    '    rcases v with '+'|'.join('rfl' for _ in B[p+1:])]
+            lines+=['    · exact joint'+str(p)+'x'+str(q) for q in range(p+1,len(B))]
+        lines+=['  simp','',f'end {sub}']
+        emit(sub,lines)
+        ids.append(sub)
+    out += ['def batches : List Reef.Pile := '+arr(piles),'',
+            'theorem tested : ∀ y ∈ batches, Reef.Checked y := by']
+    out += cases(ids,'batches')+['  · exact '+g+'.sound' for g in ids]
+    out += ['','theorem different : leaves.Pairwise Reef.separate :=',
+            '  Reef.apart_stacks (U:=batches) rfl all_pages tested (by decide +kernel)','']
+    return U,ids,out
+
+
 def family(t):
     M=[page(t,z) for z in range(len(entries(t)))]
     n=sum(k for _,k,_ in M)
     assert n=={12:141698,24:55493}[t],(t,n,M)
-    U=[p for p,k,s in M if s]
+    U,piles,proof=stacked(t,M)
     name=f'ReefRoll{t}'
     total=f'⟨{n},0,0,0⟩'
-    out=start('ShoreCount',*(p for p,_,_ in M))
+    out=start('ShoreCount',*piles,*(p for p,_,_ in M))
     out += [f'namespace {name}',
             'def leaves := '+arr(p+'.entry' for p in U),
             'def family := leaves.flatMap Page.stock','',
             f'theorem all_pages : ∀ p ∈ leaves, Swift.ReadPage (OfTree {t}) 22 35 p := by']
     out+=cases(U,'leaves')+['  · exact '+p+'.positive' for p in U]
-    out+=['',f'theorem different : (leaves.map Page.base).Pairwise Distinct :=',
-          '  by_marks (by decide +kernel)','',
-          f'theorem amount : total (leaves.map Page.score)={total} := by decide +kernel','']
+    out+=['']+proof+[f'theorem amount : total (leaves.map Page.score)={total} := by decide +kernel','']
     for z,(p,k,active_page) in enumerate(M):
         out+=[f'theorem keep{z} : ∀ X ∈ {p}.entry.stock, X ∈ family :=']
         if active_page:
@@ -164,7 +211,7 @@ def result(t):
     out+=['  exact OnStock.nil _','',
           f'theorem verified : Result (OfTree {t}) family {T} := by',
           '  rw [← amount]',
-          '  exact Swift.collect all_pages different cover','',
+          '  exact Reef.catalogue all_pages different cover','',
           f'theorem frequencies : Frequencies {t} {T} := verified.count','',f'end {name}']
     emit(name,out)
 
