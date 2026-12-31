@@ -248,7 +248,12 @@ struct Graph{
         }
     }
 
-    vector<int> profile(){
+    vector<int> profile(){return observe([](int,int,int,const int*){});}
+
+    // Optional audit visitor receives (terminal SCC, region, signed weight,
+    // cell-to-region map). The decomposition does not consult a window test.
+    template<class Report>
+    vector<int> observe(Report report){
         int reg[H],size[V]={},contacts[V]={};
         fill_n(reg,h,-1);
         for(int i=0;i<h;i++){
@@ -303,6 +308,7 @@ struct Graph{
                 int w=i<N?(snk[i]-src[i])*L:(src[j]-snk[j])*L;
                 assert(w>=-1&&w<=1);
                 if(w<0)neg++;
+                report(i<N?i:j,i<N?j:i,w,reg);
                 total+=L;
             }
             return total;

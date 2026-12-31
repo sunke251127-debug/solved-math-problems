@@ -245,6 +245,7 @@ struct Shape{
 };
 
 }
+#ifndef HEX_PENDANT_LIBRARY
 int main(){
 #ifdef _WIN32
     _setmode(_fileno(stdin),_O_BINARY);
@@ -270,3 +271,4 @@ int main(){
     for(const auto& b:book) b.second.print(b.first);
     return cout.good()?0:1;
 }
+#endif

@@ -1,6 +1,6 @@
 # Lean proof of the threshold for hexagonal systems
 
-[中文说明](../notes/06-形式化验证说明.md) · [Results](../RESULTS.md) · [All checked declarations](Audit.lean)
+[中文说明](../notes/06-形式化验证说明.md) · [Results](../RESULTS.md) · [Core declarations](Audit.lean) · [Supplementary proof registry](twelve/verify.py)
 
 The main result is [`Hex.Honey.answer`](Direct.lean). Its quantifiers range over the requested forcing number and the total number of cells. The graph is the union of the six edges of every cell. Exterior connectivity is defined by paths of missing cells that escape every finite set.
 
@@ -86,6 +86,10 @@ The left side uses [`Maximum` and `Witness`](Sized.lean) on the original vertice
 | [SpotLaw](twelve/SpotLaw.lean), [RoomLaw](twelve/RoomLaw.lean), [SpotAcross](twelve/SpotAcross.lean) | Recognize terminal footprints from one ring, give their exact order spectrum and recover possible footprints from contacts |
 | [CrestRoutes](twelve/CrestRoutes.lean), [CrestCount](twelve/CrestCount.lean), [RoomPartition](twelve/RoomPartition.lean) | Classify terminal arities and count the three order-nine terminal subclasses |
 | [CutDetect](twelve/CutDetect.lean), [CutIndex](twelve/CutIndex.lean) | Recover the order-ten weighted tree from six fixed side counts or one quadratic sum |
+| [ShoreCensus](twelve/ShoreCensus.lean), [TideIndex](twelve/TideIndex.lean), [TidePeriod](twelve/TidePeriod.lean) | Recover directed side counts from cells and invert the signed tree parameters |
+| [PathReport](twelve/PathReport.lean), [DeckReport](twelve/DeckReport.lean), [DeckOpt](twelve/DeckOpt.lean) | Optimal adaptive plans and the full fixed-test, erasure and error-correction criteria for the 32 trees |
+| [HarborSwap](twelve/HarborSwap.lean), [HarborPairs](twelve/HarborPairs.lean) | Construct two pairs of optimal shapes with identical directed counts and different trees at every order $14+4n$, $n\ge0$ |
+| [ShoreCount](twelve/ShoreCount.lean), [ZeroFinal](twelve/ZeroFinal.lean), [SummitTen](twelve/SummitTen.lean), [SummitAll](twelve/SummitAll.lean) | At order ten count all 177,638 zero-defect classes, all 1,512 classes with nontrivial symmetry and the union of eight trees with 252,025 classes |
 | [RayForm](RayForm.lean), [FirstApprox](FirstApprox.lean), [MixCarry](MixCarry.lean), [BottomRecover](BottomRecover.lean) | Exact real expansion and recovery of a word up to reversal from just one coefficient |
 | [BottomGraph](BottomGraph.lean), [BottomSample](BottomSample.lean), [BottomAtlas](BottomAtlas.lean), [BottomLaw](twelve/BottomLaw.lean) | Decoder on natural numbers, attained values, count and extremal readings for joint minimizers |
 | [TouchWords](TouchWords.lean), [DistanceWords](DistanceWords.lean), [StepAll](StepAll.lean), [StepLaw](twelve/StepLaw.lean) | Exact distance between the closest distinct counts, every attaining pair and sharp tolerance for reconstruction |
@@ -126,7 +130,9 @@ python3 -B -u twelve/verify.py local --lean "$bin/lean" --leanchecker "$bin/lean
   --mathlib .lake/packages/mathlib --workers 3
 ~~~
 
-With a prebuilt standalone checkout, pass its root to `--mathlib`. The checker also accepts the path to the Lean executable on Windows. [Full verification](twelve/verify.py) builds 10,660 modules in an empty folder, checks 10,930 axiom reports, then runs a fresh kernel replay with both `Audit` and `LastAudit` as imports. Allow several hours. On GitHub, the same sources are split across the core and twenty-six parts. Each independently builds and replays its entire import closure from scratch. A final job checks the manifests, SHA-256 digests and toolchain version, checks the combining lemmas, builds the 1,213 extra modules in dependency order and finishes with LastAudit. Each new module is individually replayed over imports that have already passed. Run `python3 -B -S twelve/verify.py plan` to see the partition.
+With a prebuilt standalone checkout, pass its root to `--mathlib`. The checker also accepts the path to the Lean executable on Windows. [Full verification](twelve/verify.py) builds 13,618 modules in an empty directory, checks 29,089 axiom reports and performs a fresh kernel replay with `Audit` and `LastAudit` as imports. Allow several hours. The 2,796 core reports are in `Audit`. The supplementary 26,293 are distributed over `EarlierAudit`, `StageAudit1` to `StageAudit16` and `LastAudit`.
+
+GitHub runs a core job and 26 parts from scratch, each replaying its import closure. Next, 17 jobs check the source manifest, bundle contents, hashes and toolchain before using previously verified modules. Each job builds and replays its remaining imports and checks its axiom report. They can rebuild shared dependencies, but each exported module has one owner. The final job verifies all 44 bundles and builds and replays the remaining 36 modules including `LastAudit`. Run `python3 -B -S twelve/verify.py plan` to inspect this partition.
 
 For just the core, run `python3 -B -u check.py --mathlib .lake/packages/mathlib --workers 3 --replay`. [check.py](check.py) starts with empty project output. It checks the source inventory, imports, build order, exit statuses, warnings and the axiom sets of 2,796 declarations. All 2,067 core modules must occur in the transitive import closure of `Audit`. The only allowed axioms are `propext`, `Classical.choice` and `Quot.sound`. By default the build is sequential. The optional `--workers 3` used on GitHub schedules only independent modules concurrently, with a shared memory budget. It keeps the final audit and replay sequential. The final step runs `leanchecker --fresh -v Audit` using the same Lean kernel. It provides a replay of the proof terms.
 

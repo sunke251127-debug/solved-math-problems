@@ -12,7 +12,7 @@ $$
 H(1)=1,\qquad H(2)=13,\qquad H(k)=\left\lceil\frac{35k-17}{4}\right\rceil\quad(k\ge3).
 $$
 
-每个更大的整数规模都可实现。**首次小于 $9k-5$ 是 $k=7$ 时的 57 面图**。Lean 验证了精确阈值、极限 $35/4$ 以及附加源汇差条件的极值。[Lean 完整分类](problems/hexagonal-forcing/formal/SmallResult.lean)给出 $k=1,2,3,4$ 时分别有 **1、1、4、8 种最优形状**。[首对同谱形状](problems/hexagonal-forcing/notes/17-最优形状与强迫谱的形式化.md)出现在 $k=4$。$k=10,12$ 的全部面积最优目录依赖[有限计算](problems/hexagonal-forcing/notes/12-最优形状的树上分类.md)。
+每个更大的整数规模都可实现。**首次小于 $9k-5$ 是 $k=7$ 时的 57 面图**。Lean 验证了精确阈值、极限 $35/4$ 以及附加源汇差条件的极值。[Lean 完整分类](problems/hexagonal-forcing/formal/SmallResult.lean)给出 $k=1,2,3,4$ 时分别有 **1、1、4、8 种最优形状**。[首对同谱形状](problems/hexagonal-forcing/notes/17-最优形状与强迫谱的形式化.md)出现在 $k=4$。$k=10$ 的全部面积最优图总数仍依赖[有限计算](problems/hexagonal-forcing/notes/12-最优形状的树上分类.md)。
 
 [Lean 还证明了树宽的精确分类](problems/hexagonal-forcing/formal/TightWidth.lean)。最优规模下，单格的树宽为 2，其余均为 3。多用一格且 $k\ge2$ 时，树宽 3 总能达到，树宽 4 当且仅当 $k\ge9$ 才能达到。[联合分类](problems/hexagonal-forcing/notes/18-外层取等与树宽的联合分类.md)覆盖所有外层格数最少的规模。
 
@@ -56,9 +56,13 @@ $n>0$ 时，Lean 已给出 [$J(4n+3)$ 的精确值](problems/hexagonal-forcing/f
 
 十阶有[32 种带权区域树](problems/hexagonal-forcing/notes/59-十阶最优图的三十二种带权区域树.md)。只看区域格数和共用端数得到 29 种记录，[增加一个邻接判据](problems/hexagonal-forcing/formal/twelve/ProfileTen.lean)恰好区分三对冲突。Lean 证明[树型与对称类型共有 39 种组合](problems/hexagonal-forcing/notes/60-十阶的三十九种树型与对称类型组合.md)，[图册](problems/hexagonal-forcing/data/books10.svg)逐种列出 84 格实例。十阶全部 2,210,800 个几何全等类的计数仍属计算结果。
 
+十阶的[八种树型](problems/hexagonal-forcing/notes/72-十阶的对称最优图和八类形状的完整计数.md)覆盖 252,025 个全等类，包含[全部 1,512 个有非平凡对称的类](problems/hexagonal-forcing/formal/twelve/SummitTen.lean)。其中半转 988 类、保色反射 47 类、换色反射 477 类。[全体的下界和保向计数公式](problems/hexagonal-forcing/formal/twelve/SummitAll.lean)为 $N(10)\ge252{,}049$ 和 $2N(10)-524$。
+
 把三方共用端参数与格点对称类型合并，全部阶数共有 [23 种联合标签](problems/hexagonal-forcing/notes/62-联合分类的二十三种标签和精确周期.md)。有三方共用端的对称图恰有[五族参数](problems/hexagonal-forcing/notes/61-三方共用端与对称性的五族例外.md)。单阶至多 17 类，最少选四阶就能覆盖全部类别。[每类各取一张最小图](problems/hexagonal-forcing/data/joint_gallery.svg)共需 [1,712 格](problems/hexagonal-forcing/notes/63-完整图册的最少阶数和最小总面积.md)。
 
 二阶起，只看一圈邻格就能认出[七种端形](problems/hexagonal-forcing/notes/64-七种端形与一圈邻格识别.md)，并有[三类端数量的联合公式](problems/hexagonal-forcing/notes/65-正缺陷区域的端数与三类端的联合分布.md)。[九阶含三方端的 5,561 类](problems/hexagonal-forcing/notes/66-九阶三方端细分与坐标档复核.md)按端形分成 1,022、1,694、2,845 类。十阶预选[六个单侧格数](problems/hexagonal-forcing/notes/67-十阶带权树的单侧格数与最少测量.md)就能从计数恢复带权树，且六个最少。
+
+三阶起可[从格子恢复带权树](problems/hexagonal-forcing/notes/68-从格子恢复单侧格数和有符号区域树.md)，也可[仅从单侧格数分布反演六个参数](problems/hexagonal-forcing/notes/69-单侧格数的六个参数与最小权重.md)。十阶[自适应识别](problems/hexagonal-forcing/notes/70-十阶区域树的最优自适应识别.md)最坏只需五问，首问 $T_{64}$ 能同时使最坏次数和均匀平均次数最优。[固定测量有 574 种极小方案](problems/hexagonal-forcing/notes/73-十阶固定测量的全部极小方案与容错界.md)，允许缺失一项至少测十项，要纠正一项未知错误至少测十七项。每个 $k=14+4n$、$n\ge0$ 都有[两对不同树型](problems/hexagonal-forcing/notes/71-相同单侧格数分布的无穷多对最优图.md)，每对内部的单侧分布完全相同。
 
 固定阶数后，联合最优图的[最低项系数即可恢复整张频数表](problems/hexagonal-forcing/formal/twelve/BottomLaw.lean)。[解码方法与极值取等条件](problems/hexagonal-forcing/notes/35-最低项重构与两个极值.md)覆盖任意正整数阶。
 
