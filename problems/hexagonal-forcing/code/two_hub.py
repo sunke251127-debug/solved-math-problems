@@ -152,7 +152,20 @@ def test(data):
     assert sorted(map(len,P.other))==[1,10,10]
     assert sorted(map(len,P.inter.values()))==[2]*10+[6]*2
     assert sorted((len(r),sum(bool(P.touch[t]&r) for t in P.terminals)) for r in P.other)==[(1,2),(10,6),(10,6)]
+    core,=filter(lambda b:len(b)==1,P.other)
+    assert core=={O}
+    # A six-cell trivalent terminal in U has one unused two-cell contact.
+    # It touches the central singleton and exactly one 10-cell region here.
+    def contacts(t):
+        return {frozenset(B) for B in P.other if P.touch[t]&B}
+    for t,M in P.inter.items():
+        assert contacts(t)=={frozenset(B) for B in P.other if closed(B)&M}
+        if len(M)==6:
+            assert frozenset(core) in contacts(t) and len(contacts(t))==2
+        else:
+            assert len(contacts(t))==1 and frozenset(core) not in contacts(t)
     Q=set()
+    branches=[]
     checks=[]
     for j,L in enumerate(heads):
         I=U&L
@@ -161,6 +174,7 @@ def test(data):
         t,v=common(P,R,set(adjacency(I)))
         assert I==R.inter[v] and I<=P.inter[t] and len(P.inter[t])==6
         Q.add(t)
+        branches.append(contacts(t)-{frozenset(core)})
         g=G[2*j+1]
         B=action(S,g)
         F=Poset(B)
@@ -168,10 +182,12 @@ def test(data):
         assert w==block(R,g[0]) and R.inter[w]==action({O,(0,-1)},g)
         checks.append(local('head',R,{v},{w},4))
     assert len(Q)==2
-    for g in G[::2]:
+    assert branches[0]!=branches[1]
+    for j,g in enumerate(G[::2]):
         F=Poset(action(S,g))
         w,o=common(P,F,set(P.g)&set(F.g))
         assert w==block(P,g[0]) and P.inter[w]==action({O,(0,-1)},g)
+        assert contacts(w)==branches[j]
         Q.add(w)
     assert len(Q)==4 and len(P.sources)==len(P.sinks)==6
     assert count(P,set(),Q)==6

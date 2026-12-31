@@ -1,6 +1,6 @@
 import CinderCanonical
 
-/-! The finite family of reduced observations with a prescribed minimum number of distinct listings. -/
+/-! The finite family of reduced observationSet with a prescribed minimum number of distinct listings. -/
 namespace Hex.Honey
 open Finset
 open scoped Classical
@@ -22,7 +22,7 @@ noncomputable def records (n r : ℕ) : Finset TrioKey :=
 
 def recordTrace (n : ℕ) (a : TrioKey) := trace (cells n) a.1 a.2.1 a.2.2
 
-noncomputable def observations (n r : ℕ) : Finset (Multiset ℕ) :=
+noncomputable def observationSet (n r : ℕ) : Finset (Multiset ℕ) :=
   (records n r).image (recordTrace n)
 
 def Frequent (n r : ℕ) (Z : Multiset ℕ) : Prop :=
@@ -43,15 +43,15 @@ theorem records_mem : (x,y,z) ∈ records n r ↔
     exact ⟨fun a => a.2,fun b => ⟨by omega,b⟩⟩
   simp [p]
 
-theorem observations_card (n r : ℕ) :
-    (observations n r).card=(records n r).card := by
+theorem observationSet_card (n r : ℕ) :
+    (observationSet n r).card=(records n r).card := by
   apply card_image_of_injOn
   rintro ⟨x,y,z⟩ p ⟨u,v,w⟩ q e
   obtain ⟨rfl,rfl,rfl⟩ := sorted_ext (records_mem.mp p).1 (records_mem.mp q).1 e
   rfl
 
-theorem observations_mem (d : 1≤r) :
-    Z ∈ observations n r ↔ Frequent n r Z := by
+theorem observationSet_mem (d : 1≤r) :
+    Z ∈ observationSet n r ↔ Frequent n r Z := by
   constructor
   · intro u
     obtain ⟨⟨x,y,z⟩,p,rfl⟩ := mem_image.mp u

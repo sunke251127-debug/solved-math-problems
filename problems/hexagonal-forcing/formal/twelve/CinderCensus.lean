@@ -43,14 +43,14 @@ theorem inner_keys (n : ℕ) :
   exact and_congr_right fun p => (sorted_count p).2.1
 
 theorem exact_counts (n : ℕ) :
-    (observations n 1).card=(box n 5 5 3 1).card ∧
-    (observations n 2).card=(box n 7 5 3 2).card+(wall n).card ∧
-    (observations n 3).card=(box n 11 5 4 2).card := by
-  rw [observations_card,observations_card,observations_card,shell_keys,middle_keys,inner_keys,
+    (observationSet n 1).card=(box n 5 5 3 1).card ∧
+    (observationSet n 2).card=(box n 7 5 3 2).card+(wall n).card ∧
+    (observationSet n 3).card=(box n 11 5 4 2).card := by
+  rw [observationSet_card,observationSet_card,observationSet_card,shell_keys,middle_keys,inner_keys,
     card_union_of_disjoint (outer_split n)]
   simp only [card_image_of_injective _ (stairs_inj _ _),and_self]
 
-theorem ceiling (n : ℕ) : observations n 4=∅ := by
+theorem ceiling (n : ℕ) : observationSet n 4=∅ := by
   apply eq_empty_iff_forall_notMem.mpr
   intro Z h
   obtain ⟨⟨i,j,k⟩,p,_⟩ := mem_image.mp h

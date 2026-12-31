@@ -2,13 +2,28 @@
   "geometry": {
     "test": [
       "two_hub",
-      "signature_census"
+      "reef_counts"
+    ],
+    "generate": [
+      "lean_reef_frames",
+      "lean_reef_panels",
+      "lean_reef_pages"
     ]
   },
-  "census": {
+  "reef": {
+    "generate": [
+      "lean_cliff_panels",
+      "lean_reef_frames",
+      "lean_reef_panels",
+      "lean_reef_pages"
+    ],
     "roots": [
-      "CinderCensus",
-      "FiveIndex"
+      "ReefTriple0",
+      "ReefJoin",
+      "ReefPage24c0",
+      "ReefPage12c0",
+      "ReefWay12",
+      "ReefWay24"
     ]
   }
 }
