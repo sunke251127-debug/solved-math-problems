@@ -2,7 +2,15 @@
 
 # Solved math problems
 
-**English** · [简体中文](README.zh-CN.md) · [Hexagonal systems](problems/hexagonal-forcing/README.md) · [Binary patterns and convolutions](#sharp-log-concavity-bounds-for-binary-patterns-and-convolutions)
+**English** · [简体中文](README.zh-CN.md) · [Hexagonal systems](problems/hexagonal-forcing/README.md) · [Binary patterns and convolutions](#sharp-log-concavity-bounds-for-binary-patterns-and-convolutions) · [Refusal screening](problems/refusal-screening/README.md)
+
+## How many people must be asked before an irreversible offer?
+
+With at most $r$ fixed refusals and a feasible positive integer target $T$, the sharp worst-case cost of interleaving preliminary questions and binding offers is $r(T-1)$. The [Lean minimax theorem](problems/refusal-screening/formal/Audit.lean) uses abstract ordered certificates. The [assignment reduction](problems/refusal-screening/proofs/assignment.zh-CN.md) connects the game to ranked projects. With only two possible refusals, a single batch can cost exactly $T-1$ times as much as interleaving for $T\ge2$.
+
+[All proofs](problems/refusal-screening/README.md) · [Exact batch costs](problems/refusal-screening/proofs/rounds.pdf) · [Ground sets and stability](problems/refusal-screening/proofs/setpairs.pdf) · [Small minimal hitting sets](problems/refusal-screening/proofs/hitsets.pdf) · [Finite certificates](problems/refusal-screening/checks/README.md)
+
+The manuscripts are available for review. The weighted set-pair inequality and the stronger ground-set threshold have separate written proofs outside the formal checks.
 
 ## Minimum size for forcing a maximum independent set
 

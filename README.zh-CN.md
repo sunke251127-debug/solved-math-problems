@@ -2,7 +2,15 @@
 
 # 已解决的数学问题
 
-[English](README.md) · **简体中文** · [六角系统](problems/hexagonal-forcing/RESULTS.md) · [二进制模式与卷积](#二进制模式计数与卷积的最优对数凹界)
+[English](README.md) · **简体中文** · [六角系统](problems/hexagonal-forcing/RESULTS.md) · [二进制模式与卷积](#二进制模式计数与卷积的最优对数凹界) · [多人拒绝与调剂](problems/refusal-screening/RESULTS.md)
+
+## 正式邀请不能撤回时，最少要提前问多少人？
+
+若拒绝名单固定、至多 $r$ 人拒绝，且正整数保底 $T$ 可行，把预问穿插在正式邀请之间，最坏最优费用恰为 $r(T-1)$。[Lean 极值定理](problems/refusal-screening/formal/Audit.lean)使用抽象的有序证书。[课题调剂的建图证明](problems/refusal-screening/proofs/assignment.zh-CN.md)说明两者的联系。至多两人拒绝、$T\ge2$ 时，单批费用相对穿插费用的最坏比值恰为 $T-1$，只比较分母为正的实例。
+
+[全部证明索引](problems/refusal-screening/RESULTS.md) · [任意批数的精确界](problems/refusal-screening/proofs/rounds.pdf) · [地集与线性稳定性](problems/refusal-screening/proofs/setpairs.pdf) · [极小阻断名单](problems/refusal-screening/proofs/hitsets.pdf) · [有限证书](problems/refusal-screening/checks/README.md)
+
+本组文稿待同行评阅。固定子空间下的加权集合对不等式和改进后的地集门槛另有书面证明，未包含在当前 Lean 核验范围内。
 
 ## 六角系统中最大独立集强迫数的精确极值
 
