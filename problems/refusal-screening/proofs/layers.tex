@@ -62,7 +62,7 @@ pdftitle={Pivotal vertices in three-layer networks},pdfauthor={}}
 \end{center}
 \begin{abstract}
 Consider a directed network with three disjoint internal layers and all arcs pointing to the next layer. Suppose its minimum internal vertex cut has size $t$. The union of the inclusion-minimal cuts of size at most $t+1$ has at most
-$\max\{5t,4t+\lfloor t^2/4\rfloor\}$ vertices. Both terms are attained by explicit networks that arise from ranked assignments with two choices per student. At budget $t+s$ with $1\le s=o(t)$ the sharp leading term is $st^2/4$, uniformly. The proof at excess one uses irredundant conditions on the positions of cuts along disjoint paths. For $s\ge2$ and $t\ge500s$ the maximum is exactly $(s+3)t+s\lfloor t^2/4\rfloor$. We also quantify the loss for a near-extremal network, and prove a sharp weighted bound for digraphs with a small vertex set blocking all detours for each arc. When $s\ge t(t+1)$ a different exact maximum comes from splitting a minimum cut across the two end layers. Nested neighbourhoods show that this quadratic scale is necessary. A flow test finds the first budget at which each vertex matters. With dedicated middle groups, bipartite matchings suffice and the number of matching calls is independent of group sizes.
+$\max\{5t,4t+\lfloor t^2/4\rfloor\}$ vertices. Both terms are attained by explicit networks that arise from ranked assignments with two choices per student. At budget $t+s$ with $1\le s=o(t)$ the sharp leading term is $st^2/4$, uniformly. The proof at excess one uses irredundant conditions on the positions of cuts along disjoint paths. For $s\ge2$ and $t\ge500s$ the maximum is exactly $(s+3)t+s\lfloor t^2/4\rfloor$. We also quantify the loss for a near-extremal network, and prove a sharp weighted bound for digraphs with a small vertex set blocking all detours for each arc. When $s\ge t(t+1)$ a different exact maximum comes from splitting a minimum cut across the two end layers. Nested neighbourhoods show that this quadratic scale is necessary. A flow test finds the first budget at which each vertex matters. With dedicated middle groups, bipartite matchings suffice and the number of matching calls is independent of group sizes. With fixed end sizes we obtain an exact formula for the number of pivotal middle vertices in two budget ranges and whenever one end has at most five vertices.
 \end{abstract}
 
 \section{Which refusals can change feasibility?}
@@ -638,6 +638,221 @@ The \href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/pr
 
 \paragraph{Limits.}
 The result assumes three disjoint student layers, all routes between consecutive layers and a common target of three unit improvements. A student occupying multiple possible positions, a gain of two in one move or an externally supplied partial list of routes can invalidate the reduction. When $s\ge2$ the interval between the sufficient ranges in Theorems~\ref{large} and~\ref{highslack} is not settled in general. The source and reproducible checks accompany the mathematical proof. They do not constitute an independent referee report.
+
+
+\section{Fixing the two end capacities}\label{fixedends}
+
+Fix $a$ places on the first layer and $b$ on the last. For this section allow isolated vertices on these two sides. We do not prescribe a minimum cut size at first. Write $J_{a,b}(K)$ for the largest number of \emph{middle} vertices pivotal at budget $K$. The middle layer can have any finite size, and a student in it may occur on more than one route. Put
+\[
+ B_{a,b}(K)=\sum_{i=0}^{a-1}\sum_{j=0}^{b-1}(K-2i-2j)_+.
+\]
+For instance the maximum predicted for $K=8$ and $a,b\ge4$ is $8+2\cdot6+3\cdot4+4\cdot2=40$.
+
+\begin{theorem}\label{capacity}
+For any positive integers $a,b$ and any integer $K\ge0$, $J_{a,b}(K)\ge B_{a,b}(K)$. There is equality if at least one of
+\[
+ K\le8,\qquad K\ge 2(a+b)-12,\qquad \min(a,b)\le5,\qquad a=b=6
+\]
+holds. These ranges use finite certificates. There is also a sufficient condition on the degrees for the upper bound, valid at all sizes and proved without enumeration in Proposition~\ref{distinctrows}.
+
+If $a=b=t$, the minimum cut is required to be $t$ and $K\ge\max(t,2t-2)$, the sharp \emph{total} in these ranges is $2t+B_{t,t}(K)$.
+\end{theorem}
+
+Thus for $t=5$ and $K=8$, the last assertion gives $50$. For $t=12$ and $K=36$ it gives $2{,}080$, forty more than the complete contact graph with all its groups at their highest pivotal sizes. Fixing the two end capacities is essential in this comparison. Theorem~\ref{capacity} does not give the unrestricted maximum $P(t,s)$.
+
+\subsection{A reduction that allows shared middle vertices}
+
+Let $G$ be a simple bipartite graph on the given end sets. Write $d_i,e_j$ for the degrees on its two sides. For a contact $ij$ put
+\[
+ n_{ij}=\nu\bigl(G-(N(i)\cup N(j))\bigr),\qquad
+ c_{ij}=d_i+e_j-2+n_{ij}.
+\]
+By Proposition~\ref{matching}, $c_{ij}$ is the cost of covering all the other contacts while avoiding both ends of $ij$.
+Then
+\begin{equation}\label{middleopt}
+ J_{a,b}(K)=\max_G\sum_{ij\in G}(K-c_{ij}).
+\end{equation}
+Indeed for each pivotal middle vertex keep just one route witnessing it, and discard every other route. The old witness for each retained vertex still hits every retained route, and the chosen route is restored when that vertex is removed from the witness. The resulting network has private middle groups. Thus each group size is at most $K-c_{ij}$. This operation need not preserve the original minimum cut. It suffices for the upper bound. Conversely a maximizing graph with as few edges as possible has only strictly positive contributions, since deleting a contact cannot raise any remaining $c_{ij}$. Give each edge $K-c_{ij}$ private vertices. This proves~\eqref{middleopt}, including the empty graph.
+
+For the lower bound use zero-based indices and take exactly the cells $2(i+j)<K$. The neighbourhoods are nested, so $n_{ij}=0$. The two degrees at a contact are each at most $\lceil K/2\rceil$. Thus its group size $K+2-d_i-e_j$ is positive. Summing it over the cells gives $B_{a,b}(K)$ since each degree square counts the successive odd numbers in its row or column. In the square case with $K\ge2t-2$, include also the cells $2(i+j)=K$. The antidiagonal is a perfect matching. Each summand is nonnegative, and their sum is unchanged. For a zero contribution use a single nonpivotal middle vertex, keeping the support. Each side is a smallest cut, witnessing all $2t$ end vertices. This gives the last lower bound. These constructions also have ranked realizations as in Section~\ref{build}.
+
+\subsection{Two matrix inequalities}
+
+Use one-based indices from here on. For an $a$ by $b$ zero-one matrix $X$ let $D$ count the ones, $S_i$ be the support of row $i$, $T_j$ the support of column $j$ and $W(X)$ the sum of squares of all row and column sizes. Identify a matrix with its bipartite graph. Define
+\[
+ Q_+(X)=W(X)+\sum_{ij\in X} n_{ij}(X),\qquad
+ Q_-(X)=W(X)+\sum_{ij\notin X} n_{ij}(\overline X).
+\]
+Here $n_{ij}(\overline X)$ is a matching number in the zeros of $X$ on $T_j$ by $S_i$. A row or column of zeros can be dropped without changing either $Q$. Set
+\[
+ T_h(a,b)=\sum_{i=1}^a\sum_{j=1}^b (h-2(i+j-1))_+.
+\]
+We seek the inequalities
+\begin{equation}\label{matrixineq}
+              hD-Q_\pm(X)\le T_h(a,b).
+\end{equation}
+The plus sign with $X=G$, $h=K+2$ gives exactly the desired bound in~\eqref{middleopt}. For the minus sign take $X=\overline G$ and $h=2(a+b)-K-2$. Indeed,
+\[
+ (K+2)|G|-Q_+(G)=ab(K+2-a-b)+hD-Q_-(X).
+\]
+Reversing the order of the grid in both coordinates and using $x_+=x+(-x)_+$ gives the same change on the right. The inequalities for all $h$ are equivalent to $Q_\pm(X)\ge\Psi_{a,b}(D)$, the sum of the $D$ smallest entries of the array $2(i+j-1)$. For the forward implication choose $h$ equal to the last selected entry, unless $D=0$, which is immediate. Conversely the $D$ selected terms before taking positive parts contribute at most $T_h$. The two signs correspond under complementation. Only the specified ranges of~\eqref{matrixineq} will be used.
+
+\subsection{A degree condition without a size restriction}
+
+We record an obstacle to a simple sorting argument. Let $r_1\ge\cdots\ge r_a$ be the row lengths of $G$ in decreasing order. Sorting each row to an initial segment gives a Ferrers diagram with cost
+\[
+ A(r)=\sum_{i=1}^a r_i(r_i+2i-1)\ \ge\ \Psi_{a,b}(|G|).
+\]
+For two rows $i,x$ put $u_{ix}=|S_i\setminus S_x|$ and $v_{ix}=u_{xi}$. The difference $A(r)-W(G)$ equals $2\sum_{i<x}\min(u_{ix},v_{ix})$, by counting pairwise row intersections in the column squares. The lower bound $Q_+(G)\ge A(r)$ can fail even if we can choose either orientation. On five columns take row sets
+\[
+ \{1,2,3,4,5\},\quad\{3,4,5\},\quad\{1,2,3\},\quad\{1,2,3\},\quad\{1,2\}.
+\]
+Both sorting costs are $124$, whereas $Q_+=123$ and $\Psi_{5,5}(16)=122$.
+
+\begin{prop}\label{distinctrows}
+For each row $i$ suppose that in every interval of $q$ consecutive integers containing $d_i$, at most $q$ rows incomparable with $i$ have degrees in that interval. Then $Q_+(G)\ge A(r)$. In particular it suffices that every such interval contains at most $q+1$ row degrees in all, counting repetitions. The transpose gives the analogous test on columns. It is the support selected in~\eqref{middleopt} that must pass the test.
+\end{prop}
+\begin{proof}
+Fix $i$. For each $j\in S_i$ choose a smallest vertex cover of the residual graph for $n_{ij}$, and let $p_j$ count its column vertices. Build a diagram of row lengths $z_v=|\{j\in S_i:p_j\ge v\}|$, $v\ge1$. A row $x$ incomparable with $i$ has $v=v_{ix}$ residual neighbours for each of the $u=u_{ix}$ choices of $j\in S_i\setminus S_x$. Whenever $p_j<v$, this row itself must be paid for. Thus
+\[
+   \sum_{j\in S_i}n_{ij}\ \ge\ \sum_{v\ge1} z_v+\sum_{x}(u_{ix}-z_{v_{ix}})_+,
+\]
+where $x$ runs over the incomparable rows. The shortfall from $\min(u,v)$ in the term for $x$ is at most the number of cells on diagonal $u-v$ of the diagram, with diagonal number equal to column minus row. Indeed the positive part of the shortfall is
+$\bigl(\min(u,z_v)-(u-v)_+\bigr)_+$. For $u\ge v$ the cells $(k,k+u-v)$ up to that count lie weakly above row $v$ and within the first $z_v$ columns. For $u<v$ use $(k+v-u,k)$.
+
+These diagonal lengths only increase towards zero. Assign to each $x$ a distinct integer between $0$ and $u-v=d_i-d_x$, inclusive and in either order. Such an assignment exists by Hall's theorem. The union of any subcollection of the allowed integer intervals is itself an interval containing zero, and the degree condition bounds the subcollection by its length. The assigned diagonals therefore pay all shortfalls using at most $\sum_v z_v$ cells. Summing over $i$ pays $2\sum_{i<x}\min(u_{ix},v_{ix})$ as required.
+\end{proof}
+
+
+There is a quantitative version. Let $e_i^*$ be the largest positive part of the excess of the incomparable count over the length of an interval containing $d_i$. Adjoin $e_i^*$ common auxiliary labels to the Hall problem. At most $e_i^*$ rows now use such a label, and each unpaid shortfall is at most $\min(u,v)\le\min(d_i,b-d_i)$. Hence
+\[
+ Q_+(G)\ \ge\ A(r)-\sum_i e_i^*\,\min(d_i,b-d_i).
+\]
+This test needs only the row differences and degrees of the selected support. It gives an error bound even when Proposition~\ref{distinctrows} does not apply.
+
+\subsection{Reduction to finite matrices}
+
+We prove~\eqref{matrixineq} for both signs and all $h\le10$. The case $h\le2$ follows from $W\ge2D$. It suffices to check $4,6,8,10$, since $T_h$ is affine between consecutive even integers. For one sign and one $h$ choose, if possible, a counterexample with fewest ones, and next largest $W$. Discard zero rows and columns. They have no effect on $Q_\pm$ and their removal cannot increase $T_h$. These choices can also be made for fixed dimensions by retaining the unused space.
+
+\begin{lemma}\label{unitshift}
+No two rows have the same size and differ by a single exchange. The same holds for columns.
+\end{lemma}
+\begin{proof}
+Write the two row sets as $S+p,S+q$ for distinct $p,q$ outside $S$. Replace them by $S$ and $S+p+q$, where $+$ denotes adjoining an element. The squares increase by two. For the minus sign the two residual terms for the zero entries in columns $p,q$ of these rows each fall by at least one. In either original residual, the other row can be matched to the extra column on top of any matching on $S$ left after the change. The changed row present in the new residual has no neighbour in $S$.
+
+In a column outside the union, the two row terms together cannot increase. They are matching ranks on $S+p$ and $S+q$ for a common graph, now taken on the intersection and the union. Matching rank on a set $U$ of columns is submodular, by minimizing $|U\setminus V|+|N(V)|$ over $V\subseteq U$ and using the intersection and union of two minimizers. In the other rows, a residual using one changed row keeps a row with fewer available neighbours, up to relabelling. If it uses both, the two available sets change to their union and intersection. A matching using these two new rows embeds into the old ones, by assigning the union's partner first. The argument also covers matchings using at most one of them. Thus $Q_-$ does not increase. Taking complements gives the same conclusion for $Q_+$, since each exchange also increases the complementary degree squares by two. This contradicts the choice of $W$.
+\end{proof}
+
+Let $r$ be the largest degree on either side. Transpose if necessary and choose a row $i$ of size $r$. For $x\ne i$ write $l_x=|S_x\cap S_i|$, $w_x=|S_x\setminus S_i|$. Let $C$ be the multiset of column sizes on $S_i$. Define
+\[
+ b_x^-=\left(|\{c\in C:c\le w_x\}|-l_x\right)_+,\qquad
+ b_x^+=w_x\mathbf1_{\{1\in C\}}.
+\]
+Multiplicity is counted in the first expression.
+
+\begin{lemma}\label{maxdelete}
+For either sign, removing this row from $X$ decreases $Q_\pm$ by at least
+\begin{equation}\label{margindrop}
+ r^2+D+\sum_{x\ne i}\left(\frac{l_x(r-w_x)}r+b_x^\pm\right).
+\end{equation}
+Consequently $D<r(h-r)\le h^2/4$ in a smallest counterexample.
+\end{lemma}
+\begin{proof}
+The degree squares drop by $r^2+r+2\sum l_x$. In the disappearing residuals at row $i$, the total edge count is $\sum w_x(r-l_x)$ for each sign. For the plus sign choose a column in $S_i\setminus S_x$ and an edge from $x$ into $S_x\setminus S_i$. For the minus sign interchange the two column sets. In both cases the residual maximum degree is at most $r$. For the minus sign this follows from the sizes of its two parts. The matching number is therefore at least the edge count divided by $r$, by the vertex cover theorem.
+
+No other matching number increases. For the plus sign, if a column in $S_i$ has size one, it is available exclusively to $i$ in the residual for each contact of $x$ outside $S_i$. For the minus sign take a column $j\in S_i\setminus S_x$ of size at most $w_x$. In the residual at $(x,j)$, row $i$ has $w_x$ possible partners. There are at most $w_x-1$ other rows, so a matching of those rows can always be extended by $i$. These additional losses give the two $b_x$ terms. Now use $D=r+\sum(l_x+w_x)$ to obtain~\eqref{margindrop}. A drop of at least $hr$ would leave a counterexample with fewer ones.
+\end{proof}
+
+The size reduction is independent of the two end capacities. For example, at $h=10$ there would be at most $24$ ones. For all sizes, iteration of the weaker drop $r^2+D\ge 2r\sqrt D\ge\int_{D-r}^D2\sqrt x\,dx$ gives
+\[
+ Q_\pm\ge \tfrac43D^{3/2},\qquad
+ hD-Q_\pm\le (h_+)^3/12.
+\]
+It also gives a finite optimization for any fixed positive $h$. A matrix maximizing $hD-Q_\pm$ with the fewest ones is either empty or satisfies the same size bound, without assuming a counterexample.
+
+\paragraph{Details of the certificate.}
+The script \href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/checks/fixed_ends.py}{\texttt{fixed\_ends.py}} uses the following filters. We include them to specify why an exhaustive search can discard a branch. Denote the two positive degree lists in decreasing order by $a',b'$.
+\begin{enumerate}[leftmargin=1.6em]
+\item Enumerate partitions of $D$ with largest part at most $r$. By transposition take $a'$ lexicographically at least $b'$, hence $a'_1=r$. There must be at least $\lceil D/r\rceil$ parts on either side and at least $r$ columns. There are at most $r$ entries equal to one in either degree list, since all singleton rows have the same neighbour by Lemma~\ref{unitshift}, and likewise for columns. Check the dimension bounds and $\sum_{i\le j}a'_i\le\sum_{d\in b'}\min(d,j)$ by counting the first $j$ rows.
+\item In addition to $Q_\pm\ge W$, for either degree list $(d_i)$ use
+\[
+ rQ_\pm\ge r\sum_i(d_i^2+d_i)
+ +2\sum_{i<x}\min_{0\le l\le\min(d_i,d_x)}
+            \bigl(rl+(d_i-l)(d_x-l)\bigr).
+\]
+The minimum is over integers. Count row intersections in the opposite squares and apply the edge-count estimate of Lemma~\ref{maxdelete} to all residuals.
+\item Try each possible multiset $C$ at a row of maximum size. Either all singleton columns occur there or none do. For the plus sign a one joining degrees $p,q$ requires $p+q<h$. Indeed deleting that contact from the objective with $K=h-2$ would otherwise cost nothing, since costs for the other contacts cannot go up. Minimize the last sum in~\eqref{margindrop}, multiplied by $r$, over $0\le l_x\le d_x$ with total $\sum_{c\in C}(c-1)$. Omit $l_x=r-1$ when $d_x=r$. Process one row at a time, recording the remaining required total. A drop of at least $hr$ is excluded. Check both orientations if both maxima are $r$.
+\item Fill rows by subsets of columns with remaining capacity. Test the same deletion filter on the actual neighbour degrees of each size-$r$ row. Use Lemma~\ref{unitshift} on completed rows and columns. Within equal degrees choose the lexicographically least tuple of integer row masks, the first column being the least significant bit. Thus equal-degree rows are sorted, and between adjacent equal-degree columns the first differing row has the one in the earlier column. Finally compute residual matching sizes by leaving the first available row unmatched or pairing it with each possible partner in turn. Stop once their sum proves the bound.
+\end{enumerate}
+\begin{center}\small
+\begin{tabular}{crrrr}
+\toprule
+Sign and $h$ & Degree list pairs & Recursion nodes & Completed matrices & Violations\\
+\midrule
+$+,4$ &0&0&0&0\\
+$+,6$ &7&27&3&0\\
+$+,8$ &346&3,175&107&0\\
+$+,10$ &17,807&2,542,324&19,521&0\\
+$-,4$ &0&0&0&0\\
+$-,6$ &5&13&1&0\\
+$-,8$ &255&2,314&73&0\\
+$-,10$ &10,238&1,122,368&11,758&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The counts refer to the search after the indicated filters, without claiming unique representatives of isomorphism classes. These checks prove the two budget ranges of Theorem~\ref{capacity}.
+
+\subsection{An arbitrary number of columns}
+
+We finish the proof for at most five rows and no bound on the number of columns. We work with $Q_+$ and establish $Q_+\ge\Psi_{a,b}(D)$ directly. Choose a counterexample with largest $W$ for fixed dimensions and $D$. Lemma~\ref{unitshift} still applies. With at most two rows the column sets are then nested, hence so are the row sets, and $Q_+=A(r)$. Let $3\le a\le5$.
+
+For $ij\in G$, retain in its residual only those rows $x$ with $j\notin S_x$ and $v_{ix}>0$. The other rows are isolated or unavailable. Let $h_{ij}$ be the number of retained rows minus the matching size. It is the largest Hall deficiency of a subset of retained rows. Each incomparable pair contributes $u_{ix}+v_{ix}$ retained rows over all contacts, counted with multiplicity. Consequently
+\begin{equation}\label{rowloss}
+ A(r)-Q_+(G)=\sum_{ij\in G} h_{ij}
+      -\sum_{\{i,x\}\ \mathrm{incomparable}} |u_{ix}-v_{ix}|.
+\end{equation}
+
+Empty and full columns may be dropped. A full column leaves the residuals of existing contacts unchanged and adds no residual cost of its own. It raises both $A$ and $Q_+$ by $2D+a(a+1)$, using the old $D$. The increase of $\Psi$ is at most this, by adjoining the entire first column to the old selected cells shifted one place right. An empty column cannot raise $\Psi$.
+
+Group the remaining columns by their support, and cap every positive multiplicity at $a-1$. In computing $h_{ij}$ ignore all rows with $v_{ix}\ge a-1$. A set using any such row has at least $a-1$ neighbours and at most $a-1$ rows. A remaining row cannot use any column type affected by the cap, and the cap cannot move a previously ignored row below $a-1$. Moreover if the type of $j$ itself occurs at least $a-1$ times and $h_{ij}>0$, the first sum in~\eqref{rowloss} could change. We account explicitly for those terms as follows.
+
+Increase the multiplicity of such a column type by one, starting from the capped matrix. For each $i$ in that column, a new charge $h_{ij}$ is at most the number of $x$ outside that column with $0<v_{ix}<a-1$. For every such pair $u_{ix}\ge a-1$ and $|u_{ix}-v_{ix}|$ increases by one. No pair counted here is used twice in this step. Pairs with both differences at least $a-1$ can instead be omitted from the subtracted sum throughout. For all other incomparable pairs the absolute difference cannot decrease at the step. Thus an upper bound on~\eqref{rowloss} valid for every enlargement is the capped first sum less just the absolute differences with $0<\min(u_{ix},v_{ix})<a-1$. Call this bound $L$.
+
+The script \href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/checks/thin_ends.py}{\texttt{thin\_ends.py}} lists all column types of each size, keeping subfamilies with no forbidden exchange, then combines sizes and identifies families under row permutations. It tries every multiplicity from $1$ to $a-1$, rejecting forbidden row exchanges. An exchange in the capped matrix would also occur in the original since $a-1\ge2$. Subset enumeration gives the Hall deficiencies.
+\begin{center}\small
+\begin{tabular}{rrrr}
+\toprule
+Rows & Capped profiles & $L>0$ & $L>0$ with a type at the cap\\
+\midrule
+3&12&0&0\\
+4&479&3&0\\
+5&335,426&80&11\\
+\bottomrule
+\end{tabular}
+\end{center}
+If $L\le0$ the result follows. In all positive cases with no type at the cap the script checks $A(r)-\Psi_{a,b}(D)\ge L$. In each of the eleven remaining cases $L\le2$. Three rows of equal size strictly between zero and the width agree in every column type at the cap. They retain equal sizes under every enlargement. In the Ferrers diagram move the last cell of the lowest of these three rows to the next free position of the highest. This reduces the cost by at least two, since their row indices differ by at least two. The selected cells need not form a diagram to bound $\Psi$. This covers the eleven cases.
+
+For the $6$ by $6$ square the script uses neither the degree lists nor the cap. It sorts integer row masks and resolves column ties at their first differing row, as in the previous search, here allowing all row and column permutations. After the row exchange filter there are $380{,}370$ matrices, of which $62{,}960$ survive the column filter. For $61{,}812$ of these the degree squares alone do not suffice, and Hall deficiencies verify the remaining cost. This finishes the proof of Theorem~\ref{capacity}.
+
+\paragraph{Independent checks and open range.}
+The \href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/checks/ends_check.py}{small-case check} directly covers contacts while avoiding their ends on every labelled $4$ by $4$ support. It checks both signs, $68{,}440$ maximum-row deletions, $73{,}728$ exchanges, the degree test and the example where both sorting bounds fail. It also constructs networks from the selected cells and checks the two numerical examples at the start of this section. The finite arguments use ordinary integer computation, outside the Lean audit. The unrestricted validity of~\eqref{matrixineq} remains open here.
+
+
+\clearpage
+\paragraph{Checking the boundary at eight refusals.}
+For the square with five ends on each side the following array lists the number of middle students assigned to each pair. A dot means no contact.
+\[
+\begin{pmatrix}
+1&1&2&3&4\\
+1&2&3&4&\cdot\\
+2&3&4&\cdot&\cdot\\
+3&4&\cdot&\cdot&\cdot\\
+4&\cdot&\cdot&\cdot&\cdot
+\end{pmatrix}
+\]
+The antidiagonal supplies five disjoint routes. At the top left the two degrees are both five. Its single middle vertex needs nine refusals to matter. In every other group the multiplicity plus the two degrees minus two is eight. Thus the $51$ students have first pivotal budgets $5$, $8$, $9$ with multiplicities $10$, $40$, $1$. The extra student at the top left keeps that contact present without contributing to the middle count at eight.
+
+The \href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/checks/staircase.py}{generator} realizes this matrix using $57$ projects and $16$ supervisors. The independent weighted matching test of Section~\ref{algorithm} gives $5$, $4$ and $42$ changes from scores zero, one and two, respectively, to three when the indicated refusal is withdrawn in each of the $51$ witnesses. These counts depend on the witnesses chosen.
 
 \begin{thebibliography}{9}
 \small\raggedright\setlength{\itemsep}{4pt}
