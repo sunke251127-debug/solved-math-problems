@@ -22,7 +22,7 @@ theorem short_inj (l : x+y<n) (r : u+v<n) :
   rintro ⟨rfl,rfl⟩
   rfl
 
-theorem short_disjoint (r : u+v<n) :
+theorem short_disjoint :
     short (cells n) x y≠face (cells n) u v := by
   intro e
   have s : 22+35*(x+y) ∈ face (cells n) u v := by rw [← e];simp [short]

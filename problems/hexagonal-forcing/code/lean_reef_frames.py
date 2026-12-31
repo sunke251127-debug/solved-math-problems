@@ -37,7 +37,7 @@ def marked(j):
     H=base(17,j)
     name=ordered_hub(j)
     out=start('ReefRoute',B)
-    out += [f'namespace {name}',f'open {B} (posts pick tags group bounds found)',
+    out += [f'namespace {name}',f'open {B} (posts pick tags group)',
             f'open {mesh6(j)} (mesh order geometry shell)','',
             'def positions : List Trio.Seats := '+arr(site3(S,s) for s in R),'']
     from lean_trio import triples
@@ -55,7 +55,7 @@ def marked(j):
     out += [f'  · exact test{r}' for r in range(len(S))]
     out += ['',f'theorem cover {{Z : Stock}} (f : ∀ p ∈ positions, Reef.Balcony Z {H} p) :',
             f'    Reef.Route Z {H} :=',
-            '  Reef.routed (geometry.identify (by decide) shell) bounds found reductions f',
+            f'  Reef.routed (geometry.identify (by decide) shell) {B}.bounds {B}.found reductions f',
             '',f'end {name}']
     emit(name,out)
 

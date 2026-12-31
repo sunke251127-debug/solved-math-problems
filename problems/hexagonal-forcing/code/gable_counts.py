@@ -9,7 +9,7 @@ from collections import Counter
 from itertools import combinations, product
 from trees import orientations, Site, O, closed
 from split38 import LEAF,BRANCH
-from lean_trines import prows
+from lean_trines import prows, transform
 from lean_pivots import arms
 from lean_catalogue8 import match, map_S
 from nine_frames import turn, port, usable_ids, transforms
@@ -45,8 +45,27 @@ def core_list(m):
 
 
 @cache
+def frames(t):
+    # Orient each tripod with its positive-defect branch at the origin.
+    # For the 22-mass cases the reference branch is a leaf of defect 0.
+    # Move its site to the origin before using the common menus.
+    out=[]
+    for R,F in prows():
+        for s,u in (F,F[::-1]):
+            if COMMON[t]==22:
+                def relative(v):
+                    p,=transform([v.p],u.p,u.i,O,0)
+                    return Site(p,(v.i-u.i)%6)
+                out.append((transform(R,u.p,u.i,O,0),(relative(s),relative(Site(O,0)))))
+            else:
+                out.append((R,(s,u)))
+    assert len(out)==22
+    return out
+
+
+@cache
 def shell(t,j,z):
-    U,S=list(prows())[j]
+    U,S=frames(t)[j]
     C=core_list(COMMON[t])[z]
     D=C+sorted(U)
     K=[(s.p,s.i) for s in S]
@@ -63,14 +82,14 @@ def usable(t,j,z,p,l):
 
 def raw(t):
     n=len(core_list(COMMON[t]))
-    for j,(U,S) in enumerate(prows()):
+    for j,(U,S) in enumerate(frames(t)):
         for z in range(n):
             D,K,_=shell(t,j,z)
             A=frozenset(core_list(COMMON[t])[z])
             if (closed(U)&A)!={O} or closed(A)&U!=Site(O,0).cap():
                 continue
             assert valid(D)
-            for p in range(2):
+            for p in (0,):
                 a,L=usable(t,j,z,p,0)
                 b,R=usable(t,j,z,1-p,1)
                 if not a or not b:

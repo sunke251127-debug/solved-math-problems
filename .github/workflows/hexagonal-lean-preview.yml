@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        task: [limits]
+        task: [forks]
     defaults:
       run:
         working-directory: problems/hexagonal-forcing
