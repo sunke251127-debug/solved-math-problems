@@ -1,0 +1,403 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx,xcolor,enumitem,microtype,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{17354B}
+\definecolor{sea}{HTML}{096A62}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea,
+pdftitle={Exact bounds for small minimal transversals above the critical budget},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{ink}\small Small minimal transversals above the critical budget}
+\fancyhead[R]{\color{ink}\small Research manuscript}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\N}{\mathbb N}
+\newcommand{\bn}[1]{\binom{#1}{2}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\floor}[1]{\lfloor#1\rfloor}
+\newcommand{\ceil}[1]{\lceil#1\rceil}
+\newcommand{\sep}{\smallskip\noindent}
+\setlist{leftmargin=1.5em,itemsep=2pt,topsep=4pt}
+\setlength{\emergencystretch}{1.45em}
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\TT}{\mathsf T}
+\newcommand{\DD}{D_{k,t}}
+\newcommand{\bb}{\mathop{\bigwedge}\nolimits}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\vc}{\operatorname{v}}
+\begin{document}
+\begin{center}
+{\color{ink}\LARGE\bfseries Exact bounds for small minimal transversals\\[4pt]above the critical budget\par}
+\vspace{8pt}
+{\small Research manuscript \quad $\cdot$ \quad 31 December 2026\par}
+\end{center}
+\begin{abstract}
+Let $t$ be the transversal number of a hypergraph of rank at most $k+1$.
+How many vertices can occur in inclusion-minimal transversals of size at most $t+s$?
+For fixed $k\ge2$, all sufficiently large $t$ and the entire interval $1\le s\le t/k$ we obtain the exact maximum
+\[
+                  t+k-1+(s+1)\binom{t+k-1}k .
+\]
+For $t>ks$ we characterize all equality cases. In particular, there is no unspecified threshold in the rank-three subrange $s\ge27$, $t\ge2s$. The proof finds a spanning subfamily in which every $k$-set has codegree at most $s+1$. It then bounds the number of vertices plus a sum of capped edge weights. We use a nonuniform stability argument to control even one extra vertex. We distinguish the question with positive slack from the critical case and the extremum in which $t$ is not prescribed.
+\end{abstract}
+
+\section{The problem and the result}
+All families are finite and have no empty edge. A transversal meets every edge. Write $\tau(\cH)$ for the least size of one and $U_K(\cH)$ for the union of the \emph{inclusion-minimal} transversals of size at most $K$. For $1\le t\le K$, put
+\[
+ M_d(K,t)=\max_{\substack{\rk(\cH)\le d\\\tau(\cH)=t}}|U_K(\cH)|.
+\]
+For instance, think of a fixed list of feasible ways to finish an assignment, each requiring cooperation from at most $d$ people. A refusal set blocks the list exactly when it is a transversal. Under a budget of $K$ refusals the people in $U_K$ are precisely the variables that can change this Boolean answer. This conclusion concerns a fixed list. An optimal sequence of irrevocable offers is a different problem.
+
+Damaschke and Molokov~\cite{dm} determined $M_2(K,t)$, gave constructions at larger ranks, and asked for a rank-three bound retaining the dependence on $K-t$. The extremum at $K=t$ is the critical-hypergraph problem. Here we keep $t$ fixed as a parameter and allow \emph{positive} slack $s=K-t$. The parameters used below are
+\[
+     k=d-1,\quad c=s+1,\quad H=t+k-1,\quad n=H+c=K+k,\quad B=\binom Hk .
+\]
+The letter $H$ without a calligraphic font is a number.
+\begin{theorem}\label{mainabove}
+For every fixed $k\ge2$ and all sufficiently large $t$, uniformly for integers $1\le s\le t/k$,
+\begin{equation}\label{val}
+                       M_{k+1}(t+s,t)=H+cB.
+\end{equation}
+If $t>ks$, all maximizing families, up to relabeling and isolated vertices, are obtained as follows.
+\begin{enumerate}
+\item Take a core $X$ of size $H$. For each $k$-set $I\subset X$ take $c$ private points $Z_I$, with all these groups mutually disjoint and disjoint from $X$. Include every edge $I\cup\{z\}$ with $z\in Z_I$.
+\item Add any subfamily of the $(k+1)$-sets in $X$.
+\end{enumerate}
+The numerical assertion for $t=ks$ makes no uniqueness claim.
+\end{theorem}
+The threshold is independent of $s$. A finite sufficient condition in the strict range $t>ks$ is
+\begin{equation}\label{test}
+    H+cB>\frac{k(2k+1)}{1-1/(k+1)!}\,\frac{n}{n-k}\binom nk .
+\end{equation}
+For $k=2$ this works throughout $s\ge27$, $t>2s$. For $t=2s$ a separate argument gives the value for every $s\ge2$. The exception $s=1,t=2$ matters. Two disjoint copies of the triples
+$\{a,b,c'\},\{a,d,e\}$ have transversal number two in total. The union at $K=3$ has size ten, whereas~\eqref{val} would give nine.
+
+For example, take $k=2$, $t=60$, $s=28$. The maximum is exactly $61+29\binom{61}{2}=53{,}131$. The relevant budget is 88. This is a theoretical extremum over hypergraphs.
+
+\paragraph{Relation to other results.}
+The core example is classical~\cite{dm,tuza}. The exchange argument below draws on Bai's packing decomposition for critical hypergraphs~\cite[Section 3]{bai}. The new feature at positive slack is a packing with capacities: the fixed part of any possible exchange consists of vertices of degree at least two. Our proof for bounded $c$ uses Bai's two kinds of edges and part of his dense-core count~\cite[Sections 5 and 7]{bai}. We include the estimates needed here. The witnesses may have different sizes; a penalty for their excess sizes and a linear stability estimate are essential in this argument. The estimate for large $c$ uses a defect bound for set pairs~\cite{isp}. In contrast, maximizing also over $t$ gives Tuza's ordinary partial ground-set problem, with the connection and prior results discussed in~\cite{union,baituza}. The latter optimization alone does not give~\eqref{val} above the transition.
+
+\section{A covering subfamily with bounded codegrees}
+For a family $\cG$, let $\supp\cG$ be the union of its edges. The codegree of a set is the number of edges containing it.
+
+\begin{lemma}[Spanning with a cap]\label{span}
+Let $\cG$ be $(k+1)$-uniform, with $k\ge1$ and $\tau(\cG)=t$. Suppose every point of $\supp\cG$ occurs in a minimal transversal of size at most $t+s$, where $s\ge1$. Then a subfamily has the same support and all its $k$-set codegrees at most $c=s+1$.
+\end{lemma}
+\begin{proof}
+Among subfamilies obeying the cap choose $\cA_0$ with the largest support. Suppose $w$ is uncovered. Start at $(\cA_0,w)$, always keeping one distinguished uncovered point. In a state $(\cA,x)$ consider any edge $P\cup\{x\}\in\cG$. The $k$-set $P$ must be saturated in $\cA$, that is, contained in $c$ edges. Otherwise we could add the edge, since all its other $k$-subsets contain $x$. For any $P\cup\{y\}\in\cA$ we can exchange it for $P\cup\{x\}$. The point $y$ must have degree one in $\cA$, or the exchange would increase the support. The new state has $y$ distinguished and still covers the maximum number of points.
+
+Let $W$ be the set of all points that can be distinguished after any finite sequence of these steps, including $w$. Call a $k$-set active if it occurs as $P$ in some possible step. The following facts hold simultaneously.
+\begin{itemize}
+\item All vertices of degree at least two in $\cA_0$ retain their degrees. Indeed, the only degree changes in a step are $0\to1$ and $1\to0$. Every active $P$ consists of such fixed vertices because it is saturated and $c\ge2$. Thus $P\cap W=\varnothing$.
+\item Every edge meeting $W$ is an active $P$ together with one point of $W$. Use a state in which that point is distinguished.
+\item For each active $P$ there are exactly $c$ original edges $P\cup\{y\}$ in $\cA_0$, with the $c$ points $y$ in $W$. Indeed a step does not change the codegree of any $k$-set of fixed vertices. At a state enabling this step each of the $c$ current points can leave. Any original point no longer in that group has already left along the walk to this state. All these original points have degree one in $\cA_0$, so they are distinct over all active groups. None is $w$.
+\end{itemize}
+Choose a minimal transversal $N$ containing $w$, of size at most $t+s$. Let $p$ be the number of active $P$ missed by $N$. Then $p\ge1$, since otherwise $w$ could be discarded. The $p$ missed groups force $cp$ different original points into $N\cap W$, besides $w$. Replace all of $N\cap W$ by one point from each missed $P$. This still meets every edge, by the second fact. Its size is at most
+\[
+                t+s-1-cp+p\le t+s-c=t-1,
+\]
+a contradiction.
+\end{proof}
+The restriction $s\ge1$ is used before the counting step. For $c=1$ a saturated set can contain moving vertices.
+
+\begin{lemma}[Reduction to weighted sets]\label{reduce}
+Assume $k\ge2$, $s\ge1$, $\tau(\cH)=t$, $\rk(\cH)\le k+1$. There is a family $\cF$ of distinct $k$-sets, with $V=\supp\cF$, integers $1\le m_e\le c$ and witnesses $C_e\subseteq V\setminus e$ meeting every other member of $\cF$, such that
+\begin{equation}\label{score}
+ |C_e|\le n-k-m_e,\qquad
+ |U_K(\cH)|\le |V|+\sum_{e\in\cF}m_e .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take a minimal subfamily $\cG\subseteq\cH$ preserving all tests by sets of size at most $K-1$: such a set hits $\cG$ precisely when it hits $\cH$. Then $\tau(\cG)=t$ and every minimal transversal of $\cH$ of size at most $K$ is still minimal for $\cG$. Consequently $U_K(\cH)\subseteq\supp\cG$. By the choice of $\cG$, each edge $f$ has a witness $B_f$ of size at most $K-1$ avoiding $f$ and hitting every other edge.
+
+Pad each edge of $\cG$ separately to size $k+1$ with private points, obtaining $\cG^+$. Its transversal number is unchanged, since a padding point can be replaced by a point of its own original edge. The same witnesses, taken in the original ground set, still work. For any point $x$ of an edge $f$ of $\cG^+$, the set $B_f\cup\{x\}$ hits the family and meets $f$ only at $x$. Trimming to a minimal transversal retains $x$.
+
+Apply Lemma~\ref{span} to $\cG^+$ and then choose an inclusion-minimal subfamily $\cA$ still covering the support. For each $f\in\cA$ mark a point $z_f\in f$ private in $\cA$. Remove that point, grouping equal remaining $k$-sets $e$ into $\cF$. No mark occurs in any $e$. Their group sizes $m_e$ are at most $c$ by the codegree cap. Thus $|\supp\cG^+|=|V|+\sum m_e$.
+
+For $f$ in group $e$, its witness must contain the other $m_e-1$ marks in that group. Delete them. For any remaining mark from a different group $g$ substitute a point of $g\setminus e$. Intersect with $V$ and discard duplicates. The resulting set avoids $e$ and meets each $g\ne e$, since deletion removed only points private to the original group. Its size is at most $K-m_e$.
+\end{proof}
+
+\section{Capped weights and a finite sufficient condition}
+For the rest of the upper bound assume $t>ks$. Thus $H\ge kc$ and $c\ge2$. In the weighted problem of Lemma~\ref{reduce} let
+\[
+     A=H+cB,\qquad F=|V|+\sum_e m_e,\qquad
+     \delta_e=c-m_e,\qquad Q=\sum_e\delta_e .
+\]
+We prove $F\le A$, with equality only for the complete family on $H$ points with all weights $c$. If $|V|\le H$ this follows at once, so assume $|V|>H$. Enlarge witnesses within $V$ if necessary so
+\[
+       H\le h_e=|e\cup C_e|\le H+\delta_e=n-m_e.
+\]
+Indeed $|C_e|\le H-k+\delta_e$ and any additional points outside $e$ are allowed. Write $U_e=e\cup C_e$, and put
+\[
+   \lambda_e=\binom{h_e}k^{-1},\quad
+   S=1-\sum_e\lambda_e,\quad
+   r_x=1-\sum_{e\ni x}\binom{h_e-1}{k-1}^{-1}.
+\]
+In a uniform order, the events that $e$ precedes $C_e$ are disjoint. Hence $S\ge0$ by the set-pairs inequality. Applying the same argument to the link at $x$ gives $r_x\ge0$. By summation
+\[
+                    |V|=\sum_e h_e\lambda_e +\sum_{x\in V}r_x .
+\]
+
+\begin{prop}\label{finitecap}
+Under~\eqref{test}, $F\le A$ with the claimed uniqueness.
+\end{prop}
+\begin{proof}
+Use the weighted exchange and link estimates in~\cite[Lemma 2.2 and Corollary 4.3]{isp}. In detail, if $D_e$ counts the choices of $y\in e$, $x\in C_e$ for which $e-y+x$ is missing, those estimates give, with $a_k=k(2k+1)/(1-1/(k+1)!)$,
+\[
+   \sum_{x\in V}r_x\le\frac{\binom nk}{n-k}\sum_e\lambda_e D_e
+                 \le a_k\,\frac{n}{n-k}\binom nk S .
+\]
+They allow the present unequal $h_e$.
+The forward difference of $W(h)=h+(n-h)\binom hk$ is
+\[
+        W(h+1)-W(h)
+         =1+\binom h{k-1}\left(n-h-1-\frac{h-k+1}{k}\right).
+\]
+At $h=H$ the bracket is $s-t/k\le-1/k$ and it decreases thereafter. As $H\ge2k$, the difference is strictly negative on $H\le h<n$. Therefore
+\[
+ F=\sum_e\lambda_e\left(h_e+m_e\binom{h_e}k\right)+\sum_x r_x
+   \le A(1-S)+ a_k\,\frac{n}{n-k}\binom nk S .
+\]
+If $F\ge A$, condition~\eqref{test} forces $S=0$ and $h_e=H$, $m_e=c$ on every edge. The link estimate now gives $|V|=H$.
+\end{proof}
+
+For fixed $k$, the sufficient condition holds for all sufficiently large $c$, independently of $t>ks$. Indeed
+\[
+        \binom Hk\bigg/\binom nk\ge (t/(t+c))^k
+                       \ge (1+2/k)^{-k},\qquad n/(n-k)\le2 .
+\]
+At $k=2$, $a_k=12$. For $c\ge28$ we have $H\ge 2c$ and $n\ge3c$, so
+\[
+              c\,\frac{\binom H2}{\binom n2}\ge
+              c\,\frac{2(2c-1)}{3(3c-1)}>12\,\frac{3c}{3c-2}
+              \ge12\,\frac{n}{n-2}.
+\]
+The strict inequality holds at 28 and then improves. This proves the finite assertion in the strict range.
+
+\section{Two estimates for the bounded-weight case}
+We give the other estimates needed for the proof to specify precisely the input from recent work. In this section $k$ is fixed. A family of $k$-sets has witnesses of size at most $b$ if each edge has a disjoint set of at most $b$ points meeting all other edges.
+
+\subsection{A coarse bound on order plus size}
+The next lemma is the leading term in Bai's Corollary 5.2~\cite{bai}. We recall the proof with the weaker common coefficient two for every $k$. It is used only to start a stability argument.
+\begin{lemma}\label{coarse}
+If $\cF$ has witnesses of size at most $b$, then, as $b\to\infty$,
+\[
+        |\supp\cF|+|\cF|\le (1+o(1))b^k/k! .
+\]
+\end{lemma}
+\begin{proof}
+Write $D=\lceil b^{1/4}\rceil$. Let $L$ consist of points in at most $D$ edges and let $R$ be the rest of the support. By the permutation bound $|\cF|=O(b^k)$, so $|R|=O(b^k/D)$. Ignore any witness points outside the support. For edges meeting $L$ in $j\ge1$ points, consider their distinct traces $C=e\cap R$. There are $O(D b^{k-j})$ such traces. Indeed, choose one edge per trace and greedily retain a fraction at least $1/(jD)$ with disjoint $L$-parts. In a retained witness, each low point used to hit a different retained edge can be replaced by one point of its trace outside the current trace. This gives witnesses in $R$ of size at most $b$ for the retained traces, so the permutation bound applies. Each trace has at most $1+Db$ original edges, by testing any one of their witnesses. Thus $j\ge2$ accounts for only $O(D^2 b^{k-1})=o(b^k)$ edges.
+
+For $j=1$ write $V_C=\{x\in L:C\cup\{x\}\in\cF\}$, $q_C=|V_C|$. Keep only traces with $q_C\ge D^2$, losing $O(D^3 b^{k-1})=o(b^k)$ edges. Let $\cC$ be the retained traces. Among edges $g\subseteq R$ write $J_g=\{C\in\cC:C\subset g\}$. Discard $g$ if, for some $C\in J_g$, more than $q_C/D$ points of $V_C$ belong to the union of the other $V_{C'}$ with $C'\in J_g$. For a fixed $C$ each shared point is counted for at most $D-1$ such $g$, since $g=C\cup C'$ is determined. This discards at most $D^2|\cC|=o(b^k)$ edges. Write $\cG$ for the remaining edges inside $R$. It suffices to show
+\[
+             |\cG|+2\sum_{C\in\cC}q_C\le(1+o(1))b^k/k!,
+\]
+since each retained one-low-point edge accounts for at most one low point besides the edge itself.
+
+In $R$ construct witnesses for $C\in\cC$ and $g\in\cG$ against all the other sets except for a $g$ tested against a contained trace. Use the original witness for $g$, or one representative edge at $C$. If $\beta$ points of this witness lie in $L$, at most $\beta/D$ other traces are missed by its part in $R$: their entire low groups must have been hit, and each point belongs to at most $D$ groups. For $g$ this count includes the contained traces. Add a point outside the current set from each missed trace unless it is contained. The witnesses have sizes at most
+\[
+            b+1-\rho q_C,\qquad b+1-\rho\sum_{C\in J_g}q_C,
+            \qquad \rho=(1-1/D)^2 .
+\]
+Indeed $\beta\ge q_C-1$ for the first and $\beta\ge(1-1/D)\sum_{C\in J_g}q_C$ for the second. Edges of $\cG$ are hit as required since they lie in $R$.
+
+Put $N=b+k+1$, $x_C=\rho q_C/N$, $\sigma_g=\sum_{C\in J_g}x_C$.
+Let $P_C,P_g$ be the events of preceding the new witnesses. Events of unlike types can overlap only for $C\subset g$, in which case $g\setminus C$ must come last in $g$, of conditional probability $1/k$ given $P_g$. Events of each type are disjoint. Keeping $P_C$ with probability $\theta_C=2kx_C(1-x_C)^{k-1}\le1$ independently and removing conflicts from $P_g$ gives
+\[
+  1\ge\sum_C\theta_C\PP(P_C)+
+        \sum_g\left(1-\frac{1}{k}\sum_{C\in J_g}\theta_C\right)\PP(P_g).
+\]
+The first summands are at least $2\rho q_C k!/N^k$. Each second summand is at least $k!/N^k$, since
+\[
+  2\sum_{C\in J_g}x_C(1-x_C)^{k-1}
+   \le 2\sigma_g(1-\sigma_g/k)^{k-1}
+   \le 1-(1-\sigma_g)^k .
+\]
+For the first inequality pad with zeros to $k$ terms. The tangent of $x(1-x)^{k-1}$ at $\sigma_g/k$ lies above the function: it is concave up to $2/k$ and decreasing beyond $1/k$. For the second, equality holds at $k=2$ and $(1-\sigma/k)^{k-1}$ decreases in real $k\ge2$ for $0\le\sigma\le1$, by logarithmic differentiation. This also gives the bound on $\theta_C$ by maximizing at $x_C=1/k$. As $\rho\to1$ the assertion follows.
+\end{proof}
+
+\subsection{Linear stability for unequal witnesses}
+The next estimate is a useful variant of the finite counting proof in~\cite[Sections 2 and 3]{isp}. A statement for identical witness sizes with an additive $O(1/n)$ error would not suffice: eventually we must detect a single extra point.
+\begin{lemma}\label{nonuniform}
+Suppose $|V|\ge H$, $U_e=e\cup C_e$ have sizes in $[H,n]$, with $H\asymp n$ and $|\cF|\asymp n^k$. For some $H$-set $X\subseteq V=\supp\cF$ the number of missing $k$-sets in $X$ is $O(n^k S)$, where $S=1-\sum_e\binom{|U_e|}k^{-1}$. Constants may depend on $k$ and the comparison constants.
+\end{lemma}
+\begin{proof}
+Let $D$ count all defects $(e,y,x)$, meaning $y\in e$, $x\in C_e$, $J=e-y+x\notin\cF$. First,
+\begin{equation}\label{dc}
+                       D=O_k(n^{k+1}S).
+\end{equation}
+For each missing $J$ there is a set $V_J$ of at most $2^kn$ points outside $J$ hitting every edge. Group the edges by their trace on $J$ and take $U_f\setminus J$ from one representative $f$ per group. This hits $f$ since $J$ is missing. Every other edge in its group must meet $C_f$ outside $J$.
+
+For a defect ask that in a uniform order the first $k+1$ points of $U_e\cup V_J$ are $e\cup\{x\}$ with $y$ last among them. The probability is at least $1/[(k+1)((2^k+1)n)^{k+1}]$. No edge finishes before $y$ and $e$ finishes then. The event that $e$ precedes $C_e$ fails, and no other such event holds, since it would give a unique first edge. These outcomes are counted at most $k$ times. Indeed $y$ is fixed by the first completion time, and $x$ is the unique point of $C_e$ preceding it. Every other edge witnessing such an outcome contains $y$ and this $x$. The respective $x$'s are distinct since each is outside its own edge. Summing proves~\eqref{dc}.
+
+For $0\le j\le k$ let $G_j$ count pairs $(e,J)$ with $J$ a missing $k$-set in $U_e$ and $|J\setminus e|\le j$. We have $G_0=0$ and
+\[
+                         G_{j+1}\le O_k(n^j)D+knG_j.
+\]
+For each pair on the left choose $y\in e\setminus J$. If some $x\in J\setminus e$ yields a missing $e-y+x$, that defect allows $O_k(n^j)$ choices of $J$. Otherwise take any such $x$ and move to the edge $g=e-y+x$. Each $z\in J\setminus g$ lies in $C_g$, because $e-y+z$ is present and must meet $C_g$. Thus $(g,J)$ is counted by $G_j$. There are at most $kn$ possible previous edges, as the removed element $y$ belongs to $C_g$. The recurrence yields $G_k=O_k(n^{k-1}D)$. Averaging over the edges gives an appropriate $U_e$, from which an arbitrary $H$-subset works. If needed one may first intersect the resulting subset with $V$ and extend within $V$ without losing any present edge. In our application all witnesses lie inside $V$.
+\end{proof}
+
+\section{The cost of extra vertices}\label{small}
+Fix $k\ge2$ and an integer $c\ge2$. We show that $F<A$ for $|V|>H$ and all sufficiently large $t$. Suppose to the contrary that $t\to\infty$ along examples with $F\ge A$, $|V|>H$. All asymptotics in this section are along this sequence.
+
+\subsection{Locating the core at the right scale}
+Write $p=|\cF|$, $\ell=|V|-H>0$. Lemma~\ref{coarse} with $b=t+c-2$ gives $|V|+p\le B+o(B)$. Since $F\le |V|+cp$ and $c>1$, it follows that $p=B+o(B)$ and $\ell=o(B)$. The inequality $F\ge A$ is precisely
+\begin{equation}\label{penalty}
+                          c(B-p)+Q\le\ell.
+\end{equation}
+For each edge,
+\[
+   B\lambda_e=\prod_{i=H+1}^{h_e}(1-k/i)
+                       \ge 1-\frac{k\delta_e}{H+1}.
+\]
+Hence
+\begin{equation}\label{normal}
+   BS\le B-p+\frac{kQ}{H+1}\le
+          \frac{\ell}{c}-\left(\frac1c-\frac{k}{H+1}\right)Q .
+\end{equation}
+The coefficient of $Q$ is eventually at least $1/(2c)$, so $Q=O(\ell)$ and $BS=O(\ell)$. Lemma~\ref{nonuniform} now gives an $H$-set $X\subseteq V$ with
+\[
+    \mu=\left|\binom Xk\setminus\cF\right|=O(\ell)=o(H^k).
+\]
+Set $\cF_X=\cF\cap\binom Xk$, $\cE=\cF\setminus\cF_X$. From~\eqref{penalty}, or the first inequality in~\eqref{normal},
+\[
+         p=B-\mu+|\cE|,\qquad |\cE|\le\mu+\frac{kQ}{H+1}=O(\ell).
+\]
+The estimate $\mu=O(\ell)$ is stronger than density alone. It will keep all the error terms small compared with the number of extra vertices, even when that number stays bounded.
+
+\subsection{Traces of edges outside the core}
+We adapt the missed-set count of~\cite[Proposition 7.1]{bai}. For each $e$ let $\beta_e=|C_e\setminus X|$ and $R_e=X\setminus C_e$. Since $|R_e|\ge k+\beta_e-\delta_e$ and every $k$-set in $R_e$ other than possibly $e$ is missing, $\nu=\max_e\beta_e=o(H)$. For $g\in\cF_X$ put $\zeta_g=|R_g\setminus g|$. Then
+\begin{equation}\label{miss}
+     \sum_{g\in\cF_X}\beta_g
+       \le \sum_{g\in\cF_X}\zeta_g+Q
+       \le \frac{H-k}{k}\mu+Q=O(H\ell).
+\end{equation}
+Indeed, for $x\in R_g\setminus g$ and $a\in g$, $g-a+x$ is missing. The pair $(g-a+x,a)$ determines $g$, which is the only present $k$-set in $g\cup\{x\}$. This gives the second inequality. The term $Q$ in the first inequality pays for the longer witnesses.
+
+We claim that all but $o(\ell)$ edges of $\cE$ have the form $C\cup\{y\}$, $y\notin X$, where all but $o(H)$ of the core $k$-sets containing $C$ are present, uniformly over these traces. To see this, fix the trace $C=e\cap X$ of size $k-i$, $1\le i\le k$. Write $\cW_C$ for the family of sets $e\setminus X$ at that trace. Witnesses restricted to the outside work within this family, since the common trace is avoided. Thus
+\[
+ |\cW_C|\le\binom{\nu+i}i,\qquad
+ |\{W\in\cW_C:y\in W\}|\le\binom{\nu+i-1}{i-1}.
+\]
+The second bound is the same argument in a link.
+
+Choose $\varepsilon=\sqrt{(\nu+k)/H}=o(1)$. Call $C$ heavy if at least an $\varepsilon$ fraction of the $\binom{H-k+i}i$ core $k$-sets containing $C$ are missing. For each $i$, double counting incidences with missing sets gives $O_k(\mu/(\varepsilon H^i))$ heavy traces. They account in total for
+\[
+           O_k\left(\frac{\mu}{\varepsilon}
+                            \sum_{i=1}^k\left(\frac{\nu+k}{H}\right)^i\right)
+                         =o(\ell)
+\]
+edges. For any other trace with $i\ge2$ and every $g\in\cF_X$ containing $C$, $C_g\setminus X$ meets every member of $\cW_C$. The link bound gives
+$|\cW_C|\le\beta_g\binom{\nu+i-1}{i-1}$.
+Average over the $\Omega_k(H^i)$ choices of $g$ and sum over these traces. Each $g$ has at most $2^k$ traces within it. By~\eqref{miss} the bound is
+\[
+             O_k\left(\frac{(\nu+k)^{i-1}}{H^i}\sum_g\beta_g\right)
+                       =o(\ell).
+\]
+This proves the claim.
+
+\subsection{The last vertex}
+For $y\in V\setminus X$ let $\cA_y$ be the nonheavy $(k-1)$-traces occurring with the outside point $y$ and $d_y=|\cA_y|$. Write $\nabla\cA_y$ for the $k$-sets in $X$ containing at least one of these traces. The preceding claim gives
+\[
+       \sum_y d_y=|\cE|-o(\ell),\qquad
+       |\{y:d_y>0\}|=\ell-o(\ell),
+\]
+since every other outside vertex lies in an exceptional edge. For $d_y>0$ we have the elementary estimate
+\begin{equation}\label{shadowplus}
+      \frac{k|\nabla\cA_y|}{H-k}\ge d_y+(k-1)-O_k(d_y/\sqrt H).
+\end{equation}
+If $d_y\le\sqrt H$, use
+$|\nabla\cA_y|\ge (H-k+1)d_y-\binom{d_y}{2}$, since two distinct traces lie in at most one common $k$-set. This gives $kd_y-O_k(d_y/\sqrt H)$. Otherwise count at most $k$ traces per $k$-set to obtain at least $d_y$ after normalization, absorbing the constant in the error term.
+
+Every $g\in\nabla\cA_y\cap\cF_X$ must have $y\in C_g$. At most $\varepsilon(H-k+1)d_y$ sets of $\nabla\cA_y$ are missing. By~\eqref{miss} and~\eqref{shadowplus},
+\begin{align*}
+  \mu+\frac{kQ}{H-k}
+      &\ge\frac{k}{H-k}\sum_{g\in\cF_X}\beta_g\\
+      &\ge\frac{k}{H-k}\sum_y
+          \left(|\nabla\cA_y|-\varepsilon(H-k+1)d_y\right)\\
+      &\ge|\cE|+(k-1)\ell-o(\ell).
+\end{align*}
+But~\eqref{penalty} gives $\mu\le|\cE|+\ell/c$, and $Q=O(\ell)$. This contradicts $k-1>1/c$. This is where the positive slack permits the treatment of $k=2$ as well.
+
+For fixed $k$ Proposition~\ref{finitecap} leaves only finitely many values of $c$. Taking the largest of the corresponding thresholds proves the weighted upper bound uniformly whenever $t>ks$ and $t$ is sufficiently large.
+
+\section{Equality and the transition}\label{finish}
+\begin{proof}[Proof of Theorem~\ref{mainabove}]
+For the construction in the statement, every $t$-subset of $X$ is a transversal. Private points can be replaced by points of their own indices, so fewer than $t$ points cannot suffice: their core complement would contain a $k$-set. For each $I$ the set
+\[
+                  F_I=(X\setminus I)\cup Z_I
+\]
+is a size-$K$ transversal even with the optional core edges. It is minimal, since each of its private points has its own edge, and each $x\in X\setminus I$ can be singled out using an index $I-y+x$ with $y\in I$. All the points occur in such sets. This proves the lower bound, including at the transition.
+
+For $t>ks$ the upper bound follows from Lemma~\ref{reduce} and Sections 3--5. Suppose equality holds. All support inequalities in the reduction must be equalities, so there was no padding. The selected family $\cA$ is exactly the private-group construction without the optional edges, on a core $X$ of size $H$, since the weighted optimum forces those indices and weights. We still have to recover the original family.
+
+For $f=I\cup\{z\}\in\cA$, any witness $B_f$ avoiding $f$ and hitting $\cG\setminus\{f\}$ must contain $Z_I\setminus\{z\}$. If it misses $a$ points of $X\setminus I$, choose a fixed $u\in I$. Each missed $x$ forces all $c$ points of group $I-u+x$, so
+\[
+         |B_f|\ge H-k-a+c-1+ca=K-1+(c-1)a .
+\]
+Thus $B_f=(X\setminus I)\cup(Z_I\setminus\{z\})$. In particular any extra edge of $\cG$ meets $F_I$ for all $I$.
+
+For any set $e$ of size at most $k+1$ meeting all $F_I$, let $j=|e\cap X|$. For every $I$ containing $e\cap X$ the set $e$ needs a point of $Z_I$. If $j<k$, this is impossible because $H\ge k+2$ and
+\[
+         \binom{H-j}{k-j}\ge\binom{k-j+2}2> k+1-j.
+\]
+For $j=k$ this forces an edge of $\cA$. Thus each extra edge of $\cG$ is a core edge.
+
+Now every $z\in Z_I$ occurs in some minimal transversal $F$ of the original $\cH$ with $|F|\le K$, by equality of the supports. It is still minimal for $\cG$. The unique edge of $\cG$ containing $z$ forces $F\cap I=\varnothing$ and $Z_I\subseteq F$. Counting missed core points as above gives $F=F_I$. Therefore every edge of $\cH$ meets all $F_I$, and the preceding argument proves the asserted characterization for $\cH$ itself.
+
+At $t=ks$ use the unrestricted maximum and its rigidity from~\cite[Section 5]{union}, based on~\cite{isp}; see also~\cite{tuza,baituza} for the numerical connection. This result applies for fixed $k$ and sufficiently large $K$, and for $k=2$, $K\ge4$. Over all transversal numbers the maximum is $W(\lceil kn/(k+1)\rceil)$, with equality requiring transversal number $\lceil kn/(k+1)\rceil-k+1$. Here the maximizing core size is $H+1$, and $W(H+1)=W(H)+1$. A family with transversal number $t$ cannot attain that integer, as it would have transversal number $t+1$. This proves~\eqref{val} at the boundary as well.
+\end{proof}
+
+\paragraph{Dependence of the arguments.}
+The bounded-$c$ proof in Section~\ref{small} includes the estimates it uses and takes no exact critical theorem as an assumption. The explicit range and the reduction to bounded $c$ use the companion defect estimate. Alternatively, for a qualitative threshold only, the following elementary argument suffices. In a link at $x$ choose a largest $U_e$ through $x$. Mark all $z$ involved as new points of missing replacements at any edge through $x$, retaining $x$ throughout. If their number is $f_x$, every $k$-set $J$ containing $x$ in that $U_e$ and avoiding the marks is present. Indeed maximize $|g\cap J|$ over edges $g$ containing $x$ with $J\subseteq U_g$. If $g\ne J$, replace $y\in g\setminus J$ by $z\in J\setminus g$. The new set $g'$ is present. Each remaining point $v\in J\setminus g'$ belongs to $C_{g'}$ because $g-y+v$ is also present. This contradicts maximality. Sampling $k-1$ positions with $x$ fixed gives $r_x\le(k-1)f_x/(H-1)$. Each defect is charged at most $k-1$ times. Hence by~\eqref{dc}
+\[
+               \sum_x r_x\le\frac{(k-1)^2D}{H-1}=O_k(BS),
+\]
+uniformly since $H\ge kc$. In the proof of Proposition~\ref{finitecap} this suffices for $c$ larger than a constant depending only on $k$. In particular the strict-range theorem with an unspecified threshold has a self-contained proof here. The integer boundary argument uses the cited unrestricted result.
+
+\paragraph{Scope.}
+This theorem treats the high-transversal side $t\ge ks$ of the transition. For smaller $t$, a family using only the core indices that meet a specified $t$-set can be larger. The estimates over the whole interval are in~\cite{union}. We do not determine the least threshold for the strict range. Finite checks of the exchange and counting arguments are provided separately. The manuscript has neither a complete Lean formalization nor independent referee reports.
+
+\begin{thebibliography}{99}
+\small\raggedright\setlength{\itemsep}{4pt}
+\bibitem{bai} X. Bai.
+\href{https://doi.org/10.5281/zenodo.25522003}{The order of $\tau$-critical $r$-uniform hypergraphs}.
+Zenodo preprint, 22 December 2026. Especially Theorems 1.1, 1.4, 1.5 and Questions 10.2, 10.4.
+\bibitem{baituza} X. Bai.
+\href{https://github.com/Gtorens/tuza-set-pair-lean/tree/a18b8cc2a4fca632410e3b5d38baa046d12ca637}{Tuza's problem on intersecting set-pair systems in Lean 4}.
+Public project, December 2026. See the README, \texttt{TuzaSetPair/Statements.lean} and the single exchange in
+\href{https://github.com/Gtorens/tuza-set-pair-lean/blob/a18b8cc2a4fca632410e3b5d38baa046d12ca637/TuzaSetPair/General/Walk.lean}{\texttt{General/Walk.lean}}.
+\bibitem{dm} P. Damaschke and L. Molokov.
+\href{https://doi.org/10.1016/j.jda.2009.01.003}{The union of minimal hitting sets: Parameterized combinatorial bounds and counting}.
+\emph{J. Discrete Algorithms} 7 (2009), 391--401.
+\href{https://www.cse.chalmers.se/~ptr/hskernel.pdf}{Author version}, Theorem 12, Proposition 13, Theorem 18 and the question before Corollary 19, pp.~13--18.
+\bibitem{tuza} Zs. Tuza.
+\href{https://doi.org/10.1016/0095-8956(85)90043-7}{Critical hypergraphs and intersecting set-pair systems}.
+\emph{J. Combin. Theory Ser. B} 39 (1985), 134--145.
+\bibitem{isp} Companion manuscript.
+\emph{Ground sets and linear stability for intersecting set pairs}. 2026.
+\bibitem{union} Companion manuscript.
+\emph{Weighted set pairs and the union of small minimal hitting sets}. 2026.
+\end{thebibliography}
+\end{document}

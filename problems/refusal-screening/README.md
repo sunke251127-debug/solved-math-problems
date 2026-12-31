@@ -17,6 +17,14 @@ A fixed refusal set contains at most $r$ people. A preliminary question costs on
 
 ## Extremal set theory
 
+[Exact bounds above the critical budget](proofs/above.pdf) fixes the minimum blocking size $t$ and lets $s=K-t$. For each fixed $k\ge2$, plans of size at most $k+1$, sufficiently large $t$, and **all** integers $1\le s\le t/k$, the maximum number of pivotal variables is
+
+$$
+ t+k-1+(s+1)\binom{t+k-1}{k}.
+$$
+
+The manuscript characterizes equality for $t>ks$. For $k=2$ the formula holds throughout $s\ge27,\ t\ge2s$ without any unspecified cutoff. At $t=2s$ it holds for $s\ge2$. Section 2 adapts Bai's exchange to codegrees bounded by $s+1$. The stability argument in Sections 4–5 allows unequal witnesses. The integer boundary uses unrestricted rigidity. This is a written proof with [source](proofs/above.tex) and [finite tests](checks/capped_check.py).
+
 [Ground sets and linear stability](proofs/setpairs.pdf) proves a linear-in-deficit bound for almost full ordinary intersecting set-pair systems, a quadratic sufficient threshold for the full ground-set formula and a finite classification in the two-element case. For side sizes $k,B$, $k\ge2$, $B\ge128k^2$ suffices. The alternative threshold in the paper gives $B\ge219$ at $k=3$. These are sufficient thresholds. [Source](proofs/setpairs.tex)
 
 The source credits the closing-pair exchange and the earlier eventual exact result, including the entire numerical two-element range, to [X. Bai's public project](https://github.com/Gtorens/tuza-set-pair-lean/tree/a18b8cc2a4fca632410e3b5d38baa046d12ca637). The classical construction is due to [Tuza](https://doi.org/10.1016/0095-8956(85)90043-7). The comparisons in the paper distinguish these results from the improved dependence on $k$ and the response to [Bai's Question 10.4](https://doi.org/10.5281/zenodo.25522003).
@@ -47,4 +55,4 @@ The [declaration list](formal/Audit.lean) describes the Lean checks. In particul
 
 The [verification guide](checks/README.md) describes the four suites and clean replay. No raw student preference data are included. The ranked witness under [examples](examples) is synthetic. The observational section of the timing manuscript concerns a counterfactual replay of [PrefLib 00038](https://preflib.org/dataset/00038), separate from the proofs. The graph files included with the TeX sources are vector figures for the proofs.
 
-For local typesetting use Tectonic in the [proofs directory](proofs), for example `tectonic hitsets.tex`. No private files are needed to build the nine manuscripts.
+For local typesetting use Tectonic in the [proofs directory](proofs), for example `tectonic hitsets.tex`. No private files are needed to build the ten manuscripts.
