@@ -653,7 +653,7 @@ For any positive integers $a,b$ and any integer $K\ge0$, $J_{a,b}(K)\ge B_{a,b}(
 \[
  K\le8,\qquad K\ge 2(a+b)-12,\qquad \min(a,b)\le5,\qquad a=b=6
 \]
-holds. These ranges use finite certificates. There is also a sufficient condition on the degrees for the upper bound, valid at all sizes and proved without enumeration in Proposition~\ref{distinctrows}.
+holds. The full set of ranges uses finite certificates. There is also a sufficient condition on the degrees for the upper bound, valid at all sizes and proved without enumeration in Proposition~\ref{distinctrows}.
 
 If $a=b=t$, the minimum cut is required to be $t$ and $K\ge\max(t,2t-2)$, the sharp \emph{total} in these ranges is $2t+B_{t,t}(K)$.
 \end{theorem}
@@ -675,6 +675,14 @@ Then
 Indeed for each pivotal middle vertex keep just one route witnessing it, and discard every other route. The old witness for each retained vertex still hits every retained route, and the chosen route is restored when that vertex is removed from the witness. The resulting network has private middle groups. Thus each group size is at most $K-c_{ij}$. This operation need not preserve the original minimum cut. It suffices for the upper bound. Conversely a maximizing graph with as few edges as possible has only strictly positive contributions, since deleting a contact cannot raise any remaining $c_{ij}$. Give each edge $K-c_{ij}$ private vertices. This proves~\eqref{middleopt}, including the empty graph.
 
 For the lower bound use zero-based indices and take exactly the cells $2(i+j)<K$. The neighbourhoods are nested, so $n_{ij}=0$. The two degrees at a contact are each at most $\lceil K/2\rceil$. Thus its group size $K+2-d_i-e_j$ is positive. Summing it over the cells gives $B_{a,b}(K)$ since each degree square counts the successive odd numbers in its row or column. In the square case with $K\ge2t-2$, include also the cells $2(i+j)=K$. The antidiagonal is a perfect matching. Each summand is nonnegative, and their sum is unchanged. For a zero contribution use a single nonpivotal middle vertex, keeping the support. Each side is a smallest cut, witnessing all $2t$ end vertices. This gives the last lower bound. These constructions also have ranked realizations as in Section~\ref{build}.
+
+\paragraph{A direct bound for large budgets.}
+Assume $K+4\ge2(a+b)$. Write $m_{ij}$ for the number of selected middle vertices at $ij$, setting it to zero off the support. For every cell,
+\[
+ m_{ij}+(a+b)+d_i+e_j\le K+2+(a+b)\mathbf{1}_{ij\in G}.
+\]
+On a contact this follows by ignoring $n_{ij}$ in the upper bound. Off the support $d_i+e_j\le a+b-2$. Summing cancels $(a+b)|G|$ on both sides and gives $\sum m_{ij}\le ab(K+2-a-b)=B_{a,b}(K)$. The last equality holds because no term in the defining sum is negative before truncation.
+The Lean proof of \href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/formal/CellUnconditional.lean}{\texttt{dense\_fixed\_end\_exact}} covers arbitrary networks in this range and constructs the lower bound at all budgets. For all $a,b,K$, \href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/formal/CellMaximum.lean}{\texttt{fixed\_end\_exact}} proves equality for networks admitting a choice of witnesses satisfying the row condition of Proposition~\ref{distinctrows}. Neither statement requires a prescribed minimum cut size.
 
 \subsection{Two matrix inequalities}
 

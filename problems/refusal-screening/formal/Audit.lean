@@ -18,6 +18,8 @@ import PackSpan
 import RoutePeak
 import RouteSupport
 import ArcParallel
+import CellMaximum
+import CellUnconditional
 
 namespace Screening
 
@@ -403,5 +405,59 @@ theorem rowsFrontNecessary (r t p q : ℕ)
 #print axioms Screening.Layers.MinimalKeep.copy_bound
 #print axioms Screening.Layers.Needed.parallel
 #print axioms Screening.Layers.fault_lower
+#print axioms Screening.Cells.sparse_labels
+#print axioms Screening.Cells.post_bound
+#print axioms Screening.Cells.diag_inj
+#print axioms Screening.Cells.diagonal_payment
+#print axioms Screening.Cells.row_charge
+#print axioms Screening.Cells.paid_total
+#print axioms Screening.Cells.pay_differences
+#print axioms Screening.Cells.intersections
+#print axioms Screening.Cells.common_and_difference
+#print axioms Screening.Cells.diagram_le_charge
+#print axioms Screening.Cells.condition_of_degrees
+#print axioms Screening.Cells.grid_row
+#print axioms Screening.Cells.grid_one
+#print axioms Screening.Cells.diagram_insert
+#print axioms Screening.Cells.grid_payment
+#print axioms Screening.Cells.Avoids.reduce
+#print axioms Screening.Cells.contact_budget
+#print axioms Screening.Cells.group_iff
+#print axioms Screening.Cells.support_iff
+#print axioms Screening.Cells.total_groups
+#print axioms Screening.Cells.choose_routes
+#print axioms Screening.Cells.group_forced
+#print axioms Screening.Cells.selection_budget
+#print axioms Screening.Cells.chosen_bound
+#print axioms Screening.Cells.mem_centers
+#print axioms Screening.Cells.select_centers
+#print axioms Screening.Cells.middle_upper
+#print axioms Screening.Cells.middle_degree
+#print axioms Screening.Cells.width_iff
+#print axioms Screening.Cells.mass_pos
+#print axioms Screening.Cells.sum_fee
+#print axioms Screening.Cells.mass_cell
+#print axioms Screening.Cells.mass_total
+#print axioms Screening.Cells.crowd_size
+#print axioms Screening.Cells.prefix_card
+#print axioms Screening.Cells.stairs_route
+#print axioms Screening.Cells.stairs_active
+#print axioms Screening.Cells.stairs_cut
+#print axioms Screening.Cells.stairs_vote
+#print axioms Screening.Cells.stair_center
+#print axioms Screening.Cells.stair_count
+#print axioms Screening.Cells.stair_left
+#print axioms Screening.Cells.stair_right
+#print axioms Screening.Cells.stair_sizes
+#print axioms Screening.Cells.stair_selection
+#print axioms Screening.Cells.stair_nesting
+#print axioms Screening.Cells.stair_condition
+#print axioms Screening.Cells.fixed_end_exact
+#print axioms Screening.Cells.sum_on_support
+#print axioms Screening.Cells.balance_grid
+#print axioms Screening.Cells.dense_budget
+#print axioms Screening.Cells.dense_middle
+#print axioms Screening.Cells.fixed_end_lower
+#print axioms Screening.Cells.dense_fixed_end_exact
 
 end Screening
