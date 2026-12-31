@@ -12,7 +12,7 @@ With at most $r$ fixed refusals and a feasible positive integer target $T$, the 
 
 The manuscripts are available for review. The [weighted inequality for nested subspaces](problems/refusal-screening/proofs/hitsets.pdf) covers any finite chain and any field, assuming the two dimension orders in Section 6. It and the stronger ground-set threshold have written proofs outside the formal checks.
 
-[Exact blocking-set union](problems/refusal-screening/proofs/above.pdf). For fixed $k\ge2$ with plans of size at most $k+1$, minimum blocking size $t$ sufficiently large and $1\le s\le t/k$, the maximum at budget $t+s$ is $t+k-1+(s+1)\binom{t+k-1}{k}$. This written proof includes every rank-three case with $s\ge27$ and $t\ge2s$.
+[Exact blocking-set union](problems/refusal-screening/proofs/above.pdf). For fixed $k\ge2$ with plans of size at most $k+1$, minimum blocking size $t$ sufficiently large and $1\le s\le t/k$, the maximum at budget $t+s$ is $t+k-1+(s+1)\binom{t+k-1}{k}$. For triples this holds for every $s\ge1,\ t\ge2s$ except $(t,s)=(2,1)$, where the answer is ten. For [three-layer directed paths](problems/refusal-screening/proofs/layers.pdf) the sharp bound at $s=1$ is $\max\{5t,4t+\lfloor t^2/4\rfloor\}$.
 
 For plans of size at most three, let $t$ be the minimum blocking size and $K\ge t$ the refusal budget. Section 3.1 bounds the gap above the explicit construction by the critical-case gap plus $2t(K-t)$. Section 7 gives a separate polynomial proof of the set inequality used here.
 

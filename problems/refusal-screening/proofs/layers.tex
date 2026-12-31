@@ -1,0 +1,242 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx,xcolor,enumitem,microtype,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{17354B}
+\definecolor{sea}{HTML}{096A62}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea,
+pdftitle={Pivotal vertices in three-layer networks},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{ink}\small Pivotal vertices in three-layer networks}
+\fancyhead[R]{\color{ink}\small Research manuscript}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\N}{\mathbb N}
+\newcommand{\bn}[1]{\binom{#1}{2}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\floor}[1]{\lfloor#1\rfloor}
+\newcommand{\ceil}[1]{\lceil#1\rceil}
+\newcommand{\sep}{\smallskip\noindent}
+\setlist{leftmargin=1.5em,itemsep=2pt,topsep=4pt}
+\setlength{\emergencystretch}{1.45em}
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\TT}{\mathsf T}
+\newcommand{\DD}{D_{k,t}}
+\newcommand{\bb}{\mathop{\bigwedge}\nolimits}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\vc}{\operatorname{v}}
+\newcommand{\pv}{\operatorname{pv}}
+\newcommand{\dlt}{\operatorname{ex}}
+\newcommand{\rr}{\mathsf R}
+\newcommand{\llf}{\mathsf L}
+\newcommand{\midp}{\mathsf B}
+\newcommand{\vt}{\mathcal V}
+\begin{document}
+\begin{center}
+{\color{ink}\LARGE\bfseries Pivotal vertices in three-layer networks\par}
+\vspace{6pt}
+{\large Minimal cuts one above the minimum and beyond\par}
+\vspace{8pt}
+{\small Research manuscript \quad $\cdot$ \quad 31 December 2026\par}
+\end{center}
+\begin{abstract}
+Consider a directed network with three disjoint internal layers and all arcs pointing to the next layer. Suppose its minimum internal vertex cut has size $t$. The union of the inclusion-minimal cuts of size at most $t+1$ has at most
+$\max\{5t,4t+\lfloor t^2/4\rfloor\}$ vertices. Both terms are attained by explicit networks that arise from ranked assignments with two choices per student. At budget $t+s$ with $1\le s=o(t)$ the sharp leading term is $st^2/4$, uniformly. The proof at excess one uses irredundant conditions on the positions of cuts along disjoint paths. For larger excess we sample the paths and count arcs with no alternative route. A flow test decides precisely which vertices are pivotal and at which budget they first matter.
+\end{abstract}
+
+\section{Which refusals can change feasibility?}
+Use disjoint layers $L,B,R$, with arbitrary arcs $L\to B$ and $B\to R$. A source points to every vertex in $L$ and every vertex of $R$ points to the sink. Only internal vertices can fail. A route is a triple $(a,b,c)\in L\times B\times R$ with both arcs present. In particular,
+\[
+       (a,b,c),(a',b,c')\ \text{routes}
+           \quad\Longrightarrow\quad (a,b,c'),(a',b,c)\ \text{routes}.
+\]
+This closure at a middle vertex and the disjointness of the layers matter.
+
+Let $t\ge1$ be the minimum size of a cut, a set meeting every route. A cut is minimal if none of its proper subsets is a cut. Let $U_K$ be the union of the minimal cuts of size at most $K$. Membership of $x$ means that for some failure set $N$ of size at most $K$, $N$ blocks all routes and $N\setminus\{x\}$ does not. We may trim such a cut to a minimal one retaining $x$. We call these vertices pivotal. Every failure set of size at most $K$ blocks all routes if and only if its intersection with $U_K$ does. This identifies exactly which responses the feasibility test can depend on. It is a different quantity from the number of paid queries made by an adaptive policy.
+
+Write $P(t,s)$ for the maximum of $|U_{t+s}|$ over these networks of minimum cut size $t$. We call $s$ the excess allowed. The sharp finite result is as follows.
+\begin{theorem}\label{one}
+For every positive integer $t$,
+\[
+           P(t,0)=3t,\qquad
+           P(t,1)=\max\{5t,\ 4t+\lfloor t^2/4\rfloor\}.
+\]
+\end{theorem}
+The second term overtakes the first at $t=5$. In particular, a single extra refusal can change the order from linear to quadratic. For $t=12$ the two maxima are $36$ and $84$.
+
+\begin{theorem}\label{many}
+For all integers $t,s\ge1$,
+\begin{align}
+ P(t,s)&\ge\max\left\{t\left(1+\left\lfloor\frac{(s+3)^2}{4}\right\rfloor\right),
+             (s+3)t+s\left\lfloor\frac{t^2}{4}\right\rfloor\right\},\label{ll}\\
+ P(t,s)&\le 3t+t\left\lfloor\frac{(s+2)^2}{4}\right\rfloor
+          +2st+\frac{st^2}{4}+\frac{s(s-1)t}{4}+2s^2t. \label{uu}
+\end{align}
+Consequently $P(t,s)\sim st^2/4$ uniformly for $1\le s=o(t)$ as $t\to\infty$.
+\end{theorem}
+The estimates count vertices in the union of small minimal cuts. They include dominated separators as well. Damaschke and Molokov~\cite{dm} considered the corresponding union for arbitrary hypergraphs, including a question at rank three about the dependence on excess. In a general rank-three family the routes need not have the closure above. Marx, O'Sullivan and Razgon~\cite[Lemma 2.11]{marx} studied the union of small minimal separators at prescribed excess in an undirected treewidth reduction. Their structural guarantee differs from a sharp cardinality formula for a directed network. The reachability argument here is related to transitive reduction~\cite{agu}. The specific counts below are proved from scratch, using the standard path packing theorem and, for the sharper finite remainder in~\eqref{uu}, the rank-two bound from~\cite{dm}.
+
+\section{Packing and three possible positions}
+By the vertex form of Menger's theorem~\cite[Theorem 3]{flow}, fix $t$ vertex-disjoint internal routes
+\[
+              P_i=(a_i,b_i,c_i)\qquad (1\le i\le t)
+\]
+and put $X=\bigcup_i P_i$, identifying a route with its set of internal vertices when convenient. Any minimum cut $T$ contains one point of each $P_i$ and no other points. Thus $U_t\subseteq X$. Disjoint routes alone attain $3t$.
+
+Each pivotal $y\notin X$ has a witnessing cut $N_y$ of size at most $t+s$ and a route $E_y$ with $N_y\cap E_y=\{y\}$. This follows by deleting $y$ from a witnessing minimal cut. Also
+\[
+                  |N_y\setminus X|\le s,
+\]
+and $E_y$ contains at least one point of $X$ because it meets $T$. A route with exactly one point of $X$ will be called a route of the first kind. If possible choose $E_y$ of the first kind. This priority is important.
+
+\begin{lemma}\label{kind1}
+For a given $u\in T$ there are at most $\lfloor(s+2)^2/4\rfloor$ vertices assigned to first-kind witnesses whose sole point in $X$ is $u$. At $s=1$ the bound is two. In that case every cut $N_y$ for a vertex without a first-kind witness contains $u$ if any first-kind route through $u$ exists.
+\end{lemma}
+\begin{proof}
+On the points outside $X$ take the graph whose edges are the pairs left by these routes after deleting $u$, using \emph{all} first-kind routes at $u$. A witness avoiding $u$ hits the graph by its part outside $X$. This part has size at most $s$ and contains $y$ indispensably. Thus all the assigned points lie in the union of minimal vertex covers of size at most $s$. For a graph with minimum cover size $q\le s$, the upper bound is $q(s-q+2)$ by~\cite[Theorem 12]{dm}, at most the stated floor. When $s=1$ the assertion is immediate since the point must lie in every edge of the graph.
+
+At $s=1$ every $N_y$ has exactly one point of each $P_i$ and just $y$ outside $X$. If it avoids $u$, any first-kind route through $u$ meets $N_y$ only at $y$. Thus $y$ would have been assigned to the first kind.
+\end{proof}
+
+Every remaining witness route has exactly two vertices of $X$. If $y$ is in the middle layer it is of the form $(a_i,y,c_j)$. If $y$ is on the left it has the form $(y,b_i,c_j)$. In the latter case $N_y$ must contain $a_i$ since $(a_i,b_i,c_j)$ is also a route. When $s=1$ the position on $P_i$ is unique, so $c_i$ is absent and the route $(y,b_i,c_i)$ witnesses $y$ as well. The right-hand case is symmetric.
+
+\section{One extra refusal}
+Suppose $s=1$. Represent a choice of one point on each packed route by variables $z_i$ with three values $\llf,\midp,\rr$ selecting $a_i,b_i,c_i$, respectively. These letters refer only to positions. Each outside vertex remaining after Lemma~\ref{kind1} gives one condition on the positions, using the witness route just described.
+\[
+\begin{array}{ll}
+  (y,b_i,c_i) & z_i\ne\llf ,\\
+  (a_i,b_i,y) & z_i\ne\rr ,\\
+  (a_i,y,c_i) & z_i\ne\midp ,\\
+  (a_i,y,c_j),\ \ i\ne j & z_i=\llf\ \text{or}\ z_j=\rr .
+\end{array}
+\]
+The minimum cut $T$ satisfies all the conditions. For each one, $N_y\cap X$ violates precisely that condition: it avoids its two displayed packed vertices and has no outside point other than $y$. Every other condition comes from a route with a different sole outside point. Thus these conditions are irredundant. This is a one-way use of the encoding. We do not assert that every satisfying assignment is a cut of the original network.
+
+Fix each variable at which first-kind routes occur to the value selected by $T$. Lemma~\ref{kind1} charges at most two outside vertices per such variable. All the witnesses for the other conditions respect the fixing. Substitute the constants, allowing also unary equalities. No false constant is possible by joint satisfiability, and no true constant by irredundancy.
+
+\begin{lemma}[Counting irredundant conditions]\label{irred}
+On $r_0$ three-valued variables suppose a jointly satisfiable system consists of unary conditions and directed conditions
+\[
+                z_i=\llf\ \text{or}\ z_j=\rr,\qquad i\ne j .
+\]
+Assume each condition has an assignment violating it alone. Then the number of conditions is at most
+\[
+            2r_0+\max_{0\le q\le r_0}\{\lfloor q^2/4\rfloor-q\}.
+\]
+\end{lemma}
+\begin{proof}
+If the unary conditions at a variable leave just one possible value, there are at most two such conditions. Indeed each must have a different excluded value witnessing it, and a common permitted value remains. Fix the variable, delete its unary conditions and substitute in all others. Each remaining witness is still available, since it satisfied the deleted conditions. Repeat. If $r$ variables remain, the cost so far is at most $2(r_0-r)$. Each remaining variable has at most one unary condition, since at least two values are permitted and a tautology cannot be indispensable.
+
+Draw $i\to j$ for a directed condition. No arc has an alternative directed path with the same endpoints. Otherwise failure of the first variable to take value $\llf$ propagates the value $\rr$ along this other path, making the arc redundant. In a strongly connected component with at least two vertices, satisfying the directed conditions forces either all $\llf$ or all $\rr$. In fact a value other than $\llf$ forces every vertex, including itself by return along a cycle, to be $\rr$. At most one unary condition in that component can be indispensable: there are only two choices and a common permitted one remains. Hence with $q$ components the number of remaining unary conditions is at most $q$.
+
+A strongly connected component on $a$ vertices has at most $2(a-1)$ arcs in this digraph. The union of an inward and an outward spanning tree at one root already connects the component strongly, so any further arc would have an alternative path. Between components there is at most one arc in a given direction for the same reason. The condensed digraph is acyclic and still has no arc with an alternative path. Its underlying simple graph contains no triangle, since a triangle in any topological order would have a shortcut. Hence it has at most $\lfloor q^2/4\rfloor$ edges by Mantel's bound. For completeness, the endpoint degrees of each edge sum to at most $q$, so if there are $e$ edges then $4e^2\le q\sum_v d_v^2\le q^2e$.
+
+The total is at most $2(r_0-r)+q+2(r-q)+\lfloor q^2/4\rfloor$ as claimed.
+\end{proof}
+
+If $f$ indices were fixed in advance, Lemma~\ref{irred} applies with $r_0=t-f$. Adding back at most $2f$ charges and the $3t$ protected points gives
+\[
+       |U_{t+1}|\le5t+\max_{0\le q\le t}
+             \{\lfloor q^2/4\rfloor-q\}
+                 =\max\{5t,4t+\lfloor t^2/4\rfloor\}.
+\]
+The endpoint comparison follows by convexity before taking the floor. Section~\ref{build} attains this bound.
+
+\section{Positive excess and sampling}
+Let $s\ge1$. Count the first-kind assignments by Lemma~\ref{kind1}. Next count together at each $i$ the outside left or right vertices assigned through $b_i$, and the assigned middle vertices on diagonal routes $(a_i,y,c_i)$. Each type contributes at most $s$. Indeed a witness for a left vertex forces into $N_y$ every outside predecessor of $b_i$, since the middle vertex and the particular last vertex of the witness route are avoided. The right case is symmetric. A diagonal witness avoiding $a_i,c_i$ forces all diagonal middle vertices. At most two types occur: if $T$ selects $a_i$ no outside predecessor of $b_i$ is possible, if $T$ selects $c_i$ no outside successor is possible, and if $T$ selects $b_i$ no outside diagonal middle vertex is possible. This accounts for at most $2st$ further points.
+
+Assign each remaining vertex to a single witness $(a_i,y,c_j)$, $i\ne j$. Put an arc $i\to j$ on the index set if any such vertices are assigned to it, of weight $m_{ij}$ equal to their number. Each witness at this arc must contain all $m_{ij}$ points, so $1\le m_{ij}\le s$.
+
+\begin{lemma}\label{fault}
+For each arc $i\to j$ a set of at most $s-m_{ij}$ indices other than $i,j$ meets every alternative directed path from $i$ to $j$.
+\end{lemma}
+\begin{proof}
+Fix one corresponding $N_y$. Delete every internal index $u\notin\{i,j\}$ with $|P_u\cap N_y|\ge2$. For each other arc $v\to w$ with both $a_v,c_w$ absent from $N_y$, delete one endpoint different from $i,j$ if one exists. We need not consider $j\to i$ since no simple path from $i$ to $j$ uses it. Each deletion of the first type consumes at least one of the $s$ extra positions on the packed routes. Each arc of the second type forces one of its assigned outside points into the cut. These charges are disjoint from one another and from the $m_{ij}$ assigned points on our original arc. Thus the size bound holds.
+
+An alternative simple path avoiding all deletions would start with $a_i$ absent. Its first arc forces selection of the right vertex at the next index. Each internal index has only one selected point, so its left vertex is absent. The same implication propagates to $c_j$, which was absent, a contradiction.
+\end{proof}
+
+Retain indices independently with probability $p=1/s$. For a given arc the probability that both endpoints survive while all its blocking indices in Lemma~\ref{fault} are discarded is at least
+\[
+       p^2(1-p)^{s-m_{ij}}\ge p^2 m_{ij}/s .
+\]
+Here an empty set imposes no conditions, also when $s=1$. The last inequality is Bernoulli's inequality. The surviving arcs of this kind have no alternative route even in the entire induced digraph. If $Z$ indices were retained, their number is at most $Z^2/4+2Z$ by the component argument of Lemma~\ref{irred}. Since $\EE Z^2=p^2t^2+p(1-p)t$, summation gives
+\[
+                     \sum_{ij}m_{ij}\le
+                    \frac{st^2}{4}+\frac{s(s-1)t}{4}+2s^2t.
+\]
+Together with the earlier counts this proves~\eqref{uu}. In particular, apart from $st^2/4$ the upper bound is $O(ts^2)$ uniformly over $s\ge1$.
+
+\section{Constructions and ranked assignments}\label{build}
+\paragraph{Disjoint trees.}
+Use $t$ disjoint components, each with a single first vertex leading to $b$ middle vertices, each with $d=s+2-b$ personal last vertices. Take $1\le b\le s+1$. Each component needs one failure to block it. To witness a specified leaf, select all its $d$ siblings including itself, the other $b-1$ middle vertices, and the first vertices in the other $t-1$ components. This has size $t+s$ and is minimal. A specified middle vertex occurs by taking the $b$ middle vertices and the other $t-1$ roots. All first vertices occur together. Thus the total is $t(1+b(s+3-b))$, optimized by $b=\lfloor(s+3)/2\rfloor$.
+
+\paragraph{Crossing routes.}
+Take $t$ distinct first vertices $a_i$ and $t$ distinct last vertices $c_i$. Partition the indices as evenly as possible into $I,J$. For each $i$ introduce $s+1$ private middle vertices from $a_i$ to $c_i$. For $i\in I,j\in J$ add $s$ private middle vertices from $a_i$ to $c_j$. There are no other arcs between the layers. Each middle vertex has one predecessor and one successor. The diagonal routes pack $t$ paths, and all first vertices form a cut.
+
+All first and last vertices are pivotal by the two complete end-layer cuts. To witness any diagonal middle vertex at $i$, take its whole group and select $a_h$ for $h\in I\setminus\{i\}$ and $c_h$ for $h\in J\setminus\{i\}$. To witness a crossing middle vertex at $i,j$, take its group together with $c_i,a_j$, all $a_h$ for $h\in I\setminus\{i\}$ and all $c_h$ for $h\in J\setminus\{j\}$. In both cases a cut of size $t+s$ results. Each selected middle point is essential on its own route, each selected end vertex on its diagonal. There are $(s+3)t+s\lfloor t^2/4\rfloor$ vertices, proving~\eqref{ll} and completing both theorems.
+
+\paragraph{Realization by an extra supervisory place.}
+Each student initially occupies a distinct project and lists exactly one other project above it, so each move has weight one. Each project can hold one student. Supervisors have upper quotas. All first-layer students prefer the same idle project at a supervisor whose quota rises by one. Their old projects have separate supervisors. Each middle student prefers the old project of its unique predecessor. For the crossing construction, group all middle students leading to $c_j$ under a supervisor with quota equal to their number and one initially idle project preferred by $c_j$. In the tree construction use one supervisor for each middle student, with one idle project preferred by all its personal leaves. Last-layer students start at separate supervisors whose released places have no demand. Give the first supervisor initial quota zero, or fill its initial places with students having no better acceptable project.
+
+Before the quota change all gains are blocked: first-layer students have no place, their projects cannot be released, and middle supervisors are full. After the change, an improvement of three requires exactly a route through the three layers. Conversely each surviving route gives three such moves. This realizes the bounds within assignments with strict preferences. It does not assume that every layered network with arbitrary middle neighbourhoods admits such a realization.
+
+\section{An exact audit on a given network}\label{algorithm}
+For a route $P$ and $x\in P$, let $\kappa(P,x)$ be the minimum number of internal vertices needed to block all routes after removing $x$, forbidding deletion of the two other vertices in $P$. Use infinity if this is impossible. Define the threshold of $x$ to be the smallest size of a minimal cut containing it, with value infinity for an isolated vertex. Then
+\[
+               \pv(x)=1+\min_{P\ni x}\kappa(P,x),
+                  \qquad U_K=\{x:\pv(x)\le K\}.
+\]
+Indeed a cut witnessing $x$ has a route meeting the cut only at $x$. Conversely any feasible solution after removing $x$ gives a cut on restoring $x$ as a deleted vertex. The protected route keeps $x$ indispensable when the cut is trimmed.
+
+Compute $\kappa$ by splitting each remaining internal vertex into an entrance and an exit. Give its connecting arc capacity one, or capacity $|V|+1$ for protected vertices, where $V$ denotes the internal vertices before splitting. Give original arcs the same large capacity. A finite answer below that capacity is exactly the minimum internal cut size by max-flow min-cut. Thus $3|\cP|$ ordinary flow computations suffice for all thresholds, where $\cP$ is the route family. No enumeration of the $2^{|V|}$ possible responses is required. An integral flow gives a lower certificate and the source side of a minimum cut gives an upper certificate.
+
+\paragraph{A reproducible example.}
+In the balanced crossing construction take $t=12$, $s=1$. The $84$ students are all pivotal by budget 13. Now enlarge one crossing group from one student to eight. There are $91$ students and every route uses three. The minimum cut size remains 12. A pivotal member of the enlarged group requires all eight of its members and at least twelve other people on the vertex-disjoint diagonals. The crossing witness attains twenty. Every other previous witness still works because it blocks that particular crossing by an endpoint. Hence the exact threshold distribution is
+\[
+\begin{array}{c|rrr}
+      \text{threshold} &12&13&20\\ \hline
+      \text{students} &24&59&8
+\end{array}
+\]
+where no middle vertex can first matter at 12: either its route is a crossing outside the packing or its diagonal has two parallel middle students. At budget 13 exactly 83 responses can matter to the Boolean test. The instance is synthetic. This is a certificate for relevance on this instance, with no claim that all 83 responses must actually be solicited.
+
+\paragraph{Limits.}
+The result assumes three disjoint student layers, all routes between consecutive layers and a common target of three unit improvements. A student occupying multiple possible positions, a gain of two in one move or an externally supplied partial list of routes can invalidate the reduction. The exact value for general $s\ge2$ is left open. The source and reproducible checks accompany the mathematical proof. They do not constitute an independent referee report.
+
+\begin{thebibliography}{9}
+\small\raggedright\setlength{\itemsep}{4pt}
+\bibitem{agu} A.~V. Aho, M.~R. Garey and J.~D. Ullman.
+\href{https://doi.org/10.1137/0201008}{The transitive reduction of a directed graph}.
+\emph{SIAM J. Comput.} 1 (1972), 131--137.
+\bibitem{dm} P. Damaschke and L. Molokov.
+\href{https://doi.org/10.1016/j.jda.2009.01.003}{The union of minimal hitting sets: Parameterized combinatorial bounds and counting}.
+\emph{J. Discrete Algorithms} 7 (2009), 391--401.
+\href{https://www.cse.chalmers.se/~ptr/hskernel.pdf}{Author version}, especially Theorem 12 and the question before Corollary 19.
+\bibitem{marx} D. Marx, B. O'Sullivan and I. Razgon.
+\href{https://arxiv.org/pdf/1110.4765}{Finding small separators in linear time via treewidth reduction}, Lemma 2.11. arXiv:1110.4765.
+\bibitem{flow} Cornell University, CS 6820.
+\href{https://www.cs.cornell.edu/courses/cs6820/2013fa/handouts/flow_applics.pdf}{Applications of flow networks}, Section 3, Theorem 3.
+\end{thebibliography}
+\end{document}

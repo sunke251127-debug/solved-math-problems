@@ -27,3 +27,9 @@ The threshold test additionally checks the two witness budgets for each compress
 The family of four triples with masks 7, 25, 224 and 800 has transversal number two. Its minimal transversals of size at most three use ten points. A single split core of the stated form gives at most nine.
 
 In [the transport test](exchange_check.py), the two edges with masks 7 and 25 have witnesses 8 and 2. Both can explain the same bad closing pair with prefix mask 30 and closing point mask 1. They are not one-swap neighbors. Counting inverse choices by counting their present one-swap neighbors would be invalid. The proof uses a different count for sparse incidences.
+
+## Extra checks in the pairs suite
+
+[Positive slack](../proofs/above.pdf) uses two arithmetic checks for Section 7. [Exact fractions](capped_profit.py) and [outward integer rounding](capped_integer.py) generate the 23 exceptional degree rows separately. The tests finish the finite inequalities after the mathematical reductions in that section. [Prescribed covers](cover_graph.py) enumerates graph and cover instances for Section 8 and checks the scalar estimates.
+
+[Layered networks](layers_check.py) compares [the flow calculator](layers.py) against the full family of inclusion-minimal cuts for 6,400 small networks. It checks irredundant clauses, alternative paths, the constructions, and the example CSV interface. [Input format and worked example](../examples/三层调剂.md).

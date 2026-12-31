@@ -59,7 +59,7 @@ For fixed $k\ge2$, all sufficiently large $t$ and the entire interval $1\le s\le
 \[
                   t+k-1+(s+1)\binom{t+k-1}k .
 \]
-For $t>ks$ we characterize all equality cases. In particular, there is no unspecified threshold in the rank-three subrange $s\ge27$, $t\ge2s$. The proof finds a spanning subfamily in which every $k$-set has codegree at most $s+1$. It then bounds the number of vertices plus a sum of capped edge weights. We use a nonuniform stability argument to control even one extra vertex. We distinguish the question with positive slack from the critical case and the extremum in which $t$ is not prescribed.
+For $t>ks$ we characterize all equality cases. For triples we remove the size cutoff altogether. The formula holds for $t\ge2s$, $s\ge1$, with the single exception $(t,s)=(2,1)$, where the maximum is ten. At the other end we obtain exact answers for triples when $t\le2$ or $s\ge 9t/4+1$. For any fixed rank at least three, positive slack admits a uniform relative error of order $1/(t+s)$ for the construction bound. The first proof finds a spanning subfamily in which every $k$-set has codegree at most $s+1$. It then bounds the number of vertices plus a sum of capped edge weights. We use a nonuniform stability argument to control even one extra vertex. We distinguish the question with positive slack from the critical case and the extremum in which $t$ is not prescribed.
 \end{abstract}
 
 \section{The problem and the result}
@@ -90,8 +90,10 @@ The threshold is independent of $s$. A finite sufficient condition in the strict
 \begin{equation}\label{test}
     H+cB>\frac{k(2k+1)}{1-1/(k+1)!}\,\frac{n}{n-k}\binom nk .
 \end{equation}
-For $k=2$ this works throughout $s\ge27$, $t>2s$. For $t=2s$ a separate argument gives the value for every $s\ge2$. The exception $s=1,t=2$ matters. Two disjoint copies of the triples
+For $k=2$ this works throughout $s\ge27$, $t>2s$. Section~\ref{allthree} removes the remaining cutoff for triples by a separate probability argument and a finite rational certificate. The exception $s=1,t=2$ matters. Two disjoint copies of the triples
 $\{a,b,c'\},\{a,d,e\}$ have transversal number two in total. The union at $K=3$ has size ten, whereas~\eqref{val} would give nine.
+
+Section~\ref{low} treats a small prescribed transversal by retaining it through the reduction and estimating contributions from absent pairs.
 
 For example, take $k=2$, $t=60$, $s=28$. The maximum is exactly $61+29\binom{61}{2}=53{,}131$. The relevant budget is 88. This is a theoretical extremum over hypergraphs.
 
@@ -377,7 +379,329 @@ The bounded-$c$ proof in Section~\ref{small} includes the estimates it uses and 
 uniformly since $H\ge kc$. In the proof of Proposition~\ref{finitecap} this suffices for $c$ larger than a constant depending only on $k$. In particular the strict-range theorem with an unspecified threshold has a self-contained proof here. The integer boundary argument uses the cited unrestricted result.
 
 \paragraph{Scope.}
-This theorem treats the high-transversal side $t\ge ks$ of the transition. For smaller $t$, a family using only the core indices that meet a specified $t$-set can be larger. The estimates over the whole interval are in~\cite{union}. We do not determine the least threshold for the strict range. Finite checks of the exchange and counting arguments are provided separately. The manuscript has neither a complete Lean formalization nor independent referee reports.
+This theorem treats the high-transversal side $t\ge ks$ of the transition. For smaller $t$, a family using only the core indices that meet a specified $t$-set can be larger. The estimates over the whole interval are in~\cite{union}. In ranks at least four the least threshold for the strict range is not known here. Finite checks of the exchange and counting arguments are provided separately. The manuscript has neither a complete Lean formalization nor independent referee reports.
+
+
+\section{Removing the size cutoff for triples}\label{allthree}
+We now settle the entire high-transversal range for triples. We will need a finite arithmetic certificate. Its variables are local degrees, weights and sizes of witnesses. The certificate enumerates no hypergraphs.
+
+\begin{theorem}\label{triple}
+For all integers $s\ge1$ and $t\ge2s$,
+\[
+      M_3(t+s,t)=
+      \begin{cases}
+          10,&(t,s)=(2,1),\\[2pt]
+          t+1+(s+1)\binom{t+1}{2},&\text{otherwise}.
+      \end{cases}
+\]
+For $t>2s$ the equality families are exactly those in Theorem~\ref{mainabove}.
+\end{theorem}
+\begin{proof}
+The transition $t=2s$, $s\ge2$, was handled in Section~\ref{finish}. At $(2,1)$ the example of Section 1 and the unrestricted maximum at $K=3$ give ten. For $t>2s$, Lemma~\ref{reduce} reduces the upper bound to Proposition~\ref{graphweights} below, and Section~\ref{finish} gives the construction and the recovery of the original family. Here $H=t+1\ge4$, as required there.
+\end{proof}
+
+\begin{prop}[Graph with capped weights]\label{graphweights}
+Let $c\ge2$, $t\ge2c-1$, $n=t+c+1$. Give each edge $e$ of a finite simple graph without isolated vertices a weight $m_e\in[1,c]\cap\mathbb Z$. Assume it has a disjoint witness of size at most $n-2-m_e$ meeting every other edge. Then
+\[
+       F=|V|+\sum_e m_e\le A=A(t,c)=t+1+c\binom{t+1}{2}.
+\]
+Equality requires the complete graph on $t+1$ vertices with all weights $c$.
+\end{prop}
+
+\subsection{Induction and the local data}
+We prove the proposition by induction on $t$ for each $c$. For $2c-1\le t\le2c+1$ we have $t+1=\lceil2n/3\rceil$. The unrestricted weighted graph theorem~\cite[Section 5]{isp} gives the result since $n\ge6$. More explicitly, use a smallest witness within the graph for each edge. Enlarge it to $n-2$ by private points, of which there are at least $m_e$. The total order is bounded by the unrestricted ground-set theorem. Its equality statement gives precisely the graph and weights above. See also the prior numerical and rigidity results in~\cite{baituza}.
+
+Let $t\ge2c+2$ and suppose $F\ge A$. Pad each witness with fresh points to size $n-2-m_e$ and call the union of the witness and its edge $U_e$. These padding points have degree zero and are not counted in $F$. For $e=uv$ write
+\[
+    m=m_e,\quad h=n-m,\quad M=t+c,\quad d=\deg u\le D=\deg v .
+\]
+All neighbours of either endpoint lie in $U_e$, so $1\le d\le D\le h-1$. There are $r$ common neighbours. The points of $U_e\setminus e$ adjacent to $u$ only, $v$ only, or neither, number respectively
+\begin{equation}\label{xyz}
+          X=d-1-r,\qquad Y=D-1-r,\qquad Z=h-d-D+r.
+\end{equation}
+Of the first two kinds, let $i,j$ be the numbers of leaves, respectively.
+
+Delete $u,v$ and all newly isolated vertices, whose number $q$ satisfies $q\le r+i+j$. Each surviving edge loses at least one witness point, since its witness hit $uv$. Thus the induction hypothesis applies with $t-1$ and the same weights. Write $T_e$ for the weight on all edges incident to $u$ or $v$, counting $e$ just once. As $A(t,c)-A(t-1,c)=ct+1$,
+\[
+       ct+1\le2+q+T_e
+       \le2+r+i+j+c(d+D-1)\le 1+(c+1)(d+D-1).
+\]
+In particular
+\begin{equation}\label{dtable}
+    D\ge\left\lceil\frac{ct}{c+1}\right\rceil+1-d.
+    \qquad\text{If }d=1,\quad L:=1+j\ge c(t-D),
+\end{equation}
+where $L$ counts the leaves at $v$ including $u$.
+
+\subsection{How to divide the first-completion events}
+This is a refinement of the permutation estimate in~\cite[Section 5]{isp}. Put $P(a)=1/[a(a-1)(a-2)]$. We assign probability mass $p_e$ to each edge in a single uniform ordering of the vertices and padding points. The events and fractions below give $\sum_e p_e\le1$.
+
+\begin{enumerate}
+\item If $e$ precedes its witness, assign the outcome to $e$. This contributes $1/\binom h2$. In such an outcome $e$ is the unique edge completing first.
+\item If $x\in U_e\setminus e$ is adjacent just to $v$, put $a_x=|N(x)\setminus U_e|$. Require that the first three points of $U_e\cup N(x)$ be $u,x$ in either order followed by $v$. The two edges completing first are exactly $uv,xv$. Indeed the points outside $U_e$ are independent, no such point is adjacent to $u,v$, and the outside neighbours of $x$ are delayed. Assign the fraction $\deg x/(d+\deg x)$ to $e$ in this event, contributing
+\[
+              \frac{2\deg x}{d+\deg x}P(h+a_x).
+\]
+The symmetric rule for $x$ adjacent just to $u$ uses $D$ in place of $d$. Only the two tied edges can claim mass, and their fractions are complementary even if only one event occurs.
+\item For $x$ adjacent to neither endpoint, require that the first three points in $U_e\cup N(x)$ be $x$ and one endpoint in either order, then the other endpoint. Assign all the mass, $4P(h+a_x)$, to $e$. The edge $e$ is uniquely first, but fails the first test, with $x$ the unique early witness point.
+\item When $d=1$ and $L\ge3$, require that $u$ be first in $U_e$, the next two points be other leaves at $v$, and the first nonleaf in $U_e$ be $v$. At least three edges tie for first, all at $v$. The earliest of their leaves identifies $u$, so this event is charged only once. It contributes
+\[
+              P(h)\frac{(L-1)(L-2)}{h-L}.
+\]
+The same formula gives zero for $L=1,2$. The case $d=D=1$ is excluded by~\eqref{dtable}.
+\end{enumerate}
+
+The desired comparison, strict except when $m=c$ and $d=D=t$, is
+\begin{equation}\label{localg}
+                   A p_e\ \ge\ m+1/d+1/D .
+\end{equation}
+The sum on the right is $F$. To see the baseline, the decrease of $W$ above $t+1$ shows
+\[
+                    A/\binom h2\ge m+\frac{2}{h-1},
+\]
+strictly if $m<c$. It therefore suffices to pay for the missing neighbours. Measured after multiplication by $h-1$, the amount required is
+\begin{equation}\label{needs}
+    \frac{h-1-d}{d}+\frac{h-1-D}{D}=\frac{Y}{d}+\frac{X}{D}+Z(1/d+1/D).
+\end{equation}
+Thus we compare the extra probability contributions multiplied by $A(h-1)$ with~\eqref{needs}.
+
+For a $Y$ point, $a_x\le M-1-D$: the set $U_{vx}$ has room for $v$, all $D$ neighbours of $v$, and those $a_x$ additional points. Also $\deg x\ge a_x+1$. Its probability contribution is at least
+\begin{equation}\label{tie}
+ J(d,R)=\min\left\{\frac2{1+d}P(h),\frac{2(R+1)}{R+1+d}P(h+R)\right\}
+       \qquad (R\ge M-1-D).
+\end{equation}
+Indeed on integer $a\ge0$ the function $2(a+1)P(h+a)/(a+1+d)$ takes its minimum on any interval at an endpoint. The step to $a+1$ is nondecreasing precisely when
+$d(h+a-2)\ge 3(a+1)(a+d+2)$; the difference decreases in $a$. A nonleaf competitor has $\deg x\ge2$, so one can instead take the minimum over $a=0,1,R$ using $\max(2,a+1)$, omitting $1$ for $R=0$. Interchange $d,D$ for an $X$ point. For $Z$ points $a_x\le M-1$ by the global maximum degree bound.
+
+\subsection{Large degrees, weights or orders}
+Write $b=ct^2/(16M^2)$. Since $t\ge2c+2$ we have $b>1/16$: for $c=2$ use $M/t\le4/3$, and for $c\ge3$ use $M/t<3/2$. Also
+\[
+          A(h-1)P(h+M)>b,\qquad A(h-1)P(h)>8b .
+\]
+In the first inequality $(h-1)/(h+M)^3$ is decreasing on $[t+1,M]$ since $2h\ge M+3$, and $(M-1)(t+1)>Mt$. The second follows directly from $h\le M$. For $d\ge16$, using~\eqref{tie} with $R=M$ gives $d A(h-1)J(d,M)>1$: at zero the factor $2d/(1+d)$ is at least $32/17$ and $8b\cdot32/17>1$ since $b\ge9/128$ for $c=2$ and $b>1/12$ for $c\ge3$. At the other endpoint $2d(M+1)/(M+1+d)\ge d$. This also pays for $X$. Each $Z$ contributes more than $4b>2/d$. The argument for a competitor against an endpoint of degree at least 16 works even if the other degree is smaller. When $c\ge20$, $b>5/9$ and the same comparisons hold for every $d\ge1$, using $2(M+1)/(M+2)>9/5$.
+
+We may assume $c\le19$, $d\le15$. First let $t\ge240$, so $M\le1.08t$ and $D\ge0.60t$ by~\eqref{dtable}. All terminating decimals below are rational numbers.
+\begin{enumerate}
+\item Suppose $d\ge2$. Each $Y$ point contributes more than $1.25/d$ in the units of~\eqref{needs}. For the zero endpoint in~\eqref{tie} use
+\[
+    d\,\frac2{1+d}\frac{A}{h(h-2)}
+          \ge \frac43\,\frac{ct^2}{2M^2}>1.25,
+\]
+using $M/t\le1.01$ for $c=2$. For the other endpoint use $R=\lfloor0.4t+c\rfloor$, so $R\ge M-1-D$ and
+\[
+  \frac{2d(R+1)}{R+1+d}\ge\frac4{1+2/(0.4t)}>3.91 .
+\]
+Here $h+R\le1.42t$ for $c=2$ and $\le1.56t$ otherwise, so $3.91ct^3/[2(h+R)^3]>1.25$. The $X$ points pay for themselves since $D\ge16$. Each $Z$ point contributes more than $4b\ge0.48$. This suffices for $d\ge3$, and for $d=2$ the shortfall per $Z$ is below $0.03$. The surplus $0.125$ per $Y$ covers it strictly since $Y\ge D-d\ge0.53t$ and $Z\le1.08t$.
+\item Suppose $d=1$, $c\ge3$. Here $D\ge0.75t$. Each $Y$ contributes more than $1.2$. At zero use $A/[h(h-2)]\ge ct^2/(2M^2)>1.2$. At $R=\lfloor t/4+c\rfloor$ use $2(R+1)/(R+2)>1.96$, with $h+R\le1.28t$ for $c=3$ and $\le1.41t$ for $c\ge4$. Thus the contribution exceeds $1.96ct^3/[2(h+R)^3]>1.2$. Each $Z$ contributes more than $4b\ge0.64$. As $Y=D-1\ge0.74t$, $Z\le0.33t$, and $1/D<0.006$, the surplus covers the shortfall.
+\item It remains to consider $d=1$, $c=2$. Set
+\[
+              z=\frac{h-1-D}{h-1},\quad w=\frac{L-1}{h-1}.
+\]
+By~\eqref{dtable}, $z\le0.34$ and $w\ge2z-3/t$. The extra probability from leaf ties, including those with three or more edges, is $(L-1)/[h(h-1)(h-L)]$. We now use the original units in~\eqref{localg}, multiplying this probability only by $A=(t+1)^2$. Its contribution is at least $0.995w/(1-w)$ since $A/[h(h-1)]\ge(t+1)/(t+2)$. The $Z$ contribution is at least $0.48z$.
+
+For $z\le a$ each nonleaf $Y$ contributes at least $\alpha/(h-1)$ in the same units, with
+\[
+              (a,\alpha)=(0.10,1.30),\ (0.20,1.07),\ (0.34,0.78).
+\]
+Indeed $a_x\le 1+z(h-1)\le at+2$. At $0,1$ use $4A/[3h(h+1)]>1.30$ after multiplying by $h-1$. The endpoint $\lfloor at+2\rfloor$ gives at least
+\[
+                  \frac{2(at+2)}{at+3}\,(1+a+4/t)^{-3}
+\]
+after the same multiplication. Substituting $t=240$ proves the three bounds.
+
+The total extra contribution in~\eqref{localg} is thus at least
+\[
+             0.995\,\frac{w}{1-w}+\alpha(1-z-w)+0.48z>1.
+\]
+For $z\le0.10$, use $w/(1-w)\ge w+w^2$ and minimize the resulting quadratic. On the next two intervals use $w\ge2z-1/80$. The expression increases in $w$ there, and after substitution increases in $z$ on each interval, as differentiation shows. Its values at the two lower endpoints exceed $1.03$. This is enough since $1+1/D-2/(h-1)\le1$.
+\end{enumerate}
+
+\subsection{The remaining finite inequalities}
+Here $2\le c\le19$, $2c+2\le t<240$, $1\le m\le c$, $1\le d\le\min(15,h-1)$, and $d\le D\le h-1$ with~\eqref{dtable}. The exact rational certificate is \texttt{capped\_profit.py}. We specify the tests to make the finite part reproducible independently.
+
+For $d\ge2$ test the baseline plus
+\[
+           A\big(XJ(D,M-1-d)+YJ(d,M-1-D)+4ZP(h+M-1)\big).
+\]
+Use~\eqref{xyz} and minimize at the endpoints $\max(0,d+D-h)$ and $d-1$ of the interval for $r$. For $d=1$, set $p$ equal to the nonleaf version of~\eqref{tie} with $R=M-1-D$. The extra probability is at least
+\[
+    \frac{L-1}{h(h-1)(h-L)}+(D-L)p+4(h-1-D)P(h+M-1).
+\]
+Minimize over $\max(1,c(t-D))\le L\le D$. The forward difference is $1/[h(h-L)(h-L-1)]-p$, so the minimizing integer can be found by an integer square root. A baseline alone exceeding the score suffices. The search can also stop at degree $d$ when $d A(h-1)J(d,M-1)>1$ and $4d A(h-1)P(h+M-1)>2$, since $dJ(d,M-1)$ is increasing. A row with $m=c$, $d=D=t$ already has the required non-strict inequality.
+
+The basic tests leave 23 tuples $(t,c,m,d,D)$, all with $c=m=2$ and $6\le t\le15$. For each enumerate $r,i,j$ over their ranges in~\eqref{xyz}. There are at most
+\begin{equation}\label{budget8}
+         1+r+i+j+2(d+D-1-t)-\mathbf 1_{\{r+i+j>0\}}
+\end{equation}
+incident edges of weight one. To justify the extra subtraction, if $q<r+i+j$ it is automatic. If $q=r+i+j>0$ and the residual graph attains $A(t-1,2)$, that graph is a clique on $t$ vertices. The original witness of $uv$ then needs $t-1$ points to hit this clique and another point to hit an edge from $u$ or $v$ to a newly isolated vertex. This is impossible since $m=2$. Hence there is a loss of at least one in the integer induction bound.
+
+Use the exact contribution for leaves. For a nonleaf $Y$ with incident edge $vx$ of weight $m'$ use the nonleaf minimum in~\eqref{tie} with $R=M-D-m'$, by the size of $U_{vx}$. For $X$ interchange the endpoints. Start at $m'=2$ and subtract the largest possible decreases to $m'=1$ up to~\eqref{budget8}. A negative budget excludes a row. Only one row still needs attention:
+\[
+       (t,c,m,d,D,r,i,j)=(6,2,2,3,3,2,0,0).
+\]
+At least one common neighbour must disappear, since otherwise the deletion would cost at most $2+5\cdot2<13= A(6,2)-A(5,2)$. With $u,v$ that neighbour forms a triangle. Every surviving witness thus loses at least two points on deletion. Apply the proposition at $t=4$, giving
+$F\le4+5\cdot2+A(4,2)=39<49$, impossible.
+
+This proves~\eqref{localg} with the asserted strictness. Summation forces $m=c$, $d=D=t$ on every edge if $F\ge A$. Now for any $uv$, both closed neighbourhoods equal $U_{uv}$. The same holds on every edge, so its component is a clique on $t+1$ vertices. A second component is impossible since its edges would miss the witness of $uv$. This completes the induction and the proof of Proposition~\ref{graphweights}.
+
+
+\paragraph{Second arithmetic certificate.}
+The separate program \texttt{capped\_integer.py} rounds probability bounds down and score requirements up by integer division with scale $10^{24}$. It enumerates all admissible leaf counts in the unresolved comparisons and derives its own list of exceptional rows. In the refined step it enumerates the actual number $q$ of isolated vertices lost and separate allowances for weight-one edges at each endpoint. When a common neighbour disappears, the deleted triangle costs two places in each surviving witness. The same applies if there is a leaf at each end, using two disjoint deleted edges. Otherwise a positive loss of vertices precludes equality in the residual bound as in~\eqref{budget8}. Thus this verification uses no floating-point decisions and no table imported from the first program.
+
+\section{The other end of the range for triples}\label{low}
+Here we retain a specified minimum transversal throughout the reduction, even if some of its points become isolated. This gives a different graph inequality, with a prescribed vertex cover. Set $k=2$ and
+\[
+ A=s+2,\qquad
+ R_3(K,t)=\max_{1\le b\le s+1}
+     \left\{ t+b+(A-b)\left(tb+\binom t2\right)\right\}.
+\]
+The parameter $b$ counts the core vertices outside the transversal. This is the construction bound in~\cite{union}.
+
+\begin{theorem}\label{lowresult}
+For every $K\ge t$ with $t=1,2$,
+\[
+       M_3(K,t)=t\left(1+\left\lfloor\frac{(s+3)^2}{4}\right\rfloor\right).
+\]
+For $t=2$ this is $R_3(K,2)+\mathbf1_{\{K\text{ odd}\}}$.
+For all $t\ge3$ and $s\ge 9t/4+1$,
+\[
+                         M_3(K,t)=R_3(K,t).
+\]
+In the last assertion, every equality family, apart from isolated points, has the following form. Take $X=T\sqcup S$ with $|T|=t$ and $|S|=b$ maximizing the expression for $R_3$. For each pair $e$ in $X$ meeting $T$ make a private group $Z_e$ of size $A-b$. Take all triples $e\cup\{z\}$ with $z\in Z_e$, and any subfamily of the triples inside $X$ meeting $T$.
+\end{theorem}
+For example $K=40,t=10$ gives $A=32$, $b=14$, and exactly $24+18\cdot185=3354$ points. The complete graph on $X$ is not used. The pairs within $S$ are omitted.
+
+\begin{proof}[Lower bounds]
+For the first formula use $t$ disjoint components, each with one centre $a$, $b$ intermediate points $u_i$, and $A-b$ points $z_{ij}$ private to each $u_i$. Include exactly the triples $\{a,u_i,z_{ij}\}$. These are the disjoint trees in the three-layer model~\cite{layers}. A centre is in the minimum transversal of all centres. All intermediate points of one component, together with the other centres, give a minimal transversal of size $b+t-1$. Replacing one intermediate point by its group gives a minimal transversal of size $t+s$. Optimize $1+b(A+1-b)$ over $1\le b\le s+1$. When $t=2$ the core expression is $2+A+2b(A-b)$, which gives the parity statement.
+
+For the last formula use the stated family. $T$ is a transversal, and replacing private points by core points shows no set of size below $t$ suffices. Indeed such a core set misses a pair meeting $T$. Each
+\[
+                       F_e=(X\setminus e)\cup Z_e
+\]
+is a minimal transversal of size $K$. Each point of $X\setminus e$ has a witness edge obtained by replacing one endpoint of $e$ by that point while retaining an endpoint in $T$. Every point in $S$ occurs, for example by taking $e\subseteq T$.
+\end{proof}
+
+\subsection{A graph with a specified cover}
+Fix a transversal $T$ of minimum size $t$. Form $\cG$ and its private padding $\cG^+$ as in Lemma~\ref{reduce}. Take a minimal subfamily $\cA$ of $\cG^+$ covering all points of $\supp\cG^+\setminus T$. Mark in each selected triple a private point \emph{outside} $T$. Delete the marks and group equal pairs as in that lemma. We do not require the codegree cap. The resulting simple graph $G$ has a vertex cover $T$, positive integer edge weights $m_e$, and, for every edge $e$, a set $C_e$ avoiding $e$ and meeting all other edges. We have
+\[
+            |C_e|\le K-m_e,\qquad
+            |U_K|\le |V(G)|+\sum_{e\in G}m_e .
+\]
+Indeed the argument replacing marks by core points is unchanged. Include all of $T$ in $V(G)$, even points unused in $G$. Before marking, the support of $\cG^+$ includes all of $T$, since its transversal number is $t$. Every vertex outside $T$ in $G$ has positive degree.
+
+Write $G[T]=D$ with vertices $1,\ldots,t$. Put
+\[
+ S_i=N_G(i)\setminus T,\qquad b_i=|S_i|,\qquad
+ U=\bigcup_i S_i,\qquad r_i=t-1-\deg_D(i).
+\]
+For an edge $ix$ with $x\in S_i$, its witness must use $S_i\setminus\{x\}$. If it also uses $T\setminus\{i\}$, this gives $m_{ix}\le A-b_i$. For an internal edge $ij$ the corresponding estimate is $m_{ij}\le A-|S_i\cup S_j|$. In general define $g_e$ as the positive part of the excess of $m_e$ over the indicated estimate. If $J_e=T\setminus(e\cup C_e)$, then
+\begin{align}
+   g_{ix}&\le\left(|J_{ix}|-
+           \left|\bigcup_{j\in J_{ix}} (S_j\setminus S_i)\right|\right)_+,
+                \label{saveout}\\
+   g_{ij}&\le |J_{ij}| . \label{savein}
+\end{align}
+Indeed a missed point in $T$ forces all its outside neighbours. Moreover each $j\in J_{ix}$ is nonadjacent to $i$ in $D$ and has $x\notin S_j$. Each $\ell\in J_{ij}$ is nonadjacent in $D$ to both $i$ and $j$.
+
+\begin{proof}[Upper bounds for $t=1,2$]
+At $t=1$ the bound is $1+b_1(A+1-b_1)$ as required. At $t=2$ write $b_1\ge b_2$. If $12$ is present there are no savings. Its contribution cancels $|U|$, giving at most
+\[
+                2+A+\sum_{i=1}^2 b_i(A-b_i)
+                 \le 2+A+2\lfloor A^2/4\rfloor .
+\]
+If $12$ is absent and neither neighbourhood contains the other, there are no savings by~\eqref{saveout} and $|U|\le b_1+b_2$. This gives at most $2+2\lfloor(A+1)^2/4\rfloor$. If $S_2\subseteq S_1$, the savings total at most $b_1-b_2$, and $|U|=b_1$. Hence the bound is
+\[
+  2+b_1(A+2-b_1)+b_2(A-1-b_2)
+ \le 2+\lfloor (A+2)^2/4\rfloor+\lfloor (A-1)^2/4\rfloor
+ \le 2+2\lfloor (A+1)^2/4\rfloor.
+\]
+The last inequality follows by parity for $A\ge2$. This proves both small cases, including zero slack.
+\end{proof}
+
+\subsection{Charging the missing pairs}
+Take $t\ge3$ and $s\ge 9t/4+1$. For $i\ne j$ put $u_{ij}=|S_i\setminus S_j|$ and $d_{ij}=u_{ij}+u_{ji}$. Each point lying in precisely $h$ sets $S_i$ contributes $h(t-h)$ to $\sum_{i<j}d_{ij}$. Hence
+\begin{equation}\label{share}
+          |U|\le\frac{1}{t}\sum_i b_i+\frac{1}{t}\sum_{i<j}d_{ij}.
+\end{equation}
+If $ij$ is present, the $d_{ij}/t$ term can be paid out of $|S_i\cup S_j|=(b_i+b_j+d_{ij})/2$, with strict surplus whenever $d_{ij}>0$.
+
+For a missing pair $ij$ set $u=u_{ij},v=u_{ji}$ and let $w_{ij}$ be the number of common nonneighbours in $T\setminus\{i,j\}$. Charge it
+\[
+ E_{ij}=u(1-v/r_i)_++v(1-u/r_j)_+,\qquad
+ I_{ij}=(r_i+r_j-2-2w_{ij})/2.
+\]
+The sum of the $E_{ij}$ bounds all exterior savings. Indeed fix $ix$. The union in~\eqref{saveout} has size at least $\sum_{j\in J_{ix}}u_{ji}/r_i$ if $r_i>0$, since $|J_{ix}|\le r_i$. Taking positive parts termwise, we can charge a given $j$ only when $x\in S_i\setminus S_j$. If $r_i=0$ there are no such $j$. The sum of the $I_{ij}$ bounds all internal savings: an internal edge missing a third point as in~\eqref{savein} gives a triple with just that one edge in $D$. Count half at each missing pair of this triple.
+
+Write
+\[
+ f(b)=b(A-b)+b/t+(t-1)(A-b)/2,\qquad
+ x=A/2-(t-1)/4+1/(2t).
+\]
+Here $x$ maximizes this quadratic over the reals and $1<x<A-1$. Its integer maximum $f_*$ is attained at an integer nearest $x$ and $R_3(K,t)=t+tf_*$. Combining the charges with~\eqref{share} gives
+\begin{align}
+   |V(G)|+\sum_e m_e
+   &\le t+\sum_i f(b_i)+\sum_{ij\ \mathrm{missing}} Q_{ij},\label{quad}\\
+   Q_{ij}&=-A+(b_i+b_j)/2+d_{ij}/t+E_{ij}+I_{ij}.\nonumber
+\end{align}
+For each $i$ the loss $f_*-f(b_i)$ is nonnegative and at least $(b_i-x)^2-1/4$. Sharing that square over at most $t-1$ missing pairs and allowing $1/4$ for rounding at each occurrence suffices. More precisely, we prove
+\begin{equation}\label{charge}
+       Q_{ij}-\frac{(b_i-x)^2+(b_j-x)^2}{t-1}+\frac12<0 .
+\end{equation}
+Summing the square term less the rounding allowances costs at most $\sum_i(f_*-f(b_i))$, since for $r_i>0$ its contribution at $i$ is $r_i(b_i-x)^2/(t-1)-r_i/4$.
+
+To prove~\eqref{charge}, put $a=1/2+1/t$, $z=1+1/t$, $\gamma=(1+2/t)^2/4$. We have $I_{ij}\le(t-2)/2$. If $E_{ij}=0$, use $d_{ij}\le b_i+b_j$. Maximizing the two linear terms minus their squares gives the bound
+\[
+    -A+2ax+\frac{t-1}2a^2+\frac{t-2}2+\frac12
+     \le-\frac{3t}4+\frac38+\frac4t+\frac{1}{2t^2}<0 .
+\]
+We substituted $A\ge9t/4+3$ using $a<1$.
+
+If $E_{ij}>0$, arrange $u\ge v$. Then
+\[
+ \frac{d_{ij}}t+E_{ij}
+  \le z(b_i-b_j)+\gamma(r_i+r_j).
+\]
+Indeed $u-v=b_i-b_j$. Bound the rest by $2v/t+v(1-v/r_i)_++v(1-v/r_j)_+$. At least one parenthesis before taking positive parts is positive, so put the whole $2v/t$ in such a term and maximize each quadratic separately. With $R=r_i+r_j$ we have $w_{ij}\ge\max(0,R-t)$ and $R\le 2t-2$. Consequently
+\[
+   I_{ij}+\gamma R
+    \le(t-2)/2+\gamma t+(t-2)(\gamma-1/2)_+ .
+\]
+The two linear coefficients are now $1/2+z$ and $1/2-z$. Completing squares bounds the left side of~\eqref{charge} by
+\[
+   -A+x+\frac{t-1}2(1/4+z^2)+\frac{t-2}2+\gamma t
+                  +(t-2)(\gamma-1/2)_++\frac12 .
+\]
+For $t\ge5$ the positive part vanishes and substitution gives at most $-3/8+1/t-1/(2t^2)<0$. At $t=3,4$ use $A\ge10,12$ respectively to get $-1/36,-1/32$. This proves~\eqref{charge}.
+
+\begin{proof}[Completion of Theorem~\ref{lowresult}]
+If any pair is missing,~\eqref{quad} and~\eqref{charge} give a strict bound. Otherwise $D$ is complete and the bound follows directly from~\eqref{quad}. In case of equality, all $S_i$ coincide since $1/2>1/t$. Their size $b$ maximizes $f$, and every weight is $m=A-b\ge2$. Since the support bound must be exact, there were no padding vertices and all points in $\supp\cG$ belong to $U_K$.
+
+For a selected triple $e\cup\{z\}$, its original witness of size at most $K-1$ must include the other $m-1$ marks of the group. For each missed $y\in X\setminus e$, replace one endpoint of $e$ by $y$ while retaining a point of $T$. These distinct pairs force their entire groups into the witness. Thus a missed point costs at least $m-1$ extra places beyond $K-1$, impossible. It follows that every edge of $\cG$ meets all $F_e$. Such an edge meets $T$. If it contains just one point in $X$, that point is in $T$ and the edge would have to meet $|X|-1>2$ private groups. If it contains two points in $X$, their pair is an index $e$, forcing an edge of that group. Thus the only possible additions are triples in $X$ meeting $T$.
+
+Each mark belongs to some minimal transversal of the original family of size at most $K$ which is still minimal for $\cG$. In $\cG$ its only incident edge is the selected triple. Hence this transversal avoids the corresponding pair, contains the whole group, and by the same replacement count equals $F_e$. Therefore all original edges meet all $F_e$ as well. The preceding classification, which also excludes any point outside $\supp\cG$, applies again.
+\end{proof}
+
+\section{A uniform estimate without a critical-case conjecture}
+For fixed $d=k+1\ge3$, let
+\[
+       L_d(K,t)=\max_{1\le m\le s+1}
+           m\left(\binom{K+k-m}k-\binom{K+k-m-t}k\right).
+\]
+\begin{corollary}
+Uniformly over $1\le t<K$ as $K\to\infty$,
+\[
+                 M_d(K,t)=L_d(K,t)\big(1+O_d(K^{-1})\big).
+\]
+This assertion at positive slack does not use an exact critical-hypergraph bound.
+\end{corollary}
+\begin{proof}
+By the finite construction, additive estimate and scale estimate in~\cite[Sections 3--4]{union},
+\[
+  0\le M_d-L_d=O_d(tK^{k-1}),\qquad L_d=\Theta_d(t(s+1)K^{k-1}).
+\]
+When $t<ks$ we have $s>K/(k+1)$ and these estimates suffice. Otherwise $t$ tends to infinity with $K$. Theorem~\ref{mainabove} gives $M_d=H+c\binom Hk$, and $m=c$ in $L_d$ yields $c\binom Hk$. Their difference is at most $H$. Use the scale estimate and $t(s+1)\ge K$.
+\end{proof}
+The case $t=K$ has no positive slack and is explicitly excluded. For triples the interval $t\ge3$, $t/2<s<9t/4+1$ is not decided in general by our exact theorems. In particular, the estimate above does not assert equality in that interval.
 
 \begin{thebibliography}{99}
 \small\raggedright\setlength{\itemsep}{4pt}
@@ -399,5 +723,7 @@ Public project, December 2026. See the README, \texttt{TuzaSetPair/Statements.le
 \emph{Ground sets and linear stability for intersecting set pairs}. 2026.
 \bibitem{union} Companion manuscript.
 \emph{Weighted set pairs and the union of small minimal hitting sets}. 2026.
+\bibitem{layers} Companion manuscript.
+\emph{Pivotal vertices in three-layer networks}. 2026.
 \end{thebibliography}
 \end{document}

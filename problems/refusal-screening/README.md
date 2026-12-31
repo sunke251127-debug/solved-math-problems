@@ -15,6 +15,12 @@ A fixed refusal set contains at most $r$ people. A preliminary question costs on
 * At fixed $T\ge5$ we obtain a lower bound $r^{3-o(1)}$, and at fixed $T\ge8$ a lower bound $r^{4-o(1)}$, for the single-batch cost with strict rankings. The optimal exponents are not settled here. [Proof](proofs/ports.pdf) · [Source](proofs/ports.tex)
 * For related purchasing problems, [laminar coverage](proofs/laminar.pdf) studies two failures and two batches, and [successful paths](proofs/positive.pdf) studies intact certificates and general monotone success. Purchasing an item is required for it to count. The price of a purchasing policy cannot be transferred directly to a roster of preliminary questions. [Laminar source](proofs/laminar.tex) · [Path source](proofs/positive.tex)
 
+## Three-layer assignments
+
+For three disjoint layers and **all** routes through them, let $t$ be the minimum number of refusals that destroy every route. At most $3t$ students can change feasibility under a budget of $t$. With one more refusal the sharp maximum becomes $\max\{5t,4t+\lfloor t^2/4\rfloor\}$. For $1\le s=o(t)$ extra refusals the sharp leading term is $st^2/4$. Both constructions arise from strict two-choice assignment instances. Individual thresholds are computable by vertex cuts. In a synthetic 91-student instance 83 responses can matter by budget 13. These numbers count relevant variables. The cost of an irreversible process is a separate question.
+
+[Proof](proofs/layers.pdf) · [Source](proofs/layers.tex) · [Worked example](examples/三层调剂.md) · [Threshold calculator](checks/layers.py) · [Independent checks](checks/layers_check.py)
+
 ## Extremal set theory
 
 [Exact bounds above the critical budget](proofs/above.pdf) fixes the minimum blocking size $t$ and lets $s=K-t$. For each fixed $k\ge2$, plans of size at most $k+1$, sufficiently large $t$, and **all** integers $1\le s\le t/k$, the maximum number of pivotal variables is
@@ -23,7 +29,7 @@ $$
  t+k-1+(s+1)\binom{t+k-1}{k}.
 $$
 
-The manuscript characterizes equality for $t>ks$. For $k=2$ the formula holds throughout $s\ge27,\ t\ge2s$ without any unspecified cutoff. At $t=2s$ it holds for $s\ge2$. Section 2 adapts Bai's exchange to codegrees bounded by $s+1$. The stability argument in Sections 4–5 allows unequal witnesses. The integer boundary uses unrestricted rigidity. This is a written proof with [source](proofs/above.tex) and [finite tests](checks/capped_check.py).
+The manuscript characterizes equality for $t>ks$. For $k=2$ the formula holds throughout $s\ge1,\ t\ge2s$ except at $(t,s)=(2,1)$, where the maximum is ten. Section 7 supplies the [rational](checks/capped_profit.py) and [integer](checks/capped_integer.py) certificates. Section 8 gives exact values for $t\le2$ at all budgets and for $t\ge3,\ s\ge9t/4+1$, with [checks](checks/cover_graph.py). For each fixed rank the relative error in the general estimate is $O(1/K)$ uniformly in $1\le t<K$. Section 2 adapts Bai's exchange to codegrees bounded by $s+1$. The stability argument in Sections 4–5 allows unequal witnesses. The integer boundary uses unrestricted rigidity. This is a written proof with [source](proofs/above.tex) and [finite tests](checks/capped_check.py).
 
 [Ground sets and linear stability](proofs/setpairs.pdf) proves a linear-in-deficit bound for almost full ordinary intersecting set-pair systems, a quadratic sufficient threshold for the full ground-set formula and a finite classification in the two-element case. For side sizes $k,B$, $k\ge2$, $B\ge128k^2$ suffices. The alternative threshold in the paper gives $B\ge219$ at $k=3$. These are sufficient thresholds. [Source](proofs/setpairs.tex)
 
