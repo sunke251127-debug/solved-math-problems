@@ -1,15 +1,3 @@
-import ReefPanelBook2x29
-import ReefPanelBook2x30
-import ReefPanelBook2x31
-import ReefPanelBook2x32
-import ReefPanelBook2x33
-import ReefPanelBook2x34
-import ReefPanelBook2x35
-import ReefPanelBook2x36
-import ReefPanelBook2x37
-import ReefPanelBook2x38
-import ReefPanelBook2x39
-import ReefPanelBook2x40
 import ReefPanelBook2x41
 import ReefPanelBook2x42
 import ReefPanelBook2x43
@@ -27,23 +15,82 @@ import ReefPanelBook2x54
 import ReefPanelBook2x55
 import ReefPanelBook2x56
 import ReefPanelBook2x57
+import ReefPanelBook2x58
+import ReefPanelBook2x59
+import ReefPanelBook2x60
+import ReefPanelBook2x61
+import ReefPanelBook2x62
+import ReefPanelBook2x63
+import ReefPanelBook2x64
+import ReefPanelBook2x65
+import ReefPanelBook2x66
+import ReefPanelBook2x67
+import ReefPanelBook2x68
+import ReefPanelBook2x69
+import ReefPanelBook2x70
+import ReefPanelBook2x71
+import ReefPanelBook2x72
+import ReefPanelBook2x73
+import ReefPanelBook2x74
+import ReefPanelBook2x75
+import ReefPanelBook2x76
+import ReefPanelBook2x77
+import ReefPanelBook2x78
+import ReefPanelBook2x79
+import ReefPanelBook2x80
+import ReefPanelBook2x81
+import ReefPanelBook2x82
 
 /-! Each reported constant is checked against the dependency whitelist by verify.py. -/
 
-#print axioms Hex.Honey.Grow.ReefBase12c30.shell
-#print axioms Hex.Honey.Grow.ReefBase12c30.geometry
-#print axioms Hex.Honey.Grow.ReefBase12c30.pruning
-#print axioms Hex.Honey.Grow.ReefBase12c30.placed
-#print axioms Hex.Honey.Grow.ReefBase12c30.checked
-#print axioms Hex.Honey.Grow.ReefBase12c30.cover
-#print axioms Hex.Honey.Grow.ReefBase12c30.turns
-#print axioms Hex.Honey.Grow.ReefBase12c31.shell
-#print axioms Hex.Honey.Grow.ReefBase12c31.geometry
-#print axioms Hex.Honey.Grow.ReefBase12c31.pruning
-#print axioms Hex.Honey.Grow.ReefBase12c31.placed
-#print axioms Hex.Honey.Grow.ReefBase12c31.checked
-#print axioms Hex.Honey.Grow.ReefBase12c31.cover
-#print axioms Hex.Honey.Grow.ReefBase12c31.turns
+#print axioms Hex.Honey.Grow.ReefBase12c26.shell
+#print axioms Hex.Honey.Grow.ReefBase12c26.geometry
+#print axioms Hex.Honey.Grow.ReefBase12c26.pruning
+#print axioms Hex.Honey.Grow.ReefBase12c26.placed
+#print axioms Hex.Honey.Grow.ReefBase12c26.checked
+#print axioms Hex.Honey.Grow.ReefBase12c26.cover
+#print axioms Hex.Honey.Grow.ReefBase12c26.buds
+#print axioms Hex.Honey.Grow.ReefBase12c26.turns
+#print axioms Hex.Honey.Grow.ReefBase12c26.ready0
+#print axioms Hex.Honey.Grow.ReefBase12c26.ready1
+#print axioms Hex.Honey.Grow.ReefBase12c26.ready2
+#print axioms Hex.Honey.Grow.ReefBase12c26.ready3
+#print axioms Hex.Honey.Grow.ReefBase12c26.ready4
+#print axioms Hex.Honey.Grow.ReefBase12c26.ready5
+#print axioms Hex.Honey.Grow.ReefBase12c26.ready6
+#print axioms Hex.Honey.Grow.ReefBase12c27.shell
+#print axioms Hex.Honey.Grow.ReefBase12c27.geometry
+#print axioms Hex.Honey.Grow.ReefBase12c27.pruning
+#print axioms Hex.Honey.Grow.ReefBase12c27.placed
+#print axioms Hex.Honey.Grow.ReefBase12c27.checked
+#print axioms Hex.Honey.Grow.ReefBase12c27.cover
+#print axioms Hex.Honey.Grow.ReefBase12c27.buds
+#print axioms Hex.Honey.Grow.ReefBase12c27.turns
+#print axioms Hex.Honey.Grow.ReefBase12c27.ready0
+#print axioms Hex.Honey.Grow.ReefBase12c27.ready1
+#print axioms Hex.Honey.Grow.ReefBase12c27.ready2
+#print axioms Hex.Honey.Grow.ReefBase12c27.ready3
+#print axioms Hex.Honey.Grow.ReefBase12c27.ready4
+#print axioms Hex.Honey.Grow.ReefBase12c27.ready5
+#print axioms Hex.Honey.Grow.ReefBase12c28.shell
+#print axioms Hex.Honey.Grow.ReefBase12c28.geometry
+#print axioms Hex.Honey.Grow.ReefBase12c28.pruning
+#print axioms Hex.Honey.Grow.ReefBase12c28.placed
+#print axioms Hex.Honey.Grow.ReefBase12c28.checked
+#print axioms Hex.Honey.Grow.ReefBase12c28.cover
+#print axioms Hex.Honey.Grow.ReefBase12c28.turns
+#print axioms Hex.Honey.Grow.ReefBase12c29.shell
+#print axioms Hex.Honey.Grow.ReefBase12c29.geometry
+#print axioms Hex.Honey.Grow.ReefBase12c29.pruning
+#print axioms Hex.Honey.Grow.ReefBase12c29.placed
+#print axioms Hex.Honey.Grow.ReefBase12c29.checked
+#print axioms Hex.Honey.Grow.ReefBase12c29.cover
+#print axioms Hex.Honey.Grow.ReefBase12c29.buds
+#print axioms Hex.Honey.Grow.ReefBase12c29.turns
+#print axioms Hex.Honey.Grow.ReefBase12c29.ready0
+#print axioms Hex.Honey.Grow.ReefBase12c29.ready1
+#print axioms Hex.Honey.Grow.ReefBase12c29.ready2
+#print axioms Hex.Honey.Grow.ReefBase12c29.ready3
 #print axioms Hex.Honey.Grow.ReefBase12c32.shell
 #print axioms Hex.Honey.Grow.ReefBase12c32.geometry
 #print axioms Hex.Honey.Grow.ReefBase12c32.pruning
@@ -196,54 +243,20 @@ import ReefPanelBook2x57
 #print axioms Hex.Honey.Grow.ReefBase12c45.checked
 #print axioms Hex.Honey.Grow.ReefBase12c45.cover
 #print axioms Hex.Honey.Grow.ReefBase12c45.turns
-#print axioms Hex.Honey.Grow.ReefPanel12c23p3rWs0.credit
-#print axioms Hex.Honey.Grow.ReefPanel12c23p3rWs0.checked
-#print axioms Hex.Honey.Grow.ReefPanel12c23p3rWs0.ink
-#print axioms Hex.Honey.Grow.ReefPanel12c23p3rWs22.credit
-#print axioms Hex.Honey.Grow.ReefPanel12c23p3rWs22.checked
-#print axioms Hex.Honey.Grow.ReefPanel12c23p3rWs22.ink
-#print axioms Hex.Honey.Grow.ReefPanel12c23p3rWs44.credit
-#print axioms Hex.Honey.Grow.ReefPanel12c23p3rWs44.checked
-#print axioms Hex.Honey.Grow.ReefPanel12c23p3rWs44.ink
-#print axioms Hex.Honey.Grow.ReefPanel12c23p3rWs66.credit
-#print axioms Hex.Honey.Grow.ReefPanel12c23p3rWs66.checked
-#print axioms Hex.Honey.Grow.ReefPanel12c23p3rWs66.ink
-#print axioms Hex.Honey.Grow.ReefPanel12c23p3rWs88.credit
-#print axioms Hex.Honey.Grow.ReefPanel12c23p3rWs88.checked
-#print axioms Hex.Honey.Grow.ReefPanel12c23p3rWs88.ink
-#print axioms Hex.Honey.Grow.ReefPanel12c23p4rWs0.credit
-#print axioms Hex.Honey.Grow.ReefPanel12c23p4rWs0.checked
-#print axioms Hex.Honey.Grow.ReefPanel12c23p4rWs0.ink
-#print axioms Hex.Honey.Grow.ReefPanel12c23p4rWs22.credit
-#print axioms Hex.Honey.Grow.ReefPanel12c23p4rWs22.checked
-#print axioms Hex.Honey.Grow.ReefPanel12c23p4rWs22.ink
-#print axioms Hex.Honey.Grow.ReefPanel12c23p4rWs44.credit
-#print axioms Hex.Honey.Grow.ReefPanel12c23p4rWs44.checked
-#print axioms Hex.Honey.Grow.ReefPanel12c23p4rWs44.ink
-#print axioms Hex.Honey.Grow.ReefPanel12c24p0rWs0.credit
-#print axioms Hex.Honey.Grow.ReefPanel12c24p0rWs0.checked
-#print axioms Hex.Honey.Grow.ReefPanel12c24p0rWs0.ink
-#print axioms Hex.Honey.Grow.ReefPanel12c24p0rWs22.credit
-#print axioms Hex.Honey.Grow.ReefPanel12c24p0rWs22.checked
-#print axioms Hex.Honey.Grow.ReefPanel12c24p0rWs22.ink
-#print axioms Hex.Honey.Grow.ReefPanel12c24p0rWs44.credit
-#print axioms Hex.Honey.Grow.ReefPanel12c24p0rWs44.checked
-#print axioms Hex.Honey.Grow.ReefPanel12c24p0rWs44.ink
-#print axioms Hex.Honey.Grow.ReefPanel12c24p0rWs66.credit
-#print axioms Hex.Honey.Grow.ReefPanel12c24p0rWs66.checked
-#print axioms Hex.Honey.Grow.ReefPanel12c24p0rWs66.ink
-#print axioms Hex.Honey.Grow.ReefPanel12c24p0rWs88.credit
-#print axioms Hex.Honey.Grow.ReefPanel12c24p0rWs88.checked
-#print axioms Hex.Honey.Grow.ReefPanel12c24p0rWs88.ink
-#print axioms Hex.Honey.Grow.ReefPanel12c24p1rWs0.credit
-#print axioms Hex.Honey.Grow.ReefPanel12c24p1rWs0.checked
-#print axioms Hex.Honey.Grow.ReefPanel12c24p1rWs0.ink
-#print axioms Hex.Honey.Grow.ReefPanel12c24p1rWs22.credit
-#print axioms Hex.Honey.Grow.ReefPanel12c24p1rWs22.checked
-#print axioms Hex.Honey.Grow.ReefPanel12c24p1rWs22.ink
-#print axioms Hex.Honey.Grow.ReefPanel12c24p1rWs44.credit
-#print axioms Hex.Honey.Grow.ReefPanel12c24p1rWs44.checked
-#print axioms Hex.Honey.Grow.ReefPanel12c24p1rWs44.ink
+#print axioms Hex.Honey.Grow.ReefBase24c0.shell
+#print axioms Hex.Honey.Grow.ReefBase24c0.geometry
+#print axioms Hex.Honey.Grow.ReefBase24c0.same
+#print axioms Hex.Honey.Grow.ReefBase24c0.turns
+#print axioms Hex.Honey.Grow.ReefBase24c0.ready1
+#print axioms Hex.Honey.Grow.ReefBase24c0.ready3
+#print axioms Hex.Honey.Grow.ReefBase24c0.ready5
+#print axioms Hex.Honey.Grow.ReefBase24c1.shell
+#print axioms Hex.Honey.Grow.ReefBase24c1.geometry
+#print axioms Hex.Honey.Grow.ReefBase24c1.same
+#print axioms Hex.Honey.Grow.ReefBase24c1.turns
+#print axioms Hex.Honey.Grow.ReefBase24c1.ready1
+#print axioms Hex.Honey.Grow.ReefBase24c1.ready3
+#print axioms Hex.Honey.Grow.ReefBase24c1.ready5
 #print axioms Hex.Honey.Grow.ReefPanel12c24p1rWs66.credit
 #print axioms Hex.Honey.Grow.ReefPanel12c24p1rWs66.checked
 #print axioms Hex.Honey.Grow.ReefPanel12c24p1rWs66.ink
@@ -875,3 +888,118 @@ import ReefPanelBook2x57
 #print axioms Hex.Honey.Grow.ReefPanel12c43p3rWs0.credit
 #print axioms Hex.Honey.Grow.ReefPanel12c43p3rWs0.checked
 #print axioms Hex.Honey.Grow.ReefPanel12c43p3rWs0.ink
+#print axioms Hex.Honey.Grow.ReefPanel12c43p3rWs22.credit
+#print axioms Hex.Honey.Grow.ReefPanel12c43p3rWs22.checked
+#print axioms Hex.Honey.Grow.ReefPanel12c43p3rWs22.ink
+#print axioms Hex.Honey.Grow.ReefPanel12c43p3rWs44.credit
+#print axioms Hex.Honey.Grow.ReefPanel12c43p3rWs44.checked
+#print axioms Hex.Honey.Grow.ReefPanel12c43p3rWs44.ink
+#print axioms Hex.Honey.Grow.ReefPanel12c43p4r6.allow
+#print axioms Hex.Honey.Grow.ReefPanel12c43p4r6.good
+#print axioms Hex.Honey.Grow.ReefPanel12c43p4r6.ink
+#print axioms Hex.Honey.Grow.ReefPanel12c43p5r6.allow
+#print axioms Hex.Honey.Grow.ReefPanel12c43p5r6.good
+#print axioms Hex.Honey.Grow.ReefPanel12c43p5r6.ink
+#print axioms Hex.Honey.Grow.ReefPanel12c44p0rWs0.credit
+#print axioms Hex.Honey.Grow.ReefPanel12c44p0rWs0.checked
+#print axioms Hex.Honey.Grow.ReefPanel12c44p0rWs0.ink
+#print axioms Hex.Honey.Grow.ReefPanel12c44p0rWs22.credit
+#print axioms Hex.Honey.Grow.ReefPanel12c44p0rWs22.checked
+#print axioms Hex.Honey.Grow.ReefPanel12c44p0rWs22.ink
+#print axioms Hex.Honey.Grow.ReefPanel12c44p0rWs44.credit
+#print axioms Hex.Honey.Grow.ReefPanel12c44p0rWs44.checked
+#print axioms Hex.Honey.Grow.ReefPanel12c44p0rWs44.ink
+#print axioms Hex.Honey.Grow.ReefPanel12c44p0rWs66.credit
+#print axioms Hex.Honey.Grow.ReefPanel12c44p0rWs66.checked
+#print axioms Hex.Honey.Grow.ReefPanel12c44p0rWs66.ink
+#print axioms Hex.Honey.Grow.ReefPanel12c44p1rWs0.credit
+#print axioms Hex.Honey.Grow.ReefPanel12c44p1rWs0.checked
+#print axioms Hex.Honey.Grow.ReefPanel12c44p1rWs0.ink
+#print axioms Hex.Honey.Grow.ReefPanel12c44p1rWs22.credit
+#print axioms Hex.Honey.Grow.ReefPanel12c44p1rWs22.checked
+#print axioms Hex.Honey.Grow.ReefPanel12c44p1rWs22.ink
+#print axioms Hex.Honey.Grow.ReefPanel12c44p1rWs44.credit
+#print axioms Hex.Honey.Grow.ReefPanel12c44p1rWs44.checked
+#print axioms Hex.Honey.Grow.ReefPanel12c44p1rWs44.ink
+#print axioms Hex.Honey.Grow.ReefPanel12c44p2r6.allow
+#print axioms Hex.Honey.Grow.ReefPanel12c44p2r6.good
+#print axioms Hex.Honey.Grow.ReefPanel12c44p2r6.ink
+#print axioms Hex.Honey.Grow.ReefPanel12c44p3r6.allow
+#print axioms Hex.Honey.Grow.ReefPanel12c44p3r6.good
+#print axioms Hex.Honey.Grow.ReefPanel12c44p3r6.ink
+#print axioms Hex.Honey.Grow.ReefPanel24c0p1rWs0.credit
+#print axioms Hex.Honey.Grow.ReefPanel24c0p1rWs0.checked
+#print axioms Hex.Honey.Grow.ReefPanel24c0p1rWs0.ink
+#print axioms Hex.Honey.Grow.ReefPanel24c0p1rWs22.credit
+#print axioms Hex.Honey.Grow.ReefPanel24c0p1rWs22.checked
+#print axioms Hex.Honey.Grow.ReefPanel24c0p1rWs22.ink
+#print axioms Hex.Honey.Grow.ReefPanel24c0p1rWs44.credit
+#print axioms Hex.Honey.Grow.ReefPanel24c0p1rWs44.checked
+#print axioms Hex.Honey.Grow.ReefPanel24c0p1rWs44.ink
+#print axioms Hex.Honey.Grow.ReefPanel24c0p1rWs66.credit
+#print axioms Hex.Honey.Grow.ReefPanel24c0p1rWs66.checked
+#print axioms Hex.Honey.Grow.ReefPanel24c0p1rWs66.ink
+#print axioms Hex.Honey.Grow.ReefPanel24c0p3r6.allow
+#print axioms Hex.Honey.Grow.ReefPanel24c0p3r6.good
+#print axioms Hex.Honey.Grow.ReefPanel24c0p3r6.ink
+#print axioms Hex.Honey.Grow.ReefPanel24c0p3rWs0.credit
+#print axioms Hex.Honey.Grow.ReefPanel24c0p3rWs0.checked
+#print axioms Hex.Honey.Grow.ReefPanel24c0p3rWs0.ink
+#print axioms Hex.Honey.Grow.ReefPanel24c0p3rWs22.credit
+#print axioms Hex.Honey.Grow.ReefPanel24c0p3rWs22.checked
+#print axioms Hex.Honey.Grow.ReefPanel24c0p3rWs22.ink
+#print axioms Hex.Honey.Grow.ReefPanel24c0p3rWs44.credit
+#print axioms Hex.Honey.Grow.ReefPanel24c0p3rWs44.checked
+#print axioms Hex.Honey.Grow.ReefPanel24c0p3rWs44.ink
+#print axioms Hex.Honey.Grow.ReefPanel24c0p4r6.denied
+#print axioms Hex.Honey.Grow.ReefPanel24c0p5r6.allow
+#print axioms Hex.Honey.Grow.ReefPanel24c0p5r6.good
+#print axioms Hex.Honey.Grow.ReefPanel24c0p5r6.ink
+#print axioms Hex.Honey.Grow.ReefPanel24c0p5rWs0.credit
+#print axioms Hex.Honey.Grow.ReefPanel24c0p5rWs0.checked
+#print axioms Hex.Honey.Grow.ReefPanel24c0p5rWs0.ink
+#print axioms Hex.Honey.Grow.ReefPanel24c0p5rWs22.credit
+#print axioms Hex.Honey.Grow.ReefPanel24c0p5rWs22.checked
+#print axioms Hex.Honey.Grow.ReefPanel24c0p5rWs22.ink
+#print axioms Hex.Honey.Grow.ReefPanel24c0p5rWs44.credit
+#print axioms Hex.Honey.Grow.ReefPanel24c0p5rWs44.checked
+#print axioms Hex.Honey.Grow.ReefPanel24c0p5rWs44.ink
+#print axioms Hex.Honey.Grow.ReefPanel24c0p5rWs66.credit
+#print axioms Hex.Honey.Grow.ReefPanel24c0p5rWs66.checked
+#print axioms Hex.Honey.Grow.ReefPanel24c0p5rWs66.ink
+#print axioms Hex.Honey.Grow.ReefPanel24c0p5rWs88.credit
+#print axioms Hex.Honey.Grow.ReefPanel24c0p5rWs88.checked
+#print axioms Hex.Honey.Grow.ReefPanel24c0p5rWs88.ink
+#print axioms Hex.Honey.Grow.ReefPanel24c1p1rWs0.credit
+#print axioms Hex.Honey.Grow.ReefPanel24c1p1rWs0.checked
+#print axioms Hex.Honey.Grow.ReefPanel24c1p1rWs0.ink
+#print axioms Hex.Honey.Grow.ReefPanel24c1p1rWs22.credit
+#print axioms Hex.Honey.Grow.ReefPanel24c1p1rWs22.checked
+#print axioms Hex.Honey.Grow.ReefPanel24c1p1rWs22.ink
+#print axioms Hex.Honey.Grow.ReefPanel24c1p1rWs44.credit
+#print axioms Hex.Honey.Grow.ReefPanel24c1p1rWs44.checked
+#print axioms Hex.Honey.Grow.ReefPanel24c1p1rWs44.ink
+#print axioms Hex.Honey.Grow.ReefPanel24c1p1rWs66.credit
+#print axioms Hex.Honey.Grow.ReefPanel24c1p1rWs66.checked
+#print axioms Hex.Honey.Grow.ReefPanel24c1p1rWs66.ink
+#print axioms Hex.Honey.Grow.ReefPanel24c1p3r6.allow
+#print axioms Hex.Honey.Grow.ReefPanel24c1p3r6.good
+#print axioms Hex.Honey.Grow.ReefPanel24c1p3r6.ink
+#print axioms Hex.Honey.Grow.ReefPanel24c1p3rWs0.credit
+#print axioms Hex.Honey.Grow.ReefPanel24c1p3rWs0.checked
+#print axioms Hex.Honey.Grow.ReefPanel24c1p3rWs0.ink
+#print axioms Hex.Honey.Grow.ReefPanel24c1p3rWs22.credit
+#print axioms Hex.Honey.Grow.ReefPanel24c1p3rWs22.checked
+#print axioms Hex.Honey.Grow.ReefPanel24c1p3rWs22.ink
+#print axioms Hex.Honey.Grow.ReefPanel24c1p4r6.denied
+#print axioms Hex.Honey.Grow.ReefPanel24c1p5r6.allow
+#print axioms Hex.Honey.Grow.ReefPanel24c1p5r6.good
+#print axioms Hex.Honey.Grow.ReefPanel24c1p5r6.ink
+#print axioms Hex.Honey.Grow.ReefPanel24c1p5rWs0.credit
+#print axioms Hex.Honey.Grow.ReefPanel24c1p5rWs0.checked
+#print axioms Hex.Honey.Grow.ReefPanel24c1p5rWs0.ink
+#print axioms Hex.Honey.Grow.ReefPanel24c1p5rWs22.credit
+#print axioms Hex.Honey.Grow.ReefPanel24c1p5rWs22.checked
+#print axioms Hex.Honey.Grow.ReefPanel24c1p5rWs22.ink
+#print axioms Hex.Honey.Grow.Saddle.Gauge.Reef.Attached.showcase
+#print axioms Hex.Honey.Grow.Saddle.Gauge.Reef.Balcony.mono

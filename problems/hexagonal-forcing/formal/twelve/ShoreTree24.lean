@@ -1,4 +1,8 @@
 import ReefCoverBook8x0
+import ReefCoverBook8x1
+import ReefCoverBook8x2
+import ReefCoverBook8x3
+import ReefCoverBook8x4
 import ReefRollBook7x0
 import ReefWay24
 

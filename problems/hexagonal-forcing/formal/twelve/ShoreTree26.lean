@@ -1,5 +1,6 @@
 import CliffPageBook4x0
 import CliffPageBook8x0
+import CliffPageBook8x1
 import CliffWay26
 import ShoreCount
 

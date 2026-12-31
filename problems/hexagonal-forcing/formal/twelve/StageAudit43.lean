@@ -1,97 +1,91 @@
-import GableCostBook2x31
-import GableCostBook2x32
-import GableCostBook2x33
-import GableCostBook2x34
-import GableCostBook2x35
-import GableCostBook2x36
-import GableCostBook2x37
-import GableCostBook2x38
-import GableCostBook2x39
-import GableCostBook2x40
-import GableCostBook2x41
-import GableCostBook2x42
-import GableCostBook2x43
-import GableCostBook2x44
-import GableCostBook2x45
-import GableCostBook2x46
-import GableCostBook2x47
-import GableCostBook2x48
-import GableCostBook2x49
-import GableCostBook2x50
-import GableCostBook2x51
-import GableCostBook2x52
-import GableCostBook2x53
-import GableCostBook2x54
-import GableCostBook2x55
-import GableCostBook2x56
-import GableCostBook2x57
-import GableCostBook2x58
-import GableCostBook2x59
-import GableCostBook2x60
-import GableCostBook2x61
+import GableCostBook2x84
+import GableCostBook2x85
+import GableCostBook2x86
+import GableCostBook2x87
+import GableCostBook2x88
+import GableCostBook2x89
+import GableCostBook2x90
+import GableCostBook2x91
+import GableCostBook2x92
+import GableCostBook2x93
+import GableCostBook2x94
+import GableCostBook2x95
+import GableCostBook2x96
+import GableCostBook2x97
+import GableCostBook2x98
+import GableCostBook2x99
+import GableCostBook2x100
+import GableCostBook2x101
+import GableCostBook2x102
+import GableCostBook2x103
+import GableCostBook2x104
+import GableCostBook2x105
+import GableCostBook2x106
+import GableCostBook2x107
+import GableCostBook2x108
+import GableCostBook2x109
+import GableCostBook2x110
+import GableCostBook2x111
+import GableCostBook2x112
+import GableCostBook2x113
+import GableCostBook2x114
+import GableCostBook2x115
+import GableCostBook2x116
+import GableCostBook2x117
+import GableCostBook2x118
+import GableCostBook2x119
+import GableCostBook2x120
+import GableCostBook2x121
+import GableCostBook2x122
+import GableCostBook2x123
+import GableCostBook2x124
+import GableCostBook2x125
+import GableCostBook2x126
+import GableCostBook2x127
+import GableCostBook2x128
+import GableCostBook2x129
+import GableCostBook2x130
+import GableCostBook2x131
+import GableCostBook2x132
+import GableCostBook2x133
+import GableCostBook2x134
+import GableCostBook2x135
+import GableCostBook2x136
+import GableCostBook2x137
+import GableCostBook2x138
+import GableCostBook2x139
+import GableCostBook2x140
+import GableCostBook2x141
+import GableCostBook2x142
+import GableCostBook2x143
+import GableCostBook2x144
+import GableCostBook2x145
+import GableCostBook2x146
+import GableCostBook2x147
+import GableCostBook2x148
+import GableCostBook2x149
+import GableCostBook2x150
+import GableCostBook2x151
+import GableCostBook2x152
+import GableCostBook2x153
+import GableCostBook2x154
+import GableCostBook2x155
+import GableCostBook2x156
+import GableCostBook2x157
+import GableCostBook2x158
+import GableCostBook2x159
+import GableCostBook2x160
+import GableCostBook2x161
+import GableCostBook2x162
+import GableCostBook2x163
+import GableCostBook2x164
+import GableCostBook2x165
+import GableCostBook2x166
+import GableCostBook2x167
+import GableCostBook2x168
 
 /-! Each reported constant is checked against the dependency whitelist by verify.py. -/
 
-#print axioms Hex.Honey.Grow.GableCost27x105.limb
-#print axioms Hex.Honey.Grow.GableCost27x106.limb
-#print axioms Hex.Honey.Grow.GableCost27x107.limb
-#print axioms Hex.Honey.Grow.GableCost27x108.limb
-#print axioms Hex.Honey.Grow.GableCost27x109.limb
-#print axioms Hex.Honey.Grow.GableCost27x110.limb
-#print axioms Hex.Honey.Grow.GableCost27x111.limb
-#print axioms Hex.Honey.Grow.GableCost27x112.limb
-#print axioms Hex.Honey.Grow.GableCost27x113.limb
-#print axioms Hex.Honey.Grow.GableCost27x114.limb
-#print axioms Hex.Honey.Grow.GableCost27x115.limb
-#print axioms Hex.Honey.Grow.GableCost27x116.limb
-#print axioms Hex.Honey.Grow.GableCost27x117.limb
-#print axioms Hex.Honey.Grow.GableCost27x118.limb
-#print axioms Hex.Honey.Grow.GableCost27x119.limb
-#print axioms Hex.Honey.Grow.GableCost27x120.limb
-#print axioms Hex.Honey.Grow.GableCost27x121.limb
-#print axioms Hex.Honey.Grow.GableCost27x122.limb
-#print axioms Hex.Honey.Grow.GableCost27x123.limb
-#print axioms Hex.Honey.Grow.GableCost27x124.limb
-#print axioms Hex.Honey.Grow.GableCost27x125.limb
-#print axioms Hex.Honey.Grow.GableCost27x126.limb
-#print axioms Hex.Honey.Grow.GableCost27x127.limb
-#print axioms Hex.Honey.Grow.GableCost27x128.limb
-#print axioms Hex.Honey.Grow.GableCost27x129.limb
-#print axioms Hex.Honey.Grow.GableCost27x130.limb
-#print axioms Hex.Honey.Grow.GableCost27x131.limb
-#print axioms Hex.Honey.Grow.GableCost27x132.limb
-#print axioms Hex.Honey.Grow.GableCost27x133.limb
-#print axioms Hex.Honey.Grow.GableCost27x134.limb
-#print axioms Hex.Honey.Grow.GableCost27x135.limb
-#print axioms Hex.Honey.Grow.GableCost27x136.limb
-#print axioms Hex.Honey.Grow.GableCost27x137.limb
-#print axioms Hex.Honey.Grow.GableCost27x138.limb
-#print axioms Hex.Honey.Grow.GableCost27x139.limb
-#print axioms Hex.Honey.Grow.GableCost27x140.limb
-#print axioms Hex.Honey.Grow.GableCost27x141.limb
-#print axioms Hex.Honey.Grow.GableCost27x142.limb
-#print axioms Hex.Honey.Grow.GableCost27x143.limb
-#print axioms Hex.Honey.Grow.GableCost27x144.limb
-#print axioms Hex.Honey.Grow.GableCost27x145.limb
-#print axioms Hex.Honey.Grow.GableCost27x146.limb
-#print axioms Hex.Honey.Grow.GableCost27x147.limb
-#print axioms Hex.Honey.Grow.GableCost27x148.limb
-#print axioms Hex.Honey.Grow.GableCost27x149.limb
-#print axioms Hex.Honey.Grow.GableCost27x150.limb
-#print axioms Hex.Honey.Grow.GableCost27x151.limb
-#print axioms Hex.Honey.Grow.GableCost27x152.limb
-#print axioms Hex.Honey.Grow.GableCost27x153.limb
-#print axioms Hex.Honey.Grow.GableCost27x154.limb
-#print axioms Hex.Honey.Grow.GableCost27x155.limb
-#print axioms Hex.Honey.Grow.GableCost27x156.limb
-#print axioms Hex.Honey.Grow.GableCost27x157.limb
-#print axioms Hex.Honey.Grow.GableCost27x158.limb
-#print axioms Hex.Honey.Grow.GableCost27x159.limb
-#print axioms Hex.Honey.Grow.GableCost27x160.limb
-#print axioms Hex.Honey.Grow.GableCost27x161.limb
-#print axioms Hex.Honey.Grow.GableCost27x162.limb
-#print axioms Hex.Honey.Grow.GableCost27x163.limb
-#print axioms Hex.Honey.Grow.GableCost27x164.limb
 #print axioms Hex.Honey.Grow.GableCost27x165.limb
 #print axioms Hex.Honey.Grow.GableCost27x166.limb
 #print axioms Hex.Honey.Grow.GableCost27x167.limb
@@ -435,3 +429,83 @@ import GableCostBook2x61
 #print axioms Hex.Honey.Grow.GableCost29x55.limb
 #print axioms Hex.Honey.Grow.GableCost29x56.limb
 #print axioms Hex.Honey.Grow.GableCost29x57.limb
+#print axioms Hex.Honey.Grow.GableCost27x85.limb
+#print axioms Hex.Honey.Grow.GableCost27x86.limb
+#print axioms Hex.Honey.Grow.GableCost27x87.limb
+#print axioms Hex.Honey.Grow.GableCost27x88.limb
+#print axioms Hex.Honey.Grow.GableCost27x89.limb
+#print axioms Hex.Honey.Grow.GableCost27x90.limb
+#print axioms Hex.Honey.Grow.GableCost27x91.limb
+#print axioms Hex.Honey.Grow.GableCost27x92.limb
+#print axioms Hex.Honey.Grow.GableCost27x93.limb
+#print axioms Hex.Honey.Grow.GableCost27x94.limb
+#print axioms Hex.Honey.Grow.GableCost27x95.limb
+#print axioms Hex.Honey.Grow.GableCost27x96.limb
+#print axioms Hex.Honey.Grow.GableCost27x97.limb
+#print axioms Hex.Honey.Grow.GableCost27x98.limb
+#print axioms Hex.Honey.Grow.GableCost27x99.limb
+#print axioms Hex.Honey.Grow.GableCost27x100.limb
+#print axioms Hex.Honey.Grow.GableCost27x101.limb
+#print axioms Hex.Honey.Grow.GableCost27x102.limb
+#print axioms Hex.Honey.Grow.GableCost27x103.limb
+#print axioms Hex.Honey.Grow.GableCost27x104.limb
+#print axioms Hex.Honey.Grow.GableCost27x105.limb
+#print axioms Hex.Honey.Grow.GableCost27x106.limb
+#print axioms Hex.Honey.Grow.GableCost27x107.limb
+#print axioms Hex.Honey.Grow.GableCost27x108.limb
+#print axioms Hex.Honey.Grow.GableCost27x109.limb
+#print axioms Hex.Honey.Grow.GableCost27x110.limb
+#print axioms Hex.Honey.Grow.GableCost27x111.limb
+#print axioms Hex.Honey.Grow.GableCost27x112.limb
+#print axioms Hex.Honey.Grow.GableCost27x113.limb
+#print axioms Hex.Honey.Grow.GableCost27x114.limb
+#print axioms Hex.Honey.Grow.GableCost27x115.limb
+#print axioms Hex.Honey.Grow.GableCost27x116.limb
+#print axioms Hex.Honey.Grow.GableCost27x117.limb
+#print axioms Hex.Honey.Grow.GableCost27x118.limb
+#print axioms Hex.Honey.Grow.GableCost27x119.limb
+#print axioms Hex.Honey.Grow.GableCost27x120.limb
+#print axioms Hex.Honey.Grow.GableCost27x121.limb
+#print axioms Hex.Honey.Grow.GableCost27x122.limb
+#print axioms Hex.Honey.Grow.GableCost27x123.limb
+#print axioms Hex.Honey.Grow.GableCost27x124.limb
+#print axioms Hex.Honey.Grow.GableCost27x125.limb
+#print axioms Hex.Honey.Grow.GableCost27x126.limb
+#print axioms Hex.Honey.Grow.GableCost27x127.limb
+#print axioms Hex.Honey.Grow.GableCost27x128.limb
+#print axioms Hex.Honey.Grow.GableCost27x129.limb
+#print axioms Hex.Honey.Grow.GableCost27x130.limb
+#print axioms Hex.Honey.Grow.GableCost27x131.limb
+#print axioms Hex.Honey.Grow.GableCost27x132.limb
+#print axioms Hex.Honey.Grow.GableCost27x133.limb
+#print axioms Hex.Honey.Grow.GableCost27x134.limb
+#print axioms Hex.Honey.Grow.GableCost27x135.limb
+#print axioms Hex.Honey.Grow.GableCost27x136.limb
+#print axioms Hex.Honey.Grow.GableCost27x137.limb
+#print axioms Hex.Honey.Grow.GableCost27x138.limb
+#print axioms Hex.Honey.Grow.GableCost27x139.limb
+#print axioms Hex.Honey.Grow.GableCost27x140.limb
+#print axioms Hex.Honey.Grow.GableCost27x141.limb
+#print axioms Hex.Honey.Grow.GableCost27x142.limb
+#print axioms Hex.Honey.Grow.GableCost27x143.limb
+#print axioms Hex.Honey.Grow.GableCost27x144.limb
+#print axioms Hex.Honey.Grow.GableCost27x145.limb
+#print axioms Hex.Honey.Grow.GableCost27x146.limb
+#print axioms Hex.Honey.Grow.GableCost27x147.limb
+#print axioms Hex.Honey.Grow.GableCost27x148.limb
+#print axioms Hex.Honey.Grow.GableCost27x149.limb
+#print axioms Hex.Honey.Grow.GableCost27x150.limb
+#print axioms Hex.Honey.Grow.GableCost27x151.limb
+#print axioms Hex.Honey.Grow.GableCost27x152.limb
+#print axioms Hex.Honey.Grow.GableCost27x153.limb
+#print axioms Hex.Honey.Grow.GableCost27x154.limb
+#print axioms Hex.Honey.Grow.GableCost27x155.limb
+#print axioms Hex.Honey.Grow.GableCost27x156.limb
+#print axioms Hex.Honey.Grow.GableCost27x157.limb
+#print axioms Hex.Honey.Grow.GableCost27x158.limb
+#print axioms Hex.Honey.Grow.GableCost27x159.limb
+#print axioms Hex.Honey.Grow.GableCost27x160.limb
+#print axioms Hex.Honey.Grow.GableCost27x161.limb
+#print axioms Hex.Honey.Grow.GableCost27x162.limb
+#print axioms Hex.Honey.Grow.GableCost27x163.limb
+#print axioms Hex.Honey.Grow.GableCost27x164.limb

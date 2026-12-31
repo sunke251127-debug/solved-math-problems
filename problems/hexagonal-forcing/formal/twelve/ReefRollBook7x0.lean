@@ -1,13 +1,19 @@
 import ReefBunchBook6x0
 import ReefBunchBook6x1
 import ReefBunchBook6x2
+import ReefBunchBook6x3
+import ReefBunchBook6x4
 import ReefPageBook2x0
+import ReefPageBook2x1
 import ReefPageBook5x0
 import ReefPageBook5x1
 import ReefPageBook5x2
 import ReefPageBook5x3
 import ReefPageBook5x4
 import ReefPageBook5x5
+import ReefPageBook5x6
+import ReefPageBook5x7
+import ReefPageBook5x8
 import ShoreCount
 
 section

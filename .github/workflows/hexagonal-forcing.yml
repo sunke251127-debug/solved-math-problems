@@ -5,10 +5,14 @@ on:
     branches: [main]
     paths:
       - "problems/hexagonal-forcing/**"
+      # The radial extension builds its own complete import closure.
+      - "!problems/hexagonal-forcing/radial/**"
       - ".github/workflows/hexagonal-forcing.yml"
   pull_request:
     paths:
       - "problems/hexagonal-forcing/**"
+      # The radial extension builds its own complete import closure.
+      - "!problems/hexagonal-forcing/radial/**"
       - ".github/workflows/hexagonal-forcing.yml"
   workflow_dispatch:
 
@@ -176,7 +180,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        stage: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
+        stage: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]
     needs: [lean, pages]
     runs-on: ubuntu-24.04
     timeout-minutes: 350
@@ -228,7 +232,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        stage: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34]
+        stage: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33]
     needs: [lean, pages, trunks]
     runs-on: ubuntu-24.04
     timeout-minutes: 350
