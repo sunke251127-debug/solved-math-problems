@@ -210,6 +210,102 @@ def bases(t):
         yield name,frozenset(map(tuple,data['cells']))
 
 
+# Menus are used to find a first small witness only. Membership of a
+# particular board in a precomputed catalogue is never used by check().
+from functools import cache
+from trees import orientations, layouts, Site, transform
+from split38 import LEAF, BRANCH
+
+SMALL=(2,0,())
+EXTENDED=(5,0,((1,(LEAF,)),))
+SIDES44=((6,1,((1,(LEAF,)),)),(0,1,((1,((8,0,()),)),)))
+SIDES57=(0,2,((1,(LEAF,)),(1,(LEAF,))))
+
+
+def joints(t):
+    a=EXTENDED if t.endswith('1') else SMALL
+    if t[0]=='a':
+        yield a,BRANCH,BRANCH
+    if t[0]=='b':
+        for v in SIDES44:
+            yield a,BRANCH,v
+    if t[0]=='c':
+        yield a,LEAF,SIDES57
+    if t=='d0':
+        yield (4,0,()),BRANCH,BRANCH
+    if t=='d1':
+        yield (4,0,((0,(BRANCH,)),)),BRANCH,BRANCH
+    if t=='e':
+        yield (2,1,((1,(LEAF,)),)),LEAF,BRANCH
+
+
+@cache
+def extensions(Y):
+    P=Poset(Y|Site(O,0).cap())
+    return tuple(rays(P,Y))
+
+
+def shift(g,s):
+    if g is None:
+        return
+    p,d,b=g
+    return min(transform([p],O,0,s.p,s.i)),(s.i+d)%6,b
+
+
+def places(T,s,R,extend):
+    forbidden=closed(T)-{s.p}
+    U=sorted(orientations(R),key=lambda b:(max(abs(x)+abs(y) for x,y in b),sorted(b)))
+    for Y in U:
+        S=transform(Y,O,0,s.p,s.i)
+        if forbidden&S:
+            continue
+        for q in extensions(Y) if extend else (None,):
+            g=shift(q,s)
+            if g is None or direct(g,T|S):
+                yield S,g
+
+
+def selections(T,sites,arms,off,A=frozenset(),J=()):
+    i=len(J)
+    if i==3:
+        yield T|A,J
+        return
+    for X,g in places(T,sites[i],arms[i],i not in off):
+        if closed(X)&A:
+            continue
+        B=T|X|A
+        if any(h and not direct(h,B) for h in (*J,g)):
+            continue
+        if g and any(h and not clear(ray(g)[0],ray(h)[0]) for h in J):
+            continue
+        yield from selections(T,sites,arms,off,A|X,J+(g,))
+
+
+def assemble(t):
+    k,L,off,_=TASKS[t]
+    shapes=sorted(layouts(3),key=lambda x:(sorted(x[0]),sorted((s.p,s.i) for s in x[1])))
+    checked=0
+    for arms in joints(t):
+        print('Menus',t,[len(orientations(i)) for i in arms],flush=True)
+        for T,F in shapes:
+            r,s=sorted(F,key=lambda j:(j.p,j.i))
+            for sites in ((Site(O,0),r,s),(Site(O,0),s,r)):
+                for A,R in selections(T,sites,arms,off):
+                    P=Poset(A)
+                    Q={block(P,g[0]) for g in R if g}
+                    if paid(P,Q)[1]!=k:
+                        checked+=1
+                        if checked>1000:
+                            raise ValueError(('too many false placements',t))
+                        continue
+                    directions=[next((g for g in R if g and g[0] in X),None)
+                                for X in order(P,L)]
+                    w=dict(cells=sorted(A),rays=directions)
+                    w.update(check(t,w))
+                    return w
+    return None
+
+
 def search():
     found={}
     for t in TASKS:
@@ -221,6 +317,11 @@ def search():
                 found[t]=result
                 print('Witness',t,json.dumps(result,separators=(',',':')),flush=True)
                 break
+        if t not in found:
+            w=assemble(t)
+            if w:
+                found[t]=w
+                print('Witness',t,json.dumps(w,separators=(',',':')),flush=True)
     return found
 
 

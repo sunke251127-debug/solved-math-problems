@@ -1,15 +1,12 @@
 {
   "geometry": {
-    "test": [
-      "two_hub"
-    ],
     "search": [
       "single_hub"
     ]
   },
-  "duo": {
+  "lone": {
     "roots": [
-      "HearthKeys"
+      "SoleModels"
     ]
   }
 }
