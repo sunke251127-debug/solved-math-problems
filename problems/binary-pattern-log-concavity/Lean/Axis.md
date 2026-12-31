@@ -1997,13 +1997,13 @@ $$
 
 ### The width-three estimate at minimum score one
 
-The [two-width criterion](Patterns/AxisFlowSixSpreadGap.lean) is the current reduction for $P=3,K=1$. It gives $E(3,1)=[0,\infty)$ if and only if every supported center satisfies
+For $P=3,K=1$, the [exact infimum](Patterns/AxisFlowPathLineInitial.lean) is $2/3-4z/27$ on $[0,5]$, and no finite center attains it there. The [two-width criterion](Patterns/AxisFlowSixSpreadGap.lean) first reduces the full ray $E(3,1)=[0,\infty)$ to the inequality
 
 $$
 G\ge 2/3-4z/27\qquad(4\le p\le5,\ k\ge4,\ z>1).
 $$
 
-Length and score have no upper bound. These two widths remain open in Lean.
+The [remaining ranges](Patterns/AxisFlowPathLineRemainder.lean) are $p=4,\ 4\le k\le14,\ 28/5<z<29$ and $p=5,\ k\ge4,\ z>5$. The inequality on these two ranges, at every length with positive central weight, is equivalent to the full ray.
 
 At actual width $p=3$, the [two extra positions](Patterns/AxisFlowTrioFirst.lean) in an even row give multiplicities $1,2,3$ for three consecutive terms. Their [square estimate](Patterns/AxisFlowTrioSquares.lean) leads to
 
@@ -2029,6 +2029,10 @@ In the interior reverse comparison the [placement inequality](Patterns/AxisFlowR
 The [forward comparison](Patterns/AxisFlowSixSpreadForward.lean) for $p=6$ retains [five coefficients](Patterns/AxisFlowSixWindowChain.lean) with weights $5,4,3,2,1$. For $t<3q$ the [integer cover](Patterns/AxisFlowPackSixCover.lean) selects one of two bounds. For $t\ge3q$ the [long-range inequality](Patterns/AxisFlowPackSixLong.lean) permits the reverse ratio.
 
 For a pair of hit counts $i,j$, the remaining correction is a multiple of $(i-j)^2-(i+j)$. The [mean position](Patterns/AxisFlowSixSpreadMean.lean) fixes this multiplier for each total $i+j$. Ultra log-concavity makes the weighted sum nonpositive. This proves the [strict bound from width six onward](Patterns/AxisFlowSixSpreadGap.lean) and removes $p=6$ from the [previous criterion](Patterns/AxisFlowSevenThree.lean).
+
+At widths four and five, [pair the roots](Patterns/AxisFlowPathPairsArrange.lean) of the path polynomial starting from the two ends. The parameters $x,y$ of each pair satisfy $x+y\le5$. An unpaired parameter is at most one for an even path and at most two for an odd path.
+
+For $x,y\ge0$ and $x+y\le2u$, the bound $xy\le u(x+y)/2$ puts $(x+y,xy)$ inside the [triangle](Patterns/AxisFlowPathLineTriangle.lean) with vertices $(0,0),(2u,0),(2u,u^2)$. This turns the comparison for a pair into [three finite checks](Patterns/AxisFlowPathGridFour.lean) with their mixed products. The [block estimates](Patterns/AxisFlowPathLineIntervals.lean) then give a [strict bound](Patterns/AxisFlowPathLineMedium.lean) through $28/5$ at width four and through $5$ at width five. The separated minor also covers $k\ge15$ or $z\ge29$ at width four above $28/5$.
 
 <a name="pieces"></a>
 

@@ -1888,3 +1888,26 @@ example : valid 3 1 = Set.Ici 0 ↔
     ∀ z : ℝ, 1 < z → ∀ c : Center, 4 ≤ c.p → c.p ≤ 5 → 4 ≤ c.k →
       0 < c.row z c.k → 2/3-4*z/27 ≤ c.gap z :=
   SixSpread.two_widths_iff
+
+example (m : ℕ) : PathPairs.Grouped 1 m (PathSpectrum.path (2*m)) :=
+  PathPairs.even m
+
+example (m : ℕ) : PathPairs.Grouped 2 m (PathSpectrum.path (2*m+1)) :=
+  PathPairs.odd m
+
+example (hp : c.p=4) (hk : 4 ≤ c.k) (hz : 1 ≤ z) (hu : z ≤ 28/5)
+    (hi : 0 < c.row z c.k) : 2/3-4*z/27 < c.gap z :=
+  PathLine.four hp hk hz hu hi
+
+example (hp : c.p=5) (hk : 4 ≤ c.k) (hz : 1 ≤ z) (hu : z ≤ 5)
+    (hi : 0 < c.row z c.k) : 2/3-4*z/27 < c.gap z :=
+  PathLine.five hp hk hz hu hi
+
+example : Set.Icc (0:ℝ) 5 ⊆ valid 3 1 := PathLine.initial
+
+example (hz : z ∈ Set.Icc (0:ℝ) 5) :
+    IsGLB (values 3 1 z) (2/3-4*z/27) ∧ 2/3-4*z/27 ∉ values 3 1 z :=
+  PathLine.formula hz
+
+example : valid 3 1 = Set.Ici 0 ↔ PathLine.Four ∧ PathLine.Five :=
+  PathLine.remaining
