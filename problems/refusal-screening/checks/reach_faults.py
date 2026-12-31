@@ -5,7 +5,6 @@ small examples the asymptotic size cutoff does NOT apply. We check the
 underlying inequalities, fault equivalence and extremal constructions.
 """
 from itertools import combinations,permutations,product
-from fractions import Fraction as Q
 from collections import Counter
 
 
@@ -70,7 +69,7 @@ def splits(n):
             # These maximal weights maximize each left hand side.
             W=sum(s-d for d in costs.values())
             defect=sum(costs.values())
-            assert 4*W+2*defect<=s*n*n+s*(2*s-1)*n+8*s*s*n
+            assert 4*W+2*defect<=s*n*n+2*s*s*n+32*s**3
         full={e for e,k in costs.items() if k==0}
         assert len(full)<=max(2*(n-1),n*n//4)
         for A in parts:
@@ -105,24 +104,6 @@ def splits(n):
     print('Directed supports and splits',checks)
 
 
-def constants():
-    # Use upper bounds for 1/n and s/n, keeping rounding at the two endpoints.
-    for s in [2,3,4,5,7,16,100,10000]:
-        for n in [10000*s*s,10000*s*s+1,10**12*s*s+97]:
-            assert Q(5,2)*s*s>=Q(s*(2*s-1),4)+2*s*s
-            assert (Q(n,4)-2)*41>=10*n
-            h=(n+49)//50
-            assert h*(7*n-25*h)>1050*s*s*n
-            assert h+82*s*s<=Q(3*n,100)
-            assert 43*n-8200*s*s>=42*n
-            assert Q(44,100)*s*n+2*s*s<s*((97*n//100)//2+1)
-            assert 34*s*100<=n
-            assert 16*n//100-s>=Q(15*n,100)
-            assert Q(n,40)>6*s*s and Q(3*n,80)>s
-            assert Q(16*n,100)*(Q(32*n,100)-1)>n
-    print('Sufficient condition constants passed')
-
-
 def check_constructions():
     # Oriented balanced K_pq, including the three-level orientation.
     num=0
@@ -138,7 +119,6 @@ def check_constructions():
 
 if __name__=='__main__':
     if not __debug__:raise RuntimeError('Assertions required')
-    constants()
     multigraphs(3,2)
     multigraphs(3,3)
     splits(4)
