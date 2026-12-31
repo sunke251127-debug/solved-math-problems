@@ -1,0 +1,14 @@
+name = "refusalScreening"
+version = "0.1.0"
+
+defaultTargets = ["Audit"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.28.0"
+
+[[lean_lib]]
+name = "Audit"
+globs = ["Game", "Upper", "Lower", "Sharp", "Front", "Order", "Triple", "Rounds", "Sheet", "Ratio", "Comb", "Envelope", "Universal", "SuffixGame", "SuffixLower", "SuffixUpper", "RectSys", "RectRec", "RectFixed", "RectCuts", "RectJoin", "RectPlay", "RectCases", "RectLower", "RectSeq", "RectUpper", "RectBinary", "RectTools", "RectTree", "PairPerm", "PairBlock", "PairLoss", "PairLink", "PairWeight", "PairVertex", "PairSum", "PairGround", "PairSharp", "PairExact", "PairWalk", "PairStep", "PairCount", "PairStability", "BatchCore", "BatchPolicy", "BatchUnion", "BatchLimit", "CubeProduct", "CubeShift", "CubeBound", "CubeLink", "CubeGame", "PortCore", "PortExpose", "PortGame", "PortTensor", "PortPower", "PortModes", "PortSphere", "PortScale", "HitDual", "HitGap", "Audit"]
