@@ -33,7 +33,15 @@ def run():
     print(ver,flush=True)
     with tempfile.TemporaryDirectory(prefix="screening-") as d:
         env=os.environ.copy()
-        deps=sorted(root.glob(".lake/packages/*/.lake/build/lib/lean"))
+        # Lake places transitive packages next to mathlib in a project,
+        # and under mathlib/.lake/packages in a standalone checkout.
+        packages=root/".lake/packages"
+        if root.parent.name=="packages" and root.parent.parent.name==".lake":
+            packages=root.parent
+        deps=sorted(p for p in packages.glob("*/.lake/build/lib/lean")
+                    if p.is_dir() and p.resolve()!=lib)
+        assert len(MODULES)==len(set(MODULES))
+        assert set(MODULES)=={p.stem for p in HERE.glob("*.lean")}
         env["LEAN_PATH"]=os.pathsep.join(map(str,[d,lib,*deps]))
         for nm in MODULES:
             fn=nm+".lean"
@@ -47,7 +55,7 @@ def run():
             if proc.returncode or 'warning:' in proc.stdout:raise RuntimeError(fn)
             print(fn,"PASS",flush=True)
         pairs=re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]",proc.stdout)
-        assert {nm for nm,_ in pairs}==EXPECTED,pairs
+        assert len(pairs)==len(EXPECTED) and {nm for nm,_ in pairs}==EXPECTED,pairs
         for nm,x in pairs:
             if set(x.split(", ")) - {"propext","Classical.choice","Quot.sound"}:
                 raise ValueError((nm,x))
