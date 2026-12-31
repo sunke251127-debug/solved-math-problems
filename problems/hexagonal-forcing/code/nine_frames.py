@@ -91,7 +91,13 @@ FORMS = {
 
 @cache
 def spec(tag, j):
-    q, first, last, k, low = FORMS[tag]
+    return sites_for(FORMS[tag], j)
+
+
+@cache
+def sites_for(form, j):
+    """Build an ordered seat table without modifying the order-nine family index."""
+    q, first, last, k, low = form
     C = centres(q)[j]
     if q == 4:
         return C, [Posts[a] for a in 'ABC'], [(0, 1), (0, 2)]

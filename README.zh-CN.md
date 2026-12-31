@@ -12,7 +12,7 @@ $$
 H(1)=1,\qquad H(2)=13,\qquad H(k)=\left\lceil\frac{35k-17}{4}\right\rceil\quad(k\ge3).
 $$
 
-每个更大的整数规模都可实现。**首次小于 $9k-5$ 是 $k=7$ 时的 57 面图**。Lean 验证了精确阈值、极限 $35/4$ 以及附加源汇差条件的极值。[Lean 完整分类](problems/hexagonal-forcing/formal/SmallResult.lean)给出 $k=1,2,3,4$ 时分别有 **1、1、4、8 种最优形状**。[首对同谱形状](problems/hexagonal-forcing/notes/17-最优形状与强迫谱的形式化.md)出现在 $k=4$。$k=10$ 的全部面积最优图总数仍依赖[有限计算](problems/hexagonal-forcing/notes/12-最优形状的树上分类.md)。
+每个更大的整数规模都可实现。**首次小于 $9k-5$ 是 $k=7$ 时的 57 面图**。Lean 验证了精确阈值、极限 $35/4$ 以及附加源汇差条件的极值。[Lean 完整分类](problems/hexagonal-forcing/formal/SmallResult.lean)给出 $k=1,2,3,4$ 时分别有 **1、1、4、8 种最优形状**。[首对同谱形状](problems/hexagonal-forcing/notes/17-最优形状与强迫谱的形式化.md)出现在 $k=4$。
 
 [Lean 还证明了树宽的精确分类](problems/hexagonal-forcing/formal/TightWidth.lean)。最优规模下，单格的树宽为 2，其余均为 3。多用一格且 $k\ge2$ 时，树宽 3 总能达到，树宽 4 当且仅当 $k\ge9$ 才能达到。[联合分类](problems/hexagonal-forcing/notes/18-外层取等与树宽的联合分类.md)覆盖所有外层格数最少的规模。
 
@@ -54,9 +54,13 @@ $n>0$ 时，Lean 已给出 [$J(4n+3)$ 的精确值](problems/hexagonal-forcing/f
 
 十六阶的[十一种有向区域树](problems/hexagonal-forcing/notes/57-普通叶数恒等式与十六阶的十一种区域树.md)都能实现无对称图。其中两种还各有半转和换色反射的例子。[十五种组合](problems/hexagonal-forcing/notes/58-十六阶区域树与格点对称群的十五种组合.md)均已从[每张 136 格的坐标](problems/hexagonal-forcing/data/sixteen.json)给出 [Lean 证明](problems/hexagonal-forcing/formal/twelve/FifteenPairs.lean)。[图册](problems/hexagonal-forcing/data/sixteen.svg)每种列一例。
 
-十阶有[32 种带权区域树](problems/hexagonal-forcing/notes/59-十阶最优图的三十二种带权区域树.md)。只看区域格数和共用端数得到 29 种记录，[增加一个邻接判据](problems/hexagonal-forcing/formal/twelve/ProfileTen.lean)恰好区分三对冲突。Lean 证明[树型与对称类型共有 39 种组合](problems/hexagonal-forcing/notes/60-十阶的三十九种树型与对称类型组合.md)，[图册](problems/hexagonal-forcing/data/books10.svg)逐种列出 84 格实例。十阶全部 2,210,800 个几何全等类的计数仍属计算结果。
+十阶有[32 种带权区域树](problems/hexagonal-forcing/notes/59-十阶最优图的三十二种带权区域树.md)。只看区域格数和共用端数得到 29 种记录，[增加一个邻接判据](problems/hexagonal-forcing/formal/twelve/ProfileTen.lean)恰好区分三对冲突。Lean 证明[树型与对称类型共有 39 种组合](problems/hexagonal-forcing/notes/60-十阶的三十九种树型与对称类型组合.md)，[图册](problems/hexagonal-forcing/data/books10.svg)逐种列出 84 格实例。
 
-十阶已有[21 种树型的完整形状分类](problems/hexagonal-forcing/notes/84-四十六格侧的完整计数与二十一型汇总.md)，合计 **997,659** 个全等类，包含[全部 1,512 个非平凡对称类](problems/hexagonal-forcing/formal/twelve/SummitTen.lean)。其中半转 988 类、保色反射 47 类、换色反射 477 类。由[其余 11 型的存在性](problems/hexagonal-forcing/formal/twelve/CrestReport.lean)得 $N(10)\ge997{,}670$。总数 2,210,800 仍属计算结果。判断是否属于这 21 型，[最少需要四项固定读数或三次自适应查询](problems/hexagonal-forcing/notes/85-判定二十一型的最短固定和自适应方案.md)。
+十阶的[全部 32 种树型](problems/hexagonal-forcing/notes/102-十阶最优形状的完整计数.md)共 **2,210,800** 个全等类。仅按平移和旋转合并时有 **4,421,076** 类。[计数定理](problems/hexagonal-forcing/formal/twelve/GableEnd.lean)给出 2,209,288 个不对称类，其余 1,512 个中半转 988 类、保色反射 47 类、换色反射 477 类。[一至十二阶合计](problems/hexagonal-forcing/formal/twelve/AtlasWorld.lean)为 **3,127,437** 类。
+
+十阶三方端有[五类分组](problems/hexagonal-forcing/notes/103-十阶三方端的五类读数与全部最短容错方案.md)。原始读数的[全部极小方案](problems/hexagonal-forcing/notes/104-原始读数的全部极小分组方案.md)和[允许重复时的八个容错公式](problems/hexagonal-forcing/notes/105-重复读数的奇偶下界与精确容错代价.md)已列出。按全等类等概率抽取，识别分组最省的首问是 37，恢复完整树型则是 64。见[每个深度预算下的最优策略](problems/hexagonal-forcing/notes/106-按最优形状均匀抽取时的最短识别树.md)。
+
+从完整单侧格数表恢复分组，[有歧义的阶数](problems/hexagonal-forcing/notes/93-五臂构造与分组歧义的全部阶数.md)恰为 38 及 $46+4n$（$n\ge0$）。分组数与差额表数的[最小拟周期](problems/hexagonal-forcing/notes/100-全部三方端分组与差额表的最小拟周期.md)分别为 16、240。Lean 覆盖实图必要条件和算术模型，任意长度的坐标实现另用数学证明和有限计算。
 
 把同一三方端的三个单侧格数归为一组。给定完整分布，首次不能唯一恢复这些分组的阶数是 [38](problems/hexagonal-forcing/notes/90-三方端读数分组的首次歧义.md)。两张 [329 格的实图](problems/hexagonal-forcing/data/split38.json)有相同的 94 次读数，但分组不同，最大独立集总数也不同。见[最小性与两图证明](problems/hexagonal-forcing/formal/twelve/SplitCollision.lean)和[互补差额的精确参数谱](problems/hexagonal-forcing/notes/87-互补差额的精确参数谱.md)。
 

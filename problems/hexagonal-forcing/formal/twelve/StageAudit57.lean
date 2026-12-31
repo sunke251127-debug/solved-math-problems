@@ -1,0 +1,57 @@
+import PollenCheck1
+
+/-! Each reported constant is checked against the dependency whitelist by verify.py. -/
+
+#print axioms Hex.Honey.Books.Sections.Policy.Pollen.Round1.valid
+#print axioms Hex.Honey.Books.Sections.Policy.Pollen.Round1.bound
+#print axioms Hex.Honey.Books.Sections.Policy.Pollen.Round1.final_cost
+#print axioms Hex.Honey.Books.Sections.Policy.Pollen.Round1.base
+#print axioms Hex.Honey.Books.Sections.Policy.Pollen.Round1.table
+#print axioms Hex.Honey.Books.Sections.Policy.Pollen.Round1.launch
+#print axioms Hex.Honey.Books.Sections.Policy.Pollen.Round1.policy0
+#print axioms Hex.Honey.Books.Sections.Policy.Pollen.Round1.policy1
+#print axioms Hex.Honey.Books.Sections.Policy.Pollen.Round1.policy2
+#print axioms Hex.Honey.Books.Sections.Policy.Pollen.Round1.block0
+#print axioms Hex.Honey.Books.Sections.Policy.Pollen.Round1.block1024
+#print axioms Hex.Honey.Books.Sections.Policy.Pollen.Round1.block1056
+#print axioms Hex.Honey.Books.Sections.Policy.Pollen.Round1.block1088
+#print axioms Hex.Honey.Books.Sections.Policy.Pollen.Round1.block1120
+#print axioms Hex.Honey.Books.Sections.Policy.Pollen.Round1.block1152
+#print axioms Hex.Honey.Books.Sections.Policy.Pollen.Round1.block1184
+#print axioms Hex.Honey.Books.Sections.Policy.Pollen.Round1.block1216
+#print axioms Hex.Honey.Books.Sections.Policy.Pollen.Round1.block1248
+#print axioms Hex.Honey.Books.Sections.Policy.Pollen.Round1.block128
+#print axioms Hex.Honey.Books.Sections.Policy.Pollen.Round1.block1280
+#print axioms Hex.Honey.Books.Sections.Policy.Pollen.Round1.block1312
+#print axioms Hex.Honey.Books.Sections.Policy.Pollen.Round1.block1568
+#print axioms Hex.Honey.Books.Sections.Policy.Pollen.Round1.block160
+#print axioms Hex.Honey.Books.Sections.Policy.Pollen.Round1.block1824
+#print axioms Hex.Honey.Books.Sections.Policy.Pollen.Round1.block192
+#print axioms Hex.Honey.Books.Sections.Policy.Pollen.Round1.block224
+#print axioms Hex.Honey.Books.Sections.Policy.Pollen.Round1.block256
+#print axioms Hex.Honey.Books.Sections.Policy.Pollen.Round1.block288
+#print axioms Hex.Honey.Books.Sections.Policy.Pollen.Round1.block32
+#print axioms Hex.Honey.Books.Sections.Policy.Pollen.Round1.block320
+#print axioms Hex.Honey.Books.Sections.Policy.Pollen.Round1.block352
+#print axioms Hex.Honey.Books.Sections.Policy.Pollen.Round1.block384
+#print axioms Hex.Honey.Books.Sections.Policy.Pollen.Round1.block416
+#print axioms Hex.Honey.Books.Sections.Policy.Pollen.Round1.block448
+#print axioms Hex.Honey.Books.Sections.Policy.Pollen.Round1.block480
+#print axioms Hex.Honey.Books.Sections.Policy.Pollen.Round1.block512
+#print axioms Hex.Honey.Books.Sections.Policy.Pollen.Round1.block544
+#print axioms Hex.Honey.Books.Sections.Policy.Pollen.Round1.block576
+#print axioms Hex.Honey.Books.Sections.Policy.Pollen.Round1.block608
+#print axioms Hex.Honey.Books.Sections.Policy.Pollen.Round1.block64
+#print axioms Hex.Honey.Books.Sections.Policy.Pollen.Round1.block640
+#print axioms Hex.Honey.Books.Sections.Policy.Pollen.Round1.block672
+#print axioms Hex.Honey.Books.Sections.Policy.Pollen.Round1.block704
+#print axioms Hex.Honey.Books.Sections.Policy.Pollen.Round1.block736
+#print axioms Hex.Honey.Books.Sections.Policy.Pollen.Round1.block768
+#print axioms Hex.Honey.Books.Sections.Policy.Pollen.Round1.block800
+#print axioms Hex.Honey.Books.Sections.Policy.Pollen.Round1.block832
+#print axioms Hex.Honey.Books.Sections.Policy.Pollen.Round1.block864
+#print axioms Hex.Honey.Books.Sections.Policy.Pollen.Round1.block896
+#print axioms Hex.Honey.Books.Sections.Policy.Pollen.Round1.block928
+#print axioms Hex.Honey.Books.Sections.Policy.Pollen.Round1.block96
+#print axioms Hex.Honey.Books.Sections.Policy.Pollen.Round1.block960
+#print axioms Hex.Honey.Books.Sections.Policy.Pollen.Round1.block992
