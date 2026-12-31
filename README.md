@@ -10,7 +10,7 @@ With at most $r$ fixed refusals and a feasible positive integer target $T$, the 
 
 [All proofs](problems/refusal-screening/README.md) · [Exact batch costs](problems/refusal-screening/proofs/rounds.pdf) · [Ground sets and stability](problems/refusal-screening/proofs/setpairs.pdf) · [Small minimal hitting sets](problems/refusal-screening/proofs/hitsets.pdf) · [Finite certificates](problems/refusal-screening/checks/README.md)
 
-The manuscripts are available for review. The weighted set-pair inequality and the stronger ground-set threshold have separate written proofs outside the formal checks.
+The manuscripts are available for review. The [weighted inequality for nested subspaces](problems/refusal-screening/proofs/hitsets.pdf) covers any finite chain and any field, assuming the two dimension orders in Section 6. It and the stronger ground-set threshold have written proofs outside the formal checks.
 
 ## Minimum size for forcing a maximum independent set
 

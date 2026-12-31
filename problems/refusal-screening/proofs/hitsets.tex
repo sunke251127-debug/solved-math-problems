@@ -49,7 +49,7 @@ pdftitle={Weighted set pairs and small minimal hitting sets},pdfauthor={}}
 {\small Research manuscript \quad $\cdot$ \quad 31 December 2026\par}
 \end{center}
 \begin{abstract}
-Let $M_d(K,t)$ be the largest possible number of vertices occurring in inclusion-minimal hitting sets of size at most $K$ in a hypergraph of rank at most $d$ and transversal number $t$. We obtain a sharp asymptotic formula throughout $1\le t\le K$ for $d=3$. If $t/K\to\alpha\in(0,1)$, the leading coefficient of $K^3$ is $\alpha(2-\alpha)^2/16$ up to $\alpha=2/3$, and $(1-\alpha)\alpha^2/2$ thereafter. Near $K=t$ the answer is asymptotic to $(K-t+1)t^2/2$. In particular, the leading term reflects the slack in the budget, as asked by Damaschke and Molokov. We give finite bounds for all ranks and the same one-variable optimization in higher ranks. Our main tool is a weighted skew two-families inequality with lower bounds on the dimensions of intersection with one fixed subspace. We also identify the unrestricted maximum with Tuza's partial ground-set parameter and describe all extremal hypergraphs in the rigid range.
+Let $M_d(K,t)$ be the largest possible number of vertices occurring in inclusion-minimal hitting sets of size at most $K$ in a hypergraph of rank at most $d$ and transversal number $t$. We obtain a sharp asymptotic formula throughout $1\le t\le K$ for $d=3$. If $t/K\to\alpha\in(0,1)$, the leading coefficient of $K^3$ is $\alpha(2-\alpha)^2/16$ up to $\alpha=2/3$, and $(1-\alpha)\alpha^2/2$ thereafter. Near $K=t$ the answer is asymptotic to $(K-t+1)t^2/2$. In particular, the leading term reflects the slack in the budget, as asked by Damaschke and Molokov. We give finite bounds for all ranks and the same one-variable optimization in higher ranks. Our main tool is a weighted skew two-families inequality with lower bounds on the dimensions of intersection with a fixed subspace. The inequality extends to a flag of subspaces and gives a uniform estimate under nested participation requirements. We also identify the unrestricted maximum with Tuza's partial ground-set parameter and describe all extremal hypergraphs in the rigid range.
 \end{abstract}
 
 \section{The two problems}
@@ -86,7 +86,7 @@ uniformly for $1\le t\le K$. In particular $M_d(K,t)\sim L_d(K,t)$ whenever $K-t
 \]
 The last estimate uses the published asymptotic critical-triple bound of K\'ezdy and Lehel~\cite{kl,equiv}. For higher ranks we state separately the consequence of using a recent preprint.
 \end{theorem}
-The finite bounds are in Theorem~\ref{finite}. The rank-three optimization and its two endpoints are in Corollary~\ref{rankthree}. The unrestricted maximum and its equality cases are discussed in Section~\ref{exact}.
+The finite bounds are in Theorem~\ref{finite}. The rank-three optimization and its two endpoints are in Corollary~\ref{rankthree}. The unrestricted maximum and its equality cases are discussed in Section~\ref{exact}. Section~\ref{flags} extends the inequality below to a flag and considers lower quotas in nested sets.
 
 \paragraph{A weighted inequality.}
 Let $T$ be a fixed $t$-dimensional subspace of a finite-dimensional vector space. Use the standard coordinate notation $[n]=\{1,\ldots,n\}$, with $[0]=\varnothing$. For $0\le p,q$, $p+q\le t$, $a\ge p$, $b\ge q$, put
@@ -399,6 +399,87 @@ The sharp first term in Theorem~\ref{main} does not turn~\eqref{lb} into a gener
 \]
 Use the other $t-1$ apices and a minimal transversal in the active copy. Every apex occurs in the set of all apices. The sharper finite determination of $M_d(K,t)$ for prescribed $t$ remains open in this manuscript.
 At $d=3$, $K=3$, $t=2$, each copy may use two disjoint graph edges below its apex. The resulting union has ten points, equal to the unrestricted maximum, whereas~\eqref{lb} gives only nine.
+
+
+\section{Nested participation requirements}\label{flags}
+The projection argument has a useful extension. For example, every plan may require at least one senior participant and at least two qualified participants, with all seniors qualified. This section fixes a chain of eligible sets. Their cardinalities need not be minimum transversal numbers.
+
+\subsection{A weighted inequality along a flag}
+Let $T_1\subset\cdots\subset T_l$ be subspaces of respective dimensions $t_i$. Prescribe lower bounds $p_i,q_i\ge0$ on the intersection dimensions with the two sides. For integers $a,b$ define
+\begin{equation}\label{flagD}
+ \cP(a,b)=\left\{I\in\binom{[a+b]}a:
+              p_i\le |I\cap[t_i]|\le t_i-q_i\quad (1\le i\le l)\right\}.
+\end{equation}
+
+\begin{theorem}\label{flagth}
+Under the skew intersection and dimension order hypotheses of Theorem~\ref{wedge}, replace the one-subspace conditions by
+\[
+  \dim(A_j\cap T_i)\ge p_i,\quad
+  \dim(B_j\cap T_i)\ge q_i\qquad(1\le j\le r,\ 1\le i\le l).
+\]
+Then every denominator below is positive and
+\[
+                      \sum_{j=1}^r \frac{1}{|\cP(a_j,b_j)|}\le1.
+\]
+Over a sufficiently large ambient space the bound is sharp for every admissible constant pair $a,b$ with nonempty layer and $a\ge\max p_i$, $b\ge\max q_i$.
+\end{theorem}
+
+\begin{lemma}[Uniform coupling with prefix bounds]\label{prefix}
+Impose any fixed integer interval constraint on the number of selected points in each initial segment of $[u]$. In two adjacent nonempty size levels, the uniform measures can be coupled by containment.
+\end{lemma}
+\begin{proof}
+Write $z_{v,j}$ for the number of valid $j$-subsets up to position $v$, using only the constraints through $v$. Start with $z_{0,0}=1$. Each row is obtained from its predecessor $z$ by replacing $z_j$ by $z_j+z_{j-1}$ and then setting entries outside an interval to zero. Every row has interval support if nonzero, and is log-concave. To see preservation before truncation, expand the log-concavity difference into the three nonnegative terms
+\[
+ (z_j^2-z_{j-1}z_{j+1})+(z_{j-1}^2-z_{j-2}z_j)
+                 +(z_jz_{j-1}-z_{j-2}z_{j+1}).
+\]
+The last sign follows from the adjacent ratio inequalities, treating outside entries as zero.
+
+In the uniform distribution at an allowed size $j$ on $[v]$, the probability of using $v$ equals $z_{v-1,j-1}/(z_{v-1,j}+z_{v-1,j-1})$. This is nondecreasing in $j$ by log-concavity. For sizes $j,j+1$ couple the two last bits monotonically. If they agree, use induction for adjacent remaining sizes. If they differ, use the same uniform remaining set. The marginals are correct in both cases by conditioning on the last bit. The start is immediate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{flagth}]
+Take a basis adapted to the flag and a generic matrix $P$ sending each $T_i$ to the first $t_i$ target coordinates. This means imposing zeros in rows $>t_i$ of columns $\le t_i$ for every $i$, with all other entries independent. Projection onto the first $a_j+b_j$ coordinates remains injective on $A_j+B_j$. To verify the required minor, choose a basis of $A_j+B_j$ adapted to its intersections with the flag. Send it in order to the first $a_j+b_j$ coordinate vectors. Within each $T_i$ at most $t_i$ such coordinates are required. Extend a basis of the intersections successively to a basis respecting both the subspace $A_j+B_j$ and the flag, assigning zero on the additional vectors. This specialization respects all imposed zeros. The nonzero top wedge for each pair supplies an allowed row, since violation of a lower constraint kills its $A$ coordinate and violation of an upper constraint kills the complementary $B$ coordinate.
+
+Use the same space~\eqref{space} with the rows~\eqref{flagD}. Every intermediate state satisfies $a\ge\max p_i$ and $b\ge\max q_i$. Nonemptiness between consecutive indices can also be seen directly. Raising $a$ allows appending the new last coordinate, and reducing $b$ is handled as follows.
+
+Starting with an allowed row before reducing $b$, if it uses the last coordinate $n=a+b$, replace that coordinate by the largest unused position below $n$. This does not decrease any prefix count. A newly violated upper limit would have $t_i<n$, with exactly $q_i$ unused positions up to $t_i$ before the change. All positions beyond $t_i$ were used, so $b=q_i$, contradicting validity of $b-1$. Thus an allowed row exists at every step.
+
+The shear of Lemma~\ref{shift} preserves the entire zero pattern. Replacing a smaller coordinate by a larger one cannot raise any prefix count, so an earlier row that drops out of the allowed range in that proof vanishes. The comparison of pivot densities in Lemma~\ref{moves} uses Lemma~\ref{prefix} on the first $n-1$ positions when reducing $b$, and on the first $n$ when raising $a$. In the first comparison, constraints with $t_i\ge n$ can be omitted on both layers because all $a$-sets in $[n]$ satisfy them. In the second, constraints with $t_i\ge n+1$ can similarly be omitted. For the lift of a vector by wedging, a term below any lower bound was already zero, and adding a coordinate cannot repair a violated upper bound. These facts prove both monotone moves. The same rank increment finishes the proof. Coordinate pairs indexed by the allowed rows and their complements give equality for constant dimensions.
+\end{proof}
+
+\subsection{Sharp leading term with prescribed groups}
+Fix $d=k+1\ge2$. Allow a chain of subsets $T_i$ of prescribed sizes $t_i$ in the vertex set. Require every edge to use at least $p_i$ points of $T_i$, where $0\le p_i\le\min(t_i,k)$. Let $M(K)$ denote the maximum of $|U_K|$ subject to these requirements and rank at most $d$. We no longer fix $\tau$. Write
+\[
+ D(h)=\#\{I\in\binom{[h]}k:|I\cap[t_i]|\ge p_i\ \text{for all }i\},
+ \qquad L=\max_{1\le m\le K}m D(K+k-m).
+\]
+An unrestricted vertex outside all groups is allowed. For example, with a requirement of one senior and two qualified participants at rank three, $t_1$ seniors and $t_2$ qualified participants including all seniors,
+\[
+ D(h)=\binom{\min(t_2,h)}2-
+       \binom{\min(t_2,h)-\min(t_1,h)}2 .
+\]
+
+\begin{theorem}\label{nested}
+For all $K\ge1$,
+\[
+            L\le M(K)\le L+2k D(K+k-1)
+                    \le \left(1+\frac{2^{k+2}k}{K}\right)L.
+\]
+Thus for fixed rank the relative error tends to zero uniformly over the number, sizes and required counts of the nested groups.
+\end{theorem}
+\begin{proof}
+For the lower bound take an $h=K+k-m$ point core realizing the prescribed intersections with the groups by initial segments, adding unused points to the larger groups if needed. For every admissible $I$ give the $m$ edges $I+z$ distinct new points outside the groups. Each such point belongs to a minimal transversal of size at most $K$ by trimming $( [h]\setminus I )\cup Z_I$ while keeping the point which is indispensable. This proves $M(K)\ge L$.
+
+For the upper bound put $H=K+k-1$. Drop all requirements with $t_i\ge H$, vacuous in $D(h)$ for $h\le H$. This relaxes the original problem. If a remaining quota equals $k$, discard all constraints after the first such quota, since the sets are nested. Let $T_*$ be the last remaining group, or the empty set in the absence of groups. Put $t_*=|T_*|$. We have $t_*\le D(H)+k-1$: when $t_*\ge k$, the first $k-1$ positions together with any one of $k,\ldots,t_*$ form an admissible row.
+
+Apply Lemma~\ref{thin}. As in the compression proof, select a minimal family covering the part of its support outside $T_*$, and mark a private outside point in each selected edge. Removing it leaves all the required counts unchanged. Pad reduced sets privately to $k$ points outside the groups. A group of multiplicity $m_I$ forces $m_I-1$ witness slots, so $m_I\le K$, and the same replacement of marks gives witnesses of size at most $K-m_I$. Apply Theorem~\ref{flagth} with $q_i=0$ and first sets the distinct reduced indices, ordered by decreasing witness size. If there are no constraints, use the ordinary set-pair bound. We get $\sum_I1/D(K+k-m_I)\le1$. Since $D(h)$ is nondecreasing and $D(H)\ge1$, the union is at most
+\[
+            t_*+\sum_I(m_I+k)\le t_*+L+kD(H)\le L+2kD(H).
+\]
+
+Finally $D(h)/\binom hk$ is nonincreasing in $h\ge k$. To go from a uniform $k$-set on $[h+1]$ to one on $[h]$, replace $h+1$, if present, by a uniformly chosen unused point of $[h]$. The output is uniform by symmetry and no prefix count decreases. Take $m=\ceil{K/2}$ and $h=K+k-m$. Each factor of $\binom hk/\binom Hk$ is at least $1/2$, hence $L\ge K D(H)/2^{k+1}$.
+\end{proof}
 
 \section{What remains to be checked}
 The proof of the weighted inequality is self-contained. Its most sensitive steps are the generic shear in Lemma~\ref{shift} and the passage across two different dimension changes in Lemma~\ref{moves}. The finite two-parameter upper bounds use distinct arguments. Neither uses the rigidity assertion in the companion paper. The exact-maximum classification, in contrast, uses that assertion. The applied interpretation assumes a family of sufficient cooperative sets with no further feasibility constraint on which refusals may occur.

@@ -28,7 +28,7 @@ $$
        \max_{1\le m\le K-t+1}tm\left(K+2-\frac{t+1}{2}-m\right),
 $$
 
-where $m$ is integral. This addresses the near-minimum question of [Damaschke and Molokov](https://doi.org/10.1016/j.jda.2009.01.003). Section 2 supplies an exterior-algebra inequality with one fixed subspace and a separate argument for covered graphs. The two-parameter result is asymptotic. [Source](proofs/hitsets.tex)
+where $m$ is integral. This addresses the near-minimum question of [Damaschke and Molokov](https://doi.org/10.1016/j.jda.2009.01.003). Section 2 supplies an exterior-algebra inequality with one fixed subspace and a separate argument for covered graphs. Section 6 treats a full flag of subspaces and proves a uniform asymptotic formula for nested participation quotas without prescribing the minimum blocking size. The two-parameter result is asymptotic. [Source](proofs/hitsets.tex)
 
 ## Verification boundary
 

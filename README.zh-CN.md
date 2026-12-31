@@ -10,7 +10,7 @@
 
 [全部证明索引](problems/refusal-screening/RESULTS.md) · [任意批数的精确界](problems/refusal-screening/proofs/rounds.pdf) · [地集与线性稳定性](problems/refusal-screening/proofs/setpairs.pdf) · [极小阻断名单](problems/refusal-screening/proofs/hitsets.pdf) · [有限证书](problems/refusal-screening/checks/README.md)
 
-本组文稿待同行评阅。固定子空间下的加权集合对不等式和改进后的地集门槛另有书面证明，未包含在当前 Lean 核验范围内。
+本组文稿待同行评阅。[嵌套子空间下的加权集合对不等式](problems/refusal-screening/proofs/hitsets.pdf)允许任意域和有限多层嵌套，要求两侧维数满足第六节的排序条件。该不等式和改进后的地集门槛另有书面证明，未包含在当前 Lean 核验范围内。
 
 ## 六角系统中最大独立集强迫数的精确极值
 
