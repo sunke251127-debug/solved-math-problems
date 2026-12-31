@@ -20,6 +20,8 @@ With no suite name the driver runs all four. The [workflow](../../../.github/wor
 
 The general suite reconstructs 55 outputs in an empty temporary directory and compares their SHA-256 digests after converting CRLF to LF. [Reference digests](expected.sha256) and a [selection of the finite certificates](certificates) are provided. The mathematical suite excludes the separate empirical replay on external preferences. The [example files](../examples) encode only a constructed instance. The [formal checker](../formal/README.md) uses a separate workflow.
 
+The threshold test additionally checks the two witness budgets for each compressed group and the two-part counts. It compares the finite error expressions for every rank from 3 through 13 and every pair $1\le t\le K\le64$ (22,880 parameter triples). These are checks of the proof's inequalities, not a search over hypergraphs of that scale.
+
 ## Two tests that exclude stronger statements
 
 The family of four triples with masks 7, 25, 224 and 800 has transversal number two. Its minimal transversals of size at most three use ten points. A single split core of the stated form gives at most nine.

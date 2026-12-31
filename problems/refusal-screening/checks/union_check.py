@@ -1,4 +1,4 @@
-"""Direct tests of the threshold reduction and the two finite bounds.
+"""Direct tests of the threshold reduction and the finite bounds.
 Integer bit masks model vertices and edges. Standard library only.
 """
 from itertools import combinations,product
@@ -72,6 +72,8 @@ def grouped(H,critical,T,K,d,B):
         groups.setdefault(I,[]).append((e,z))
         own[z]=I
     mass=0;nz=0;marks=support(own)
+    t=T.bit_count();s=K-t;blocks=Counter();unmarked=0
+    constrained=0
     for I,rows in groups.items():
         e,z=rows[0];m=len(rows)
         assert m<=K-T.bit_count()
@@ -87,8 +89,45 @@ def grouped(H,critical,T,K,d,B):
         assert all(J&C for J in groups if J!=I)
         mass+=Q(1,D(k+C.bit_count(),T.bit_count(),k))
         nz+=m+k
+        # Check the two distinct witness budgets, including all padding.
+        assert (C&~X).bit_count()<=s-m
+        j=(I&~X).bit_count()
+        if j:
+            u=next(bits(I&T))
+            blocks[u,j]+=1
+            unmarked+=j
+        constrained+=m
+    assert all(c<=comb(K+k-j-2,k-j-1)*comb(s+j-1,j) for (u,j),c in blocks.items())
+    assert unmarked<=t*s*comb(K+s+k-2,k-2)
+    top=max((m*D(K+k-m,t,k) for m in range(1,s+1)),default=0)
+    assert constrained<=top
+    assert (remaining&~marks).bit_count()<=unmarked
+    assert remaining.bit_count()<=constrained+unmarked
     assert mass<=1 and remaining.bit_count()<=nz
     return len(groups),nz
+
+def interpolate():
+    total=0
+    for k in range(2,13):
+        for K in range(1,65):
+            for t in range(1,K+1):
+                s=K-t
+                terms=[m*D(K+k-m,t,k) for m in range(1,s+2)]
+                core=max(x+K+k-m for m,x in enumerate(terms,1))
+                baseline=t+k-1+comb(t+k-1,k)
+                err=t*s*comb(K+s+k-2,k-2)
+                explicit=sum(j*t*comb(K+k-j-2,k-j-1)*comb(s+j-1,j) for j in range(1,k))
+                assert err==explicit
+                block=baseline+max(terms[:-1],default=0)+err
+                gap=s*(comb(t+k-1,k-1)-1)+err
+                assert block-core<=gap
+                if t>=k*s:assert terms==sorted(terms)
+                if k==2:
+                    assert gap==2*t*s
+                    assert max(terms)*4>=t*(s+1)*(K+1)
+                    assert K*gap<=8*core
+                total+=1
+    print('critical-error comparisons, ranks 3 to 13',total)
 
 def brute_small():
     cases=Counter();rank_by=Counter()
@@ -194,4 +233,5 @@ if __name__=='__main__':
     if not __debug__:raise RuntimeError('assertions required')
     brute_small()
     verify_models()
+    interpolate()
     print('minimal-hits audit passed')

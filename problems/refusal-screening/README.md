@@ -30,6 +30,15 @@ $$
 
 where $m$ is integral. This addresses the near-minimum question of [Damaschke and Molokov](https://doi.org/10.1016/j.jda.2009.01.003). Section 2 supplies an exterior-algebra inequality with one fixed subspace and a separate argument for covered graphs. Section 6 treats a full flag of subspaces and proves a uniform asymptotic formula for nested participation quotas without prescribing the minimum blocking size. The two-parameter result is asymptotic. [Source](proofs/hitsets.tex)
 
+For finite parameters let $R_3$ be the maximum in the display with $K+2-m$ added **inside** the maximum. Section 3.1 gives
+
+$$
+  0\le M_3(K,t)-R_3(K,t)
+ \le M_3(t,t)-\binom{t+2}{2}+2t(K-t).
+$$
+
+This comparison does not require the exact critical bound. If one uses [Bai’s recent triple-system result](https://doi.org/10.5281/zenodo.25513378), the first two terms on the right cancel and $M_3(K,t)\le (1+8/K)R_3(K,t)$.
+
 ## Verification boundary
 
 The [declaration list](formal/Audit.lean) describes the Lean checks. In particular the finite game bounds, selected reductions, parameter inequalities and counting results are proved under the definitions in the sources. The stronger ground-set threshold, full graph constructions, the exterior-algebra arguments and the entire two-parameter formula are separate written proofs. Read [the scope table](RESULTS.md) before citing the formalization.

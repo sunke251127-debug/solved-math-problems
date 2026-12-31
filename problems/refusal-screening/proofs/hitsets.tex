@@ -49,7 +49,7 @@ pdftitle={Weighted set pairs and small minimal hitting sets},pdfauthor={}}
 {\small Research manuscript \quad $\cdot$ \quad 31 December 2026\par}
 \end{center}
 \begin{abstract}
-Let $M_d(K,t)$ be the largest possible number of vertices occurring in inclusion-minimal hitting sets of size at most $K$ in a hypergraph of rank at most $d$ and transversal number $t$. We obtain a sharp asymptotic formula throughout $1\le t\le K$ for $d=3$. If $t/K\to\alpha\in(0,1)$, the leading coefficient of $K^3$ is $\alpha(2-\alpha)^2/16$ up to $\alpha=2/3$, and $(1-\alpha)\alpha^2/2$ thereafter. Near $K=t$ the answer is asymptotic to $(K-t+1)t^2/2$. In particular, the leading term reflects the slack in the budget, as asked by Damaschke and Molokov. We give finite bounds for all ranks and the same one-variable optimization in higher ranks. Our main tool is a weighted skew two-families inequality with lower bounds on the dimensions of intersection with a fixed subspace. The inequality extends to a flag of subspaces and gives a uniform estimate under nested participation requirements. We also identify the unrestricted maximum with Tuza's partial ground-set parameter and describe all extremal hypergraphs in the rigid range.
+Let $M_d(K,t)$ be the largest possible number of vertices occurring in inclusion-minimal hitting sets of size at most $K$ in a hypergraph of rank at most $d$ and transversal number $t$. We obtain a sharp asymptotic formula throughout $1\le t\le K$ for $d=3$. If $t/K\to\alpha\in(0,1)$, the leading coefficient of $K^3$ is $\alpha(2-\alpha)^2/16$ up to $\alpha=2/3$, and $(1-\alpha)\alpha^2/2$ thereafter. Near $K=t$ the answer is asymptotic to $(K-t+1)t^2/2$. In particular, the leading term reflects the slack in the budget, as asked by Damaschke and Molokov. We give finite bounds for all ranks and the same one-variable optimization in higher ranks. Our main tool is a weighted skew two-families inequality with lower bounds on the dimensions of intersection with a fixed subspace. At rank three the gap between our explicit construction and the maximum exceeds the critical-case gap by at most $2t(K-t)$. The inequality extends to a flag of subspaces and gives a uniform estimate under nested participation requirements. We also identify the unrestricted maximum with Tuza's partial ground-set parameter and describe all extremal hypergraphs in the rigid range.
 \end{abstract}
 
 \section{The two problems}
@@ -86,7 +86,7 @@ uniformly for $1\le t\le K$. In particular $M_d(K,t)\sim L_d(K,t)$ whenever $K-t
 \]
 The last estimate uses the published asymptotic critical-triple bound of K\'ezdy and Lehel~\cite{kl,equiv}. For higher ranks we state separately the consequence of using a recent preprint.
 \end{theorem}
-The finite bounds are in Theorem~\ref{finite}. The rank-three optimization and its two endpoints are in Corollary~\ref{rankthree}. The unrestricted maximum and its equality cases are discussed in Section~\ref{exact}. Section~\ref{flags} extends the inequality below to a flag and considers lower quotas in nested sets.
+The finite bounds are in Theorems~\ref{finite} and~\ref{slack}. The rank-three optimization and its two endpoints are in Corollary~\ref{rankthree}. The unrestricted maximum and its equality cases are discussed in Section~\ref{exact}. Section~\ref{flags} extends the inequality below to a flag and considers lower quotas in nested sets.
 
 \paragraph{A weighted inequality.}
 Let $T$ be a fixed $t$-dimensional subspace of a finite-dimensional vector space. Use the standard coordinate notation $[n]=\{1,\ldots,n\}$, with $[0]=\varnothing$. For $0\le p,q$, $p+q\le t$, $a\ge p$, $b\ge q$, put
@@ -275,6 +275,59 @@ By Corollary~\ref{cover} and monotonicity of $\DD$,
 The number of outside points is at most $\sum_I(m_I+k)$, proving~\eqref{ub2}. This argument neither assumes that every original edge has a private point nor that a subfamily preserving a union preserves $\tau$.
 \end{proof}
 
+\subsection{An error bound relative to the critical case}\label{sec:slack}
+The term $k$ in~\eqref{ub2} counts every unmarked point again for every group. Most of these points can instead be accounted for inside the critical support. This gives a stronger estimate when $K$ is close to $t$.
+
+Write $h_m=K+k-m$, and let
+\[
+ R_d(K,t)=\max_{1\le m\le s+1}\big\{h_m+m\DD(h_m)\big\},\qquad
+ \Delta_d(t)=v_d(t)-\left(t+k-1+\binom{t+k-1}k\right).
+\]
+Both $R_d(K,t)\le M_d(K,t)$ and $\Delta_d(t)\ge0$ follow from Theorem~\ref{finite}, the latter by setting $K=t$. The quantity $\Delta_d$ contains all the uncertainty about the critical case.
+
+\begin{theorem}\label{slack}
+For $d=k+1\ge3$, $K\ge t\ge1$ and $s=K-t$,
+\begin{align}
+ M_d(K,t)&\le v_d(t)+\max_{1\le m\le s}m\DD(h_m)
+               +ts\binom{K+s+k-2}{k-2}, \label{refined}\\
+ 0\le M_d(K,t)-R_d(K,t)&\le
+ \Delta_d(t)+s\left(\binom{t+k-1}{k-1}-1+t\binom{K+s+k-2}{k-2}\right).\label{interp}
+\end{align}
+Again an empty maximum is zero. In particular
+\begin{equation}\label{tripleerror}
+             0\le M_3(K,t)-R_3(K,t)
+                  \le v_3(t)-\binom{t+2}2+2t(K-t).
+\end{equation}
+\end{theorem}
+\begin{proof}
+If $s=0$, both bounds reduce to the identity just proved. Assume $s\ge1$. Use the reduced indices $I$ and witnesses $C_I$ from the compression proof, with all padding outside $X$. The original $B_e$ uses at least $t$ points in $X$. Removing the compulsory marks and replacing other marks cannot increase the number of outside points. Hence
+\begin{equation}\label{twocaps}
+          |C_I|\le K-m_I,\qquad |C_I\setminus X|\le s-m_I .
+\end{equation}
+By the weighted sum already proved, the number of marks is at most $\max_{m\le s}m\DD(h_m)$. We bound the other outside points separately.
+
+Assign each $I$ to a point $u\in I\cap T$. Fix $u$ and $j=|I\setminus X|\ge1$, so $j\le k-1$. Delete $u$ from the first side of every such pair $(I,C_I)$. Cross-intersections persist since none of these witnesses contains $u$. In the two parts $X$ and its complement the new first sides have sizes $k-j-1$ and $j$. The second sides have respective sizes at most $K-1$ and $s-1$. By the two-part set-pair inequality of Alon~\cite{alon}, there are at most
+\[
+                   \binom{K+k-j-2}{k-j-1}\binom{s+j-1}{j}
+\]
+such indices. For clarity, pad the witnesses privately in each part to the indicated bounds. In each part give the points vectors in general position in dimension equal to the sum of the two sizes for that part. The tensor products of the two first-side wedges are linearly independent: wedging in each part with the corresponding second-side vectors gives a functional nonzero on the intended tensor and zero on every other tensor. The dimension gives the displayed product. This argument also works for a zero first-side size. Two independent within-part orders alone would not justify the product, since the two cross-intersections can occur in different parts.
+
+An unmarked original point outside $X$ belongs to at least one reduced index. Summing $j$ times the product over $u,j$ gives
+\[
+ t\sum_{j=1}^{k-1}j\binom{K+k-j-2}{k-j-1}\binom{s+j-1}j
+                = ts\binom{K+s+k-2}{k-2}.
+\]
+Indeed use $j\binom{s+j-1}j=s\binom{s+j-1}{j-1}$ and extract degree $k-2$ in $(1-x)^{-K}(1-x)^{-s-1}$. This proves~\eqref{refined}.
+
+For rank three there is also a direct count. A reduced pair with one outside point has the form $\{u,z\}$ with $u\in T$, $z\notin X$. For a fixed $u$, the witness for any one pair must contain every other such $z$, since it avoids $u$. By~\eqref{twocaps} there are at most $s$ such pairs per $u$.
+
+It remains to compare the two maxima. Put $A=\binom{t+k-1}{k-1}$ and $D_0=\binom{t+k-1}k=tA/k$. If $t\ge ks$, the function $m\DD(h_m)$ is nondecreasing up to $m=s+1$. Indeed deleting a uniform point of an $h$-set preserves each admissible index with probability $(h-k)/h$, and the remaining system has at most $t$ distinguished points. Thus $\DD(h-1)\ge(1-k/h)\DD(h)$. For $m\le s$ we have $h_m\ge t+k\ge k(m+1)$. The maximum in~\eqref{refined} is therefore $s\DD(t+k)=s(D_0+A-1)$, whereas $R_d(K,t)\ge t+k-1+(s+1)D_0$. Subtraction proves~\eqref{interp} in this case.
+
+If $t<ks$, the difference between the mark maximum in~\eqref{refined} and $R_d(K,t)$ is at most $-(t+k-1)$. Also $D_0\le s(A-1)$: indeed $A\ge t+1$ and $(ks-t)(t+1)\ge ks$. This proves the other case. At $k=2$ the parenthesis in~\eqref{interp} equals $2t$.
+\end{proof}
+
+The error in~\eqref{interp} beyond $\Delta_d(t)$ is $O_d(stK^{k-2})$. In particular, at bounded positive slack it is one order below the critical main term. This is a reduction to the critical bound, without assuming an exact formula for that bound.
+
 \section{Sharp asymptotics}
 \begin{proof}[Proof of Theorem~\ref{main}]
 In~\eqref{ub2} the term with $m$ is at most $L_d(K,t)$. The extra term is at most $k t\binom{K+k-1}{k-1}=O_d(t K^{k-1})$, by counting a point of $T$ and the others. Also $v_d(t)=O_d(t^k)$. This gives the claimed additive error. Uniformly,
@@ -283,8 +336,21 @@ In~\eqref{ub2} the term with $m$ is at most $L_d(K,t)$. The extra term is at mos
 \end{equation}
 For the lower bound take $m=\ceil{(s+1)/2}$. Then $h=K+k-m\ge K/2$ and $\DD(h)\ge (t/h)\binom hk$, by testing the first point of a random ordered sample. The corresponding upper bound was just proved.
 
-For $k=2$ and $s\ge\sqrt K$ the relative error is $O(K^{-1/2})$. For $s<\sqrt K$ use $m=s+1$ in the lower construction, giving $L_3(K,t)\ge(s+1)\binom{t+1}2$. By~\cite{kl,equiv}, $v_3(t)\le\binom{t+2}2+O(t^{5/3})$. Thus~\eqref{ub1} differs from this lower estimate by at most $O((s+1)^2K+K^{5/3})$. Dividing by $(s+1)\binom{t+1}2$ gives $O(K^{-1/3})$ as asserted.
+In fact $0\le R_d(K,t)-L_d(K,t)\le K+k-1$. By~\eqref{interp} and~\eqref{scale},
+\begin{equation}\label{ratio}
+  0\le\frac{M_d(K,t)}{L_d(K,t)}-1
+    \le O_d(K^{-1})+\frac{\Delta_d(t)}{L_d(K,t)}.
+\end{equation}
+Here even the core term is relatively $O_d(K^{-1})$ since $t(s+1)\ge K$ and $k\ge2$. At rank three, K\'ezdy and Lehel~\cite{kl,equiv} give $\Delta_3(t)=O(t^{5/3})$. Hence the last term in~\eqref{ratio} is $O(t^{2/3}/((s+1)K))$, uniformly $O(K^{-1/3})$. This proves Theorem~\ref{main}.
 \end{proof}
+
+\paragraph{What stronger critical bounds would imply.}
+The estimate for rank three above uses a published asymptotic theorem. If one uses the exact critical bound of Bai~\cite[Theorem 1.2]{bai3}, then $\Delta_3(t)=0$ and
+\[
+  0\le M_3(K,t)-R_3(K,t)\le2ts,\qquad
+  M_3(K,t)\le (1+8/K)R_3(K,t).
+\]
+Indeed $m=\ceil{(s+1)/2}$ gives $L_3(K,t)\ge t(s+1)(K+1)/4$. For $d\ge4$, the exact result stated in~\cite[Theorem 1.1]{bai} gives $\Delta_d(t)=0$ for all sufficiently large $t$ at fixed $d$. The remaining finite exceptions have bounded $\Delta_d(t)$, so the relative error in~\eqref{ratio} is then $O_d(1/K)$ over the entire interval. These two improvements are conditional on the indicated recent results. Neither is needed in Theorems~\ref{main}, \ref{finite} or~\ref{slack}.
 
 \begin{corollary}\label{rankthree}
 Set $u=K+2-(t+1)/2$ and let $m_*$ be any integer closest to $u/2$ in $[1,s+1]$. Then
@@ -397,7 +463,7 @@ The sharp first term in Theorem~\ref{main} does not turn~\eqref{lb} into a gener
 \[
                     M_d(K,t)\ge t\big(1+M_{d-1}(K-t+1)\big).
 \]
-Use the other $t-1$ apices and a minimal transversal in the active copy. Every apex occurs in the set of all apices. The sharper finite determination of $M_d(K,t)$ for prescribed $t$ remains open in this manuscript.
+Use the other $t-1$ apices and a minimal transversal in the active copy. For $t=1$ this gives the exact value $M_d(K,1)=1+M_{d-1}(K)$. Indeed, a common vertex belongs to every edge, and the minimal transversals other than its singleton are precisely the minimal transversals after removing the common vertex from every edge. If this creates an empty edge, only the singleton remains. In particular $M_3(K,1)=1+\floor{(K+2)^2/4}$ by~\cite[Theorem 12]{dm}. Every apex occurs in the set of all apices. A complete finite determination for prescribed $t$ remains open here.
 At $d=3$, $K=3$, $t=2$, each copy may use two disjoint graph edges below its apex. The resulting union has ten points, equal to the unrestricted maximum, whereas~\eqref{lb} gives only nine.
 
 
@@ -488,6 +554,12 @@ The accompanying Lean files \texttt{HitDual} and \texttt{HitGap} verify the thre
 
 \begin{thebibliography}{99}
 \small\raggedright\setlength{\itemsep}{4pt}
+\bibitem{alon} N. Alon.
+\href{https://doi.org/10.1016/0097-3165(85)90048-2}{An extremal problem for sets with applications to graph theory}.
+\emph{J. Combin. Theory Ser. A} 40 (1985), 82--89.
+\bibitem{bai3} X. Bai.
+\href{https://doi.org/10.5281/zenodo.25513378}{A proof of the Szemer\'edi--Petruska conjecture}.
+Zenodo preprint, 22 December 2026, Theorem 1.2.
 \bibitem{bai} X. Bai.
 \href{https://doi.org/10.5281/zenodo.25522003}{The order of $\tau$-critical $r$-uniform hypergraphs}.
 Zenodo preprint, 22 December 2026. Especially Theorems 1.1, 1.4, 1.5 and Questions 10.2, 10.4.
