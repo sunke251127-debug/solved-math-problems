@@ -43,7 +43,7 @@ theorem select_form (p : Fits n x y z) (r : Picks n x y z u) :
     ∃ i j, Fits n i j u ∧ trace (cells n) x y z=trace (cells n) i j u := by
   rcases r with ⟨t,o⟩
   unfold Fits at p
-  rcases t with rfl|rfl|rfl
+  rcases t with e|e|e <;> subst u
   · refine ⟨y,z,by unfold Fits;omega,?_⟩
     unfold trace
     rw [show x+y+z=y+z+x by omega,Multiset.cons_swap (cells n-35*y) (cells n-35*x),

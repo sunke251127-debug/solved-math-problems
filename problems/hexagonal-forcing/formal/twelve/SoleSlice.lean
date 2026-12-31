@@ -25,6 +25,16 @@ structure Slice (h r a b c : ℕ) : Prop where
   stamp3 : 4≤(8*c)%35 ∧ (8*c)%35≤2*r+1
   avoid : (8*a)%35=2 → (8*b)%35=6 → (8*c)%35=6 → b+22≠h ∨ c+22≠h
 
+theorem slice_residue {h : ℕ} (d : 3≤k) (m : 2≤(k-3)%4)
+    (a : h=(35*k-14)/4) : h%35=22+9*((k-3)%4)-35 := by
+  rcases (show (k-3)%4=2 ∨ (k-3)%4=3 by omega) with g|g
+  · have e : h=35*((k-3)/4)+40 := by omega
+    rw [e,g]
+    omega
+  have e : h=35*((k-3)/4)+49 := by omega
+  rw [e,g]
+  omega
+
 theorem slice_data (d : 3≤k) (o : Optimal D.A k) (v : t ∈ D.forks 3) :
     ∃ a b c, D.widths t={a,b,c} ∧ Slice D.A.card ((k-3)%4) a b c := by
   obtain ⟨r,p,m⟩ := D.ternary_root d o v
@@ -47,8 +57,7 @@ theorem slice_data (d : 3≤k) (o : Optimal D.A k) (v : t ∈ D.forks 3) :
   refine ⟨_,_,_,w,⟨min,by omega,?_,?_,(D.breadth_range d o h).1,
     (D.outside_minimum d o p b.1 h b.2).1,(D.outside_minimum d o p g.1 h g.2).1,
     z,f,⟨x,y⟩,⟨l,a⟩,?_⟩⟩
-  · have := o.2.2.2.trans (main_result.2.2 _ d).1
-    omega
+  · exact slice_residue d min (o.2.2.2.trans (main_result.2.2 _ d).1)
   · have t₀ := (D.widths_triple d o v).total
     rw [w] at t₀
     simpa [Nat.add_assoc] using t₀

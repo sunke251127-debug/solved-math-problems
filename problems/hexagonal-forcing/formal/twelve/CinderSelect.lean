@@ -14,10 +14,10 @@ variable {D E : World} {k h x y z n m u v w : ℕ}
 def Picks (n x y z u : ℕ) : Prop :=
   (u=x ∨ u=y ∨ u=z) ∧ 2*(x+y+z)≤n+u
 
-theorem visible (p : Fits n x y z) (q : Fits n u v w) (l : h=cells n)
+theorem visible (p : Fits n x y z) (_q : Fits n u v w) (l : h=cells n)
     (e : trace h x y z=trace h u v w) : x+y+z=u+v+w := by
   have b : 35*(x+y+z) ∈ trace h u v w := by rw [← e];simp [trace]
-  unfold Fits at p q
+  unfold Fits at p
   unfold cells at l
   simp [trace] at b
   omega

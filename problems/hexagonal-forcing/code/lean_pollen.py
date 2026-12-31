@@ -133,6 +133,25 @@ def round_case(n):
     return "even",[],LABEL,[1]*32
 
 
+def certify_starts(n,s,kind,d,ban,t,w):
+    out=[f"namespace Round{n}"]
+
+    def show_starts(run,menu,label):
+        samples=[]
+        for m in s.starters():
+            t=run.plan(d,initial=m)
+            assert run.run(t)[0]==d
+            samples.append(rule(t))
+        name="options"+label
+        out.extend([f"def {name} : List Plan := [","  "+",\n  ".join(samples)+"]","",
+                    f"theorem launch{label} : Launch rates {menu} {d} := by",
+                    f"  apply Seats.launch (ts:={name})","  decide +kernel",""])
+    show_starts(s,"hidden","")
+    if kind=="profiles":
+        show_starts(Solver([2]+ban,t,w),"fewer","Reduced")
+    emit(f"PollenFirst{n}",["PollenView",f"PollenPlans{n}"],out+[f"end Round{n}"])
+
+
 def group(n):
     kind,ban,t,w=round_case(n)
     s=Solver(ban,t,w)
@@ -178,7 +197,8 @@ def group(n):
     if kind=="profiles":
         out += [f"theorem without_two : Sharp rates fewer {d} {x} {y} {z} :=",
                 "  sharp (bound.hide (U:=fewer) (by decide +kernel)) works0 works1 works2",""]
-    emit(f"PollenCheck{n}",["PollenHidden",f"PollenPlans{n}",f"PollenBound{n}"],
+    certify_starts(n,s,kind,d,ban,t,w)
+    emit(f"PollenCheck{n}",[f"PollenFirst{n}",f"PollenBound{n}"],
          out+[f"end Round{n}"])
 
 

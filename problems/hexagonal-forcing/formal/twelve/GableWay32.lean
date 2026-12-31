@@ -1,3 +1,4 @@
+import ShoreJoint
 import GableLetters
 
 /-! Cover row 32 by the chart at the unique region with positive defect. The frame movement is left explicit. -/

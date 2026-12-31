@@ -42,7 +42,7 @@ theorem index_ties {t : ℕ} {S : Finset Point} (v : h=x+y+y+35*n)
     obtain ⟨⟨i,j⟩,q,rfl⟩ := mem_image.mp w
     rw [s] at q
     refine ⟨n-(2*i+j),i,i+j-t,by omega,?_⟩
-    change triple h (h-((y+35*i)+(y+35*(i+j)))) _ _=_
+    change triple h (h-((y+35*i)+(y+35*(i+j)))) (y+35*i) (y+35*(i+j))=_
     rw [show h-((y+35*i)+(y+35*(i+j)))=x+35*(n-(2*i+j)) by omega,
       show y+35*t+35*(i+j-t)=y+35*(i+j) by omega]
   rintro ⟨i,j,l,g,rfl⟩
@@ -71,6 +71,7 @@ theorem index_raised (v : h=x+y+y+35*(n+1)) :
   have t : ∀ i j, (i,j) ∈ raised n ↔ 1≤i+j ∧ 2*i+j≤n+1 := by
     intro i j
     rw [raised_mem]
+    omega
   exact index_ties v t
 
 end Shores.Single

@@ -12,10 +12,10 @@ namespace Shores.Five
 open World Delta
 variable {D E : World} {k h x y z n m u v w : ℕ}
 
-def read (b m : ℕ) (r : ℕ×ℕ) : Multiset ℕ :=
+noncomputable def read (b m : ℕ) (r : ℕ×ℕ) : Multiset ℕ :=
   trace (H (degree (3*b+6+2*m))) (b+2*r.1) (1+r.2) (2+m-3*r.1-r.2)
 
-def candidates (b m : ℕ) := (rows m).image (read b m)
+noncomputable def candidates (b m : ℕ) := (rows m).image (read b m)
 
 variable {b : ℕ} {Z : Multiset ℕ}
 
@@ -51,7 +51,7 @@ theorem index_size (f : b=1 ∨ b=2) : (candidates b m).card=rounded (2*m+6) := 
   obtain ⟨w,z,_⟩ := parameters_unique p q (congrArg degree e) (congrArg degree r) g
   exact Prod.ext (show i=x by omega) (show j=y by omega)
 
-def choices (n : ℕ) :=
+noncomputable def choices (n : ℕ) :=
   if n%2=1 then candidates 1 ((n-9)/2) else candidates 2 ((n-12)/2)
 
 def qcount (n : ℕ) : ℕ :=

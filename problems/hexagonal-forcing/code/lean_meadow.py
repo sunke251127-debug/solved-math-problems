@@ -24,7 +24,7 @@ def tables(n,F,pairs):
     limit=len(shortest[0])
     print(n,"erased",len(F),"clauses",len(W),"minimal",tally(W))
     base=f"MeadowRules{n}"
-    out=[f"def bins{n} : Bundle := [{table(F[:31])},{table(F[31:])}]",
+    out=[f"def bins{n} : List Tests := [{table(F[:31])},{table(F[31:])}]",
          f"def edges{n} := bins{n}.flatten",""]
     P=["recovers","(Spare recovers)","(Spare (Spare recovers))"][n]
     if n==0:
@@ -57,14 +57,14 @@ def tables(n,F,pairs):
     for j in range(1,len(parts)):
         chain=f"Serves.append ({chain}) pass{n}r{j}"
     counts=tally(W)
-    out=[f"def stacks{n} : Bundle := {seq(parts)}",f"def wins{n} := stacks{n}.flatten","",
+    out=[f"def stacks{n} : List Tests := {seq(parts)}",f"def wins{n} := stacks{n}.flatten","",
          f"def choices{n} : Diagram :=", "  "+diagram(F,W,size),"",
          f"theorem works{n} : choices{n}.run bins{n} stacks{n} [] []=true := by decide +kernel","",
          f"theorem matches{n} : Matches {P} edges{n} wins{n} :=",
-         f"  ⟨test{n},fun h => covered works{n} h,{chain}⟩","",
+         f"  ⟨test{n},fun h => Panels.covered works{n} h,by have p := {chain}; exact p⟩","",
          f"theorem sorted{n} : Arranged wins{n} :=",
          f"  ⟨fun _ h => (matches{n}.serves _ h).1,by decide +kernel⟩","",
-         f"theorem full{n} (s : Finset ℕ) : Minimal {P} s ↔ s ∈ classes wins{n} :=",
+         f"theorem full{n} (s : Finset ℕ) : Panels.Minimal {P} s ↔ s ∈ classes wins{n} :=",
          f"  matches{n}.minimal.trans mem_classes.symm","",
          f"theorem amount{n} : (classes wins{n}).card={len(W)} :=",
          f"  sorted{n}.total.trans (by decide +kernel)","",
@@ -74,10 +74,12 @@ def tables(n,F,pairs):
          f"  simp only [sorted{n}.at_size]",
          "  decide +kernel","",
          f"def first{n} : Tests := {seq(vec(r) for r in shortest)}","",
-         f"theorem least{n} (s : Finset ℕ) : {P} s ∧ s.card≤{limit} ↔ s ∈ classes first{n} := by",
-         f"  have l : wins{n}.filter (fun e => e.length=={limit})=first{n} := by decide +kernel",
-         f"  rw [shortest matches{n} (by decide +kernel),l,mem_classes]"]
-    emit(f"MeadowBook{n}",names,out)
+         f"theorem least{n} (s : Finset ℕ) : {P} s ∧ s.card≤{limit} ↔",
+         f"    s.card={limit} ∧ s ∈ classes first{n} := by",
+         f"  rw [mem_classes]",
+         f"  exact spare_bound matches{n} (by decide +kernel) (by decide +kernel) (by decide +kernel)","",
+         f"theorem count_first{n} : (classes first{n}).card={len(shortest)} := by decide +kernel"]
+    emit(f"MeadowBook{n}",["DeckRepair"]+names,out)
     return spare(F)
 
 

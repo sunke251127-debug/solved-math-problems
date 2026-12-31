@@ -32,6 +32,7 @@ theorem parameter (d : 1≤k) (a : Optimal D.A k) (b : Optimal E.A k)
   · unfold degree total
     omega
   rw [tb,trace,← a.2.2.2,e,iy,iz,show D.A.card-35*x=2*t+14 by omega]
+  rfl
 
 theorem parameters_iff : (∃ x y z, Valid x y z ∧ k=degree (total x y z)) ↔ Orders k := by
   unfold Orders degree total Valid

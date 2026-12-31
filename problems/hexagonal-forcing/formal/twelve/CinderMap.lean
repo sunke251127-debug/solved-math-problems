@@ -31,7 +31,7 @@ def Frequent (n r : ℕ) (Z : Multiset ℕ) : Prop :=
 variable {r : ℕ} {Z : Multiset ℕ}
 
 theorem cube_mem : (x,y,z) ∈ cube n ↔ x≤n ∧ y≤n ∧ z≤n := by
-  simp [cube,Nat.lt_succ_iff]
+  simp [cube]
 
 theorem records_mem : (x,y,z) ∈ records n r ↔
     SortedFit n x y z ∧ r≤(decoded n x y z).card := by

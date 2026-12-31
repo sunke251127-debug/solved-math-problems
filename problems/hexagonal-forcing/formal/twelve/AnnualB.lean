@@ -5,7 +5,8 @@ namespace Hex.Honey
 open Finset
 open scoped Classical
 set_option autoImplicit false
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 6000000
+set_option maxRecDepth 6000
 
 namespace Shores.Annual
 variable {p q n d m x y : ℕ} {f g : ℕ → ℤ}
@@ -20,7 +21,7 @@ theorem boardB1_valid : FitsAt 4 3 [2] 2 boardB1 := by
   apply extend (w:=2) (by decide) (base 4 3 4 (by decide))
   · intro i b
     have e : i=0 ∨ i=1 := by omega
-    rcases e with rfl|rfl <;> norm_num [ways,totals,boardB1,sign]
+    rcases e with rfl|rfl <;> decide +kernel
   intro n
   unfold boardB1
   rw [sign_move]
@@ -30,7 +31,7 @@ theorem boardB_valid : FitsAt 4 3 [2,2] 0 boardB := by
   apply extend (w:=2) (by decide) boardB1_valid
   · intro i b
     have e : i=0 ∨ i=1 := by omega
-    rcases e with rfl|rfl <;> norm_num [ways,totals,boardB,sign]
+    rcases e with rfl|rfl <;> decide +kernel
   intro n
   unfold boardB boardB1
   rw [sign_move]

@@ -88,7 +88,7 @@ while True:
 def compile_one(n):
     start=time.monotonic()
     path=files[n]
-    status=subprocess.run([lean,'-j','1','-M','5600','-o',scratch/(n+'.olean'),path.name],
+    status=subprocess.run([lean,'-j','1','-DElab.async=false','-M','6300','-o',scratch/(n+'.olean'),path.name],
         cwd=path.parent,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
     bad=status.returncode!=0 or 'warning:' in status.stdout
     print(n,'PROBLEM' if bad else 'OK',round(time.monotonic()-start,2),
@@ -103,7 +103,7 @@ active={}
 with ThreadPoolExecutor(max_workers=2) as pool:
     while True:
         ready=sorted([n for n in todo if edges[n]<=done],key=lambda n:(not n.startswith(('Outpost','Five','Cliff','Coastline')),n))
-        while len(active)<2 and ready and len(bad)<16:
+        while len(active)<2 and ready and len(bad)<30:
             n=ready.pop(0)
             todo.remove(n)
             active[pool.submit(compile_one,n)]=n

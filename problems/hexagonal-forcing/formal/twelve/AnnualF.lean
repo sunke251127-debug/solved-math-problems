@@ -5,7 +5,8 @@ namespace Hex.Honey
 open Finset
 open scoped Classical
 set_option autoImplicit false
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 6000000
+set_option maxRecDepth 6000
 
 namespace Shores.Annual
 variable {p q n d m x y : ℕ} {f g : ℕ → ℤ}
@@ -27,7 +28,7 @@ theorem boardF3_valid : FitsAt 480 9 [1] 11 boardF3 := by
   · intro i b
     have e : i=0 := by omega
     rcases e with rfl
-    norm_num [ways,totals,boardF3]
+    decide +kernel
   intro n
   unfold boardF3
   ring
@@ -36,7 +37,7 @@ theorem boardF2_valid : FitsAt 480 9 [2,1] 9 boardF2 := by
   apply extend (w:=2) (by decide) boardF3_valid
   · intro i b
     have e : i=0 ∨ i=1 := by omega
-    rcases e with rfl|rfl <;> norm_num [ways,totals,boardF2,sign]
+    rcases e with rfl|rfl <;> decide +kernel
   intro n
   unfold boardF2 boardF3
   rw [sign_move]
@@ -47,7 +48,7 @@ theorem boardF1_valid : FitsAt 480 9 [4,2,1] 5 boardF1 := by
   apply extend (w:=4) (by decide) boardF2_valid
   · intro i b
     have e : i=0 ∨ i=1 ∨ i=2 ∨ i=3 := by omega
-    rcases e with rfl|rfl|rfl|rfl <;> norm_num [ways,totals,boardF1,sign,pulse]
+    rcases e with rfl|rfl|rfl|rfl <;> decide +kernel
   intro n
   unfold boardF1 boardF2
   rw [sign_move,
@@ -62,7 +63,7 @@ theorem boardF_valid : FitsAt 480 9 [5,4,2,1] 0 boardF := by
   apply extend (w:=5) (by decide) boardF1_valid
   · intro i b
     have e : i=0 ∨ i=1 ∨ i=2 ∨ i=3 ∨ i=4 := by omega
-    rcases e with rfl|rfl|rfl|rfl|rfl <;> norm_num [ways,totals,boardF,sign,pulse]
+    rcases e with rfl|rfl|rfl|rfl|rfl <;> decide +kernel
   intro n
   unfold boardF boardF1
   rw [sign_move,

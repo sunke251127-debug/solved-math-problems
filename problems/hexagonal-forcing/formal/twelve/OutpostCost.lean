@@ -25,8 +25,8 @@ theorem spare_cost (hk : 3≤k) (a : Optimal D.A k) (p : D.FourRoot r)
     (e : D.forks 3={t,s}) (n : t≠s) (z : D.massAt r=14)
     (o : D.breadth t r+D.breadth s r+14<D.A.card) :
     0<D.observed (D.breadth t r+D.breadth s r+14+2) := by
-  have u := (D.at_joint.mp (D.root_near hk a p.pos (t:=t) (by rw [e];simp))).1
-  have w := (D.at_joint.mp (D.root_near hk a p.pos (t:=s) (by rw [e];simp))).1
+  have u := (D.at_joint.mp (D.root_near hk a p.pos (show t ∈ D.forks 3 by rw [e];simp))).1
+  have w := (D.at_joint.mp (D.root_near hk a p.pos (show s ∈ D.forks 3 by rw [e];simp))).1
   have y := D.breadth_row hk a u
   have m : s ∈ (D.split.neighbors r).erase t := mem_erase.mpr ⟨n.symm,w⟩
   rw [← add_sum_erase _ _ u,← add_sum_erase _ _ m,z] at y

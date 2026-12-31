@@ -29,6 +29,7 @@ def core_set(m):
 def stock(m):
     C=core_list(m)
     out=start('GableMap')
+    out.remove('open Charge Saddle Saddle.Gauge Shores')
     out += [f'def {core(m,i)} : List Pt := {points(X)}' for i,X in enumerate(C)]
     out += [f'def {centre(m)} : Stock := '+arr(core(m,i) for i in range(len(C)))]
     emit(core_set(m),out)

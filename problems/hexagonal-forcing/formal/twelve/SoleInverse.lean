@@ -11,6 +11,19 @@ namespace Shores.Single
 open World Delta
 variable {D : World} {k r h a b c u v w x y z n m : ℕ} {X : Multiset ℕ}
 
+theorem outer {i j l : ℕ} (w : y+z+35*n≤h) (a : x+35*i≤h) (b : j+l≤n)
+    (v : x%35≠(h-(y+z))%35)
+    (r : h-(x+35*i) ∈ plate h y z (j,l)) :
+    x+35*i=y+35*j ∨ x+35*i=z+35*l := by
+  have g : (h-((y+35*j)+(z+35*l)))%35=(h-(y+z))%35 := by omega
+  have f : (x+35*i)%35=x%35 := by omega
+  have ne : x+35*i≠h-((y+35*j)+(z+35*l)) := by
+    intro c
+    exact v (f.symm.trans ((congrArg (fun m => m%35) c).trans g))
+  simp [plate,triple] at r
+  clear g f v
+  omega
+
 theorem inverse_plate (h y z n i j l t : ℕ)
     (w : y+z+35*n≤h) (a : i+j≤n) (b : l+t≤n)
     (v : y%35≠(h-(y+z))%35) (u : z%35≠(h-(y+z))%35)
@@ -28,11 +41,18 @@ theorem inverse_plate (h y z n i j l t : ℕ)
   have q : h-(z+35*t) ∈ plate h y z (i,j) := by
     rw [e]
     simp [plate,triple]
-  simp [plate,triple] at r s p q
+  have R := outer w (by omega : y+35*i≤h) b v r
+  have S := outer w (by omega : z+35*j≤h) b u s
+  have P := outer w (by omega : y+35*l≤h) a v p
+  have Q := outer w (by omega : z+35*t≤h) a u q
+  clear r s p q e v u a b w
   by_cases d : y%35=z%35
   · obtain ⟨rfl,_,_⟩ := o d
     constructor <;> omega
-  constructor <;> omega
+  clear P Q o
+  have same {i j : ℕ} (g : y+35*i=z+35*j) : False := by
+    exact d (by omega)
+  exact ⟨by have := R.resolve_right same;omega, by have := S.resolve_left (fun g => same g.symm);omega⟩
 
 theorem simple_count (h y z n : ℕ) (w : y+z+35*n≤h)
     (v : y%35≠(h-(y+z))%35) (u : z%35≠(h-(y+z))%35)

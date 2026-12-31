@@ -67,6 +67,7 @@ theorem pieces (d : 3≤k) (a : Optimal D.A k) (w : D.Dull)
   rcases ordered (face_triple p l) (D.widths_triple d a (t:=r) (by rw [b];simp))
     (D.widths_triple d a (t:=s) (by rw [b];simp)) e.symm with ⟨h,g⟩|⟨h,g⟩
   · rw [h,g]
+    rfl
   rw [h,g]
   exact Multiset.pair_comm _ _
 

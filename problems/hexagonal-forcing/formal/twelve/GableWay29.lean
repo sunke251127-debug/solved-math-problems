@@ -1,3 +1,4 @@
+import ShoreJoint
 import GableLetters
 import GableSmall
 import GableArms29

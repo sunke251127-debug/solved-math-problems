@@ -124,7 +124,7 @@ def stacked(t,M):
                   '  constructor',
                   '  · intro z k','    change z ∈ '+C+' at k',
                   '    simp only [List.mem_cons,List.not_mem_nil,or_false] at k',
-                  '    rcases k with '+'|'.join('rfl' for _ in B)+' <;> decide +kernel',
+                  '    rcases k with '+'|'.join('rfl' for _ in B)+(' <;> ' if len(B)>1 else '; ')+'decide +kernel',
                   '  change List.Pairwise Reef.separate '+C]
         for p,g in enumerate(B[:-1]):
             lines+=['  refine List.pairwise_cons.mpr ⟨?_,?_⟩',

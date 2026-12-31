@@ -23,8 +23,8 @@ theorem columns : Bound (series Round2.hidden) id ordinary special 1 2 := by
 theorem lower (h : Safe (series Round2.hidden) id d X) : (6*d+d%2)≤X.length := by
   have s := columns.dual h
   change 9*d+1*(3*d+(3*d)%2)≤2*X.length at s
-  rw [Nat.mul_mod 3 d 2, show 3%2=1 by decide, one_mul, Nat.mod_mod] at s
-  omega
+  rw [Nat.mul_mod 3 d 2, show 3%2=1 by decide, one_mul (d%2), Nat.mod_mod] at s
+  rcases Nat.mod_two_eq_zero_or_one d with e | e <;> rw [e] at s ⊢ <;> omega
 
 theorem sample0 : Realized (series Round2.hidden) id 1 7 :=
   ⟨[2,7,29,42,51,64,68],rfl,by decide +kernel⟩

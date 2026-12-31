@@ -1,32 +1,36 @@
 {
-  "costs": {
-    "generate": [
-      "lean_pollen"
-    ],
-    "roots": [
-      "PollenCheck0",
-      "PollenCheck1",
-      "PollenCheck2",
-      "PollenCheck3"
-    ]
-  },
-  "profiles": {
+  "frontier": {
     "generate": [
       "lean_pollen",
       "lean_meadow"
     ],
+    "test": [
+      "triple_oracle",
+      "profile_decks",
+      "repeat_oracle"
+    ],
     "roots": [
+      "PollenFirst*",
       "PollenCheck4",
       "PollenCheck5",
       "PollenCheck6",
-      "RepeatPhysical",
-      "RepeatWhole",
-      "RepeatShort",
-      "RepeatPrivate",
-      "RepeatSevere",
-      "RepeatFork*",
-      "MeadowBook*",
+      "RepeatEnd",
+      "MeadowEnd",
       "PollenNumbers"
+    ]
+  },
+  "periods": {
+    "test": [
+      "triple_totals",
+      "single_hub"
+    ],
+    "roots": [
+      "FiveIndex",
+      "CinderCensus",
+      "HearthKeys",
+      "SoleCensus",
+      "AnnualFundamental",
+      "AtlasTotal"
     ]
   }
 }

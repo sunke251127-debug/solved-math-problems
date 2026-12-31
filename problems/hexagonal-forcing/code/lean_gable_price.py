@@ -35,6 +35,7 @@ def item(t,i):
 def units(t):
     assert t!=32
     out=start('NonaBoard')
+    out.remove('open Charge Saddle Saddle.Gauge Shores')
     X=rhs(t)
     assert len({frozenset(u) for u in X})==len(X)
     assert all(len(u)==lengths(t)[2] for u in X)
@@ -80,6 +81,7 @@ def credit(t,i):
     full=(1<<m)-1
     k=lengths(t)[1]
     out=start('GableAnchor',menu(t))+[body]
+    out[out.index('open Charge Saddle Saddle.Gauge Shores')]='open Charge'
     out+=floor_lines('pinTable',m,view,k,(full,full^(1<<w)))
     out += [f'theorem limb : LockedArm basePair.toFinset {item(t,i)}.toFinset true {k} := by',
             f'  refine data_ok.arm (i:={w}) ?_ ?_ ?_ pinTable ?_ ?_ ?_',
@@ -160,12 +162,12 @@ def core(t,z):
             f'theorem rigid : Gauge.Gable.Lock 51 {84-n} shape west east := by',
             '  unfold Gauge.Gable.Lock','  decide +kernel','',
             f'theorem badge : Gauge.Gable.Row {t} {84-n} {a[0]} {a[1]} {b[0]} {b[1]}',
-            '    shape.toFinset (cap west) (cap east) := by']
+            '    shape.toFinset ((Seat.cap west).toFinset) ((Seat.cap east).toFinset) := by']
     if t==13:
         B=dominoes(D)
         assert len(B)==5,B
         out += ['  refine .inl ⟨rfl,rfl,rfl,rfl,rfl,rfl,?_⟩',
-                f'  exact (show Buds shape (shape.toFinset \\ (cap west ∪ cap east)) 5 {arr(map(seat,B))}',
+                f'  exact (show Buds shape (shape.toFinset \\ ((Seat.cap west).toFinset ∪ (Seat.cap east).toFinset)) 5 {arr(map(seat,B))}',
                 '    from by decide +kernel).all']
     else:
         rule={20:'.inr (.inl ⟨rfl,rfl,rfl,rfl⟩)',
