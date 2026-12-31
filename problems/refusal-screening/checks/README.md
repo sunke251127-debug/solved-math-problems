@@ -33,3 +33,7 @@ In [the transport test](exchange_check.py), the two edges with masks 7 and 25 ha
 [Positive slack](../proofs/above.pdf) uses two arithmetic checks for Section 7. [Exact fractions](capped_profit.py) and [outward integer rounding](capped_integer.py) generate the 23 exceptional degree rows separately. The tests finish the finite inequalities after the mathematical reductions in that section. [Prescribed covers](cover_graph.py) enumerates graph and cover instances for Section 8 and checks the scalar estimates.
 
 [Layered networks](layers_check.py) compares [the flow calculator](layers.py) against the full family of inclusion-minimal cuts for 6,400 small networks. It checks irredundant clauses, alternative paths, the constructions, and the example CSV interface. [Input format and worked example](../examples/三层调剂.md).
+
+[Detour tests](reach_faults.py) compare minimum internal vertex blockers with explicit failures on 4,825 directed multigraphs, check 32,768 graph-and-partition pairs and verify the scalar threshold estimates. These tests do not exhaust the parameter range of Section 6 of [the layered proof](../proofs/layers.pdf).
+
+[Two-choice min-cost flow](ranked_flow.py) uses project capacities and supervisory bounds. The [matching checks](ranked_check.py) compare the score to a direct enumeration on all 512 refusal sets of the nine-person instance and on 800 additional seeded scenarios. They also solve the 182 weighted assignments attached to the 91 threshold witnesses. [Synthetic two-choice input](../examples/三层志愿.json).

@@ -62,7 +62,7 @@ pdftitle={Pivotal vertices in three-layer networks},pdfauthor={}}
 \end{center}
 \begin{abstract}
 Consider a directed network with three disjoint internal layers and all arcs pointing to the next layer. Suppose its minimum internal vertex cut has size $t$. The union of the inclusion-minimal cuts of size at most $t+1$ has at most
-$\max\{5t,4t+\lfloor t^2/4\rfloor\}$ vertices. Both terms are attained by explicit networks that arise from ranked assignments with two choices per student. At budget $t+s$ with $1\le s=o(t)$ the sharp leading term is $st^2/4$, uniformly. The proof at excess one uses irredundant conditions on the positions of cuts along disjoint paths. For larger excess we sample the paths and count arcs with no alternative route. A flow test decides precisely which vertices are pivotal and at which budget they first matter.
+$\max\{5t,4t+\lfloor t^2/4\rfloor\}$ vertices. Both terms are attained by explicit networks that arise from ranked assignments with two choices per student. At budget $t+s$ with $1\le s=o(t)$ the sharp leading term is $st^2/4$, uniformly. The proof at excess one uses irredundant conditions on the positions of cuts along disjoint paths. For $s\ge2$ and $t\ge10\,000s^2$ the maximum is exactly $(s+3)t+s\lfloor t^2/4\rfloor$. We prove a related sharp weighted bound for digraphs with a small vertex set blocking all detours for each arc. A flow test decides precisely which vertices are pivotal and at which budget they first matter.
 \end{abstract}
 
 \section{Which refusals can change feasibility?}
@@ -95,7 +95,7 @@ For all integers $t,s\ge1$,
 \end{align}
 Consequently $P(t,s)\sim st^2/4$ uniformly for $1\le s=o(t)$ as $t\to\infty$.
 \end{theorem}
-The estimates count vertices in the union of small minimal cuts. They include dominated separators as well. Damaschke and Molokov~\cite{dm} considered the corresponding union for arbitrary hypergraphs, including a question at rank three about the dependence on excess. In a general rank-three family the routes need not have the closure above. Marx, O'Sullivan and Razgon~\cite[Lemma 2.11]{marx} studied the union of small minimal separators at prescribed excess in an undirected treewidth reduction. Their structural guarantee differs from a sharp cardinality formula for a directed network. The reachability argument here is related to transitive reduction~\cite{agu}. The specific counts below are proved from scratch, using the standard path packing theorem and, for the sharper finite remainder in~\eqref{uu}, the rank-two bound from~\cite{dm}.
+Section~\ref{exactlarge} strengthens this to an exact answer when $t\ge10\,000s^2$. The estimates count vertices in the union of small minimal cuts. They include dominated separators as well. Damaschke and Molokov~\cite{dm} considered the corresponding union for arbitrary hypergraphs, including a question at rank three about the dependence on excess. In a general rank-three family the routes need not have the closure above. Marx, O'Sullivan and Razgon~\cite[Lemma 2.11]{marx} studied the union of small minimal separators at prescribed excess in an undirected treewidth reduction. Their structural guarantee differs from a sharp cardinality formula for a directed network. The reachability argument here is related to transitive reduction~\cite{agu}. The specific counts below are proved from scratch, using the standard path packing theorem and, for the sharper finite remainder in~\eqref{uu}, the rank-two bound from~\cite{dm}.
 
 \section{Packing and three possible positions}
 By the vertex form of Menger's theorem~\cite[Theorem 3]{flow}, fix $t$ vertex-disjoint internal routes
@@ -108,7 +108,7 @@ Each pivotal $y\notin X$ has a witnessing cut $N_y$ of size at most $t+s$ and a 
 \[
                   |N_y\setminus X|\le s,
 \]
-and $E_y$ contains at least one point of $X$ because it meets $T$. A route with exactly one point of $X$ will be called a route of the first kind. If possible choose $E_y$ of the first kind. This priority is important.
+and $E_y$ contains at least one point of $X$ because it meets $T$. A route with exactly one point of $X$ will be called a route of the first kind. If possible choose $E_y$ of the first kind, looking over all witnessing minimal cuts for $y$. This priority is important.
 
 \begin{lemma}\label{kind1}
 For a given $u\in T$ there are at most $\lfloor(s+2)^2/4\rfloor$ vertices assigned to first-kind witnesses whose sole point in $X$ is $u$. At $s=1$ the bound is two. In that case every cut $N_y$ for a vertex without a first-kind witness contains $u$ if any first-kind route through $u$ exists.
@@ -202,6 +202,145 @@ Each student initially occupies a distinct project and lists exactly one other p
 
 Before the quota change all gains are blocked: first-layer students have no place, their projects cannot be released, and middle supervisors are full. After the change, an improvement of three requires exactly a route through the three layers. Conversely each surviving route gives three such moves. This realizes the bounds within assignments with strict preferences. It does not assume that every layered network with arbitrary middle neighbourhoods admits such a realization.
 
+
+\section{An exact result for larger excess}\label{exactlarge}
+The estimates can be strengthened to equality when the minimum cut is large compared with the excess. No optimality of the numerical threshold is claimed.
+\begin{theorem}\label{large}
+For integers $s\ge2$ and $t\ge 10\,000s^2$,
+\[
+              P(t,s)=(s+3)t+s\floor{t^2/4}.
+\]
+\end{theorem}
+The proof separates two facts. First, an arc of maximum weight cannot have any alternative path. This makes most of the index set bipartite when the score is high. Second, an arc of smaller weight leaves extra probability in the sampling argument. We use this to pay for the remaining vertices. The argument also gives an extremal statement about directed graphs without the three-layer assumption.
+
+\subsection{A directed graph inequality}
+Let $D$ be a loopless directed graph on $n$ vertices, with at most one arc in each direction on a pair. Give arc $e$ integer weight $1\le m_e\le s$. Write $W=\sum_e m_e$ and $\Delta=\sum_e(s-m_e)$. We require
+\begin{equation}\label{block}
+ \begin{gathered}
+ \text{For each }e=ij\text{ one can delete at most }s-m_e
+ \text{ vertices different from }i,j\\
+ \text{so that every directed path from }i\text{ to }j\text{ uses }e .
+ \end{gathered}
+\end{equation}
+In particular an arc is called full if $m_e=s$; such an arc cannot have an alternative path. Count incident full arcs in both directions when defining full degree.
+
+\begin{prop}\label{structure}
+Let $s\ge2$, $n\ge 10\,000s^2$. In addition to~\eqref{block} allow nonnegative vertex weights $l_i\le 2s^2$ satisfying
+\begin{equation}\label{high}
+ \begin{gathered}
+ l_i\le s\ \text{ if }i\text{ has at least }0.32n
+ \text{ distinct neighbours along full arcs}\\
+ \text{each having full degree at least }0.32n .
+ \end{gathered}
+\end{equation}
+Then
+\[
+           W+\sum_i l_i\le s\floor{n^2/4}+sn.
+\]
+Equality implies that $l_i=s$ for every $i$ and $D$ is an acyclic orientation of the balanced complete bipartite graph, with all arcs full and none admitting an alternative path. In particular, setting $l_i=s$ identically gives the sharp inequality $W\le s\floor{n^2/4}$ under~\eqref{block} alone.
+\end{prop}
+
+\begin{proof}
+Assume the score is at least the proposed bound, so $W\ge sn^2/4-2s^2n$. All decimals used in this proof are exact rationals.
+
+\paragraph{Many full arcs.}
+As in Section 4, sample the vertices, now with probability $p=1/(2s)$. Count an arc on the event that both endpoints survive and its fixed blocking set is missed entirely. It is indispensable in the induced graph. By the union bound the probability is at least
+\[
+       p^2(1-p(s-m_e))=\frac{p^2}{s}\left(m_e+\frac{s-m_e}{2}\right).
+\]
+For $Z$ sampled vertices the indispensable arcs number at most $Z^2/4+Z$. Indeed on their own they still admit no alternative paths, so the component argument in Lemma~\ref{irred} bounds them by $2(Z-q)+q^2/4$ for $q$ components. Compare the endpoints $q=1,Z$ if $Z>0$. Taking expectations gives
+\begin{equation}\label{savings}
+ W+\Delta/2\le sn^2/4+s(2s-1)n/4+2s^2n\le sn^2/4+2.5s^2n .
+\end{equation}
+Thus $\Delta\le9s^2n$. At most $\Delta$ arcs are not full, and their total weight is at most $(s-1)\Delta$. The number of full arcs is therefore at least $n^2/4-10s^2n$.
+
+\paragraph{A large bipartite part.}
+Use the strongly connected components of the \emph{whole} digraph $D$. If there are $q$ of them, at most $2(n-q)$ full arcs are internal: any pair of inward and outward spanning trees already gives strong connectivity in each component. Full arcs between components number at most $q^2/4$. Indeed there cannot be two between the same components, nor an alternative path in the condensation for a full arc. Such a path would lift to one avoiding that arc in $D$. The underlying graph of the full arcs between components is triangle-free, both after contraction and on the original endpoints. In particular
+\[
+ (n-q)((n+q)/4-2)\le10s^2n,\qquad n-q\le41s^2 .
+\]
+The non-singleton components contain together at most $82s^2$ vertices.
+
+On the original $n$ vertices retain only full arcs between components and forget directions. This triangle-free graph has at least $n^2/4-10.5s^2n$ edges. Successively remove vertices of current degree below $0.43n$. Fewer than $0.02n$ vertices can be lost. Otherwise after $h=\ceil{0.02n}$ deletions at most
+\[
+          0.43nh+(n-h)^2/4
+           =n^2/4-h(0.07n-h/4)
+           <n^2/4-10.5s^2n
+\]
+edges could have been present initially. Now also discard all vertices of non-singleton components. The remaining set $C$ omits fewer than $0.03n$ vertices in total and has minimum degree at least $0.42n$ in the retained graph.
+
+This graph on $C$ is bipartite. To see this directly, a shortest odd cycle, if one exists, is chordless of length $g\ge5$. Each outside vertex has at most two neighbours on it: three or more would leave an odd gap of length at most $g-4$ between consecutive neighbours, producing a shorter odd cycle. Thus the degrees along the cycle sum to at most $2|C|$, contradicting $0.42ng>2|C|$. Denote the sides by $A_0,B_0$. Both sizes lie between $0.42n$ and $0.58n$.
+
+\paragraph{Placing the remaining vertices.}
+Call a vertex outside $C$ poor if it has fewer than $0.38n$ different neighbours in $C$, using \emph{all} arcs. Delete the $h$ poor vertices and set $N=n-h$. Each removed vertex has total incident weight below $(0.38+2\cdot0.03)sn=0.44sn$, since there cannot be opposite arcs to a singleton component. Its vertex weight is at most $2s^2$. The loss per deletion is strictly below the decrease
+$s\lfloor j/2\rfloor+s$ of the proposed bound at current order $j> N\ge0.97n$. We shall prove the desired estimate on the remaining vertices using the original $n$ in the degree tests. Every time we apply~\eqref{high} below, we use neighbours already present in the original digraph. Condition~\eqref{block} is inherited by taking intersections of blocking sets.
+
+For a remaining vertex $v$ outside $C$, let $x\ge y$ count its neighbours in the two parts of $C$, ordered by size. We have $x\ge0.19n$. Each of the $y$ neighbours is joined to at least $x-0.16n\ge0.03n$ of the other $x$ by retained full arcs. Each resulting triangle with $v$ is transitively oriented: a directed cycle cannot meet a singleton component. Its shortcut cannot be the full arc, so it is incident with $v$. A given shortcut has at most $s-m_e$ distinct two-step alternatives by~\eqref{block}, since their intermediate vertices are distinct. Hence $0.03ny\le sn$ and $y\le34s$. Place $v$ opposite the part containing its $x$ neighbours. In the resulting partition $A,B$ every vertex has at least $0.37n$ neighbours in the opposite part of $C$.
+
+\paragraph{Charging arcs within a part.}
+Write $a$ for the number of arcs inside the two parts and $\Delta_\times$ for the sum of deficits $s-m_e$ on crossing arcs of the remaining graph. Each inside arc has endpoints with at least $2\cdot0.37n-0.58n=0.16n$ common neighbours in the opposite part of $C$. Each such triangle is transitively oriented because the third vertex is a singleton component. Charge its ordered shortcut, using one unit per distinct middle vertex. This also handles two opposite inside arcs: the ordered triples are distinct. Indeed the shortcut and the middle vertex determine all three oriented edges, including the unique inside edge. Since an inside shortcut itself has at most $s$ units, we obtain
+\begin{equation}\label{inside}
+               \Delta_\times\ge(0.16n-s)a\ge0.15na .
+\end{equation}
+
+\paragraph{Opposite arcs and vertex weights.}
+Call a remaining vertex high if it has at least $0.32n$ different opposite-side neighbours in $C$ along full arcs. Put $b$ equal to the number of remaining vertices that are not high. Every vertex of $C$ is high, and~\eqref{high} gives $l_i\le s$ for high vertices. Let $M$ count unordered opposite-side pairs with no arc in either direction. Each of the $b$ other vertices has at least $0.10n$ missing or non-full contacts in the opposite part of $C$. Such contacts are counted once because their other endpoint is high. Hence
+\begin{equation}\label{bad}
+                     M+\Delta_\times\ge0.10nb.
+\end{equation}
+
+No non-singleton component of the original $D$ contains two high vertices. If they lie on the same side their full neighbourhoods in $C$ overlap, contradicting uniqueness of a full arc between components. If they lie on opposite sides there is a retained full edge between these two neighbourhoods: either endpoint has at most $0.16n$ missing contacts across $C$. This would yield a triangle of full arcs in the condensation. Consequently, among the remaining vertices at most $2b$ are endpoints of opposite arcs. In fact, every original component with such an opposite pair has at least two remaining vertices and at most one of them is high.
+
+Sample the remaining graph with $p=1/(2s)$ as before and count only crossing arcs whose two ends survive and whose blocking set is missed. The expected number of available unordered crossing pairs is $p^2(|A||B|-M)$. Among counted arcs the pairs counted in both directions form an undirected forest: an undirected cycle of such pairs gives a detour for each direction of each edge. The expected number of these double counts is thus at most $2pb$, by counting sampled endpoints eligible for a double count. Writing $W_\times$ for the crossing weight, we obtain
+\[
+        W_\times+\Delta_\times/2
+                  \le s(|A||B|-M)+4s^2 b .
+\]
+The total score on the remaining vertices is bounded by
+\[
+    s\floor{N^2/4}+sN+6s^2 b+sa-\big(sM+\Delta_\times/2\big).
+\]
+By~\eqref{inside} and~\eqref{bad}, the parenthesis is at least
+$0.025nb+0.0375na$, which more than covers the two extra terms unless $a=b=0$. This proves the estimate.
+
+For equality no poor vertex was deleted, $a=b=0$, and $M=\Delta_\times=0$. There are no opposite arcs. All vertex weights equal $s$ and the parts are balanced. The retained digraph is all full and bipartite. A non-singleton component would have two high vertices, so the orientation is acyclic. Conversely any orientation described in the proposition with all weights as stated realizes equality, for example all arcs from the first part to the second.
+\end{proof}
+
+\subsection{From the directed bound back to routes}
+Use the assignment of witnesses in Sections 2 and 4, with one convention made explicit. Look for a first-kind witness over \emph{all} witnessing minimal cuts for the vertex before assigning it to any other type. For index $i$ let $l_i$ count the first-kind vertices assigned at its point of $T$, the outside left and right vertices assigned through $b_i$, and the assigned outside diagonal middle vertices. The estimates before Lemma~\ref{fault} give
+\[
+ l_i\le\floor{(s+2)^2/4}+2s\le 2s^2\quad(s\ge2).
+\]
+All remaining outside vertices give the weighted directed graph of that lemma, so~\eqref{block} holds.
+
+For each full arc $ij$ choose one of its witnessing cuts. It avoids $a_i,c_j$ and contains the $s$ outside middle vertices assigned to $ij$. This exhausts the slack. It therefore selects exactly one point on each packed route, giving positions $z_u$ as in Section 3. The positions violate the condition of $ij$ and satisfy the condition of every other arc. Indeed no assigned outside vertex of another arc is selected.
+
+If first-kind routes exist at the point of $T$ in $P_u$, every such full-arc cut selects that point. Otherwise a first-kind route through it is hit only by an assigned middle vertex of this full arc: all the outside points of the cut are middle vertices and a route has only one. This would be a first-kind witness for that assigned vertex, contrary to priority. Also, an assigned outside predecessor of $b_u$ prohibits $z_u=\llf$ in all these cuts, using its route through $b_u,c_u$. An assigned outside successor prohibits $z_u=\rr$. A diagonal assigned outside middle vertex prohibits $z_u=\midp$. Each of these three types has at most $s$ members. Hence if $l_u>s$, the value of $z_u$ is fixed across all the full-arc witnesses.
+
+Assume $u$ satisfies the neighbourhood test in~\eqref{high} with $n=t$. If $l_u>s$, at least $0.16n$ of the specified neighbours lie on arcs of the same direction at $u$. Reverse left and right and all arcs if necessary so that they send full arcs to $u$. Denote these neighbours by $J$. As the fixed value at $u$ is different from $\rr$ by a witness for any $j\to u$, each $j\in J$ is fixed to $\llf$ in all full-arc witnesses except its own $j\to u$ witness. Thus $j$ has no other full outgoing arc. It has at least $0.32n-1$ full predecessors. The predecessor sets for distinct $j,j'\in J$ are disjoint: if $v$ sent full arcs to both, the $v\to j$ witness would have $z_v\ne\llf$ and $z_{j'}=\llf$, violating the second arc as well. This is impossible since $0.16n(0.32n-1)>n$. We have proved~\eqref{high}.
+
+Apply Proposition~\ref{structure} and add at most $3t$ vertices in $X$. The bound in Theorem~\ref{large} follows, with equality by the crossing construction. The statement about the equality orientation concerns the directed graph of assigned witnesses; it is not an isomorphism classification of the original networks.
+
+
+\subsection{An all-pairs consequence under failures}\label{allpairs}
+There is also a graph interpretation of the arc weights. Consider a finite directed multigraph without loops. Parallel arcs keep their individual identities. A fault removes one vertex or one arc. A spanning subgraph is an $f$-fault reachability preserver if, for every set of at most $f$ faults, all ordered pairs of surviving vertices have the same reachability in the subgraph and in the original graph. Faults on absent arcs have no effect. Reachability here includes the length-zero path. The analogous statement below also holds when faults are restricted to arcs.
+
+\begin{corollary}\label{preserver}
+Let $f\ge1$ and $n\ge 10\,000(f+1)^2$. Every inclusion-minimal $f$-fault all-pairs reachability preserver on $n$ vertices has at most
+\[
+                     (f+1)\floor{n^2/4}
+\]
+arcs. The maximum over input multigraphs of the minimum possible number of retained arcs is the same. An equality preserver is a balanced complete bipartite orientation with no directed cycle and no arc admitting a detour, each arc taken $f+1$ times.
+\end{corollary}
+\begin{proof}
+Set $s=f+1$ and let $H$ be an inclusion-minimal preserver. For any individual arc $a=uv$ of $H$, deleting $a$ must destroy the required reachability of some pair after at most $f$ faults. Neither $a$ nor either of its ends has failed. There is no alternative $u$-to-$v$ path in the failed $H$ avoiding $a$, since such a path would allow a substitution in any walk using $a$. In particular, if $m$ copies of $uv$ occur then $m-1$ of the faults remove its other copies. In the underlying simple digraph delete the faulty internal vertices. For each remaining arc fault other than a parallel copy, delete one endpoint different from $u,v$ when available. Arcs $vu$ play no role in a simple path from $u$ to $v$. This gives an internal blocking set of size at most $f-(m-1)=s-m$ for all detours. Proposition~\ref{structure} applies with the multiplicities as weights and $l_i=s$. Conversely orient a balanced complete bipartite graph in one direction, or more generally as in the equality description, and replace each arc by $s$ copies. For any one copy the other $f$ copies can fail, making this copy indispensable. Take the input to be this same graph.
+\end{proof}
+
+For mixed faults, condition~\eqref{block} is also sufficient for a multigraph to be its own inclusion-minimal preserver. Fail all other copies of an arc together with its blocking vertices. By the directed vertex form of Menger's theorem the condition is equivalent to having, for each \emph{adjacent ordered pair}, at most $s$ internally disjoint directed paths, counting all parallel single arcs separately. Apply Menger after removing the parallel direct arcs. We impose no such bound at a nonadjacent pair. In particular this argument makes no claim that the multigraph extremum is attained by simple graphs for $s>1$.
+
+\paragraph{Earlier extremal and algorithmic work.}
+Cai~\cite{cai} gave the two numerical bounds $2(n-1)$ and $\floor{n^2/4}$ with a transition at seven, and an extremal classification for strict digraphs with local connectivity at most one. We checked the journal record and abstract only; we do not presume the same convention at nonadjacent pairs. No novelty is claimed for this numerical comparison or the elementary transitive-reduction bound. Chakraborty and Choudhary~\cite{cc} study pairwise preservation with edge failures, including bounds depending on the number of prescribed pairs. Our corollary asks for a sharp worst-case arc count with all pairs prescribed and parallel arcs allowed. The new ingredient in applying the directed estimate to three layers is the vertex score in~\eqref{high}. Unweighted arc bounds alone do not count the vertices using a diagonal or first-kind witness.
+
 \section{An exact audit on a given network}\label{algorithm}
 For a route $P$ and $x\in P$, let $\kappa(P,x)$ be the minimum number of internal vertices needed to block all routes after removing $x$, forbidding deletion of the two other vertices in $P$. Use infinity if this is impossible. Define the threshold of $x$ to be the smallest size of a minimal cut containing it, with value infinity for an isolated vertex. Then
 \[
@@ -222,14 +361,28 @@ In the balanced crossing construction take $t=12$, $s=1$. The $84$ students are 
 \]
 where no middle vertex can first matter at 12: either its route is a crossing outside the packing or its diagonal has two parallel middle students. At budget 13 exactly 83 responses can matter to the Boolean test. The instance is synthetic. This is a certificate for relevance on this instance, with no claim that all 83 responses must actually be solicited.
 
+
+\paragraph{From a preference table to a second test.}
+As an independent check we can ignore the route list and solve the weighted matching problem directly. Use arcs from a source to students, students to their two projects, projects to their owners, and owners to a sink. All capacities are one except on the last arcs, where they are the supervisory quotas. A refusing student retains only the arc to the current project. The cost of this arc is one; the first-choice arc costs zero. All other arcs cost zero. Send one unit per student. The current assignment makes this feasible. An integral flow gives a matching and vice versa, with score equal to the number of students minus its cost.
+
+For completeness the successive shortest path algorithm used in the check starts with the zero flow. The residual network initially has no negative cycle. If a flow is of minimum cost for its value, it has no negative residual cycle, since sending flow around one would decrease the cost. The difference to any integral flow of value one greater decomposes in the residual network into a unit source-to-sink path and cycles. Its cost difference is at least the cost of a shortest such path. Augmenting a unit on a shortest path is therefore optimal for the new value. Induction proves the claim; the implementation allows negative costs on reverse arcs.
+
+The $91$-student instance has $104$ projects and $37$ supervisors, counting the one with initial quota zero. Before adding a place its optimum is zero, afterwards it is three if nobody refuses. The check solves two matching problems for each of the $91$ threshold witnesses, first with all listed refusals and then with the specified person removed. The score pairs $(0,3),(1,3),(2,3)$ occur $12,12,67$ times respectively for the supplied choice of witnesses. In the smaller network with $t=2,s=1$ and one crossing middle vertex, all $2^9$ refusal sets yield score counts $(128,52,133,199)$ for scores $0,1,2,3$ respectively. The program compares them both with enumerated feasible assignments and with path survival. These are finite tests of the realization.
+
 \paragraph{Limits.}
-The result assumes three disjoint student layers, all routes between consecutive layers and a common target of three unit improvements. A student occupying multiple possible positions, a gain of two in one move or an externally supplied partial list of routes can invalidate the reduction. The exact value for general $s\ge2$ is left open. The source and reproducible checks accompany the mathematical proof. They do not constitute an independent referee report.
+The result assumes three disjoint student layers, all routes between consecutive layers and a common target of three unit improvements. A student occupying multiple possible positions, a gain of two in one move or an externally supplied partial list of routes can invalidate the reduction. At $s\ge2$ the finite range below the sufficient threshold in Theorem~\ref{large} is not settled in general. The source and reproducible checks accompany the mathematical proof. They do not constitute an independent referee report.
 
 \begin{thebibliography}{9}
 \small\raggedright\setlength{\itemsep}{4pt}
 \bibitem{agu} A.~V. Aho, M.~R. Garey and J.~D. Ullman.
 \href{https://doi.org/10.1137/0201008}{The transitive reduction of a directed graph}.
 \emph{SIAM J. Comput.} 1 (1972), 131--137.
+\bibitem{cai} M.-C. Cai.
+\href{https://sysmath.cjoe.ac.cn/jweb_xtkxysx/CN/Y1987/V7/I2}{The maximum number of arcs of a digraph with local connectivity at most one} (in Chinese; title translated).
+\emph{J. Systems Sci. Math. Sci.} 7 (1987), 113--116. Journal listing and abstract, identifier \texttt{10.12341/jssms08810}.
+\bibitem{cc} D. Chakraborty and K. Choudhary.
+\href{https://doi.org/10.4230/LIPIcs.ICALP.2020.25}{New extremal bounds for reachability and strong-connectivity preservers under failures}.
+\emph{ICALP 2020}, LIPIcs 168, article 25.
 \bibitem{dm} P. Damaschke and L. Molokov.
 \href{https://doi.org/10.1016/j.jda.2009.01.003}{The union of minimal hitting sets: Parameterized combinatorial bounds and counting}.
 \emph{J. Discrete Algorithms} 7 (2009), 391--401.
@@ -237,6 +390,6 @@ The result assumes three disjoint student layers, all routes between consecutive
 \bibitem{marx} D. Marx, B. O'Sullivan and I. Razgon.
 \href{https://arxiv.org/pdf/1110.4765}{Finding small separators in linear time via treewidth reduction}, Lemma 2.11. arXiv:1110.4765.
 \bibitem{flow} Cornell University, CS 6820.
-\href{https://www.cs.cornell.edu/courses/cs6820/2013fa/handouts/flow_applics.pdf}{Applications of flow networks}, Section 3, Theorem 3.
+\href{https://www.cs.cornell.edu/courses/cs6820/2013fa/handouts/flow_applics.pdf}{Combinatorial applications of max-flow}, Section 3, Theorem 3.
 \end{thebibliography}
 \end{document}

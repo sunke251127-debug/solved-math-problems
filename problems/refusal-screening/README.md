@@ -17,9 +17,11 @@ A fixed refusal set contains at most $r$ people. A preliminary question costs on
 
 ## Three-layer assignments
 
-For three disjoint layers and **all** routes through them, let $t$ be the minimum number of refusals that destroy every route. At most $3t$ students can change feasibility under a budget of $t$. With one more refusal the sharp maximum becomes $\max\{5t,4t+\lfloor t^2/4\rfloor\}$. For $1\le s=o(t)$ extra refusals the sharp leading term is $st^2/4$. Both constructions arise from strict two-choice assignment instances. Individual thresholds are computable by vertex cuts. In a synthetic 91-student instance 83 responses can matter by budget 13. These numbers count relevant variables. The cost of an irreversible process is a separate question.
+For three disjoint layers and **all** routes through them, let $t$ be the minimum number of refusals that destroy every route. At most $3t$ students can change feasibility under a budget of $t$. With one more refusal the sharp maximum becomes $\max\{5t,4t+\lfloor t^2/4\rfloor\}$. For $1\le s=o(t)$ extra refusals the sharp leading term is $st^2/4$. For $s\ge2,\ t\ge10^4s^2$ the exact maximum is $(s+3)t+s\lfloor t^2/4\rfloor$. Both constructions arise from strict two-choice assignment instances. Individual thresholds are computable by vertex cuts. In a synthetic 91-student instance 83 responses can matter by budget 13. These numbers count relevant variables. The cost of an irreversible process is a separate question.
 
-[Proof](proofs/layers.pdf) · [Source](proofs/layers.tex) · [Worked example](examples/三层调剂.md) · [Threshold calculator](checks/layers.py) · [Independent checks](checks/layers_check.py)
+Section 6 also gives a sharp bound of $(f+1)\lfloor n^2/4\rfloor$ arcs for inclusion-minimal all-pairs reachability preservers in directed **multigraphs** under up to $f$ mixed vertex or arc faults, $f\ge1,\ n\ge10^4(f+1)^2$. The lower example uses parallel arcs. [Fault checks](checks/reach_faults.py)
+
+[Proof](proofs/layers.pdf) · [中文证明](proofs/layers.zh-CN.md) · [Source](proofs/layers.tex) · [Worked example](examples/三层调剂.md) · [Threshold calculator](checks/layers.py) · [Independent checks](checks/layers_check.py) · [Weighted matching](checks/ranked_flow.py) · [Matching tests](checks/ranked_check.py)
 
 ## Extremal set theory
 

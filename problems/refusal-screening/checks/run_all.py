@@ -33,7 +33,7 @@ def main():
         elif name=='ports':launch(HERE,['verify_ports.py'])
         elif name=='pairs':
             for job in ('union_check','hit_shadow','exchange_check','sweep_check','flag_check','interpolation_check','capped_check',
-                        'capped_profit','capped_integer','cover_graph','layers_check'):
+                        'capped_profit','capped_integer','cover_graph','layers_check','reach_faults','ranked_check'):
                 launch(HERE,[job+'.py'])
         else:raise ValueError(name)
 
