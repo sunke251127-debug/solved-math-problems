@@ -40,3 +40,5 @@ In [the transport test](exchange_check.py), the two edges with masks 7 and 25 ha
 
 
 [The large-excess tests](large_excess.py) verify all witnessing cuts for 277 constructions, compute exact edge-wise savings on 11,552 graphs with specified covers, and check the rational and parity identities in Section 7 of the layered proof. The program requires no packages.
+
+[End-layer compression](contacts.py) uses one bipartite matching per contact and at most one per active end in addition to the original matching. [Tests](contacts_check.py) compare 2,307 networks against split flows and verify 100,270 middle thresholds on 4,165 directed supports of orders one to four by direct path blocking. The 91- and 10,084-student examples both use 49 matching calls. These counts measure subproblems, not running time.
