@@ -24,13 +24,17 @@ theorem flipped (hk : 3≤k) (a : Optimal D.A k)
     (h : r ∈ D.adjacentAreas s) (n : t≠s) (e : D.forks 3={t,s})
     (_b : 0<m) (q : m<D.A.card) (v : 0<D.observed (D.A.card-m+2))
     (l : m%35=0) (x : D.A.card-m ∉ D.widths t+D.widths s)
-    (w : ∀ z ∈ D.widths t+D.widths s, ¬Central z → D.A.card<m+z) :
+    (w : ∀ z ∈ D.widths t+D.widths s, ¬Shores.Delta.Central z → D.A.card<m+z) :
     D.breadth t r+D.breadth s r+m+D.massAt r≤D.A.card := by
   obtain ⟨u,i,j,y⟩ := D.read_breadth hk a v
   have z : D.A.card-m ∈ D.widths u := Multiset.mem_map.mpr ⟨i,j,y⟩
   have ut : u≠t := by rintro rfl;exact x (Multiset.mem_add.mpr (.inl z))
   have us : u≠s := by rintro rfl;exact x (Multiset.mem_add.mpr (.inr z))
-  have k : D.numRegion u≠3 := by rw [← D.at_fork,e];simp [ut,us]
+  have k : D.numRegion u≠3 := by
+    intro eq
+    have mem := D.at_fork.mpr eq
+    rw [e] at mem
+    simp [ut,us] at mem
   have z' := D.other_width hk a k (by omega) z
   rw [show D.A.card-(D.A.card-m)=m by omega] at z'
   obtain ⟨i,j,rfl⟩ := Multiset.mem_map.mp z'

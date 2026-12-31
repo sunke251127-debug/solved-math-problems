@@ -1,5 +1,14 @@
-import OutpostTiles
-
+import OutpostCheck0
+import OutpostCheck1
+import OutpostCheck2
+import OutpostCheck3
+import OutpostCheck4
+import OutpostCheck5
+import OutpostCheck6
+import OutpostCheck7
+import OutpostCheck8
+import OutpostCheck9
+import OutpostCheck10
 /-! Small sets of forced occupied cells for the two types of terminals incident to the center. Only the implications of these finite covers are used. -/
 namespace Hex.Honey
 open Finset
@@ -12,33 +21,9 @@ open Seat
 set_option maxRecDepth 20000
 set_option maxHeartbeats 26000000
 
-def twins : Stock := [[(-2,2)],[(2,-3)],[(4,-2)],[(-2,4),(0,2)]]
-def threes : Stock := [[(-1,-1)],[(0,3),(3,-3)],[(-4,5),(-2,3),(4,-2)],
-  [(-3,3),(-2,2),(4,0)],[(-2,4),(0,4),(3,-2),(5,-4)]]
-
-def apart (L M : List Pt) := L.all fun x => M.all (skip3 x)
-
-def fence (L M : List Pt) (s : Seat) :=
-  L.all fun p => if p=s.1 then true else M.all (skip3 p)
-
-def beyond (B : List Pt) := B.filter fun p => decide (p ∉ basePair)
-
-def hits (T : Stock) (L : List Pt) := T.any fun U => U.all fun x => decide (x ∈ L)
-
-def bridge (v : Link) :=
-  stubs.all fun U =>
-    let L := U.map v.side.pose.map
-    if fence L v.room v.side=true then hits twins (beyond v.room ++ L) else true
-
-def fork (v : Triple) :=
-  stubs.all fun U => stubs.all fun V =>
-    let L := U.map v.west.pose.map
-    let M := V.map v.east.pose.map
-    if (fence L v.room v.west && fence M v.room v.east && apart L M)=true then
-      hits threes (beyond v.room ++ L ++ M) else true
-
-theorem two_ok : bridges.all bridge=true := by decide +kernel
-theorem three_ok : tripods.all fork=true := by decide +kernel
+theorem three_ok : tripods.all fork=true := by
+  change (((tripods.drop 0).take 2) ++ ((tripods.drop 2).take 2) ++ ((tripods.drop 4).take 2) ++ ((tripods.drop 6).take 2) ++ ((tripods.drop 8).take 2) ++ ((tripods.drop 10).take 2) ++ ((tripods.drop 12).take 2) ++ ((tripods.drop 14).take 2) ++ ((tripods.drop 16).take 2) ++ ((tripods.drop 18).take 2) ++ ((tripods.drop 20).take 2)).all fork=true
+  simp only [List.all_append,chunk0,chunk2,chunk4,chunk6,chunk8,chunk10,chunk12,chunk14,chunk16,chunk18,chunk20,Bool.and_self]
 
 variable {X Y : List Pt} {T : Stock} {R : Link} {S : Triple}
 

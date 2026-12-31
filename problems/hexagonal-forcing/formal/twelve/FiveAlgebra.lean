@@ -41,13 +41,11 @@ theorem branch_size (h n : ℕ) : (branch h n).card=4*n-2 := by
   | succ n ih =>
     by_cases e : n=0
     · subst n;simp [branch,binary]
-    simp only [branch,Multiset.card_add,if_neg e,binary,Multiset.card_cons,Multiset.card_singleton]
-    omega
+    simp [branch,e,binary,ih] <;> omega
 
 theorem observations (g : Valid x y z) :
     (measurements h x y z).card=10*total x y z+4 := by
-  simp only [measurements,Multiset.card_add,Multiset.card_replicate,branch_size,
-    frame,face,binary,Multiset.card_cons,Multiset.card_singleton]
+  simp [measurements,branch_size,frame,face,binary]
   unfold Valid at g
   unfold total
   omega

@@ -19,7 +19,7 @@ theorem visible (p : Fits n x y z) (q : Fits n u v w) (l : h=cells n)
   have b : 35*(x+y+z) ∈ trace h u v w := by rw [← e];simp [trace]
   unfold Fits at p q
   unfold cells at l
-  simp only [trace,Multiset.mem_cons,Multiset.mem_singleton] at b
+  simp [trace] at b
   omega
 
 theorem selection (p : Fits n x y z) (q : Fits n u v w) (l : h=cells n)
@@ -29,7 +29,7 @@ theorem selection (p : Fits n x y z) (q : Fits n u v w) (l : h=cells n)
   unfold Fits at p q
   unfold cells at l
   unfold Picks
-  simp only [trace,Multiset.mem_cons,Multiset.mem_singleton] at b
+  simp [trace] at b
   omega
 
 theorem same_pick (p : Fits n x y z) (q : Fits n u v w) (l : h=cells n)
@@ -50,7 +50,7 @@ theorem same_pick (p : Fits n x y z) (q : Fits n u v w) (l : h=cells n)
   unfold trace at e
   rw [r] at e
   have t := (Multiset.cons_inj_right _).mp ((Multiset.cons_inj_right _).mp e)
-  have i : h-35*y ∈ ({h-35*v,h-35*u} : Multiset ℕ) := by rw [← t];simp
+  have i : h-35*y ∈ ((h-35*v) ::ₘ (h-35*u) ::ₘ (0 : Multiset ℕ)) := by rw [← t];simp
   simp at i
   unfold Fits at p q
   unfold cells at l

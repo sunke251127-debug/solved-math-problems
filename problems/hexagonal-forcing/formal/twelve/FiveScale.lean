@@ -18,9 +18,9 @@ def Valid (x y z : ℕ) := 0<x ∧ 0<y ∧ y<z
 
 def face (h x y : ℕ) : Multiset ℕ := {35*(x+y),h-35*x,h-35*y}
 def signature (h x y z : ℕ) : Multiset (Multiset ℕ) :=
-  {face h x y,face h (x+y) z}
+  face h x y ::ₘ {face h (x+y) z}
 def trace (h x y z : ℕ) : Multiset ℕ :=
-  {35*(x+y+z),h-35*z,h-35*y,h-35*x}
+  35*(x+y+z) ::ₘ (h-35*z) ::ₘ (h-35*y) ::ₘ (h-35*x) ::ₘ 0
 
 theorem area (e : 1≤n) : H (degree n)=cells n := by
   rw [formula]
@@ -50,7 +50,7 @@ theorem recovered (p : Valid x y z) (q : Valid u v w)
   unfold Valid at p q
   unfold cells total at l
   unfold total at e
-  simp only [trace,Multiset.mem_cons,Multiset.mem_singleton] at b
+  simp [trace] at b
   have r : 35*(x+y+z)=35*(u+v+w) := by omega
   have a : x=u := by omega
   subst u
@@ -60,7 +60,7 @@ theorem recovered (p : Valid x y z) (q : Valid u v w)
   rw [Multiset.cons_swap (h-35*y) (h-35*x),Multiset.cons_swap (h-35*z) (h-35*x),
     Multiset.cons_swap (h-35*v) (h-35*x),Multiset.cons_swap (h-35*w) (h-35*x)] at j
   have t := (Multiset.cons_inj_right _).mp j
-  have i : h-35*y ∈ ({h-35*w,h-35*v} : Multiset ℕ) := by rw [← t];simp
+  have i : h-35*y ∈ ((h-35*w) ::ₘ (h-35*v) ::ₘ (0 : Multiset ℕ)) := by rw [← t];simp
   simp at i
   omega
 

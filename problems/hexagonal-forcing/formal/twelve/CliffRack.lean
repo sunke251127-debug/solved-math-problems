@@ -1,4 +1,5 @@
 import CliffTag
+import CliffExact
 import ProofBody12
 
 /-! Accumulate payment and sub-branch measurements in groups before checking cross-group uniqueness. -/
@@ -50,10 +51,10 @@ theorem Sheet.pair (l : Sheet D s P m f L) (r : Sheet D s Q m f M) :
 
 structure Rack (D : List Pt) (s : Seat) (Z : Stock) (m f : ℕ) (L : List Panel)
     : Prop extends Sheet D s Z m f L where
-  keys : Keys L
+  keys : Names L
 
 theorem Sheet.rack (q : Sheet D s Z m f L) (p : (L.map Panel.ix).Nodup)
-    (l : (L.map line).Nodup) : Rack D s Z m f L :=
+    (l : (L.map code).Nodup) : Rack D s Z m f L :=
   ⟨q,⟨p,l,fun _ i => (q.board.basic _ i).2.1⟩⟩
 
 theorem Rack.arm (r : Rack D s Z m f L) (i : x ∈ L) : Trio.Arm D s x.cells.toFinset 27 :=

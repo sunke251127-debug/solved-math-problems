@@ -35,7 +35,7 @@ def rounded (n : ℕ) := (n*n+24)/48
 
 theorem quota_closed (m : ℕ) : quota m=rounded (2*m+6) := by
   have e : (2*m+6)*(2*m+6)+24=4*((m+3)*(m+3)+6) := by
-    rw [show 2*m+6=2*(m+3) by omega,Nat.mul_mul_mul_comm]
+    rw [show 2*m+6=2*(m+3) by omega,Nat.mul_mul_mul_comm 2 (m+3) 2 (m+3)]
     omega
   unfold quota rounded
   rw [e]

@@ -119,7 +119,7 @@ def costs(t):
         if source(t,i) is None:
             deps.add('LongRows')
             u=deep_proof(2,i,X).replace(f'ReachWx{i}',f'CliffPay{t}x{i}')
-            txt.append(u.replace(f'addWrow{i}',item(t,i)))
+            txt.append(u.replace('digit ', 'Hex.Table.digit ').replace(f'addWrow{i}',item(t,i)))
         else:
             deps.update(['UnitLinks','RoomBits',fixed(t,a)])
             txt += [f'theorem {pf} : BranchCredit basePair.toFinset {item(t,i)}.toFinset true 3 :=',

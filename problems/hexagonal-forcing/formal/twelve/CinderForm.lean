@@ -50,7 +50,7 @@ theorem face_triple (p : Fits n x y z) (l : h=cells n) : Triple h (face h x y) :
   unfold cells at l
   unfold Fits at p
   refine ⟨by simp [face],?_,?_⟩
-  · simp only [face,Multiset.sum_cons,Multiset.sum_singleton]
+  · simp [face]
     omega
   intro i j
   simp [face] at j

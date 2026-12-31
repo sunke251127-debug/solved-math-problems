@@ -1,14 +1,38 @@
 {
+  "limits": {
+    "roots": [
+      "FiveIndex",
+      "CinderOrder"
+    ]
+  },
+  "placements": {
+    "generate": [
+      "lean_cliff_stock",
+      "lean_cliff_price",
+      "lean_cliff_panels",
+      "lean_cliff_pages"
+    ],
+    "roots": [
+      "CliffWay11",
+      "CliffWay25",
+      "CliffWay26",
+      "CliffWay31",
+      "CliffLink11c1k6",
+      "CliffJoin",
+      "CliffTag25g0",
+      "CliffTag26g0",
+      "CliffTag31g0",
+      "CliffDeep11g0",
+      "CliffDeep25g0",
+      "ReefList"
+    ]
+  },
   "geometry": {
     "test": [
       "reef_counts"
-    ]
-  },
-  "coverage": {
-    "roots": [
-      "ReefWay12",
-      "ReefWay24",
-      "ReefList"
+    ],
+    "generate": [
+      "lean_reef_frames"
     ]
   }
 }

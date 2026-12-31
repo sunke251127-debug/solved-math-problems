@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        task: [geometry, coverage]
+        task: [limits, placements, geometry]
     defaults:
       run:
         working-directory: problems/hexagonal-forcing

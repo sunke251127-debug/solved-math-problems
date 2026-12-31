@@ -1,5 +1,6 @@
 import CliffRead
 import CliffRack
+import CliffOrder
 
 /-! For paired 29- and 37-cell sides, prove the required order and rule out every repeated representative. -/
 namespace Hex.Honey
@@ -21,7 +22,7 @@ theorem list (tag : (a=11 ∧ m=2 ∧ f=6) ∨ (a=25 ∧ m=7 ∧ f=1) ∨
     (z : Buds D D.toFinset 6 C) (d : s ∈ C) (e : t ∈ C) (w : D.toFinset.card=22)
     (v : Charted false L M n 0) (u : FixedOrder D s t) :
     Listed (OfTree a) 27 35 D P addW ⟨(s,t),layouts false D L M,tally n 0 identity⟩ := by
-  refine Straight.listed ⟨l.keys,r.old.keys,u,?_⟩ l.screen r.old.screen v
+  refine Indexed.listed ⟨l.keys,r.old.keys,u,?_⟩ l.screen r.old.screen v
   intro x i y j h
   have ab := apart_of_clear (l.board.basic _ i).1 (r.old.board.basic _ j).1 h
   have l₀ := l.arm i

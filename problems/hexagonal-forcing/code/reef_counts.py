@@ -9,7 +9,8 @@ from collections import Counter
 from nine_frames import (stock, seats, centres, transforms, tables, spec, FORMS,
                          match, usable_ids, turn, bump, port)
 from lean_six_tips import all_tails
-from lean_capes import closed, dominoes, map_S
+from lean_capes import closed
+from lean_wing_caps import shelling
 from lean_trio import triples
 from lean_long_frames import mask
 from lean_cliff_panels import w_ids, left_mask, right_mask
@@ -68,11 +69,26 @@ def at(t,z,p,l):
     return placements(C,S[p],l)
 
 
+@cache
+def board(t,z):
+    C,S,P=diagram(t,z)
+    off=(0,0) if t==12 else (max(0,2-min(p for p,q in C)),max(0,2-min(q for p,q in C)))
+    X=C if t==12 else shelling({(p+off[0],q+off[1]) for p,q in C})
+    return X,off,tables(X)
+
+
+def socket(t,z,u):
+    C,S,_=diagram(t,z)
+    _,(a,b),(_,_,(P,ids,_,_))=board(t,z)
+    i,=[j for j,x in enumerate(ids) if x in P.terminals and
+        {(p+a,q+b) for p,q in port(*S[u])}==P.inter[x]]
+    return i
+
+
 def limits(t,z,u,v):
     C,S,_=diagram(t,z)
-    P,ids,_,_=tables(C)[2]
-    i,=[j for j,D in P.inter.items() if D==port(*S[u])]
-    r,=[j for j,D in P.inter.items() if D==port(*S[v])]
+    P,ids,_,_=board(t,z)[2][2]
+    i,r=ids[socket(t,z,u)],ids[socket(t,z,v)]
     assert S[u][1]%2==(i in P.sources) and S[v][1]%2==(r in P.sources)
     M=(1<<i)|(1<<r)
     from lean_wing_caps import states

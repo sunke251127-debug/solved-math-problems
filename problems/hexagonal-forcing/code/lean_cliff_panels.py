@@ -9,11 +9,22 @@ from lean_capes import (start, save, check, seat, arr, pose, points, data,
 from lean_trio import mesh, base
 from lean_cape_pages import combine
 from lean_long_frames import mask
-from lean_lark_panels import modulus
+
 from lean_wren import receipt, wanted
 
 
 LABEL={11:(2,6), 25:(7,1), 26:(24,1), 31:(16,1)}
+
+
+def modulus(X):
+    # Mirror Cliff.bit without presupposing injectivity of the encoding.
+    keys=[sum(1<<(max(0,x+24)+48*max(0,y+24)) for x,y in V) for V in X]
+    n=len(keys)
+    assert n==len(set(keys))
+    m=max(3,n*n//10,n)|1
+    while len({k%m for k in keys})!=n:
+        m+=2
+    return m
 
 
 def emit(n,out):
@@ -176,7 +187,7 @@ def panels(t,j,k):
             '  '+combine([n+'.checked' for n in mods],'Cliff.Sheet.pair'),'',
             f'theorem verified : Cliff.Rack {H} site {Z}.stock {m} {f} panes := by',
             '  apply all_rows.rack','  · exact checked_ids (by decide +kernel)',
-            f'  exact checked_keys {salt} (by decide +kernel)','',f'end {name}']
+            f'  exact Cliff.slots_free {salt} (by decide +kernel)','',f'end {name}']
     emit(name,out)
 
 

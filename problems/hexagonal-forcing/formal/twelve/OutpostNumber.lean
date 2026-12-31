@@ -14,6 +14,7 @@ variable {M N Z W : Multiset ℕ} {R : ℕ → ℕ}
 theorem Rail.remaining (f : Rail h a b R M Z) (g : Rail h c b R N Z)
     (r : h%35=14) (e : a<c) :
     b<a+c ∧ Z={b,h-(b-a),h-(b-c),2*b+14} := by
+  have := f.range b f.live
   obtain ⟨w,m,t,p⟩ := shown_four f.size f.total f.range f.live f.last g.last
     (f.distinct r) (g.distinct r) (by have := g.lt;omega)
   have := f.balance g r e
@@ -39,7 +40,7 @@ theorem Passage.limit (f : Passage h R M Z) (g : Passage h R N Z)
   obtain ⟨c,d,g⟩ := g
   obtain ⟨x,y,p⟩ := p
   obtain ⟨rfl,t⟩ := f.switch g r n
-  obtain ⟨rfl,v⟩ := f.switch p r e.symm
+  obtain ⟨rfl,v⟩ := f.switch p r (Ne.symm e)
   exact .inr (by rw [p.restore,g.restore,show x=c by omega])
 
 theorem Passage.change (f : Passage h R M Z) (g : Passage h R N Z)
