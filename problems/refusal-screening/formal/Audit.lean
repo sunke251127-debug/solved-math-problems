@@ -30,6 +30,9 @@ import ForestChoice
 import ForestOrdered
 import ForestConstants
 import ForestScale
+import ObserveJoint
+import ObserveGuess
+import ObserveFixed
 
 namespace Screening
 
@@ -550,5 +553,63 @@ theorem rowsFrontNecessary (r t p q : ℕ)
 #print axioms Screening.Forest.classify_external
 #print axioms Screening.Forest.slope_bound
 #print axioms Screening.Forest.tree_order
+#print axioms Screening.Observation.balanced_range
+#print axioms Screening.Observation.mass_witness
+#print axioms Screening.Observation.mass_more
+#print axioms Screening.Observation.mass_drop
+#print axioms Screening.Observation.put_else
+#print axioms Screening.Observation.put_self
+#print axioms Screening.Observation.mass_set
+#print axioms Screening.Observation.majority
+#print axioms Screening.Observation.twin_size
+#print axioms Screening.Observation.twin_weight
+#print axioms Screening.Observation.twin_mass
+#print axioms Screening.Observation.leaf_bound
+#print axioms Screening.Observation.freeze_legal
+#print axioms Screening.Observation.free_step
+#print axioms Screening.Observation.twin_legal
+#print axioms Screening.Observation.twin_step
+#print axioms Screening.Observation.constant_test
+#print axioms Screening.Observation.fixed_step
+#print axioms Screening.Observation.single_step
+#print axioms Screening.Observation.reply
+#print axioms Screening.Observation.price_bound
+#print axioms Screening.Observation.homogeneous_lower
+#print axioms Screening.Observation.scan_length
+#print axioms Screening.Observation.scan_data
+#print axioms Screening.Observation.scan_identifies
+#print axioms Screening.Observation.homogeneous_tight
+#print axioms Screening.Observation.leaf_unique
+#print axioms Screening.Observation.child_separation
+#print axioms Screening.Observation.binary_bound
+#print axioms Screening.Observation.sparse_bound
+#print axioms Screening.Observation.isolation
+#print axioms Screening.Observation.identical_iff
+#print axioms Screening.Observation.first_optional_budget
+#print axioms Screening.Observation.pair_optional_budget
+#print axioms Screening.Observation.code_injective
+#print axioms Screening.Observation.pop_card
+#print axioms Screening.Observation.pop_mass
+#print axioms Screening.Observation.out_weight
+#print axioms Screening.Observation.out_injective
+#print axioms Screening.Observation.containment_limit
+#print axioms Screening.Observation.sized_sparse
+#print axioms Screening.Observation.containment_lower
+#print axioms Screening.Observation.in_population
+#print axioms Screening.Observation.equality_read
+#print axioms Screening.Observation.guess_length
+#print axioms Screening.Observation.guess_size
+#print axioms Screening.Observation.guess_unique
+#print axioms Screening.Observation.critical_tight
+#print axioms Screening.Observation.joint_lower
+#print axioms Screening.Observation.joint_scan
+#print axioms Screening.Observation.joint_637
+#print axioms Screening.Observation.refusal_cap
+#print axioms Screening.Observation.fill_cap
+#print axioms Screening.Observation.cover_critical
+#print axioms Screening.Observation.cover_short
+#print axioms Screening.Observation.cover_almost_full
+#print axioms Screening.Observation.must_isolate
+#print axioms Screening.Observation.charge_distinct
 
 end Screening

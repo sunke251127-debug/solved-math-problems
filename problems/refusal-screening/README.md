@@ -41,6 +41,12 @@ The [formal theorem](formal/RoutePeak.lean) covers the two exact values at exces
 
 [Proof](proofs/layers.pdf) · [中文证明](proofs/layers.zh-CN.md) · [Source](proofs/layers.tex) · [Worked example](examples/三层调剂.md) · [Threshold calculator](checks/layers.py) · [Independent checks](checks/layers_check.py) · [Weighted matching](checks/ranked_flow.py) · [Matching tests](checks/ranked_check.py)
 
+### Reset tests with a cap on refusals
+
+Each question simulates one refusal set and returns one bit indicating whether any route survives. Theorems 7.8–7.11 in [Section 7.10](proofs/layers.pdf) count the small cuts, locate the first observable optional routes, and give the exact cost of a fixed list versus two rounds when two groups of labels and the optional routes are unknown. For groups of size $m$, examples require $4m-3$ tests in two rounds and $2m-1+2(m-1)\binom{2m}m$ tests with a single list. This is reconstruction of a network by hypothetical tests. It has different inputs and costs from probing individual students before a commitment.
+
+[Proof in Chinese](proofs/layers.zh-CN.md) · [Test generator and independent checks](checks/observations.py) · [Two-colour adversary](formal/ObserveLower.lean) · [Covering lemmas](formal/ObserveCovers.lean)
+
 ## Extremal set theory
 
 [Exact bounds above the critical budget](proofs/above.pdf) fixes the minimum blocking size $t$ and lets $s=K-t$. For each fixed $k\ge2$, plans of size at most $k+1$, sufficiently large $t$, and **all** integers $1\le s\le t/k$, the maximum number of pivotal variables is

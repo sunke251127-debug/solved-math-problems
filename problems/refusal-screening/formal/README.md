@@ -63,6 +63,16 @@ The 43 declarations in `Screening.Forest` cover parts of Theorems 7.4 and 7.6.
 
 These lemmas assume the local hypotheses stated in their files. The whole graph reduction, the proof that the forced isolator is unique on the stated structures, the complete characterization, the labelled enumeration and the program proofs require the manuscript.
 
+## Binary tests on hidden groups
+
+The 58 declarations in `Screening.Observation` concern the decision trees and covering arguments in Section 7.10.
+
+* [Core](ObserveCore.lean) defines two-colour queries and indistinguishability. [Weight](ObserveWeight.lean), [Freeze](ObserveFreeze.lean), [Twins](ObserveTwins.lean) and [Reply](ObserveReply.lean) construct the adversary. [Lower](ObserveLower.lean) and [Scan](ObserveScan.lean) give both directions of the exact $2m-1$ bound. [Joint](ObserveJoint.lean) adds free bits and specializes the lower bound to 637.
+* [Size](ObserveSize.lean) bounds the number of leaves and the capacity of a tree with small positive branches. [Contain](ObserveContain.lean) proves the binomial lower bound, and [Guess](ObserveGuess.lean) gives both directions when the cap allows a single candidate per positive answer.
+* [Table](ObserveTable.lean) proves equivalence given isolation and threshold hypotheses. [Covers](ObserveCovers.lean) treats blocks of the critical size and one below full size. [Fixed](ObserveFixed.lean) proves that deleting one optional bit needs a test isolating that bit and that these costs add.
+
+The route reduction, blocking-count formula, greedy coverage and complete fixed-list theorem rely on the written proof. The query files work with abstract finite binary decision trees.
+
 ## Audit
 
-The [source audit](Audit.lean) covers 490 declarations in a build of 138 files. The checker accepts Lean's explicit reports of no axioms as well as the three standard axioms above. The general upper bounds for excess at least two, the exact capped-weight inequalities, assignment realizations and the implementations of the flow algorithms have separate written arguments or checks.
+The [source audit](Audit.lean) covers 548 declarations in a build of 152 files. The checker accepts Lean's explicit reports of no axioms as well as the three standard axioms above. The general upper bounds for excess at least two, the exact capped-weight inequalities, assignment realizations and the implementations of the flow algorithms have separate written arguments or checks.

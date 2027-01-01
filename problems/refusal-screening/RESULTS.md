@@ -49,6 +49,14 @@ $$
 
 [中文证明](proofs/layers.zh-CN.md) · [Lean 主定理](formal/RoutePeak.lean) · [逐人判定](formal/RouteSupport.lean) · [英文证明](proofs/layers.pdf) · [底稿](proofs/layers.tex) · [91 人验算](examples/三层调剂.md) · [计算程序](checks/layers.py) · [独立复核](checks/layers_check.py) · [带权匹配](checks/ranked_flow.py) · [对照程序](checks/ranked_check.py) · [失效检验](checks/reach_faults.py) · [线性门槛复核](checks/linear_charge.py)
 
+### 每次只知道一份模拟名单是否阻断全部路线
+
+[英文第 7.10 节](proofs/layers.pdf)和[中文推导](proofs/layers.zh-CN.md)的定理 7.8 至 7.11 给出小割逐项计数、可选路线的可见门槛和两组标记归属的识别费用。每次模拟后重置，答案只给一位。这里算整份名单的测试次数，不能作为实际要联系的学生人数。
+
+2,064 人例中有 124 个大小至多 40 的极小割。给定全部必需路线，最多模拟 57 人拒绝不能区分任何可选路线，上限 58 时固定 600 份名单足够且最优。若再隐藏两组各 19 人的归属，同一上限下两轮恰需 637 次，预先固定所有名单则恰需 706,905,276,617 次。固定名单上限提高到 76 和 77 时分别需要 1,017 和 637 次。[复算并生成名单](checks/observations.py)
+
+一般情况下，两种费用之差为 $g(\mathrm C(2m,c,m)-1)$，其中 $g$ 为涉及相关邻居的可选路线数，$c$ 是可用于两组的容量，$\mathrm C$ 是覆盖数。存在两轮最优次数为 $4m-3$ 且固定名单最优次数为 $2m-1+2(m-1)\binom{2m}m$ 的无穷族。
+
 ## 与多人失效相连的组合问题
 
 **极小阻断名单。** 每个可行方案由一组必须配合的人组成。令 $t$ 为阻断所有方案至少要拒绝的人数，$K$ 为研究的拒绝预算。一个人属于某个大小不超过 $K$ 的包含极小阻断集，当且仅当在允许的名单内，改变他的答复有时会改变“全部方案被阻断”的真假。只要收集所有这样的人，就能做这个布尔判断。即使能判断可行性，也未必知道应该先向谁发出不可撤回的邀请。
@@ -86,7 +94,7 @@ $$
 
 ## 机器证明覆盖到哪一步
 
-核验程序逐一重编 138 个 Lean 文件，并检查 490 个声明的公理依赖。所列命题以源文件中的定义和量词为准。
+核验程序逐一重编 152 个 Lean 文件，并检查 548 个声明的公理依赖。所列命题以源文件中的定义和量词为准。
 
 | 入口 | 核对范围 | 需要另读书面证明的部分 |
 |---|---|---|
@@ -102,6 +110,7 @@ $$
 | [RouteSupport](formal/RouteSupport.lean) | 极小割之并、最小决定集合、逐人保护路线判据 | 最大流代码和费用流实现 |
 | [TransitionPayers](formal/TransitionPayers.lean)、[TransitionParity](formal/TransitionParity.lean)、[TransitionMix](formal/TransitionMix.lean) 等 | 定理 7.2 中分摊新邻居、局部界、平方和、奇偶损失和给定人数公式后的取整 | 网络到带重数图的转化、具体见证、上下界各步的整体组合 |
 | [ForestEnergy](formal/ForestEnergy.lean)、[ForestOrdered](formal/ForestOrdered.lean)、[ForestLift](formal/ForestLift.lean) 等 | 排序求和、生成树、局部界、最后的系数比较、原图见证的恢复和外部路线的分类步骤 | 完整的图论归约、取等网络的充要性、带标号计数、算法实现 |
+| [ObserveScan](formal/ObserveScan.lean)、[ObserveGuess](formal/ObserveGuess.lean)、[ObserveJoint](formal/ObserveJoint.lean)、[ObserveFixed](formal/ObserveFixed.lean) 等 | 两色自适应决策树的两个精确端点、稀疏分支下界、联合询问下界、隔离和覆盖引理 | 从网络到测试模型、全部小割与阻断数、贪心上界、一般覆盖数公式 |
 
 ## 优先权与引用
 
@@ -109,6 +118,7 @@ $$
 - [Damaschke 与 Molokov](https://doi.org/10.1016/j.jda.2009.01.003) 已给出无约束情形的下界构造，并询问接近最小阻断人数时的预算差。加权不等式要同 [Scott 与 Wilmer](https://doi.org/10.1112/jlms.12484)、[Yue 等](https://arxiv.org/abs/2408.05630)及 [Wu 等](https://arxiv.org/abs/2603.02698) 比较。
 - [Razgon 定理 1](https://arxiv.org/pdf/1104.5361)讨论重要分离集的并，[Anand 等](https://doi.org/10.4230/LIPIcs.ICALP.2025.12)研究有向图重要分离集的数量。本文保留全部符合预算的极小割。只有一条三人路线时就有三个单人割，其中仅一个最有利于扩大可达侧。
 - [Haxell、Narins 与 Szabó](https://arxiv.org/abs/1401.0171)刻画的是三部超图满足 $\tau=2\nu$ 的结构。本文的完整三层路线满足 $\tau=\nu$，切入点是规定预算内极小割的并集最大。[孙艳蕊、张祥德](https://xuebao.neu.edu.cn/natural/CN/abstract/abstract4122.shtml)利用极小割和容斥计算有向无圈网络可靠度。
+- [Du 与 Hwang](https://doi.org/10.1137/0603053) 已证明普通群测试在高密度下逐个检测的最优性。[Abasi 等](https://doi.org/10.1016/j.tcs.2017.11.019)研究非自适应隐超图学习。本文另限制每次最多模拟的拒绝人数，并给出指定取等族上的精确测试次数。覆盖数和贪心覆盖都是已有工具。
 - [Yoo 的覆盖预印本](https://doi.org/10.5281/zenodo.24983454) 已有失败历史计数、适应性差距和层叠构造。引用数值时须说明具体费用、是否只考虑保底及允许几批。
 
 这里的文稿使用人工智能辅助整理和核验，均待同行评阅。公开源文件提供可检查的版本记录，不代表期刊审稿结论。公开志愿数据的回放只作为反事实分析，仓库中的学生案例为人工构造。

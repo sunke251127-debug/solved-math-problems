@@ -62,7 +62,7 @@ pdftitle={Pivotal vertices in three-layer networks},pdfauthor={}}
 \end{center}
 \begin{abstract}
 Consider a directed network with three disjoint internal layers and all arcs pointing to the next layer. Suppose its minimum internal vertex cut has size $t$. The union of the inclusion-minimal cuts of size at most $t+1$ has at most
-$\max\{5t,4t+\lfloor t^2/4\rfloor\}$ vertices. Both terms are attained by explicit networks that arise from ranked assignments with two choices per student. At budget $t+s$ with $1\le s=o(t)$ the sharp leading term is $st^2/4$, uniformly. The proof at excess one uses irredundant conditions on the positions of cuts along disjoint paths. For $s\ge2$ and $t\ge500s$ the maximum is exactly $(s+3)t+s\lfloor t^2/4\rfloor$. We also quantify the loss for a near-extremal network, and prove a sharp weighted bound for digraphs with a small vertex set blocking all detours for each arc. For large $s$ an exact maximum comes from splitting a minimum cut across the two end layers. We bound the threshold for eventual equality between $(0.05325+o(1))t^2$ and $(13/72+o(1))t^2$. In the latter range we classify and count all extremal route families and give a linear-time recognition algorithm. A flow test finds the first budget at which each vertex matters. With dedicated middle groups, bipartite matchings suffice and the number of matching calls is independent of group sizes. With fixed end sizes we obtain an exact formula for the number of pivotal middle vertices in two budget ranges and whenever one end has at most six vertices.
+$\max\{5t,4t+\lfloor t^2/4\rfloor\}$ vertices. Both terms are attained by explicit networks that arise from ranked assignments with two choices per student. At budget $t+s$ with $1\le s=o(t)$ the sharp leading term is $st^2/4$, uniformly. The proof at excess one uses irredundant conditions on the positions of cuts along disjoint paths. For $s\ge2$ and $t\ge500s$ the maximum is exactly $(s+3)t+s\lfloor t^2/4\rfloor$. We also quantify the loss for a near-extremal network, and prove a sharp weighted bound for digraphs with a small vertex set blocking all detours for each arc. For large $s$ an exact maximum comes from splitting a minimum cut across the two end layers. We bound the threshold for eventual equality between $(0.05325+o(1))t^2$ and $(13/72+o(1))t^2$. In the latter range we classify and count all extremal route families and give a linear-time recognition algorithm. For two unknown groups of labels we relate the exact cost of a fixed set of binary tests to covering designs. Two rounds can save exponentially many tests. A flow test finds the first budget at which each vertex matters. With dedicated middle groups, bipartite matchings suffice and the number of matching calls is independent of group sizes. With fixed end sizes we obtain an exact formula for the number of pivotal middle vertices in two budget ranges and whenever one end has at most six vertices.
 \end{abstract}
 
 \section{Which refusals can change feasibility?}
@@ -957,6 +957,174 @@ so $h(b_i-h+d_i)\le C^2/9\le b_i(A-b_i)$. All optional triples together therefor
 
 In an extremal family the vertices with incidence count at least $C^2/9$ are exactly $T$. Every distinguished point reaches that count on exterior triples alone. Each private neighbour occurs at most $A-b_i+b_i-1+d_i<7C/6<C^2/9$ times. Each mark occurs just once. Test these candidate sets, recover $S_i$ by the intersection rule above and verify the two kinds of group sizes and the list of allowed triples. The maximizing value and split are tested by~\eqref{paritysplit} and the rule following the construction. Even a table of size $t^2$ costs $O(n)$ space here. The preceding theorem proves the test in both directions. The \href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/checks/recognize.py}{implementation} uses dictionaries for arbitrary labels with expected constant-time operations. On rejection the minimum cut may differ from $t$, or the family may fall short of the maximum at the prescribed $t$.
 
+\subsection{Which cuts occur, and what observations can distinguish}\label{observed}
+
+Assume Theorem~\ref{forest} and equality, and discard points on no route. We keep $K=t+s$ as the budget at which the family is extremal. We now vary the size of a refusal set \emph{in this fixed family}. With the notation of Theorem~\ref{extremizers}, put $N=n-t$, $m_i=A-b_i$ and $\delta_i=m_i-1$. Denote by $W_{ix},W_{ij}$ the cuts in the proof of that theorem. Let $S$ denote the unordered pairs of distinguished vertices on the same side.
+
+\begin{theorem}\label{failurecounts}
+The list of minimal cuts of size at most $K$, with no repetitions, is
+\[
+ \begin{array}{c|l}
+ \text{omitted points of }T & \text{minimal cuts}\\ \hline
+ \varnothing & T\\
+ \{i\} & (T\setminus\{i\})\cup S_i,\quad W_{ix}\ (x\in S_i)\\
+ \{i,j\}\text{ on one side} &(T\setminus\{i,j\})\cup S_i\cup S_j\\
+ \{i,j\}\text{ on opposite sides} &W_{ij}.
+ \end{array}
+\]
+In particular the first pivotal budgets of distinguished vertices, private neighbours in $S_i$ and marks are $t$, $t-1+b_i$ and $K$, respectively. Let $B_k$ be the number of $k$-element refusal sets that block all routes. For $0\le k\le K$ we have
+\begin{align}
+ B_k={}&\binom N{k-t}+\sum_i\binom{N-b_i}{k-t+1-b_i}
+       +\sum_{\{i,j\}\in S}\binom{N-b_i-b_j}{k-t+2-b_i-b_j}
+       \notag\\
+       &\quad+\mathbf1_{k=K}\left(pq+\sum_i b_i\right).
+ \label{failuretotal}
+\end{align}
+A binomial coefficient with lower index outside its range is zero.
+\end{theorem}
+
+\begin{proof}
+First keep only the compulsory routes. For a cut $D$, write $I=T\setminus D$ and $X_i=S_i\setminus D$ for each $i\in I$. For $x\in X_i$, all $m_i$ marks of $ix$ must belong to $D$. Each omitted pair of opposite distinguished vertices similarly forces its entire group. It follows that $|D|$ is at least
+\begin{equation}\label{forcedtotal}
+ t+\sum_{i\in I}(b_i-1+\delta_i|X_i|)
+    +\sum_{\substack{i\in I\cap L\\j\in I\cap R}}(A-b_i-b_j).
+\end{equation}
+It is attained by taking just the indicated distinguished vertices, neighbours and groups. Those choices already cover all compulsory routes.
+
+Three omissions cost too much, since $3(C-t-3)/2>C-3=s$. With one omission and $|X_i|=1$, the cost is exactly $K$. The same is true with two opposite omissions and no skipped private neighbour. Two omissions on the same side fit if no private neighbour is skipped. Indeed both opposite part sizes are at least two, so $b_i+b_j\le C-1$. To see the part-size assertion, in~\eqref{paritysplit} an even $t$ allows the split $1+(t-1)$ to be improved to $3+(t-3)$ with unchanged rounding. For odd $t\ge7$ a part of size one loses at least $3(t-4)>t$ against a most balanced split before the rounding term. All $b_i>1$ and $\delta_i>0$, so no other cases fit.
+
+The sets of the table are minimal. Each retained distinguished vertex is needed for its own exterior routes. Each retained private neighbour is needed at its omitted owner, and each forced group has all its other endpoints omitted. Every listed set hits every optional route. Thus even after adding any optional routes, each cut of size at most $K$ contains a listed cut and all listed cuts remain minimal. The first budgets follow.
+
+For~\eqref{failuretotal} partition the sets by their \emph{exact} omissions in $T$. With zero, one or two same-side omissions and no skipped neighbour at an omitted owner, any further refusals are chosen freely outside $T$ and outside the forced sets. Each remaining possibility has size exactly $K$ and admits no such choice. This avoids inclusion-exclusion.
+\end{proof}
+
+\paragraph{Interpreting the counts.}
+Under a uniformly chosen $k$-subset the blocking probability is $B_k/\binom nk$. This is the usual fixed-size interpretation from system reliability~\cite{signature}. Among all blocked sets of size $k$, the number of pairs consisting of a set and one refusal whose withdrawal restores feasibility is
+\[
+                  kB_k-(n-k+1)B_{k-1},\qquad 1\le k\le K .
+\]
+Every blocked set of size $k-1$ has exactly $n-k+1$ extensions by one named point. This identity holds for any monotone blocking rule. Formula~\eqref{failuretotal} supplies the counts for the present extremizers.
+
+For the $2{,}064$-vertex example, the minimal cuts have sizes $6,22,38,40$ with counts $1,6,6,111$. There are $6,102,1{,}956$ newly pivotal vertices at budgets $6,22,40$, respectively. The uniform blocking probability at budget 40 is
+\[
+ \frac{B_{40}}{\binom{2064}{40}}=
+ \frac{\binom{2058}{34}+6\binom{2041}{18}+6\binom{2024}{2}+111}{\binom{2064}{40}}
+ \approx 3.60\cdot10^{-11}.
+\]
+This is an illustration under uniform sampling, with no empirical refusal probabilities assumed.
+
+\paragraph{Binary observations with a size cap.}
+A separate experiment asks whether all routes are blocked by a prescribed set $D$ of at most $b$ refusals. Each test starts afresh. This is the complement of an edge-detecting query on the surviving vertices~\cite{hidden}, here with a lower size bound on the surviving set. We count tests, independently of the number of individual responses needed by the assignment procedures. The compulsory routes, labels and layers are known and an arbitrary subset of the optional routes is present. Write $\mathcal O_i$ for the optional triples using a middle vertex of $S_i$, so each optional triple belongs to exactly one $\mathcal O_i$.
+
+\begin{theorem}\label{observations}
+Two such families give identical answers for every test of size at most $b$ if and only if they agree on all optional triples in
+\[
+                \mathcal O(b)=\bigcup_{i:\ K+\delta_i\le b}\mathcal O_i .
+\]
+There are exactly $2^{|\mathcal O(b)|}$ distinct tables of answers. Identifying the table requires exactly $|\mathcal O(b)|$ deterministic binary tests in the worst case, even if adaptive tests are allowed. A fixed list of tests suffices.
+\end{theorem}
+\begin{proof}
+An answer can depend on an optional triple only if the refusal set meets all compulsory triples and avoids that optional triple. If the latter is $\{i,x,y\}$ with $x,y\in S_i$, formula~\eqref{forcedtotal} requires at least $t+b_i-1+2\delta_i=K+\delta_i$ refusals. The choice
+\[
+   (T\setminus\{i\})\cup(S_i\setminus\{x,y\})\cup Z_{ix}\cup Z_{iy}
+\]
+has that size. If the triple is $\{i,j,x\}$ with $x\in S_i$ and $i,j$ opposite, it requires both distinguished points and $x$ to be omitted. The lower bound is $K+\delta_i$, attained by
+\[
+                    (W_{ij}\setminus\{x\})\cup Z_{ix}.
+\]
+In either case the displayed set hits every other possible optional triple. Hence one prescribed test reads the presence of exactly that triple, with a negative blocking answer indicating presence. Conversely any two differing answers must leave a triple from the symmetric difference untouched, so one of these thresholds has been reached. Independent choices give the table count. A binary decision tree of depth $d$ has at most $2^d$ leaves, proving the lower bound.
+\end{proof}
+
+Thus the 600 optional routes in the example are invisible even if \emph{all} sets of up to 57 refusals are tested. The first distinguishing size is 58. At that size 600 predetermined sets identify any of the $2^{600}$ choices. The \href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/checks/observations.py}{reproduction script} constructs the lists and checks every test against all possible routes. This experiment concerns hypothetical data and a known compulsory family. Observing only naturally occurring refusal sets need not reveal the same information.
+
+One can also recover the compulsory contacts from a complete table through budget $K$ on the same labelled set with known layers. Extract the minimal true sets in the table. Their unique smallest member is $T$. The smallest member omitting exactly $i$ from $T$ gives $S_i$. For each $x\in S_i$, the member omitting exactly $i$ from $T$ and omitting $x$ is $W_{ix}$ and reveals $Z_{ix}$. A pair on opposite sides similarly reveals $Z_{ij}$. This is a uniqueness statement about the entire table, without an efficiency claim for extracting it.
+
+\paragraph{When the compulsory contacts are also in question.}
+Fix $i$ and two distinct members $x,y$ of $S_i$ in the same layer. Write $m=m_i$. The $2m$ labels of $P=Z_{ix}\cup Z_{iy}$ are known. The hidden information is which $m$ of them belong to $Z_{ix}$, with all other route data fixed. Let $Q(b)$ be the minimum worst-case number of adaptive binary tests with cap $b$ that always identify this labelled partition. All choices are possible by Theorem~\ref{extremizers}.
+
+\begin{theorem}\label{labelquery}
+Put $H=\binom{2m}m$. Recovery is impossible below $K$, and
+\[
+             Q(K)=H-1,\qquad Q(b)=2m-1\quad(b\ge K+m-1).
+\]
+For $b=K+u$ with $0\le u<m$, write $d=m-u$, $J=\binom{m+u}m$. Then
+\begin{align*}
+ \max\{2m-1,\ceil{(H-1)/J}\}\ \le\ Q(b)
+ &\ \le\ \min\left\{H-1,\binom{2d}d+2m-d-2,\right.\\[-3pt]
+ &\hspace{24mm}\left.\ceil{(H/J)\log J}+\ceil{H/J}+m+u-1\right\}.
+\end{align*}
+Here $\log$ is natural. Along any sequence in this range with $m$ tending to infinity, polynomially many tests in $m$ suffice exactly when $d=O(\log m)$.
+
+If the optional triples are also unknown and $b\ge K$, identifying the entire observable answer table takes exactly $Q(b)+|\mathcal O(b)|$ tests in the worst case.
+\end{theorem}
+
+\begin{proof}
+\emph{Reduction.}
+Give the two groups different colours. A test can depend on the partition only if it omits $i$ and exactly one of $x,y$. Otherwise it requires either all pool labels or none, irrespective of their colours. Suppose it omits $x$ and retains $y$ in the refusal set. Outside $P$ every other distinguished point or its private routes costs at least one refusal. The other $b_i-1$ private contacts of $i$ cost at least one each, counting $y$ itself. These payments use disjoint points, totalling $t-1+b_i-1=K-m$. The test must contain the entire $x$-group inside $U=D\cap P$. Conversely
+\[
+        D=(T\setminus\{i\})\cup(S_i\setminus\{x\})\cup U
+\]
+reads precisely this containment, even if all possible optional triples are present. The roles of $x,y$ may be exchanged. Thus after removing constant tests the model is exactly that of asking whether every member of $P\setminus U$ has one specified colour, either colour being allowed. Below $K$ no informative question is possible. For cap $K+u$ we may take any $|U|\le m+u$, so the colour test must use at least $d$ labels when $u<m$.
+
+\emph{Sparse positive answers.}
+A positive answer selects at most $J$ possibilities. A tree of depth $h$ can separate at most $1+hJ$ states, by counting the positive branch and inducting on the negative one. Testing a single hypothesis with $|U|=m$ gives the upper bound $H-1$ and proves equality when $u=0$.
+
+For the logarithmic upper bound use the usual greedy covering argument~\cite{lovaszcover}. A uniformly chosen $(m+u)$-set contains any fixed $m$-set with probability $J/H$. Hence one can cover at least that fraction of the remaining candidates for $Z_{ix}$ per step. After $\ceil{(H/J)\log J}$ negative answers at most $H/J$ candidates survive. Test those individually. After a positive answer the unknown group lies inside $U$. Use $U\setminus\{v\}$ to test each label of $U$ but the last, which is determined by the group size. This bound concerns the number of questions, without an efficiency claim for finding the greedy choices.
+
+A simple explicit method takes any $2d-1$ labels. Test their $d$-subsets for each colour until a success is found or the last possibility is forced. The majority colour in the sample guarantees success. At most $\binom{2d}d-1$ tests thus supply $d$ labels of known common colour. Adjoin any $d-1$ of them to each unknown label but one and test for that colour. This proves the second upper bound. Since
+\[
+                 H/J=\prod_{j=0}^{d-1}\frac{2m-j}{m-j}\ \ge\ 2^d
+                 \quad\text{and}\quad \binom{2d}d\le4^d ,
+\]
+the polynomial criterion follows.
+
+\emph{A lower bound even without the size restriction.}
+The usual test for absence of one fixed colour has a classical $2m-1$ bound at this density~\cite{duhwang}. Our tester may specify either colour. We give an adversary for this stronger choice. It maintains some fixed labels, $p'$ disjoint pairs of opposite colours with independently free orientations, and a set $F$ of $f$ unpaired labels with exactly $k$ red, where $|2k-f|\le1$. Every assignment of this form remains possible. Initially $f=2m$, $k=m$ and $p'=0$. Use the potential
+\[
+                       \max\{f-1,0\}+p'.
+\]
+If a query touches a free pair, fix that pair to make a queried label disagree. If it touches no pair but at least two unpaired labels, turn two into a new free opposite pair and decrease $k$ by one. The answer is again negative. If exactly one unpaired label is touched and no pair is touched, fix it to a majority colour among the unpaired labels, breaking ties either way. The query is now determined. All other answers were already fixed. In each case the balance condition persists and the potential drops by at most one. Positive potential leaves at least two assignments, giving the lower bound $2m-1$. Single-label questions achieve it as soon as $b\ge K+m-1$.
+
+\emph{Joint recovery.}
+First find the partition with the displayed tests, which meet all optional triples. Then apply Theorem~\ref{observations}. Conversely restrict an arbitrary successful tree to the case where every optional triple is present. A query missing any optional triple is now constantly negative, so contract all such nodes. The remaining tree must identify the partition. On each original path with all triples present, every observable optional triple must have been missed by a test hitting every other route. Otherwise deleting just that triple would preserve the entire transcript despite changing the table. These tests are distinct and were all contracted. Lifting a longest remaining path gives the sum lower bound.
+\end{proof}
+
+\paragraph{Example and scope.}
+Take $i=\texttt{D000}$ with $x=\texttt{X0\_0}$ and $y=\texttt{X0\_1}$ in the example. With $m=19$ and $K=40$, cap 40 requires exactly $35{,}345{,}263{,}799$ tests for this partition alone in the worst case. Cap 58 requires just 37. With all 600 optional triples unknown as well, the minimum at cap 58 is 637. The answers to the first 37 tests determine the partition and suffice to choose the remaining 600. These figures concern deterministic error-free reconstruction. A selectable threshold with arbitrary intermediate values and high-probability recovery, as in~\cite{thresholds}, is a different model.
+
+\paragraph{One list or two rounds.}
+For $m\le c\le 2m$ let $\mathrm C(2m,c,m)$ be the smallest number of $c$-subsets of a $2m$-set collectively containing all $m$-subsets, in the standard notation of covering designs~\cite{covers}. We allow the second round to depend on the whole first round. We still count the total number of binary tests.
+
+\begin{theorem}\label{fixedtable}
+In the joint problem of Theorem~\ref{labelquery}, let $b\ge b_0=K+m-1$, $c=\min\{2m,b-K+1\}$ and $a=|\mathcal O(b)|$. Let $g$ count the possible optional triples containing $x$ or $y$. All $g$ are observable. The minimum number of tests with two rounds is $2m-1+a$. With a single fixed list it is exactly
+\[
+              2m-1+a+g\big(\mathrm C(2m,c,m)-1\big).
+\]
+In particular, for $g>0$ the two costs first agree in this range at $b=K+2m-1$. At $b=b_0$ their difference is $g(\binom{2m}m-1)$.
+\end{theorem}
+
+\begin{proof}
+The single-label tests determining the partition are fixed, and then all the tests in Theorem~\ref{observations} can be asked together. Theorem~\ref{labelquery} proves optimality.
+
+For the fixed list keep all optional triples present. The tests meeting every optional triple must distinguish all partitions, requiring at least $2m-1$ tests. For each observable optional triple $e$ and every partition we must have a test missing $e$ but meeting every other route. This follows by comparing with deletion of $e$ alone. Each such test misses exactly one possible optional triple, determined without knowing the partition. Hence these charges are disjoint from each other and from the first $2m-1$ tests.
+
+For $e$ containing neither $x$ nor $y$, the test from Theorem~\ref{observations} works unchanged for all partitions. Suppose now $x\in e$. Its owner $i$ also lies in $e$, and replacing $x$ by $y$ gives another possible optional triple. Thus any isolating test must include $y$ in the refusal set. It must contain $Z_{ix}$, and needs at least $b_0-m=K-1$ points outside $P$ by~\eqref{forcedtotal}. The $ix$ contact costs exactly $m$ forced pool points, and no other forced contact uses the pool. Consequently $U=D\cap P$ has size at most $c$ and must contain the hidden $x$-group. Covering every possible group costs at least $\mathrm C(2m,c,m)$ tests even when smaller blocks are allowed, since they can be enlarged. Conversely take a covering and substitute its blocks for $Z_{ix}$ in the isolating test. No other part of that test depends on the partition. After the partition is read, at least one of these tests gives the desired bit. The same argument applies to $y$.
+
+When $c=m$ every block covers just itself. A single block suffices exactly when $c=2m$. Even at $c=2m-1$ the answer is $m+1$. One point omitted from each of at most $m$ blocks fits into some $m$-set, which then escapes them all. Omitting $m+1$ different single points suffices.
+\end{proof}
+
+In the example, $g=2(7+3)=20$. For caps 58, 76 and 77, the respective optimal fixed list lengths are $706{,}905{,}276{,}617$, $1{,}017$ and $637$. Two rounds cost 637 throughout. The large integer is obtained by counting, without generating a list of that length. The script exports the two-round tests for a specified partition and the short fixed lists for caps 76 and 77.
+
+\paragraph{An exponential separation inside the extremizers.}
+Keep $t=6$ and set $C=2m-1$ for any integer $m\ge19$. The split $3+3$ maximizes~\eqref{paritysplit}, since its product is largest and its rounding loss is zero. Now $b_i=m-2$, $K=2m+2$ and $n=6m^2-6m+12$. At one distinguished vertex put just $x,y$ of its private neighbours in the middle layer. Put all other private neighbours, including those at other owners, on end layers. At cap $K+m-1$, all $a=g=2(m-1)$ possible optional triples are observable. With these bits and the partition unknown, the optimal costs are
+\[
+       4m-3\quad\text{in two rounds},\qquad
+       2m-1+2(m-1)\binom{2m}m\quad\text{with one list}.
+\]
+The latter grows exponentially in the former, since $\binom{2m}m\ge4^m/(2m+1)$. The cap matters here. With arbitrary surviving subsets one could leave just the three labels of a proposed route and read its presence directly.
+
+The general non-adaptive hypergraph problem is studied, for instance, by Abasi, Bshouty and Mazzawi~\cite{nonadapt}. Here the family of possible routes is structured and known in advance, the surviving set must be large, and the cost is exact for this family. The reduction uses standard covering numbers and leaves their intermediate values as such.
+
 \section{An exact audit on a given network}\label{algorithm}
 For a route $P$ and $x\in P$, let $\kappa(P,x)$ be the minimum number of internal vertices needed to block all routes after removing $x$, forbidding deletion of the two other vertices in $P$. Use infinity if this is impossible. Define the threshold of $x$ to be the smallest size of a minimal cut containing it, with value infinity for an isolated vertex. Then
 \[
@@ -1026,7 +1194,7 @@ For completeness the successive shortest path algorithm used in the check starts
 The $91$-student instance has $104$ projects and $37$ supervisors, counting the one with initial quota zero. Before adding a place its optimum is zero, afterwards it is three if nobody refuses. The check solves two matching problems for each of the $91$ threshold witnesses, first with all listed refusals and then with the specified person removed. The score pairs $(0,3),(1,3),(2,3)$ occur $12,12,67$ times respectively for the supplied choice of witnesses. In the smaller network with $t=2,s=1$ and one crossing middle vertex, all $2^9$ refusal sets yield score counts $(128,52,133,199)$ for scores $0,1,2,3$ respectively. The program compares them both with enumerated feasible assignments and with path survival. These are finite tests of the realization.
 
 \paragraph{Formal verification of the finite theorem.}
-The \href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/formal/RoutePeak.lean}{Lean development} proves Theorem~\ref{one} and both constructions in~\eqref{ll} on vertex types with arbitrary finite cardinality. The packing step is derived from the finite Hall theorem. The files also prove the minimality of the relevant set and the protected-route test. Separate files verify the no-fault comparison, the \href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/formal/ArcCost.lean}{mixed-fault equivalence}~\eqref{iffnecessary} and the parallel-copy lower bound. For Theorem~\ref{second21}, the \href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/formal/README.md}{additional Lean files} verify the rounded comparison given the counts, the reciprocal allocation and the algebraic estimates on charges, squares, parity and unbalanced splits. For Theorems~\ref{forest} and~\ref{extremizers} they verify the local inequality, summation in one order, the rooted forest estimate, the final comparisons, the lift of a unique isolator and parts of the reconstruction. The graph reductions, counting the constructions and assembling the general excess bounds and classification still rely on the written arguments. The large-order directed estimate, realization by preferences and algorithms are outside these formal statements.
+The \href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/formal/RoutePeak.lean}{Lean development} proves Theorem~\ref{one} and both constructions in~\eqref{ll} on vertex types with arbitrary finite cardinality. The packing step is derived from the finite Hall theorem. The files also prove the minimality of the relevant set and the protected-route test. Separate files verify the no-fault comparison, the \href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/formal/ArcCost.lean}{mixed-fault equivalence}~\eqref{iffnecessary} and the parallel-copy lower bound. For Theorem~\ref{second21}, the \href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/formal/README.md}{additional Lean files} verify the rounded comparison given the counts, the reciprocal allocation and the algebraic estimates on charges, squares, parity and unbalanced splits. For Theorems~\ref{forest} and~\ref{extremizers} they verify the local inequality, summation in one order, the rooted forest estimate, the final comparisons, the lift of a unique isolator and parts of the reconstruction. For Section~\ref{observed}, \href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/formal/ObserveJoint.lean}{the query proofs} check both exact endpoints of the two-colour decision problem, the sparse-branch lower bound, the joint high-cap adversary and individual covering and isolation lemmas. The reduction from routes to these statements, the enumeration of cuts, greedy bound and full covering formula use written proofs. The graph reductions, counting the constructions and assembling the general excess bounds and classification still rely on the written arguments. The large-order directed estimate, realization by preferences and algorithms are outside these formal statements.
 
 \paragraph{Limits.}
 The result assumes three disjoint student layers, all routes between consecutive layers and a common target of three unit improvements. A student occupying multiple possible positions, a gain of two in one move or an externally supplied partial list of routes can invalidate the reduction. When $s\ge2$ the interval between the sufficient ranges in Theorems~\ref{large} and~\ref{highslack} is not settled in general. The source and reproducible checks accompany the mathematical proof. They do not constitute an independent referee report.
@@ -1303,7 +1471,6 @@ The \href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/pr
 An edge set can also be viewed as a set of grid points. Covering the other edges while avoiding both ends of $ij$ amounts to covering every other point by horizontal and vertical lines missing $ij$. Their product gives a separating polynomial. On $\mathbb P^1\times\mathbb P^1$ the characterization in Guardo and Van Tuyl~\cite[Theorem~5]{gvt} describes exactly the nested case. Theorem~7 there gives the bidegree $(e_j-1,d_i-1)$ in that case, in coordinates with rows indexed by the first factor. The sum agrees with $c_{ij}$ when $n_{ij}=0$ throughout. We only minimize over products of coordinate lines and then aggregate the costs over the support. We make no assertion about unrestricted polynomial degrees on other supports.
 
 
-\clearpage
 \subsection{Two instances and a counterexample}
 
 \paragraph{Checking the boundary at eight refusals.}
@@ -1341,7 +1508,6 @@ The six first vertices have threshold six. For the last vertices, deleting the $
 
 All $180$ students are pivotal at fourteen refusals. With private groups and all $48$ contacts present one can have just $6\cdot8(16-6-8)=96$ pivotal middle vertices. Both end sets are minimal cuts, and only the smaller of the two is a minimum cut. The \href{https://github.com/sunke251127-debug/solved-math-problems/tree/main/problems/refusal-screening/examples}{two-choice example} has $189$ projects and $23$ supervisors. Independent matching computations on its $180$ witnesses give six changes from zero to three and $174$ from two to three.
 
-\clearpage
 \paragraph{A failed ordering argument.}
 One might process contacts row by row, paying at each contact the cost of covering only earlier contacts while avoiding both ends. Let $L$ be the smallest aggregate cost over row orders and orders within each row, and $L'$ the column analogue. A proposed inequality $L+L'\le\sum c_{ij}$ fails on the four rows
 \[
@@ -1350,7 +1516,7 @@ One might process contacts row by row, paying at each contact the cost of coveri
 The costs are $48+50>96$. To verify the two minima, take the minimum over choices of the last row of the cost on previous rows plus the cost for this row. For a nonempty prefix within the row, minimize over choices of its last entry. Try all subsets of earlier rows for the cover, forcing the columns of every remaining earlier contact and rejecting the forbidden column. The small-case check implements both recurrences. Here $Q_+=128$ and $\Psi_{4,6}(16)=124$, so the target inequality holds.
 
 \begin{thebibliography}{10}
-\small\raggedright\setlength{\itemsep}{4pt}
+\small\raggedright\setlength{\itemsep}{3pt}
 \bibitem{above} Companion manuscript, \href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/proofs/above.pdf}{Exact bounds for small minimal transversals above the critical budget}, Section~8 (the cases $t=1,2$).
 \bibitem{agu} A.~V. Aho, M.~R. Garey and J.~D. Ullman.
 \href{https://doi.org/10.1137/0201008}{The transitive reduction of a directed graph}.
@@ -1385,6 +1551,20 @@ arXiv:1205.6757 (2012), Theorems 5 and 7.
 \bibitem{sz} Y. Sun and X. Zhang.
 \href{https://xuebao.neu.edu.cn/natural/CN/abstract/abstract4122.shtml}{An efficient algorithm for computing the reliability of acyclic directed networks} (in Chinese, title translated, journal abstract).
 \emph{J. Northeastern Univ. (Nat. Sci.)} 25 (2004), 1038--1041.
+\bibitem{signature} J.-L. Marichal and P. Mathonet.
+\href{https://arxiv.org/abs/1209.3163}{Computing system signatures through reliability functions}. arXiv:1209.3163 (2012).
+\bibitem{hidden} E. Balkanski, O. Hanguir and S. Wang.
+\href{https://arxiv.org/abs/2202.09989}{Learning low degree hypergraphs}. arXiv:2202.09989v3 (2024).
+\bibitem{duhwang} D.-Z. Du and F. K. Hwang.
+\href{https://doi.org/10.1137/0603053}{Minimizing a combinatorial function}. \emph{SIAM J. Algebraic Discrete Methods} 3 (1982), 523--528.
+\bibitem{lovaszcover} L. Lov\'asz.
+\href{https://doi.org/10.1016/0012-365X(75)90058-8}{On the ratio of optimal integral and fractional covers}. \emph{Discrete Math.} 13 (1975), 383--390.
+\bibitem{thresholds} T.-K. Tran, D. McMorrow and J. Scarlett.
+\href{https://arxiv.org/abs/2607.14448}{Group testing with selectable thresholds}. arXiv:2607.14448 (2026).
+\bibitem{covers} D. Gordon, G. Kuperberg and O. Patashnik.
+\href{https://arxiv.org/abs/math/9502238}{New constructions for covering designs}. arXiv:math/9502238 (1995).
+\bibitem{nonadapt} H. Abasi, N. H. Bshouty and H. Mazzawi.
+\href{https://doi.org/10.1016/j.tcs.2017.11.019}{Non-adaptive learning of a hidden hypergraph}. \emph{Theor. Comput. Sci.} (2018), 15--27.
 \bibitem{flow} Cornell University, CS 6820.
 \href{https://www.cs.cornell.edu/courses/cs6820/2013fa/handouts/flow_applics.pdf}{Combinatorial applications of max-flow}, Section 3, Theorem 3.
 \end{thebibliography}

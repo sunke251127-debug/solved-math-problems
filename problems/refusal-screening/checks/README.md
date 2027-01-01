@@ -55,3 +55,17 @@ The second command expects a proposed minimum cut size followed by the total ref
 [End-layer compression](contacts.py) uses one bipartite matching per contact and at most one per active end in addition to the original matching. [Tests](contacts_check.py) compare 2,307 networks against split flows and verify 100,270 middle thresholds on 4,165 directed supports of orders one to four by direct path blocking. The 91- and 10,084-student examples both use 49 matching calls. These counts measure subproblems, not running time.
 
 For Section 9 of [the fixed-end proof](../proofs/layers.pdf), [fixed_ends.py](fixed_ends.py) verifies both matrix inequalities through $h=10$ with a largest-degree deletion bound. [thin_ends.py](thin_ends.py) truncates column types for up to five rows and uses a separate Hall-deficiency search on the $6$ by $6$ square. [ends_check.py](ends_check.py) directly covers all but one edge on 65,536 labelled four-by-four supports. It checks both deletion inequalities, the degree criterion with its error term, the sorting counterexample and the [staircase construction](staircase.py). [six_rows.py](six_rows.py) covers six rows and any number of columns. It verifies the stabilizer counts, affine bounds and transfers on intervals of multiplicities. The two-choice examples with 51 and 180 students are synthetic. All four checks also run under `python -B -X utf8 checks/run_all.py pairs`.
+
+## Reproducing capped observations
+
+[observations.py](observations.py) tests all 41 blocking counts by multiplying contact polynomials, enumerates the 124 minimal cuts, and checks the queries on five partitions and three optional-route configurations. It also solves small adaptive and covering problems independently. Run from this directory under Python 3.10+ with assertions enabled.
+
+```text
+python -B -S -X utf8 observations.py
+python -B -S -X utf8 observations.py --plan round-one --output first.json
+python -B -S -X utf8 observations.py --output example.json
+python -B -S -X utf8 observations.py --plan fixed-76 --output fixed76.json
+python -B -S -X utf8 observations.py --plan fixed-77 --output fixed77.json
+```
+
+The script writes only new files. Each answer is 1 if every route was blocked, and 0 otherwise. The default 637-test file uses the sample partition from [forest.py](forest.py). For another partition supply `--answers` followed by the 37 digits in the order of the first file and use a new `--output` path. The two fixed plans work for all partitions. In each plan use a route test only if its required group, when present, is contained in the refusal set. The much larger fixed cost at cap 58 is counted analytically. No file of that length is produced.
