@@ -53,6 +53,16 @@ The 38 extra declarations in `Screening.Transition` verify parts of Theorem 7.2 
 
 Constructing cuts from the graph, counting the mixed network and combining the estimates over the network still require the written arguments.
 
+## Ordered components and equality
+
+The 43 declarations in `Screening.Forest` cover parts of Theorems 7.4 and 7.6.
+
+* [ForestPair](ForestPair.lean) and [ForestOrdered](ForestOrdered.lean) handle the two normalized charge expressions. [ForestCross](ForestCross.lean) controls the residual on small outer sets and the strict deletion comparison.
+* [ForestOrder](ForestOrder.lean) bounds repeated incidences along a rooted forest and expresses the absolute differences in a common order. [ForestEnergy](ForestEnergy.lean) proves the finite sum estimate in that order. [ForestConstants](ForestConstants.lean) handles the component coefficient and the strict unbalanced comparison.
+* [ForestLift](ForestLift.lean) proves how preservation at budget one less, privacy and uniqueness of an isolating set imply the original witness. [ForestChoice](ForestChoice.lean) proves the one-center route alternatives from the intersection tests. [ForestScale](ForestScale.lean) checks degree, rounding, size and recognition inequalities.
+
+These lemmas assume the local hypotheses stated in their files. The whole graph reduction, the proof that the forced isolator is unique on the stated structures, the complete characterization, the labelled enumeration and the program proofs require the manuscript.
+
 ## Audit
 
-The [source audit](Audit.lean) covers 447 declarations in a build of 129 files. The checker accepts Lean's explicit reports of no axioms as well as the three standard axioms above. The general upper bounds for excess at least two, the exact capped-weight inequalities, assignment realizations and the implementations of the flow algorithms have separate written arguments or checks.
+The [source audit](Audit.lean) covers 490 declarations in a build of 138 files. The checker accepts Lean's explicit reports of no axioms as well as the three standard axioms above. The general upper bounds for excess at least two, the exact capped-weight inequalities, assignment realizations and the implementations of the flow algorithms have separate written arguments or checks.

@@ -27,7 +27,9 @@ $$
 
 At $t=4,s=20$ this gives 533, one more than the disjoint trees. Nested neighborhoods strictly beat the displayed formula throughout $24\le t\le s\le t^2/24$. At $t=1,2$ the tree answer holds for all budgets. [Large-excess checks](checks/large_excess.py)
 
-Theorem 7.2 also gives equality for $t\ge3$ and $s+3\ge\max\{16t,5t^2/24+8t\}$. If $s_*(t)$ is the first excess from which equality persists, the lower and upper limits of $s_*(t)/t^2$ lie in $[0.05325275597\ldots,5/24]$. Combining nested neighbors with private sets gives 10,848 pivotal vertices at $(t,s)=(24,38)$, beating the split value by 23. [Mixed construction](checks/transition.py) · [Rounding proof given the counts](formal/TransitionMix.lean)
+Theorem 7.4 gives equality for $t\ge6$ and $s+3\ge13t^2/72+5t$. If $s_*(t)$ is the first excess from which equality persists, the lower and upper limits of $s_*(t)/t^2$ lie in $[0.05325275597\ldots,13/72]$. Combining nested neighbors with private sets gives 10,848 pivotal vertices at $(t,s)=(24,38)$, beating the split value by 23. [Mixed construction](checks/transition.py) · [Rounding proof given the counts](formal/TransitionMix.lean)
+
+Theorem 7.6 and Corollary 7.7 classify and count all labelled extremal route families in the range of Theorem 7.4. At $t=6$, $K=40$ the maximum is 2,064. Keeping the compulsory triples and their labels fixed can still leave 600 independent optional triples. [Test equality directly](checks/recognize.py) · [Generate the example and verify the witnesses](checks/forest.py) · [Formal scope](formal/README.md)
 
 When each active middle student has exactly one pair of ends, [contacts.py](checks/contacts.py) replaces the protected flows by bipartite matchings. The proof in Section 8.1 computes all 91 thresholds with 49 matchings. Enlarging the same group to 10,001 students takes the same number of matching calls. Changing any positive group size affects only that group's thresholds. [Independent comparison](checks/contacts_check.py)
 

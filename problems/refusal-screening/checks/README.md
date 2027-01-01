@@ -43,6 +43,15 @@ In [the transport test](exchange_check.py), the two edges with masks 7 and 25 ha
 
 [The second transition](transition.py) checks 38,100 local estimates, 32,768 configurations of one side, 45,430 split comparisons and 5,938 rounded choices of parameters. It also constructs four actual networks and checks cuts and restored routes for every vertex. At $t=24,s=38$ all 10,848 vertices qualify. These checks use exact integers and fractions. The bounds for unrestricted parameters use the proof in Sections 7.5–7.7.
 
+[Ordered components and equality](forest.py) checks 129,444 rooted forests with neighbourhoods, 183,196 local estimates, 2,303,940 comparisons and explicit shared-middle constructions. For two layers of three distinguished points it checks 3,122,997 possible triples against the forced cuts. The [recognition test](recognize.py) reads the same JSON format as [layers.py](layers.py). To generate and check the example in Section 7.9 from this directory, use a new output name.
+
+```sh
+python -B -X utf8 forest.py --network shared.json
+python -B -X utf8 recognize.py shared.json 6 40
+```
+
+The second command expects a proposed minimum cut size followed by the total refusal budget. The output includes the cut and group counts if accepted. This test applies under the hypotheses of Theorem 7.4. It does not compute arbitrary pivotal thresholds.
+
 [End-layer compression](contacts.py) uses one bipartite matching per contact and at most one per active end in addition to the original matching. [Tests](contacts_check.py) compare 2,307 networks against split flows and verify 100,270 middle thresholds on 4,165 directed supports of orders one to four by direct path blocking. The 91- and 10,084-student examples both use 49 matching calls. These counts measure subproblems, not running time.
 
 For Section 9 of [the fixed-end proof](../proofs/layers.pdf), [fixed_ends.py](fixed_ends.py) verifies both matrix inequalities through $h=10$ with a largest-degree deletion bound. [thin_ends.py](thin_ends.py) truncates column types for up to five rows and uses a separate Hall-deficiency search on the $6$ by $6$ square. [ends_check.py](ends_check.py) directly covers all but one edge on 65,536 labelled four-by-four supports. It checks both deletion inequalities, the degree criterion with its error term, the sorting counterexample and the [staircase construction](staircase.py). [six_rows.py](six_rows.py) covers six rows and any number of columns. It verifies the stabilizer counts, affine bounds and transfers on intervals of multiplicities. The two-choice examples with 51 and 180 students are synthetic. All four checks also run under `python -B -X utf8 checks/run_all.py pairs`.

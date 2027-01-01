@@ -25,6 +25,11 @@ import TransitionPayers
 import TransitionSmall
 import TransitionParity
 import TransitionMix
+import ForestEnergy
+import ForestChoice
+import ForestOrdered
+import ForestConstants
+import ForestScale
 
 namespace Screening
 
@@ -502,5 +507,48 @@ theorem rowsFrontNecessary (r t p q : ℕ)
 #print axioms Screening.Transition.share_price
 #print axioms Screening.Transition.uniform_price
 #print axioms Screening.Transition.exclusive_capacity
+#print axioms Screening.Forest.remote
+#print axioms Screening.Forest.one_small
+#print axioms Screening.Forest.coarse_adjusted
+#print axioms Screening.Forest.adjusted_large
+#print axioms Screening.Forest.one_bound
+#print axioms Screening.Forest.two_base
+#print axioms Screening.Forest.extend_bound
+#print axioms Screening.Forest.two_bound
+#print axioms Screening.Forest.ordered_local
+#print axioms Screening.Forest.order_square
+#print axioms Screening.Forest.residual
+#print axioms Screening.Forest.low_forces_residual
+#print axioms Screening.Forest.price_extra
+#print axioms Screening.Forest.small_surplus
+#print axioms Screening.Forest.parity_reserve
+#print axioms Screening.Forest.deletion_strict
+#print axioms Screening.Forest.small_component
+#print axioms Screening.Forest.split_product
+#print axioms Screening.Forest.cubic_gap
+#print axioms Screening.Forest.last_gap
+#print axioms Screening.Forest.strict_comparison
+#print axioms Screening.Forest.linear_allowance
+#print axioms Screening.Forest.side_subtotal
+#print axioms Screening.Forest.cost_share
+#print axioms Screening.Forest.unique_isolator
+#print axioms Screening.Forest.private_restored
+#print axioms Screening.Forest.lift_witness
+#print axioms Screening.Forest.overlap
+#print axioms Screening.Forest.rooted
+#print axioms Screening.Forest.sorted_linear
+#print axioms Screening.Forest.centered_energy
+#print axioms Screening.Forest.concentration
+#print axioms Screening.Forest.parameters
+#print axioms Screening.Forest.external_marks
+#print axioms Screening.Forest.optional_count
+#print axioms Screening.Forest.mark_rounding
+#print axioms Screening.Forest.forced_degrees
+#print axioms Screening.Forest.tree_not_optimal
+#print axioms Screening.Forest.one_label
+#print axioms Screening.Forest.need_private
+#print axioms Screening.Forest.classify_external
+#print axioms Screening.Forest.slope_bound
+#print axioms Screening.Forest.tree_order
 
 end Screening
