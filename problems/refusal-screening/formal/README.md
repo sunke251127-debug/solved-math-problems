@@ -83,6 +83,12 @@ The 74 declarations of `Screening.TreeTests` are independent of the three-layer 
 
 The identification result uses the five-part representation of a deletion set. The interpretation as isomorphic bipartite trees, the classification of all optimal lists in Section 3 of [the note](../proofs/tree.pdf), and executable tests have separate written or finite checks.
 
+## Uniform and zero-error expected costs
+
+The 39 declarations of `Screening.TreeMean` use the same neighbourhood tests. [MeanLine](MeanLine.lean), [MeanCell](MeanCell.lean), [MeanPairs](MeanPairs.lean) and [MeanSupport](MeanSupport.lean) prove the supporting inequality for any number of paired addresses. [MeanSum](MeanSum.lean) and [MeanMixed](MeanMixed.lean) sum the conditional costs. [MeanFibre](MeanFibre.lean) and [MeanSpill](MeanSpill.lean) bound how many states can be touched by sensitive first queries.
+
+[MeanExact](MeanExact.lean) defines the actual total over all states. Theorem `mean_exact` gives a lower bound independent of the strategy's finite worst-case bound, with a matching two-batch construction. Theorem `first_independent` forces a full first batch without any sensitive question when $w+j<m$. [MeanCoins](MeanCoins.lean) proves `no_random_saving` for arbitrary real weights on a finite family of correct deterministic strategies. The reduction of almost-sure correctness to such mixtures, the equality classification, and the compulsory-guess results in [Sections 5 and 6](../proofs/mean.pdf) are separate written arguments.
+
 ## Audit
 
-The [source audit](Audit.lean) covers 622 declarations in a build of 168 files. The checker accepts Lean's explicit reports of no axioms as well as the three standard axioms above. The general upper bounds for excess at least two, the exact capped-weight inequalities, assignment realizations and the implementations of the flow algorithms have separate written arguments or checks.
+The [source audit](Audit.lean) covers 661 declarations in a build of 178 files. The checker accepts Lean's explicit reports of no axioms as well as the three standard axioms above. The general upper bounds for excess at least two, the exact capped-weight inequalities, assignment realizations and the implementations of the flow algorithms have separate written arguments or checks.

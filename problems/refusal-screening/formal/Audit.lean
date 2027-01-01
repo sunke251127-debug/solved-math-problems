@@ -35,6 +35,7 @@ import ObserveGuess
 import ObserveFixed
 import TreeTight
 import TreeTrade
+import MeanCoins
 
 namespace Screening
 
@@ -687,5 +688,44 @@ theorem rowsFrontNecessary (r t p q : ℕ)
 #print axioms Screening.TreeTests.later_identity
 #print axioms Screening.TreeTests.schedule
 #print axioms Screening.TreeTests.batch_exact
+#print axioms Screening.TreeMean.expansion
+#print axioms Screening.TreeMean.budget_product
+#print axioms Screening.TreeMean.below_line
+#print axioms Screening.TreeMean.short_cell
+#print axioms Screening.TreeMean.long_cell
+#print axioms Screening.TreeMean.bits_for_sign
+#print axioms Screening.TreeMean.bits_both
+#print axioms Screening.TreeMean.footprint
+#print axioms Screening.TreeMean.pair_stats
+#print axioms Screening.TreeMean.support
+#print axioms Screening.TreeMean.paired_line
+#print axioms Screening.TreeMean.spare_bits
+#print axioms Screening.TreeMean.uniform_line
+#print axioms Screening.TreeMean.sum_line
+#print axioms Screening.TreeMean.mean_information
+#print axioms Screening.TreeMean.mean_pure
+#print axioms Screening.TreeMean.mixed_step
+#print axioms Screening.TreeMean.strict_spare
+#print axioms Screening.TreeMean.strict_step
+#print axioms Screening.TreeMean.mean_mixed
+#print axioms Screening.TreeMean.clear_answers
+#print axioms Screening.TreeMean.common_word
+#print axioms Screening.TreeMean.inner_count
+#print axioms Screening.TreeMean.knows_pairs
+#print axioms Screening.TreeMean.cell_size
+#print axioms Screening.TreeMean.sum_cells
+#print axioms Screening.TreeMean.sum_paired
+#print axioms Screening.TreeMean.split_total
+#print axioms Screening.TreeMean.pristine
+#print axioms Screening.TreeMean.half_words
+#print axioms Screening.TreeMean.spare_count
+#print axioms Screening.TreeMean.by_fibre
+#print axioms Screening.TreeMean.final_mean
+#print axioms Screening.TreeMean.uniform_lower
+#print axioms Screening.TreeMean.first_independent
+#print axioms Screening.TreeMean.total_upper
+#print axioms Screening.TreeMean.mean_exact
+#print axioms Screening.TreeMean.average_coin
+#print axioms Screening.TreeMean.no_random_saving
 
 end Screening

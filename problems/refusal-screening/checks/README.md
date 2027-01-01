@@ -81,3 +81,13 @@ python -B -S -X utf8 tree_tests.py --m 10 --extra 0 --answers 01011 --output sch
 ```
 
 The number of initial answers sets the first batch size. The first list reads that many coordinates, starting at 1, with a reply of 1 for a vertex cover. The second list is conditional on the supplied bits. The first list is independent of their values. Use `--answers=` for a fixed list. The output includes every requested test, so allowing only a short first list can produce an exponentially large file. The examples above write 5 and 42 tests.
+
+## Mean cost and a compulsory early test
+
+[tree_mean.py](tree_mean.py) uses the tree generator in the same directory. It optimizes the fixed second list in each nonempty cell separately and weights that cost by the exact number of states. For address lengths 1 through 3 it compares 195,901 first lists after merging reversed answers and omitting constants and duplicate splits. The 59 attaining lists agree with the predicted first coordinates at each fixed length. No time or probability sampling enters the calculation.
+
+It also solves 56 integer allocation problems, with arbitrary first-round partitions allowed, for address length at most 6. For the [compulsory early test](../proofs/mean.pdf) it replays all 2,048 trees on 34 vertices from their actual edges. One tree uses 5 tests, 127 use 74 and 1,920 use 75. The total is 153,403.
+
+```sh
+python -B -S -X utf8 tree_mean.py
+```

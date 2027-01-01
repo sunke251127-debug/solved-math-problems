@@ -1,0 +1,244 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx,xcolor,enumitem,microtype,fancyhdr}
+\usepackage{tikz}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{17354B}
+\definecolor{sea}{HTML}{096A62}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea,
+pdftitle={The cost of an early test on a hidden tree},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{ink}\small The cost of an early test on a hidden tree}
+\fancyhead[R]{\color{ink}\small Two-round identification}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+
+\setlist{leftmargin=1.45em,itemsep=3pt,topsep=4pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\QQ}{\mathsf Q}
+\newcommand{\BB}{\{0,1\}}
+\newcommand{\leanfile}[2]{\href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/formal/#1.lean}{\texttt{#2}}}
+\begin{document}
+\begin{center}
+{\color{ink}\LARGE\bfseries The cost of an early test on a hidden tree\par}
+\vspace{5pt}
+{\large Exact uniform and zero-error randomized costs in two rounds\par}
+\vspace{5pt}
+{\small Research note \quad $\cdot$ \quad 1 January 2027\par}
+\end{center}
+
+\begin{abstract}
+A vertex-cover test returns one bit on a fixed unknown labelled tree. We limit both the size of each test and the number of tests preceding feedback. For a family of diameter-four trees the uniform mean, deterministic worst case and zero-error randomized minimax cost coincide exactly. At the smallest feasible size cap, requiring just one first-round test to depend on the centre changes the answer. We compute the resulting three optima, including a strict advantage for randomization.
+\end{abstract}
+
+\section{The model and the unrestricted first batch}
+
+Fix integers $m\ge1,w\ge0$ and $0\le j\le m$. The hidden data are an \emph{address} $x\in\BB^m$ and a bit $a\in\BB$. Two vertices $X,Y$ have neighbours
+\[
+\begin{aligned}
+ N(X)&=\{A_i,P_{i,x_i}:1\le i\le m\}\cup\{Z_a\},\\
+ N(Y)&=\{P_{i,1-x_i}:1\le i\le m\}\cup\{Z_0,Z_1\}.
+\end{aligned}
+\]
+These are all the edges on $3m+4$ labelled vertices. The unique common neighbour $Z_a$ is the centre. All other vertices on its side are leaves.
+
+Each test starts from the original tree. It selects at most $b=2m+2+w$ vertices and returns 1 exactly when they meet every edge. Choose at most $j$ tests in the first batch and use their entire reply to choose one final batch. The total cost counts both batches. We must reconstruct every edge without error.
+
+\begin{theorem}\label{mean}
+The minimum deterministic worst cost, minimum deterministic mean for the uniform state, and minimum over randomized strategies of the largest expected cost on any fixed input are all
+\[
+                   Q_j=m+2^{\max\{m-w-j,0\}}.
+\]
+Both caps apply on every run. Randomized strategies are correct with probability one on each input.
+\end{theorem}
+
+\paragraph{Tests and an upper bound.}
+Call a test sensitive if its answer depends on $a$ for some fixed $x$. Such a test takes $Y$, omits $X$, and takes all anchors $A_i$, just one $Z_c$, and at least one leaf from each pair. Its positive set fixes $a=c$ and the address bits of the singly selected pairs. At most $w$ pairs are free. Conversely all such tests are available. Ordinary tests depend only on $x$. To read $x_i$, take $X,Z_0,Z_1$ and all paired leaves except $P_{i,1}$.
+
+Read the first $j$ bits. Then read the remaining bits and simultaneously ask for $a=1$ at each still possible prefix of length $\max(m-w,0)$. The reconstructed address selects the relevant reply. Every state costs $Q_j$.
+
+\clearpage
+\section{A bound that can be summed across unequal cells}
+
+The lower bound permits arbitrary tests of the address. It needs only two properties of a sensitive test. Its positive states have one common value of $a$, and there are at most $L=2^w$ of them. The allowed sets need not be faces of a cube.
+
+\begin{lemma}\label{charge}
+Consider $D$ addresses with both values of $a$ still possible at each. Suppose a fixed list of $N$ tests distinguishes the $2D$ states. Use a common reference size $M=2^n$ with integer $n>w$, and put $H=M/L$. Then
+\[
+              \boxed{D(N-n-H)\ge(H+1)(D-M).}
+\]
+The inequality is strict if $D>M$.
+\end{lemma}
+\begin{proof}
+We prove $D(n+2H+1-N)\le M(H+1)$. For $N\le n$, write $u=n-N$. Use $2D\le2^N$ and $u+2H+1\le 2^u(2H+2)$. The case $N>n$ with $2D\le M$ follows immediately. Thus write $N=n+t$ with $t\ge1$ and $D>M/2$.
+
+Let $k$ tests be sensitive. Each address needs a sensitive test positive on one of its two states. States negative on all sensitive tests must be separated by the other $N-k$ answers. Hence
+\[
+              D\le kL,\qquad 2D\le kL+2^{N-k}.               \tag{1}
+\]
+For fixed $a$ at least $n$ answers must remain available to distinguish $D$ addresses. Each sensitive test is lost at one of the two values of $a$. Adding the requirements gives $k\le2t$. If $D>M$ we need $n+1$ answers at each value, so $k\le2t-2$.
+
+If $D\le tL$, the desired bound follows from
+\[
+             H(H+1)-t(2H+1-t)=(H-t)(H+1-t)\ge0
+\]
+by integrality, with a nonpositive coefficient of $D$ harmless. Equality with $D>M$ requires $t=H+1$ and $D=tL$. For $k\le t$ this forces $k=t$, contradicting $2D\le tL+M$.
+
+Suppose $k=t+s$ with $1\le s\le t$, and set $z=D/L$. By (1),
+\[
+                       2z\le t+s+H/2^s.
+\]
+If $t\ge H$ and $D\le M$ the lemma already holds. If $t\ge H$ and $D>M$, then $s\le t-2$, so $2^s(t-s)\ge t\ge H$. Thus $z\le t$, with $z<t$ for $t=H+1$. This also excludes the remaining equality case above.
+
+Finally let $d=H-t>0$ and $v=t-s$. The target is equivalent to
+$(z-t)(2d+t+1)\le d(d+1)$. We have
+\[
+          2^{s+1}(z-t)\le H-2^s(t-s)=d+s-(2^s-1)v.
+\]
+Thus it suffices to bound
+\[
+     (d+s-(2^s-1)v)(2d+s+v+1)\le2^{s+1}d(d+1).
+\]
+The left side is at most $(d+s)(2d+s+1)$ by $v\ge0$ and $2^s-1\ge1$. At $s=1$ this product is $2(d+1)^2\le4d(d+1)$. Each increment of $s$ multiplies the factors by at most $3/2$ and $5/4$, respectively. This proves the bound by induction. Since $2d+t+1>H+1$, we also get $D<M$ in this case.
+\end{proof}
+
+\clearpage
+\section{Averaging over the first replies}
+
+Fix a deterministic strategy whose first batch has $\ell\le j$ tests. Write
+\[
+       n=m-\ell,\qquad M=2^n,\qquad K=2^\ell.
+\]
+For each first reply $\sigma$ let $C_\sigma$ be the number of states giving that reply and $N_\sigma$ the second batch size. Include all $K$ strings, using empty lists at unreachable replies. We have $\sum C_\sigma=2KM$ and $C_\sigma\le2^{N_\sigma}$. We suppress subscripts in sums.
+
+\paragraph{When $n\le w$.}
+Each cell satisfies $C(n+2-N)\le2M$. For $N\le n+1$ put $u=n+1-N$ and use $1+u\le2^u$. For larger $N$ the left side is nonpositive. Thus the average second batch has at least $n+1$ tests. Equality requires every cell to attain its bound. This allows only $N=n$ or $n+1$, with $C=2^N$. Since the mean of $C$ is $2M$, we must always have $C=2M$ and $N=n+1$.
+
+\paragraph{When $n>w$.}
+Put $H=M/L$. If the first batch includes $k$ sensitive tests, temporarily remove each address at which any such test can be positive. At most $kL$ addresses are removed. Each remaining address sends both of its states to one cell. Let $D$ count the remaining addresses in a cell, and $R=C-2D$ the removed states there.
+
+If $k=0$, then $C=2D$ and $\sum D=KM$. Summing Lemma~\ref{charge} proves that the second batch has mean at least $n+H$. Equality forces $D=M$ in every cell by the strict part of the lemma.
+
+For $k>0$ the remaining addresses are in at most $K/2$ cells, because their sensitive replies are all negative. Also $2k\le 2^\ell$, so
+\[
+                       \sum R\le 2kL\le KL\le KM/2.
+\]
+For every cell,
+\[
+                           R(n-N)\le M/2.                  \tag{2}
+\]
+For $N<n$, write $u=n-N$ and use $R\le2^N$ and $2u\le2^u$. For $N\ge n$ the left side is nonpositive. If $D>0$, (2) is strict, since $R<C\le2^N$. Such a cell exists.
+
+Double the inequality in Lemma~\ref{charge} in cells with $D>0$ and use (2) on the rest. We obtain
+\[
+\begin{aligned}
+ \sum C(n+2H+1-N)
+ &< KM(H+1)+(2H+1)\sum R+KM/2\\
+ &\le 2KM(H+1).
+\end{aligned}
+\]
+The mean second batch therefore costs strictly more than $n+H$ if $k>0$. Adding $\ell$ and using $\ell\le j$ proves the claimed uniform lower bound in all cases.
+
+\paragraph{Random coins.}
+Fix all the coins in advance. Since the state set is finite, outside a single null event the resulting deterministic policy is correct on all states. Average its uniform lower bound over the coins. Some fixed state has expected cost at least $Q_j$. The constant-cost construction proves Theorem~\ref{mean}.
+
+\clearpage
+\section{All optimal first batches}
+
+Two tests within a cell are identified if they give equal answers everywhere on that cell. List order is immaterial. A literal asks whether a specified bit takes a specified value.
+
+\begin{theorem}\label{equality}
+Put $r=\max(m-w,0)$. For the tree family, deterministic uniform optimality is equivalent to deterministic worst-case optimality. The following is the full list of possibilities.
+
+\begin{enumerate}[label=(\alph*)]
+\item If $j<r$, use exactly $j$ distinct address coordinates first, one literal each. In each cell use an optimal fixed list for the remaining $m-j$ coordinates and $a$ with the same $w$.
+\item If $j\ge r$, first ask literals on $\ell$ distinct bits, where $r\le\ell\le j$. The bit $a$ is available as a first-round literal only if $w\ge m$. In each cell read every remaining bit once by a literal on that cell.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In (a) using fewer than $j$ tests increases the lower bound strictly. By Section 3, no sensitive test can occur first, and the first replies must be uniform. Every nonconstant ordinary test is membership in an address face. Indeed if both $X,Y$ are selected or neither is, the answer is constant. With one selected the neighbourhood of the omitted vertex imposes literal conditions on the pairs. A balanced ordinary test therefore reads one bit. No two can use the same bit since all transcripts occur.
+
+On fixing the first bits, each sensitive test can still leave at most $w$ unknown address bits free. Conversely every desired residual face is obtained by fixing the known bits as well. Every nonconstant ordinary face is also available. Take $X,Z_0,Z_1$ and all paired leaves except $P_{i,c_i}$ for each specified condition $x_i=c_i$. Thus the fixed-list problem in a cell is exactly the one on the remaining bits. Each cell must be optimal. The two forms of optimal lists are given in \href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/proofs/tree.pdf}{Theorem 3.1 of the companion note}.
+
+In (b), using $\ell<r$ costs strictly more than $m+1$ on average. Otherwise equality in the information bound fills all first and conditional second answer strings. Each test bisects its current state set. In the full cube a balanced face specifies a single bit. After fixing these bits the cells are cubes again, and the same argument applies even if $a$ is already known. Direct construction gives the converse in both cases. Every listed strategy costs $Q_j$ on every state.
+\end{proof}
+
+Consequently the optimal randomized policies of Theorem~\ref{mean} are exactly mixtures supported, up to null events, on these optimal deterministic policies. Every seed costs at least $Q_j$ in uniform mean, so a minimax mixture must attain equality almost surely.
+
+\paragraph{A prior matters.}
+At $m=1,w=0,j=1$, give one state probability $3/4$ and each other state $1/12$. Test the most likely state first. After a negative, test two of the other three states. The mean is $3/2$ and the worst cost is three. The uniform optimum is two.
+
+\clearpage
+\section{The price of a compulsory early test}
+
+Now let $w=0$ and $1\le j\le m$. Require at least one sensitive test in the first batch on every run. Here a sensitive test asks if the entire state equals a given guess. The rule does not require learning $a$ in that batch.
+
+\begin{theorem}\label{early}
+Write $n=m-j+1$, $M=2^n$. The optimal uniform mean $E_j$ is also the optimal worst-input expected cost with zero error. The optimal deterministic worst cost $W_j$ is strictly larger. In fact
+\[
+   E_j=m+1+M-\frac{3M+n-1}{2^{m+1}},
+   \qquad W_j=m+1+M-\mathbf 1_{\{j=1\}}.
+\]
+\end{theorem}
+
+\paragraph{Construction.}
+Ask $j-1$ address literals on distinct bits and guess one state. Stop on a hit. Otherwise read all $n$ remaining bits and test $a=1$ separately at each address in the resulting first-round cell, omitting the guessed address if present. The negative guess already determines $a$ at that address. One state costs $j$, another $2M-1$ states cost $j+n+M-1$, and all others cost $j+n+M$. The savings from $j+n+M$ sum to $n+M+2M-1$. If $j=1$ there is only one cell.
+
+\paragraph{A final list.}
+Suppose $U$ addresses are represented in a cell, with both values of $a$ present for $D$ of them. A final list costs at least
+\[
+                       D+\lceil\log_2 U\rceil                  \tag{3}
+\]
+with zero cost for an empty cell. Each double address needs its own positive singleton test. Select one such test per double address and remove the $D$ states they hit. On the $U$ remaining states those selected tests are all negative, proving (3).
+
+\paragraph{Exactly one guess.}
+First fix the first-round length at $j$. The other $j-1$ tests partition the addresses into $2^{j-1}$ cells, including possible empty cells. Suppose a cell contains $q$ addresses. Put $\delta=1$ if it contains the guessed address, and zero otherwise. After a negative guess, $2q-\delta$ states remain, $D=q-\delta$ and $U=q$. Put $u=\lceil\log_2 q\rceil$ for $q>0$, and $u=0$ at zero. The cell contributes at least $F_\delta(q)=(2q-\delta)(q-\delta+u)$ to the sum of the second costs.
+
+With $x=q-M$, direct subtraction gives
+\[
+ F_\delta(q)-F_\delta(M)-(4M+2n)x
+   =2x^2-3\delta x+(2q-\delta)(u-n)\ge0.
+\]
+For $x>0$, $u-n\ge1$ gives strict inequality. When $0<q<M$,
+$M-q\ge(2^{n-u}-1)q\ge(n-u)q$, so the square term suffices. The two endpoints $q=0,M$ are immediate.
+
+The $x$ values sum to zero, so equal cells minimize the mean. For the worst cost, a larger cell needs at least $M+n$ tests on a miss. With equal cells and $j>1$, a cell containing no guess needs that many. With $j=1$ the only cell needs $M-1+n$ on a miss. This proves both bounds for a single guess.
+
+\clearpage
+\section{Why additional guesses cannot help}
+
+Suppose $k\ge2$ first questions are guesses and let $A=2^m$. At least $A-k$ addresses are untouched. They keep both values of $a$ and are distributed across at most $2^{j-k}$ cells. Let $D_i$ count them in cell $i$. There are at least $2D_i$ states there, and (3) requires at least $D_i$ tests. The mean second cost is at least
+\[
+       \frac{1}{2A}\sum_i 2D_i^2
+       \ge \frac{(A-k)^2}{A\,2^{j-k}}
+       =2^{k-1}M(1-k/A)^2 .
+\]
+Since $n\le M/2$, a coefficient of $M$ at least $3/2$ gives the required $M+n$. For $k=2,m\ge4$ the coefficient is at least $2(7/8)^2=49/32$. For $k\ge3$, use $k/2^m\le m/2^m\le3/8$ to get $4(5/8)^2=25/16$.
+
+The remaining cases have $k=2$. Count only states where both guesses miss.
+\begin{itemize}
+\item For $m=j=2$, at least six states, two double addresses and three represented addresses remain. The mean second cost is at least $6\cdot4/8=3=M+n$.
+\item For $m=3,j=2$ there are at least fourteen states and six double addresses. The mean is at least $14\cdot9/16>6=M+n$.
+\item For $m=j=3$, at least six double addresses occupy at most two cells. Four in one cell already contribute at least $8\cdot6/16=3=M+n$. Otherwise both cells have three, giving at least $2\cdot6\cdot5/16>3$.
+\end{itemize}
+
+Replace $j$ by the actual first length $\ell$. Both costs decrease strictly with $\ell$. For $E_\ell$ the drop to the next value is $M/2-(3M/2+1)/2^{m+1}>0$, using $M=2^{m-\ell+1}$ and $\ell<m$. For $W_\ell$ the first drop, when possible, is $2^{m-1}-1$ and subsequent drops are $M/2$.
+
+\paragraph{Symmetry.}
+A randomized strategy still obeys the uniform lower bound. For the converse, independently swap the two labels in each leaf pair and the two $Z$ labels with probability $1/2$. This sends every fixed input to a uniform state. Translate the tests and the final edges back through the permutation. Both caps and sensitivity are preserved. Every state thus has expected cost $E_j$, completing Theorem~\ref{early}.
+
+\paragraph{Checks and related work.}
+\small
+For $m=10,j=5,w=0$, the unrestricted first batch gives 42 tests. Requiring a guess gives $W_5=75$ and $E_5=75-197/2048$. An \href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/checks/tree_mean.py}{independent check} replays every tree, solves 56 relaxed allocation problems and compares 195,901 small first lists up to answer reversal. Lean proves \leanfile{MeanExact}{mean\_exact}, \leanfile{MeanExact}{first\_independent} and the finite real mixture bound \leanfile{MeanCoins}{no\_random\_saving}. The graph translation, full equality cases, null events and Sections 5--6 are separate written arguments.
+
+\href{https://arxiv.org/abs/1803.10639}{Abasi and Bshouty} study two-round Las Vegas lower bounds with arbitrary edge-detecting queries. \href{https://arxiv.org/abs/2612.21837}{Bruno and Vaccaro} cap every positive set in sequential search. Here the size restriction on positive sets concerns sensitive tests. \href{https://arxiv.org/abs/2607.22799}{Li et al.} study semantic regular expressions including randomized evaluation with error. This AI-assisted draft concerns exact tree reconstruction.
+\end{document}

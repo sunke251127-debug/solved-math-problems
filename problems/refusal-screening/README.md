@@ -57,6 +57,14 @@ For $w=0$ the cost drops from $m+2^m$ with one list to $m+1$ in two rounds. This
 
 [Chinese proof](proofs/tree.zh-CN.md) · [Chinese PDF](proofs/tree-cn.pdf) · [Source](proofs/tree.tex) · [Lean theorem for every first-batch limit](formal/TreeTrade.lean) · [Finite checks and test generator](checks/tree_tests.py)
 
+### Uniform inputs and randomized policies
+
+[The cost of an early test on a hidden tree](proofs/mean.pdf) proves that the same formula holds for the uniform average and worst-input expected cost with zero error. The first-batch and per-test caps apply on every run. The uniform proof gives the same lower bound even if ordinary queries may split addresses arbitrarily, provided that each sensitive query can be positive on at most $2^w$ addresses and at only one polarity.
+
+For $w=0$ and $1\le j\le m$, require at least one sensitive first-round test. Put $n=m-j+1$ and $M=2^n$. The uniform mean and randomized minimax optimum are now $m+1+M-(3M+n-1)/2^{m+1}$. The deterministic worst cost is $m+1+M$, decreased by one if $j=1$. This additional rule is treated in the written proof in Sections 5 and 6.
+
+[Chinese proof](proofs/mean.zh-CN.md) · [Chinese PDF](proofs/mean-cn.pdf) · [Source](proofs/mean.tex) · [Uniform mean](formal/MeanExact.lean) · [Real mixtures](formal/MeanCoins.lean) · [Independent checks](checks/tree_mean.py)
+
 ## Extremal set theory
 
 [Exact bounds above the critical budget](proofs/above.pdf) fixes the minimum blocking size $t$ and lets $s=K-t$. For each fixed $k\ge2$, plans of size at most $k+1$, sufficiently large $t$, and **all** integers $1\le s\le t/k$, the maximum number of pivotal variables is
@@ -99,4 +107,4 @@ The [declaration list](formal/Audit.lean) describes the Lean checks. In particul
 
 The [verification guide](checks/README.md) describes the four suites and clean replay. No raw student preference data are included. The ranked witness under [examples](examples) is synthetic. The observational section of the timing manuscript concerns a counterfactual replay of [PrefLib 00038](https://preflib.org/dataset/00038), separate from the proofs. The graph files included with the TeX sources are vector figures for the proofs.
 
-For local typesetting use Tectonic in the [proofs directory](proofs), for example `tectonic hitsets.tex`. No private files are needed to build the twelve English manuscripts and the Chinese tree note.
+For local typesetting use Tectonic in the [proofs directory](proofs), for example `tectonic hitsets.tex`. No private files are needed to build the thirteen English manuscripts and the two Chinese tree notes.
