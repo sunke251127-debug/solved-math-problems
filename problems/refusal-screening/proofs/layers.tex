@@ -62,7 +62,7 @@ pdftitle={Pivotal vertices in three-layer networks},pdfauthor={}}
 \end{center}
 \begin{abstract}
 Consider a directed network with three disjoint internal layers and all arcs pointing to the next layer. Suppose its minimum internal vertex cut has size $t$. The union of the inclusion-minimal cuts of size at most $t+1$ has at most
-$\max\{5t,4t+\lfloor t^2/4\rfloor\}$ vertices. Both terms are attained by explicit networks that arise from ranked assignments with two choices per student. At budget $t+s$ with $1\le s=o(t)$ the sharp leading term is $st^2/4$, uniformly. The proof at excess one uses irredundant conditions on the positions of cuts along disjoint paths. For $s\ge2$ and $t\ge500s$ the maximum is exactly $(s+3)t+s\lfloor t^2/4\rfloor$. We also quantify the loss for a near-extremal network, and prove a sharp weighted bound for digraphs with a small vertex set blocking all detours for each arc. When $s\ge t(t+1)$ a different exact maximum comes from splitting a minimum cut across the two end layers. Nested neighbourhoods show that this quadratic scale is necessary. A flow test finds the first budget at which each vertex matters. With dedicated middle groups, bipartite matchings suffice and the number of matching calls is independent of group sizes. With fixed end sizes we obtain an exact formula for the number of pivotal middle vertices in two budget ranges and whenever one end has at most five vertices.
+$\max\{5t,4t+\lfloor t^2/4\rfloor\}$ vertices. Both terms are attained by explicit networks that arise from ranked assignments with two choices per student. At budget $t+s$ with $1\le s=o(t)$ the sharp leading term is $st^2/4$, uniformly. The proof at excess one uses irredundant conditions on the positions of cuts along disjoint paths. For $s\ge2$ and $t\ge500s$ the maximum is exactly $(s+3)t+s\lfloor t^2/4\rfloor$. We also quantify the loss for a near-extremal network, and prove a sharp weighted bound for digraphs with a small vertex set blocking all detours for each arc. When $s\ge t(t+1)$ a different exact maximum comes from splitting a minimum cut across the two end layers. Nested neighbourhoods show that this quadratic scale is necessary. A flow test finds the first budget at which each vertex matters. With dedicated middle groups, bipartite matchings suffice and the number of matching calls is independent of group sizes. With fixed end sizes we obtain an exact formula for the number of pivotal middle vertices in two budget ranges and whenever one end has at most six vertices.
 \end{abstract}
 
 \section{Which refusals can change feasibility?}
@@ -651,14 +651,14 @@ For instance the maximum predicted for $K=8$ and $a,b\ge4$ is $8+2\cdot6+3\cdot4
 \begin{theorem}\label{capacity}
 For any positive integers $a,b$ and any integer $K\ge0$, $J_{a,b}(K)\ge B_{a,b}(K)$. There is equality if at least one of
 \[
- K\le8,\qquad K\ge 2(a+b)-12,\qquad \min(a,b)\le5,\qquad a=b=6
+ K\le8,\qquad K\ge 2(a+b)-12,\qquad \min(a,b)\le6
 \]
 holds. The full set of ranges uses finite certificates. There is also a sufficient condition on the degrees for the upper bound, valid at all sizes and proved without enumeration in Proposition~\ref{distinctrows}.
 
-If $a=b=t$, the minimum cut is required to be $t$ and $K\ge\max(t,2t-2)$, the sharp \emph{total} in these ranges is $2t+B_{t,t}(K)$.
+If $K\ge\max(1,2\max(a,b)-2)$, the sharp \emph{total} in these ranges is $a+b+B_{a,b}(K)$, even when the minimum cut size is prescribed to be $\min(a,b)$.
 \end{theorem}
 
-Thus for $t=5$ and $K=8$, the last assertion gives $50$. For $t=12$ and $K=36$ it gives $2{,}080$, forty more than the complete contact graph with all its groups at their highest pivotal sizes. Fixing the two end capacities is essential in this comparison. Theorem~\ref{capacity} does not give the unrestricted maximum $P(t,s)$.
+Thus for $a=b=t=5$ and $K=8$, the last assertion gives $50$. For $a=b=t=12$ and $K=36$ it gives $2{,}080$, forty more than a complete contact graph with private groups at their largest pivotal sizes. Fixing the two end capacities is essential in this comparison. Theorem~\ref{capacity} does not give the unrestricted maximum $P(t,s)$.
 
 \subsection{A reduction that allows shared middle vertices}
 
@@ -674,7 +674,9 @@ Then
 \end{equation}
 Indeed for each pivotal middle vertex keep just one route witnessing it, and discard every other route. The old witness for each retained vertex still hits every retained route, and the chosen route is restored when that vertex is removed from the witness. The resulting network has private middle groups. Thus each group size is at most $K-c_{ij}$. This operation need not preserve the original minimum cut. It suffices for the upper bound. Conversely a maximizing graph with as few edges as possible has only strictly positive contributions, since deleting a contact cannot raise any remaining $c_{ij}$. Give each edge $K-c_{ij}$ private vertices. This proves~\eqref{middleopt}, including the empty graph.
 
-For the lower bound use zero-based indices and take exactly the cells $2(i+j)<K$. The neighbourhoods are nested, so $n_{ij}=0$. The two degrees at a contact are each at most $\lceil K/2\rceil$. Thus its group size $K+2-d_i-e_j$ is positive. Summing it over the cells gives $B_{a,b}(K)$ since each degree square counts the successive odd numbers in its row or column. In the square case with $K\ge2t-2$, include also the cells $2(i+j)=K$. The antidiagonal is a perfect matching. Each summand is nonnegative, and their sum is unchanged. For a zero contribution use a single nonpivotal middle vertex, keeping the support. Each side is a smallest cut, witnessing all $2t$ end vertices. This gives the last lower bound. These constructions also have ranked realizations as in Section~\ref{build}.
+For the lower bound use zero-based indices and take exactly the cells $2(i+j)<K$. The neighbourhoods are nested, so $n_{ij}=0$. The two degrees at a contact are each at most $\lceil K/2\rceil$. Thus its group size $K+2-d_i-e_j$ is positive. Summing it over the cells gives $B_{a,b}(K)$ since each degree square counts the successive odd numbers in its row or column.
+
+For the total, let $m=\max(a,b)$ and assume $K\ge\max(1,2m-2)$. Include the cells with $2(i+j)=K$ as well. Each end now has a neighbour. The contacts with $i+j=\min(a,b)-1$ give disjoint routes saturating the smaller side, so the minimum cut has that size. Both entire end sets are inclusion-minimal cuts of size at most $K$. Each group contribution $K+2-d_i-e_j$ is nonnegative since both degrees are at most $\lfloor K/2\rfloor+1$. The sum is unchanged by the odd-number identity. In a group with zero contribution use one nonpivotal middle vertex to retain the contact. This gives the claimed total. These constructions also have ranked realizations as in Section~\ref{build}.
 
 \paragraph{A direct bound for large budgets.}
 Assume $K+4\ge2(a+b)$. Write $m_{ij}$ for the number of selected middle vertices at $ij$, setting it to zero off the support. For every cell,
@@ -812,7 +814,7 @@ The counts refer to the search after the indicated filters, without claiming uni
 
 \subsection{An arbitrary number of columns}
 
-We finish the proof for at most five rows and no bound on the number of columns. We work with $Q_+$ and establish $Q_+\ge\Psi_{a,b}(D)$ directly. Choose a counterexample with largest $W$ for fixed dimensions and $D$. Lemma~\ref{unitshift} still applies. With at most two rows the column sets are then nested, hence so are the row sets, and $Q_+=A(r)$. Let $3\le a\le5$.
+We first handle at most five rows and no bound on the number of columns. We work with $Q_+$ and establish $Q_+\ge\Psi_{a,b}(D)$ directly. Choose a counterexample with largest $W$ for fixed dimensions and $D$. Lemma~\ref{unitshift} still applies. With at most two rows the column sets are then nested, hence so are the row sets, and $Q_+=A(r)$. Let $3\le a\le5$.
 
 For $ij\in G$, retain in its residual only those rows $x$ with $j\notin S_x$ and $v_{ix}>0$. The other rows are isolated or unavailable. Let $h_{ij}$ be the number of retained rows minus the matching size. It is the largest Hall deficiency of a subset of retained rows. Each incomparable pair contributes $u_{ix}+v_{ix}$ retained rows over all contacts, counted with multiplicity. Consequently
 \begin{equation}\label{rowloss}
@@ -840,13 +842,78 @@ Rows & Capped profiles & $L>0$ & $L>0$ with a type at the cap\\
 \end{center}
 If $L\le0$ the result follows. In all positive cases with no type at the cap the script checks $A(r)-\Psi_{a,b}(D)\ge L$. In each of the eleven remaining cases $L\le2$. Three rows of equal size strictly between zero and the width agree in every column type at the cap. They retain equal sizes under every enlargement. In the Ferrers diagram move the last cell of the lowest of these three rows to the next free position of the highest. This reduces the cost by at least two, since their row indices differ by at least two. The selected cells need not form a diagram to bound $\Psi$. This covers the eleven cases.
 
-For the $6$ by $6$ square the script uses neither the degree lists nor the cap. It sorts integer row masks and resolves column ties at their first differing row, as in the previous search, here allowing all row and column permutations. After the row exchange filter there are $380{,}370$ matrices, of which $62{,}960$ survive the column filter. For $61{,}812$ of these the degree squares alone do not suffice, and Hall deficiencies verify the remaining cost. This finishes the proof of Theorem~\ref{capacity}.
+For the $6$ by $6$ square the script uses neither the degree lists nor the cap. It sorts integer row masks and resolves column ties at their first differing row, as in the previous search, here allowing all row and column permutations. After the row exchange filter there are $380{,}370$ matrices, of which $62{,}960$ survive the column filter. For $61{,}812$ of these the degree squares alone do not suffice, and Hall deficiencies verify the remaining cost. This provides a separate check on the square.
+
+\subsection{Six rows with unbounded column multiplicities}\label{six}
+
+Take $a=6$. We use the exchange restriction of Lemma~\ref{unitshift} and again drop empty and full columns. We give the argument in detail since a cutoff on the width alone would leave infinitely many matrices unchecked. A \emph{type} is a nonempty proper set of rows, with multiplicity equal to the number of columns having exactly this support. The empty family needs no check. Write $B_j$ for a type and $H_i=\{j:i\in B_j\}$, now a set of types. For multiplicities $w_j\ge1$, put $w(U)=\sum_{j\in U}w_j$. Row $i$ has length $d_i=w(H_i)$.
+
+For $i\in B_j$, the deficiency per column of type $j$ in~\eqref{rowloss} is
+\begin{equation}\label{defbox}
+ h_{ij}(w)=\max_{Z\subseteq X_{ij}}
+ \left(|Z|-w\left(\bigcup_{x\in Z}(H_x\setminus H_i)\right)\right),\qquad
+ X_{ij}=\{x\notin B_j:H_x\setminus H_i\ne\varnothing\}.
+\end{equation}
+This is Hall's deficiency formula on the retained rows. Every copy of an available type is available to the matching. The maximum includes zero and cannot increase when any multiplicity increases.
+
+\paragraph{Certifying an entire range in one step.}
+At a node write $w=l+z$, where $l$ is a vector of positive integers and $z$ is an arbitrary nonnegative integer vector supported on a set $F$ of free types. Initially $l_j=1$ and all types are free. If two rows differ by one column each, both fixed, the entire node violates the exchange restriction. Otherwise, denoting the decreasing rearrangement of the row sizes by $r$, we have
+\[
+ A(r)-Q_+(G)
+ \le \sum_j w_j\sum_{i\in B_j}h_{ij}(l)-
+   \sum_{\{i,x\}\ \mathrm{incomparable}} |w(H_i\setminus H_x)-w(H_x\setminus H_i)|.
+\]
+Orient each pair so that $l(U)\ge l(V)$ for $U=H_i\setminus H_x$ and $V=H_x\setminus H_i$. If $V$ contains no free type, subtract the exact expression $l(U)-l(V)+z(U)$. Otherwise discard this nonnegative absolute difference. The resulting upper bound has the form $c+\sum_{j\in F}c_jz_j$. If all $c_j\le0$, the constant $c$ alone bounds the whole node. In particular $c\le0$ suffices.
+
+\paragraph{Recovering excess cost in a diagram.}
+Even a positive $c$ suffices if $A(r)-\Psi_{a,b}(D)\ge c$ for every $w$ in the node. Group the rows by $H_i\cap F$. Within any one group every row gains the same number of cells, so the order at $l$ persists. Use a fixed tie order and keep the initial positions in the full sorted diagram throughout the moves below. Denote the current group lengths at $l$ by $p_1,\ldots,p_q$. For $u<v$, if $p_u<\sum_j l_j$ and $p_v>0$, move the last cell of row $v$ to the next free cell of row $u$. The move remains possible for every $w$, since the full width grows by at least the common increment. Its saving in the sum of cell weights is at least
+\[
+                  2(v-u-1+p_v-p_u).
+\]
+Indeed the row indices in the full ordering differ by at least $v-u$, and the common increment cancels. Update the two lengths and take any further positive savings. Different groups use disjoint rows. The resulting $D$ cells, whether nested or not, cost at least $\Psi_{a,b}(D)$. Thus the sum of the guaranteed savings can be used against $c$.
+
+\paragraph{Exhaustion.}
+The \href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/checks/six_rows.py}{six-row certificate} forms all families within each column size, forbidding two distinct types of the same size that differ by a single exchange. In order of sizes $3,2,4,1,5$, there are respectively $271,76,76,7,7$ choices, each list including the empty family. At each stage keep one representative under the row permutations preserving the previous choices. These permutations form the stabilizer used at the next stage. The orbit sizes over complete families sum to $76{,}699{,}504$ including the empty family. There are $114{,}111$ nonempty representatives.
+
+If neither the exchange test nor either cost comparison succeeds, take a free $j$ and split into $z_j=0$ and $z_j\ge1$. The first child fixes $j$. The second raises $l_j$ by one and keeps $j$ free. These children partition the node. The script permits splitting only while $l_j<5$ and fails explicitly if a node would need any other split. A free coordinate at five still represents \emph{every} integer at least five.
+\begin{center}\small
+\begin{tabular}{lr}
+\toprule
+Node outcome & Count\\
+\midrule
+No positive deficiency at $l$ & $158{,}437$\\
+Forbidden row exchange & $40{,}931$\\
+Nonpositive affine bound & $400{,}173$\\
+Enough savings from transfers & $3{,}359$\\
+Split into two children & $488{,}789$\\
+\midrule
+Total & $1{,}091{,}689$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every leaf either violates the choice of a counterexample or gives $Q_+(G)\ge\Psi_{a,b}(D)$. This finishes the proof of Theorem~\ref{capacity}.
+
+\begin{corollary}\label{blocksix}
+Join two rows when neither of their support sets contains the other. In each connected component either count its rows or count its columns that are neither empty nor full on the component. If the smaller count is at most six in each component, then $Q_+(G)\ge\Psi_{a,b}(D)$. Consequently the maximum number of pivotal middle vertices is $B_{a,b}(K)$ at every budget in the class admitting a choice of witnessing routes with this property.
+\end{corollary}
+\begin{proof}
+A row outside a component is comparable with each row inside it. Its inclusion direction cannot reverse across an incomparable pair. Thus we may arrange components in decreasing order of inclusion across components, breaking ties between identical singleton rows arbitrarily. Each outside row is unavailable or isolated in the residual matching at a contact inside a component. For component $s$ write $a_s,D_s$ for its row and contact counts, and $p_s$ for the number of preceding rows. The cross terms of the column squares give
+\[
+ Q_+(G)=\sum_s \bigl(Q_+(G_s)+2p_sD_s\bigr).
+\]
+Here $G_s$ has all $b$ columns. Remove empty and full columns within the component as above. The bounded-side result gives $Q_+(G_s)\ge\Psi_{a_s,b}(D_s)$ after the columns are restored. Place the cheapest $D_s$ cells of each such rectangle in its own successive row interval. The cost increases by $2p_sD_s$, proving the claim. The nested lower construction has singleton components.
+\end{proof}
 
 \paragraph{Independent checks and open range.}
 The \href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/checks/ends_check.py}{small-case check} directly covers contacts while avoiding their ends on every labelled $4$ by $4$ support. It checks both signs, $68{,}440$ maximum-row deletions, $73{,}728$ exchanges, the degree test and the example where both sorting bounds fail. It also constructs networks from the selected cells and checks the two numerical examples at the start of this section. The finite arguments use ordinary integer computation, outside the Lean audit. The unrestricted validity of~\eqref{matrixineq} remains open here.
 
+\paragraph{Relation to point separators.}
+An edge set can also be viewed as a set of grid points. Covering the other edges while avoiding both ends of $ij$ amounts to covering every other point by horizontal and vertical lines missing $ij$. Their product gives a separating polynomial. On $\mathbb P^1\times\mathbb P^1$ the characterization in Guardo and Van Tuyl~\cite[Theorem~5]{gvt} describes exactly the nested case. Theorem~7 there gives the bidegree $(e_j-1,d_i-1)$ in that case, in coordinates with rows indexed by the first factor. The sum agrees with $c_{ij}$ when $n_{ij}=0$ throughout. We only minimize over products of coordinate lines and then aggregate the costs over the support. We make no assertion about unrestricted polynomial degrees on other supports.
+
 
 \clearpage
+\subsection{Two instances and a counterexample}
+
 \paragraph{Checking the boundary at eight refusals.}
 For the square with five ends on each side the following array lists the number of middle students assigned to each pair. A dot means no contact.
 \[
@@ -862,7 +929,35 @@ The antidiagonal supplies five disjoint routes. At the top left the two degrees 
 
 The \href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/checks/staircase.py}{generator} realizes this matrix using $57$ projects and $16$ supervisors. The independent weighted matching test of Section~\ref{algorithm} gives $5$, $4$ and $42$ changes from scores zero, one and two, respectively, to three when the indicated refusal is withdrawn in each of the $51$ witnesses. These counts depend on the witnesses chosen.
 
-\begin{thebibliography}{9}
+\paragraph{A rectangular example.}
+For $(a,b,K)=(6,8,14)$ use all cells with $i+j\le7$ in zero-based indices. There are $33$ contacts. Their group sizes sum to
+\[
+                    7\cdot8+6\cdot7+5\cdot6+4\cdot5+3\cdot4+2\cdot3=166.
+\]
+The entries are
+\[
+\begin{pmatrix}
+2&2&2&3&4&5&6&7\\
+3&3&3&4&5&6&7&\cdot\\
+4&4&4&5&6&7&\cdot&\cdot\\
+5&5&5&6&7&\cdot&\cdot&\cdot\\
+6&6&6&7&\cdot&\cdot&\cdot&\cdot\\
+7&7&7&\cdot&\cdot&\cdot&\cdot&\cdot
+\end{pmatrix}.
+\]
+The six first vertices have threshold six. For the last vertices, deleting the $8-i$ neighbours of first vertex $i$ leaves a matching of size $i$ on the remaining $i$ columns, using $x+y=7$ with $0\le x<i$. Thus the end-vertex formula of Section~\ref{private} gives threshold eight for each last vertex. All $166$ middle vertices have threshold fourteen. For example, at $(0,0)$ the two middle vertices, the seven other last vertices and the five other first vertices give a blocking set of size fourteen. Releasing either of those middle vertices restores a route.
+
+All $180$ students are pivotal at fourteen refusals. With private groups and all $48$ contacts present one can have just $6\cdot8(16-6-8)=96$ pivotal middle vertices. Both end sets are minimal cuts, and only the smaller of the two is a minimum cut. The \href{https://github.com/sunke251127-debug/solved-math-problems/tree/main/problems/refusal-screening/examples}{two-choice example} has $189$ projects and $23$ supervisors. Independent matching computations on its $180$ witnesses give six changes from zero to three and $174$ from two to three.
+
+\clearpage
+\paragraph{A failed ordering argument.}
+One might process contacts row by row, paying at each contact the cost of covering only earlier contacts while avoiding both ends. Let $L$ be the smallest aggregate cost over row orders and orders within each row, and $L'$ the column analogue. A proposed inequality $L+L'\le\sum c_{ij}$ fails on the four rows
+\[
+       \{1,3,4,5\},\quad \{1,2,3,6\},\quad \{2,3,4,5\},\quad \{1,2,4,6\}.
+\]
+The costs are $48+50>96$. To verify the two minima, take the minimum over choices of the last row of the cost on previous rows plus the cost for this row. For a nonempty prefix within the row, minimize over choices of its last entry. Try all subsets of earlier rows for the cover, forcing the columns of every remaining earlier contact and rejecting the forbidden column. The small-case check implements both recurrences. Here $Q_+=128$ and $\Psi_{4,6}(16)=124$, so the target inequality holds.
+
+\begin{thebibliography}{10}
 \small\raggedright\setlength{\itemsep}{4pt}
 \bibitem{above} Companion manuscript, \href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/proofs/above.pdf}{Exact bounds for small minimal transversals above the critical budget}, Section~8 (the cases $t=1,2$).
 \bibitem{agu} A.~V. Aho, M.~R. Garey and J.~D. Ullman.
@@ -883,6 +978,9 @@ The \href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/pr
 \href{https://doi.org/10.1016/j.jda.2009.01.003}{The union of minimal hitting sets: Parameterized combinatorial bounds and counting}.
 \emph{J. Discrete Algorithms} 7 (2009), 391--401.
 \href{https://www.cse.chalmers.se/~ptr/hskernel.pdf}{Author version}, especially Theorem 12 and the question before Corollary 19.
+\bibitem{gvt} E. Guardo and A. Van Tuyl.
+\href{https://arxiv.org/abs/1205.6757}{Classifying ACM sets of points in $\mathbb P^1\times\mathbb P^1$ via separators}.
+arXiv:1205.6757 (2012), Theorems 5 and 7.
 \bibitem{marx} D. Marx, B. O'Sullivan and I. Razgon.
 \href{https://arxiv.org/pdf/1110.4765}{Finding small separators in linear time via treewidth reduction}, Lemma 2.11. arXiv:1110.4765.
 \bibitem{flow} Cornell University, CS 6820.

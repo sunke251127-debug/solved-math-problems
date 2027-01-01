@@ -2,11 +2,12 @@
 
 python staircase.py
 python staircase.py 5 5 8 --network network.json --ranked ranked.json --verify
+python staircase.py 6 8 14 --network rectangle.json --ranked options.json --verify
 python staircase.py 12 12 36
 
-The sharp value is for the middle layer alone unless the end sizes and
-minimum cut are equal and the budget is at least max(t,2t-2). No assertion
-of optimality is made outside the proved ranges. Python 3.10+, no packages.
+At budget at least max(1,2*max(a,b)-2), every end is pivotal and the minimum
+cut is min(a,b). The optimality claims for the middle and total counts use
+the hypotheses in Section 9. Python 3.10+, no external packages.
 """
 from collections import Counter
 from pathlib import Path
@@ -19,8 +20,8 @@ from ranked_flow import solve
 def staircase(a,b,k):
     if min(a,b)<1 or k<0:
         raise ValueError('Use positive end sizes and a nonnegative budget')
-    square=a==b and k>=max(a,2*a-2)
-    bound=k if square else k-1
+    ends=k>=max(1,2*max(a,b)-2)
+    bound=k if ends else k-1
     new={'New':0}
     owner={'NewProject':'New'}
     pref={}
@@ -94,6 +95,8 @@ def main():
     nr=sum(q<=k and g.names[i] in mids for i,q in enumerate(first))
     assert nr==sum(c*(k-2*i-c+1) for i in range(min(a,(k+1)//2))
                    for c in [min(b,(k+1)//2-i)])
+    if k>=max(1,2*max(a,b)-2):
+        assert t==min(a,b) and sum(q<=k for q in first)==a+b+nr
     print('Students',g.n,'projects',len(ranked['project_owner']),
           'supervisors',len(ranked['supervisor_limits']),'minimum cut',t)
     print('Thresholds',dict(sorted(Counter(first).items())))

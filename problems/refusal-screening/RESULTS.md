@@ -35,7 +35,7 @@ $$
 
 [按端点分组的程序](checks/contacts.py)适用于每名有路线的中间学生只对应一对首尾学生的情形。英文第 8.1 节把逐人预算写成二分图匹配数。91 人算例共做 49 次匹配。把一组扩充到 10001 人后仍只需 49 次。匹配调用次数与各组人数无关，读入和输出仍需相应时间。[和逐条最大流的比较](checks/contacts_check.py)
 
-[第 9 节](proofs/layers.pdf)固定首尾人数 $a,b$，预算为 $K$，只统计中间层。若 $K\le8$、$K\ge 2(a+b)-12$、$\min(a,b)\le5$ 或 $a=b=6$ 中任一条件成立，最大人数是 $\sum_{i=0}^{a-1}\sum_{j=0}^{b-1}(K-2i-2j)_+$。允许一名中间学生接续多条路线。首尾各 5 人，最小割也是 5，拒绝预算 8 人时，[51 人例](examples/三层调剂.md)中恰有 40 名中间学生、共 50 人是关键学生。此处有额外的端层人数条件。[中文证明与排序反例](proofs/layers.zh-CN.md) · [有限证书](checks/fixed_ends.py) · [生成器](checks/staircase.py)
+[第 9 节](proofs/layers.pdf)固定首尾人数 $a,b$，预算为 $K$，只统计中间层。若 $K\le8$、$K\ge 2(a+b)-12$ 或 $\min(a,b)\le6$ 中任一条件成立，最大人数是 $\sum_{i=0}^{a-1}\sum_{j=0}^{b-1}(K-2i-2j)_+$。允许一名中间学生接续多条路线。首尾各 5 人，最小割也是 5，拒绝预算 8 人时，[51 人例](examples/三层调剂.md)中恰有 40 名中间学生、共 50 人是关键学生。另有首层 6 人、尾层 8 人、预算 14 时合计 180 人取等的例子。推论 9.5 给出适用于两端人数都大的分块判据。此处有额外的端层或结构条件。[中文证明与排序反例](proofs/layers.zh-CN.md) · [预算证书](checks/fixed_ends.py) · [六行、列数任意](checks/six_rows.py) · [生成器](checks/staircase.py)
 
 [Lean 证明](formal/CellUnconditional.lean)覆盖任意参数的取等构造和 $K\ge 2(a+b)-4$ 时的上界，另有适用于所有预算的[度数判据](formal/CellMaximum.lean)。
 
