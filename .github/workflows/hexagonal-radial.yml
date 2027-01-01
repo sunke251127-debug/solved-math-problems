@@ -1,0 +1,43 @@
+name: Verify unbounded hexagonal constructions
+
+on:
+  pull_request:
+    paths:
+      - "problems/hexagonal-forcing/radial/**"
+      - ".github/workflows/hexagonal-radial.yml"
+  push:
+    branches: [main]
+    paths:
+      - "problems/hexagonal-forcing/**"
+      - ".github/workflows/hexagonal-radial.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  radial:
+    name: Lean 4.28 · unbounded geometry and side measurements
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    defaults:
+      run:
+        shell: bash
+        working-directory: problems/hexagonal-forcing/formal
+    env:
+      MATHLIB_NO_CACHE_ON_UPDATE: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0 # v6.0.3
+        with:
+          persist-credentials: false
+      - name: Recompute cells, finite quotients, traces and marked cuts
+        run: |
+          python3 -S ../radial/lean_radial.py
+          python3 -S ../radial/verify.py --plan
+      - name: Install Lean and mathlib
+        run: bash bootstrap.sh
+      - name: Build from source, audit axioms and replay the entire proof
+        run: |
+          bin="$(lean --print-prefix)/bin"
+          python3 -u -S ../radial/verify.py --lean "$bin/lean" --workers 2
