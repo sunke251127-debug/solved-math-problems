@@ -33,6 +33,8 @@ import ForestScale
 import ObserveJoint
 import ObserveGuess
 import ObserveFixed
+import TreeTight
+import TreeTrade
 
 namespace Screening
 
@@ -611,5 +613,79 @@ theorem rowsFrontNecessary (r t p q : ℕ)
 #print axioms Screening.Observation.cover_almost_full
 #print axioms Screening.Observation.must_isolate
 #print axioms Screening.Observation.charge_distinct
+#print axioms Screening.TreeTests.insensitive
+#print axioms Screening.TreeTests.switches
+#print axioms Screening.TreeTests.test_shape
+#print axioms Screening.TreeTests.mark_inj
+#print axioms Screening.TreeTests.count_slots
+#print axioms Screening.TreeTests.cap_floor
+#print axioms Screening.TreeTests.agree_elsewhere
+#print axioms Screening.TreeTests.sensitive_mass
+#print axioms Screening.TreeTests.pay_delta
+#print axioms Screening.TreeTests.width_lower
+#print axioms Screening.TreeTests.simulate_step
+#print axioms Screening.TreeTests.simulate_max
+#print axioms Screening.TreeTests.simulate_bound
+#print axioms Screening.TreeTests.word_iff
+#print axioms Screening.TreeTests.binary_count
+#print axioms Screening.TreeTests.residual_count
+#print axioms Screening.TreeTests.needs_flip
+#print axioms Screening.TreeTests.state_count
+#print axioms Screening.TreeTests.to_power
+#print axioms Screening.TreeTests.sign_bound
+#print axioms Screening.TreeTests.polarity_bound
+#print axioms Screening.TreeTests.union_limit
+#print axioms Screening.TreeTests.relative_lower
+#print axioms Screening.TreeTests.knows_all
+#print axioms Screening.TreeTests.single_lower
+#print axioms Screening.TreeTests.too_small
+#print axioms Screening.TreeTests.mark_mem
+#print axioms Screening.TreeTests.probe_cap
+#print axioms Screening.TreeTests.probe_answer
+#print axioms Screening.TreeTests.gate_cap
+#print axioms Screening.TreeTests.gate_answer
+#print axioms Screening.TreeTests.initial_size
+#print axioms Screening.TreeTests.initial_cap
+#print axioms Screening.TreeTests.initial_data
+#print axioms Screening.TreeTests.finish_size
+#print axioms Screening.TreeTests.finish_cap
+#print axioms Screening.TreeTests.final_bit
+#print axioms Screening.TreeTests.single_upper
+#print axioms Screening.TreeTests.single_exact
+#print axioms Screening.TreeTests.flatten
+#print axioms Screening.TreeTests.two_lower
+#print axioms Screening.TreeTests.readout_correct
+#print axioms Screening.TreeTests.two_upper
+#print axioms Screening.TreeTests.history_bound
+#print axioms Screening.TreeTests.used_valid
+#print axioms Screening.TreeTests.used_history
+#print axioms Screening.TreeTests.strategy_lower
+#print axioms Screening.TreeTests.impossible
+#print axioms Screening.TreeTests.read_depth
+#print axioms Screening.TreeTests.read_limit
+#print axioms Screening.TreeTests.update_ok
+#print axioms Screening.TreeTests.read_exact
+#print axioms Screening.TreeTests.adaptive_exact
+#print axioms Screening.TreeTests.exact_tradeoff
+#print axioms Screening.TreeTests.maximal_gap
+#print axioms Screening.TreeTests.differ_free
+#print axioms Screening.TreeTests.constant_or_exclude
+#print axioms Screening.TreeTests.extends_old
+#print axioms Screening.TreeTests.extends_new
+#print axioms Screening.TreeTests.drop_one
+#print axioms Screening.TreeTests.keep_cube
+#print axioms Screening.TreeTests.box_size
+#print axioms Screening.TreeTests.box_fits
+#print axioms Screening.TreeTests.box_member
+#print axioms Screening.TreeTests.batch_lower
+#print axioms Screening.TreeTests.probe_inj
+#print axioms Screening.TreeTests.probes_size
+#print axioms Screening.TreeTests.probes_valid
+#print axioms Screening.TreeTests.readFirst_data
+#print axioms Screening.TreeTests.later_cost
+#print axioms Screening.TreeTests.later_size
+#print axioms Screening.TreeTests.later_identity
+#print axioms Screening.TreeTests.schedule
+#print axioms Screening.TreeTests.batch_exact
 
 end Screening

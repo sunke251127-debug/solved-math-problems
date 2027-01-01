@@ -69,3 +69,15 @@ python -B -S -X utf8 observations.py --plan fixed-77 --output fixed77.json
 ```
 
 The script writes only new files. Each answer is 1 if every route was blocked, and 0 otherwise. The default 637-test file uses the sample partition from [forest.py](forest.py). For another partition supply `--answers` followed by the 37 digits in the order of the first file and use a new `--output` path. The two fixed plans work for all partitions. In each plan use a route test only if its required group, when present, is contained in the refusal set. The much larger fixed cost at cap 58 is counted analytically. No file of that length is produced.
+
+## Capped vertex-cover queries on a tree
+
+[tree_tests.py](tree_tests.py) builds every small labelled graph from its edges. It enumerates 74,880 refusal sets at sizes 1 through 4 of the address, verifies 54 schedules, and independently optimizes 20 small two-round strategies. It enumerates the entire family of optimal fixed lists for addresses of one or two bits, including the exceptional lists. It runs in the pairs suite.
+
+```text
+python -B -S -X utf8 tree_tests.py
+python -B -S -X utf8 tree_tests.py --m 3 --answers 01 --output example.json
+python -B -S -X utf8 tree_tests.py --m 10 --extra 0 --answers 01011 --output schedule.json
+```
+
+The number of initial answers sets the first batch size. The first list reads that many coordinates, starting at 1, with a reply of 1 for a vertex cover. The second list is conditional on the supplied bits. The first list is independent of their values. Use `--answers=` for a fixed list. The output includes every requested test, so allowing only a short first list can produce an exponentially large file. The examples above write 5 and 42 tests.

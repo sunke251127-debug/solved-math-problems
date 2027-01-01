@@ -1,0 +1,254 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx,xcolor,enumitem,microtype,fancyhdr}
+\usepackage{tikz}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{17354B}
+\definecolor{sea}{HTML}{096A62}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea,
+pdftitle={Learning a tree with capped vertex-cover tests},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{ink}\small Learning a tree with capped vertex-cover tests}
+\fancyhead[R]{\color{ink}\small Research note}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+
+\setlist{leftmargin=1.45em,itemsep=3pt,topsep=4pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\QQ}{\mathsf Q}
+\newcommand{\BB}{\{0,1\}}
+\newcommand{\leanfile}[2]{\href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/formal/#1.lean}{\texttt{#2}}}
+\begin{document}
+\begin{center}
+{\color{ink}\LARGE\bfseries Learning a tree with capped vertex-cover tests\par}
+\vspace{5pt}
+{\large How many tests should be run before the first feedback?\par}
+\vspace{6pt}
+{\small Research note \quad $\cdot$ \quad 1 January 2027\par}
+\end{center}
+
+\begin{abstract}
+A test deletes at most $b$ labelled vertices and reports whether any edge survives. We construct a family of isomorphic trees with vertex-cover number two. At cap $2m+2+w$ with $w\ge0$, learning the labelled tree in two rounds with at most $j$ first-round tests costs exactly $m+2^{\max\{m-w-j,0\}}$ tests in the worst case. There are $3m+4$ vertices and $2^{m+1}$ candidate trees. At $w=0$ the gap between one and two rounds is as large as possible among all deterministic binary identification problems with the same two-round cost. We also characterize the optimal fixed lists by partitions of a Boolean cube.
+\end{abstract}
+
+\section{The graph and the result}
+Fix $m\ge1$. There are two vertices $X,Y$ on one side of a bipartite graph. On the other side are $m$ anchors $A_i$, $m$ pairs of leaves $P_{i,0},P_{i,1}$ and two vertices $Z_0,Z_1$. The known family is indexed by an unknown address $x\in\BB^m$ and bit $a\in\BB$. Write $\bar b=1-b$. The neighbourhoods are
+\[
+ N(X)=\{A_i,P_{i,x_i}:1\le i\le m\}\cup\{Z_a\},\qquad
+ N(Y)=\{P_{i,\bar x_i}:1\le i\le m\}\cup\{Z_0,Z_1\}.
+\]
+The two vertices $X,Y$ are joined through $Z_a$. Every other vertex on the second side is a leaf. The graph is a tree, and swapping labels within pairs and within $\{Z_0,Z_1\}$ produces all $2^{m+1}$ possibilities. The edges $XA_1$ and $YZ_0$ are disjoint, while $\{X,Y\}$ covers all edges.
+
+\begin{center}
+\begin{tikzpicture}[x=1.34cm,y=0.99cm,scale=1,
+ hub/.style={circle,fill=ink,text=white,inner sep=0pt,minimum size=20pt},
+ leaf/.style={circle,draw=ink!60,fill=ink!4,inner sep=0pt,minimum size=16pt,font=\small},
+ special/.style={circle,draw=sea,fill=sea!9,text=sea!70!black,inner sep=0pt,minimum size=18pt},
+ lbl/.style={font=\footnotesize,text=ink}]
+\node[hub] (x) at (0,0) {$X$};
+\node[hub] (y) at (4,0) {$Y$};
+\node[special] (z) at (2,0) {$Z_1$};
+\node[special] (a) at (5.8,0.55) {$Z_0$};
+\draw[sea,thick] (x)--(z)--(y)--(a);
+\foreach \i/\h in {1/0.85,2/0,3/-0.85}{
+  \node[leaf] (u\i) at (-1.8,\h) {$A_\i$};
+  \draw[ink!60] (x)--(u\i);
+}
+\foreach \i/\u/\b/\v/\c in {1/-0.85/0/2.85/1,2/0.35/1/4/0,3/1.55/0/5.15/1}{
+  \node[leaf] (p\i) at (\u,-1.75) {$P_{\i,\b}$};
+  \node[leaf] (q\i) at (\v,-1.75) {$P_{\i,\c}$};
+  \draw[ink!60] (x)--(p\i) (y)--(q\i);
+}
+\end{tikzpicture}
+
+{\small\textbf{Figure 1.} The labelled tree for $m=3$, $x=010$, $a=1$.}
+\end{center}
+
+A query is a set $D$ of at most $b$ vertices. The goal is to identify every labelled edge. The answer is 1 exactly when $D$ covers every edge. Each query starts with the same tree. With unit edge weights, answer 1 means the maximum matching value on the surviving graph is zero. All strategies here are deterministic, exact and charged one per query. In a round the entire list is chosen before any of its answers are seen.
+
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+\multicolumn{6}{l}{\textbf{Total tests on 34 vertices} \quad $m=10$, with at most $j$ in round one}\\
+\midrule
+Deletion cap & $j=0$ & $j=2$ & $j=5$ & $j=8$ & $j=10$\\
+\midrule
+22 & 1,034 & 266 & 42 & 14 & 11\\
+24 & 266 & 74 & 18 & 11 & 11\\
+27 & 42 & 18 & 11 & 11 & 11\\
+32 & 11 & 11 & 11 & 11 & 11\\
+\bottomrule
+\end{tabular}
+\end{center}
+\clearpage
+Let $\QQ_j(b)$ denote the least worst-case total with two rounds and at most $j$ first-round queries. Thus $\QQ_0(b)$ is the fixed-list cost. Let $\QQ_\infty(b)$ allow arbitrary feedback. The hidden object is the labelled edge set. Learning some vertex cover would be trivial here.
+
+\begin{theorem}\label{main}
+Below cap $b_0=2m+2$ the family cannot be learned. At $b=b_0+w$, for integers $w\ge0$ and $0\le j\le m$,
+\begin{equation}\label{answer}
+              \QQ_j(b)=m+2^{\max\{m-w-j,0\}},\qquad \QQ_\infty(b)=m+1 .
+\end{equation}
+The two-round minimum is attained with exactly $j$ first-round queries. In particular a first batch of size at least $\max\{m-w,0\}$ is necessary and sufficient to attain $m+1$ in two rounds.
+\end{theorem}
+
+For $m=10$, at cap 22 a fixed list costs 1,034 questions. Five questions before feedback reduce the total to 42. Ten reduce it to 11. Increasing the cap by one can play exactly the same role as allowing one more question before feedback.
+
+\subsection{What can a single query say?}
+
+A \emph{face} is a nonempty set of addresses obtained by fixing some coordinates, leaving the rest free. A literal prescribes one coordinate. A test is \emph{sensitive} if for some $x$ its answers on $(x,0)$ and $(x,1)$ differ. We identify a test with its set of positive states.
+
+\begin{lemma}\label{faces}
+A sensitive test costs at least $b_0$ vertices. At cap $b_0+w$ the possible nonconstant tests are exactly
+\[
+      F\times\BB\quad(F\text{ a proper face}),\qquad
+      F\times\{c\}\quad(\dim F\le w,\ c\in\BB).
+\]
+The second type is the sensitive type.
+\end{lemma}
+\begin{proof}
+If $X,Y$ are both in $D$ the answer is always 1. If both are outside, all vertices of the second side must lie in $D$. This condition is independent of the state.
+
+Suppose $X$ is in $D$ and $Y$ outside. Both $Z$ vertices and the required leaf in each pair must be present. Missing both leaves kills the test. Taking one fixes a coordinate, and taking both leaves the coordinate free. The test ignores $a$. Conversely every proper face is obtained by including $X,Z_0,Z_1$ and all leaves $P_{i,b}$ except $P_{i,c}$ for each prescribed literal $x_i=c$. Its size is at most $3+2m-1=b_0$.
+
+Suppose $Y$ is in $D$ and $X$ outside. All anchors are required. The pairs again give a face or make the test impossible. The key condition is $Z_a\in D$. Exactly one $Z$ is needed for sensitivity. A sensitive query with $f$ free positions therefore needs $1+m+1+m+f=b_0+f$ vertices. Conversely include $Y$, all anchors, $Z_c$, the prescribed leaf at each fixed position and both leaves at every free one. This realizes the indicated test.
+\end{proof}
+Below $b_0$ no test can separate the two choices at a fixed address, even with feedback. For $b\ge b_0$, one can ask the $m$ literals $x_i=1$, then test $a=1$ at the resulting address. The $2^{m+1}$ states need $m+1$ binary answers in the worst case. This proves the fully adaptive assertion.
+
+\clearpage
+\section{The information left after feedback}
+
+The following bound is useful when earlier answers leave a whole set of addresses and both choices of the last bit. No regularity of that set will be needed.
+
+\begin{lemma}\label{remaining}
+Suppose $U$ is a set of $2^n$ addresses, with both values of $a$ possible at every address. Suppose $0\le w\le n$. Any fixed list separating $U\times\BB$ at cap $b_0+w$ has length at least $n+2^{n-w}$.
+\end{lemma}
+\begin{proof}
+Write $N$ for the list length, $k$ for its number of sensitive tests, and $H=2^{n-w}$. Sensitivity here is defined on the original family. Each sensitive test has a polarity $c$, the only bit for which it can be positive. It has at most $2^w$ positive states. Every address must be reached by at least one such test to distinguish its two states. In particular
+\[
+                        k\ge H .
+\]
+
+For a fixed value of $a$ the tests of the opposite polarity are constant. At least $n$ other tests are necessary to identify the address. Adding these constraints for the two polarities gives $2n+k\le2N$. This proves the claim for $k\ge2H$.
+
+Write $k=H+\delta$ with $0\le\delta<H$. At least
+\[
+       2^{n+1}-k2^w=(H-\delta)2^w
+\]
+states make every sensitive answer zero. The other $N-k$ questions must distinguish them. With $h=H-\delta\ge1$, the elementary inequality
+\[
+                h+\delta\le h2^\delta
+\]
+follows from $2^\delta\ge1+\delta$. Hence
+\[
+         2^{N-k+\delta}\ \ge\ h2^{w+\delta}\ \ge\ H2^w=2^n .
+\]
+It follows that $N\ge n+k-\delta=n+H$.
+\end{proof}
+
+\paragraph{Why the bit count alone loses information.}
+For $w=0$ each sensitive question can reach only one address. Learning the bit at every address requires at least $2^m$ tests on a fixed list. It does not immediately follow that another $m$ are needed, since positive answers can also reveal the address. The all-zero branch in Lemma~\ref{remaining} accounts for the overlap.
+
+\paragraph{A fixed list attaining the bound.}
+Set $r=\max\{m-w,0\}$. Ask $m$ literal tests to read the address. For each of the $2^r$ assignments to the first $r$ coordinates ask whether those literals hold and $a=1$. The latter tests have $m-r\le w$ free positions. Exactly one of the prefixes fits the address, and the corresponding reply gives $a$. Lemma~\ref{remaining} with $n=m$ proves optimality for $w\le m$. For $w>m$ the ordinary information bound suffices.
+
+A fixed list can be evaluated in any order. Its decoding may use the entire vector of replies. The proof does not require the learner to know which one of these $2^r$ answers to read before receiving the others.
+
+\clearpage
+\subsection{The best use of a limited first batch}
+
+\begin{proof}[Proof of the two-round assertion of Theorem~\ref{main}]
+As above put $r=\max\{m-w,0\}$. In the first round read $x_1,\ldots,x_j$ using literal tests. In the second round read the other $m-j$ coordinates and include precisely the sensitive tests from the fixed list whose first $r$ positions are compatible with the first answers. There are $2^{\max\{r-j,0\}}$ such tests. This proves the upper bound for every transcript.
+
+For the lower bound, if $j\ge r$ the information bound suffices. Otherwise let the actual first list have length $\ell\le j<r$. Starting with the whole address cube, keep a subcube $C$ on which both bits are still possible and every test considered so far has one common answer. Process the first list in any order.
+\begin{itemize}
+\item If the new test is constant on $C\times\BB$, keep either half of $C$ along any free coordinate.
+\item Otherwise its positive face must fix a coordinate still free in $C$. This is immediate for a nonconstant address test. For a sensitive test its face has dimension at most $w$, whereas $\dim C>w$. Set one such free coordinate to the opposite value. This forces a zero answer for both bits.
+\end{itemize}
+Each step fixes just one coordinate, so one transcript leaves a cube of dimension $m-\ell$ and both bits. All states there must be distinguished by a single second list. Applying Lemma~\ref{remaining} to this cube yields the lower bound
+\[
+           \ell+(m-\ell)+2^{m-\ell-w}\ \ge\ m+2^{m-j-w}.
+\]
+Together with the single-test analysis this proves the theorem.
+\end{proof}
+
+\begin{corollary}\label{capacity}
+Among two-round strategies with the optimal total $m+1$, the smallest possible size of the larger round is
+\[
+                    \max\left\{r,\left\lceil\frac{m+1}{2}\right\rceil\right\}.
+\]
+\end{corollary}
+\begin{proof}
+Both terms are necessary. Use their maximum as the first-round size in the construction.
+\end{proof}
+
+\subsection{Attaining a general binary upper bound}
+Consider any deterministic identification problem with binary tests and a two-round strategy using at most $q\ge1$ tests. If $p$ are asked first, list them together with every possible second list. The resulting fixed list costs at most $p+2^p(q-p)$. For integers $0\le p\le q-2$, increasing $p$ by one increases this bound by $1+2^p(q-p-2)>0$. At $p=q$ the cost is $q$. Thus a fixed list of size at most
+\[
+                             q-1+2^{q-1}
+\]
+always exists. This is the elementary expansion of the decision tree. At $q=m+1$ our trees attain this bound exactly for $w=0$. In particular, asking for the maximum subject to having a tree as the hidden graph and vertex-cover number two already gives the unrestricted maximum for every $q\ge2$.
+
+\clearpage
+\section{Which fixed lists are optimal?}
+We regard two queries as the same if they give the same answer on every promised graph. The descriptions below are up to permutation of the tests. A literal can test either value of a coordinate.
+
+\begin{theorem}\label{equality}
+Set $r=\max\{m-w,0\}$. All optimal fixed lists have the following form, with one additional possibility when $r=1$.
+\begin{enumerate}[label=(\alph*)]
+\item Ask one literal for each coordinate. Partition the address cube into $2^r$ disjoint faces of dimension $m-r$. For each face ask one sensitive question supported on it, choosing either polarity independently.
+\item If $r=1$, choose a coordinate $i$ and ask one literal for every other coordinate. Three sensitive tests read three of the four possible pairs $(x_i,a)$, one test for each such pair.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Both constructions work. In (a), when the address is known, the bit is determined by the one test supported on its face. In (b), three negative answers identify the fourth pair. If $w\ge m$ the fixed cost is exactly $m+1$ and the output map onto $\BB^{m+1}$ is bijective. Every test is balanced, so sensitive tests can only read $a$ and pure address tests must be literals. All coordinates are needed, giving (a).
+
+Suppose $w<m$. Retain $N,k,H$ from Lemma~\ref{remaining} with $n=m$, so $H=2^r$ and $N=m+H$. If $k>2H$ the polarity inequality is strict against this budget. If $k=2H$ each polarity must occur $H$ times. Fix either bit. Exactly $m$ remaining tests have to distinguish $2^m$ addresses, hence their replies include the all-zero vector. With the other polarity inactive, both bits would allow a completely zero transcript. This is impossible.
+
+For $H\le k<2H$, equality requires $h+\delta=h2^\delta$ with $h=H-\delta$. It forces $\delta=0$ or $(\delta,h)=(1,1)$. In the former case the $H$ sensitive projections must cover all addresses. Each has size at most $2^w$, and their sizes add to at most $2^m$. They are therefore disjoint full-size faces. At every address one bit makes every sensitive answer zero. The $m$ remaining tests must identify the address and are therefore balanced on the entire cube. A balanced face fixes just one coordinate. All $m$ literals must cover distinct coordinates, proving (a).
+
+In the exceptional case $H=2$, $k=3$. There is one test of one polarity and two of the other, since fixing a bit must leave at least $m$ tests. Fix the first polarity. The $m-1$ pure tests and the single active question must form a bijective address code. All are literals on distinct coordinates once the bit is fixed. Write $i$ for the coordinate read by the single question. For every assignment of the other coordinates, one value of $x_i$ yields no positive sensitive answer. At the opposite polarity the two active tests must therefore cover every address, or a collision would result. Each reaches at most half, so they are complementary half-cubes. They must distinguish the two values of $x_i$ at every fixed setting of the other coordinates. This gives precisely (b).
+\end{proof}
+
+\clearpage
+\section{Scope, comparisons and verification}
+
+\paragraph{A small instance.}
+In Figure 1 there are sixteen possible trees. With cap eight, the one-list optimum is eleven. One first-round test reduces it to seven, two to five, and three to four. For example, ask $x_1=1$ and $x_2=1$. On the replies $0,1$, the second list asks $x_3=1$ and uses the two sensitive tests at $010$ and $011$ with polarity 1. The replies $0,1,0$ identify the pictured tree. These are hypothetical resets on fixed data. They count neither interviews nor irrevocable acceptances.
+
+\paragraph{Relation to earlier models.}
+On the surviving vertices, our answer is the complement of an edge-detecting query~\cite{ac}. The surviving set must have size at least $3m+4-b$. Without this restriction one could inspect individual edges. Abasi, Bshouty and Mazzawi~\cite{abm} treat non-adaptive hidden hypergraph learning. Damaschke and Sheikh Muhammad~\cite{cover} seek a small cover of the hidden graph. The set $\{X,Y\}$ already provides one in every instance here.
+
+In Damaschke's terminology~\cite{search}, the candidates are points and the positive sets of tests are hyperedges. It is the hidden graph that is a tree here. These tests are wildcard queries~\cite{wild} on $(x,a)$, with at most $w$ free address bits when testing $a$. Li et al.~\cite{address} use monotone addressing for evaluating semantic regular expressions. Our results concern full reconstruction, the exact cost under both budgets, and the structure of optimal fixed lists. Addressing and decision-tree expansion are established techniques.
+
+\paragraph{Reproducibility.}
+The \href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/checks/tree_tests.py}{finite check} derives truth tables directly from edges for all 74,880 refusal sets at $1\le m\le4$. It verifies 54 schedules and independently searches 20 small optima. At $m=2,w=1$ the full optimal-list enumeration gives 32 lists of type (a) and 16 of type (b).
+
+The Lean development represents a query by its five disjoint parts. The neighbourhood predicates are in \leanfile{TreeCore}{hit}. Theorems \leanfile{TreeTrade}{batch\_exact}, \leanfile{TreeReach}{adaptive\_exact} and \leanfile{TreeDecide}{impossible} prove the costs and the impossibility statement. The formula for expanding a decision tree is in \leanfile{TreePrice}{simulate\_bound}. The graph interpretation, Theorem~\ref{equality} and program correctness require separate review. This is an AI-assisted research draft.
+
+\begin{thebibliography}{9}
+\small\raggedright\setlength{\itemsep}{3pt}
+\bibitem{ac} D. Angluin and J. Chen.
+\href{https://www.jmlr.org/papers/volume7/angluin06a/angluin06a.pdf}{Learning a hidden hypergraph}. \emph{JMLR} 7 (2006), 2215--2236.
+\bibitem{abm} H. Abasi, N. H. Bshouty and H. Mazzawi.
+\href{https://doi.org/10.1016/j.tcs.2017.11.019}{Non-adaptive learning of a hidden hypergraph}. \emph{Theoretical Computer Science} (2018), 15--27.
+\bibitem{cover} P. Damaschke and A. Sheikh Muhammad.
+\href{https://doi.org/10.1142/S179383091000067X}{Competitive group testing and learning hidden vertex covers with minimum adaptivity}. \emph{Discrete Math. Algorithms Appl.} 2 (2010), 291--311.
+\bibitem{search} P. Damaschke.
+\href{https://doi.org/10.1016/j.tcs.2019.02.004}{Combinatorial search in two and more rounds}. \emph{Theoretical Computer Science} 780 (2019), 1--11.
+\bibitem{wild} A. Ambainis and A. Montanaro.
+\href{https://arxiv.org/abs/1210.1148}{Quantum algorithms for search with wildcards and combinatorial group testing}. \emph{Quantum Information \& Computation} 14 (2014), 439--453.
+\bibitem{address} R. Li, H. Fu, Q. Shi and P. Yao.
+\href{https://arxiv.org/abs/2607.22799}{Sharp two-round adaptivity and round hierarchies for semantic regular expressions}. arXiv:2607.22799 (2026).
+\end{thebibliography}
+\end{document}

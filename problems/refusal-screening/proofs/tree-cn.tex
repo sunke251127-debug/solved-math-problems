@@ -1,0 +1,216 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[UTF8,fontset=fandol,scheme=plain]{ctex}
+\usepackage[margin=25mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx,xcolor,enumitem,fancyhdr}
+\usepackage{tikz}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{17354B}
+\definecolor{sea}{HTML}{096A62}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea,pdftitle={树上两轮拒绝测试的精确费用},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{ink}\small 树上两轮拒绝测试的精确费用}
+\fancyhead[R]{\color{ink}\small 集合与图论\quad$\cdot$\quad 研究补证}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\renewcommand{\baselinestretch}{1.12}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{1.65em}
+\raggedbottom
+\setlist{leftmargin=1.7em,itemsep=3pt,topsep=4pt}
+\newcommand{\secname}[2]{\par\medskip\noindent{\color{sea}\sffamily\bfseries\large #1}\quad{\bfseries\large #2}\par\smallskip}
+\begin{document}
+\begin{center}
+{\color{ink}\LARGE\bfseries 树上两轮拒绝测试的精确费用\par}
+\vspace{4pt}
+{\large 第一次收到反馈之前应该测几份名单？\par}
+\vspace{4pt}
+{\small 集合与图论研究补证\quad $\cdot$ \quad 2027 年 1 月 1 日\par}
+\end{center}
+一棵树有 $3m+4$ 个点。已知它的形状及两侧标签，只缺 $m$ 对叶子的接法和一条连接的位置。每次从原图重新开始，模拟至多 $b$ 个点拒绝，只报告是否已没有一条边可用。若所有边的权重都是 1，这个回答也就是剩余图的最大权匹配值是否为零。目标是认出全部带标号的边。
+
+把第一次收到反馈前可以安排的测试数记为 $j$。剩余测试必须在第二轮一次排好。\textbf{一次测试输入一整份拒绝名单，输出一位。} 成本是测试次数，按最坏回答计。所有结论都要求确定性、无误差，且每次测试后恢复原图。这和逐个询问学生、邀请被接受后立即执行的费用模型不同。
+
+\secname{1}{具体的树}
+
+固定整数 $m\ge1$。一侧只有 $X,Y$。另一侧有 $m$ 个点 $A_i$、$m$ 对叶子 $P_{i,0},P_{i,1}$，再加上 $Z_0,Z_1$。未知状态是 $x\in\{0,1\}^m$ 和 $a\in\{0,1\}$。写 $\bar c=1-c$，令
+
+\[
+\begin{aligned}
+ N(X)&=\{A_i,P_{i,x_i}:1\le i\le m\}\cup\{Z_a\},\\
+ N(Y)&=\{P_{i,\bar x_i}:1\le i\le m\}\cup\{Z_0,Z_1\}.
+\end{aligned}
+\]
+
+点 $X,Y$ 通过 $Z_a$ 相连，第二侧的其他点都是叶子。因此它是树，直径为 4，树的中心是 $Z_a$。所有候选只是成对交换标签，两个邻接表能唯一读出 $x,a$。因为 $XA_1,YZ_0$ 两条边不交，且 $\{X,Y\}$ 是覆盖，最小点覆盖数恰为 2。找一个小覆盖很容易，难点在于还原连接。
+
+\begin{center}
+\begin{tikzpicture}[x=1.34cm,y=0.99cm,scale=1,
+ hub/.style={circle,fill=ink,text=white,inner sep=0pt,minimum size=20pt},
+ leaf/.style={circle,draw=ink!60,fill=ink!4,inner sep=0pt,minimum size=16pt,font=\small},
+ special/.style={circle,draw=sea,fill=sea!9,text=sea!70!black,inner sep=0pt,minimum size=18pt},
+ lbl/.style={font=\footnotesize,text=ink}]
+\node[hub] (x) at (0,0) {$X$};
+\node[hub] (y) at (4,0) {$Y$};
+\node[special] (z) at (2,0) {$Z_1$};
+\node[special] (a) at (5.8,0.55) {$Z_0$};
+\draw[sea,thick] (x)--(z)--(y)--(a);
+\foreach \i/\h in {1/0.85,2/0,3/-0.85}{
+  \node[leaf] (u\i) at (-1.8,\h) {$A_\i$};
+  \draw[ink!60] (x)--(u\i);
+}
+\foreach \i/\u/\b/\v/\c in {1/-0.85/0/2.85/1,2/0.35/1/4/0,3/1.55/0/5.15/1}{
+  \node[leaf] (p\i) at (\u,-1.75) {$P_{\i,\b}$};
+  \node[leaf] (q\i) at (\v,-1.75) {$P_{\i,\c}$};
+  \draw[ink!60] (x)--(p\i) (y)--(q\i);
+}
+\end{tikzpicture}
+
+{\small\textbf{图 1}\quad $m=3$，$x=010$，$a=1$ 时的带标号树。}
+\end{center}
+
+例如 $m=3,x=010,a=1$ 时，$X$ 接三名 $A_i$、$P_{1,0},P_{2,1},P_{3,0}$ 以及 $Z_1$。$Y$ 接每对的另一人以及 $Z_0,Z_1$。一共有 16 种可能的树。
+
+\secname{2}{主定理}
+
+设 $Q_j(b)$ 表示两轮中第一轮至多测试 $j$ 次时的最少最坏总次数。$j=0$ 表示开头就固定整张表。$Q_\infty$ 允许每次测试后立即利用其回答。令 $b_0=2m+2$。
+
+\begin{itemize}
+\item 若 $b<b_0$，即使每次都能立刻收到反馈，也不可能还原全部边。
+\item 若 $b=b_0+w$，$w\ge0$，$0\le j\le m$ 均为整数，则
+\end{itemize}
+
+\[
+\boxed{Q_j(b)=m+2^{\max\{m-w-j,0\}},\qquad Q_\infty(b)=m+1.}
+\]
+
+第一式可以用恰好 $j$ 次的第一轮实现。要让两轮总次数只用 $m+1$，第一轮至少要测 $r=\max\{m-w,0\}$ 次，也确实够用。若还想压低单轮要处理的最多名单份数，最优值为 $\max\{r,\lceil(m+1)/2\rceil\}$。两项分别由第一轮门槛和总量给出。取二者较大值作为第一轮份数即能达到。
+
+
+
+\clearpage
+\secname{3}{每份名单究竟能问什么}
+
+记 $D$ 为被删点集，回答 1 表示每条边都与 $D$ 相交。对于 $x$ 的所有取值，固定若干坐标、其余坐标任意，得到一个非空的集合 $F$，叫作布尔立方体的面。自由坐标数就是面维数。若同一个 $x$ 下改变 $a$ 可以改变回答，就称该名单对 $a$ 敏感。
+
+\textbf{引理一}　在上限 $b_0+w$ 下，所有非常值测试的回答 1 的状态集恰为下列两类。
+
+\begin{enumerate}
+\item $F\times\{0,1\}$，其中 $F$ 为真子面。
+\item $F\times\{c\}$，其中 $\dim F\le w$，$c$ 为指定的一位。只有这一类敏感。
+\end{enumerate}
+
+\textbf{证明}　若 $X,Y$ 全选则恒为 1。若均不选，必须把另一侧全部选入才可能回答 1，也与状态无关。
+
+若只选 $X$，则须选两名 $Z$ 和每对中 $Y$ 的邻居。某对全漏则恒为 0，两人都选就不限制该位，只选一人即指定该位。反过来，为检查指定的若干条件 $x_i=c_i$，选 $X,Z_0,Z_1$ 以及所有成对的叶子，只略去每个条件相应的 $P_{i,c_i}$。至少一个条件时，人数至多为 $3+2m-1=b_0$。只给一条条件 $x_i=1$ 就能读一位。
+
+若只选 $Y$，则须选全部 $A_i$、各对中 $X$ 的邻居以及 $Z_a$。名单要对 $a$ 敏感，就恰选一名 $Z_c$。有 $f$ 个自由坐标时，名单人数为 $1+m+1+(m+f)=b_0+f$。反过来，选 $Y$、全部 $A_i$、$Z_c$，在固定位选 $P_{i,c_i}$，自由位全选，恰好询问 $x\in F$ 且 $a=c$。
+
+所以低于 $b_0$ 时，没有测试能分辨相同 $x$ 的两种 $a$。达到 $b_0$ 后先测完 $m$ 位，再用一个固定全部坐标的敏感测试读 $a$ 即可。共有 $2^{m+1}$ 个状态，二叉决策树最坏至少问 $m+1$ 次，得到 $Q_\infty$。
+
+\secname{4}{固定名单的下界}
+
+以下引理特意允许前面的回答已经排除一些 $x$。
+
+\textbf{引理二}　设还可能有 $2^n$ 个 $x$，每个 $x$ 下两种 $a$ 都可能。若 $0\le w\le n$，任何能区分这些状态的固定名单至少要 $n+2^{n-w}$ 份。
+
+\textbf{证明}　总数记为 $N$，其中在原始状态空间上敏感的有 $k$ 份，记 $H=2^{n-w}$。每份敏感测试最多在 $2^w$ 个状态上回答 1。每个 $x$ 至少需要一份敏感测试能对它的两种 $a$ 给出不同答案。因此 $k\ge H$。
+
+先固定 $a=0$。所有只可能在 $a=1$ 时回答 1 的测试都作废，其余至少要 $n$ 份才能区分 $x$。再令 $a=1$。两次相加得到 $2n+k\le2N$。若 $k\ge2H$ 就已完成。
+
+否则写 $k=H+\delta$，其中 $0\le\delta<H$。使全部敏感测试都回答 0 的状态至少有
+
+\[
+ 2^{n+1}-k2^w=(H-\delta)2^w.
+\]
+
+这些状态只能靠另 $N-k$ 份来区分。令 $h=H-\delta\ge1$。因 $h+\delta\le h2^\delta$，有
+
+\[
+ 2^{N-k+\delta}\ge h2^{w+\delta}\ge (h+\delta)2^w=2^n.
+\]
+
+移项得 $N\ge n+k-\delta=n+H$。这个论证允许敏感测试同时暴露部分 $x$ 的信息，不能事先假设读 $a$ 和读 $x$ 的费用天然相加。
+
+\clearpage
+\secname{5}{两轮的精确费用}
+
+\textbf{能做到的排法。} 第一轮用单个坐标的测试读出前 $j$ 位。第二轮同时安排两种测试。
+
+\begin{itemize}
+\item 读剩余 $m-j$ 位。
+\item 对前 $r$ 位中仍没有确定的每种填法，安排一份测试。它检查前 $r$ 位是否恰好如此且 $a=1$。这些测试中有 $m-r\le w$ 个自由坐标，全部合法。
+\end{itemize}
+
+第二类一共 $2^{\max(r-j,0)}$ 份。收齐答案先还原 $x$，再读取与它吻合的那一份，即得 $a$。若 $r=0$ 则只需直接问 $a=1$。
+
+在 $m=3$ 的例子里，上限为 8。先读两位，回答为 0、1。第二轮同时问第三位、是否 $x=010$ 且 $a=1$、是否 $x=011$ 且 $a=1$。得到 0、1、0，正好还原例图。总数为 5。
+
+\textbf{为什么不能更省。} 若 $j\ge r$，信息下界已经够用。若第一轮实际用了 $\ell\le j<r$ 次，依次看这些预定测试。开始保留整个 $m$ 维立方体和两种 $a$。每步只固定一个自由坐标，保持剩余所有状态对已处理的测试给出相同回答。
+
+\begin{itemize}
+\item 若当前测试在剩余状态上为常值，任选一个仍自由的坐标固定。
+\item 若不是常值，一类测试必然对仍自由的坐标有所要求。二类测试也一定如此，因为剩余维数大于 $w$，而该测试的面维数最多是 $w$。选择一个这样的坐标，固定为不满足要求的数值，使这份名单的回答恒为 0。
+\end{itemize}
+
+最后某个回答序列仍然允许 $2^{m-\ell}$ 个 $x$，每个都允许两种 $a$。对应的第二轮名单必须预先区分全部这些状态。引理二给出总计至少
+
+\[
+ \ell+(m-\ell)+2^{m-\ell-w}\ge m+2^{m-j-w}
+\]
+
+次，达到公式下界。
+
+\secname{6}{与所有二元识别问题相比}
+
+任意一个总次数至多 $q\ge1$ 的两轮确定性策略，若第一轮测 $p$ 次，第二轮至多有 $2^p$ 种不同的名单表。把所有可能用到的名单全排在一张表中，一次最多需要
+
+\[
+ p+2^p(q-p)\le q-1+2^{q-1}.
+\]
+
+当 $0\le p\le q-2$ 时，左侧的相邻差为 $1+2^p(q-p-2)>0$，而 $p=q$ 时左侧仅为 $q$。所以这个上界对任何二元测试都成立。对每个 $q\ge2$，取 $m=q-1,w=0$，本文树族就能达到上界。即使把未知图限制为一棵已知形状的树，最小点覆盖数为 2，仍能出现一般问题可能有的最大差距。
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+\multicolumn{6}{l}{\textbf{表 1}\quad $m=10$，共 34 人。表内为两轮合计的最少最坏测试次数。}\\
+\midrule
+单份人数上限 & $j=0$ & $j=2$ & $j=5$ & $j=8$ & $j=10$\\
+\midrule
+22 & 1,034 & 266 & 42 & 14 & 11\\
+24 & 266 & 74 & 18 & 11 & 11\\
+27 & 42 & 18 & 11 & 11 & 11\\
+32 & 11 & 11 & 11 & 11 & 11\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\secname{7}{全部最优的固定名单如何构成}
+
+两份测试若在每个允许的图上回答都一样，就视作同一份。忽略列表顺序。取 $r=\max\{m-w,0\}$。达到最优费用的固定名单恰有以下形式。
+
+\textbf{甲类。} 每个坐标各问一次，问该位为 0 或为 1 均可。把 $m$ 维地址立方体分成 $2^r$ 个两两不交的 $m-r$ 维面。在每个面上各测一次 $a$ 是否为指定值，可对各面独立指定 0 或 1。所用各面的自由坐标不必相同。
+
+\textbf{乙类。} 只在 $r=1$ 时出现。任选一个下标 $i$，读出除 $i$ 以外的每一位。再对 $(x_i,a)$ 的四种取值任选三种逐个测试。若三次都是否定的，剩余的那一种即为答案。
+
+\textbf{证明。} 两种排法的可行性直接由引理一得到。若 $w\ge m$，最优的 $m+1$ 次测试将 $2^{m+1}$ 个状态一一对应到全部回答串。每份测试必须恰好在一半状态上肯定。敏感的只能单独读 $a$，其余只能是单坐标条件。必须覆盖所有坐标，故为甲类。
+
+设 $w<m$，在引理二中取 $n=m$，$N=m+H$，$H=2^r$，敏感测试数为 $k$。由 $2n+k\le2N$ 得 $k\le2H$。若 $k=2H$，取两个不同的 $a$ 各自都只剩 $m$ 个有效问题，必须能形成所有回答串。于是两种 $a$ 各自都有一个状态给出全零回答，矛盾。
+
+其余情形要在引理二的 $h+\delta\le h2^\delta$ 处取等，只有 $\delta=0$ 或 $\delta=h=1$。前者有 $k=H$，每份敏感测试至多碰到 $2^w$ 个地址。为覆盖所有地址，它们的面必须两两不交且都达到最大维数。在每个地址下总有一种 $a$ 使全部敏感回答为零，剩下 $m$ 份测试就必须区分全部地址。因此每份都均匀平分地址，只能是各个不同坐标的条件，得到甲类。
+
+若 $\delta=h=1$，则 $H=2,k=3$。两种 $a$ 允许肯定的敏感测试数只能是一份和两份，否则固定某个 $a$ 会剩不到 $m$ 份有效名单。先固定只有一份可用的那种 $a$。剩下 $m-1$ 份普通测试及该份敏感测试要一一编码全部地址。因此它们各测一个不同的坐标，设敏感那份读的是 $i$。固定其他坐标后，总有一种 $x_i$ 使全部敏感测试为零。故另一种 $a$ 下余下两份必须覆盖所有地址，否则发生碰撞。每份至多覆盖一半，只能是互补的两个半立方体。它们还要区分 $x_i$，所以必须分别测该位的两个相反取值。这恰好是乙类。
+
+\secname{8}{核验、已有结果与使用范围}
+\small
+
+\begin{itemize}
+\item \href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/formal/TreeTrade.lean}{两轮精确式}、\href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/formal/TreeReach.lean}{自适应精确式}、\href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/formal/TreeDecide.lean}{上限过低不可能恢复}及\href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/formal/TreeLower.lean}{固定名单下界}有 Lean 证明。形式化把一份名单分成是否选 $X,Y$、锚点子集、$Z$ 子集、成对叶子子集，按邻接表逐条检查。图形解释、最优名单全部分类和程序实现另按书面证明及有限检查复核。
+\item \href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/checks/tree\_tests.py}{独立复算}从图的边计算 $1\le m\le4$ 的全部 74,880 个拒绝集合的回答表，核查 14 组上限、54 种排程。对 $m\le3,j<m$ 的 20 个问题，另选尚未分开的两个状态，分支枚举所有能分开它们的测试，直接求最优值。该搜索只用二元信息下界剪枝。对于 $m\le2$ 枚举全部最优回答表。$m=2,w=1$ 时甲类 32 种、乙类 16 种。
+\item \href{https://www.jmlr.org/papers/volume7/angluin06a/angluin06a.pdf}{Angluin 与 Chen}研究检测给定子集是否含边。\href{https://doi.org/10.1016/j.tcs.2017.11.019}{Abasi 等}研究非自适应隐超图学习。本题只允许查询至少有 $3m+4-b$ 个点的存活集合。\href{https://doi.org/10.1142/S179383091000067X}{Damaschke 与 Sheikh Muhammad}考虑找出未知图的小点覆盖，这里始终已知一个二点覆盖。
+\item \href{https://doi.org/10.1016/j.tcs.2019.02.004}{Damaschke}研究以允许测试为超边的多轮组合搜索。此处是隐藏图本身为树，测试的回答 1 集合可以含多个候选图。\href{https://arxiv.org/abs/1210.1148}{Ambainis 与 Montanaro}研究通配符查询。这里可以对 $(x,a)$ 指定若干位，但一旦指定 $a$，就至多能让 $w$ 个地址位自由。\href{https://arxiv.org/abs/2607.22799}{Li、Fu、Shi、Yao}使用先读地址的技巧研究语义正则表达式的两轮计算。将决策树展开成固定名单以及按地址选择测试，均应视为已有方法。具体可供审阅的是树族、两个参数的精确费用和取等分类。稿件有人工智能辅助，未经独立同行评审。
+\end{itemize}
+\end{document}

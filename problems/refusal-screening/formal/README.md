@@ -73,6 +73,16 @@ The 58 declarations in `Screening.Observation` concern the decision trees and co
 
 The route reduction, blocking-count formula, greedy coverage and complete fixed-list theorem rely on the written proof. The query files work with abstract finite binary decision trees.
 
+## Labelled trees and two rounds
+
+The 74 declarations of `Screening.TreeTests` are independent of the three-layer hypotheses. The state is an address and one additional bit. The test predicate in [TreeCore](TreeCore.lean) checks the two neighbourhoods directly.
+
+* [TreeMask](TreeMask.lean), [TreePrice](TreePrice.lean), [TreeCount](TreeCount.lean) and [TreeLower](TreeLower.lean) bound the positive states of a sensitive test and prove the fixed-list lower bound even on a partially known address set. [TreeProbe](TreeProbe.lean) and [TreeUpper](TreeUpper.lean) supply explicit questions and a matching fixed list.
+* [TreeRounds](TreeRounds.lean) expands two rounds into one and proves the round bounds. [TreeDecide](TreeDecide.lean) proves impossibility below the cap and the information bound for arbitrary decision trees. [TreeReach](TreeReach.lean) constructs the decision tree. [TreeTight](TreeTight.lean) combines the exact costs at arbitrary address sizes and gives the extremal comparison.
+* [TreeCube](TreeCube.lean) and [TreeRestrict](TreeRestrict.lean) restrict one coordinate per first-round question while keeping both values of the last bit. [TreeDelay](TreeDelay.lean) applies the residual lower bound. [TreeSchedule](TreeSchedule.lean) and [TreeTrade](TreeTrade.lean) give matching lists and the theorem `batch_exact` for every first-round limit.
+
+The identification result uses the five-part representation of a deletion set. The interpretation as isomorphic bipartite trees, the classification of all optimal lists in Section 3 of [the note](../proofs/tree.pdf), and executable tests have separate written or finite checks.
+
 ## Audit
 
-The [source audit](Audit.lean) covers 548 declarations in a build of 152 files. The checker accepts Lean's explicit reports of no axioms as well as the three standard axioms above. The general upper bounds for excess at least two, the exact capped-weight inequalities, assignment realizations and the implementations of the flow algorithms have separate written arguments or checks.
+The [source audit](Audit.lean) covers 622 declarations in a build of 168 files. The checker accepts Lean's explicit reports of no axioms as well as the three standard axioms above. The general upper bounds for excess at least two, the exact capped-weight inequalities, assignment realizations and the implementations of the flow algorithms have separate written arguments or checks.

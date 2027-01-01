@@ -47,6 +47,16 @@ Each question simulates one refusal set and returns one bit indicating whether a
 
 [Proof in Chinese](proofs/layers.zh-CN.md) · [Test generator and independent checks](checks/observations.py) · [Two-colour adversary](formal/ObserveLower.lean) · [Covering lemmas](formal/ObserveCovers.lean)
 
+### A tight two-round bound on a tree
+
+The note [Learning a tree with capped vertex-cover tests](proofs/tree.pdf) isolates an exact case with vertex-cover number two. A fixed unknown labelled tree on $3m+4$ vertices is tested by deleting at most $2m+2+w$ vertices at a time and asking if any edge survives. Every test starts over. With at most $j$ tests before feedback and one final list, the optimal total on this family is
+
+$$m+2^{\max\{m-w-j,0\}}.$$
+
+For $w=0$ the cost drops from $m+2^m$ with one list to $m+1$ in two rounds. This reaches the universal bound on the one-list cost given the two-round cost. The note classifies all optimal fixed lists and records the additional equality case when $w=m-1$. These are hypothetical tests for reconstructing a labelled graph.
+
+[Chinese proof](proofs/tree.zh-CN.md) · [Chinese PDF](proofs/tree-cn.pdf) · [Source](proofs/tree.tex) · [Lean theorem for every first-batch limit](formal/TreeTrade.lean) · [Finite checks and test generator](checks/tree_tests.py)
+
 ## Extremal set theory
 
 [Exact bounds above the critical budget](proofs/above.pdf) fixes the minimum blocking size $t$ and lets $s=K-t$. For each fixed $k\ge2$, plans of size at most $k+1$, sufficiently large $t$, and **all** integers $1\le s\le t/k$, the maximum number of pivotal variables is
@@ -89,4 +99,4 @@ The [declaration list](formal/Audit.lean) describes the Lean checks. In particul
 
 The [verification guide](checks/README.md) describes the four suites and clean replay. No raw student preference data are included. The ranked witness under [examples](examples) is synthetic. The observational section of the timing manuscript concerns a counterfactual replay of [PrefLib 00038](https://preflib.org/dataset/00038), separate from the proofs. The graph files included with the TeX sources are vector figures for the proofs.
 
-For local typesetting use Tectonic in the [proofs directory](proofs), for example `tectonic hitsets.tex`. No private files are needed to build the eleven manuscripts.
+For local typesetting use Tectonic in the [proofs directory](proofs), for example `tectonic hitsets.tex`. No private files are needed to build the twelve English manuscripts and the Chinese tree note.
