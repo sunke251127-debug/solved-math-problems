@@ -13,7 +13,7 @@
 3. [怎样得到实图计数与所有整数线性组合的周期和次数](notes/108-实图计数与所有整数线性组合的精确周期.md)。[RadialSwap](formal/RadialSwap.lean) 给出完整分布歧义的充要条件。[RadialPeriod](formal/RadialPeriod.lean) 的 `all_steps` 给出精确的差分判据。
 4. [子树大小多重集的两项对数渐近式](notes/109-子树大小多重集的两项对数渐近式.md)和[完整歧义表的增长](notes/110-具有分组歧义的完整分布有多少张.md)。这两节给出数学证明与局部计算证书。对数渐近式及侧链任意长的分叉构造尚未全部形式化。
 5. [五棵树的形式化归约和首次歧义的完整分类](notes/111-五棵树的形式化归约和首次歧义的完整分类.md)。见 [GroveEnd](formal/GroveEnd.lean)、[GroveSmall](formal/GroveSmall.lean)、[GroveNine](formal/GroveNine.lean)。Lean 从真实最优系统推出五棵树的表示，证明强迫数 38 时恰有两张歧义表，并给出九射线族的上下界。
-
+6. [从三出口拼接到四个阶数的逐表分类](notes/112-从三出口拼接到四个阶数的逐表分类.md)。强迫数 46、50、54、58 时，有歧义的完整单侧格数表分别恰有 6、6、28、17 张。三出口的任意深度拼接见 [TwigGrow](formal/TwigGrow.lean)。两套 13 出口底图还给出强迫数 [62 和 66 的新下界](formal/BoughBounds.lean)。
 
 [各阶数值与显式多项式](../notes/100-全部三方端分组与差额表的最小拟周期.md)有独立的 [Python 实现](../code/triple_totals.py)。从仓库根目录执行
 
@@ -33,9 +33,14 @@ python3 -S ../radial/lean_radial.py
 python3 -S ../radial/lean_fans.py
 python3 -S ../radial/comb.py
 python3 -S ../radial/groves.py
+python3 -S ../radial/lean_twigs.py
+python3 -S ../radial/lean_yard.py
+python3 -S ../radial/lean_courts.py
+python3 -S ../radial/garden.py --full
+python3 -S ../radial/courts.py --full
 python3 -S ../radial/verify.py --plan
 bash bootstrap.sh
 python3 -S ../radial/verify.py --lean "$(lean --print-prefix)/bin/lean" --workers 2
 ~~~
 
-[lean_radial.py](lean_radial.py) 重建并逐一比较 233 个生成文件，[lean_fans.py](lean_fans.py) 另核对 24 个文件。这两个生成器默认只读。`--write` 会重写相应文件。[comb.py](comb.py) 核对局部几何、分叉和十张完整实例。[groves.py](groves.py) 不依赖 Lean 的多重集编码，独立计算森林上界。[verify.py](verify.py) 的 `--plan` 只检查清单和依赖。实际验证在空临时目录中从源码编译 354 个新模块和 1,146 个项目依赖，审计 1,018 个定理的公理依赖，用 `leanchecker --fresh` 回放。公理白名单只含 `propext`、`Classical.choice` 和 `Quot.sound`。只有完整工作流通过，才算完成远程验证。
+[lean_radial.py](lean_radial.py) 重建并逐一比较 233 个生成文件，[lean_fans.py](lean_fans.py) 另核对 24 个文件。分叉构造的三个程序另核对 95 个文件。所有生成器默认只读。`--write` 会重写相应文件。[comb.py](comb.py) 核对局部几何、分叉和十张完整实例。[groves.py](groves.py) 不依赖 Lean 的多重集编码，独立计算森林上界。[garden.py](garden.py) 和 [courts.py](courts.py) 重算 360 组坐标的强迫数和单侧格数表。[verify.py](verify.py) 的 `--plan` 只检查清单和依赖。实际验证在空临时目录中从源码编译 507 个新模块和 1,146 个项目依赖，审计 1,514 个定理的公理依赖，用 `leanchecker --fresh` 回放。公理白名单只含 `propext`、`Classical.choice` 和 `Quot.sound`。只有完整工作流通过，才算完成远程验证。
