@@ -26,7 +26,7 @@ def mark : Triple := ⟨[(-3,3),(-2,2),(-2,3),(-1,2),(0,1),(1,0)],((-3,4),4),((-
 
 theorem point0 (_u : Disjoint gableCore5x0.toFinset hub.room.toFinset)
     (_e : Apart gableCore5x0.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock gableRight27 hub gableCore5x0 := by
+    Grow.Gable.Pointing GableAtlas27.stock gableRight27 hub gableCore5x0 := by
   let base : List Pt := [(-1,0),(0,-1),(0,0),(-3,3),(-2,2),(-2,3),(-1,2),(0,1),(1,0)]
   let s : Seat := ((-3,4),4)
   let t : Seat := ((-3,2),0)
@@ -35,7 +35,7 @@ theorem point0 (_u : Disjoint gableCore5x0.toFinset hub.room.toFinset)
     accepts_of [.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 39,.block 0 41,.block 0 41,.block 0 41,.block 0 39,.block 0 39,.block 0 41,.block 0 41,.block 0 39,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 39,.block 0 39,.block 0 39,.block 0 39,.block 0 39,.block 0 38,.block 0 34,.block 0 39,.block 0 41,.block 0 38,.block 0 34,.block 0 38,.block 0 34,.block 0 41,.block 0 38,.block 0 34,.block 0 41,.block 0 41,.block 0 39,.block 0 39,.block 0 41,.block 0 41,.block 0 39,.block 0 39,.block 0 37,.block 0 41,.block 0 38,.block 0 38,.block 0 34,.block 0 41,.block 0 38,.block 0 38,.block 0 34,.block 0 41,.block 0 41,.block 0 39,.block 0 39,.block 0 37,.block 0 41,.block 0 38,.block 0 38,.block 0 34,.block 0 39,.block 0 37,.block 0 41,.block 0 38,.block 0 38,.block 0 34,.block 0 41,.block 0 39,.block 0 37,.block 0 41,.block 0 39,.block 0 41,.block 0 41,.block 0 39,.block 0 41,.block 0 38,.block 0 41,.block 0 41,.block 0 38,.block 0 38,.block 0 34,.block 0 38,.block 0 34,.block 0 38,.block 0 34,.block 0 34,.block 0 38,.block 0 34,.block 0 34,.block 0 41,.block 0 38,.block 0 38,.block 0 34,.block 0 41,.block 0 38,.block 0 38,.block 0 34,.block 0 41,.block 0 38,.block 0 38,.block 0 34,.block 0 41,.block 0 38,.block 0 38,.block 0 34,.block 0 41,.block 0 38,.block 0 38,.block 0 34,.block 0 41,.block 0 38,.block 0 38,.block 0 34,.block 0 37,.block 0 41,.block 0 37,.block 0 30,.block 0 30,.block 0 38,.block 0 34,.block 0 30,.block 0 30,.block 0 41,.block 0 38,.block 0 38,.block 0 34,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 41,.block 0 39,.block 0 41,.block 0 36,.block 0 33,.block 0 39,.block 0 37,.block 0 41,.block 0 39,.block 0 39,.block 0 39,.block 0 39,.block 0 39,.block 0 37,.block 0 37,.block 0 39,.block 0 37,.block 0 39,.block 0 37,.block 0 36,.block 0 33,.block 0 39,.block 0 39,.block 0 17,.block 0 17,.block 0 17,.block 0 17,.block 0 17,.block 0 17,.block 0 17,.block 0 17,.block 0 17,.block 0 17,.block 0 17,.block 0 17,.block 0 17,.block 0 34,.block 0 31,.block 0 17,.block 0 17,.block 0 17,.block 0 17,.block 0 17,.block 0 17,.block 0 17,.block 0 17,.block 0 17,.block 0 17,.block 0 17,.block 0 17,.block 0 17,.block 0 31,.block 0 32,.block 0 29,.block 0 29,.block 0 29,.block 0 28,.block 0 28,.block 0 30,.block 0 28,.block 0 17,.block 0 17,.block 0 17,.block 0 17,.block 0 17,.block 0 17,.block 0 17,.block 0 17,.block 0 17,.block 0 17,.block 0 17,.block 0 17,.block 0 17,.block 0 31,.block 0 32,.block 0 29,.block 0 29,.block 0 29,.block 0 28,.block 0 28,.block 0 29,.block 0 28,.block 0 30,.block 0 28,.block 0 17,.block 0 17,.block 0 17,.block 0 17,.block 0 17,.block 0 17,.block 0 17,.block 0 17,.block 0 17,.block 0 17,.block 0 17,.block 0 17,.block 0 17,.block 0 39,.block 0 37,.block 0 35,.block 0 33,.block 0 39,.block 0 35,.block 0 37,.block 0 37,.block 0 37,.block 0 35,.block 0 35,.block 0 36,.block 0 33,.block 0 19,.block 0 19,.block 0 17,.block 0 17,.block 0 17,.block 0 17,.block 0 34,.block 0 34,.block 0 31,.block 0 31,.block 0 32,.block 0 29,.block 0 32,.block 0 29,.block 0 17,.block 0 17,.block 0 17,.block 0 17,.block 0 17,.block 0 17,.block 0 17,.block 0 17,.block 0 15,.block 0 15,.block 0 15,.block 0 15,.block 0 15,.block 0 15,.block 0 15,.block 0 15,.block 0 15,.block 0 15,.block 0 15,.block 0 15,.block 0 15,.block 0 34,.block 0 31,.block 0 32,.block 0 29,.block 0 36,.block 0 34,.block 0 34,.block 0 34,.block 0 34,.block 0 31,.block 0 31,.block 0 32,.block 0 32,.block 0 32,.block 0 29,.block 0 29,.block 0 35,.block 0 32,.block 0 17,.block 0 17,.block 0 17,.block 0 17,.block 0 33,.block 0 30,.block 0 15,.block 0 15,.block 0 15,.block 0 15,.block 0 15,.block 0 15,.block 0 15,.block 0 15,.block 0 15,.block 0 15,.block 0 15,.block 0 15,.block 0 15,.block 0 36,.block 0 33,.block 0 33,.block 0 30,.block 0 36,.block 0 29,.block 0 34,.block 0 26,.block 0 36,.block 0 34,.block 0 34,.block 0 34,.block 0 31,.block 0 31,.block 0 29,.block 0 34,.block 0 31,.block 0 33,.block 0 30,.block 0 35,.block 0 32,.block 0 20,.block 0 19,.block 0 19,.block 0 19,.block 0 19,.block 0 19,.block 0 19,.block 0 17,.block 0 17,.block 0 17,.block 0 17,.block 0 17,.block 0 17,.block 0 16,.block 0 16,.block 0 30,.block 0 27,.block 0 27,.block 0 27,.block 0 26,.block 0 26,.block 0 27,.block 0 26,.block 0 20,.block 0 19,.block 0 28,.block 0 26,.block 0 15,.block 0 15,.block 0 15,.block 0 15,.block 0 15,.block 0 15,.block 0 15,.block 0 15,.block 0 15,.block 0 15,.block 0 15,.block 0 15,.block 0 15,.block 0 12,.block 0 12,.block 0 11,.block 0 11,.block 0 10,.block 0 10,.block 0 10,.block 0 10,.block 0 10,.block 0 11,.block 0 11,.block 0 10,.block 0 10,.block 0 10,.block 0 10,.block 0 10,.block 0 8,.block 0 8,.block 0 8,.block 0 8,.block 0 8,.block 0 8,.block 0 8,.block 0 8,.block 0 8,.block 0 8,.block 0 8,.block 0 8,.block 0 8,.block 0 8,.block 0 8,.block 0 8,.block 0 8,.block 0 8,.block 0 8,.block 0 8,.block 0 8,.block 0 8,.block 0 8,.block 0 8,.block 0 8,.block 0 8,.block 0 8,.block 0 8,.block 0 8,.block 0 8] (by decide +kernel)
   exact JoinsAt.vacantR take1
 
-theorem aim : Grow.Gable.Here stock gableRight27 gableCore5 mark := by
+theorem aim : Grow.Gable.Here GableAtlas27.stock gableRight27 gableCore5 mark := by
   refine ⟨hub,Saddle.identity,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,?_⟩
   intro X h
   simp only [gableCore5,List.mem_cons,List.not_mem_nil,or_false] at h
@@ -70,11 +70,11 @@ def mark : Triple := ⟨[(-2,2),(-1,2),(0,1),(1,0),(2,-2),(2,-1)],((-2,3),4),((3
 
 theorem point0 (_u : Disjoint gableCore5x0.toFinset hub.room.toFinset)
     (_e : Apart gableCore5x0.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock gableRight27 hub gableCore5x0 := by
-  refine ⟨GableBase27c0.shape,GableBase27c0.west,GableBase27c0.east,⟨(0,0),0,false⟩,?_,?_,?_,at0⟩
+    Grow.Gable.Pointing GableAtlas27.stock gableRight27 hub gableCore5x0 := by
+  refine ⟨GableBase27c0.shape,GableBase27c0.west,GableBase27c0.east,⟨(0,0),0,false⟩,?_,?_,?_,GableAtlas27.at0⟩
   all_goals decide +kernel
 
-theorem aim : Grow.Gable.Here stock gableRight27 gableCore5 mark := by
+theorem aim : Grow.Gable.Here GableAtlas27.stock gableRight27 gableCore5 mark := by
   refine ⟨hub,Saddle.identity,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,?_⟩
   intro X h
   simp only [gableCore5,List.mem_cons,List.not_mem_nil,or_false] at h
@@ -109,11 +109,11 @@ def mark : Triple := ⟨[(-2,2),(-1,2),(0,1),(1,0),(2,-2),(2,-1)],((3,-2),2),((-
 
 theorem point0 (_u : Disjoint gableCore5x0.toFinset hub.room.toFinset)
     (_e : Apart gableCore5x0.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock gableRight27 hub gableCore5x0 := by
-  refine ⟨GableBase27c0.shape,GableBase27c0.west,GableBase27c0.east,⟨(0,0),0,true⟩,?_,?_,?_,at0⟩
+    Grow.Gable.Pointing GableAtlas27.stock gableRight27 hub gableCore5x0 := by
+  refine ⟨GableBase27c0.shape,GableBase27c0.west,GableBase27c0.east,⟨(0,0),0,true⟩,?_,?_,?_,GableAtlas27.at0⟩
   all_goals decide +kernel
 
-theorem aim : Grow.Gable.Here stock gableRight27 gableCore5 mark := by
+theorem aim : Grow.Gable.Here GableAtlas27.stock gableRight27 gableCore5 mark := by
   refine ⟨hub,Saddle.identity,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,?_⟩
   intro X h
   simp only [gableCore5,List.mem_cons,List.not_mem_nil,or_false] at h

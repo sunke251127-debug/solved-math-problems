@@ -24,7 +24,7 @@ set_option maxHeartbeats 55000000
 namespace GableDoors13
 open GableAtlas13
 
-theorem turns : ∀ R ∈ tripods, Grow.Gable.There stock gableRight13 gableCore22 R := by
+theorem turns : ∀ R ∈ tripods, Grow.Gable.There GableAtlas13.stock gableRight13 gableCore22 R := by
   intro R h
   simp only [tripods,List.mem_cons,List.not_mem_nil,or_false] at h
   rcases h with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl

@@ -58,7 +58,7 @@ def proof(t,j,r):
     body='point'+str(r)
     out=[f'theorem {body} (u : Disjoint {core(M,r)}.toFinset hub.room.toFinset)',
          f'    (e : Apart {core(M,r)}.toFinset (hub.room.toFinset \\ basePair.toFinset)) :',
-         f'    Grow.Gable.Pointing stock {name(t)} hub {core(M,r)} := by']
+         f'    Grow.Gable.Pointing GableAtlas{t}.stock {name(t)} hub {core(M,r)} := by']
     if A&set(U):
         out[1]=out[1].replace('(e :','(_e :')
         return out+[f'  have v : ¬Disjoint {core(M,r)}.toFinset hub.room.toFinset := by decide +kernel',
@@ -77,7 +77,7 @@ def proof(t,j,r):
         g,swapped=next(posed(F,S,key[-1],D,K,0,t))
         B=layout(t,i)
         w,e=('east','west') if swapped else ('west','east')
-        entry=('Grow.Gable.reverse ' if swapped else '')+f'at{i}'
+        entry=('Grow.Gable.reverse ' if swapped else '')+f'GableAtlas{t}.at{i}'
         return out+[f'  refine ⟨{B}.shape,{B}.{w},{B}.{e},{pose(g)},?_,?_,?_,{entry}⟩',
                     '  all_goals decide +kernel','']
     I,L=usable(t,j,r,0,0)
@@ -113,7 +113,7 @@ def series(t,j):
         out.extend(proof(t,j,r))
     move=pose((f.p,f.i,False)) if m==22 else 'Saddle.identity'
     kind='There' if m==22 else 'Here'
-    out += [f'theorem aim : Grow.Gable.{kind} stock {name(t)} {centre(m)} mark := by',
+    out += [f'theorem aim : Grow.Gable.{kind} GableAtlas{t}.stock {name(t)} {centre(m)} mark := by',
             f'  refine ⟨hub,{move},by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,?_⟩',
             '  intro X h',f'  simp only [{centre(m)},List.mem_cons,List.not_mem_nil,or_false] at h',
             '  rcases h with '+'|'.join('rfl' for _ in core_list(m))]
@@ -127,7 +127,7 @@ def points_all(t):
     U=[names(t,j) for j in range(22)]
     nm=f'GableDoors{t}'
     out=start(*U)+[f'namespace {nm}',f'open GableAtlas{t}','',
-            f'theorem turns : ∀ R ∈ tripods, Grow.Gable.{kind} stock {name(t)} {centre(m)} R := by',
+            f'theorem turns : ∀ R ∈ tripods, Grow.Gable.{kind} GableAtlas{t}.stock {name(t)} {centre(m)} R := by',
             '  intro R h','  simp only [tripods,List.mem_cons,List.not_mem_nil,or_false] at h',
             '  rcases h with '+'|'.join('rfl' for _ in U)]
     out += [f'  · exact {b}.aim' for b in U]

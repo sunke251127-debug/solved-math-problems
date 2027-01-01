@@ -26,7 +26,7 @@ def mark : Triple := ⟨[(-2,2),(-1,2),(0,1),(1,0),(2,-2),(2,-1)],((3,-2),2),((-
 
 theorem point0 (_u : Disjoint gableCore14x0.toFinset hub.room.toFinset)
     (e : Apart gableCore14x0.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock branchW hub gableCore14x0 := by
+    Grow.Gable.Pointing GableAtlas32.stock branchW hub gableCore14x0 := by
   have v : ¬Apart gableCore14x0.toFinset (hub.room.toFinset \ basePair.toFinset) := by
     unfold Apart
     decide +kernel
@@ -34,25 +34,25 @@ theorem point0 (_u : Disjoint gableCore14x0.toFinset hub.room.toFinset)
 
 theorem point1 (u : Disjoint gableCore14x1.toFinset hub.room.toFinset)
     (_e : Apart gableCore14x1.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock branchW hub gableCore14x1 := by
+    Grow.Gable.Pointing GableAtlas32.stock branchW hub gableCore14x1 := by
   have v : ¬Disjoint gableCore14x1.toFinset hub.room.toFinset := by decide +kernel
   exact (v u).elim
 
 theorem point2 (u : Disjoint gableCore14x2.toFinset hub.room.toFinset)
     (_e : Apart gableCore14x2.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock branchW hub gableCore14x2 := by
+    Grow.Gable.Pointing GableAtlas32.stock branchW hub gableCore14x2 := by
   have v : ¬Disjoint gableCore14x2.toFinset hub.room.toFinset := by decide +kernel
   exact (v u).elim
 
 theorem point3 (u : Disjoint gableCore14x3.toFinset hub.room.toFinset)
     (_e : Apart gableCore14x3.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock branchW hub gableCore14x3 := by
+    Grow.Gable.Pointing GableAtlas32.stock branchW hub gableCore14x3 := by
   have v : ¬Disjoint gableCore14x3.toFinset hub.room.toFinset := by decide +kernel
   exact (v u).elim
 
 theorem point4 (_u : Disjoint gableCore14x4.toFinset hub.room.toFinset)
     (e : Apart gableCore14x4.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock branchW hub gableCore14x4 := by
+    Grow.Gable.Pointing GableAtlas32.stock branchW hub gableCore14x4 := by
   have v : ¬Apart gableCore14x4.toFinset (hub.room.toFinset \ basePair.toFinset) := by
     unfold Apart
     decide +kernel
@@ -60,13 +60,13 @@ theorem point4 (_u : Disjoint gableCore14x4.toFinset hub.room.toFinset)
 
 theorem point5 (u : Disjoint gableCore14x5.toFinset hub.room.toFinset)
     (_e : Apart gableCore14x5.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock branchW hub gableCore14x5 := by
+    Grow.Gable.Pointing GableAtlas32.stock branchW hub gableCore14x5 := by
   have v : ¬Disjoint gableCore14x5.toFinset hub.room.toFinset := by decide +kernel
   exact (v u).elim
 
 theorem point6 (_u : Disjoint gableCore14x6.toFinset hub.room.toFinset)
     (e : Apart gableCore14x6.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock branchW hub gableCore14x6 := by
+    Grow.Gable.Pointing GableAtlas32.stock branchW hub gableCore14x6 := by
   have v : ¬Apart gableCore14x6.toFinset (hub.room.toFinset \ basePair.toFinset) := by
     unfold Apart
     decide +kernel
@@ -74,19 +74,19 @@ theorem point6 (_u : Disjoint gableCore14x6.toFinset hub.room.toFinset)
 
 theorem point7 (u : Disjoint gableCore14x7.toFinset hub.room.toFinset)
     (_e : Apart gableCore14x7.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock branchW hub gableCore14x7 := by
+    Grow.Gable.Pointing GableAtlas32.stock branchW hub gableCore14x7 := by
   have v : ¬Disjoint gableCore14x7.toFinset hub.room.toFinset := by decide +kernel
   exact (v u).elim
 
 theorem point8 (u : Disjoint gableCore14x8.toFinset hub.room.toFinset)
     (_e : Apart gableCore14x8.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock branchW hub gableCore14x8 := by
+    Grow.Gable.Pointing GableAtlas32.stock branchW hub gableCore14x8 := by
   have v : ¬Disjoint gableCore14x8.toFinset hub.room.toFinset := by decide +kernel
   exact (v u).elim
 
 theorem point9 (_u : Disjoint gableCore14x9.toFinset hub.room.toFinset)
     (e : Apart gableCore14x9.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock branchW hub gableCore14x9 := by
+    Grow.Gable.Pointing GableAtlas32.stock branchW hub gableCore14x9 := by
   have v : ¬Apart gableCore14x9.toFinset (hub.room.toFinset \ basePair.toFinset) := by
     unfold Apart
     decide +kernel
@@ -94,17 +94,17 @@ theorem point9 (_u : Disjoint gableCore14x9.toFinset hub.room.toFinset)
 
 theorem point10 (u : Disjoint gableCore14x10.toFinset hub.room.toFinset)
     (_e : Apart gableCore14x10.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock branchW hub gableCore14x10 := by
+    Grow.Gable.Pointing GableAtlas32.stock branchW hub gableCore14x10 := by
   have v : ¬Disjoint gableCore14x10.toFinset hub.room.toFinset := by decide +kernel
   exact (v u).elim
 
 theorem point11 (u : Disjoint gableCore14x11.toFinset hub.room.toFinset)
     (_e : Apart gableCore14x11.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock branchW hub gableCore14x11 := by
+    Grow.Gable.Pointing GableAtlas32.stock branchW hub gableCore14x11 := by
   have v : ¬Disjoint gableCore14x11.toFinset hub.room.toFinset := by decide +kernel
   exact (v u).elim
 
-theorem aim : Grow.Gable.Here stock branchW gableCore14 mark := by
+theorem aim : Grow.Gable.Here GableAtlas32.stock branchW gableCore14 mark := by
   refine ⟨hub,Saddle.identity,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,?_⟩
   intro X h
   simp only [gableCore14,List.mem_cons,List.not_mem_nil,or_false] at h
@@ -150,7 +150,7 @@ def mark : Triple := ⟨[(-2,2),(-1,2),(0,1),(1,0),(2,0),(2,1)],((-2,3),4),((3,0
 
 theorem point0 (_u : Disjoint gableCore14x0.toFinset hub.room.toFinset)
     (e : Apart gableCore14x0.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock branchW hub gableCore14x0 := by
+    Grow.Gable.Pointing GableAtlas32.stock branchW hub gableCore14x0 := by
   have v : ¬Apart gableCore14x0.toFinset (hub.room.toFinset \ basePair.toFinset) := by
     unfold Apart
     decide +kernel
@@ -158,25 +158,25 @@ theorem point0 (_u : Disjoint gableCore14x0.toFinset hub.room.toFinset)
 
 theorem point1 (u : Disjoint gableCore14x1.toFinset hub.room.toFinset)
     (_e : Apart gableCore14x1.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock branchW hub gableCore14x1 := by
+    Grow.Gable.Pointing GableAtlas32.stock branchW hub gableCore14x1 := by
   have v : ¬Disjoint gableCore14x1.toFinset hub.room.toFinset := by decide +kernel
   exact (v u).elim
 
 theorem point2 (u : Disjoint gableCore14x2.toFinset hub.room.toFinset)
     (_e : Apart gableCore14x2.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock branchW hub gableCore14x2 := by
+    Grow.Gable.Pointing GableAtlas32.stock branchW hub gableCore14x2 := by
   have v : ¬Disjoint gableCore14x2.toFinset hub.room.toFinset := by decide +kernel
   exact (v u).elim
 
 theorem point3 (u : Disjoint gableCore14x3.toFinset hub.room.toFinset)
     (_e : Apart gableCore14x3.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock branchW hub gableCore14x3 := by
+    Grow.Gable.Pointing GableAtlas32.stock branchW hub gableCore14x3 := by
   have v : ¬Disjoint gableCore14x3.toFinset hub.room.toFinset := by decide +kernel
   exact (v u).elim
 
 theorem point4 (_u : Disjoint gableCore14x4.toFinset hub.room.toFinset)
     (e : Apart gableCore14x4.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock branchW hub gableCore14x4 := by
+    Grow.Gable.Pointing GableAtlas32.stock branchW hub gableCore14x4 := by
   have v : ¬Apart gableCore14x4.toFinset (hub.room.toFinset \ basePair.toFinset) := by
     unfold Apart
     decide +kernel
@@ -184,25 +184,25 @@ theorem point4 (_u : Disjoint gableCore14x4.toFinset hub.room.toFinset)
 
 theorem point5 (u : Disjoint gableCore14x5.toFinset hub.room.toFinset)
     (_e : Apart gableCore14x5.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock branchW hub gableCore14x5 := by
+    Grow.Gable.Pointing GableAtlas32.stock branchW hub gableCore14x5 := by
   have v : ¬Disjoint gableCore14x5.toFinset hub.room.toFinset := by decide +kernel
   exact (v u).elim
 
 theorem point6 (_u : Disjoint gableCore14x6.toFinset hub.room.toFinset)
     (_e : Apart gableCore14x6.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock branchW hub gableCore14x6 := by
-  refine ⟨GableBase32c0.shape,GableBase32c0.west,GableBase32c0.east,⟨(0,0),0,false⟩,?_,?_,?_,at0⟩
+    Grow.Gable.Pointing GableAtlas32.stock branchW hub gableCore14x6 := by
+  refine ⟨GableBase32c0.shape,GableBase32c0.west,GableBase32c0.east,⟨(0,0),0,false⟩,?_,?_,?_,GableAtlas32.at0⟩
   all_goals decide +kernel
 
 theorem point7 (_u : Disjoint gableCore14x7.toFinset hub.room.toFinset)
     (_e : Apart gableCore14x7.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock branchW hub gableCore14x7 := by
-  refine ⟨GableBase32c1.shape,GableBase32c1.west,GableBase32c1.east,⟨(0,0),0,false⟩,?_,?_,?_,at1⟩
+    Grow.Gable.Pointing GableAtlas32.stock branchW hub gableCore14x7 := by
+  refine ⟨GableBase32c1.shape,GableBase32c1.west,GableBase32c1.east,⟨(0,0),0,false⟩,?_,?_,?_,GableAtlas32.at1⟩
   all_goals decide +kernel
 
 theorem point8 (_u : Disjoint gableCore14x8.toFinset hub.room.toFinset)
     (e : Apart gableCore14x8.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock branchW hub gableCore14x8 := by
+    Grow.Gable.Pointing GableAtlas32.stock branchW hub gableCore14x8 := by
   have v : ¬Apart gableCore14x8.toFinset (hub.room.toFinset \ basePair.toFinset) := by
     unfold Apart
     decide +kernel
@@ -210,19 +210,19 @@ theorem point8 (_u : Disjoint gableCore14x8.toFinset hub.room.toFinset)
 
 theorem point9 (_u : Disjoint gableCore14x9.toFinset hub.room.toFinset)
     (_e : Apart gableCore14x9.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock branchW hub gableCore14x9 := by
-  refine ⟨GableBase32c2.shape,GableBase32c2.west,GableBase32c2.east,⟨(0,0),0,false⟩,?_,?_,?_,at2⟩
+    Grow.Gable.Pointing GableAtlas32.stock branchW hub gableCore14x9 := by
+  refine ⟨GableBase32c2.shape,GableBase32c2.west,GableBase32c2.east,⟨(0,0),0,false⟩,?_,?_,?_,GableAtlas32.at2⟩
   all_goals decide +kernel
 
 theorem point10 (_u : Disjoint gableCore14x10.toFinset hub.room.toFinset)
     (_e : Apart gableCore14x10.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock branchW hub gableCore14x10 := by
-  refine ⟨GableBase32c3.shape,GableBase32c3.west,GableBase32c3.east,⟨(0,0),0,false⟩,?_,?_,?_,at3⟩
+    Grow.Gable.Pointing GableAtlas32.stock branchW hub gableCore14x10 := by
+  refine ⟨GableBase32c3.shape,GableBase32c3.west,GableBase32c3.east,⟨(0,0),0,false⟩,?_,?_,?_,GableAtlas32.at3⟩
   all_goals decide +kernel
 
 theorem point11 (_u : Disjoint gableCore14x11.toFinset hub.room.toFinset)
     (_e : Apart gableCore14x11.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock branchW hub gableCore14x11 := by
+    Grow.Gable.Pointing GableAtlas32.stock branchW hub gableCore14x11 := by
   let base : List Pt := [(-2,-1),(-1,-2),(-1,-1),(0,-1),(0,0),(1,-4),(1,-3),(1,-2),(2,-4),(2,-2),(3,-3),(3,-2),(-2,2),(-1,2),(0,1),(1,0),(2,0),(2,1)]
   let s : Seat := ((-2,3),4)
   let t : Seat := ((3,0),2)
@@ -231,7 +231,7 @@ theorem point11 (_u : Disjoint gableCore14x11.toFinset hub.room.toFinset)
     accepts_of [.block 10 23,.block 10 23,.block 10 23,.block 10 23,.block 5 19,.block 10 20,.block 5 19,.block 10 20,.block 10 23,.block 10 23,.block 10 23,.block 10 22,.block 10 23,.block 10 22,.block 5 19,.block 8 16,.block 5 19,.block 5 19,.block 8 16,.block 5 19,.block 11 23,.block 10 23,.block 11 23,.block 5 17,.block 10 6,.block 10 5,.block 5 0,.block 5 0,.block 11 5,.block 11 4,.block 11 3,.block 11 3,.block 11 3,.block 11 3,.block 11 3,.block 11 4,.block 11 4,.block 11 1,.block 11 1,.block 11 1,.block 11 1,.block 11 1,.block 11 1,.block 11 1,.block 11 1,.block 11 1,.block 11 1,.block 11 1,.block 11 1,.block 11 1,.block 11 1,.block 11 1] (by decide +kernel)
   exact JoinsAt.vacantR take1
 
-theorem aim : Grow.Gable.Here stock branchW gableCore14 mark := by
+theorem aim : Grow.Gable.Here GableAtlas32.stock branchW gableCore14 mark := by
   refine ⟨hub,Saddle.identity,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,?_⟩
   intro X h
   simp only [gableCore14,List.mem_cons,List.not_mem_nil,or_false] at h
@@ -277,7 +277,7 @@ def mark : Triple := ⟨[(-2,2),(-1,2),(0,1),(1,0),(2,0),(2,1)],((3,0),2),((-2,3
 
 theorem point0 (_u : Disjoint gableCore14x0.toFinset hub.room.toFinset)
     (e : Apart gableCore14x0.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock branchW hub gableCore14x0 := by
+    Grow.Gable.Pointing GableAtlas32.stock branchW hub gableCore14x0 := by
   have v : ¬Apart gableCore14x0.toFinset (hub.room.toFinset \ basePair.toFinset) := by
     unfold Apart
     decide +kernel
@@ -285,25 +285,25 @@ theorem point0 (_u : Disjoint gableCore14x0.toFinset hub.room.toFinset)
 
 theorem point1 (u : Disjoint gableCore14x1.toFinset hub.room.toFinset)
     (_e : Apart gableCore14x1.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock branchW hub gableCore14x1 := by
+    Grow.Gable.Pointing GableAtlas32.stock branchW hub gableCore14x1 := by
   have v : ¬Disjoint gableCore14x1.toFinset hub.room.toFinset := by decide +kernel
   exact (v u).elim
 
 theorem point2 (u : Disjoint gableCore14x2.toFinset hub.room.toFinset)
     (_e : Apart gableCore14x2.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock branchW hub gableCore14x2 := by
+    Grow.Gable.Pointing GableAtlas32.stock branchW hub gableCore14x2 := by
   have v : ¬Disjoint gableCore14x2.toFinset hub.room.toFinset := by decide +kernel
   exact (v u).elim
 
 theorem point3 (u : Disjoint gableCore14x3.toFinset hub.room.toFinset)
     (_e : Apart gableCore14x3.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock branchW hub gableCore14x3 := by
+    Grow.Gable.Pointing GableAtlas32.stock branchW hub gableCore14x3 := by
   have v : ¬Disjoint gableCore14x3.toFinset hub.room.toFinset := by decide +kernel
   exact (v u).elim
 
 theorem point4 (_u : Disjoint gableCore14x4.toFinset hub.room.toFinset)
     (e : Apart gableCore14x4.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock branchW hub gableCore14x4 := by
+    Grow.Gable.Pointing GableAtlas32.stock branchW hub gableCore14x4 := by
   have v : ¬Apart gableCore14x4.toFinset (hub.room.toFinset \ basePair.toFinset) := by
     unfold Apart
     decide +kernel
@@ -311,25 +311,25 @@ theorem point4 (_u : Disjoint gableCore14x4.toFinset hub.room.toFinset)
 
 theorem point5 (u : Disjoint gableCore14x5.toFinset hub.room.toFinset)
     (_e : Apart gableCore14x5.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock branchW hub gableCore14x5 := by
+    Grow.Gable.Pointing GableAtlas32.stock branchW hub gableCore14x5 := by
   have v : ¬Disjoint gableCore14x5.toFinset hub.room.toFinset := by decide +kernel
   exact (v u).elim
 
 theorem point6 (_u : Disjoint gableCore14x6.toFinset hub.room.toFinset)
     (_e : Apart gableCore14x6.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock branchW hub gableCore14x6 := by
-  refine ⟨GableBase32c0.shape,GableBase32c0.east,GableBase32c0.west,⟨(0,0),0,false⟩,?_,?_,?_,Grow.Gable.reverse at0⟩
+    Grow.Gable.Pointing GableAtlas32.stock branchW hub gableCore14x6 := by
+  refine ⟨GableBase32c0.shape,GableBase32c0.east,GableBase32c0.west,⟨(0,0),0,false⟩,?_,?_,?_,Grow.Gable.reverse GableAtlas32.at0⟩
   all_goals decide +kernel
 
 theorem point7 (_u : Disjoint gableCore14x7.toFinset hub.room.toFinset)
     (_e : Apart gableCore14x7.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock branchW hub gableCore14x7 := by
-  refine ⟨GableBase32c1.shape,GableBase32c1.east,GableBase32c1.west,⟨(0,0),0,false⟩,?_,?_,?_,Grow.Gable.reverse at1⟩
+    Grow.Gable.Pointing GableAtlas32.stock branchW hub gableCore14x7 := by
+  refine ⟨GableBase32c1.shape,GableBase32c1.east,GableBase32c1.west,⟨(0,0),0,false⟩,?_,?_,?_,Grow.Gable.reverse GableAtlas32.at1⟩
   all_goals decide +kernel
 
 theorem point8 (_u : Disjoint gableCore14x8.toFinset hub.room.toFinset)
     (e : Apart gableCore14x8.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock branchW hub gableCore14x8 := by
+    Grow.Gable.Pointing GableAtlas32.stock branchW hub gableCore14x8 := by
   have v : ¬Apart gableCore14x8.toFinset (hub.room.toFinset \ basePair.toFinset) := by
     unfold Apart
     decide +kernel
@@ -337,19 +337,19 @@ theorem point8 (_u : Disjoint gableCore14x8.toFinset hub.room.toFinset)
 
 theorem point9 (_u : Disjoint gableCore14x9.toFinset hub.room.toFinset)
     (_e : Apart gableCore14x9.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock branchW hub gableCore14x9 := by
-  refine ⟨GableBase32c2.shape,GableBase32c2.east,GableBase32c2.west,⟨(0,0),0,false⟩,?_,?_,?_,Grow.Gable.reverse at2⟩
+    Grow.Gable.Pointing GableAtlas32.stock branchW hub gableCore14x9 := by
+  refine ⟨GableBase32c2.shape,GableBase32c2.east,GableBase32c2.west,⟨(0,0),0,false⟩,?_,?_,?_,Grow.Gable.reverse GableAtlas32.at2⟩
   all_goals decide +kernel
 
 theorem point10 (_u : Disjoint gableCore14x10.toFinset hub.room.toFinset)
     (_e : Apart gableCore14x10.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock branchW hub gableCore14x10 := by
-  refine ⟨GableBase32c3.shape,GableBase32c3.east,GableBase32c3.west,⟨(0,0),0,false⟩,?_,?_,?_,Grow.Gable.reverse at3⟩
+    Grow.Gable.Pointing GableAtlas32.stock branchW hub gableCore14x10 := by
+  refine ⟨GableBase32c3.shape,GableBase32c3.east,GableBase32c3.west,⟨(0,0),0,false⟩,?_,?_,?_,Grow.Gable.reverse GableAtlas32.at3⟩
   all_goals decide +kernel
 
 theorem point11 (_u : Disjoint gableCore14x11.toFinset hub.room.toFinset)
     (_e : Apart gableCore14x11.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock branchW hub gableCore14x11 := by
+    Grow.Gable.Pointing GableAtlas32.stock branchW hub gableCore14x11 := by
   let base : List Pt := [(-2,-1),(-1,-2),(-1,-1),(0,-1),(0,0),(1,-4),(1,-3),(1,-2),(2,-4),(2,-2),(3,-3),(3,-2),(-2,2),(-1,2),(0,1),(1,0),(2,0),(2,1)]
   let s : Seat := ((3,0),2)
   let t : Seat := ((-2,3),4)
@@ -358,7 +358,7 @@ theorem point11 (_u : Disjoint gableCore14x11.toFinset hub.room.toFinset)
     accepts_of [.block 10 23,.block 10 23,.block 10 23,.block 10 23,.block 5 19,.block 10 20,.block 5 19,.block 10 20,.block 10 23,.block 10 23,.block 10 23,.block 10 22,.block 10 23,.block 10 22,.block 5 19,.block 8 16,.block 5 19,.block 5 19,.block 8 16,.block 5 19,.block 11 23,.block 10 23,.block 11 23,.block 5 17,.block 10 6,.block 10 5,.block 5 0,.block 5 0,.block 11 5,.block 11 4,.block 11 3,.block 11 3,.block 11 3,.block 11 3,.block 11 3,.block 11 4,.block 11 4,.block 11 1,.block 11 1,.block 11 1,.block 11 1,.block 11 1,.block 11 1,.block 11 1,.block 11 1,.block 11 1,.block 11 1,.block 11 1,.block 11 1,.block 11 1,.block 11 1,.block 11 1] (by decide +kernel)
   exact JoinsAt.vacantL take0
 
-theorem aim : Grow.Gable.Here stock branchW gableCore14 mark := by
+theorem aim : Grow.Gable.Here GableAtlas32.stock branchW gableCore14 mark := by
   refine ⟨hub,Saddle.identity,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,?_⟩
   intro X h
   simp only [gableCore14,List.mem_cons,List.not_mem_nil,or_false] at h

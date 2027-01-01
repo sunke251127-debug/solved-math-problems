@@ -26,11 +26,11 @@ def mark : Triple := ⟨[(0,1),(0,2),(0,3),(1,0),(1,1),(1,3)],((0,4),4),((2,0),2
 
 theorem point0 (_u : Disjoint gableCore5x0.toFinset hub.room.toFinset)
     (_e : Apart gableCore5x0.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock gableRight20 hub gableCore5x0 := by
-  refine ⟨GableBase20c5.shape,GableBase20c5.west,GableBase20c5.east,⟨(0,0),0,false⟩,?_,?_,?_,at5⟩
+    Grow.Gable.Pointing GableAtlas20.stock gableRight20 hub gableCore5x0 := by
+  refine ⟨GableBase20c5.shape,GableBase20c5.west,GableBase20c5.east,⟨(0,0),0,false⟩,?_,?_,?_,GableAtlas20.at5⟩
   all_goals decide +kernel
 
-theorem aim : Grow.Gable.Here stock gableRight20 gableCore5 mark := by
+theorem aim : Grow.Gable.Here GableAtlas20.stock gableRight20 gableCore5 mark := by
   refine ⟨hub,Saddle.identity,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,?_⟩
   intro X h
   simp only [gableCore5,List.mem_cons,List.not_mem_nil,or_false] at h
@@ -65,11 +65,11 @@ def mark : Triple := ⟨[(0,1),(0,2),(0,3),(1,0),(1,1),(1,3)],((2,0),2),((0,4),4
 
 theorem point0 (_u : Disjoint gableCore5x0.toFinset hub.room.toFinset)
     (_e : Apart gableCore5x0.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock gableRight20 hub gableCore5x0 := by
-  refine ⟨GableBase20c6.shape,GableBase20c6.west,GableBase20c6.east,⟨(0,0),0,false⟩,?_,?_,?_,at6⟩
+    Grow.Gable.Pointing GableAtlas20.stock gableRight20 hub gableCore5x0 := by
+  refine ⟨GableBase20c6.shape,GableBase20c6.west,GableBase20c6.east,⟨(0,0),0,false⟩,?_,?_,?_,GableAtlas20.at6⟩
   all_goals decide +kernel
 
-theorem aim : Grow.Gable.Here stock gableRight20 gableCore5 mark := by
+theorem aim : Grow.Gable.Here GableAtlas20.stock gableRight20 gableCore5 mark := by
   refine ⟨hub,Saddle.identity,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,?_⟩
   intro X h
   simp only [gableCore5,List.mem_cons,List.not_mem_nil,or_false] at h
@@ -104,7 +104,7 @@ def mark : Triple := ⟨[(0,1),(0,2),(0,3),(1,0),(1,2),(1,3)],((0,4),4),((2,2),2
 
 theorem point0 (_u : Disjoint gableCore5x0.toFinset hub.room.toFinset)
     (_e : Apart gableCore5x0.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock gableRight20 hub gableCore5x0 := by
+    Grow.Gable.Pointing GableAtlas20.stock gableRight20 hub gableCore5x0 := by
   let base : List Pt := [(-1,0),(0,-1),(0,0),(0,1),(0,2),(0,3),(1,0),(1,2),(1,3)]
   let s : Seat := ((0,4),4)
   let t : Seat := ((2,2),2)
@@ -117,7 +117,7 @@ theorem point0 (_u : Disjoint gableCore5x0.toFinset hub.room.toFinset)
   unfold Apart
   decide +kernel
 
-theorem aim : Grow.Gable.Here stock gableRight20 gableCore5 mark := by
+theorem aim : Grow.Gable.Here GableAtlas20.stock gableRight20 gableCore5 mark := by
   refine ⟨hub,Saddle.identity,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,?_⟩
   intro X h
   simp only [gableCore5,List.mem_cons,List.not_mem_nil,or_false] at h

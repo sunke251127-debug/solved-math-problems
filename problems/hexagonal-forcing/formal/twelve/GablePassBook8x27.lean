@@ -26,65 +26,65 @@ def mark : Triple := ⟨[(0,1),(1,0),(1,1),(2,0),(3,-2),(3,-1)],((0,2),4),((4,-2
 
 theorem point0 (_u : Disjoint gableCore22x0.toFinset hub.room.toFinset)
     (_e : Apart gableCore22x0.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock gableRight29 hub gableCore22x0 := by
-  refine ⟨GableBase29c46.shape,GableBase29c46.west,GableBase29c46.east,⟨(0,0),0,true⟩,?_,?_,?_,at46⟩
+    Grow.Gable.Pointing GableAtlas29.stock gableRight29 hub gableCore22x0 := by
+  refine ⟨GableBase29c46.shape,GableBase29c46.west,GableBase29c46.east,⟨(0,0),0,true⟩,?_,?_,?_,GableAtlas29.at46⟩
   all_goals decide +kernel
 
 theorem point1 (_u : Disjoint gableCore22x1.toFinset hub.room.toFinset)
     (_e : Apart gableCore22x1.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock gableRight29 hub gableCore22x1 := by
-  refine ⟨GableBase29c47.shape,GableBase29c47.west,GableBase29c47.east,⟨(0,0),0,true⟩,?_,?_,?_,at47⟩
+    Grow.Gable.Pointing GableAtlas29.stock gableRight29 hub gableCore22x1 := by
+  refine ⟨GableBase29c47.shape,GableBase29c47.west,GableBase29c47.east,⟨(0,0),0,true⟩,?_,?_,?_,GableAtlas29.at47⟩
   all_goals decide +kernel
 
 theorem point2 (_u : Disjoint gableCore22x2.toFinset hub.room.toFinset)
     (_e : Apart gableCore22x2.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock gableRight29 hub gableCore22x2 := by
-  refine ⟨GableBase29c41.shape,GableBase29c41.west,GableBase29c41.east,⟨(0,0),0,true⟩,?_,?_,?_,at41⟩
+    Grow.Gable.Pointing GableAtlas29.stock gableRight29 hub gableCore22x2 := by
+  refine ⟨GableBase29c41.shape,GableBase29c41.west,GableBase29c41.east,⟨(0,0),0,true⟩,?_,?_,?_,GableAtlas29.at41⟩
   all_goals decide +kernel
 
 theorem point3 (_u : Disjoint gableCore22x3.toFinset hub.room.toFinset)
     (_e : Apart gableCore22x3.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock gableRight29 hub gableCore22x3 := by
-  refine ⟨GableBase29c40.shape,GableBase29c40.west,GableBase29c40.east,⟨(0,0),0,true⟩,?_,?_,?_,at40⟩
+    Grow.Gable.Pointing GableAtlas29.stock gableRight29 hub gableCore22x3 := by
+  refine ⟨GableBase29c40.shape,GableBase29c40.west,GableBase29c40.east,⟨(0,0),0,true⟩,?_,?_,?_,GableAtlas29.at40⟩
   all_goals decide +kernel
 
 theorem point4 (_u : Disjoint gableCore22x4.toFinset hub.room.toFinset)
     (_e : Apart gableCore22x4.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock gableRight29 hub gableCore22x4 := by
-  refine ⟨GableBase29c43.shape,GableBase29c43.west,GableBase29c43.east,⟨(0,0),0,true⟩,?_,?_,?_,at43⟩
+    Grow.Gable.Pointing GableAtlas29.stock gableRight29 hub gableCore22x4 := by
+  refine ⟨GableBase29c43.shape,GableBase29c43.west,GableBase29c43.east,⟨(0,0),0,true⟩,?_,?_,?_,GableAtlas29.at43⟩
   all_goals decide +kernel
 
 theorem point5 (_u : Disjoint gableCore22x5.toFinset hub.room.toFinset)
     (_e : Apart gableCore22x5.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock gableRight29 hub gableCore22x5 := by
-  refine ⟨GableBase29c42.shape,GableBase29c42.west,GableBase29c42.east,⟨(0,0),0,true⟩,?_,?_,?_,at42⟩
+    Grow.Gable.Pointing GableAtlas29.stock gableRight29 hub gableCore22x5 := by
+  refine ⟨GableBase29c42.shape,GableBase29c42.west,GableBase29c42.east,⟨(0,0),0,true⟩,?_,?_,?_,GableAtlas29.at42⟩
   all_goals decide +kernel
 
 theorem point6 (_u : Disjoint gableCore22x6.toFinset hub.room.toFinset)
     (_e : Apart gableCore22x6.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock gableRight29 hub gableCore22x6 := by
-  refine ⟨GableBase29c45.shape,GableBase29c45.west,GableBase29c45.east,⟨(0,0),0,true⟩,?_,?_,?_,at45⟩
+    Grow.Gable.Pointing GableAtlas29.stock gableRight29 hub gableCore22x6 := by
+  refine ⟨GableBase29c45.shape,GableBase29c45.west,GableBase29c45.east,⟨(0,0),0,true⟩,?_,?_,?_,GableAtlas29.at45⟩
   all_goals decide +kernel
 
 theorem point7 (_u : Disjoint gableCore22x7.toFinset hub.room.toFinset)
     (_e : Apart gableCore22x7.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock gableRight29 hub gableCore22x7 := by
-  refine ⟨GableBase29c44.shape,GableBase29c44.west,GableBase29c44.east,⟨(0,0),0,true⟩,?_,?_,?_,at44⟩
+    Grow.Gable.Pointing GableAtlas29.stock gableRight29 hub gableCore22x7 := by
+  refine ⟨GableBase29c44.shape,GableBase29c44.west,GableBase29c44.east,⟨(0,0),0,true⟩,?_,?_,?_,GableAtlas29.at44⟩
   all_goals decide +kernel
 
 theorem point8 (_u : Disjoint gableCore22x8.toFinset hub.room.toFinset)
     (_e : Apart gableCore22x8.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock gableRight29 hub gableCore22x8 := by
-  refine ⟨GableBase29c38.shape,GableBase29c38.west,GableBase29c38.east,⟨(0,0),0,true⟩,?_,?_,?_,at38⟩
+    Grow.Gable.Pointing GableAtlas29.stock gableRight29 hub gableCore22x8 := by
+  refine ⟨GableBase29c38.shape,GableBase29c38.west,GableBase29c38.east,⟨(0,0),0,true⟩,?_,?_,?_,GableAtlas29.at38⟩
   all_goals decide +kernel
 
 theorem point9 (_u : Disjoint gableCore22x9.toFinset hub.room.toFinset)
     (_e : Apart gableCore22x9.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock gableRight29 hub gableCore22x9 := by
-  refine ⟨GableBase29c39.shape,GableBase29c39.west,GableBase29c39.east,⟨(0,0),0,true⟩,?_,?_,?_,at39⟩
+    Grow.Gable.Pointing GableAtlas29.stock gableRight29 hub gableCore22x9 := by
+  refine ⟨GableBase29c39.shape,GableBase29c39.west,GableBase29c39.east,⟨(0,0),0,true⟩,?_,?_,?_,GableAtlas29.at39⟩
   all_goals decide +kernel
 
-theorem aim : Grow.Gable.There stock gableRight29 gableCore22 mark := by
+theorem aim : Grow.Gable.There GableAtlas29.stock gableRight29 gableCore22 mark := by
   refine ⟨hub,⟨(4,-2),2,false⟩,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,?_⟩
   intro X h
   simp only [gableCore22,List.mem_cons,List.not_mem_nil,or_false] at h
@@ -128,43 +128,43 @@ def mark : Triple := ⟨[(0,1),(1,0),(1,1),(2,0),(3,-2),(3,-1)],((4,-2),2),((0,2
 
 theorem point0 (_u : Disjoint gableCore22x0.toFinset hub.room.toFinset)
     (_e : Apart gableCore22x0.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock gableRight29 hub gableCore22x0 := by
-  refine ⟨GableBase29c36.shape,GableBase29c36.west,GableBase29c36.east,⟨(0,0),0,true⟩,?_,?_,?_,at36⟩
+    Grow.Gable.Pointing GableAtlas29.stock gableRight29 hub gableCore22x0 := by
+  refine ⟨GableBase29c36.shape,GableBase29c36.west,GableBase29c36.east,⟨(0,0),0,true⟩,?_,?_,?_,GableAtlas29.at36⟩
   all_goals decide +kernel
 
 theorem point1 (_u : Disjoint gableCore22x1.toFinset hub.room.toFinset)
     (_e : Apart gableCore22x1.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock gableRight29 hub gableCore22x1 := by
-  refine ⟨GableBase29c37.shape,GableBase29c37.west,GableBase29c37.east,⟨(0,0),0,true⟩,?_,?_,?_,at37⟩
+    Grow.Gable.Pointing GableAtlas29.stock gableRight29 hub gableCore22x1 := by
+  refine ⟨GableBase29c37.shape,GableBase29c37.west,GableBase29c37.east,⟨(0,0),0,true⟩,?_,?_,?_,GableAtlas29.at37⟩
   all_goals decide +kernel
 
 theorem point2 (_u : Disjoint gableCore22x2.toFinset hub.room.toFinset)
     (_e : Apart gableCore22x2.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock gableRight29 hub gableCore22x2 := by
-  refine ⟨GableBase29c32.shape,GableBase29c32.west,GableBase29c32.east,⟨(0,0),0,true⟩,?_,?_,?_,at32⟩
+    Grow.Gable.Pointing GableAtlas29.stock gableRight29 hub gableCore22x2 := by
+  refine ⟨GableBase29c32.shape,GableBase29c32.west,GableBase29c32.east,⟨(0,0),0,true⟩,?_,?_,?_,GableAtlas29.at32⟩
   all_goals decide +kernel
 
 theorem point3 (_u : Disjoint gableCore22x3.toFinset hub.room.toFinset)
     (_e : Apart gableCore22x3.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock gableRight29 hub gableCore22x3 := by
-  refine ⟨GableBase29c31.shape,GableBase29c31.west,GableBase29c31.east,⟨(0,0),0,true⟩,?_,?_,?_,at31⟩
+    Grow.Gable.Pointing GableAtlas29.stock gableRight29 hub gableCore22x3 := by
+  refine ⟨GableBase29c31.shape,GableBase29c31.west,GableBase29c31.east,⟨(0,0),0,true⟩,?_,?_,?_,GableAtlas29.at31⟩
   all_goals decide +kernel
 
 theorem point4 (_u : Disjoint gableCore22x4.toFinset hub.room.toFinset)
     (_e : Apart gableCore22x4.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock gableRight29 hub gableCore22x4 := by
-  refine ⟨GableBase29c34.shape,GableBase29c34.west,GableBase29c34.east,⟨(0,0),0,true⟩,?_,?_,?_,at34⟩
+    Grow.Gable.Pointing GableAtlas29.stock gableRight29 hub gableCore22x4 := by
+  refine ⟨GableBase29c34.shape,GableBase29c34.west,GableBase29c34.east,⟨(0,0),0,true⟩,?_,?_,?_,GableAtlas29.at34⟩
   all_goals decide +kernel
 
 theorem point5 (_u : Disjoint gableCore22x5.toFinset hub.room.toFinset)
     (_e : Apart gableCore22x5.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock gableRight29 hub gableCore22x5 := by
-  refine ⟨GableBase29c33.shape,GableBase29c33.west,GableBase29c33.east,⟨(0,0),0,true⟩,?_,?_,?_,at33⟩
+    Grow.Gable.Pointing GableAtlas29.stock gableRight29 hub gableCore22x5 := by
+  refine ⟨GableBase29c33.shape,GableBase29c33.west,GableBase29c33.east,⟨(0,0),0,true⟩,?_,?_,?_,GableAtlas29.at33⟩
   all_goals decide +kernel
 
 theorem point6 (_u : Disjoint gableCore22x6.toFinset hub.room.toFinset)
     (_e : Apart gableCore22x6.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock gableRight29 hub gableCore22x6 := by
+    Grow.Gable.Pointing GableAtlas29.stock gableRight29 hub gableCore22x6 := by
   let base : List Pt := [(-4,0),(-4,1),(-3,0),(-3,2),(-2,-2),(-2,0),(-2,1),(-2,2),(-1,-3),(-1,-2),(-1,-1),(0,-1),(0,0),(1,-4),(1,-3),(1,-2),(2,-4),(2,-2),(3,-3),(3,-2),(0,1),(0,2),(0,3),(1,0),(1,1),(1,3)]
   let s : Seat := ((0,4),4)
   let t : Seat := ((2,0),2)
@@ -175,23 +175,23 @@ theorem point6 (_u : Disjoint gableCore22x6.toFinset hub.room.toFinset)
 
 theorem point7 (_u : Disjoint gableCore22x7.toFinset hub.room.toFinset)
     (_e : Apart gableCore22x7.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock gableRight29 hub gableCore22x7 := by
-  refine ⟨GableBase29c35.shape,GableBase29c35.west,GableBase29c35.east,⟨(0,0),0,true⟩,?_,?_,?_,at35⟩
+    Grow.Gable.Pointing GableAtlas29.stock gableRight29 hub gableCore22x7 := by
+  refine ⟨GableBase29c35.shape,GableBase29c35.west,GableBase29c35.east,⟨(0,0),0,true⟩,?_,?_,?_,GableAtlas29.at35⟩
   all_goals decide +kernel
 
 theorem point8 (_u : Disjoint gableCore22x8.toFinset hub.room.toFinset)
     (_e : Apart gableCore22x8.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock gableRight29 hub gableCore22x8 := by
-  refine ⟨GableBase29c29.shape,GableBase29c29.west,GableBase29c29.east,⟨(0,0),0,true⟩,?_,?_,?_,at29⟩
+    Grow.Gable.Pointing GableAtlas29.stock gableRight29 hub gableCore22x8 := by
+  refine ⟨GableBase29c29.shape,GableBase29c29.west,GableBase29c29.east,⟨(0,0),0,true⟩,?_,?_,?_,GableAtlas29.at29⟩
   all_goals decide +kernel
 
 theorem point9 (_u : Disjoint gableCore22x9.toFinset hub.room.toFinset)
     (_e : Apart gableCore22x9.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock gableRight29 hub gableCore22x9 := by
-  refine ⟨GableBase29c30.shape,GableBase29c30.west,GableBase29c30.east,⟨(0,0),0,true⟩,?_,?_,?_,at30⟩
+    Grow.Gable.Pointing GableAtlas29.stock gableRight29 hub gableCore22x9 := by
+  refine ⟨GableBase29c30.shape,GableBase29c30.west,GableBase29c30.east,⟨(0,0),0,true⟩,?_,?_,?_,GableAtlas29.at30⟩
   all_goals decide +kernel
 
-theorem aim : Grow.Gable.There stock gableRight29 gableCore22 mark := by
+theorem aim : Grow.Gable.There GableAtlas29.stock gableRight29 gableCore22 mark := by
   refine ⟨hub,⟨(0,2),4,false⟩,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,?_⟩
   intro X h
   simp only [gableCore22,List.mem_cons,List.not_mem_nil,or_false] at h
@@ -235,65 +235,65 @@ def mark : Triple := ⟨[(0,1),(1,0),(1,1),(2,0),(3,0),(3,1)],((0,2),4),((4,0),2
 
 theorem point0 (_u : Disjoint gableCore22x0.toFinset hub.room.toFinset)
     (_e : Apart gableCore22x0.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock gableRight29 hub gableCore22x0 := by
-  refine ⟨GableBase29c58.shape,GableBase29c58.west,GableBase29c58.east,⟨(0,0),0,true⟩,?_,?_,?_,at58⟩
+    Grow.Gable.Pointing GableAtlas29.stock gableRight29 hub gableCore22x0 := by
+  refine ⟨GableBase29c58.shape,GableBase29c58.west,GableBase29c58.east,⟨(0,0),0,true⟩,?_,?_,?_,GableAtlas29.at58⟩
   all_goals decide +kernel
 
 theorem point1 (_u : Disjoint gableCore22x1.toFinset hub.room.toFinset)
     (_e : Apart gableCore22x1.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock gableRight29 hub gableCore22x1 := by
-  refine ⟨GableBase29c59.shape,GableBase29c59.west,GableBase29c59.east,⟨(0,0),0,true⟩,?_,?_,?_,at59⟩
+    Grow.Gable.Pointing GableAtlas29.stock gableRight29 hub gableCore22x1 := by
+  refine ⟨GableBase29c59.shape,GableBase29c59.west,GableBase29c59.east,⟨(0,0),0,true⟩,?_,?_,?_,GableAtlas29.at59⟩
   all_goals decide +kernel
 
 theorem point2 (_u : Disjoint gableCore22x2.toFinset hub.room.toFinset)
     (_e : Apart gableCore22x2.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock gableRight29 hub gableCore22x2 := by
-  refine ⟨GableBase29c53.shape,GableBase29c53.west,GableBase29c53.east,⟨(0,0),0,true⟩,?_,?_,?_,at53⟩
+    Grow.Gable.Pointing GableAtlas29.stock gableRight29 hub gableCore22x2 := by
+  refine ⟨GableBase29c53.shape,GableBase29c53.west,GableBase29c53.east,⟨(0,0),0,true⟩,?_,?_,?_,GableAtlas29.at53⟩
   all_goals decide +kernel
 
 theorem point3 (_u : Disjoint gableCore22x3.toFinset hub.room.toFinset)
     (_e : Apart gableCore22x3.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock gableRight29 hub gableCore22x3 := by
-  refine ⟨GableBase29c52.shape,GableBase29c52.west,GableBase29c52.east,⟨(0,0),0,true⟩,?_,?_,?_,at52⟩
+    Grow.Gable.Pointing GableAtlas29.stock gableRight29 hub gableCore22x3 := by
+  refine ⟨GableBase29c52.shape,GableBase29c52.west,GableBase29c52.east,⟨(0,0),0,true⟩,?_,?_,?_,GableAtlas29.at52⟩
   all_goals decide +kernel
 
 theorem point4 (_u : Disjoint gableCore22x4.toFinset hub.room.toFinset)
     (_e : Apart gableCore22x4.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock gableRight29 hub gableCore22x4 := by
-  refine ⟨GableBase29c55.shape,GableBase29c55.west,GableBase29c55.east,⟨(0,0),0,true⟩,?_,?_,?_,at55⟩
+    Grow.Gable.Pointing GableAtlas29.stock gableRight29 hub gableCore22x4 := by
+  refine ⟨GableBase29c55.shape,GableBase29c55.west,GableBase29c55.east,⟨(0,0),0,true⟩,?_,?_,?_,GableAtlas29.at55⟩
   all_goals decide +kernel
 
 theorem point5 (_u : Disjoint gableCore22x5.toFinset hub.room.toFinset)
     (_e : Apart gableCore22x5.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock gableRight29 hub gableCore22x5 := by
-  refine ⟨GableBase29c54.shape,GableBase29c54.west,GableBase29c54.east,⟨(0,0),0,true⟩,?_,?_,?_,at54⟩
+    Grow.Gable.Pointing GableAtlas29.stock gableRight29 hub gableCore22x5 := by
+  refine ⟨GableBase29c54.shape,GableBase29c54.west,GableBase29c54.east,⟨(0,0),0,true⟩,?_,?_,?_,GableAtlas29.at54⟩
   all_goals decide +kernel
 
 theorem point6 (_u : Disjoint gableCore22x6.toFinset hub.room.toFinset)
     (_e : Apart gableCore22x6.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock gableRight29 hub gableCore22x6 := by
-  refine ⟨GableBase29c57.shape,GableBase29c57.west,GableBase29c57.east,⟨(0,0),0,true⟩,?_,?_,?_,at57⟩
+    Grow.Gable.Pointing GableAtlas29.stock gableRight29 hub gableCore22x6 := by
+  refine ⟨GableBase29c57.shape,GableBase29c57.west,GableBase29c57.east,⟨(0,0),0,true⟩,?_,?_,?_,GableAtlas29.at57⟩
   all_goals decide +kernel
 
 theorem point7 (_u : Disjoint gableCore22x7.toFinset hub.room.toFinset)
     (_e : Apart gableCore22x7.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock gableRight29 hub gableCore22x7 := by
-  refine ⟨GableBase29c56.shape,GableBase29c56.west,GableBase29c56.east,⟨(0,0),0,true⟩,?_,?_,?_,at56⟩
+    Grow.Gable.Pointing GableAtlas29.stock gableRight29 hub gableCore22x7 := by
+  refine ⟨GableBase29c56.shape,GableBase29c56.west,GableBase29c56.east,⟨(0,0),0,true⟩,?_,?_,?_,GableAtlas29.at56⟩
   all_goals decide +kernel
 
 theorem point8 (_u : Disjoint gableCore22x8.toFinset hub.room.toFinset)
     (_e : Apart gableCore22x8.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock gableRight29 hub gableCore22x8 := by
-  refine ⟨GableBase29c50.shape,GableBase29c50.west,GableBase29c50.east,⟨(0,0),0,true⟩,?_,?_,?_,at50⟩
+    Grow.Gable.Pointing GableAtlas29.stock gableRight29 hub gableCore22x8 := by
+  refine ⟨GableBase29c50.shape,GableBase29c50.west,GableBase29c50.east,⟨(0,0),0,true⟩,?_,?_,?_,GableAtlas29.at50⟩
   all_goals decide +kernel
 
 theorem point9 (_u : Disjoint gableCore22x9.toFinset hub.room.toFinset)
     (_e : Apart gableCore22x9.toFinset (hub.room.toFinset \ basePair.toFinset)) :
-    Grow.Gable.Pointing stock gableRight29 hub gableCore22x9 := by
-  refine ⟨GableBase29c51.shape,GableBase29c51.west,GableBase29c51.east,⟨(0,0),0,true⟩,?_,?_,?_,at51⟩
+    Grow.Gable.Pointing GableAtlas29.stock gableRight29 hub gableCore22x9 := by
+  refine ⟨GableBase29c51.shape,GableBase29c51.west,GableBase29c51.east,⟨(0,0),0,true⟩,?_,?_,?_,GableAtlas29.at51⟩
   all_goals decide +kernel
 
-theorem aim : Grow.Gable.There stock gableRight29 gableCore22 mark := by
+theorem aim : Grow.Gable.There GableAtlas29.stock gableRight29 gableCore22 mark := by
   refine ⟨hub,⟨(4,0),2,false⟩,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,?_⟩
   intro X h
   simp only [gableCore22,List.mem_cons,List.not_mem_nil,or_false] at h
