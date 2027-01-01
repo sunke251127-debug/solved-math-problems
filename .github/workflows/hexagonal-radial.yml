@@ -34,6 +34,9 @@ jobs:
       - name: Recompute cells, finite quotients, traces and marked cuts
         run: |
           python3 -S ../radial/lean_radial.py
+          python3 -S ../radial/lean_fans.py
+          python3 -S ../radial/comb.py
+          python3 -S ../radial/groves.py
           python3 -S ../radial/verify.py --plan
       - name: Install Lean and mathlib
         run: bash bootstrap.sh

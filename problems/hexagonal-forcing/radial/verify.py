@@ -140,12 +140,16 @@ def build(args):
             print(n, 'PASS', flush=True)
 
         active, done = {}, set()
+        bulky = {'GroveSum17', 'GroveSum18'}
         todo = sorted(files)
         with ThreadPoolExecutor(max_workers=args.workers) as pool:
             while todo or active:
                 for n in todo.copy():
                     if len(active) >= args.workers:
                         break
+                    # The two largest enumerations are separate kernel computations.
+                    if active and (n in bulky or bulky.intersection(active.values())):
+                        continue
                     if edges[n] <= done:
                         active[pool.submit(check, n)] = n
                         todo.remove(n)

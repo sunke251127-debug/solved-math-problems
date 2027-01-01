@@ -10,7 +10,10 @@
 
 1. [从格点恢复单侧读数](../notes/68-从格子恢复单侧格数和有符号区域树.md)和[差额的定义](../notes/86-互补读数的差额与三方端.md)。
 2. [怎样把一张有限底图沿几个方向延长任意次](notes/107-从有限底图到任意长度的几何拼接.md)。主要定理为 [Plan.finish](formal/RadialRun.lean)、[Base.evaluate](formal/RadialGarden.lean)、[portion_step](formal/RadialPulse.lean)。
-3. [怎样得到实图计数与所有整数线性组合的周期和次数](notes/108-实图计数与所有整数线性组合的精确周期.md)。[RadialSwap](formal/RadialSwap.lean) 给出完整分布歧义的充要条件。[RadialPeriod](formal/RadialPeriod.lean) 的 `all_steps` 给出精确的差分判据。这两个文件的传递依赖覆盖本目录全部证明。
+3. [怎样得到实图计数与所有整数线性组合的周期和次数](notes/108-实图计数与所有整数线性组合的精确周期.md)。[RadialSwap](formal/RadialSwap.lean) 给出完整分布歧义的充要条件。[RadialPeriod](formal/RadialPeriod.lean) 的 `all_steps` 给出精确的差分判据。
+4. [子树大小多重集的两项对数渐近式](notes/109-子树大小多重集的两项对数渐近式.md)和[完整歧义表的增长](notes/110-具有分组歧义的完整分布有多少张.md)。这两节给出数学证明与局部计算证书。对数渐近式及侧链任意长的分叉构造尚未全部形式化。
+5. [五棵树的形式化归约和首次歧义的完整分类](notes/111-五棵树的形式化归约和首次歧义的完整分类.md)。见 [GroveEnd](formal/GroveEnd.lean)、[GroveSmall](formal/GroveSmall.lean)、[GroveNine](formal/GroveNine.lean)。Lean 从真实最优系统推出五棵树的表示，证明强迫数 38 时恰有两张歧义表，并给出九射线族的上下界。
+
 
 [各阶数值与显式多项式](../notes/100-全部三方端分组与差额表的最小拟周期.md)有独立的 [Python 实现](../code/triple_totals.py)。从仓库根目录执行
 
@@ -27,9 +30,12 @@ python3 -S code/triple_totals.py 1000000000002
 ~~~sh
 cd problems/hexagonal-forcing/formal
 python3 -S ../radial/lean_radial.py
+python3 -S ../radial/lean_fans.py
+python3 -S ../radial/comb.py
+python3 -S ../radial/groves.py
 python3 -S ../radial/verify.py --plan
 bash bootstrap.sh
 python3 -S ../radial/verify.py --lean "$(lean --print-prefix)/bin/lean" --workers 2
 ~~~
 
-[lean_radial.py](lean_radial.py) 重建并逐一比较 233 个生成文件，默认只读。`--write` 会重写这些文件。[verify.py](verify.py) 的 `--plan` 只检查清单和依赖。实际验证在空临时目录中从源码编译 288 个新模块和 1,146 个项目依赖，审计 756 个定理的公理依赖，用 `leanchecker --fresh` 回放。公理白名单只含 `propext`、`Classical.choice` 和 `Quot.sound`。只有完整工作流通过，才算完成远程验证。
+[lean_radial.py](lean_radial.py) 重建并逐一比较 233 个生成文件，[lean_fans.py](lean_fans.py) 另核对 24 个文件。这两个生成器默认只读。`--write` 会重写相应文件。[comb.py](comb.py) 核对局部几何、分叉和十张完整实例。[groves.py](groves.py) 不依赖 Lean 的多重集编码，独立计算森林上界。[verify.py](verify.py) 的 `--plan` 只检查清单和依赖。实际验证在空临时目录中从源码编译 354 个新模块和 1,146 个项目依赖，审计 1,018 个定理的公理依赖，用 `leanchecker --fresh` 回放。公理白名单只含 `propext`、`Classical.choice` 和 `Quot.sound`。只有完整工作流通过，才算完成远程验证。
