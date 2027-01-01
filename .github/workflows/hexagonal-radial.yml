@@ -37,6 +37,11 @@ jobs:
           python3 -S ../radial/lean_fans.py
           python3 -S ../radial/comb.py
           python3 -S ../radial/groves.py
+          python3 -S ../radial/lean_twigs.py
+          python3 -S ../radial/lean_yard.py
+          python3 -S ../radial/lean_courts.py
+          python3 -S ../radial/garden.py --full
+          python3 -S ../radial/courts.py --full
           python3 -S ../radial/verify.py --plan
       - name: Install Lean and mathlib
         run: bash bootstrap.sh

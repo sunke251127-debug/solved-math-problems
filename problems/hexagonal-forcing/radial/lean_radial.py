@@ -170,7 +170,7 @@ def close_start(C,g):
     return best
 
 
-def sample(n,k,A,Q):
+def sample(n,k,A,Q,fixed=False):
     name='Rook'+n
     sizes,F,L,bits,z,dag=model(n,k,A,Q)
     h,u,m,d,width=sizes
@@ -271,6 +271,8 @@ theorem supported : Stand base.toFinset (places.map outlet) {k} := by
     rcases e with {cases}
 """ + ''.join(f'    · exact sock{i}\n' for i in range(len(Q))) + '  decide +kernel\n'
     add('Tips',name+'Bill '+name+'Fit',tests)
+    if fixed:
+        return
     clear=''
     pair=''
     for i,g in enumerate(Q):
@@ -337,12 +339,12 @@ from lean_harbor_map import place
 from lean_junctions import connected
 
 
-def record(n,k,A,Q):
+def record(n,k,A,Q,fixed=False):
     name="Rook"+n
     L=len(Q)
     pts=[g[0] for g in Q]
-    assert 1 <= L <= 9
-    args='abcdefghi'[:L]
+    assert 1 <= L <= 16
+    args='abcdefghijklmnop'[:L]
     def add(tag,deps,code):
         file(name+tag,deps,f'open Harbors Grow.Rooms\nnamespace {name}\n{code}\nend {name}',72000000)
         return name+tag
@@ -409,11 +411,12 @@ theorem mask{j} : cards{j}.map (printOf (places.map tip)) = [
     facts=','.join('mask'+str(j) for j in range(len(parts)))
     other=cuts[len(priv):]
     S=',\n  '.join(map(stencil,other))
-    add("Registry"," ".join(parts+[name+"Marks"]),f'''
+    ready = "parked.low,parked.opt" if fixed else "plan.lower,plan.opt"
+    add("Registry"," ".join(parts+[name+("Stand" if fixed else "Marks")]),f'''
 def ledger := {blocks}
 
 theorem coverage : FullMap base.toFinset {k} ledger := by
-  refine ⟨plan.lower,plan.opt,?_,?_,?_⟩
+  refine ⟨{ready},?_,?_,?_⟩
   · decide +kernel
   · decide +kernel
   simp only [ledger,List.forall_mem_append]
@@ -442,7 +445,7 @@ theorem readout ({" ".join(args)} : ℕ) (t : Gauge) :
 
 
 
-    if n=='Probe':
+    if fixed or n=='Probe':
         return
     names=' '.join(args)
     nums=' '.join(f'(35*{s})' for s in args)
