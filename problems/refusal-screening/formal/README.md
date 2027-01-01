@@ -43,4 +43,16 @@ The [written argument](../proofs/layers.pdf), Section 9, counts pivotal middle v
 * [CellMass](CellMass.lean), [CellStairs](CellStairs.lean) and [CellAttain](CellAttain.lean) construct finite networks of the stated sizes at every budget. [CellMaximum](CellMaximum.lean) proves `Screening.Cells.fixed_end_exact` when the network admits a choice of witnesses meeting the local row condition.
 * [CellUnconditional](CellUnconditional.lean) proves `Screening.Cells.fixed_end_lower` for all parameters and `dense_fixed_end_exact` for $K+4\ge 2(a+b)$ without a degree condition. [CellDense](CellDense.lean) uses one summation over all pairs of ends. The wider ranges from the [finite certificates](../checks/fixed_ends.py) and [bounded-side argument](../checks/thin_ends.py) are outside the Lean statements.
 
-The [source audit](Audit.lean) covers 409 declarations in a build of 121 files. The checker accepts Lean's explicit reports of no axioms as well as the three standard axioms above. The general upper bounds for excess at least two, the exact capped-weight inequalities, assignment realizations and the implementations of the flow algorithms have separate written arguments or checks.
+## The second transition
+
+The 38 extra declarations in `Screening.Transition` verify parts of Theorem 7.2 in the [layered manuscript](../proofs/layers.pdf).
+
+* [TransitionPayers](TransitionPayers.lean) and [TransitionShare](TransitionShare.lean) verify finite price allocations, the sizes of disjoint eligible sets, positive parts and the reciprocal estimate. [TransitionPair](TransitionPair.lean) checks the polynomial inequalities for a pair of rows.
+* [TransitionSum](TransitionSum.lean) proves the dispersion identity, the double count for column differences and the product bound. [TransitionParity](TransitionParity.lean) and [TransitionSmall](TransitionSmall.lean) cover the scalar estimates for active pairs, odd and unbalanced splits, small outer sets and deletion.
+* [TransitionRoot](TransitionRoot.lean) proves existence of a root in the stated interval and optimality of the coefficient in the one-variable family. [TransitionMix](TransitionMix.lean) proves `mixed_beats_split` over the reals, assuming the counts, the nearest-integer inequalities and the bound on the budget.
+
+Constructing cuts from the graph, counting the mixed network and combining the estimates over the network still require the written arguments.
+
+## Audit
+
+The [source audit](Audit.lean) covers 447 declarations in a build of 129 files. The checker accepts Lean's explicit reports of no axioms as well as the three standard axioms above. The general upper bounds for excess at least two, the exact capped-weight inequalities, assignment realizations and the implementations of the flow algorithms have separate written arguments or checks.

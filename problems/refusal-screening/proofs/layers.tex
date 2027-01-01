@@ -58,11 +58,11 @@ pdftitle={Pivotal vertices in three-layer networks},pdfauthor={}}
 \vspace{6pt}
 {\large Minimal cuts one above the minimum and beyond\par}
 \vspace{8pt}
-{\small Research manuscript \quad $\cdot$ \quad 31 December 2026\par}
+{\small Research manuscript \quad $\cdot$ \quad 1 January 2027\par}
 \end{center}
 \begin{abstract}
 Consider a directed network with three disjoint internal layers and all arcs pointing to the next layer. Suppose its minimum internal vertex cut has size $t$. The union of the inclusion-minimal cuts of size at most $t+1$ has at most
-$\max\{5t,4t+\lfloor t^2/4\rfloor\}$ vertices. Both terms are attained by explicit networks that arise from ranked assignments with two choices per student. At budget $t+s$ with $1\le s=o(t)$ the sharp leading term is $st^2/4$, uniformly. The proof at excess one uses irredundant conditions on the positions of cuts along disjoint paths. For $s\ge2$ and $t\ge500s$ the maximum is exactly $(s+3)t+s\lfloor t^2/4\rfloor$. We also quantify the loss for a near-extremal network, and prove a sharp weighted bound for digraphs with a small vertex set blocking all detours for each arc. When $s\ge t(t+1)$ a different exact maximum comes from splitting a minimum cut across the two end layers. Nested neighbourhoods show that this quadratic scale is necessary. A flow test finds the first budget at which each vertex matters. With dedicated middle groups, bipartite matchings suffice and the number of matching calls is independent of group sizes. With fixed end sizes we obtain an exact formula for the number of pivotal middle vertices in two budget ranges and whenever one end has at most six vertices.
+$\max\{5t,4t+\lfloor t^2/4\rfloor\}$ vertices. Both terms are attained by explicit networks that arise from ranked assignments with two choices per student. At budget $t+s$ with $1\le s=o(t)$ the sharp leading term is $st^2/4$, uniformly. The proof at excess one uses irredundant conditions on the positions of cuts along disjoint paths. For $s\ge2$ and $t\ge500s$ the maximum is exactly $(s+3)t+s\lfloor t^2/4\rfloor$. We also quantify the loss for a near-extremal network, and prove a sharp weighted bound for digraphs with a small vertex set blocking all detours for each arc. For large $s$ an exact maximum comes from splitting a minimum cut across the two end layers. The threshold for eventual equality lies between $(0.05325+o(1))t^2$ and $(5/24+o(1))t^2$. A flow test finds the first budget at which each vertex matters. With dedicated middle groups, bipartite matchings suffice and the number of matching calls is independent of group sizes. With fixed end sizes we obtain an exact formula for the number of pivotal middle vertices in two budget ranges and whenever one end has at most six vertices.
 \end{abstract}
 
 \section{Which refusals can change feasibility?}
@@ -95,7 +95,7 @@ For all integers $t,s\ge1$,
 \end{align}
 Consequently $P(t,s)\sim st^2/4$ uniformly for $1\le s=o(t)$ as $t\to\infty$.
 \end{theorem}
-Section~\ref{exactlarge} strengthens this to an exact answer when $t\ge500s$. The estimates count vertices in the union of small minimal cuts. They include dominated separators as well. Damaschke and Molokov~\cite{dm} considered the corresponding union for arbitrary hypergraphs, including a question at rank three about the dependence on excess. In a general rank-three family the routes need not have the closure above. Even for tripartite families the number of minimal transversals, studied in~\cite{bazin}, differs from the size of their union. Marx, O'Sullivan and Razgon~\cite[Lemma 2.11]{marx} studied the union of small minimal separators at prescribed excess in an undirected treewidth reduction. Their structural guarantee differs from a sharp cardinality formula for a directed network. Kenig~\cite{kenig} considers the delay between outputs in listing small minimal separators. The reachability argument here is related to transitive reduction~\cite{agu}. The specific counts below are proved from scratch, using the standard path packing theorem and, for the sharper finite remainder in~\eqref{uu}, the rank-two bound from~\cite{dm}.
+Section~\ref{exactlarge} strengthens this to an exact answer when $t\ge500s$. The estimates count vertices in the union of small minimal cuts. They include dominated separators as well. Damaschke and Molokov~\cite{dm} considered the corresponding union for arbitrary hypergraphs, including a question at rank three about the dependence on excess. In a general rank-three family the routes need not have the closure above. Even for tripartite families the number of minimal transversals, studied in~\cite{bazin}, differs from the size of their union. Marx, O'Sullivan and Razgon~\cite[Lemma 2.11]{marx} studied the union of small minimal separators at prescribed excess in an undirected treewidth reduction. Their structural guarantee differs from a sharp cardinality formula for a directed network. Kenig~\cite{kenig} considers the delay between outputs in listing small minimal separators. Razgon~\cite[Theorem 1]{raz} bounds the union of \emph{important} separators of excess at most $s$ by $2^{s+1}t$. Anand et al.~\cite{anand} bound the number of important separators for subsets of terminals in digraphs. The dominance filter is decisive. On a single route with three internal points only one singleton cut maximizes the reachable side, whereas all three count here even at excess zero. The reachability argument here is related to transitive reduction~\cite{agu}. The specific counts below are proved from scratch, using the standard path packing theorem and, for the sharper finite remainder in~\eqref{uu}, the rank-two bound from~\cite{dm}.
 
 \section{Packing and three possible positions}
 By the vertex form of Menger's theorem~\cite[Theorem 3]{flow}, fix $t$ vertex-disjoint internal routes
@@ -437,6 +437,8 @@ The split $q=0$ gives exactly the tree value. For example, $F(4,20)=533$ with sp
 For all $t\ge3$ and $s\ge t(t+1)$, one has $P(t,s)=F(t,s)$. For $t=1,2$ the tree value is exact at every excess. On the other hand, if $t\ge24$ and $t\le s\le t^2/24$, then $P(t,s)>F(t,s)$. Thus the order $t^2$ of a sufficient excess for eventual equality with~\eqref{pq} is necessary.
 \end{theorem}
 
+We give the simpler proof first. Theorem~\ref{second21} below narrows the two constants by combining nested and private neighbourhoods in the lower bound and refining the allocation in the upper bound.
+
 \subsection{A construction with two kinds of end vertices}
 For $t\ge3$, $s\ge t$, put $p$ distinguished left vertices and $q$ distinguished right vertices into $T$, and take all contacts between the parts of $T$. For each $i\in T$, let $d_i$ be its number of contacts in $T$, put $b_i=\lfloor(C-d_i)/2\rfloor$, and give $i$ its own $b_i$ additional neighbours on the opposite side. All contacts go from left to right by way of separate middle vertices. Use $A-b_i$ middle vertices on each private contact at $i$ and $A-b_i-b_j$ on each contact $ij$ within $T$. All counts are positive: $b_i\ge2$, $A-b_i\ge1$ and $A-b_i-b_j\ge \lceil t/2\rceil-1$ for internal contacts. A choice of one private route per $i$ gives a packing of size $t$, and $T$ is a cut.
 
@@ -565,6 +567,207 @@ Equation~\eqref{paritysplit} gives $F(t,s)\le t+tC^2/4+t^2(t-4)/16$. Consequentl
 \]
 where the last step uses $s\le t^2/24$ and $t\ge24$. For $t=s=24$ this construction gives $5249$ vertices, while $F(24,24)=5113$. No optimality of the nested construction in this interval is asserted.
 
+\subsection{Locating the second transition}\label{band21}
+
+Let $s_*(t)$ be the least nonnegative integer $s_0$ such that $P(t,s)=F(t,s)$ for every integer $s\ge s_0$. The quantifier over all later budgets matters, since the two expressions could agree earlier and subsequently separate. We narrow the interval containing this transition. Let $\xi$ be the root in $(2/3,\,17/25)$ of $8x^3-12x^2+3=0$, and put
+\[
+ \kappa=\frac{1-4(1-\xi)^3}{24\xi},\qquad
+ \lambda=\frac{\xi^2-\xi+1/2+\kappa}{\xi}.
+\]
+Numerically $\xi\approx0.673648$, $\kappa\approx0.053253$ and $\lambda\approx0.494927$.
+
+\begin{theorem}\label{second21}
+For $t\ge3$ the formula $P(t,s)=F(t,s)$ holds whenever
+\[
+                s+3\ge \max\{16t,\ 5t^2/24+8t\}.
+\]
+For $t\ge10$ and $t\le s\le\kappa t^2+\lambda t-4$ we have $P(t,s)>F(t,s)$. In particular
+\[
+  \kappa\ \le\ \liminf_{t\to\infty}\frac{s_*(t)}{t^2}
+  \ \le\ \limsup_{t\to\infty}\frac{s_*(t)}{t^2}\ \le\ \frac5{24}.
+\]
+\end{theorem}
+Both constants concern eventual equality with the split formula. They do not identify a common limit.
+
+\paragraph{A mixed construction for the lower bound.}
+Take $p$ nearest to $\xi t$ and put $q=t-p$. More generally take $p\ge1$, $q\ge2$, $p+q=t$ and $s\ge t$. Use the same $p$ distinguished left and $q$ distinguished right vertices as in~\eqref{pq}, including all $pq$ internal contacts. Each distinguished right vertex has $c=\lfloor(C-p)/2\rfloor$ private neighbours. On the other side use nested initial segments on a common set of new vertices, of sizes
+\[
+             b_i=B+i-1,\qquad B=\lfloor(s+4-t)/2\rfloor,\quad 1\le i\le p .
+\]
+All contacts have separate middle groups. For an exterior contact of distinguished left vertex $i$ with $x$, use $A-b_i+j(x)-1$ middle vertices, where $j(x)$ is the first segment containing $x$. For the other exterior contacts use $A-c$, and for an internal contact at $i$ use $A-b_i-c$. All are positive, since $b_p+c\le C-(q+1)/2$ and $q\ge2$.
+
+The distinguished vertices form a cut, and private contacts on the right together with $(i,b_i)$ on the left give $t$ disjoint routes. Every new vertex on the segment side is witnessed by the cut consisting of this whole side of new vertices and the $q$ distinguished right vertices. This cut has size $b_p+q\le s+1$ and is inclusion-minimal. For a private neighbour use all other distinguished vertices and the $c$ private neighbours of its own distinguished vertex.
+
+For a middle vertex on $ix$ on the segment side take the distinguished right vertices, the distinguished left vertices from $j(x)$ to $p$ except $i$, the other $b_i-1$ neighbours in segment $i$, and its entire middle group. The earlier segments are covered since they omit $x$. The count is $q+p-j(x)+b_i-1+A-b_i+j(x)-1=K$. On the private side use all distinguished vertices except the incident one, the $c-1$ other private neighbours and the whole group. For an internal contact use the $t-2$ remaining distinguished vertices, the $b_i+c$ exterior neighbours at its ends and its whole group. Both counts are also $K$. In each case releasing the specified middle vertex restores a route. Thus all vertices count, and Section~\ref{build} supplies strict preferences.
+
+The number obtained is
+\begin{align*}
+ V_{p,q}
+ &=t+Apq+q\phi(C-p)+b_p+\sum_{i=1}^p b_i(A-q-b_i)+\frac{p(p^2-1)}6\\
+ &=t+\frac{tC^2+(t-4)pq}{4}+\frac{p(p^2-1)}{12}
+    -\frac{p\epsilon+q\eta}{4}-(p-1)(\bar b-1/2).
+\end{align*}
+Here $\bar b$ is the mean segment size, $\epsilon=C-q-2\bar b\in\{0,1\}$ and $\eta=C-p-2c\in\{0,1\}$. The first identity uses $\sum_{x\le b_i}(j(x)-1)=i(i-1)/2$. The second uses $\sum_i(b_i-\bar b)^2=p(p^2-1)/12$.
+
+\paragraph{Rounding the split.}
+Maximizing $[1-4(1-x)^3]/(24x)$ on $0<x\le1$ gives $\xi$. The derivative has the sign of the defining cubic, which is strictly decreasing on this interval. The cubic also gives $\kappa=(1-\xi)^2/2$. Substituting in $\lambda$ and using the bracket for $\xi$ gives $2/5<\lambda<3/5$. To check the rounding error put
+\begin{align*}
+ f(z)&=z^3/12-t(2z-t)^2/16-\kappa t^2z/2,\\
+ g(z)&=(2z-t)^2/4+\kappa t^2/2+z(t-z)/2-\lambda tz/2.
+\end{align*}
+Then $f(\xi t)=f'(\xi t)=g(\xi t)=0$. As $f''(z)=(z-t)/2$, a nearest integer $p$ gives $f(p)\ge-t/16$. Also $g$ is convex and $|g'(\xi t)|=t|\xi-(1+\lambda)/2|\le t/6$, giving $g(p)\ge-t/12$. For $t\ge10$ we have $3t/5\le p\le3t/4$ and $q\ge2$. Using~\eqref{paritysplit}, $\bar b\le(C-q)/2$ and the assumed upper bound on $s$ gives
+\[
+ V_{p,q}-F(t,s)
+ \ge f(p)+g(p)+\frac{\lambda t-q}{2}+p-1-\frac p{12}-\frac t4
+ \ge \frac{37t}{240}-1>0.
+\]
+For example $(t,s,p,q)=(24,38,16,8)$ gives $10{,}848$ pivotal vertices, exceeding $F(24,38)=10{,}825$.
+ The accompanying
+\href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/checks/transition.py}{finite check}
+builds all $10{,}704$ routes in this example. It finds first budgets $24,32,35,62$ for $24,24,96,10{,}704$ vertices, respectively, and checks each witnessing cut and route.
+
+\subsection{Charging a missed vertex to its new neighbours}\label{charge21}
+
+For the upper bound in Theorem~\ref{second21}, keep the end-layer reduction and all notation of~\eqref{localquadratic}. It suffices here to consider $t\ge6$, since $16t\ge t(t+1)+3$ for the smaller orders in the theorem. Write
+\[
+ y_i=b_i-(C-d_i)/2,\qquad M=|E(D)|,\qquad
+ R=\sum_e g_e .
+\]
+Before rounding,~\eqref{localquadratic} reads
+\begin{equation}\label{unrounded21}
+ |U_K|\le t+\frac{tC^2}4-M+\frac14\sum_i d_i^2-\sum_i y_i^2+R-\Gamma .
+\end{equation}
+We again bound $R$ by summing positive parts of savings assigned to individual missed points. The new step is to divide the cost of a forced neighbour only among points that could force it at that contact.
+
+Take an unordered pair $i,j$ on the same side of size $g\ge2$, and write $\ell=t-g$. Use
+\[
+ U=S_i\setminus S_j,\quad V=S_j\setminus S_i,\quad
+ u=|U|\ge v=|V|,\quad c_{ij}=|S_i\cap S_j|.
+\]
+Let $a$ and $b$ be the numbers of neighbours in $D$ exclusive to $i$ and to $j$, respectively. Thus $d_i-d_j=a-b$. Write
+\[
+       Y=y_i-y_j=u-v+(a-b)/2,\qquad
+       W_{ij}=(a+b)/2+ab/(2g).
+\]
+This pair receives the charges for missing $j$ at contacts of $i$, and conversely. If $v\ge g$ both charges vanish, so call just the pairs with $v<g$ active. For a same-side internal charge the opposite endpoint must be nonadjacent to the missed point. As before the combined internal charge is at most
+\[
+                   a(1-v/g)_+ + b(1-u/g)_+ .
+\]
+
+For an exterior vertex $x$ write $T_x$ for its neighbours on the relevant side of $T$. At the contact $ix$, to miss $j$ requires $x\in U$. Each $z\in V$ is a new forced point. Among vertices eligible to be missed there are at most
+$r_{zx}=|T_z\setminus T_x|$ that can force $z$, since $x$ must stay out of the cover. Charge each such vertex $1/r_{zx}$ for $z$. This distributes at most one unit for the point. The same applies in the reverse direction. By~\eqref{splitsets}, charges on the opposite side use disjoint sets of new points.
+
+If $u,v>0$, convexity of the positive part bounds the total exterior charge by
+\[
+ \sum_{x\in U,\,z\in V}
+ \left[\left(\frac1v-\frac1{r_{zx}}\right)_+
+       +\left(\frac1u-\frac1{r_{xz}}\right)_+\right].
+\]
+Indeed the first terms for fixed $x$ bound $(1-\sum_{z\in V}1/r_{zx})_+$. Both denominators $r_{zx},r_{xz}$ are positive and their sum is at most $g$. If both positive parts are nonzero, use $1/r_{zx}+1/r_{xz}\ge4/g$. If just one is nonzero, it is at most $1/v-1/g$. Hence the combined exterior charge is at most
+\begin{equation}\label{two21}
+       \max\{0,\ u+v-4uv/g,\ u-uv/g\}.
+\end{equation}
+This also holds when $v=0$, with the direct bound $u$.
+
+\begin{lemma}\label{local21}
+For the combined same-side charge $Q_{ij}$, internal plus exterior, we have
+\begin{align}
+ Q_{ij}&\le g/2+Y^2/(2g)+W_{ij},\label{coarse21}\\
+ Q_{ij}&\le G/3+7\ell/24+Y^2/G+W_{ij},\qquad G=g+2.\label{fine21}
+\end{align}
+\end{lemma}
+\begin{proof}
+If $u\ge g>v$, the coarse division by $g$ bounds the charge by $(u+a)(1-v/g)\le u-v+a=Y+(a+b)/2$. Completing the square gives both bounds. The inactive case is immediate. Assume $v\le u<g$.
+
+For a denominator $H\ge g$ use variables
+\[
+ S=(u+v)/H,\quad D_0=(u-v)/H,\quad
+ \alpha=a/H,\quad\beta=b/H,\quad w=\alpha+\beta,\quad d=\alpha-\beta .
+\]
+After division by $H$ the internal charge is at most $w-wS/2+dD_0/2$. For~\eqref{coarse21}, take $H=g$ and the elementary exterior estimate $u+v-2uv/g$ before division. Completing the square in $S$ gives
+\[
+ Q_{ij}/g\le \tfrac12+\tfrac w2+\tfrac12(D_0+d/2)^2+
+                \tfrac12\alpha\beta .
+\]
+The same calculation with $H=G$ gives the second bound if $\ell/G\ge4/7$, since $G/2\le G/3+7\ell/24$ and $ab/(2G)\le ab/(2g)$.
+
+Put $H=G$, $\rho=\ell/G\le4/7$. Increasing the denominators in~\eqref{two21} gives the following two possible terms after division, with the second already nonnegative:
+\[
+          S-S^2+D_0^2,\qquad (S+D_0)/2-(S^2-D_0^2)/4.
+\]
+Add the internal estimate and subtract $w/2+\alpha\beta/2+(D_0+d/2)^2$ in each case. In the first case use $-dD_0\le |d|S$ and maximize the remaining quadratic in $S$. With $h=\max(\alpha,\beta)$ the result is at most
+\[
+                1/4+h/2-h^2/4\le 1/3+7\rho/24,
+\]
+since $6h^2-5h+2>0$. In the second case maximizing separately over $S,D_0$ gives
+\[
+                1/3+(\alpha^2+\beta^2)/4-d/6-d^2/6 .
+\]
+The excess over $1/3$ is convex in each variable separately on $[0,\rho]^2$. Its maximum is at most $\max\{\rho^2/2,\rho^2/12+\rho/6\}\le7\rho/24$. This proves~\eqref{fine21}.
+\end{proof}
+
+
+
+\subsection{Summation and parity}\label{sum21}
+
+We complete the upper bound. Write $k_i$ for the number of missing neighbours of $i$ across the two parts of $T$. All pair sums in this paragraph concern same-side pairs in both parts. Since $a\le k_j$, $b\le k_i$ on each such pair,
+\begin{equation}\label{diff21}
+ \frac14\sum_i d_i^2+\sum_{\{i,j\}} W_{ij}
+ \le \frac14\sum_i(d_i^2+2d_ik_i+k_i^2)=\frac{tpq}{4}.
+\end{equation}
+Indeed $\sum(a+b)=\sum_i d_i k_i$ by counting differences column by column on each side. The product terms in a side of size $g$ use $\sum_{i<j} k_i k_j\le(g-1)\sum_i k_i^2/2$. Also $\sum_i d_i^2\le tM$, by summing the two endpoint degrees over all edges.
+
+\paragraph{Excluding small exterior sets.}
+For a pair on opposite sides let $b_i\ge b_j$. Only exterior charges occur, and they vanish unless $b_j<t$. In that case they total at most $b_i+b_j\le C/2+t+|y_i|$. This is at most $(y_i^2+y_j^2)/(4t)$, since
+\[
+ |y_i|\le t+y_i^2/(4t),\quad |y_j|\ge(C-3t)/2,\quad
+ (C-3t)^2\ge8tC+32t^2
+\]
+for $C\ge16t$. Summing gives at most $\sum_i y_i^2/4$. On either side, $\sum_{i<j}(y_i-y_j)^2\le g\sum_i y_i^2$. By~\eqref{coarse21} and~\eqref{diff21}, if any $b_j<t$, then
+\[
+ |U_K|\le t+\frac{tC^2}4+\frac{tpq}4+\frac{t^3}4-\frac{(C-3t)^2}{16}.
+\]
+For $t\ge25$ the last subtracted term is at least $25t^3/96$ by $C-3t\ge5t^2/24+5t$. For $6\le t\le24$ it is at least $169t^2/16$. In both ranges it is at least $t^3/4+t^2/4+t/4$. The balanced split in~\eqref{paritysplit} gives
+\begin{equation}\label{parity21}
+              F(t,s)\ge t+tC^2/4+(t-4)t^2/16-t/4 .
+\end{equation}
+For odd $t$, the product falls by $1/4$ from the real maximum, and the parity loss is at most $(t+1)/8$. This settles the small-set case.
+
+\paragraph{Keeping track of unchanged vertices.}
+Now every $b_i\ge t$, so there are no opposite-side charges. Only active pairs on each side contribute. For a side of size $g$ allocate $2c_{ij}/g$ from $\Gamma$ to each active pair as before. As $v<g$ and $c_{ij}=b_j-v$,
+\[
+        2c_{ij}/g \ \ge\ (C-\ell-2g)/g+2y_j/g.
+\]
+Use $-2y_j/g\le 1+y_j^2/g^2$. For a vertex incident to an active pair, its square in~\eqref{unrounded21} pays both this possible error and the differences $Y^2/G$ in~\eqref{fine21}. In fact, summing differences only on the incident vertices uses a fraction at most $g/(g+2)$ of their squared sum, and the extra fraction is at most $(g-1)/g^2$. Their sum is at most one. Leave the full $-y_i^2$ on vertices in no active pair, denoted by $I_0$.
+
+Write $m_g$ for the number of active pairs in a side, counting the two sides separately even if their sizes agree. In~\eqref{fine21} retain just the fraction $1-6/t$ of $W_{ij}$ for~\eqref{diff21}. The remainder is at most $3\ell/g$, because $W_{ij}\le\ell/2+\ell^2/(2g)$ as verified below. Combining~\eqref{diff21} with $\sum d_i^2\le tM$ gives
+\[
+ -M+\frac14\sum_i d_i^2+(1-6/t)\sum_{\mathrm{active}} W_{ij}
+ \le (t-4)pq/4-(pq-M)/2.
+\]
+In the parity term of~\eqref{paritysplit} after division by four,, every vertex with full degree and in $I_0$ costs at most its own $y_i^2$. The other vertices are at most $2(pq-M)+2\sum m_g$ in number and cost at most $1/4$ each. Consequently
+\begin{align}
+ |U_K|&\le F_{p,q}(s)+\sum_{\mathrm{sides}\ g\ge2}
+ \frac{m_g}{g}\left(\frac{g^2}3+\frac{7g\ell}{24}
+                    +4\ell+\frac{25g}{6}-C\right) \notag\\
+ &\le F_{p,q}(s)+\sum_{\mathrm{sides}\ g\ge2}
+ \frac{m_g}{g}\left(\frac{g^2+7gt-5t^2}{24}-t\right).
+ \label{active21}
+\end{align}
+Here the two exclusive sets of core neighbours are disjoint, so $a+b\le\ell$ and $ab\le\ell^2$. These give the estimate for $W_{ij}$ used above. The last inequality uses $4\ell+25g/6\le25t/6$ and $C\ge5t^2/24+8t$.
+
+\paragraph{An unbalanced split.}
+A positive parenthesis on the second line requires $g>t/2$, so at most one side matters. If no parenthesis is positive the desired bound follows already. Otherwise use $m_g/g\le g/2$ on the positive side, and drop the parity loss in the upper estimate for $F_{p,q}$. The needed comparison with~\eqref{parity21} follows from
+\[
+ \frac{t(g-t/2)^2}{4}-\frac{g(g^2+7gt-5t^2)}{48}
+                 =\frac{(t-g)^2(3t-g)}{48}\ge0,
+ \qquad \frac{gt}{2}-(g-t/2)^2\ge t/4 .
+\]
+The second inequality holds on $[t/2,t]$ by concavity. This proves the upper bound for a cut on the two end layers.
+
+For cuts with middle points use the deletion argument above. The condition on $C$ persists as the residual order decreases at fixed $K$, and $C\ge16t$ implies the quadratic inequality required in that argument. Together with the split construction this proves Theorem~\ref{second21}.
+
+
 \section{An exact audit on a given network}\label{algorithm}
 For a route $P$ and $x\in P$, let $\kappa(P,x)$ be the minimum number of internal vertices needed to block all routes after removing $x$, forbidding deletion of the two other vertices in $P$. Use infinity if this is impossible. Define the threshold of $x$ to be the smallest size of a minimal cut containing it, with value infinity for an isolated vertex. Then
 \[
@@ -634,7 +837,7 @@ For completeness the successive shortest path algorithm used in the check starts
 The $91$-student instance has $104$ projects and $37$ supervisors, counting the one with initial quota zero. Before adding a place its optimum is zero, afterwards it is three if nobody refuses. The check solves two matching problems for each of the $91$ threshold witnesses, first with all listed refusals and then with the specified person removed. The score pairs $(0,3),(1,3),(2,3)$ occur $12,12,67$ times respectively for the supplied choice of witnesses. In the smaller network with $t=2,s=1$ and one crossing middle vertex, all $2^9$ refusal sets yield score counts $(128,52,133,199)$ for scores $0,1,2,3$ respectively. The program compares them both with enumerated feasible assignments and with path survival. These are finite tests of the realization.
 
 \paragraph{Formal verification of the finite theorem.}
-The \href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/formal/RoutePeak.lean}{Lean development} proves Theorem~\ref{one} and both constructions in~\eqref{ll} on vertex types with arbitrary finite cardinality. The packing step is derived from the finite Hall theorem. The files also prove the minimality of the relevant set and the protected-route test. Separate files verify the no-fault comparison, the \href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/formal/ArcCost.lean}{mixed-fault equivalence}~\eqref{iffnecessary} and the parallel-copy lower bound. The large-order directed estimate, the additional constructions in Section~\ref{other}, the general upper bounds at excess at least two, the realization by preferences and the algorithms are outside this formal statement.
+The \href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/formal/RoutePeak.lean}{Lean development} proves Theorem~\ref{one} and both constructions in~\eqref{ll} on vertex types with arbitrary finite cardinality. The packing step is derived from the finite Hall theorem. The files also prove the minimality of the relevant set and the protected-route test. Separate files verify the no-fault comparison, the \href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/formal/ArcCost.lean}{mixed-fault equivalence}~\eqref{iffnecessary} and the parallel-copy lower bound. For Theorem~\ref{second21}, the \href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/formal/README.md}{additional Lean files} verify the rounded comparison given the counts, the reciprocal allocation and the algebraic estimates on charges, squares, parity and unbalanced splits. The graph reductions, counting the mixed construction and assembling the general excess bounds still rely on the written arguments. The large-order directed estimate, realization by preferences and algorithms are outside these formal statements.
 
 \paragraph{Limits.}
 The result assumes three disjoint student layers, all routes between consecutive layers and a common target of three unit improvements. A student occupying multiple possible positions, a gain of two in one move or an externally supplied partial list of routes can invalidate the reduction. When $s\ge2$ the interval between the sufficient ranges in Theorems~\ref{large} and~\ref{highslack} is not settled in general. The source and reproducible checks accompany the mathematical proof. They do not constitute an independent referee report.
@@ -981,6 +1184,11 @@ The costs are $48+50>96$. To verify the two minima, take the minimum over choice
 \bibitem{gvt} E. Guardo and A. Van Tuyl.
 \href{https://arxiv.org/abs/1205.6757}{Classifying ACM sets of points in $\mathbb P^1\times\mathbb P^1$ via separators}.
 arXiv:1205.6757 (2012), Theorems 5 and 7.
+\bibitem{raz} I. Razgon.
+\href{https://arxiv.org/pdf/1104.5361}{Large isolating cuts shrink the multiway cut}. arXiv:1104.5361v2 (2011), Theorem 1.
+\bibitem{anand} A. Anand, E. Lee, J. Li and T. Saranurak.
+\href{https://doi.org/10.4230/LIPIcs.ICALP.2025.12}{All-subsets important separators with applications to sample sets, balanced separators and vertex sparsifiers in directed graphs}.
+\emph{ICALP 2025}, article 12.
 \bibitem{marx} D. Marx, B. O'Sullivan and I. Razgon.
 \href{https://arxiv.org/pdf/1110.4765}{Finding small separators in linear time via treewidth reduction}, Lemma 2.11. arXiv:1110.4765.
 \bibitem{flow} Cornell University, CS 6820.

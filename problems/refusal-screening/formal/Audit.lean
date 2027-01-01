@@ -20,6 +20,11 @@ import RouteSupport
 import ArcParallel
 import CellMaximum
 import CellUnconditional
+import TransitionSum
+import TransitionPayers
+import TransitionSmall
+import TransitionParity
+import TransitionMix
 
 namespace Screening
 
@@ -459,5 +464,43 @@ theorem rowsFrontNecessary (r t p q : ℕ)
 #print axioms Screening.Cells.dense_middle
 #print axioms Screening.Cells.fixed_end_lower
 #print axioms Screening.Cells.dense_fixed_end_exact
+#print axioms Screening.Transition.pair_coarse
+#print axioms Screening.Transition.two_directions
+#print axioms Screening.Transition.one_direction
+#print axioms Screening.Transition.charge_fine
+#print axioms Screening.Transition.large_difference
+#print axioms Screening.Transition.reciprocal
+#print axioms Screening.Transition.split_charge
+#print axioms Screening.Transition.charge_at_two_sets
+#print axioms Screening.Transition.positive_sum
+#print axioms Screening.Transition.weight_budget
+#print axioms Screening.Transition.changes
+#print axioms Screening.Transition.active_cost
+#print axioms Screening.Transition.squares
+#print axioms Screening.Transition.positive_side
+#print axioms Screening.Transition.constants
+#print axioms Screening.Transition.band_compare
+#print axioms Screening.Transition.balanced_odd
+#print axioms Screening.Transition.far_budget
+#print axioms Screening.Transition.opposite
+#print axioms Screening.Transition.enough_for_small
+#print axioms Screening.Transition.small_finish
+#print axioms Screening.Transition.deletion
+#print axioms Screening.Transition.root_exists
+#print axioms Screening.Transition.root_coefficient
+#print axioms Screening.Transition.coefficient_bound
+#print axioms Screening.Transition.linear_range
+#print axioms Screening.Transition.rounding_interval
+#print axioms Screening.Transition.rounded_first
+#print axioms Screening.Transition.rounded_second
+#print axioms Screening.Transition.gain
+#print axioms Screening.Transition.mixed_beats_split
+#print axioms Screening.Transition.sum_dispersion
+#print axioms Screening.Transition.dispersion
+#print axioms Screening.Transition.differences
+#print axioms Screening.Transition.shared_product
+#print axioms Screening.Transition.share_price
+#print axioms Screening.Transition.uniform_price
+#print axioms Screening.Transition.exclusive_capacity
 
 end Screening

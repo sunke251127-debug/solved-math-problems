@@ -33,6 +33,8 @@ $$
 
 例如 $t=4,s=20$ 时为 533 人，超过四棵分离的树。$24\le t\le s\le t^2/24$ 时，邻居依次嵌套的构造严格超过此式，故使该式最终成立的充分门槛至少需要二次量级。$t=1,2$ 时任意余量下树形构造最优。[构造和计数复核](checks/large_excess.py)
 
+定理 7.2 证明，在 $t\ge3$ 且 $s+3\ge\max\{16t,5t^2/24+8t\}$ 时，分组公式也精确。令 $s_*(t)$ 表示从此以后该公式一直成立的最小余量。$s_*(t)/t^2$ 的下极限至少为 $0.05325275597\ldots$，上极限至多为 $5/24$。在 $t=24,s=38$ 时，[混合构造](checks/transition.py)能达到 10,848 人，较分组公式多 23 人。详细的[中文推导](proofs/layers.zh-CN.md)包括余量门槛的定义、有限参数范围及取整误差。
+
 [按端点分组的程序](checks/contacts.py)适用于每名有路线的中间学生只对应一对首尾学生的情形。英文第 8.1 节把逐人预算写成二分图匹配数。91 人算例共做 49 次匹配。把一组扩充到 10001 人后仍只需 49 次。匹配调用次数与各组人数无关，读入和输出仍需相应时间。[和逐条最大流的比较](checks/contacts_check.py)
 
 [第 9 节](proofs/layers.pdf)固定首尾人数 $a,b$，预算为 $K$，只统计中间层。若 $K\le8$、$K\ge 2(a+b)-12$ 或 $\min(a,b)\le6$ 中任一条件成立，最大人数是 $\sum_{i=0}^{a-1}\sum_{j=0}^{b-1}(K-2i-2j)_+$。允许一名中间学生接续多条路线。首尾各 5 人，最小割也是 5，拒绝预算 8 人时，[51 人例](examples/三层调剂.md)中恰有 40 名中间学生、共 50 人是关键学生。另有首层 6 人、尾层 8 人、预算 14 时合计 180 人取等的例子。推论 9.5 给出适用于两端人数都大的分块判据。此处有额外的端层或结构条件。[中文证明与排序反例](proofs/layers.zh-CN.md) · [预算证书](checks/fixed_ends.py) · [六行、列数任意](checks/six_rows.py) · [生成器](checks/staircase.py)
@@ -82,7 +84,7 @@ $$
 
 ## 机器证明覆盖到哪一步
 
-核验程序逐一重编 121 个 Lean 文件，并检查 409 个声明的公理依赖。所列命题以源文件中的定义和量词为准。
+核验程序逐一重编 129 个 Lean 文件，并检查 447 个声明的公理依赖。所列命题以源文件中的定义和量词为准。
 
 | 入口 | 核对范围 | 需要另读书面证明的部分 |
 |---|---|---|
@@ -96,11 +98,13 @@ $$
 | [PackSpan](formal/PackSpan.lean) | 正余量下一致超图中覆盖全部顶点且每个少一元子集至多出现 $s+1$ 次的子族 | 精确区间与全部取等构造 |
 | [RoutePeak](formal/RoutePeak.lean)、[RouteSharp](formal/RouteSharp.lean) | 三层网络在 $s=0,1$ 时的精确最大值和全参数下的两种下界。从 [Hall 定理](formal/RouteHall.lean) 推出路线打包 | $s\ge2$ 的一般上界及带权志愿实现 |
 | [RouteSupport](formal/RouteSupport.lean) | 极小割之并、最小决定集合、逐人保护路线判据 | 最大流代码和费用流实现 |
+| [TransitionPayers](formal/TransitionPayers.lean)、[TransitionParity](formal/TransitionParity.lean)、[TransitionMix](formal/TransitionMix.lean) 等 | 定理 7.2 中分摊新邻居、局部界、平方和、奇偶损失和给定人数公式后的取整 | 网络到带重数图的转化、具体见证、上下界各步的整体组合 |
 
 ## 优先权与引用
 
 - [Tuza 1985](https://doi.org/10.1016/0095-8956(85)90043-7) 已给出经典构造和单侧并集的对称性。[Bai 的公开项目](https://github.com/Gtorens/tuza-set-pair-lean/tree/a18b8cc2a4fca632410e3b5d38baa046d12ca637)已包含小侧为二的全部数值和固定小侧时充分大的精确结论。本文沿用其一步换元。不能把这些已有结论写成新发现。线性误差可对照 [Bai 的问题 10.4](https://doi.org/10.5281/zenodo.25522003)。
 - [Damaschke 与 Molokov](https://doi.org/10.1016/j.jda.2009.01.003) 已给出无约束情形的下界构造，并询问接近最小阻断人数时的预算差。加权不等式要同 [Scott 与 Wilmer](https://doi.org/10.1112/jlms.12484)、[Yue 等](https://arxiv.org/abs/2408.05630)及 [Wu 等](https://arxiv.org/abs/2603.02698) 比较。
+- [Razgon 定理 1](https://arxiv.org/pdf/1104.5361)讨论重要分离集的并，[Anand 等](https://doi.org/10.4230/LIPIcs.ICALP.2025.12)研究有向图重要分离集的数量。本文保留全部符合预算的极小割。只有一条三人路线时就有三个单人割，其中仅一个最有利于扩大可达侧。
 - [Yoo 的覆盖预印本](https://doi.org/10.5281/zenodo.24983454) 已有失败历史计数、适应性差距和层叠构造。引用数值时须说明具体费用、是否只考虑保底及允许几批。
 
 这里的文稿使用人工智能辅助整理和核验，均待同行评阅。公开源文件提供可检查的版本记录，不代表期刊审稿结论。公开志愿数据的回放只作为反事实分析，仓库中的学生案例为人工构造。
