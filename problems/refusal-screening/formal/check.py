@@ -7,7 +7,28 @@ import tempfile,os,sys,subprocess,re,argparse,shutil
 HERE=Path(__file__).resolve().parent
 BASE=Path(os.environ.get("LOCALAPPDATA","."))/"LeanToolchains"
 LOCAL=BASE/"lean-4.28.0-windows/bin/lean.exe"
-MODULES="Game Upper Lower Sharp Front Order Triple Rounds Sheet Ratio Comb Envelope Universal SuffixGame SuffixLower SuffixUpper RectSys RectRec RectFixed RectCuts RectJoin RectPlay RectCases RectLower RectSeq RectUpper RectBinary RectTools RectTree PairPerm PairBlock PairLoss PairLink PairWeight PairVertex PairSum PairGround PairSharp PairExact PairWalk PairStep PairCount PairStability BatchCore BatchPolicy BatchUnion BatchLimit CubeProduct CubeShift CubeBound CubeLink CubeGame PortCore PortExpose PortGame PortTensor PortPower PortModes PortSphere PortScale HitDual HitGap PlaneTerms PlaneLines PlaneLevels PlaneBound PlanePairs TripleSelect TripleCompress TripleCount TripleBound TripleError TripleCore TripleBuild TripleSharp PackCore PackMove PackWalk PackCount PackSpan ArcReach ArcTrees ArcTriangle ArcQuot SeatRows SeatArcs SeatBound RoutePack RouteRows RoutePair RouteBound RouteHall RouteDisjoint RouteSharp RouteWeave RouteTree RouteGrid RouteCross RoutePeak RouteSupport ArcLimit ArcFault ArcBlock ArcCost ArcParallel CellLabels CellDiagram CellRow CellCost CellGrid CellBudget CellChoose CellProject CellMiddle CellMass CellStairs CellAttain CellMaximum CellDense CellUnconditional TransitionPair TransitionShare TransitionParity TransitionSmall TransitionRoot TransitionMix TransitionSum TransitionPayers ForestPair ForestOrdered ForestCross ForestConstants ForestLift ForestOrder ForestScale ForestChoice ForestEnergy ObserveCore ObserveWeight ObserveFreeze ObserveTwins ObserveReply ObserveLower ObserveScan ObserveSize ObserveTable ObserveContain ObserveGuess ObserveJoint ObserveCovers ObserveFixed TreeCore TreeMask TreePrice TreeCount TreeLower TreeProbe TreeUpper TreeRounds TreeDecide TreeReach TreeTight TreeCube TreeRestrict TreeDelay TreeSchedule TreeTrade MeanLine MeanCell MeanPairs MeanSupport MeanSum MeanMixed MeanFibre MeanSpill MeanExact MeanCoins SplitReduce SplitOpt SplitSum SplitEvents SplitOrder SplitProject SplitStage SplitPositions SplitPrices SplitRoot SplitFollow SplitPrimary SplitAssign SplitNeighbors SplitSerial SplitArena SplitTail SplitLarge SplitPay SplitLong SplitScale SplitArenaPrice SplitIncidence SplitAllocation SplitBridge SplitFunding SplitFilled SplitForced SplitClassify SplitPass SplitFaces SplitList SplitFibres SplitRigidity SplitThreeCore SplitThreeWitness SplitThreeEdges SplitThreeRows SplitThreeGraph SplitThreeEmpty SplitThree SplitThreeTight SplitMinimum SplitLoss SplitCover SplitExact SplitArc SplitEnvelope SplitGap SplitRows SplitInner SplitOuter SplitTicket SplitTally SplitWide SplitCertified SplitHighUniform SplitHighTickets SplitHighLive SplitHighRivals SplitHighAccount SplitHighChord SplitHighRates SplitHighPanel SplitHighGraph SplitHighPadding SplitHighMarks SplitHighSupport SplitRadix SplitIndices SplitLeaves SplitSubsidy SplitCommon SplitRates SplitWords SplitExpansion SplitPacket SplitCoordinates SplitBranches SplitTest SplitMorphism SplitSelection SplitScopes SplitLayout SplitZones SplitTariffs SplitScaling SplitRebate SplitBill SplitPortions SplitArithmetic SplitMarks SplitBatch01 SplitBatch02 SplitBatch03 SplitBatch04 SplitBatch05 SplitBatch06 SplitBatch07 SplitBatch08 SplitBatch09 SplitBatch10 SplitBatch11 SplitBatch12 SplitBatch13 SplitBatch14 SplitBatch15 SplitBatch16 SplitBatch17 SplitBatch18 SplitBatch19 SplitBatch20 SplitBatch21 SplitReplays SplitInterior SplitExterior SplitReceipts SplitPairCost SplitFlat SplitSaturation SplitMinimumCase SplitDirect SplitMiddle SplitHighStart SplitHighCount SplitHighLocal SplitHighDrop SplitHighBalance SplitHighOwners SplitHighStructure SplitHighLeaves SplitHighParameters SplitHighSum SplitHighInduction SplitHighLift SplitHighMainPay SplitHighSlope SplitHighEstimates SplitHighTies SplitHighGaps SplitHighFinite SplitHighRounding SplitHighProxy SplitHighSmall SplitHighRegular SplitHighFactors SplitHighLeafPrices SplitHighHeavyLeaves SplitHighTangents SplitHighPendant SplitAll SplitIntrinsic Audit".split()
+
+def module_order():
+    """Lake and the clean, one-file-at-a-time audit share the same source list."""
+    cfg = (HERE / "lakefile.toml").read_text(encoding="utf8")
+    if sys.version_info >= (3, 11):
+        import tomllib
+        library, = tomllib.loads(cfg)["lean_lib"]
+        assert library["name"] == "Audit"
+        modules = library["globs"]
+    else:
+        # Python 3.10 has no tomllib. The explicit globs array is valid JSON too.
+        import json
+        entries = re.findall(r"^globs\s*=\s*(\[[^\]]*\])", cfg, re.M)
+        array, = entries
+        modules = json.loads(array)
+    if not modules or modules[-1] != "Audit":
+        raise ValueError("The final module must be Audit.")
+    return modules
+
+
+MODULES = module_order()
+
 EXPECTED={"Screening."+s for s in ("adaptiveUpper adaptiveLower Rows.sharp frontUpper "
     "Front.compile minimax rowsFrontNecessary Order.bound Rounds.normalize Rounds.reverse "
     "Rounds.mixed_bound Rounds.binary oneStatic Ratio.square Ratio.price Comb.lastStep Comb.preLower Envelope.threshold Envelope.zeroExtra "

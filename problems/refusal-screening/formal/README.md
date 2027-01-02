@@ -8,6 +8,8 @@ lake exe cache get "${modules[@]}"
 python3 -u check.py --lean "$(elan which lean)" --mathlib .lake/packages/mathlib
 ```
 
+For a standard Lake build, run `lake build` after fetching the cache. To build only the rank-three theorem and the intrinsic recovery lemmas, run `lake build +SplitIntrinsic`. The [Lake module list](lakefile.toml) also supplies the build order used by `check.py`. The Python command above starts with an empty output directory and verifies every axiom report even when a Lake build is already cached.
+
 The [workflow](../../../.github/workflows/refusal-screening.yml) runs on a GitHub-hosted Linux runner. The checker builds in an empty temporary directory and checks the exact declaration list in [Audit.lean](Audit.lean). It rejects local placeholders, unexpected warnings and reported axioms outside `propext`, `Classical.choice` and `Quot.sound`. The imported Lean and Mathlib environment is trusted.
 
 The development separates the decision game, batches, set pairs and minimal hitting sets. The scope of any particular machine check is its Lean statement. In particular [HitDual.lean](HitDual.lean) and [HitGap.lean](HitGap.lean) concern the finite-universe reduction and the bound outside a critical support. They do not assert the exterior-algebra inequality, the entire two-parameter asymptotic formula or its equality classification.
