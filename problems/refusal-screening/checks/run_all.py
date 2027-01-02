@@ -32,6 +32,7 @@ def main():
         elif name=='bridges':launch(HERE,['verify_bridges.py'])
         elif name=='ports':launch(HERE,['verify_ports.py'])
         elif name=='pairs':
+            launch(HERE,['split_run.py'])
             for job in ('union_check','hit_shadow','exchange_check','sweep_check','flag_check','interpolation_check','capped_check',
                         'capped_profit','capped_integer','cover_graph','layers_check','reach_faults','linear_charge','large_excess','transition','forest','observations','tree_tests','tree_mean','contacts_check','fixed_ends','thin_ends','six_rows','ends_check','ranked_check'):
                 launch(HERE,[job+'.py'])

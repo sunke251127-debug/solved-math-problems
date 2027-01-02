@@ -19,7 +19,7 @@ theorem mass_sum (A : Fam α) (I : Finset α → Finset α) :
     A.card = ∑ i ∈ A.image I, mass A I i :=
   card_eq_sum_card_fiberwise (f:=I) (fun _ m => mem_image_of_mem I m)
 
-theorem Cut.forced (c : Cut A z I T X K) {e B : Finset α} (em : e ∈ A)
+theorem Cut.forced {reserve : ℕ} (c : Cut A z I T X K reserve) {e B : Finset α} (em : e ∈ A)
     (dis : Disjoint e B) (hit : Meets (A.erase e) B) :
     ∃ Z : Finset α, Z ⊆ B \ X ∧ Z.card+1 = mass A I (I e) ∧
       ∀ f ∈ A, I f ≠ I e → Disjoint f Z := by
@@ -48,7 +48,7 @@ theorem Cut.forced (c : Cut A z I T X K) {e B : Finset α} (em : e ∈ A)
     have eq := c.unique g (sub p) f fm xf
     exact diff (eq ▸ q)
 
-theorem Cut.replace (c : Cut A z I T X K) {e B : Finset α} (em : e ∈ A)
+theorem Cut.replace {reserve : ℕ} (c : Cut A z I T X K reserve) {e B : Finset α} (em : e ∈ A)
     (dis : Disjoint e B) :
     ∃ g : α → α, (∀ x ∈ B, g x ∉ I e) ∧ (∀ x ∈ X, g x=x) ∧
       ∀ f ∈ A, I f ≠ I e → ∀ x ∈ f, g x ∈ I f := by
@@ -67,9 +67,9 @@ theorem Cut.replace (c : Cut A z I T X K) {e B : Finset α} (em : e ∈ A)
   choose g a b d using per
   exact ⟨g,fun x h => a x h,fun x => b x,fun f h n x => d x f h n⟩
 
-theorem Cut.compress (c : Cut A z I T X K) {i : Finset α} (p : i ∈ A.image I) :
+theorem Cut.compress {reserve : ℕ} (c : Cut A z I T X K reserve) {i : Finset α} (p : i ∈ A.image I) :
     ∃ C : Finset α, C.card + mass A I i ≤ K ∧
-      (C \ X).card + mass A I i + T.card ≤ K ∧ Disjoint i C ∧
+      (C \ X).card + mass A I i + reserve ≤ K ∧ Disjoint i C ∧
       ∀ j ∈ A.image I, j≠i → ∃ u ∈ C, u ∈ j := by
   obtain ⟨e,em,rfl⟩ := mem_image.mp p
   obtain ⟨B,bc,cap,dis,hit⟩ := c.localHit e em

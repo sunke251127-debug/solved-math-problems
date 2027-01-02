@@ -67,6 +67,23 @@ For $w=0$ and $1\le j\le m$, require at least one sensitive first-round test. Pu
 
 ## Extremal set theory
 
+### Exact union in rank three at every positive slack
+
+[Manuscript](proofs/split.pdf) · [Source](proofs/split.tex) · [Checks](checks/README.md) · [Formal scope](formal/README.md)
+
+Let $t\ge3$ be the minimum transversal size. For every integer $s\ge1$ the largest union of inclusion-minimal transversals of size at most $t+s$ among hypergraphs of rank at most three is
+
+$$
+ M_3(t+s,t)=t+b+(s+2-b)\left(tb+\binom{t}{2}\right),\qquad
+ b=\max\left(1,\left\lfloor\frac{2s+7-t}{4}\right\rfloor\right).
+$$
+
+Section 1 describes every equality family. Corollary 2.2 lists all its small minimal transversals. The proof covers arbitrary nonuniform edge weights after compression and does not assume that the prescribed cover remains minimum. For $t=3$ the formula is $5s+10+\lceil3s^2/4\rceil$ by an elementary proof.
+
+The full result is **computer-assisted**. The interval $t/2<s<9t/4+1$ left by the previous paper is covered, and the equality classification includes $t=2s$. Sections 4–7 use an ordering which changes at the second cover point and a finite rational comparison. Section 8 gives a separate induction using missing pairs with two exact polynomial checks on unbounded ranges. Both routes use Section 3 for $t=3$ and the earlier high-transversal result when $t>2s,\ t\ge4$. The [Lean theorem](formal/SplitCertified.lean) proves the bound, attainment and rigidity without external computations when $t=3$, when $t\ge97,\ 2s\ge t$, or when $t\ge4,\ 4(s+2)\ge7t$. The graph enumeration and seeded stress tests are separate from these formal results.
+
+### Earlier bounds and related problems
+
 [Exact bounds above the critical budget](proofs/above.pdf) fixes the minimum blocking size $t$ and lets $s=K-t$. For each fixed $k\ge2$, plans of size at most $k+1$, sufficiently large $t$, and **all** integers $1\le s\le t/k$, the maximum number of pivotal variables is
 
 $$
@@ -86,7 +103,7 @@ $$
        \max_{1\le m\le K-t+1}tm\left(K+2-\frac{t+1}{2}-m\right),
 $$
 
-where $m$ is integral. This addresses the near-minimum question of [Damaschke and Molokov](https://doi.org/10.1016/j.jda.2009.01.003). Section 2 supplies an exterior-algebra inequality with one fixed subspace and a separate argument for covered graphs. Section 6 treats a full flag of subspaces and proves a uniform asymptotic formula for nested participation quotas without prescribing the minimum blocking size. The two-parameter result is asymptotic. [Source](proofs/hitsets.tex)
+where $m$ is integral. This addresses the near-minimum question of [Damaschke and Molokov](https://doi.org/10.1016/j.jda.2009.01.003). Section 2 supplies an exterior-algebra inequality with one fixed subspace and a separate argument for covered graphs. Section 6 treats a full flag of subspaces and proves a uniform asymptotic formula for nested participation quotas without prescribing the minimum blocking size. This earlier two-parameter result is asymptotic. [Source](proofs/hitsets.tex)
 
 For a proof of the application using polynomial interpolation alone, see Section 7.1. Encode a set by the monic polynomial with those roots. Products of evaluations distinguish the points. Section 7.2 also proves the two-sided flag inequality for sets with varying sizes. [Finite checks of the polynomial argument](checks/interpolation_check.py)
 

@@ -1,0 +1,1552 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx,xcolor,enumitem,microtype,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{17354B}
+\definecolor{sea}{HTML}{096A62}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea,
+pdftitle={Small minimal transversals in rank three with prescribed transversal number},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{ink}\small Small minimal transversals in rank three}
+\fancyhead[R]{\color{ink}\small Exact bounds and equality}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\N}{\mathbb N}
+\newcommand{\bn}[1]{\binom{#1}{2}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\floor}[1]{\lfloor#1\rfloor}
+\newcommand{\ceil}[1]{\lceil#1\rceil}
+\newcommand{\sep}{\smallskip\noindent}
+\setlist{leftmargin=1.5em,itemsep=2pt,topsep=4pt}
+\setlength{\emergencystretch}{1.45em}
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\TT}{\mathsf T}
+\newcommand{\DD}{D_{k,t}}
+\newcommand{\bb}{\mathop{\bigwedge}\nolimits}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\vc}{\operatorname{v}}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Small minimal transversals in rank three\\[4pt]
+with prescribed transversal number\par}
+\vspace{7pt}
+{\small Research manuscript \quad $\cdot$ \quad 2 January 2027\par}
+\end{center}
+\begin{abstract}
+For a hypergraph of rank at most three with transversal number $t\ge3$,
+we determine the largest possible union of its inclusion-minimal
+transversals of size at most $t+s$, for every positive integer $s$.
+We also determine all the equality families. The proof for $t=3$ is
+elementary. For the general bound we use an ordering that changes its
+sampling rule at the second point of a prescribed cover. The probability
+of a first edge pays for its weight. Additional first-edge events pay for
+vertices outside a common core. We give an analytic large-parameter
+estimate and exact finite certificates. A second proof charges missing
+pairs directly and checks polynomial inequalities over unbounded ranges. The general proof is
+computer-assisted. Separate Lean files check specified parts of it.
+\end{abstract}
+
+\section{The result}
+All families are finite, have no empty edge, and have no repeated edges.
+A transversal meets every edge. Write $\tau(\cH)$ for the minimum cardinality
+of a transversal and $\rk(\cH)$ for the maximum edge size.
+Let $U_K(\cH)$ be the union of all inclusion-minimal transversals
+of size at most $K$. We seek the exact value of
+\[
+          M_3(K,t)=\max_{\rk(\cH)\le3,\ \tau(\cH)=t}|U_K(\cH)|.
+\]
+For instance, if the edges are feasible ways to complete a task, a set
+of unavailable participants blocks completion precisely when it is a
+transversal. A point in a minimal blocking set of size at most $K$ can
+change the answer at that budget. Conversely, trimming a blocking set
+of size at most $K$ to a minimal one shows that the union above suffices
+to test every such set.
+
+Take $K=t+s$, $A=s+2$ and write
+\[
+ R(t,s)=\max_{1\le b\le s+1}
+ \left\{t+b+(A-b)\left(tb+\binom t2\right)\right\},
+ \qquad
+ b_*=\max\left(1,\left\lfloor\frac{2s+7-t}{4}\right\rfloor\right).
+\]
+\begin{theorem}\label{thm:main}
+For integers $t\ge3$ and $s\ge1$,
+\[
+                         M_3(t+s,t)=R(t,s).
+\]
+The maximizing integer is uniquely $b_*$. Apart from isolated vertices,
+all equality families are obtained as follows. Take disjoint sets $T,S$
+of sizes $t,b_*$ and put $X=T\cup S$. For every pair $e$ in $X$ meeting
+$T$, take a set $Z_e$ of $m=A-b_*$ fresh points. All these sets are
+disjoint from one another and from $X$. Take the triples
+$e\cup\{z\}$ for every $z\in Z_e$, and optionally any collection of
+triples in $X$ meeting $T$.
+\end{theorem}
+In particular the same maximum holds among three-uniform families.
+When $2s\le t$ one has $b_*=1$. For $t=3$ the answer takes the form
+\[
+      b_*=1+\lfloor s/2\rfloor,\qquad
+      M_3(3+s,3)=5s+10+\left\lceil 3s^2/4\right\rceil .
+\]
+For example $t=3,s=5$ gives six core points, twelve pairs and
+four private points per pair, hence $54$ points.
+
+\begin{proof}[Optimization and construction]
+The forward difference of the expression being maximized, doubled,
+is $2+t(2s+3-t-4b)$. For $t\ge3$ it cannot vanish and is positive
+exactly when $4b\le 2s+3-t$. This gives the stated $b_*$,
+which is at most $s$, so $m\ge2$. Substitution by parity gives
+the formula for three cover points.
+
+The set $T$ is a transversal. Replacing private points in any transversal
+by endpoints of their pairs cannot increase its size.
+A core set of size less than $t$ misses both a point of $T$ and
+at least one further core point, hence misses an indexed pair.
+For every index $e$ the set
+\begin{equation}\label{eq:Fe}
+                   F_e=(X\setminus e)\cup Z_e
+\end{equation}
+hits all triples, including the optional ones, and has size $K$.
+Each point of $Z_e$ is indispensable. For $y\in X\setminus e$
+retain one endpoint of $e$ in $T$ and replace the other by $y$.
+A triple of this new group meets $F_e$ only at $y$.
+Thus $F_e$ is minimal. Every point occurs, proving the lower bound.
+\end{proof}
+
+\paragraph{Prior work and scope.}
+Damaschke and Molokov~\cite[Theorems 12 and 18, Proposition 13]{dm}
+studied this union, solved the rank-two problem, and used a core with
+private extensions. They asked just before Corollary 19 how the excess
+of the budget over the minimum enters the main term at rank three.
+Amburg and coauthors~\cite[Theorem 3]{amb} used a bound on this union
+to recover a planted hitting set. The lower bound restricted to pairs
+meeting $T$ and a weighted inequality for a prescribed cover appear
+in~\cite{union}. Earlier work in this project~\cite[Sections 6--9]{above}
+settles the value for $t\ge2s$ and for $s\ge9t/4+1$, and describes
+equality in the strict high-transversal range and the large-slack range.
+We close the intervening interval and also obtain rigidity at $t=2s$.
+
+At $K=t$ the problem becomes the maximum order of a critical hypergraph,
+as explained in~\cite{union}. That case is excluded here.
+The classical connection between critical hypergraphs and intersecting
+set pairs is due to Tuza~\cite{tuza}. See also~\cite{glt,kl,bai3,bai}.
+For ordinary intersecting set pairs, the asymptotic ground-set bound
+of Iarovikova et al.~\cite{iklls} and the exact results in Bai's
+public project~\cite{baituza} include no prescribed cover of the
+two-element side. Maximizing over all transversal numbers loses that
+constraint. Skew systems~\cite{fang} have only one direction of
+cross-intersection. The weighted inequalities of~\cite{wu} and
+the singular-space results of~\cite{yue} concern related constraints.
+Section~\ref{sec:race} proves the covered two-element probability
+inequality directly and retains additional outcomes needed for exactness.
+
+\section{A graph theorem and the reduction}\label{sec:graph}
+A witness for an edge $e$ of a simple graph $G$ is a vertex set
+$C_e$ disjoint from $e$ meeting every other edge. Fix a vertex cover
+$T$ of size $t$, and keep all its points even if isolated. Write
+$U=V(G)\setminus T$, with no isolated point of $U$. Give each edge
+a positive integer weight $m_e$ subject to
+\begin{equation}\label{eq:witness}
+                    |C_e|+m_e\le K,\qquad
+                    F=t+|U|+\sum_e m_e .
+\end{equation}
+There is no requirement that $T$ remain minimum after a reduction.
+
+\begin{theorem}[Prescribed cover]\label{thm:graph}
+If $t=3,s\ge1$ or if $t\ge4,s\ge t/2$, then $F\le R(t,s)$.
+Equality requires the graph on $T\sqcup S$, $|S|=b_*$,
+with all pairs meeting $T$ and all weights $A-b_*$.
+Conversely that graph attains the bound.
+\end{theorem}
+
+\begin{proof}[Deduction of Theorem~\ref{thm:main} from Theorem~\ref{thm:graph}]
+For $t\ge4$ and $t>2s$ the result, including equality, follows from
+\cite[Theorem of Section 7 and the recovery in Section 6]{above}.
+For $b_*=1$ every pair and triple of $X$ meets $T$.
+We give the reduction in full for the other cases. It works for
+any rank-at-most-three family $\cH$ with a minimum transversal $T$.
+Choose an inclusion-minimal subfamily $\cG\subseteq\cH$ preserving all
+transversal tests of size at most $K-1$.
+Each $f\in\cG$ has a set $B_f$ of size at most $K-1$ avoiding $f$
+and meeting all other members of $\cG$.
+Indeed a test lost by deleting $f$ has this property.
+The transversal number is still $t$, since any smaller transversal
+would pass an original test. Every minimal transversal of $\cH$
+of size at most $K$ is still minimal for $\cG$, by applying preservation
+to its one-point deletions. In particular $U_K(\cH)\subseteq\supp\cG$,
+where $\supp$ denotes the union of the edges.
+
+Pad each edge of $\cG$ separately with fresh private points to a triple.
+This leaves $T$ a minimum transversal, by replacing each padding point
+in a transversal by an original point of its edge.
+The $B_f$ are still witnesses. Choose an inclusion-minimal subfamily
+of the padded triples covering the entire padded support outside $T$.
+In each chosen triple mark a point outside $T$ private to that triple
+in the chosen subfamily. Erase the marks, grouping equal remaining pairs
+$e$ into a graph with weight $m_e$ the group size.
+Every pair meets $T$. The graph includes $T$ and all unmarked exterior
+points. All of $T$ was in the padded support by minimality of $T$.
+Thus the right side $F$ in~\eqref{eq:witness} is exactly the size
+of the padded support.
+
+For a chosen triple in group $e$ its original witness contains the
+$m_e-1$ other marks of the group. Delete them. Replace any remaining
+mark of a different group $g$ by a point of $g\setminus e$, discard
+duplicates and intersect with the graph vertex set. This meets every
+other pair and avoids $e$. Its size is at most $K-m_e$.
+The graph theorem now gives the desired upper bound.
+
+In equality, there was no padding and $U_K(\cH)=\supp\cG$.
+The chosen triples have the asserted groups on $X$.
+For a chosen triple $e\cup\{z\}$, let its witness miss $a$ points
+of $X\setminus e$. Retaining a fixed endpoint in $T$ and replacing
+the other by each missed point forces $a$ distinct other groups in full.
+Hence the witness has size at least
+\[
+           |X|-2-a+(m-1)+am=K-1+(m-1)a .
+\]
+It follows that $a=0$ and the witness is $F_e\setminus\{z\}$.
+Consequently every edge of $\cG$ meets every $F_e$.
+Such an edge meets $T$. If it has just one point in $X$, that point
+is in $T$, and the edge would need to meet $|X|-1>2$ private groups.
+With exactly two points in $X$ their pair is indexed and forces a
+triple in that group. The remaining possibility is a triple in $X$.
+
+Finally, each mark belongs to an original minimal transversal of size
+at most $K$ that remains minimal for $\cG$. Its only incident edge in
+$\cG$ is the chosen triple. Thus the transversal avoids the pair and
+contains the whole group. The same replacement count now gives
+$K+(m-1)a$ as a lower bound, so this transversal is $F_e$.
+All edges of $\cH$ therefore meet every $F_e$ and $T$, and the preceding
+classification applies to them too. This also rules out extra vertices
+outside $\supp\cG$ except isolated ones.
+\end{proof}
+
+\begin{corollary}\label{cor:list}
+For each extremal family, the complete list of its minimal transversals
+of size at most $K$ consists of
+\[
+       T,\qquad X\setminus\{i\}\quad(i\in T),\qquad
+       F_e\quad(e\subseteq X,\ |e|=2,\ e\cap T\ne\varnothing).
+\]
+In particular the number is $1+t+tb_*+\binom t2$, independently
+of the optional triples.
+\end{corollary}
+\begin{proof}
+A minimal transversal containing a private point must avoid both
+endpoints of its pair. The preceding count gives $F_e$.
+A transversal on $X$ must cover the graph of indexed pairs. Conversely
+each such cover meets the optional triples. Its complement is independent,
+and the maximal independent sets are precisely $S$ and the singletons
+in $T$. All the corresponding covers have size at most $K$.
+\end{proof}
+
+\subsection{The complete internal graph}
+Write $D=G[T]$ and $b_i=|S_i|$ with $S_i=N(i)\cap U$.
+Suppose $D$ is complete. A witness for $iy$, $y\in U$, must contain
+$T\setminus\{i\}$ and $S_i\setminus\{y\}$.
+An internal edge $ij$ forces $T\setminus\{i,j\}$ and $S_i\cup S_j$.
+Thus $m_{iy}\le A-b_i$ and $m_{ij}\le A-|S_i\cup S_j|$.
+Put $d_{ij}=|S_i\triangle S_j|$. A point in exactly $a$ rows contributes
+$a+a(t-a)\ge t$ to $\sum_i b_i+\sum_{i<j}d_{ij}$. Consequently,
+with $c=(t-1)/2$,
+\begin{align}
+ F&\le t+\sum_i f(b_i)-(1/2-1/t)\sum_{i<j}d_{ij},\label{eq:complete}\\
+ f(b)&=b(A-b)+b/t+c(A-b).\nonumber
+\end{align}
+In the graph theorem's range the integer maximum of $f$ on all
+nonnegative integers is uniquely at $b_*$ by the forward difference,
+and $R(t,s)=t+tf(b_*)$. Since $1/2>1/t$, equality forces identical
+rows and saturation of every weight. This gives precisely the asserted
+graph. The complementary core of each pair is a valid witness there.
+
+\subsection{Induction on the cover size}
+For $t=3$ see Section~\ref{sec:three}. For $t\ge4$ use induction on $t$
+for all $s\ge t/2$ simultaneously.
+If $F\ge R(t,s)$, then $T$ is necessarily minimum.
+Indeed, deleting an isolated point of $T$ loses one point of the score.
+If there are no isolated points and a smaller cover exists, choose a
+cover of size $t-1$ by enlarging one. This leaves the score unchanged.
+Either case is impossible, because
+\begin{equation}\label{eq:lower-t}
+                   R(t,s)>1+R(t-1,s+1).
+\end{equation}
+To see this, the maximizing $b'$ for $(t-1,s+1)$ is at least two.
+Use $b'-1$ at $(t,s)$, keeping the same core size and private group
+size $m'\ge2$. The number of indexed pairs increases by $b'-1$.
+This proves~\eqref{eq:lower-t}.
+
+We may also take every witness to have minimum size and every weight
+to be $K-|C_e|$. These choices are independent across edges and only
+increase the score. An upper bound for this enlarged score proves
+the original bound, and in equality no weight could have increased.
+Now $|C_e|\ge t-1$, since adjoining one endpoint yields a cover.
+Thus $1\le m_e\le s+1$. The dependence on minimum covers starts here,
+after~\eqref{eq:lower-t}, and is not assumed in the reduction.
+
+The induction uses the large-slack comparison of Section~\ref{sec:large-s}.
+For the remaining cases, Sections~\ref{sec:race}--\ref{sec:finite}
+prove strictness whenever $D$ is incomplete. They only use the
+induction hypothesis at $t-1$. The complete case has already been
+settled by~\eqref{eq:complete}. Section~\ref{sec:symbolic} gives a
+second induction step which also covers every $t\ge4$, $2s\ge t$.
+
+\section{Three cover vertices without computation}\label{sec:three}
+We prove the graph bound directly for $t=3$ and every $s\ge1$.
+There is no hypothesis of minimality on the specified cover here.
+Put $x=A/2$, $\xi_i=b_i-x$, and
+$\delta=\tfrac14\mathbf1_{\{A\text{ odd}\}}$.
+The proposed value satisfies
+\[
+ R(3,s)-3=3x^2+2A+\delta,\qquad
+ \sum_i b_i(A-b_i)=3x^2-\sum_i\xi_i^2 .
+\]
+We use the elementary bound, for any real coefficients $\alpha_i$,
+\begin{equation}\label{eq:three-square}
+    \sum_i\alpha_i b_i-\sum_i\xi_i^2
+       \le x\sum_i\alpha_i+\frac14\sum_i\alpha_i^2 .
+\end{equation}
+An exterior edge $iy$ has reference weight $A-b_i$. An internal edge
+$ij$ has reference weight $A-|S_i\cup S_j|$. Call the positive part
+of the excess above the reference a saving.
+For an exterior edge, if $J$ consists of the cover vertices other than
+$i$ omitted by its witness, its saving is at most
+\[
+ \left(|J|-\left|\bigcup_{j\in J}(S_j\setminus S_i)\right|\right)_+ .
+\]
+Indeed all these neighbours and $S_i\setminus\{y\}$ are forced.
+Here $J$ is independent, none of its members is adjacent to $i$,
+and $y$ belongs to none of their exterior neighbourhoods.
+In particular omitting just $j$ helps only for $S_j\subseteq S_i$,
+and then only on the $b_i-b_j$ edges with $y\notin S_j$.
+An omitted point on an internal edge must be nonadjacent to both endpoints.
+
+If the internal graph is complete we are done by the complete case
+of Section~\ref{sec:graph}. In the other cases we prove strictness.
+
+\paragraph{Two internal edges.}
+Let these be $12,23$. There is no internal saving, and all exterior
+savings together are at most $|b_1-b_3|$.
+Also $|U|-|S_1\cup S_2|-|S_2\cup S_3|\le-b_2$.
+Thus the difference of $F-3$ from $3x^2+2A$ is at most
+$1/2-b_2-\xi_2^2<0$, using~\eqref{eq:three-square} on rows 1 and 3.
+
+\paragraph{One internal edge.}
+Let it be $12$ and put $w=|S_3\setminus(S_1\cup S_2)|$.
+It suffices to show that $w$ plus all savings, less $\sum_i\xi_i^2$,
+is strictly below $A$. If $w=0$ the internal saving is at most one
+and exterior savings are at most $|b_1-b_3|+|b_2-b_3|$,
+since $1,2$ cannot be omitted together.
+Equation~\eqref{eq:three-square} bounds the required expression by
+$1+6/4<A$. If $w>0$ only row 3 can save.
+When neither, just one (say $S_1$), or both of $S_1,S_2$ lie in $S_3$,
+respectively, $w$ plus the savings is at most
+\[
+                  b_3,\qquad 2(b_3-b_1),\qquad 2b_3-b_1-b_2 .
+\]
+For the last bound, subtract $|S_1\cup S_2|$ from $b_3$ for $w$
+and $|S_1\cap S_2|$ from $b_3$ for the saving.
+After subtracting the squares these bounds are at most
+$x+1/4,2,3/2$, respectively, all below $A$.
+
+\paragraph{No internal edges.}
+Let $p_i$ count exterior points belonging only to $S_i$,
+and $q_i$ those belonging to the other two sets but not to $S_i$.
+We must bound $|U|$ plus exterior savings, less $\sum_i\xi_i^2$,
+strictly by $2A=4x$.
+Charge $|b_i-b_j|$ for each pair comparable by inclusion.
+This pays for all single omissions. If both $j,k$ are omitted on
+an edge of row $i$, its exterior endpoint is private to $S_i$ and
+the additional forced set has size $p_j+p_k+q_i$.
+If this size is zero the two comparisons pay for both units.
+If it is one and one set is contained in $S_i$, that comparison
+pays for the one unit. Hence an extra charge can only be needed when
+\[
+                  p_i>0,\qquad p_j=p_k=0,\qquad q_i=1.
+\]
+There is at most one such row. It is incomparable with both other rows,
+$|U|=b_i+1$, and savings are at most
+$p_i+|b_j-b_k|=p_i+|q_k-q_j|\le b_i$.
+The expression is then at most $2x+2<4x$.
+
+Otherwise order the row sizes as $a\ge b\ge d$.
+The following upper bounds on $|U|$ plus the comparison charges
+follow by taking the union along the indicated inclusions.
+Equal sets may be ordered arbitrarily within a chain.
+\[
+\begin{array}{lll}
+\toprule
+\text{Inclusions} &\text{Linear bound}&\text{After subtracting the squares}\\
+\midrule
+\text{none}& a+b+d &3x+3/4\\
+\text{one, sizes }u\ge v,\ \text{other size }w &2u-v+w &2x+3/2\\
+\text{two, common largest}&3a-b-d &x+11/4\\
+\text{two, common smallest}&2a+2b-3d &x+17/4\\
+\text{chain}&3a-2d &x+13/4\\
+\bottomrule
+\end{array}
+\]
+For example a common smallest set is in the intersection of the
+larger two, so the union has size at most $a+b-d$.
+Every entry in the last column is strictly below $4x$ for $x\ge3/2$.
+This proves the strict bound and completes the analytic case $t=3$.
+
+\section{The missing-pair estimate for large slack}\label{sec:large-s}
+Here we improve the cutoff in~\cite[Section 8]{above} by keeping
+the product of the two directed differences and sharing the rounding
+allowance among all $t-1$ partners. Assume $t\ge4$ and
+$A=s+2\ge7t/4$. The estimate does not require $T$ to be minimum.
+With $D=G[T]$, put $r_i=t-1-\deg_D i$, $u_{ij}=|S_i\setminus S_j|$
+and $d_{ij}=u_{ij}+u_{ji}$. On a missing pair $ij$ write
+$u=u_{ij},v=u_{ji}$ and let $w$ count common nonneighbours other than
+$i,j$. Define
+\[
+ E_{ij}=u(1-v/r_i)_++v(1-u/r_j)_+,\qquad
+ I_{ij}=(r_i+r_j-2-2w)/2 .
+\]
+These denominators are positive on missing pairs. Sum the exterior
+savings estimate of Section~\ref{sec:three} over all exterior edges.
+For row $i$ the forced union of additional neighbours has size at least
+$\sum_{j\in J}u_{ji}/r_i$ whenever $J$ is nonempty, since
+$|J|\le r_i$. A skipped $j$ is possible on $iy$ only for
+$y\in S_i\setminus S_j$. Taking positive parts separately gives
+$\sum E_{ij}$ as an upper bound. Every omitted point on an internal
+edge yields a triple spanning exactly that edge of $D$. Counting
+each such triple with weight half on each missing pair gives
+$\sum I_{ij}$ as an upper bound on internal savings.
+The support estimate in~\eqref{eq:complete} now yields
+\[
+ F\le t+\sum_i f(b_i)+\sum_{ij\ \mathrm{missing}} Q_{ij},
+\qquad Q_{ij}=-A+(b_i+b_j)/2+d_{ij}/t+E_{ij}+I_{ij}.
+\]
+
+Put $x=(A-c+1/t)/2$, the real maximizer of $f$, and $f_*=f(b_*)$.
+We show that every missing pair satisfies
+\begin{equation}\label{eq:neg}
+ Q_{ij}<\frac{(b_i-x)^2+(b_j-x)^2-1/2}{t-1}
+       \le\frac{(f_*-f(b_i))+(f_*-f(b_j))}{t-1}.
+\end{equation}
+The second inequality follows by rounding $x$ to the nearest integer.
+All deficits are nonnegative, so a single missing pair implies strictness
+after summation.
+
+Let $h=t-1$, $\alpha=1/2+1/t$, $\zeta=1+1/t$ and
+$\eta=\zeta^2/4$. Write $L=r_i+r_j$. Since $w\ge\max(0,L-t)$,
+\[
+ 2I_{ij}\le\min(L-2,2t-2-L), \qquad
+ I_{ij}+\eta L\le(t-2)/2+\eta t ,
+\]
+using $\eta\le1/2$. If $E_{ij}=0$, use $d_{ij}\le b_i+b_j$
+and $I_{ij}\le(t-2)/2$. Completing squares in $b_i,b_j$ bounds
+the left side minus the middle of~\eqref{eq:neg} by
+\[
+ -A+2\alpha x+h\alpha^2/2+(t-2)/2+1/(2h)
+ \le -t/2+7/8+1/t+1/(2t^2)+1/(2h)<0.
+\]
+
+Otherwise order the pair so that $D=u-v=b_i-b_j\ge0$. We claim
+\begin{equation}\label{eq:arc}
+ d_{ij}/t+E_{ij}+I_{ij}\le(t-2)/2+\Phi(D),\qquad
+ \Phi(D)=h\alpha^2+D/2+D^2/(4h).
+\end{equation}
+If just one summand of $E_{ij}$ is positive, then
+$E_{ij}\le u-uv/h$, using $u\ge v$ even if it is the second one.
+Consequently
+\[
+ d_{ij}/t+E_{ij}
+ \le \zeta D+(2\alpha-D/h)v-v^2/h
+ \le\zeta D+(2\alpha h-D)^2/(4h)=\Phi(D).
+\]
+If both are positive, $1/r_i+1/r_j\ge4/L$ gives
+\[
+ d_{ij}/t+E_{ij}\le\zeta D+2\zeta v-4v(v+D)/L
+ \le\max\{\zeta D,\eta L+\zeta D/2\}.
+\]
+Indeed, for $2D\ge\zeta L$ use the first term. Otherwise the quadratic
+increment over $\zeta D$ is at most
+$(\zeta L-2D)^2/(4L)\le\zeta(\zeta L-2D)/4$.
+The previous square shows $\Phi(D)\ge\zeta D$. Also
+\[
+ \Phi(D)-\eta t-\zeta D/2
+    =\frac{(D-h/t)^2}{4h}+\frac{(t-3)(t+1)}{4t^2}\ge0 .
+\]
+This proves~\eqref{eq:arc}.
+
+Finally, set $P=(b_i+b_j)/2-x$. Then
+$(b_i-x)^2+(b_j-x)^2=2P^2+D^2/2$. Use
+$P-2P^2/h\le h/8$ and $D/2-D^2/(4h)\le h/4$
+in~\eqref{eq:arc}. The difference in~\eqref{eq:neg} is at most
+\[
+ -A+x+3h/8+(t-2)/2+h\alpha^2+1/(2h)
+ \le -3/8+1/(2t)-1/t^2+1/(2h)<0.
+\]
+Both substitutions use $A\ge7t/4$. This proves the strict bound.
+
+\section{A probability inequality for a prescribed cover}\label{sec:race}
+Let $T$ be a vertex cover of size $t\ge3$ in a finite simple graph $G$.
+Put $U=V(G)\setminus T$ and $S_i=N(i)\cap U$ for $i\in T$.
+Assume for now that there are no isolated vertices.
+For each edge $e$ let $C_e$ avoid $e$ and meet all other edges.
+Require $|C_e|\ge t-1$, as holds when $T$ is minimum. Write
+\begin{gather*}
+  W_e=C_e\cup e,\quad b=b_e=|W_e|-t\ge1,\quad
+  \ell=|T\setminus W_e|,\\
+  h=t+b,\qquad c=(t-1)/2,\qquad z=c+b,\qquad H=z+\ell .
+\end{gather*}
+In particular $|U\cap W_e|=b+\ell$. Every neighbour of either endpoint
+belongs to $W_e$. No point of $T\setminus W_e$ is adjacent to either
+endpoint, and no two points outside $W_e$ are adjacent.
+
+Use the following \emph{one} random ordering for all edges.
+\begin{enumerate}
+\item Take the first point uniformly from $T$.
+\item Until the second point of $T$ appears, choose from the remaining
+points proportionally to weights $1/2$ on $T$ and $1$ on $U$.
+\item After the second point of $T$, order the remaining points uniformly.
+\end{enumerate}
+Before the switch, ignoring any fixed subset of $U$ leaves the same rule
+on the retained points. This follows either by conditioning on the next
+retained point or by using independent exponential clocks with the stated
+rates. After the switch, relative orders are uniform again.
+
+\begin{lemma}[The primary events]\label{lem:primary}
+The probability that both endpoints of $e$ precede all of $C_e$ is
+\begin{align}
+ P_{\rm in}&=\frac{1}{tH}
+ \left(1+\frac{2\ell}{h-1}+\frac{\ell(\ell-1)}{h(h-1)}\right),
+                         &&e\subset T,\label{eq:in}\\
+ P_{\rm out}&=\frac{1}{tH}
+ \left(1+\frac{\ell}{h-1}+\frac{\ell(\ell-1)}{h(h-1)}
+ +\frac{\ell}{2(H-1)}\left(1+\frac{\ell-1}{h-1}\right)\right),
+                         &&|e\cap T|=1.\label{eq:out}
+\end{align}
+Both are at least $1/(tz)$, strictly so when $\ell>0$.
+\end{lemma}
+
+\begin{proof}
+Call the first two points of $T$ the leaders and call a point of
+$T\setminus W_e$ skipped. Ignore $U\setminus W_e$.
+After the first leader the total rate is $H$.
+If $e$ is internal, no exterior point can occur before the second leader
+in the event being counted. The leaders may be the two endpoints,
+one endpoint and a skipped point in either order, or two skipped points.
+In the latter two cases the conditional probabilities of finishing
+successfully after the switch are $1/(h-1)$ and $2/[h(h-1)]$.
+This gives~\eqref{eq:in}.
+
+For $e=ix$ with $i\in T$ and $x\in U$, the first leader can be $i$
+followed immediately by $x$. This gives $1/(tH)$.
+If the second leader occurs before $x$, the leaders must be $i$ and
+a skipped point in either order, or both skipped. These cases give
+the next two terms. In the remaining case a skipped leader is followed
+by $x$. At rate total $H-1$ the next point must be $i$ or another skipped
+leader. In the latter case $i$ must come first among the remaining $h-1$
+points of $W_e$. This gives the last term.
+
+Here is a quantitative comparison we will also use below.
+For $\ell\ge1$ put $n=h-1$ and $k=\ell-1$, so that $2z=n+b$.
+For either probability,
+\begin{equation}\label{eq:bonus}
+ P-\frac1{tz}\ \ge\
+ \frac{\ell}{tHn}
+ \left(\frac b{n+b}+\frac{2k^2}{h(h+2k)}\right).
+\end{equation}
+Indeed, multiplying the difference by $tHn/\ell$ gives
+$2b/(n+b)+k/h$ in~\eqref{eq:in}. In~\eqref{eq:out} it gives
+\[
+ \frac b{n+b}+k\left(\frac1h-
+     \frac{n-b}{(n+b)(n+b+2k)}\right).
+\]
+The fraction subtracted in parentheses is at most $1/(h+2k)$
+since $b\ge1$. This proves the comparison.
+\end{proof}
+
+The primary events are disjoint. The last endpoint of the successful
+edge completes that edge strictly before any other.
+In particular the argument proves
+$\sum_e 1/[t(c+b_e)]\le1$ without exterior algebra.
+For the support term we must also count some outcomes in which
+one point of the witness is early.
+
+\begin{lemma}[Additional events]\label{lem:extra}
+For each $j\in C_e\cap T$ and each endpoint $a$ of $e$ nonadjacent
+to $j$, let $v$ be the other endpoint and put $q_j=|S_j\setminus W_e|$.
+There is an additional event of probability
+\begin{equation}\label{eq:extras}
+  \begin{cases}
+   \displaystyle\frac1{2t(H+q_j)(h+\ell-2+q_j)},&a\in T,\\[5pt]
+   \displaystyle\frac1{2t(H+q_j)(H-1+q_j)},&a\in U .
+  \end{cases}
+\end{equation}
+All these events and the primary events are pairwise disjoint.
+\end{lemma}
+\begin{proof}
+Require that the first point of $T$ be $j$, and that the next two
+points in the order restricted to $T\cup W_e\cup S_j$ be $a,v$,
+in that order. The initial rate after $j$ is $H+q_j$.
+If $a\in T$, it triggers the switch, leaving $h+\ell-2+q_j$
+points of the restricted set. Otherwise $v$ is chosen at rate $1/2$
+out of $H-1+q_j$. This proves~\eqref{eq:extras}.
+
+All ignored points are exterior and adjacent to none of $j,a,v$.
+Thus the edges completing first are exactly $e$ and, if present, $jv$.
+In a tie, $e$ is the unique first edge avoiding the first point $j$.
+In the unique-completion case, a primary claim would have to come
+from $e$, which is impossible since $j\in C_e$. In either case
+$j$ and $e$ are identified by the outcome, and $a$ is the earlier endpoint.
+\end{proof}
+
+\subsection{Accounting for the vertices}
+For an endpoint $a$ write $d_a=\deg_G(a)$ and
+\[
+ r_a=\begin{cases}
+   t-1-|N(a)\cap T|,&a\in T,\\
+   t-d_a,&a\in U,
+ \end{cases}
+ \qquad \lambda_a=\begin{cases}1,&a\in T,\\2,&a\in U.\end{cases}
+\]
+On $e=iv$, $i\in T$, put $d=d_i,D=d_v,r=r_i,v'=r_v$.
+There are exactly $r_a-\ell$ additional events for endpoint $a$.
+Write $P_e$ for the total probability assigned to $e$.
+The following identity explains the half weight at the cover vertices:
+\begin{equation}\label{eq:account}
+ \sum_{e}\left(m_e+\frac1t+\frac1{2t}
+       \sum_{a\in e}\frac{\lambda_a r_a}{d_a}\right)
+       =\sum_e m_e+|U|+c .
+\end{equation}
+Indeed the internal nonedges contribute $[\binom t2-|G[T]|]/t$,
+and the exterior points contribute $|U|-(|G|-|G[T]|)/t$,
+where graph sizes in this identity count edges.
+
+Return to $K=t+s$, $A=s+2$, and $m_e=A-b_e$. Define
+\[
+ Z=\frac{R(t,s)-t+c}{t}
+   =\max_{1\le b\le s+1}(A-b+1/t)(b+c).
+\]
+The primary probability alone pays for $m_e+1/t$, since $Z/z\ge m_e+1/t$.
+Define the scaled difference
+\begin{equation}\label{eq:credit}
+ L_e=2t\bigl(tZP_e-m_e-1/t\bigr)-
+             \sum_{a\in e}\frac{\lambda_a r_a}{d_a}.
+\end{equation}
+If $\sum_e L_e\ge0$, disjointness and~\eqref{eq:account} give
+$t+|U|+\sum_e m_e\le R(t,s)$. A strict sum gives a strict bound.
+The scaling by $2t$ is only to simplify integer verification.
+
+\section{An analytic comparison}\label{sec:large}
+From here on take $s\ge t/2$ and assume $T$ minimum unless stated
+otherwise. The witness constraint gives $1\le b\le s+1$,
+$1\le d_a\le K$ for every supported vertex $a$, and $q_j\le K$.
+Moreover $d_a\ge t-r_a$ even inside $T$, since every point of a
+minimum cover has a neighbour outside it. We may use $m_e=A-b_e$
+or a smaller positive weight.
+
+\begin{lemma}\label{lem:large}
+For $t\ge80$ every $L_e$ is nonnegative, strictly positive if
+$r_i+r_v>0$ or $b_e$ differs from the maximizing integer.
+\end{lemma}
+\begin{proof}
+Write $N=s+(t+2)/2$. We have $N>t$, $N>z$, $K<3N/2$, and
+$h-1=z+c<3N/2$. Completing the square gives
+\begin{equation}\label{eq:Z}
+        Z\ge\frac{(A+c+1/t)^2-1}{4}>\frac{N^2}{4}.
+\end{equation}
+Indeed the real maximizing argument is in $[1,s+1]$ and an integer
+is within $1/2$. Compare in units before scaling by $2t$
+in~\eqref{eq:credit}. For a long witness, $z\ge13N/20$, the primary
+price alone suffices. In fact
+\[
+ Z/z-(A-b+1/t)>
+ (z-N/2)^2/z-1/2-1/t\ge 9N/260-1/2-1/t>3/2,
+\]
+where the middle bound uses monotonicity for $z>N/2$.
+This covers both endpoint costs since $d_a\ge1$ and $r_a<t$.
+
+Assume now $z\le13N/20$. For an endpoint $a$ with $r_a=r$,
+the additional events of Lemma~\ref{lem:extra} number $r-\ell$.
+From~\eqref{eq:extras} and~\eqref{eq:Z} their individual prices
+after multiplying by $tZ$ exceed the following bounds.
+\[
+\begin{array}{c|cc|cc}
+\toprule
+ & (H+K)/N & (h+\ell-2+K)/N
+ &a\in T&a\in U\\
+ &\text{upper}&\text{upper}&\text{lower}&\text{lower}\\
+\midrule
+\ell\le t/3 & 5/2 & 3 & 1/60 & 1/50\\
+\text{all }\ell & 63/20 & 73/20 & 1/92 & 1/80\\
+\bottomrule
+\end{array}
+\]
+For instance, with upper bounds $u,v$ in the first two columns
+the prices exceed $1/(8uv)$ and $1/(8u^2)$, respectively.
+
+If $0<\ell\le t/3$, the primary price exceeds $Z/z$ by more
+than $\ell/[12(t+1)]$. Indeed in~\eqref{eq:bonus}
+$Z/[H(h-1)]>1/12$ and $b/(h-1+b)\ge1/(t+1)$.
+For $0\le\ell\le t/3$, use the chord bound
+\[
+ \frac r{d_a}\le\frac r{t-r}
+ \le \frac{\ell}{t-\ell}+\frac{t(r-\ell)}{t-\ell}
+ \le \frac{\ell}{2t/3}+\frac32(r-\ell).
+\]
+The additional events pay strictly for the linear terms
+$\lambda_a\,3(r-\ell)/(4t)$ whenever $r>\ell$.
+The two constant costs total at most $3\ell/[2t(2t/3)]$,
+which is strictly funded for $\ell>0$.
+
+If $\ell>t/3$, the primary price exceeds $Z/z$ by more than
+$\ell/53$. To check this, put $k=\ell-1$ and $n=h-1$.
+For $t/3<\ell\le t/2$ the parentheses in~\eqref{eq:bonus}
+are at least $1/10$. Use the first term if $b\ge t/8$.
+Otherwise $h\le71k/20$ and the second term alone suffices.
+Here $H,n\le23N/20$, giving a surplus per skipped point greater
+than $1/[40(23/20)^2]>1/53$. For $\ell>t/2$ the parentheses
+are at least $1/6$. Use the first term if $b\ge t/4$,
+and otherwise $h\le13k/5$. With $H\le33N/20$ and $n\le23N/20$
+we obtain more than $1/[24(33/20)(23/20)]>1/53$.
+This pays for $3\ell/(2t)$. The additional events pay strictly
+for $\lambda_a(r-\ell)/(2t)$ whenever $r>\ell$, which finishes
+the proof since $d_a\ge1$.
+\end{proof}
+
+\begin{prop}\label{prop:analytic}
+For $t\ge97$, $2s\ge t$, the prescribed-cover theorem and hence
+the hypergraph theorem have a proof independent of all finite certificates.
+\end{prop}
+\begin{proof}
+Take a minimum cover of size $r\le t$ in the reduced graph. If
+$r=t$ use Lemma~\ref{lem:large}. If $80\le r<t$, apply the lemma
+to the smaller cover at the same budget. The original score is at
+most $R(r,K-r)+t-r$, allowing for isolated vertices of $T$.
+Iterating~\eqref{eq:lower-t} gives strictness.
+
+If $1\le r\le79$, charge one extra unit per edge, covering $|U|$
+because each edge has at most one endpoint outside $T$.
+With the new cover, the covered-pair inequality
+of~\cite[Section 2]{union} gives
+$\sum_e 1/[r(|C_e|+(3-r)/2)]\le1$, since $|C_e|\ge r-1$. Since $m_e+|C_e|\le K$, the arithmetic
+and geometric mean inequality gives
+\[
+ |U|+\sum_e m_e\le\max_e
+ (m_e+1)r\bigl(|C_e|+(3-r)/2\bigr)
+ \le r(2K+5-r)^2/16 < R(t,s)-t .
+\]
+For the last step $r(2K+5-r)^2$ increases up to $r=79$.
+By~\eqref{eq:Z} it suffices that
+$79(2K+5-79)^2+8t<t(2s+t+2)^2$. With $u=t-97$ and
+$v=2s-t$ the difference is
+\[
+  5545+11598u+3738v+461u^2+306uv+18v^2+u(2u+v)^2>0.
+\]
+The empty graph
+has score $t$.
+\end{proof}
+
+\section{The finite comparison}\label{sec:finite}
+It remains to give the induction step for $4\le t\le79$ and
+\begin{equation}\label{eq:window}
+               \lceil t/2\rceil\le s\le\lceil9t/4\rceil .
+\end{equation}
+For consistency with the earlier cutoff we keep this larger window
+in both implementations. The part with $s+2\ge7t/4$ also has the
+independent proof in Section~\ref{sec:large-s}.
+We assume that $G[T]$ is incomplete. The certificate first tests a
+bound on one edge at a time. A second test adds bounds at one point
+of the cover, and finally across the cover. It enumerates integers
+describing local data and never constructs a graph.
+
+\subsection{Necessary conditions from induction}\label{sec:induct}
+Assume the graph theorem at $t-1$ in its full range. Suppose
+$F=t+|U|+\sum_e m_e\ge R(t,s)$. As justified in Section~\ref{sec:graph},
+$T$ is minimum, witnesses have minimum size and the weights are maximal.
+Use $\epsilon=0$ on an internal edge and $\epsilon=1$ on an exterior edge.
+Recall $e=iv$, $i\in T$, and write
+\[
+ d=d_i,\quad D=d_v,\quad r=r_i,\quad v'=r_v,\quad p=t-2+\epsilon,
+ \qquad n=t-1-r,\quad B=|S_i|=d-n .
+\]
+Here $n$ counts internal neighbours. We have $1\le d,D\le h-1$,
+$\ell\le r,v'\le p$ and $1\le B\le b+\ell$.
+On an exterior edge $v'=t-D$ and $b\le B$.
+The last inequality follows by using
+$(T\setminus\{i\})\cup(S_i\setminus\{v\})$ as a witness.
+
+For a fixed row $i$, let $L$ count its exterior neighbours of degree one.
+For an exterior edge delete $i,v$ and all newly isolated exterior
+points, retaining every other point of $T$. Each surviving witness
+loses at least one point since it met $iv$. Thus the budget drops
+to $K-1$ and induction yields
+\begin{align}
+ \Delta&=R(t,s)-R(t-1,s)-1,\qquad a=L+\mathbf1_{\{D>1\}},\notag\\
+ \Delta&\le a+\sum_{f:\,f\cap e\ne\varnothing}m_f
+             \le a+(d+D-1)(s+1).\label{eq:delete}
+\end{align}
+Indeed the number of exterior points removed is exactly $a$.
+In fact $a\le b$. The $\ell$ skipped points $J=T\setminus W_e$
+are independent, and $S(J)=\bigcup_{j\in J} S_j$ has size at least
+$\ell$, since $(T\setminus J)\cup S(J)$ is a cover.
+All of $S(J)$ lies in $W_e\cap U$, and none of the $a$ removed
+points is in $S(J)$. They too lie in $W_e\cap U$.
+
+\begin{lemma}[Shared neighbours in a row]\label{lem:row}
+Put $\rho=\min_{x\in S_i} b_{ix}$, $u=B-\rho$ and
+$M=\max_{i\in T}|S_i|$. We have $0\le u\le r$ and $L\le\rho$.
+We can designate $u$ distinct nonleaf exterior edges $iy$ at $i$
+such that on each of them there is an event
+of Lemma~\ref{lem:extra} for endpoint $i$ with
+\[
+          q_j\le\min(M-1,r-u),\qquad m_{iy}\le K-d .
+\]
+Each leaf edge has $b_e=\rho$. When $L>0$,
+\begin{equation}\label{eq:room}
+       \Delta \le L+\sum_{f\ni i}m_f
+          \le L+\min\{d(A-\rho),\,d(K+1-d)-u\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose $ix$ with $b_{ix}=\rho$ and call its skipped set $J_0$ of
+size $\ell_0$. Both $S_i$ and $S(J_0)$ are in $W_{ix}\cap U$ of
+size $\rho+\ell_0$. As $|S(J_0)|\ge\ell_0$, at least $u$ elements
+$y$ are shared. We have $u\le\ell_0\le r$, and $L\le\rho$ by $a\le b$.
+Choose $u$ such elements. For each, take $j\in J_0$ adjacent to $y$.
+It is nonadjacent to $i$ and belongs to $C_{iy}$.
+The set $S_j\setminus W_{iy}$ avoids $S_i$ and lies in
+$W_{ix}\cap U$, so its size is at most $\ell_0-u\le r-u$.
+It also misses $y$, giving the bound $M-1$.
+The closed neighbourhood of $i$ is in $W_{iy}$ along with $j$
+outside it. This gives $m_{iy}\le K-d$, a saving of one against
+$K+1-d$.
+
+Now let $iv$ be a leaf edge. A witness for any other edge $iw$
+contains $v$. Replacing $v$ by $w$ gives a witness for $iv$ of
+the same size. Thus $m_{iv}$ is at least every weight incident with $i$,
+so $b_{iv}=\rho$. Apply~\eqref{eq:delete} to $iv$ and use the
+$u$ improved bounds just proved.
+\end{proof}
+
+\subsection{Local lower bounds}
+Set $Y=2tZ=2R(t,s)-t-1$, $a_0=2H$ and
+\begin{align*}
+ B_0&=2t(tZP-m_e-1/t),\\
+ I(q)&=\frac{Y}{(a_0+2q)(h+\ell-2+q)},&
+ X(q)&=\frac{2Y}{(a_0+2q)(a_0+2q-2)} ,
+\end{align*}
+where $P$ is the primary probability. Let $J=I$ for an internal edge
+and $J=X$ for an exterior edge. These are the scaled contributions
+of~\eqref{eq:extras}. First, since $q_j\le K$,
+\begin{equation}\label{eq:rough}
+ L_e\ge B_0+(r-\ell)I(K)+(v'-\ell)J(K)
+                   -\frac rd-(1+\epsilon)\frac{v'}D .
+\end{equation}
+
+For a sharper estimate, if a point $j\in T\cap C_e$ is nonadjacent
+to both endpoints then $q_j\le K-1$.
+Indeed $j$ has a neighbour $y$, and $W_{jy}$ must contain
+$\{j\}\cup N(j)$ as well as at least one endpoint of $e$ outside this set.
+If $j$ is adjacent to $v$, then $q_j\le K-D$ because $W_{jv}$ contains
+$\{v\}\cup N(v)\subseteq W_e$ and also $S_j\setminus W_e$.
+The other case gives $K-d$. Put $w=\min(r,v')-\ell$.
+Because $I,X$ are decreasing and $d,D\ge1$, the weakest sum of these
+lower bounds uses the greatest possible number $w$ of simultaneous
+nonadjacencies. Thus
+\begin{align}
+ L_e \ \ge\ &B_0-\frac rd-(1+\epsilon)\frac{v'}D
+       +w\bigl(I(K-1)+J(K-1)\bigr) \notag\\
+ &+(r-\ell-w) I(K-D)+(v'-\ell-w)J(K-d).
+                                                        \label{eq:fine}
+\end{align}
+For an exterior edge with $D=1$ the $w$ simultaneous nonadjacencies
+occur exactly, since $v'=t-1$. If $g=v'-\ell-w>0$, replace
+$K-d$ in the last term by
+\begin{equation}\label{eq:jensen}
+       \min\left(K-d,\frac{d(K+1-d)+L-\Delta-u}{g}\right).
+\end{equation}
+In fact $g$ is the number of internal neighbours $j$ of $i$.
+For each such $j$, the set $W_{ij}$ has size $K+2-m_{ij}$
+and contains $i$ and its $d$ neighbours, and also $S_j\setminus W_e$.
+Hence $q_j\le K+1-d-m_{ij}$. Sum these inequalities and include the
+nonnegative bounds $K+1-d-m_f$ for all other edges at $i$.
+By Lemma~\ref{lem:row}, at least $u$ of the terms from exterior
+edges are at least one. Subtract these units and
+use~\eqref{eq:room} to bound the mean of the $q_j$ by~\eqref{eq:jensen}.
+The function $X$ is decreasing and convex on $[0,\infty)$, so the
+replacement is valid by Jensen's inequality.
+
+\subsection{Certificate and completeness}\label{sec:check}
+The program \texttt{split\_local.py} uses integer arithmetic and rational
+numbers. Here are the loop bounds and the shortcuts that allow a
+short computation. They also give a specification for an independent check.
+\begin{enumerate}
+\item For each $t$ in the finite range and $\epsilon=0,1$, take
+$1\le b\le\lceil9t/4\rceil+1$ and $0\le\ell\le p$.
+For either endpoint with $r_a=x$, the cost is at most
+$\lambda_a x/(p+1-x)$. Subtract the corresponding linear contribution
+$(x-\ell)I(K)$ or $(x-\ell)J(K)$. The difference is convex on
+$[\ell,p]$, so its maximum is at one of the two endpoints.
+Compare the sum of these maxima with $B_0$.
+If $\ell=0$ and $B_0=0$, strict payment of each positive endpoint
+cost suffices.
+\item The first pass uses one lower estimate for all possible $s$
+at the given $t,b$. Put $s_0=\max(\lceil t/2\rceil,b-1)$.
+In $B_0$ retain just $2t^2Z(P-1/(tz))$, which is nonnegative
+by Lemma~\ref{lem:primary}. In this term and in $I(K),J(K)$
+use $Z>N^2/4$ from \eqref{eq:Z} and take $s=s_0$.
+This is valid because $N=s+(t+2)/2$ and every denominator factor
+in the unscaled probabilities~\eqref{eq:extras} that involves
+$q=K$ has the form $N+\alpha$, $\alpha\ge0$ independent of $s$.
+Hence $N^2/[(N+\alpha)(N+\beta)]$ is nondecreasing.
+For an inconclusive test repeat with the exact prices at each
+$s_0\le s\le\lceil9t/4\rceil$.
+\item For an internal edge remaining after these tests, use $I(K-1)$
+on every additional event, with $d,D\ge t-r,t-v'$ respectively.
+Again test both interval endpoints, now with costs $x/(t-x)$.
+For an exterior edge run through $1\le D\le t-\ell$ and put $v'=t-D$.
+Use $I(K-1),X(K-1)$ first. For row $i$, $d\ge t-1-r+b$, so convexity
+allows the two endpoints of the interval $\ell\le r\le t-1$ to be
+tested first. If necessary run through that entire interval.
+For $r=v'=0$ the baseline is sufficient. Otherwise the possible degrees
+satisfy
+\[
+ \max\left(n+b,\,1+\left\lceil
+        \frac{\Delta-b}{s+1}\right\rceil-D\right)\le d\le n+b+\ell
+\]
+by~\eqref{eq:delete}. If $D>1$,~\eqref{eq:fine} is nondecreasing in $d$,
+so only the lower endpoint needs testing. If $D=1$, use all such $d$
+with~\eqref{eq:room} and~\eqref{eq:jensen}, putting
+$\rho=b,\ u=d-n-b$, and replacing $L$ by its upper bound $b$.
+This weakens the restrictions and the price.
+\end{enumerate}
+
+The first pass visits $755\,079$ tuples. There are $615\,457$ exact
+price comparisons and $8\,758$ tuples left by these comparisons.
+A budget is passed if every residual tuple passes the single-edge test
+strictly for $r+v'>0$. If so, incompleteness gives a strict sum,
+since every cover point has an incident edge. Otherwise the program
+restarts that budget with all edge types, as follows.
+
+\subsection{Summing over entire rows}\label{sec:rows}
+For each $M=1,\dots,K$ calculate the following lower bounds independently.
+At a point $i$ we want a lower bound for
+\[
+        \frac12\sum_{j\in T:\,ij\in G} L_{ij}
+                       +\sum_{y\in S_i}L_{iy}.
+\]
+Take $0\le r\le t-1$, $n=t-1-r$, $1\le B\le\min(M,K-n)$,
+$d=n+B$, $\max(1,B-r)\le\rho\le\min(B,s+1)$ and $0\le L\le\rho$.
+Use $u=B-\rho$ and require~\eqref{eq:room} if $L>0$.
+Start each incident edge with $B_0-r/d+(r-\ell)I(M)$,
+since every $q_j\le M$. Minimize separately in the following classes.
+\begin{enumerate}
+\item On an internal incidence minimize over
+$\max(1,B-r)\le b\le s+1$ and $\max(0,B-b)\le\ell\le r$.
+Add $(v'-\ell)I(M)-v'/(t-v')$ at $v'=\ell,t-2$ and take the smaller,
+by concavity. The class has multiplicity $n/2$.
+\item On every exterior incidence take $\rho\le b\le\min(B,s+1)$
+and $B-b\le\ell\le r$. For the $L$ leaf edges require $b=\rho$,
+and add
+\[
+ -2(t-1)+(r-\ell)X(M)
+         +nX\left(\min\left\{M,\frac{d(K+1-d)+L-\Delta-u}{n}\right\}\right).
+\]
+Omit the final term if $n=0$. This is the same averaging argument
+as in~\eqref{eq:jensen}.
+\item For nonleaves require $b>L$, take $2\le D\le t-\ell$,
+$v'=t-D$ and require $\Delta\le L+1+(d+D-1)(s+1)$.
+Add $(v'-\ell)X(M)-2v'/D$.
+Among the $r-\ell$ extra events at $i$, at least $(r-v')_+$
+use a point $j$ adjacent to the exterior endpoint and hence have
+$q_j\le M-1$. Raise their price to $I(M-1)$.
+On the $u$ designated edges require $r>\ell$ and raise one price
+to $I(\min(M-1,r-u))$ by Lemma~\ref{lem:row}, counting it among
+those already raised if possible. This leaves $\rho-L$ ordinary
+nonleaves, on which only the first improvement is used.
+\end{enumerate}
+An empty class of positive multiplicity excludes the row. Otherwise
+multiply each minimum by its multiplicity and add. The independent
+choices in this calculation only lower the sum.
+
+For each fixed $M$ write $w$ for the least bound on any row and
+$w_+$ for the least one with $r>0$. Let $w_0^M,w_+^M$ be the
+least bounds on rows with $B=M$ and, respectively, $r=0$ and $r>0$.
+Since a largest row exists and $G[T]$ is incomplete, it suffices to test
+\begin{equation}\label{eq:last}
+      w_+^M+(t-1)w>0,\qquad w_0^M+w_++(t-2)w>0
+\end{equation}
+whenever the constituent classes exist. The two cases distinguish
+whether the chosen largest row itself misses a cover neighbour.
+\[
+\begin{array}{crr}
+\toprule
+  t & s\ \text{requiring the row test}&\text{row bounds}\\
+\midrule
+4 & 2,\dots,9 & 4\,656\\
+5 & 3,\dots,12 & 13\,868\\
+6 & 3,4 & 1\,232\\
+7 & 4 & 1\,050\\
+\bottomrule
+\end{array}
+\]
+The $21$ budgets give $20\,806$ row bounds and $361$ applicable
+comparisons in~\eqref{eq:last}. The least left side is $7/88$.
+The sum over rows counts every $L_e$ once and is therefore strictly
+positive. This contradicts $F\ge R(t,s)$, completing the induction
+and the proof of Theorems~\ref{thm:graph} and~\ref{thm:main}.
+
+\section{A second proof by charging missing pairs}\label{sec:symbolic}
+
+We give a second induction step for \emph{all} $t\ge4,\ 2s\ge t$.
+It uses neither the random ordering nor the cutoff estimates.
+Its only certificate concerns polynomials of degree at most six
+on unbounded sets of integers. In particular this proof has no
+exceptional list of budgets. We include the derivation so that either
+induction can be checked independently.
+
+\subsection{Choice of the cover}
+As in Section~\ref{sec:graph}, assume $F\ge R(t,s)$ and apply induction
+at $t-1$. We may suppose $T$ minimum and there are no isolated vertices.
+Choose among the minimum covers one maximizing the sum of its degrees.
+This does not change $F$. If the result gives the claimed split graph,
+its minimum cover is unique for $b_*>1$, and when $b_*=1$ it is a clique
+and any minimum cover works. Thus this extra choice is legitimate also
+for equality. We will use it just once.
+
+Write $q=t-1$, $p=1/t$, $R_i=T\setminus(\{i\}\cup N(i))$,
+$r_i=|R_i|$, and $S_i=N(i)\cap U$. Then $|S_i|\ge1$.
+For a missing pair $ij$ put
+\[
+\begin{gathered}
+ h=1+|R_i\cap R_j|,\quad n=q-h,\quad
+ x=|S_i|-1,\quad y=|S_j|-1,\quad z=|S_i\cap S_j|-1,\\
+ u=x-z,\quad v=y-z,\qquad
+ 1\le h\le\min(r_i,r_j),\quad r_i+r_j\le q+h.
+\end{gathered}
+\]
+The last inequality follows from $R_i\cup R_j\subseteq T$.
+If $x=0$ or $y=0$ then
+\begin{equation}\label{eq:n2}
+                           n\ge2.
+\end{equation}
+Indeed, suppose $x=0$ and $r_i\ge q-1$. Then $i$ has degree at most
+two. It has just one exterior neighbour $a$, so replacing $i$ by $a$
+preserves the cover. Hence $\deg a\le\deg i\le2$. Delete $i,a$.
+Every surviving witness loses at least one point, and the other cover
+vertices still cover the remaining graph. There is no other newly
+isolated exterior point. Since $m_e\le s+1$, induction gives
+$F\le R(t-1,s)+2+3(s+1)<R(t,s)$.
+For the strict inequality use the optimizer $b'$ at $(t-1,s)$,
+which satisfies $2\le b'\le1+\lfloor s/2\rfloor$. This gives
+\[
+ R(t,s)-R(t-1,s)\ge 1+(t-1+b')(s+2-b').
+\]
+For $t\ge5$ or $b'\ge3$ the product is at least $3(s+2)$.
+At $t=4$ the two remaining values $s=2,3$ give differences
+$12,16$, respectively. This proves~\eqref{eq:n2}.
+
+\subsection{Payments from one row}
+For $i\in T$ set $X=|S_i|=x+1$ and
+$D_x=f(b_*)-f(X)$. Choose a parameter $c_x$ in $[0,x]$ with
+$c_x X\le2D_x$, and put
+\begin{equation}\label{eq:rowpar}
+ a_x=2-c_x/x,\qquad g_x=2D_x-c_xX,\qquad
+ k_x=p+(p-c_x/q)_+,\qquad \lambda_x=g_x/q .
+\end{equation}
+Use $a_0=2$. Parameters depend only on $t,s,x$, and a specific choice
+will be made below. We estimate $2(F-t)$, counting exterior edges twice
+in their own row and internal edges once at each endpoint. As the
+reference contribution in row $i$ take
+\[
+              2f(X)=2X(A-X)+2pX+q(A-X).
+\]
+The last term allows $A-X$ for each internal partner, including
+a missing one. We next account for all differences from this reference.
+
+\paragraph{Exterior support.}
+For $a\in U$ write $d_a=\deg a$. An exact identity is
+\[
+ 2|U|=\sum_i 2p|S_i|+\sum_{i\ne j}\sigma_{ij},\qquad
+ \sigma_{ij}=2p\sum_{a\in S_i\setminus S_j}\frac1{d_a}.
+\]
+Indeed $a$ has $d_a(q+1-d_a)$ ordered incidences in the second sum.
+Let $L_i$ count leaves in $S_i$. Then $\sigma_{ij}\le p(u+L_i)$
+and $\sigma_{ij}\le2pu$ whenever $u=|S_i\setminus S_j|$.
+
+\paragraph{Exterior edges.}
+Let $J=T\setminus W_e$ for an edge at $i$. It is independent
+and lies in $R_i$. If $j\in J$, then $J\setminus\{j\}\subseteq R_i\cap R_j$.
+Thus $\sum_{j\in J}1/h_{ij}\le1$, where $h_{ij}=1+|R_i\cap R_j|$.
+The exterior saving argument in Section~\ref{sec:large-s} therefore
+works with $h_{ij}$ in place of $r_i$. In detail, the forced union
+outside $S_i$ has size at least
+$\sum_{j\in J}|S_j\setminus S_i|/h_{ij}$. Summing over the row gives
+\[
+ \sum_{a\in S_i}(m_{ia}-(A-X))
+ \le\sum_{j\in R_i}u(1-v/h)_+ .
+\]
+There is a second bound $(X-L_i)x$ on this same sum.
+For $e=ia$ the set $W_e\cap U$ contains all leaves at $i$, the point
+$a$, and all exterior neighbours of $J$. These last neighbours
+are disjoint from the leaves and $a$, and number at least $|J|$,
+as replacing $J$ by them must not decrease the cover size.
+Thus $m_e\le A-L_i-\mathbf1_{\{d_a>1\}}$, proving the second bound.
+
+Multiply the two bounds by $a_x$ and $2-a_x$, respectively, so they
+jointly bound twice the excess. For $r_i>0$ distribute the term
+$c_x(X-L_i)$ equally among the $r_i$ missing partners. On each of them
+\[
+                    \sigma_{ij}-c_x L_i/r_i\le k_x u,
+\]
+since $L_i\le u$ and $r_i\le q$. When $r_i=0$ use the first
+bound twice, giving zero excess.
+
+\paragraph{Internal edges.}
+For a present internal edge $ik$, include $\sigma_{ki}$ in the
+contribution at $i$. With $J=T\setminus W_{ik}$ let
+$B=(S_k\cup\bigcup_{j\in J}S_j)\setminus S_i$. Then
+\[
+ m_{ik}-(A-X)+\sigma_{ki}\le |J|-|B|+\sigma_{ki}.
+\]
+For any $j\in J$, $|B|-\sigma_{ki}\ge(1-p)|S_j\setminus S_i|$.
+In fact a point of $S_j\setminus S_i$ also in $S_k$ has degree
+at least two, so at most $p$ is subtracted from its unit contribution.
+All other contributions are nonnegative. As $\lambda_x\ge0$ and
+$\sum_{j\in J}1/h_{ij}\le1$, we obtain
+\[
+ m_{ik}-(A-X)+\sigma_{ki}
+ \le\lambda_x+\sum_{j\in J}
+          \left(1-\frac{(1-p)v+\lambda_x}{h}\right)_+ .
+\]
+There are $r_j-h$ possible $k$ for fixed $i,j$, since
+$k\in N(i)\cap R_j$. If $r_i=0$, $J$ is empty and zero bounds
+the excess directly.
+
+\subsection{The scalar comparison}
+For $r_i>0$ distribute the row deficit $-2D_x$ and the constant
+$(q-r_i)\lambda_x$ equally among the missing partners.
+The choice~\eqref{eq:rowpar} gives a cancellation
+\[
+ \frac{-2D_x+c_xX+(q-r_i)\lambda_x}{r_i}=-g_x/q.
+\]
+If $r_i=0$, use $-2D_x\le0$. Each missing incidence also removes its
+reference weight $A-X$. Adding the two orientations shows that
+$2(F-R(t,s))$ is at most the sum over missing pairs of
+\begin{align}
+ &B_h-q-2w-(g_x+g_y)/q \notag\\
+ &\quad+(r_j-h)\left(1-\frac{(1-p)v+\lambda_x}{h}\right)_+
+       +(r_i-h)\left(1-\frac{(1-p)u+\lambda_y}{h}\right)_+ ,
+                                                    \label{eq:mpay}\\
+ B_h&=X+Y+k_x u+k_y v+a_x u(1-v/h)_++a_y v(1-u/h)_+,\notag\\
+ Y&=y+1,\qquad w=A-q/2 .\notag
+\end{align}
+The two nonnegative multiplicities sum to at most $q-h$.
+If one positive part is nonzero, assign all $q-h$ to the larger
+one and order the pair with that term first. It suffices to prove
+\begin{equation}\label{eq:polyA}
+  H_A=h+2w-B_h+g_x/h+g_y/q+(1-p)v(q-h)/h \ge0 .
+\end{equation}
+If both positive parts are zero, $B_h$ increases weakly with $h$.
+Use~\eqref{eq:polyA} at $h=q$ if $x,y>0$. Otherwise order the pair
+with $x=0$. By~\eqref{eq:n2} it suffices to prove
+\begin{equation}\label{eq:polyB}
+ H_B=q+2w-B_h+(g_x+g_y)/q>0\qquad(x=0,\ h=q-2).
+\end{equation}
+
+
+\subsection{An integer polynomial certificate on unbounded ranges}\label{sec:polys}
+Here is the specification, including the choice of parameters and the
+subdivisions that keep the polynomial degrees small.
+The variables $x,y,h,n,\nu$ are integers, with
+\[
+ x,y,n\ge0,\quad -1\le z\le\min(x,y),\quad h\ge1,\quad
+ q=h+n\ge3,\quad \nu=2s-t+1\ge1 .
+\]
+Also $z$ is an integer, $u=x-z$, $v=y-z$. Impose~\eqref{eq:n2}
+when $xy=0$. We may drop all other restrictions including parity.
+Set $p=1/(q+1)$, $d_0=\nu/2$, $d=d_0+p$, $w=d_0+2$,
+$m=\lfloor(\nu+2)/4\rfloor$. For the graph parameters $m=b_*-1$.
+Then
+\[
+                    2D_x=2x^2-2dx+\eta,\qquad \eta=2m(d-m).
+\]
+This is nonnegative for integer $x\ge0$ since $m$ is a nearest
+integer to $d/2$. Put
+\[
+ L=\begin{cases}\lfloor(\nu+4)/2\rfloor,&\nu\le4,\\
+                 \lfloor(\nu+3)/2\rfloor,&\nu\ge5.
+    \end{cases}
+ \qquad
+ c_x=\begin{cases}
+ x-d-1,&x>L,\\
+ \min(1,2D_x/X),&1\le x\le L,\ \nu\le4,\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+In the first case $x\ge d_0+2$, $c_x\ge1-p$,
+$a_x=1+(d+1)/x$, $k_x=p$ and
+$g_x=x^2-dx+d+1+\eta\ge0$. This proves admissibility in every case.
+Use the same rule for $y$. Only when $\nu\ge5$, replace $\eta$ in
+$g_x,g_y$ by its lower bound
+\[
+             (d_0^2-1)/2+(d_0+1)p.
+\]
+Indeed $|d-2m|\le1-p$ and $2\eta=d^2-(d-2m)^2$.
+The replacement only lowers $H_A,H_B$, because $c_x,c_y$ are then
+independent of $\eta$. The nonnegativity needed in the combinatorial
+argument was for the original $g_x,g_y$.
+
+\paragraph{Unbounded parts.}
+For each inequality treat $\nu=1,2,3,4$ separately.
+In the two remaining cases let $L\ge4$ be free and take
+$\nu=2L-3$ or $\nu=2L-2$. Use the following three parametrizations
+to fix the signs of $h-v$ and $h-u$.
+\begin{enumerate}
+\item If $h\ge x+y-z$, take $h=x+y-z+b$ with $b\ge0$ free.
+\item Otherwise if $a=x+y-z-h\le\max(x,y)$, order $a$ together
+with $x,y$. Then $h-v=x-a$ and $h-u=y-a$.
+\item In the remaining region $a'=h+z\le\min(x,y)$ and $a'\ge0$.
+Order $a'$ together with $x,y,z$. Both positive parts in $B_h$ vanish.
+\end{enumerate}
+In all three regions separate $z=-1$ from $z\ge0$. In the latter case
+include $z$ in the order. Include $n$ as well in this latter case for
+$H_A$, and otherwise leave $n$ free for $H_A$ and set $n=2$ for $H_B$.
+Include $L$ in the order when free. All ordered quantities are
+nonnegative integers. Enumerate their linear orders using the tie order
+$z,a,n,x,y,L$, with $a'$ in place of $a$ when needed. Discard orders
+incompatible with the stated weak inequalities, keeping their equality
+boundaries in at least one part. In particular equal $x,L$ use the lower
+branch. The first quantity and successive gaps are free nonnegative
+integers, subtracting one from a gap if the sequence descends in the
+tie order. Equivalently, reconstruct the gap by adding that one back.
+These orders are allowed to overlap.
+
+The constraints $h\ge1,q\ge3$, $L\ge4$ when free,~\eqref{eq:n2}
+and $x=0$ for $H_B$ are enforced by splitting any contributing gap
+variable into zero or one plus a free variable. Each expression tested
+is affine with nonnegative slopes. An unattainable part is discarded.
+For $\nu\le4$ split $x,y$ the same way until each is either fixed
+or above $L$. The minima defining $c_x,k_x$ on a fixed small row
+then use branches whose signs are checked at their affine endpoints.
+The gap becomes a polynomial on each part after multiplication by
+\[
+ 120(q+1)qh\,r(x)r(y),\qquad
+ r(x)=\begin{cases}x,&x>L,\\1,&x\le L.\end{cases}
+\]
+All coefficients are integers. The factor 120 clears the fixed small
+row denominators as well as the factors 2, 4 and 8. The degree is
+at most $4+\mathbf1_{\{x>L\}}+\mathbf1_{\{y>L\}}\le6$ in at most
+six free variables.
+
+\paragraph{Two replays.}
+The file \texttt{split\_trees.txt} gives extra subdivisions when needed.
+A node \texttt{sI} splits variable $I$ into zero or one plus a free
+variable. A node \texttt{IJ} replaces variable $I$ by $I+J$ on one branch
+and variable $J$ by $I+J$ on the other, covering both orders.
+The notation uses variable indices from zero. A dot denotes a leaf
+and the tree is read in preorder. An absent tree is a single leaf.
+Every leaf still represents nonnegative integers with no upper cutoff.
+
+\begin{itemize}
+\item \texttt{split\_symbolic.py} expands the gap on each part in the
+ordinary monomial basis, checking coefficients exactly. It can regenerate
+the trees. The correctness of the search heuristic is immaterial
+since the checker just expands both children of each supplied node.
+\item \texttt{split\_newton.py} independently parametrizes the parts,
+applies the same subdivisions to the affine coordinates, and evaluates
+the original scalar expressions by exact divisions. It uses the multiplier
+above with 8 in place of 120 and an extra factor $x(x+1)$ for each fixed
+small row $1\le x\le L$ with $\nu\le4$, and correspondingly for $y$.
+It checks all coefficients in the basis
+$\prod_j\binom{v_j}{i_j}$ of the free gap variables $v_j$.
+For degree at most $d'$ these coefficients are the forward differences
+of multi-index $\mathbf{i}$ at the origin, $|\mathbf{i}|\le d'$,
+as follows by applying Pascal's identity in each variable.
+Thus values on the integer simplex $|\mathbf{v}|\le d'$ suffice.
+This is polynomial interpolation on each unbounded part.
+\end{itemize}
+
+The numbers of initial parts in the six cases are
+\[
+\begin{array}{c|rrrrrr}
+ \nu&1&2&3&4&2L-3&2L-2\\ \hline
+ H_A &901&2042&2042&4301&4809&4809\\
+ H_B &28&40&40&54&55&55
+\end{array}
+\]
+There are $19\,176$ initial parts. The $1\,118$ nontrivial trees
+give $1\,745$ splits at zero and $1\,159$ order comparisons,
+resulting in $22\,080$ parts. The second check uses $2\,082\,665$
+function values. All coefficients in both checks are nonnegative.
+On $22\,078$ parts the constant is positive. On the two remaining
+parts each varying coordinate is forced to vanish in equality by
+a positive coefficient on a pure power in the first check, or a
+positive first difference in the second. The two origins coincide at
+\[
+       H_A=0,\qquad (x,y,z,h,n,\nu)=(1,1,-1,3,0,1).
+\]
+There is no zero for $H_B$.
+
+\paragraph{Strictness.}
+Even the exceptional scalar equality cannot produce an extremal graph
+with a missing pair. Indeed, equality in~\eqref{eq:mpay} requires
+$t=4,s=2$, disjoint rows of size two and $h=q=3$.
+If we increased $h$ to $q$ in the case of two zero positive parts,
+the increase in $B_h$ would have been strict for these rows.
+Thus both points of every missing pair have no neighbours in $T$.
+One missing pair then forces the entire internal graph to be empty,
+and all four exterior rows must be pairwise disjoint. They consist
+only of leaves, so $m_e\le A-2=2$. This gives
+$F\le4+8+16=28<35=R(4,2)$. Hence every incomplete internal graph
+is strictly below the bound. This proves the prescribed-cover theorem
+by a second induction.
+
+\section{Additional certificates and experiments}\label{sec:exp}
+The proof in Section~\ref{sec:finite} uses no enumeration of graphs.
+We give a second certificate based on different relaxations, as well as
+tests of the formulas and searches for counterexamples.
+\subsection{Multiplicity certificates for four and five cover points}\label{sec:small}
+For comparison take $t=4,5$ and respectively $s=2,\ldots,9$
+and $s=3,\ldots,12$. Fix a labelled internal graph $D$ on $T$.
+The exterior is independent. Its vertices are specified, up to
+permutations of equal neighbourhoods, by integers $n_M\ge0$ for
+$\varnothing\ne M\subseteq T$, counting the vertices with neighbourhood $M$.
+Write $S(J)=\bigcup_{i\in J}S_i$ and
+\[
+        p(J)=t-|J|+|S(J)|,\qquad |S(J)|=\sum_{M\cap J\ne\varnothing} n_M .
+\]
+The exact minimum witness sizes are
+\begin{align}
+ c_{ij}&=\min_{D[J]=\{ij\}}p(J),\label{eq:cin}\\
+ c_{iM}&=\min_{\substack{D[J]=\varnothing\\J\cap M=\{i\}}}p(J)-1 .
+                                                        \label{eq:cout}
+\end{align}
+Here $D[J]$ denotes the set of induced edges. In fact $J$ is the
+complement in $T$ of the witness. All exterior neighbours of $J$
+are then forced except the exterior endpoint of the target edge,
+if present. Conversely taking these points together with $T\setminus J$
+gives a witness. This proves both directions of the formulas.
+Different edges may have different optimal witnesses and weights.
+
+We describe the entire branch-and-bound test in \texttt{split\_base.cpp}.
+Skip the complete graph, already settled by~\eqref{eq:complete}.
+The minimum-cover argument gives $1\le b_i$, and
+$b_i+\deg_D i\le K$ because the closed neighbourhood of $i$ is contained
+in $W_e$ for any incident edge $e$. Enumerate $D$ and row sizes $b_i$
+through the largest budget in the interval. Order the labels by
+nonincreasing $\deg_D i$, breaking ties by nonincreasing $b_i$.
+Every graph admits such a labelling. All internal graphs in this order
+are retained, so no automorphism test is needed.
+
+Fix these row sizes. Process types in nondecreasing cardinality, trying
+each multiplicity from zero through the minimum residual row size on
+the type. At any node let $u_0$ count the columns already assigned,
+$u_J$ those assigned that meet $J$, and $a_i$ the residual row sizes.
+If the next available type has size $q$, use
+\begin{equation}\label{eq:prune}
+ |U|\le u_0+\left\lfloor\sum_i a_i/q\right\rfloor,\qquad
+            |S(J)|\ge u_J+\max_{i\in J} a_i .
+\end{equation}
+Unavailable types have some zero residual row and can never become
+available. With no residual demand the count $u_0$ is exact.
+Use the lower estimate in~\eqref{eq:cin}--\eqref{eq:cout}.
+For each future incidence at $i$ relax the condition $J\cap M=\{i\}$
+to $i\in J$, retaining independence. Raise each lower estimate to
+at least $t-1$ by minimality of $T$.
+
+If a resulting lower witness cost is at least $K$, the budget is
+infeasible. Otherwise the upper score is $t$ plus the support bound
+in~\eqref{eq:prune} plus $K$ times the fixed edge count
+$|D|+\sum_i b_i$, minus the sum of the lower costs with multiplicity.
+Prune only if every budget is infeasible or gives a strict upper
+bound below its target. Any completed assignment surviving the test
+would cause the program to stop with an error.
+\[
+\begin{array}{rrrrr}
+\toprule
+t&s&\text{Root assignments}&\text{Nodes tested}&\text{Nodes branched}\\
+\midrule
+4&2\text{--}9&56\,374&1\,849\,455&326\,618\\
+5&3\text{--}12&8\,013\,281&226\,570\,990&32\,619\,037\\
+\bottomrule
+\end{array}
+\]
+No completed assignment survives. The counts refer to the search tree,
+not to distinct graphs or isomorphism classes.
+
+\paragraph{Independent check at $t=3$.}
+The script \texttt{split\_three.py} retains all cover labels and
+takes $0\le b_i\le10-\deg_D i$ without assuming that the cover is
+minimum. The numbers of assignments at $|D|=0,1,2,3$ are respectively
+$152171,306363,202974,44426$, totalling $705934$.
+A coefficient recurrence for $\prod_{\varnothing\ne M\subseteq T}
+(1-\prod_{i\in M} x_i)^{-1}$ checks the counts independently.
+The following are the exact maxima by internal size, using
+\eqref{eq:cin}--\eqref{eq:cout} without the lower cutoff $t-1$.
+\[
+\begin{array}{c|rrrrrrr}
+s & 1 &2&3&4&5&6&7\\ \hline
+0\ \mathrm{edges}&15&21&30&39&51&63&78\\
+1\ \mathrm{edge}&15&21&29&39&50&63&77\\
+2\ \mathrm{edges}&15&21&30&39&51&63&78\\
+3\ \mathrm{edges}&16&23&32&42&54&67&82
+\end{array}
+\]
+In each column exactly one labelled multiplicity vector with its
+internal graph attains the maximum. The computation is a check on,
+and is not used by, the proof of Section~\ref{sec:three}.
+
+\subsection{A separate finite proof for $6\le t\le79$}
+The C++17 program \texttt{split\_replay.cpp} re-evaluates all budgets
+in~\eqref{eq:window}. It loops over weights $1,\dots,s+1$,
+recomputing the target by direct maximization. It uses neither the
+envelope over $s$ nor the designation of shared neighbours. It shares
+the random ordering and the deletion inequality with the main proof.
+
+For $t\ge10$, skip a weight if $B_0$ at $\ell=0$ exceeds $3t$,
+since that baseline only increases and the total cost is at most $3t$.
+At other weights try both edge types and $0\le\ell\le p$.
+Apply~\eqref{eq:rough} with the endpoint bounds $d_a\ge t-r_a$,
+testing the endpoints of the two intervals by convexity.
+For an unresolved case run through $\ell\le r,v'\le p$, and
+$1\le B\le b+\ell$. Take $d=t-1-r+B$. Similarly take
+$1\le B'\le b+\ell$ and $D=t-1-v'+B'$ internally, and $D=t-v'$
+externally. Require $d,D<h$. A strict test with
+\eqref{eq:rough} permits skipping~\eqref{eq:fine}.
+
+On an exterior edge try $0\le L\le B$, requiring $L>0$ for a leaf
+and $L<B$ otherwise. With $a=L+\mathbf1_{\{D>1\}}$,
+$w(d)=\min(s+1,K+1-d)$, require $a\le b$ and
+\[
+ \Delta\le a+(d-1)w(d)+(D-1)w(D)+m_e .
+\]
+If $L>0$ also require $\Delta\le L+(d-1)w(d)+m_e$ by deletion of
+a leaf edge at $i$. If $D=1$ require $\Delta\le L+dm_e$ and use
+\eqref{eq:jensen} with the subtraction of $u$ omitted.
+The leaf bounds follow simply by replacing a leaf in a witness.
+The result for $t\ge10$ is strict on every edge with $r+v'>0$.
+For $6\le t\le9$ compute on all rows, including the ones that would
+pass early. For each $(d,r,L)$ separately take the least internal
+bound (independent of $L$), leaf bound and nonleaf bound with
+multiplicities $n/2,L,B-L$. Discard a row only if a required
+class is absent. The sum is nonnegative and strictly positive if
+$r>0$. This gives strictness as soon as the internal graph is incomplete.
+
+All positive probability terms are rounded down after multiplication
+by $10^9$ and all costs up, with differences taken only afterwards.
+The primary payment is combined before rounding.
+In this range $K\le257$, $h\le258$, $Y<10^7$ and $2H<600$.
+The products in the primary and the fractional argument of $X$
+use signed 128-bit integers (numerators below $10^{29}$).
+The 64-bit scaled payments are below $2^{55}$.
+The program tests $10\,514\,610$ price tuples after the initial skip,
+$16\,562$ by the detailed comparison, and $13\,798$ complete rows,
+of which $37$ have a negative individual exterior bound.
+
+\subsection{Experimental checks}
+The independent \texttt{split\_test.py} expands the ordering distribution
+on up to six points, checks the event probabilities and tests the
+assignment of outcomes. It also generates $240$ configurations at
+each $t=6,\ldots,12$ using seed $2718281828$. The tests include
+incomplete internal graphs, large common neighbourhoods mixed with
+singletons and other types, and one-point changes to the construction.
+Among $1\,680$ trials, $1\,665$ have some feasible budget in
+\eqref{eq:window}, and $1\,638$ of these have unequal optimal weights.
+The tests find no violation. These trials are experimental.
+
+\section{Reproducibility and scope}
+All filenames below are relative to the project
+\texttt{problems/refusal-screening} in the public repository.
+The ordering proof uses \texttt{checks/split\_local.py} with
+Python 3.10 or later and its standard library.
+The two C++ checks in Section~\ref{sec:exp} give another route through
+the finite cases. The proof of Section~\ref{sec:symbolic} uses the
+polynomial certificate in Section~\ref{sec:polys} instead.
+To reproduce all routes, including the experiments, run
+\texttt{python3 checks/split\_run.py} with a C++17 compiler supporting
+signed 128-bit integers. The earlier upper bound for $t\ge4,t>2s$ uses the
+independent graph result and certificates of~\cite{above}.
+The main theorem as a whole is computer-assisted.
+
+The file \texttt{SplitCertified.lean} uses Lean 4.28.0 and Mathlib.
+Its theorem \texttt{certified} proves the upper bound,
+attainment and equality characterization for the original hypergraphs
+for $t=3,\ s\ge1$, for $t\ge97,\ 2s\ge t$, and for
+$t\ge4,\ 4(s+2)\ge7t$.
+These ranges do not depend on any finite calculation.
+\texttt{SplitMinimum.lean} proves the graph bound with rigidity
+for $t\ge80,\ 2s\ge t$ when $T$ is minimum.
+The files also formalize the reduction, the optimizer, the construction,
+the random ordering and the recovery of equality families from graph
+rigidity. The finite comparison and the earlier high-transversal upper bound
+are outside this formal theorem.
+The project is a research manuscript and remains open to independent review.
+
+\begin{thebibliography}{99}
+\small\raggedright\setlength{\itemsep}{4pt}
+\bibitem{amb} I.~Amburg, J.~Kleinberg and A.~R. Benson.
+\href{https://arxiv.org/abs/1905.05839}{Planted hitting set recovery in hypergraphs}.
+Author version, 2019. See Lemma~2 and Theorem~3.
+\bibitem{bai3} X.~Bai.
+\href{https://doi.org/10.5281/zenodo.25513378}{A proof of the Szemer\'edi--Petruska conjecture}.
+Zenodo preprint, December 2026.
+\bibitem{bai} X. Bai.
+\href{https://doi.org/10.5281/zenodo.25522003}{The order of $\tau$-critical $r$-uniform hypergraphs}.
+Zenodo preprint, 22 December 2026. Especially Theorems 1.1, 1.4, 1.5 and Questions 10.2, 10.4.
+\bibitem{baituza} X. Bai.
+\href{https://github.com/Gtorens/tuza-set-pair-lean/tree/a18b8cc2a4fca632410e3b5d38baa046d12ca637}{Tuza's problem on intersecting set-pair systems in Lean 4}.
+Public project, December 2026. See the README, \texttt{TuzaSetPair/Statements.lean} and the single exchange in
+\href{https://github.com/Gtorens/tuza-set-pair-lean/blob/a18b8cc2a4fca632410e3b5d38baa046d12ca637/TuzaSetPair/General/Walk.lean}{\texttt{General/Walk.lean}}.
+\bibitem{dm} P. Damaschke and L. Molokov.
+\href{https://doi.org/10.1016/j.jda.2009.01.003}{The union of minimal hitting sets: Parameterized combinatorial bounds and counting}.
+\emph{J. Discrete Algorithms} 7 (2009), 391--401.
+\href{https://www.cse.chalmers.se/~ptr/hskernel.pdf}{Author version}, Theorem 12, Proposition 13, Theorem 18 and the question before Corollary 19, pp.~13--18.
+\bibitem{glt} A. Gy\'arf\'as, J. Lehel and Zs. Tuza.
+\href{https://doi.org/10.1016/0095-8956(82)90065-X}{Upper bound on the order of $\tau$-critical hypergraphs}.
+\emph{J. Combin. Theory Ser. B} 33 (1982), 161--165.
+\bibitem{iklls} E. Iarovikova, A. Kupavskii, H. Liu, I. Lobatskii and Y. Shubin.
+\href{https://arxiv.org/abs/2611.36499}{Ground sets of intersecting set-pair systems and maximal intersecting families}.
+arXiv:2611.36499v1, 2026. Especially Construction 2 and Theorem 2.
+\bibitem{kl} A.~E. K\'ezdy and J. Lehel.
+\href{https://doi.org/10.1016/j.disc.2023.113469}{An asymptotic resolution of a conjecture of Szemer\'edi and Petruska}.
+\emph{Discrete Mathematics} 346 (2023), 113469.
+\bibitem{tuza} Zs. Tuza.
+\href{https://doi.org/10.1016/0095-8956(85)90043-7}{Critical hypergraphs and intersecting set-pair systems}.
+\emph{J. Combin. Theory Ser. B} 39 (1985), 134--145.
+\bibitem{wu} Y. Wu, Y. Li, L. Lu and L. Feng.
+\href{https://arxiv.org/abs/2603.02698}{Subspace variations of the weighted skew Bollob\'as theorem}.
+arXiv:2603.02698, 2026.
+\bibitem{yue} E. Yue, B. Lv, P. Sziklai and K. Wang.
+\href{https://arxiv.org/abs/2408.05630}{A Bollob\'as-type theorem on singular linear spaces}.
+arXiv:2408.05630, 2024.
+\bibitem{fang} Y.~Fang, T.~Feng and X.~Wang.
+\href{https://arxiv.org/abs/2604.27334}{The maximum size of the partial ground set of skew Bollob\'as systems}.
+arXiv:2604.27334, 2026.
+\bibitem{union} Companion manuscript.
+\href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/proofs/hitsets.tex}{Weighted set pairs and the union of small minimal hitting sets}.
+2026. See Sections 2--4.
+\bibitem{above} Companion manuscript.
+\href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/proofs/above.tex}{Exact bounds for small minimal transversals above the critical budget}.
+2026. See Sections 2 and 6--9.
+\end{thebibliography}
+\end{document}

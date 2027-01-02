@@ -3,33 +3,34 @@ import PlanePairs
 
 /-! Compression of a rank-at-most-three hypergraph above a protected
 support X. A two-point edge keeps its private point as the second
-coordinate of the pair. It need not be padded with new labels. -/
+coordinate of the pair. The protected support can require any number
+of witness slots, including zero for a specified cover. It need not be padded with new labels. -/
 namespace Screening.Hits
 open Finset Screening.Pairs Screening.Plane
 variable {α : Type} [LinearOrder α] {A G : Fam α} {T X : Finset α}
   {z : Finset α → α} {I : Finset α → Finset α} {K : ℕ}
 
 structure Cut (A : Fam α) (z : Finset α → α) (I : Finset α → Finset α)
-    (T X : Finset α) (K : ℕ) : Prop where
+    (T X : Finset α) (K : ℕ) (reserve : ℕ := T.card) : Prop where
   point : ∀ e ∈ A, z e ∈ e ∧ z e ∉ X
   unique : ∀ e ∈ A, ∀ f ∈ A, z e ∈ f → e=f
   size : ∀ e ∈ A, (I e).card = 2
   inner : ∀ e ∈ A, I e ⊆ e
   outer : ∀ e ∈ A, ∀ x ∈ e, x ≠ z e → x ∈ I e
   touch : ∀ e ∈ A, ∃ u ∈ T, u ∈ I e
-  localHit : ∀ e ∈ A, ∃ B : Finset α, B.card < K ∧ T.card ≤ (B ∩ X).card ∧
+  localHit : ∀ e ∈ A, ∃ B : Finset α, B.card < K ∧ reserve ≤ (B ∩ X).card ∧
     Disjoint e B ∧ Meets (A.erase e) B
 
-theorem Cut.inj (c : Cut A z I T X K) : Set.InjOn z A := by
+theorem Cut.inj {reserve : ℕ} (c : Cut A z I T X K reserve) : Set.InjOn z A := by
   intro e m f p n
   exact c.unique e m f p (n.symm ▸ (c.point f p).1)
 
-theorem Cut.cover (c : Cut A z I T X K) : PairCover (A.image I) T := by
+theorem Cut.cover {reserve : ℕ} (c : Cut A z I T X K reserve) : PairCover (A.image I) T := by
   intro i h
   obtain ⟨e,m,rfl⟩ := mem_image.mp h
   exact ⟨c.size e m,c.touch e m⟩
 
-theorem Cut.union (c : Cut A z I T X K) :
+theorem Cut.union {reserve : ℕ} (c : Cut A z I T X K reserve) :
     supp A ⊆ A.image z ∪ supp (A.image I) := by
   intro u p
   obtain ⟨e,m,w⟩ := mem_biUnion.mp p
@@ -37,12 +38,12 @@ theorem Cut.union (c : Cut A z I T X K) :
   · exact mem_union_left _ (mem_image.mpr ⟨e,m,h.symm⟩)
   · exact mem_union_right _ (mem_biUnion.mpr ⟨I e,mem_image_of_mem I m,c.outer e m u w h⟩)
 
-theorem selection (r : Ranked G 3) (h : Meets G T) (ht : 0 < T.card)
+theorem selectSubfamily (reserve : ℕ) (r : Ranked G 3) (h : Meets G T) (ht : 0 < T.card)
     (sub : T ⊆ X) (tag : Tagged G (K-1)) (top : T.card ≤ K)
     (prot : ∀ e ∈ G, ¬e ⊆ X → ∀ B : Finset α, Meets (G.erase e) B →
-      T.card ≤ (B ∩ X).card) :
+      reserve ≤ (B ∩ X).card) :
     ∃ (A : Fam α) (z : Finset α → α) (I : Finset α → Finset α),
-      Cut A z I T X K ∧ supp G \ X ⊆ supp A := by
+      Cut A z I T X K reserve ∧ supp G \ X ⊆ supp A ∧ A ⊆ G := by
   classical
   obtain ⟨u,um⟩ := Finset.card_pos.mp ht
   haveI : Nonempty α := ⟨u⟩
@@ -74,7 +75,7 @@ theorem selection (r : Ranked G 3) (h : Meets G T) (ht : 0 < T.card)
     split
     · exact xm
     · exact mem_erase.mpr ⟨n,xm⟩
-  refine ⟨A,z,I,⟨fun e m => ⟨zm e m,zx e m⟩,zu,?_,?_,out,?_,?_⟩,cov⟩
+  refine ⟨A,z,I,⟨fun e m => ⟨zm e m,zx e m⟩,zu,?_,?_,out,?_,?_⟩,cov,ag⟩
   · intro e m
     obtain ⟨v,ve,vt⟩ := h e (ag m)
     have n : v ≠ z e := fun eq => zx e m (eq ▸ sub vt)
@@ -105,5 +106,22 @@ theorem selection (r : Ranked G 3) (h : Meets G T) (ht : 0 < T.card)
     refine ⟨B,by omega,prot e (ag m) n B test,dis,test.down ?_⟩
     intro f fm
     exact mem_erase.mpr ⟨(mem_erase.mp fm).1,ag (mem_erase.mp fm).2⟩
+
+theorem selectionWith (reserve : ℕ) (r : Ranked G 3) (h : Meets G T) (ht : 0 < T.card)
+    (sub : T ⊆ X) (tag : Tagged G (K-1)) (top : T.card ≤ K)
+    (prot : ∀ e ∈ G, ¬e ⊆ X → ∀ B : Finset α, Meets (G.erase e) B →
+      reserve ≤ (B ∩ X).card) :
+    ∃ (A : Fam α) (z : Finset α → α) (I : Finset α → Finset α),
+      Cut A z I T X K reserve ∧ supp G \ X ⊆ supp A := by
+  obtain ⟨A,z,I,c,u,_⟩ := selectSubfamily reserve r h ht sub tag top prot
+  exact ⟨A,z,I,c,u⟩
+
+theorem selection (r : Ranked G 3) (h : Meets G T) (ht : 0 < T.card)
+    (sub : T ⊆ X) (tag : Tagged G (K-1)) (top : T.card ≤ K)
+    (prot : ∀ e ∈ G, ¬e ⊆ X → ∀ B : Finset α, Meets (G.erase e) B →
+      T.card ≤ (B ∩ X).card) :
+    ∃ (A : Fam α) (z : Finset α → α) (I : Finset α → Finset α),
+      Cut A z I T X K ∧ supp G \ X ⊆ supp A :=
+  selectionWith T.card r h ht sub tag top prot
 
 end Screening.Hits

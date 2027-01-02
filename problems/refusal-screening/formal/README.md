@@ -12,6 +12,28 @@ The [workflow](../../../.github/workflows/refusal-screening.yml) runs on a GitHu
 
 The development separates the decision game, batches, set pairs and minimal hitting sets. The scope of any particular machine check is its Lean statement. In particular [HitDual.lean](HitDual.lean) and [HitGap.lean](HitGap.lean) concern the finite-universe reduction and the bound outside a critical support. They do not assert the exterior-algebra inequality, the entire two-parameter asymptotic formula or its equality classification.
 
+## Minimal transversals in rank three
+
+[The paper](../proofs/split.pdf) uses $t$ for the minimum transversal size and $s$ for the slack. [SplitCertified](SplitCertified.lean) defines the window of the unconditional theorem `Screening.Split.Recovery.certified`. It requires $s\ge1$ and at least one of
+
+* $t=3$,
+* $t\ge97$ and $2s\ge t$,
+* $t\ge4$ and $4(s+2)\ge7t$.
+
+The statement quantifies over rank-at-most-three families on arbitrary finite linearly ordered types with a specified minimum transversal. It proves the upper bound, an iff characterization of equality and existence on a universe of that exact size. The general computer-assisted theorem in the paper also uses results beyond this window.
+
+| Part | Main files |
+|---|---|
+| Integer optimizer, lower bound, construction on the target universe | [SplitOpt](SplitOpt.lean), [TripleSharp](TripleSharp.lean) |
+| Preserve small transversal tests, compress with a prescribed cover | [TripleSelect](TripleSelect.lean), [TripleCompress](TripleCompress.lean), [SplitReduce](SplitReduce.lean) |
+| All four internal graphs at $t=3$ without enumeration of row sizes | [SplitThree](SplitThree.lean), [SplitThreeTight](SplitThreeTight.lean) |
+| Large slack, including nonminimum prescribed covers | [SplitArc](SplitArc.lean), [SplitRows](SplitRows.lean), [SplitTicket](SplitTicket.lean), [SplitWide](SplitWide.lean) |
+| Probability and vertex accounting | [SplitPrimary](SplitPrimary.lean), [SplitArenaPrice](SplitArenaPrice.lean), [SplitAllocation](SplitAllocation.lean), [SplitBridge](SplitBridge.lean) |
+| $t\ge80,\ 2s\ge t$ with a minimum graph cover, then arbitrary prescribed covers at $t\ge97$ | [SplitMinimum](SplitMinimum.lean), [SplitCover](SplitCover.lean), [SplitExact](SplitExact.lean) |
+| Necessity from graph rigidity, unconditional sufficiency, small transversal list | [SplitForced](SplitForced.lean), [SplitList](SplitList.lean), [SplitRigidity](SplitRigidity.lean) |
+
+The [finite comparisons](../checks/README.md) are run separately. The Lean theorem above assumes no output from those programs.
+
 ## Further finite statements
 
 * [PlanePairs](PlanePairs.lean) proves `Screening.Plane.weighted_pairs` by interpolation in two variables over the rationals. For pairs meeting a fixed $t$-set, the denominator for a witness bound $b$ is $\sum_{j=0}^b\min(t,j+1)$. Witness bounds may vary, and the conditions are symmetric between distinct pairs.

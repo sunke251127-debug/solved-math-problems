@@ -1,6 +1,6 @@
 # Finite proof checks
 
-Run the following from [the project directory](../README.md) with CPython 3.10 or later, assertions enabled. Each suite uses only the standard library. GitHub Actions can run these on a hosted runner without using the reader's computer.
+Run the following from [the project directory](../README.md) with CPython 3.10 or later, assertions enabled. The Python checks use the standard library. The pairs suite also uses g++ with C++17 and signed 128-bit integer support for the independent rank-three replays. GitHub Actions can run these on a hosted runner without using the reader's computer.
 
 ```bash
 python3 -B -X utf8 checks/run_all.py pairs
@@ -13,7 +13,7 @@ With no suite name the driver runs all four. The [workflow](../../../.github/wor
 
 | Suite | Main evidence | Limit |
 |---|---|---|
-| pairs | [Exact optimization over ordered pairs](hit_shadow.py), [nested conditions](flag_check.py), [polynomial interpolation](interpolation_check.py), [bounded codegrees and capped weights](capped_check.py), [threshold reduction and grouping](union_check.py), [weighted closing pairs](exchange_check.py), [nonuniform sweeps](sweep_check.py) | Exhaustive within the sizes specified by the code, with additional seeded tests. It cannot establish an infinite theorem by sampling. |
+| pairs | [Rank-three checks](split_run.py), [exact optimization over ordered pairs](hit_shadow.py), [nested conditions](flag_check.py), [polynomial interpolation](interpolation_check.py), [bounded codegrees and capped weights](capped_check.py), [threshold reduction and grouping](union_check.py), [weighted closing pairs](exchange_check.py), [nonuniform sweeps](sweep_check.py) | Exhaustive within the sizes specified by the code, with additional seeded tests. It cannot establish an infinite theorem by sampling. |
 | bridges | [Rebuild the finite case](verify_bridges.py), [test the policy](clebsch_play.py), [dual bounds](clebsch_dual.py) | One synthetic example and the finite test families in the paper. The small worst-case histories are enumerated directly. |
 | ports | [Induced matchings and graph checks](verify_ports.py) | Small instances of the constructions, including explicit tests of the modular midpoint argument. |
 | general | [All mathematical programs in the general replay](run_all.py), including [rational](isp2.py) and [integer](isp2_integer.py) versions of the small-side calculation, [two](isp_rigidity.py) [generators](isp_rigidity_integer.py) for tight cases, and the [classification audit](isp_class_audit.py) | Both two-element checks rely on the reductions in Section 5 of [the ground-set paper](../proofs/setpairs.pdf). They are separate implementations of the finite step. |
@@ -21,6 +21,23 @@ With no suite name the driver runs all four. The [workflow](../../../.github/wor
 The general suite reconstructs 55 outputs in an empty temporary directory and compares their SHA-256 digests after converting CRLF to LF. [Reference digests](expected.sha256) and a [selection of the finite certificates](certificates) are provided. The mathematical suite excludes the separate empirical replay on external preferences. The [example files](../examples) encode only a constructed instance. The [formal checker](../formal/README.md) uses a separate workflow.
 
 The threshold test additionally checks the two witness budgets for each compressed group and the two-part counts. It compares the finite error expressions for every rank from 3 through 13 and every pair $1\le t\le K\le64$ (22,880 parameter triples). These are checks of the proof's inequalities, not a search over hypergraphs of that scale.
+
+## Exact union of small minimal transversals in rank three
+
+For [the rank-three paper](../proofs/split.pdf) run the whole replay from the project directory with
+
+```bash
+python3 -B -X utf8 checks/split_run.py
+```
+
+The following checks have different mathematical roles.
+
+* [Local inequalities](split_local.py) implement Section 7 for $4\le t\le79$. After $755\,079$ first comparisons there are $615\,457$ exact price tests and $8\,758$ remaining cases. The final $361$ comparisons over complete rows have minimum margin $7/88$.
+* [Integer polynomials](split_symbolic.py) and [forward differences](split_newton.py) check the alternative induction in Section 8. Both read [the subdivisions](split_trees.txt). These instructions only split cases. They contain no trusted truth values. Each replay covers $19\,176$ initial regions and $22\,080$ final regions of **unbounded** integers. Two zero origins represent the same tuple, excluded from graph equality by the proof. The Newton check uses $2\,082\,665$ exact function values. The option `python3 checks/split_symbolic.py --generate` writes regenerated instructions to standard output.
+* [Three cover points](split_three.py) independently verifies the count of $705\,934$ labelled configurations by a coefficient recurrence. The maxima at $s=1,\ldots,7$ are $16,23,32,42,54,67,82$. Section 3 proves the result without this calculation.
+* [Small covers](split_base.cpp) and [independent price comparison](split_replay.cpp) give a further replay of the finite step at $t=4,5$ and $6\le t\le79$ respectively. [Order and stress tests](split_test.py) check small distributions and try mixed, irregular and nonuniform examples. The randomized trials are experiments.
+
+Each Python script also runs on its own with the standard library. The result at $t\ge4,\ t>2s$ uses the older capped-weight proof and its separate certificates below. See [formal scope](../formal/README.md) for the ranges proved directly by Lean.
 
 ## Two tests that exclude stronger statements
 
