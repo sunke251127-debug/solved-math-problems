@@ -1,0 +1,45 @@
+import SplitMarks
+
+/-! Kernel checks for successive subtrees. See SplitReplays for the complete partition. -/
+namespace Screening.Split.Packet
+
+open Marks
+set_option maxHeartbeats 12000000
+set_option maxRecDepth 10000
+
+theorem b61_22 : Passed (side (side (side (side (side (side (high (high (test .even true) .a) .a) .f .c false) .f .e false) .d .c true) .f .d false) .a .c false) .a .d false) :=
+  ⟨(e .e .f (e .a .c o o) (s .e (e .a .c o o) (s .e (e .a .c o o) (s .e (e .a .c o o) (e .b .e (e .a
+    .c o o) (e .a .c o o)))))), by decide +kernel⟩
+
+theorem b61_23 : Passed (side (side (side (side (side (side (high (high (test .even true) .a) .a) .f .c false) .f .e false) .d .c true) .f .d false) .a .c false) .d .a true) :=
+  ⟨(e .e .f (s .d o o) (s .e (s .d o o) (s .e (s .d o o) (s .e (s .d o o) (e .d .e (e .b .e o o) (s
+    .d o o)))))), by decide +kernel⟩
+
+theorem b61_24 : Passed (side (side (side (side (side (high (high (test .even true) .a) .a) .f .c false) .f .e false) .d .c true) .f .d false) .c .a true) :=
+  ⟨(s .c (e .d .e (s .c o o) (s .d (s .c o o) (s .d (s .c o o) (e .c .d o (s .c o o))))) (s .c (e .d
+    .e o (s .d o (e .c .d o o))) (c .c .f (e .e .f o (e .d .e o o)) (e .d .e o (e .c .d o o))))), by decide +kernel⟩
+
+theorem b61_25 : Passed (low (side (side (side (side (high (high (test .even true) .a) .a) .f .c false) .f .e false) .d .c true) .d .f true) .d) :=
+  ⟨(c .c .a (c .e .a (s .d (e .a .c o o) (s .d (e .a .c o o) (e .b .d (e .a .c o o) (e .a .c o o))))
+    (s .d o (e .b .d (s .d o (e .d .e o o)) o))) (s .c (s .c o (e .c .d o (e .b .c o o))) (s .c (e
+    .c .d o (e .b .c o o)) (e .d .e (e .c .e o o) o)))), by decide +kernel⟩
+
+theorem b61_26 : Passed (low (high (side (side (side (side (high (high (test .even true) .a) .a) .f .c false) .f .e false) .d .c true) .d .f true) .d) .d) :=
+  ⟨(c .c .a (c .e .a (e .b .d (s .c (s .c o o) (e .a .c o o)) (e .a .c o o)) (e .b .d (s .d o (e .d
+    .e o o)) o)) (s .d (s .c o (e .c .d o o)) (e .d .e (e .c .e o o) (e .b .d o o)))), by decide +kernel⟩
+
+theorem b61_27 : Passed (low (high (high (side (side (side (side (high (high (test .even true) .a) .a) .f .c false) .f .e false) .d .c true) .d .f true) .d) .d) .d) :=
+  ⟨(c .c .a (e .b .d (s .e (e .a .c o o) (e .d .e (e .a .e o (e .a .d o (e .a .c o o))) (e .a .e o (e
+    .a .c o o)))) (e .a .e o (e .a .c o o))) (e .d .e (e .c .e o o) (e .b .d o o))), by decide +kernel⟩
+
+theorem b61_28 : Passed (side (high (high (high (side (side (side (side (high (high (test .even true) .a) .a) .f .c false) .f .e false) .d .c true) .d .f true) .d) .d) .d) .c .a false) :=
+  ⟨(e .b .d (e .e .f (e .c .f o o) o) (s .b (e .d .e (e .b .e o o) o) (e .e .f (e .c .f o o) (e .b .e
+    o o)))), by decide +kernel⟩
+
+theorem b61_29 : Passed (side (side (high (high (high (side (side (side (side (high (high (test .even true) .a) .a) .f .c false) .f .e false) .d .c true) .d .f true) .d) .d) .d) .a .c true) .d .a false) :=
+  ⟨(e .b .d (s .d (e .d .e o o) (e .e .f o o)) (e .b .e (e .e .f o o) o)), by decide +kernel⟩
+
+theorem b61_30 : Passed (side (side (high (high (high (side (side (side (side (high (high (test .even true) .a) .a) .f .c false) .f .e false) .d .c true) .d .f true) .d) .d) .d) .a .c true) .a .d true) :=
+  ⟨(c .a .e (e .b .e (e .e .f o o) (e .a .f o o)) (e .a .f (e .b .f o o) (e .a .c o o))), by decide +kernel⟩
+
+end Screening.Split.Packet

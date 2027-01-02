@@ -14,7 +14,7 @@ The development separates the decision game, batches, set pairs and minimal hitt
 
 ## Minimal transversals in rank three
 
-[The paper](../proofs/split.pdf) uses $t$ for the minimum transversal size and $s$ for the slack. [SplitCertified](SplitCertified.lean) defines the window of the unconditional theorem `Screening.Split.Recovery.certified`. It requires $s\ge1$ and at least one of
+[The paper](../proofs/split.pdf) uses $t$ for the minimum transversal size and $s$ for the slack. [SplitCertified](SplitCertified.lean) gives an independent analytic proof in the window of the theorem `Screening.Split.Recovery.certified`. It requires $s\ge1$ and at least one of
 
 * $t=3$,
 * $t\ge97$ and $2s\ge t$,
@@ -34,7 +34,13 @@ The statement quantifies over rank-at-most-three families on arbitrary finite li
 
 The [finite comparisons](../checks/README.md) are run separately. The Lean theorem above assumes no output from those programs.
 
-[SplitDirect](SplitDirect.lean) additionally contains `Screening.Split.Direct.from_scalar`. It proves the bound, attainment and equality classification at $t=3$ or $3\le t\le2s$, $s\ge1$, under **one numerical hypothesis**, `Scalar`. Only $4\le t<80$, $2s\ge t$, $4(s+2)<7t$ enter that hypothesis. [SplitRates](SplitRates.lean) defines the required row parameters and the scalar inequality with its exceptional zero. [SplitPairCost](SplitPairCost.lean) shows that one orientation comparison suffices, [SplitReceipts](SplitReceipts.lean) totals the costs and [SplitFlat](SplitFlat.lean) excludes the exceptional zero from equality. The polynomial verifiers cover an even larger domain, separately from the Lean kernel. The top-level theorem `certified` above has no such hypothesis.
+The main theorem [SplitMiddle](SplitMiddle.lean) proves the full conclusion for $t\ge3,\ s\ge1$ and either $t=3$ or $2s\ge t$. Its name is `Screening.Split.Direct.middle`. In particular it includes the transition $t=2s$ and the entire former gap $t/2<s<9t/4+1$. The earlier upper bound for $t\ge4,\ t>2s$ uses separate [arithmetic certificates](../checks/README.md).
+
+The numerical hypothesis in [SplitDirect](SplitDirect.lean) is proved by the theorem `scalar` in [SplitMiddle](SplitMiddle.lean). The stronger theorem `arithmetic` there supplies [Prices](SplitRates.lean) for every $t\ge4,\ 2s\ge t$. [SplitPairCost](SplitPairCost.lean) shows that one orientation comparison suffices, [SplitReceipts](SplitReceipts.lean) totals the costs and [SplitFlat](SplitFlat.lean) excludes the exceptional zero from graph equality.
+
+**How the kernel check works.** [SplitTest](SplitTest.lean) gives the exact integer polynomial and the row rules. [SplitBranches](SplitBranches.lean) proves coverage of the two types of subdivision. The 21 files from [SplitBatch01](SplitBatch01.lean) to [SplitBatch21](SplitBatch21.lean) use `decide +kernel` on subtrees. [SplitReplays](SplitReplays.lean) assembles twelve roots with $6\,949$ leaves. Of these, $36$ have $q<3$, one is the exceptional zero, and $6\,912$ have a strictly positive gap. A leaf represents an entire integer region, which can be unbounded.
+
+[SplitIndices](SplitIndices.lean) verifies distinct addresses for monomials of total degree at most six. [SplitRadix](SplitRadix.lean) and [SplitPacket](SplitPacket.lean) justify the integer sign test by checking bounds and excluding carries. [SplitScopes](SplitScopes.lean) interprets a successful test, and [SplitArithmetic](SplitArithmetic.lean) proves it sufficient for all the prices. The twelve roots are included in the formal sources. No program output is assumed by the theorem.
 
 ## Further finite statements
 

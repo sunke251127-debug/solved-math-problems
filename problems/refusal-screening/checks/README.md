@@ -37,7 +37,7 @@ The following checks have different mathematical roles.
 * [Three cover points](split_three.py) independently verifies the count of $705\,934$ labelled configurations by a coefficient recurrence. The maxima at $s=1,\ldots,7$ are $16,23,32,42,54,67,82$. Section 3 proves the result without this calculation.
 * [Small covers](split_base.cpp) and [independent price comparison](split_replay.cpp) give a further replay of the finite step at $t=4,5$ and $6\le t\le79$ respectively. [Order and stress tests](split_test.py) check small distributions and try mixed, irregular and nonuniform examples. The randomized trials are experiments.
 
-Each Python script also runs on its own with the standard library. The result at $t\ge4,\ t>2s$ uses the older capped-weight proof and its separate certificates below. See [formal scope](../formal/README.md) for the ranges proved directly by Lean.
+Each Python script also runs on its own with the standard library. The result at $t\ge4,\ t>2s$ uses the older capped-weight proof and its separate certificates below. [Lean](../formal/SplitMiddle.lean) independently proves the full assertion at $t=3$ or $2s\ge t$, including the missing-pair arithmetic. It uses its [own subdivision](../formal/SplitReplays.lean).
 
 ## Two tests that exclude stronger statements
 

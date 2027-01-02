@@ -64,8 +64,9 @@ sampling rule at the second point of a prescribed cover. The probability
 of a first edge pays for its weight. Additional first-edge events pay for
 vertices outside a common core. We give an analytic large-parameter
 estimate and exact finite certificates. A second proof charges missing
-pairs directly and checks one polynomial inequality over unbounded ranges. The general proof is
-computer-assisted. Separate Lean files check specified parts of it.
+pairs directly and checks one polynomial inequality over unbounded ranges.
+The general proof is computer-assisted. Lean verifies the theorem
+including equality for $t=3$ and for $2s\ge t$.
 \end{abstract}
 
 \section{The result}
@@ -1489,29 +1490,77 @@ signed 128-bit integers. The earlier upper bound for $t\ge4,t>2s$ uses the
 independent graph result and certificates of~\cite{above}.
 The main theorem as a whole is computer-assisted.
 
-The file \texttt{SplitCertified.lean} uses Lean 4.28.0 and Mathlib.
-Its theorem \texttt{certified} proves the upper bound,
-attainment and equality characterization for the original hypergraphs
-for $t=3,\ s\ge1$, for $t\ge97,\ 2s\ge t$, and for
-$t\ge4,\ 4(s+2)\ge7t$.
-These ranges do not depend on any finite calculation.
-\texttt{SplitMinimum.lean} proves the graph bound with rigidity
-for $t\ge80,\ 2s\ge t$ when $T$ is minimum.
-The files also formalize the reduction, the optimizer, the construction,
-the random ordering and the recovery of equality families from graph
-rigidity.
+\subsection{A separate kernel proof}
+In \texttt{formal/SplitMiddle.lean} the theorem
+\texttt{Screening.Split.Direct.middle} proves the bound, attainment
+and both directions of the equality classification for the original
+hypergraphs when $t\ge3$, $s\ge1$ and either $t=3$ or $2s\ge t$.
+It has no certificate hypothesis. The theorem \texttt{arithmetic}
+there proves the existence of the prices for \emph{all} $t\ge4$ with
+$2s\ge t$. In particular, it discharges the numerical hypothesis of
+\texttt{from\_scalar} in \texttt{SplitDirect.lean}. The earlier argument
+for $t\ge4,\ t>2s$ remains outside this Lean theorem.
 
-In \texttt{SplitDirect.lean}, \texttt{from\_scalar} proves the full
-conclusion throughout $t=3$ or $2s\ge t$, for $t\ge3,s\ge1$,
-conditional only on \texttt{Scalar}. That numerical hypothesis requires
-parameters satisfying the row conditions and~\eqref{eq:polyA}, including
-its zero case, for $4\le t<80$, $t\le2s$ and $4(s+2)<7t$.
-The definition \texttt{Prices} records the inequality with opposite
-sign before the simplification of the coefficient of $\lambda_x$.
-This implication uses no graph assumptions beyond the definitions in
-the main theorem. The polynomial and finite arithmetic checks and the
-earlier high-transversal upper bound are outside the formal theorem.
-The project is a research manuscript and remains open to independent review.
+Here are details of the third check of~\eqref{eq:polyA}.
+The proof in Lean 4.28.0 with Mathlib uses a different subdivision.
+Start with the same six ranges of $\nu$. In the last two take $L=4+i$.
+In each range take $h-1$ and $n$ free. If the rows are disjoint,
+take $x,y$ free and put $u=x+1$, $v=y+1$.
+Otherwise take $u,v,z$ free and put $x=u+z$, $y=v+z$.
+All free variables are nonnegative integers. This gives twelve trees.
+A node either sets a variable to zero or one plus a free variable,
+or compares two variables and uses their difference.
+Comparisons may put equality in both children or in just one.
+The proof of coverage is in \texttt{SplitBranches.lean}.
+There are $4\,553$ splits at zero, $1\,883$ comparisons sharing
+equality and $501$ disjoint comparisons.
+
+The kernel checks $6\,949$ leaves. On $36$ of them it proves $q<3$.
+One is precisely the exceptional tuple. At each of the other $6\,912$
+it proves positivity of the cleared gap using scale
+$24(q+1)qh\,r_x r_y$ with $r_x=1$ when $c_x=0$ and
+$r_x=x$ for the other rules, and likewise for $y$.
+It checks the row-rule comparisons, and where the sign of a positive
+part has not been fixed it verifies both choices. Six leaves use the
+modified large-row rule. Unlike the checks of
+Section~\ref{sec:polys}, this calculation uses compressed exponent
+indices.
+
+In \texttt{SplitIndices.lean} the weights
+\[
+                  (1,10,34,162,573,1961)
+\]
+are proved to give distinct scalar products with all nonnegative
+six-tuples of total degree at most six. For each suffix of the list of
+weights, the set of attainable indices using at most $j$ summands
+is represented by a bit mask. The two cases of using the first weight
+zero times or at least once are verified disjoint, and decoded
+recursively. This checks the index map without an external table.
+
+Evaluate at powers of $B=2^{40}$ with these exponents. At every sign
+test track the degree and an upper bound on the sum of absolute
+coefficients. Check that the degree is at most six and the bound
+is below $B/2$. To prove coefficientwise nonnegativity of the
+polynomial, check that its integer evaluation is nonnegative and
+that each base-$B$ digit has top bit zero. Indeed, write the polynomial
+as $P-Q$ with both parts nonnegative. Adding the encoded difference
+to the encoding of $Q$ cannot carry, so each coefficient of $P$
+dominates the corresponding coefficient of $Q$. Strict positivity
+on these integer regions is checked by first subtracting one.
+The digit argument and its algebraic interpretation are proved in
+\texttt{SplitRadix.lean} through \texttt{SplitPacket.lean}.
+
+The trees in \texttt{SplitBatch01.lean} through
+\texttt{SplitBatch21.lean} are checked by kernel reduction, and
+\texttt{SplitReplays.lean} assembles the twelve roots. The programs
+used to search for subdivisions have no role in the logic.
+The earlier \texttt{SplitCertified.lean} proof for $t=3$, for
+$t\ge97,\ 2s\ge t$, and for $t\ge4,\ 4(s+2)\ge7t$ is independent
+of these calculations. The proof for minimum graph covers already
+applies at $t\ge80,\ 2s\ge t$.
+Run \texttt{formal/check.py} as in the repository instructions to
+build the formal files and audit their dependencies.
+This is a research manuscript and remains open to independent review.
 
 \begin{thebibliography}{99}
 \small\raggedright\setlength{\itemsep}{4pt}
