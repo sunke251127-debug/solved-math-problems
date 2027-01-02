@@ -34,6 +34,8 @@ The statement quantifies over rank-at-most-three families on arbitrary finite li
 
 The [finite comparisons](../checks/README.md) are run separately. The Lean theorem above assumes no output from those programs.
 
+[SplitDirect](SplitDirect.lean) additionally contains `Screening.Split.Direct.from_scalar`. It proves the bound, attainment and equality classification at $t=3$ or $3\le t\le2s$, $s\ge1$, under **one numerical hypothesis**, `Scalar`. Only $4\le t<80$, $2s\ge t$, $4(s+2)<7t$ enter that hypothesis. [SplitRates](SplitRates.lean) defines the required row parameters and the scalar inequality with its exceptional zero. [SplitPairCost](SplitPairCost.lean) shows that one orientation comparison suffices, [SplitReceipts](SplitReceipts.lean) totals the costs and [SplitFlat](SplitFlat.lean) excludes the exceptional zero from equality. The polynomial verifiers cover an even larger domain, separately from the Lean kernel. The top-level theorem `certified` above has no such hypothesis.
+
 ## Further finite statements
 
 * [PlanePairs](PlanePairs.lean) proves `Screening.Plane.weighted_pairs` by interpolation in two variables over the rationals. For pairs meeting a fixed $t$-set, the denominator for a witness bound $b$ is $\sum_{j=0}^b\min(t,j+1)$. Witness bounds may vary, and the conditions are symmetric between distinct pairs.

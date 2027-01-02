@@ -69,7 +69,7 @@ For $w=0$ and $1\le j\le m$, require at least one sensitive first-round test. Pu
 
 ### Exact union in rank three at every positive slack
 
-[Manuscript](proofs/split.pdf) · [Source](proofs/split.tex) · [Checks](checks/README.md) · [Formal scope](formal/README.md)
+[Manuscript](proofs/split.pdf) · [Source](proofs/split.tex) · [中文证明](proofs/split.zh-CN.md) · [中文 PDF](proofs/split-cn.pdf) · [Checks](checks/README.md) · [Formal scope](formal/README.md)
 
 Let $t\ge3$ be the minimum transversal size. For every integer $s\ge1$ the largest union of inclusion-minimal transversals of size at most $t+s$ among hypergraphs of rank at most three is
 
@@ -80,7 +80,7 @@ $$
 
 Section 1 describes every equality family. Corollary 2.2 lists all its small minimal transversals. The proof covers arbitrary nonuniform edge weights after compression and does not assume that the prescribed cover remains minimum. For $t=3$ the formula is $5s+10+\lceil3s^2/4\rceil$ by an elementary proof.
 
-The full result is **computer-assisted**. The interval $t/2<s<9t/4+1$ left by the previous paper is covered, and the equality classification includes $t=2s$. Sections 4–7 use an ordering which changes at the second cover point and a finite rational comparison. Section 8 gives a separate induction using missing pairs with two exact polynomial checks on unbounded ranges. Both routes use Section 3 for $t=3$ and the earlier high-transversal result when $t>2s,\ t\ge4$. The [Lean theorem](formal/SplitCertified.lean) proves the bound, attainment and rigidity without external computations when $t=3$, when $t\ge97,\ 2s\ge t$, or when $t\ge4,\ 4(s+2)\ge7t$. The graph enumeration and seeded stress tests are separate from these formal results.
+The full result is **computer-assisted**. The interval $t/2<s<9t/4+1$ left by the previous paper is covered, and the equality classification includes $t=2s$. Sections 4–7 use an ordering which changes at the second cover point and a finite rational comparison. Section 8 gives a separate induction using missing pairs with two exact polynomial checks on unbounded ranges. Both routes use Section 3 for $t=3$ and the earlier high-transversal result when $t>2s,\ t\ge4$. The [Lean theorem](formal/SplitCertified.lean) proves the bound, attainment and rigidity without external computations when $t=3$, when $t\ge97,\ 2s\ge t$, or when $t\ge4,\ 4(s+2)\ge7t$. [SplitDirect](formal/SplitDirect.lean) also derives the full middle range in Lean from a single numerical condition. This is a conditional theorem. The two integer programs verify the numerical step separately. The graph enumeration and seeded stress tests are separate from these formal results.
 
 ### Earlier bounds and related problems
 

@@ -64,7 +64,7 @@ sampling rule at the second point of a prescribed cover. The probability
 of a first edge pays for its weight. Additional first-edge events pay for
 vertices outside a common core. We give an analytic large-parameter
 estimate and exact finite certificates. A second proof charges missing
-pairs directly and checks polynomial inequalities over unbounded ranges. The general proof is
+pairs directly and checks one polynomial inequality over unbounded ranges. The general proof is
 computer-assisted. Separate Lean files check specified parts of it.
 \end{abstract}
 
@@ -1024,14 +1024,11 @@ on unbounded sets of integers. In particular this proof has no
 exceptional list of budgets. We include the derivation so that either
 induction can be checked independently.
 
-\subsection{Choice of the cover}
+\subsection{Missing pairs and row sizes}
 As in Section~\ref{sec:graph}, assume $F\ge R(t,s)$ and apply induction
 at $t-1$. We may suppose $T$ minimum and there are no isolated vertices.
-Choose among the minimum covers one maximizing the sum of its degrees.
-This does not change $F$. If the result gives the claimed split graph,
-its minimum cover is unique for $b_*>1$, and when $b_*=1$ it is a clique
-and any minimum cover works. Thus this extra choice is legitimate also
-for equality. We will use it just once.
+The rest of this proof works for every such minimum cover. Neither
+maximality of the weights nor minimality of the witnesses is needed.
 
 Write $q=t-1$, $p=1/t$, $R_i=T\setminus(\{i\}\cup N(i))$,
 $r_i=|R_i|$, and $S_i=N(i)\cap U$. Then $|S_i|\ge1$.
@@ -1045,25 +1042,6 @@ For a missing pair $ij$ put
 \end{gathered}
 \]
 The last inequality follows from $R_i\cup R_j\subseteq T$.
-If $x=0$ or $y=0$ then
-\begin{equation}\label{eq:n2}
-                           n\ge2.
-\end{equation}
-Indeed, suppose $x=0$ and $r_i\ge q-1$. Then $i$ has degree at most
-two. It has just one exterior neighbour $a$, so replacing $i$ by $a$
-preserves the cover. Hence $\deg a\le\deg i\le2$. Delete $i,a$.
-Every surviving witness loses at least one point, and the other cover
-vertices still cover the remaining graph. There is no other newly
-isolated exterior point. Since $m_e\le s+1$, induction gives
-$F\le R(t-1,s)+2+3(s+1)<R(t,s)$.
-For the strict inequality use the optimizer $b'$ at $(t-1,s)$,
-which satisfies $2\le b'\le1+\lfloor s/2\rfloor$. This gives
-\[
- R(t,s)-R(t-1,s)\ge 1+(t-1+b')(s+2-b').
-\]
-For $t\ge5$ or $b'\ge3$ the product is at least $3(s+2)$.
-At $t=4$ the two remaining values $s=2,3$ give differences
-$12,16$, respectively. This proves~\eqref{eq:n2}.
 
 \subsection{Payments from one row}
 For $i\in T$ set $X=|S_i|=x+1$ and
@@ -1084,14 +1062,17 @@ The last term allows $A-X$ for each internal partner, including
 a missing one. We next account for all differences from this reference.
 
 \paragraph{Exterior support.}
-For $a\in U$ write $d_a=\deg a$. An exact identity is
+Let $L_j$ count the leaves of $S_j$. For each $i$ we have
 \[
- 2|U|=\sum_i 2p|S_i|+\sum_{i\ne j}\sigma_{ij},\qquad
- \sigma_{ij}=2p\sum_{a\in S_i\setminus S_j}\frac1{d_a}.
+ 2|U|\le 2|S_i|+\sum_{j\ne i} \bigl(|S_j\setminus S_i|+L_j\bigr).
 \]
-Indeed $a$ has $d_a(q+1-d_a)$ ordered incidences in the second sum.
-Let $L_i$ count leaves in $S_i$. Then $\sigma_{ij}\le p(u+L_i)$
-and $\sigma_{ij}\le2pu$ whenever $u=|S_i\setminus S_j|$.
+Indeed each exterior point outside $S_i$ either has two neighbours
+in other rows or is a leaf counted twice. Average over $i$ and put
+$\sigma_{ij}=p(|S_i\setminus S_j|+L_i)$. This gives
+$2|U|\le\sum_i 2p|S_i|+\sum_{i\ne j}\sigma_{ij}$.
+The two orientations will be paired, so for a missing pair we assign
+$\sigma_{ij}$ to row $i$, while for a present pair we assign
+$\sigma_{ji}$ to row $i$.
 
 \paragraph{Exterior edges.}
 Let $J=T\setminus W_e$ for an edge at $i$. It is independent
@@ -1106,11 +1087,11 @@ $\sum_{j\in J}|S_j\setminus S_i|/h_{ij}$. Summing over the row gives
  \le\sum_{j\in R_i}u(1-v/h)_+ .
 \]
 There is a second bound $(X-L_i)x$ on this same sum.
-For $e=ia$ the set $W_e\cap U$ contains all leaves at $i$, the point
-$a$, and all exterior neighbours of $J$. These last neighbours
-are disjoint from the leaves and $a$, and number at least $|J|$,
-as replacing $J$ by them must not decrease the cover size.
-Thus $m_e\le A-L_i-\mathbf1_{\{d_a>1\}}$, proving the second bound.
+For $e=ia$ remove the $L_i$ leaves and $a$ from $W_e$.
+This leaves a cover. The leaves are covered via $i$, and every other
+edge at $a$ has its remaining endpoint in $C_e$. Thus minimality of
+the cover size gives $m_e\le A-L_i-\mathbf1_{\{\deg a>1\}}$.
+Summing over $a$ proves the second bound.
 
 Multiply the two bounds by $a_x$ and $2-a_x$, respectively, so they
 jointly bound twice the excess. For $r_i>0$ distribute the term
@@ -1129,9 +1110,13 @@ $B=(S_k\cup\bigcup_{j\in J}S_j)\setminus S_i$. Then
  m_{ik}-(A-X)+\sigma_{ki}\le |J|-|B|+\sigma_{ki}.
 \]
 For any $j\in J$, $|B|-\sigma_{ki}\ge(1-p)|S_j\setminus S_i|$.
-In fact a point of $S_j\setminus S_i$ also in $S_k$ has degree
-at least two, so at most $p$ is subtracted from its unit contribution.
-All other contributions are nonnegative. As $\lambda_x\ge0$ and
+In fact $|S_k\setminus S_i|\le |B|$ and the $L_k$ leaves are in $B$
+but disjoint from $S_j$. Hence
+\[
+ |B|-\sigma_{ki}\ge (1-p)|B|-pL_k
+ \ge (1-p)|S_j\setminus S_i|+(1-2p)L_k .
+\]
+As $\lambda_x\ge0$ and
 $\sum_{j\in J}1/h_{ij}\le1$, we obtain
 \[
  m_{ik}-(A-X)+\sigma_{ki}
@@ -1167,23 +1152,19 @@ one and order the pair with that term first. It suffices to prove
   H_A=h+2w-B_h+g_x/h+g_y/q+(1-p)v(q-h)/h \ge0 .
 \end{equation}
 If both positive parts are zero, $B_h$ increases weakly with $h$.
-Use~\eqref{eq:polyA} at $h=q$ if $x,y>0$. Otherwise order the pair
-with $x=0$. By~\eqref{eq:n2} it suffices to prove
-\begin{equation}\label{eq:polyB}
- H_B=q+2w-B_h+(g_x+g_y)/q>0\qquad(x=0,\ h=q-2).
-\end{equation}
+Use~\eqref{eq:polyA} at $h=q$. Thus it remains to prove just one
+scalar inequality, with both orientations allowed.
 
 
 \subsection{An integer polynomial certificate on unbounded ranges}\label{sec:polys}
 Here is the specification, including the choice of parameters and the
 subdivisions that keep the polynomial degrees small.
-The variables $x,y,h,n,\nu$ are integers, with
+The variables $x,y,z,h,n,\nu$ are integers, with
 \[
  x,y,n\ge0,\quad -1\le z\le\min(x,y),\quad h\ge1,\quad
  q=h+n\ge3,\quad \nu=2s-t+1\ge1 .
 \]
-Also $z$ is an integer, $u=x-z$, $v=y-z$. Impose~\eqref{eq:n2}
-when $xy=0$. We may drop all other restrictions including parity.
+Take $u=x-z$, $v=y-z$. We drop all further restrictions, including parity.
 Set $p=1/(q+1)$, $d_0=\nu/2$, $d=d_0+p$, $w=d_0+2$,
 $m=\lfloor(\nu+2)/4\rfloor$. For the graph parameters $m=b_*-1$.
 Then
@@ -1197,29 +1178,42 @@ integer to $d/2$. Put
                  \lfloor(\nu+3)/2\rfloor,&\nu\ge5.
     \end{cases}
  \qquad
- c_x=\begin{cases}
+ c_x^0=\begin{cases}
  x-d-1,&x>L,\\
  \min(1,2D_x/X),&1\le x\le L,\ \nu\le4,\\
  0,&\text{otherwise}.
  \end{cases}
 \]
-In the first case $x\ge d_0+2$, $c_x\ge1-p$,
-$a_x=1+(d+1)/x$, $k_x=p$ and
-$g_x=x^2-dx+d+1+\eta\ge0$. This proves admissibility in every case.
-Use the same rule for $y$. Only when $\nu\ge5$, replace $\eta$ in
+Set $c_x=c_x^0$, except that for $x>L$ and $x\ge q$ use $c_x=1-p$.
+In the first branch $x\ge d_0+2$, so $c_x^0\ge1-p$. Before the
+modification one has $a_x=1+(d+1)/x$, $k_x=p$ and
+$g_x=x^2-dx+d+1+\eta\ge0$. Reducing $c_x$ down to $1-p$
+leaves $k_x$ unchanged and increases $g_x$ weakly. This proves
+admissibility in all branches. Use the same rule for $y$.
+
+Whenever $x>L$ and $x\ge q$, the coefficient of $c_x$ in $H_A$
+throughout this reduction is
+\[
+ \frac{u}{x}(1-v/h)_+-\frac{X}{h}
+          \le \frac{X}{x}-\frac{X}{h}\le0 .
+\]
+For $y>L$, $y\ge q$ the analogous coefficient is at most
+$Y/y-Y/q\le0$. Thus the unmodified choice suffices as a lower
+bound whenever convenient. We will use this fact in the main
+regions, keeping the modification in the boundary regions. Only when $\nu\ge5$, replace $\eta$ in
 $g_x,g_y$ by its lower bound
 \[
              (d_0^2-1)/2+(d_0+1)p.
 \]
 Indeed $|d-2m|\le1-p$ and $2\eta=d^2-(d-2m)^2$.
-The replacement only lowers $H_A,H_B$, because $c_x,c_y$ are then
+The replacement only lowers $H_A$, because $c_x,c_y$ are then
 independent of $\eta$. The nonnegativity needed in the combinatorial
 argument was for the original $g_x,g_y$.
 
 \paragraph{Unbounded parts.}
-For each inequality treat $\nu=1,2,3,4$ separately.
+Treat $\nu=1,2,3,4$ separately.
 In the two remaining cases let $L\ge4$ be free and take
-$\nu=2L-3$ or $\nu=2L-2$. Use the following three parametrizations
+$\nu=2L-3$ or $\nu=2L-2$. In the main regions, defined by $xy>0$ or $n\ge2$, use the following three parametrizations
 to fix the signs of $h-v$ and $h-u$.
 \begin{enumerate}
 \item If $h\ge x+y-z$, take $h=x+y-z+b$ with $b\ge0$ free.
@@ -1229,11 +1223,9 @@ with $x,y$. Then $h-v=x-a$ and $h-u=y-a$.
 Order $a'$ together with $x,y,z$. Both positive parts in $B_h$ vanish.
 \end{enumerate}
 In all three regions separate $z=-1$ from $z\ge0$. In the latter case
-include $z$ in the order. Include $n$ as well in this latter case for
-$H_A$, and otherwise leave $n$ free for $H_A$ and set $n=2$ for $H_B$.
-Include $L$ in the order when free. All ordered quantities are
+include $z$ in the order. Leave $n$ independent. Include $L$ in the order when free. All ordered quantities are
 nonnegative integers. Enumerate their linear orders using the tie order
-$z,a,n,x,y,L$, with $a'$ in place of $a$ when needed. Discard orders
+$z,a,x,y,L$, with $a'$ in place of $a$ when needed. Discard orders
 incompatible with the stated weak inequalities, keeping their equality
 boundaries in at least one part. In particular equal $x,L$ use the lower
 branch. The first quantity and successive gaps are free nonnegative
@@ -1241,13 +1233,22 @@ integers, subtracting one from a gap if the sequence descends in the
 tie order. Equivalently, reconstruct the gap by adding that one back.
 These orders are allowed to overlap.
 
-The constraints $h\ge1,q\ge3$, $L\ge4$ when free,~\eqref{eq:n2}
-and $x=0$ for $H_B$ are enforced by splitting any contributing gap
+The constraints $h\ge1,q\ge3$, $L\ge4$ when free, and the condition
+$xy>0$ or $n\ge2$ are enforced by splitting a contributing gap
 variable into zero or one plus a free variable. Each expression tested
 is affine with nonnegative slopes. An unattainable part is discarded.
 For $\nu\le4$ split $x,y$ the same way until each is either fixed
 or above $L$. The minima defining $c_x,k_x$ on a fixed small row
 then use branches whose signs are checked at their affine endpoints.
+
+The boundary regions have $xy=0$ and $n=0,1$. Set one of $x,y$ to zero,
+take $z=-1,0$ and order $q$ with the remaining row parameter $r$ and
+with $L$ when free. Ties use $q,r,L$ in that order. Take $h=q-n$
+and apply the same threshold tests, splitting also at $h-r+z=0$
+if necessary to fix its sign. This is the only step of the certificate
+where a large row with $r\ge q$ uses the modified coefficient.
+These regions and the main ones cover every tuple in the domain.
+
 The gap becomes a polynomial on each part after multiplication by
 \[
  120(q+1)qh\,r(x)r(y),\qquad
@@ -1290,22 +1291,22 @@ The numbers of initial parts in the six cases are
 \[
 \begin{array}{c|rrrrrr}
  \nu&1&2&3&4&2L-3&2L-2\\ \hline
- H_A &901&2042&2042&4301&4809&4809\\
- H_B &28&40&40&54&55&55
+ \text{main} &335&603&603&1033&1182&1182\\
+ \text{boundary} &44&70&70&104&160&160
 \end{array}
 \]
-There are $19\,176$ initial parts. The $1\,118$ nontrivial trees
-give $1\,745$ splits at zero and $1\,159$ order comparisons,
-resulting in $22\,080$ parts. The second check uses $2\,082\,665$
+There are $5\,546$ initial parts. The $849$ nontrivial trees
+give $1\,434$ splits at zero and $997$ order comparisons,
+resulting in $7\,977$ parts. The second check uses $733\,018$
 function values. All coefficients in both checks are nonnegative.
-On $22\,078$ parts the constant is positive. On the two remaining
+On $7\,975$ parts the constant is positive. On the two remaining
 parts each varying coordinate is forced to vanish in equality by
 a positive coefficient on a pure power in the first check, or a
 positive first difference in the second. The two origins coincide at
 \[
        H_A=0,\qquad (x,y,z,h,n,\nu)=(1,1,-1,3,0,1).
 \]
-There is no zero for $H_B$.
+Neither row is modified there.
 
 \paragraph{Strictness.}
 Even the exceptional scalar equality cannot produce an extremal graph
@@ -1416,7 +1417,7 @@ In each column exactly one labelled multiplicity vector with its
 internal graph attains the maximum. The computation is a check on,
 and is not used by, the proof of Section~\ref{sec:three}.
 
-\subsection{A separate finite proof for $6\le t\le79$}
+\subsection{A separate finite proof for \texorpdfstring{$6\le t\le79$}{six to 79 cover vertices}}
 The C++17 program \texttt{split\_replay.cpp} re-evaluates all budgets
 in~\eqref{eq:window}. It loops over weights $1,\dots,s+1$,
 recomputing the target by direct maximization. It uses neither the
@@ -1498,8 +1499,18 @@ These ranges do not depend on any finite calculation.
 for $t\ge80,\ 2s\ge t$ when $T$ is minimum.
 The files also formalize the reduction, the optimizer, the construction,
 the random ordering and the recovery of equality families from graph
-rigidity. The finite comparison and the earlier high-transversal upper bound
-are outside this formal theorem.
+rigidity.
+
+In \texttt{SplitDirect.lean}, \texttt{from\_scalar} proves the full
+conclusion throughout $t=3$ or $2s\ge t$, for $t\ge3,s\ge1$,
+conditional only on \texttt{Scalar}. That numerical hypothesis requires
+parameters satisfying the row conditions and~\eqref{eq:polyA}, including
+its zero case, for $4\le t<80$, $t\le2s$ and $4(s+2)<7t$.
+The definition \texttt{Prices} records the inequality with opposite
+sign before the simplification of the coefficient of $\lambda_x$.
+This implication uses no graph assumptions beyond the definitions in
+the main theorem. The polynomial and finite arithmetic checks and the
+earlier high-transversal upper bound are outside the formal theorem.
 The project is a research manuscript and remains open to independent review.
 
 \begin{thebibliography}{99}

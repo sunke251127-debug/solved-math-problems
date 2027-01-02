@@ -37,6 +37,7 @@ import TreeTight
 import TreeTrade
 import MeanCoins
 import SplitCertified
+import SplitDirect
 
 namespace Screening
 
@@ -1052,6 +1053,45 @@ theorem rowsFrontNecessary (r t p q : ℕ)
 #print axioms Screening.Split.Recovery.window_rigid
 #print axioms Screening.Split.Recovery.classification
 #print axioms Screening.Split.Recovery.certified
+#print axioms Screening.Split.Direct.node_eq
+#print axioms Screening.Split.Direct.leaves_sub
+#print axioms Screening.Split.Direct.leaf_diff
+#print axioms Screening.Split.Direct.leaf_cover
+#print axioms Screening.Split.Direct.leaf_bound
+#print axioms Screening.Split.Direct.leaf_row
+#print axioms Screening.Split.Direct.level_sym
+#print axioms Screening.Split.Direct.level_min
+#print axioms Screening.Split.Direct.distribute
+#print axioms Screening.Split.Direct.cross_sum
+#print axioms Screening.Split.Direct.row_occurs
+#print axioms Screening.Split.Direct.coverage
+#print axioms Screening.Split.Direct.support_two
+#print axioms Screening.Split.Direct.support_credit
+#print axioms Screening.Split.Direct.subprice
+#print axioms Screening.Split.Direct.inner_cost
+#print axioms Screening.Split.Direct.interior_point
+#print axioms Screening.Split.Direct.interior
+#print axioms Screening.Split.Direct.upper_ext
+#print axioms Screening.Split.Direct.exterior
+#print axioms Screening.Split.Direct.to_missing
+#print axioms Screening.Split.Direct.ext_full
+#print axioms Screening.Split.Direct.row_pos
+#print axioms Screening.Split.Direct.on_row
+#print axioms Screening.Split.Direct.total
+#print axioms Screening.Split.Direct.plain_mono
+#print axioms Screening.Split.Direct.anchored
+#print axioms Screening.Split.Direct.oriented
+#print axioms Screening.Split.Direct.paired
+#print axioms Screening.Split.Direct.flat_small
+#print axioms Screening.Split.Direct.full_missing
+#print axioms Screening.Split.Direct.spread
+#print axioms Screening.Split.Direct.at_pair
+#print axioms Screening.Split.Direct.internal_complete
+#print axioms Screening.Split.Direct.complete_case
+#print axioms Screening.Split.Direct.minimum_case
+#print axioms Screening.Split.Direct.smaller
+#print axioms Screening.Split.Direct.prescribed
+#print axioms Screening.Split.Direct.from_scalar
 #print axioms Screening.Hits.selectSubfamily
 #print axioms Screening.Hits.selectionWith
 

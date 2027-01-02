@@ -3,7 +3,7 @@
 Run python3 split_symbolic.py to check the stored subdivisions. The optional
 --generate mode reconstructs the same instructions on stdout. No sampled
 values, graph enumeration, floating point or solver calls in the proof.
-See the companion proof for the reduction to these two scalar inequalities.
+See the companion proof for the reduction to the single scalar inequality in Section 8.
 """
 
 import sys
@@ -106,6 +106,11 @@ def row(x, K, eta, t, q, large, flex):
     K = 2s-t+1, eta denotes S*t times the chosen lower bound for eta.
     The denominator r is x in the large-row rule and one otherwise.
     """
+    # Large rows in main parts use the unmodified coefficient.
+    # In boundary parts the order also fixes the test x >= q.
+    if large == 2:
+        g = 2 * S * t * x * x - S * (K * t + 2) * x + eta - S * q * (x + 1)
+        return (2 * S * t * x - S * q, g, S * q, x)
     if large:
         g = S * t * x * x - 60 * (K * t + 2) * x + 60 * (K + 2) * t + 120 + eta
         return (S * t * x + 60 * (K + 2) * t + 120, g, S * q, x)
@@ -131,7 +136,7 @@ def row(x, K, eta, t, q, large, flex):
     return 2 * S * t - c // x.t, g - c * (x.t + 1), k, 1
 
 
-def formula(d, LX, LY, mx, my, flex, special):
+def formula(d, LX, LY, mx, my, flex):
     """Multiply the gap by 120*t*q*h*r*s. Integer coefficients only."""
     x, y, z, h, N, K = map(d.__getitem__, "xyzhnD")
     q = h + N
@@ -146,10 +151,7 @@ def formula(d, LX, LY, mx, my, flex, special):
     a, g, k, r = row(x, K, eta, t, q, LX, flex)
     c, b, j, s = row(y, K, eta, t, q, LY, flex)
     tmp = h * (S * t * q * (h + K + 2 - x - y) - k * u - j * v)
-    if special:
-        tmp = tmp + g * h + b * h + S * t * q * N * h
-    else:
-        tmp = tmp + g * q + b * h + S * q * q * N * v
+    tmp = tmp + g * q + b * h + S * q * q * N * v
     f = tmp * r * s
     assert all(c >= 0 for c in ((h - v) if mx else (v - h)).values())
     assert all(c >= 0 for c in ((h - u) if my else (u - h)).values())
@@ -160,14 +162,14 @@ def formula(d, LX, LY, mx, my, flex, special):
     return f
 
 
-def seeds(big, special):
+def seeds(big):
     """Parametrize all admissible parts by ordered nonnegative integers.
 
     The coordinates are x,y,z,h,n and K. Here z = |Si intersect Sj|-1,
     n = q-h. A coordinate with negative z has z=-1. Otherwise order z
-    together with x,y and, for the main inequality, n. L is the row
+    together with x,y. Leave n independent. L is the row
     threshold for the unbounded ranges of K. The ordered list uses
-    successive gaps. Add one on each descent of the tie order zmnxyL.
+    successive gaps. Add one on each descent of the tie order zmxyL.
     """
 
     # minus: h >= x+y-z. mid: m = x+y-z-h between 0 and max(x,y).
@@ -178,7 +180,6 @@ def seeds(big, special):
                 "xy"
                 + ("z" if rz else "")
                 + ("m" if mode != "minus" else "")
-                + ("n" if not special and rz else "")
                 + ("L" if big else "")
             ):
                 seq = "".join(seq)
@@ -200,18 +201,15 @@ def seeds(big, special):
                 d = {}
                 l = const()
                 for j, a in enumerate(seq):
-                    if j and "zmnxyL".index(seq[j - 1]) > "zmnxyL".index(a):
+                    if j and "zmxyL".index(seq[j - 1]) > "zmxyL".index(a):
                         l += 1
                     l += var(j)
                     d[a] = l
                 j = len(seq)
                 if not rz:
                     d["z"] = const(-1)
-                if special:
-                    d["n"] = const(2)
-                elif not rz:
-                    d["n"] = var(j)
-                    j += 1
+                d["n"] = var(j)
+                j += 1
                 x, y, z = d["x"], d["y"], d["z"]
                 if mode == "minus":
                     h = x + y - z + var(j)
@@ -258,14 +256,8 @@ def regions(d, D, special):
     if q.t < 3:
         yield from split(q)
         return
-    if special:
-        if x.t:
-            return
-        if x.vs():
-            yield from split(x)
-            return
-    # x=0 or y=0 forces n>=2 in the main comparison.
-    elif (not x.t or not y.t) and n.t < 2:
+    # The boundary parts handle n <= 1 with x or y zero.
+    if not special and (not x.t or not y.t) and n.t < 2:
         yield from split(n + x if not x.t else n + y)
         return
     if D >= 5:
@@ -284,13 +276,58 @@ def regions(d, D, special):
     yield d
 
 
-def allregions(D, special=False):
-    for seq, d, LX, LY, mx, my in seeds(D >= 5, special):
-        for dd in regions(d, D, special):
+def allregions(D):
+    for seq, d, LX, LY, mx, my in seeds(D >= 5):
+        for dd in regions(d, D, False):
             if D <= 4:
                 LX = dd["x"].t > D // 2 + 2
                 LY = dd["y"].t > D // 2 + 2
-            yield seq, dd, LX, LY, mx, my, D <= 4, special
+            yield seq, dd, LX, LY, mx, my, D <= 4
+
+
+def rim(D):
+    """One zero row parameter and n in {0,1}.
+    Order q and the remaining row by value, then L if it varies.
+    Ties use q before the row before L. A row at least q and
+    larger than L uses the second parameter choice.
+    """
+    for empty in "xy":
+        for n in [0, 1]:
+            for z in [-1, 0]:
+                for seq in permutations("qrL" if D >= 5 else "qr"):
+                    value = const()
+                    old = -1
+                    data = {}
+                    for j, key in enumerate(seq):
+                        cur = "qrL".index(key)
+                        value += var(j) + int(old > cur)
+                        data[key] = value
+                        old = cur
+                    d = {"x": const(), "y": const(), "n": const(n),
+                         "z": const(z), "h": data["q"] - n}
+                    other = "y" if empty == "x" else "x"
+                    d[other] = data["r"]
+                    if D >= 5:
+                        d["L"] = data["L"]
+
+                    def finish(dd):
+                        f = dd["h"] - dd[other] + z
+                        if f.t < 0 and any(f[j] > 0 for j in f if j != 0):
+                            assert all(f[j] > 0 for j in f if j != 0)
+                            for child in splits(dd, f.vs()[0]):
+                                yield from finish(child)
+                            return
+                        mx, my = [all(v >= 0 for v in (dd["h"] - dd[i] + z).values())
+                                  for i in "yx"]
+                        L = dd["L"].t if D >= 5 else D // 2 + 2
+                        large = dd[other].t > L
+                        wide = seq.index("q") < seq.index("r")
+                        kind = 2 if large and wide else int(large)
+                        yield ("".join(seq), dd, kind if other == "x" else 0,
+                               kind if other == "y" else 0, mx, my, D <= 4)
+
+                    for dd in regions(d, D, True):
+                        yield from finish(dd)
 
 
 def calc(d):
@@ -438,7 +475,7 @@ def run(build=False):
     for special in [False, True]:
         for D in range(1, 7):
             label = ("B" if special else "A") + str(D)
-            for num, (_, d, *data) in enumerate(allregions(D, special), 1):
+            for num, (_, d, *data) in enumerate(rim(D) if special else allregions(D), 1):
                 name = f"{label}-{num}"
                 f = formula(d, *data)
                 assert all(weight(k) <= 6 for k in f)
