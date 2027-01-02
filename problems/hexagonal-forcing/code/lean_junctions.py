@@ -102,8 +102,8 @@ def from_record(rec):
     cells = set(map(tuple,rec['cells']))
     assert len(cells) == len(rec['cells']) == (35*k-14)//4
     T = shelling(cells)
-    wide = k >= 18
     pm, exit_v = match_exit(T)
+    wide = len(pm) > 256
     sizes, F, view = tables(T, matching=pm, pack=digit9 if wide else digit_list)
     h,n,m,d,_ = sizes
     seq = rec['sequence']

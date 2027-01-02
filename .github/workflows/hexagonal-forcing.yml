@@ -171,9 +171,120 @@ jobs:
           retention-days: 1
           compression-level: 6
 
+  trunks:
+    name: Shared proof · trunk ${{ matrix.stage }}
+    strategy:
+      fail-fast: false
+      matrix:
+        stage: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    needs: [lean, pages]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    defaults:
+      run:
+        shell: bash
+        working-directory: problems/hexagonal-forcing/formal
+    env:
+      MATHLIB_NO_CACHE_ON_UPDATE: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0 # v6.0.3
+        with:
+          persist-credentials: false
+
+      - name: Load pinned Lean and mathlib
+        run: bash bootstrap.sh
+
+      - name: Download the verified core
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: core
+          path: ${{ runner.temp }}/hex/core
+
+      - name: Download the first partition of this run
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: ${{ runner.temp }}/hex
+          pattern: 'part*'
+          merge-multiple: false
+
+      - name: Verify the expected manifests, replay the branch, and check its axioms
+        run: |
+          bin="$(lean --print-prefix)/bin"
+          python3 -u twelve/verify.py stage --stage trunk${{ matrix.stage }} --bundles "$RUNNER_TEMP/hex" \
+            --mathlib .lake/packages/mathlib --lean "$bin/lean" --leanchecker "$bin/leanchecker" --workers 3
+
+      - name: Keep only the replayed modules and their manifest
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: trunk${{ matrix.stage }}
+          path: ${{ runner.temp }}/hex/trunk${{ matrix.stage }}
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 6
+
+  branches:
+    name: Supplementary proof · stage ${{ matrix.stage }}
+    strategy:
+      fail-fast: false
+      matrix:
+        stage: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+    needs: [lean, pages, trunks]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    defaults:
+      run:
+        shell: bash
+        working-directory: problems/hexagonal-forcing/formal
+    env:
+      MATHLIB_NO_CACHE_ON_UPDATE: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0 # v6.0.3
+        with:
+          persist-credentials: false
+
+      - name: Load pinned Lean and mathlib
+        run: bash bootstrap.sh
+
+      - name: Download the verified core
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: core
+          path: ${{ runner.temp }}/hex/core
+
+      - name: Download the first partition of this run
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: ${{ runner.temp }}/hex
+          pattern: 'part*'
+          merge-multiple: false
+
+      - name: Download the shared proofs of this run
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: ${{ runner.temp }}/hex
+          pattern: 'trunk*'
+          merge-multiple: false
+
+      - name: Verify the expected manifests, replay the branch, and check its axioms
+        run: |
+          bin="$(lean --print-prefix)/bin"
+          python3 -u twelve/verify.py stage --stage stage${{ matrix.stage }} --bundles "$RUNNER_TEMP/hex" \
+            --mathlib .lake/packages/mathlib --lean "$bin/lean" --leanchecker "$bin/leanchecker" --workers 3
+
+      - name: Keep only the replayed modules and their manifest
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: stage${{ matrix.stage }}
+          path: ${{ runner.temp }}/hex/stage${{ matrix.stage }}
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 6
+
   complete:
     name: Full classification and axiom checks
-    needs: [lean, pages]
+    needs: [lean, pages, trunks, branches]
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     defaults:
@@ -202,6 +313,116 @@ jobs:
           bin="$(lean --print-prefix)/bin"
           python3 -u twelve/verify.py join --bundles "$RUNNER_TEMP/hex" \
             --mathlib .lake/packages/mathlib --lean "$bin/lean" --leanchecker "$bin/leanchecker" --workers 3
+
+  incidences:
+    name: Directed sides, weights and adaptive recognition
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+        working-directory: problems/hexagonal-forcing
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0 # v6.0.3
+        with:
+          persist-credentials: false
+
+      - name: Recompute both decision-tree optima
+        run: |
+          python3 -S code/adaptive10.py
+          python3 -S code/lean_adaptive.py
+          python3 -S code/decks10.py
+          python3 -S code/lean_decks.py
+
+      - name: Compare geometry and the matching quotient on the archives
+        run: |
+          g++ -std=c++17 -O3 -Wall -Wextra -pedantic code/side_index.cpp -o "$RUNNER_TEMP/sides"
+          g++ -std=c++17 -O3 -Wall -Wextra -pedantic code/side_signs.cpp -o "$RUNNER_TEMP/signs"
+          python3 -S code/side_index.py --exe "$RUNNER_TEMP/sides"
+          python3 -S code/side_signs.py --exe "$RUNNER_TEMP/signs"
+
+      - name: Rediscover the four order-fourteen witnesses and regenerate their certificates
+        run: |
+          g++ -std=c++17 -O3 -Wall -Wextra -pedantic code/blocks.cpp -o "$RUNNER_TEMP/blocks"
+          python3 -S code/side_twins.py --find --exe "$RUNNER_TEMP/blocks"
+          python3 -S code/lean_harbor.py
+          python3 -S code/lean_harbor_map.py
+
+      - name: Reconstruct the exact incidence catalogues and optimal tests
+        run: |
+          python3 -S code/estuary.py
+          python3 -S code/estuary_examples.py --search --exe "$RUNNER_TEMP/blocks"
+          python3 -S code/estuary_tests.py
+          python3 -S code/lean_estuary.py
+          python3 -S code/lean_estuary_examples.py
+          python3 -S code/lean_estuary_tests.py
+          python3 -S code/canopy.py
+          python3 -S code/canopy_examples.py --find --exe "$RUNNER_TEMP/blocks"
+          python3 -S code/canopy_tests.py
+          python3 -S code/lean_canopy.py
+          python3 -S code/lean_canopy_examples.py
+          python3 -S code/lean_canopy_tests.py
+
+      - name: Rediscover the starting pairs at orders 17, 24 and 27
+        run: |
+          python3 -S code/offshore.py --find --exe "$RUNNER_TEMP/blocks"
+          python3 -S code/lean_offshore.py
+          python3 -S code/lean_surf.py
+          python3 -S code/region_graph.py
+          python3 -S code/order_subsets.py
+          python3 -S code/lean_order_subsets.py
+
+  rosters:
+    name: Regenerate order-ten classification tables
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+        working-directory: problems/hexagonal-forcing
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0 # v6.0.3
+        with:
+          persist-credentials: false
+
+      - name: Compare all equal and unequal arms with the checked sources
+        run: |
+          python3 -S code/lean_shores.py
+          python3 -S code/lean_shore_long.py
+          python3 -S code/lean_shore_trays.py
+          python3 -S code/lean_shore_matrix.py
+          python3 -S code/lean_shore_pages.py
+          python3 -S code/lean_capes.py
+          python3 -S code/lean_cape_trays.py
+          python3 -S code/lean_cape_matrix.py
+          python3 -S code/lean_cape_pages.py
+          python3 -S code/lean_pier_arms.py
+          python3 -S code/lean_pier_pages.py
+          python3 -S code/lean_cove_ends.py
+          python3 -S code/lean_cove_trays.py
+          python3 -S code/lean_cove_pages.py
+
+      - name: Regenerate the stars and nested branches
+        run: |
+          python3 -S code/lean_aster.py
+          python3 -S code/lean_trio.py
+          python3 -S code/lean_reed.py
+          python3 -S code/lean_lark.py
+          python3 -S code/lean_lark_panels.py
+          python3 -S code/lean_lark_pages.py
+          python3 -S code/lean_wren.py
+          python3 -S code/lean_crest.py
+          python3 -S code/lean_crest_panels.py
+          python3 -S code/lean_crest_pages.py
+          python3 -S code/nested_counts.py
+          python3 -S code/lean_delta.py
+          python3 -S code/split38.py
+          python3 -S code/lean_split38.py
+          python3 -S code/lean_split38_sides.py
 
   spectra:
     name: Verify forcing histograms independently

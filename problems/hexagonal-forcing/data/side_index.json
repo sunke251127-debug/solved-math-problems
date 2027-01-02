@@ -1,0 +1,491 @@
+{
+  "classes": 2210800,
+  "incidences": 52064952,
+  "direct_checks": 297,
+  "trees": [
+    {
+      "tree": 1,
+      "classes": 33531,
+      "per_drawing": 22,
+      "incidences": 737682,
+      "moment": 8714,
+      "histogram": {
+        "2": 18,
+        "24": 1,
+        "37": 1,
+        "51": 1,
+        "64": 1
+      }
+    },
+    {
+      "tree": 2,
+      "classes": 22464,
+      "per_drawing": 22,
+      "incidences": 494208,
+      "moment": 8066,
+      "histogram": {
+        "2": 18,
+        "33": 1,
+        "42": 1,
+        "46": 1,
+        "55": 1
+      }
+    },
+    {
+      "tree": 3,
+      "classes": 33872,
+      "per_drawing": 22,
+      "incidences": 745184,
+      "moment": 8624,
+      "histogram": {
+        "2": 18,
+        "24": 1,
+        "42": 1,
+        "46": 1,
+        "64": 1
+      }
+    },
+    {
+      "tree": 4,
+      "classes": 35430,
+      "per_drawing": 22,
+      "incidences": 779460,
+      "moment": 9416,
+      "histogram": {
+        "2": 18,
+        "24": 2,
+        "64": 2
+      }
+    },
+    {
+      "tree": 5,
+      "classes": 38943,
+      "per_drawing": 22,
+      "incidences": 856746,
+      "moment": 8858,
+      "histogram": {
+        "2": 18,
+        "24": 1,
+        "33": 1,
+        "55": 1,
+        "64": 1
+      }
+    },
+    {
+      "tree": 6,
+      "classes": 13398,
+      "per_drawing": 22,
+      "incidences": 294756,
+      "moment": 8300,
+      "histogram": {
+        "2": 18,
+        "33": 2,
+        "55": 2
+      }
+    },
+    {
+      "tree": 7,
+      "classes": 36187,
+      "per_drawing": 23,
+      "incidences": 832301,
+      "moment": 12824,
+      "histogram": {
+        "2": 17,
+        "24": 1,
+        "33": 1,
+        "37": 1,
+        "51": 1,
+        "55": 1,
+        "64": 1
+      }
+    },
+    {
+      "tree": 8,
+      "classes": 37115,
+      "per_drawing": 23,
+      "incidences": 853645,
+      "moment": 12734,
+      "histogram": {
+        "2": 17,
+        "24": 1,
+        "33": 1,
+        "42": 1,
+        "46": 1,
+        "55": 1,
+        "64": 1
+      }
+    },
+    {
+      "tree": 9,
+      "classes": 51199,
+      "per_drawing": 23,
+      "incidences": 1177577,
+      "moment": 13086,
+      "histogram": {
+        "2": 17,
+        "20": 1,
+        "33": 1,
+        "42": 1,
+        "46": 1,
+        "55": 1,
+        "68": 1
+      }
+    },
+    {
+      "tree": 10,
+      "classes": 43512,
+      "per_drawing": 23,
+      "incidences": 1000776,
+      "moment": 13734,
+      "histogram": {
+        "2": 17,
+        "20": 1,
+        "24": 1,
+        "37": 1,
+        "51": 1,
+        "64": 1,
+        "68": 1
+      }
+    },
+    {
+      "tree": 11,
+      "classes": 179939,
+      "per_drawing": 23,
+      "incidences": 4138597,
+      "moment": 13032,
+      "histogram": {
+        "2": 17,
+        "24": 1,
+        "29": 1,
+        "37": 1,
+        "51": 1,
+        "59": 1,
+        "64": 1
+      }
+    },
+    {
+      "tree": 12,
+      "classes": 141698,
+      "per_drawing": 23,
+      "incidences": 3259054,
+      "moment": 13382,
+      "histogram": {
+        "2": 17,
+        "24": 2,
+        "37": 1,
+        "51": 1,
+        "64": 2
+      }
+    },
+    {
+      "tree": 13,
+      "classes": 2038,
+      "per_drawing": 23,
+      "incidences": 46874,
+      "moment": 14922,
+      "histogram": {
+        "2": 18,
+        "24": 1,
+        "51": 1,
+        "59": 1,
+        "64": 2
+      }
+    },
+    {
+      "tree": 14,
+      "classes": 58635,
+      "per_drawing": 23,
+      "incidences": 1348605,
+      "moment": 13292,
+      "histogram": {
+        "2": 17,
+        "24": 2,
+        "42": 1,
+        "46": 1,
+        "64": 2
+      }
+    },
+    {
+      "tree": 15,
+      "classes": 7562,
+      "per_drawing": 23,
+      "incidences": 173926,
+      "moment": 14084,
+      "histogram": {
+        "2": 17,
+        "24": 3,
+        "64": 3
+      }
+    },
+    {
+      "tree": 16,
+      "classes": 74285,
+      "per_drawing": 23,
+      "incidences": 1708555,
+      "moment": 13644,
+      "histogram": {
+        "2": 17,
+        "20": 1,
+        "24": 1,
+        "42": 1,
+        "46": 1,
+        "64": 1,
+        "68": 1
+      }
+    },
+    {
+      "tree": 17,
+      "classes": 6802,
+      "per_drawing": 23,
+      "incidences": 156446,
+      "moment": 14436,
+      "histogram": {
+        "2": 17,
+        "20": 1,
+        "24": 2,
+        "64": 2,
+        "68": 1
+      }
+    },
+    {
+      "tree": 18,
+      "classes": 124360,
+      "per_drawing": 24,
+      "incidences": 2984640,
+      "moment": 19692,
+      "histogram": {
+        "2": 16,
+        "7": 1,
+        "20": 1,
+        "33": 1,
+        "42": 1,
+        "46": 1,
+        "55": 1,
+        "68": 1,
+        "81": 1
+      }
+    },
+    {
+      "tree": 19,
+      "classes": 107298,
+      "per_drawing": 24,
+      "incidences": 2575152,
+      "moment": 20340,
+      "histogram": {
+        "2": 16,
+        "7": 1,
+        "20": 1,
+        "24": 1,
+        "37": 1,
+        "51": 1,
+        "64": 1,
+        "68": 1,
+        "81": 1
+      }
+    },
+    {
+      "tree": 20,
+      "classes": 42090,
+      "per_drawing": 24,
+      "incidences": 1010160,
+      "moment": 19780,
+      "histogram": {
+        "2": 17,
+        "24": 1,
+        "33": 1,
+        "42": 1,
+        "51": 1,
+        "55": 1,
+        "64": 1,
+        "81": 1
+      }
+    },
+    {
+      "tree": 21,
+      "classes": 532,
+      "per_drawing": 24,
+      "incidences": 12768,
+      "moment": 20690,
+      "histogram": {
+        "2": 16,
+        "7": 1,
+        "24": 3,
+        "64": 3,
+        "81": 1
+      }
+    },
+    {
+      "tree": 22,
+      "classes": 180716,
+      "per_drawing": 24,
+      "incidences": 4337184,
+      "moment": 20250,
+      "histogram": {
+        "2": 16,
+        "7": 1,
+        "20": 1,
+        "24": 1,
+        "42": 1,
+        "46": 1,
+        "64": 1,
+        "68": 1,
+        "81": 1
+      }
+    },
+    {
+      "tree": 23,
+      "classes": 17431,
+      "per_drawing": 24,
+      "incidences": 418344,
+      "moment": 21042,
+      "histogram": {
+        "2": 16,
+        "7": 1,
+        "20": 1,
+        "24": 2,
+        "64": 2,
+        "68": 1,
+        "81": 1
+      }
+    },
+    {
+      "tree": 24,
+      "classes": 55493,
+      "per_drawing": 24,
+      "incidences": 1331832,
+      "moment": 19988,
+      "histogram": {
+        "2": 16,
+        "7": 1,
+        "24": 2,
+        "37": 1,
+        "51": 1,
+        "64": 2,
+        "81": 1
+      }
+    },
+    {
+      "tree": 25,
+      "classes": 240433,
+      "per_drawing": 24,
+      "incidences": 5770392,
+      "moment": 19638,
+      "histogram": {
+        "2": 16,
+        "7": 1,
+        "24": 1,
+        "29": 1,
+        "37": 1,
+        "51": 1,
+        "59": 1,
+        "64": 1,
+        "81": 1
+      }
+    },
+    {
+      "tree": 26,
+      "classes": 219936,
+      "per_drawing": 24,
+      "incidences": 5278464,
+      "moment": 17700,
+      "histogram": {
+        "2": 16,
+        "24": 2,
+        "29": 1,
+        "37": 1,
+        "51": 1,
+        "59": 1,
+        "64": 2
+      }
+    },
+    {
+      "tree": 27,
+      "classes": 75310,
+      "per_drawing": 24,
+      "incidences": 1807440,
+      "moment": 20338,
+      "histogram": {
+        "2": 17,
+        "24": 2,
+        "42": 1,
+        "51": 1,
+        "64": 2,
+        "81": 1
+      }
+    },
+    {
+      "tree": 28,
+      "classes": 1950,
+      "per_drawing": 24,
+      "incidences": 46800,
+      "moment": 20910,
+      "histogram": {
+        "2": 17,
+        "24": 2,
+        "29": 1,
+        "64": 3,
+        "81": 1
+      }
+    },
+    {
+      "tree": 29,
+      "classes": 25371,
+      "per_drawing": 24,
+      "incidences": 608904,
+      "moment": 19590,
+      "histogram": {
+        "2": 17,
+        "24": 2,
+        "51": 1,
+        "59": 1,
+        "64": 3
+      }
+    },
+    {
+      "tree": 30,
+      "classes": 72437,
+      "per_drawing": 24,
+      "incidences": 1738488,
+      "moment": 17348,
+      "histogram": {
+        "2": 16,
+        "24": 2,
+        "37": 2,
+        "51": 2,
+        "64": 2
+      }
+    },
+    {
+      "tree": 31,
+      "classes": 218463,
+      "per_drawing": 24,
+      "incidences": 5243112,
+      "moment": 18468,
+      "histogram": {
+        "2": 16,
+        "16": 1,
+        "24": 1,
+        "29": 1,
+        "37": 1,
+        "51": 1,
+        "59": 1,
+        "64": 1,
+        "72": 1
+      }
+    },
+    {
+      "tree": 32,
+      "classes": 12370,
+      "per_drawing": 24,
+      "incidences": 296880,
+      "moment": 19798,
+      "histogram": {
+        "2": 17,
+        "24": 2,
+        "51": 2,
+        "64": 2,
+        "72": 1
+      }
+    }
+  ]
+}

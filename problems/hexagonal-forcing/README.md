@@ -86,9 +86,19 @@ At order 16, [leaf counts](notes/57-普通叶数恒等式与十六阶的十一�
 
 At order 10, the [32 weighted incidence trees](notes/59-十阶最优图的三十二种带权区域树.md) have just 29 size and degree profiles. [One extra bit](formal/twelve/ProfileTen.lean) separates all three ambiguous pairs. Lean proves the exact list of [39 tree and stabilizer pairs](notes/60-十阶的三十九种树型与对称类型组合.md) with a [gallery of witnesses](data/books10.svg). The count of 2,210,800 individual congruence classes at this order is computational.
 
+[Complete catalogues for 21 of the 32 trees at order ten](notes/84-四十六格侧的完整计数与二十一型汇总.md) cover **997,659** congruence classes. They include [all 1,512 with nontrivial symmetry](formal/twelve/SummitTen.lean), with 988 half-turns, 47 colour-preserving reflections and 477 colour-exchanging reflections. [A witness for each remaining tree](formal/twelve/CrestReport.lean) gives $N(10)\ge997{,}670$. The count of 2,210,800 is still computational. Membership in the 21 families [requires four fixed counts or three adaptive queries](notes/85-判定二十一型的最短固定和自适应方案.md).
+
+Group the three directed side sizes at each terminal shared by three regions. The first order where the complete histogram fails to recover these groups is [38](notes/90-三方端读数分组的首次歧义.md). [Two 329-cell examples](data/split38.json) have the same multiset of 94 sizes but different groupings and different numbers of maximum independent sets. See the [sharp threshold](formal/twelve/SplitCollision.lean) and the [exact spectrum of the uncancelled counts](notes/87-互补差额的精确参数谱.md).
+
 For every positive order, the junction profile and lattice stabilizer together give [23 possible signatures](notes/62-联合分类的二十三种标签和精确周期.md) across all orders. With a three-way junction, nontrivial symmetry occurs in exactly [five families](notes/61-三方共用端与对称性的五族例外.md). A [minimum gallery](notes/63-完整图册的最少阶数和最小总面积.md) uses [1,712 cells](data/joint_gallery.svg), and four distinct orders suffice to see every signature.
 
 For order two and above, [seven patterns](data/room_windows.svg) identify every terminal from one ring of neighbours. The [recognition theorem](notes/64-七种端形与一圈邻格识别.md) and [exact arity counts](notes/65-正缺陷区域的端数与三类端的联合分布.md) apply to all optima. At order ten, [six fixed side counts](notes/67-十阶带权树的单侧格数与最少测量.md) recover the weighted tree.
+
+From the cells of any optimum of order at least three, [recover the weighted tree](notes/68-从格子恢复单侧格数和有符号区域树.md) and [decode six parameters](notes/69-单侧格数的六个参数与最小权重.md) from the side counts. At order ten, [adaptive queries](notes/70-十阶区域树的最优自适应识别.md) need five counts in the worst case. [All 574 minimal fixed tests](notes/73-十阶固定测量的全部极小方案与容错界.md) are known. Tolerating a missing answer takes ten queries and correcting one unknown error takes seventeen. At every order $14+4n$ with $n\ge0$, [two distinct pairs of trees](notes/71-相同单侧格数分布的无穷多对最优图.md) have identical side counts within each pair.
+
+For $k\ge3$, [the labelled simple graph of regions](notes/74-从带格数的普通区域图恢复全部边权.md) determines every incidence weight. The directed side counts alone determine the tree for every optimum [exactly at orders](notes/76-单侧格数能唯一恢复区域树的全部阶数.md) $3,\ldots,13,15,16,19,20,23$. These orders have [134 distinct weighted trees](notes/75-可重构各阶的带权区域树完整分类.md). [Eight fixed counts](notes/77-一百三十四种区域树的最少固定测量.md) identify both the order and the tree. There are eleven shortest choices. For [any subset of these orders](notes/78-任意阶数组合的固定测量和最小障碍.md), eight queries are necessary exactly when the subset includes both 10 and 13.
+
+[Look up a drawing or decode eight counts](code/region_graph.py) using the [134-row index](data/region_graph.json). For example, `python3 -S code/region_graph.py --example 23 6` prints axial coordinates. [Choose a shortest list of queries](code/order_subsets.py) with `python3 -S code/order_subsets.py --orders 3 7 8 12 15 20`. Add `--known` if the order is supplied at the decoding step.
 
 A [single count determines the whole frequency table](formal/twelve/BottomLaw.lean) for joint optima of any fixed positive order. Count just the maximum independent sets with forcing number $k$. The [decoder](code/bottom_counts.py) recovers both the table and, for $k\ge7$, the path reading up to reversal. See [the proof and all extremal readings](notes/35-最低项重构与两个极值.md).
 
@@ -118,10 +128,10 @@ Even without a perfect matching, [the treewidth is at most $3+c$](formal/Cluster
 
 ## Verification
 
-- [`Hex.Honey.answer`](formal/Direct.lean) starts from finite cell sets and maximum independent sets. [`main_result`](formal/Exact.lean) and [`limit`](formal/Asymptotic.lean) give the period and limit. [Run the 5,995-module Lean check and fresh kernel replay](formal/README.md).
+- [`Hex.Honey.answer`](formal/Direct.lean) starts from finite cell sets and maximum independent sets. [`main_result`](formal/Exact.lean) and [`limit`](formal/Asymptotic.lean) give the period and limit. [Run the 16,783-module Lean check and fresh kernel replay](formal/README.md).
 - With Python 3.10+ and the standard library, `python3 code/chain.py 7 --spectrum` reconstructs the example and its histogram. [The direct vertex-level checker](code/independent.py) also verifies it without contracting matching edges.
 - [A memoized algorithm](code/frontier.py) computes the full forcing histogram from coordinates. Try `python3 code/frontier.py --chain 100` or `python3 code/frontier.py --offset 10 8`. [Lean verifies the recurrence](formal/FrontRecur.lean) and [checks finite certificates from coordinates](formal/SpectrumCheck.lean). The [Python and C++ comparisons](notes/16-强迫谱的状态压缩算法.md) provide additional tests.
-- The complete catalogue through $k=12$ contains 3,127,437 optimal shapes up to translation, rotation and reflection. For $k=10,12$ its completeness uses separate structural reductions and finite computations. [Scope and method](notes/12-最优形状的树上分类.md) · [Offline viewer, download the raw HTML](图册.html) · [Reproduction commands](RESULTS.md)
+- The coordinate catalogue through $k=12$ lists 3,127,437 optimal shapes up to translation, rotation and reflection. The full count for $k=10$ relies on structural reductions and finite computations. All other orders through twelve have complete Lean counts. [Scope and method](notes/12-最优形状的树上分类.md) · [Offline viewer, download the raw HTML](图册.html) · [Reproduction commands](RESULTS.md)
 - The general minimum number of maximum independent sets uses a separate [computer-assisted proof](notes/11-最优规模下的最大独立集最少数.md). It is independent of the proof of $H(k)$.
 
 ## Background
