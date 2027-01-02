@@ -18,7 +18,7 @@ def main():
         raise RuntimeError("The independent checks require g++ with __int128_t")
     with tempfile.TemporaryDirectory(prefix="screening-split-") as scratch:
         run = Path(scratch)
-        for name in ("local", "symbolic", "newton", "three", "test", "base", "replay"):
+        for name in ("local", "high", "symbolic", "newton", "three", "test", "base", "replay"):
             stem = "split_" + name
             print("Running", stem, flush=True)
             if name in ("base", "replay"):

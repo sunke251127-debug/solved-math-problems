@@ -96,9 +96,11 @@ $$
  b=\max\left(1,\left\lfloor\frac{2s+7-t}{4}\right\rfloor\right).
 $$
 
-取两个不交集合 $T,S$，大小分别为 $t,b$。每个与 $T$ 相交的核心二元组配 $s+2-b$ 个专属点，每个专属点与二元组组成一条边。此外可任选若干与 $T$ 相交的核心三元组。忽略孤立点，这给出了全部取等超图。推论 2.2 列出所有符合预算的极小横截集。$t=3$ 时有不依赖枚举的证明，答案为 $5s+10+\lceil3s^2/4\rceil$。
+取两个不交集合 $T,S$，大小分别为 $t,b$。每个与 $T$ 相交的核心二元组配 $s+2-b$ 个专属点，每个专属点与二元组组成一条边。此外可任选若干与 $T$ 相交的核心三元组。忽略孤立点，这给出了全部取等超图。英文稿推论 2.2 列出所有符合预算的极小横截集，推论 2.3 确定有标号的取等超图个数。$t=3$ 时有不依赖枚举的证明，答案为 $5s+10+\lceil3s^2/4\rceil$。
 
-**总定理采用计算机辅助证明。** 新稿补齐 $t/2<s<9t/4+1$，并处理 $t=2s$ 的取等结构。第 4 至 7 节使用随机排序和有限有理数比较，第 8 节用缺边计数另作一次归纳，配有两种对无界参数的整数多项式检验。$t\ge4,\ t>2s$ 使用前稿结果。[Lean 定理](formal/SplitMiddle.lean)在 $t=3$ 或 $2s\ge t$ 时证明原超图的上界、可达性与全部取等情形。[Lean 内核](formal/SplitReplays.lean)直接检验十二棵树的覆盖性和数值比较。另有[三段独立证明](formal/SplitCertified.lean)不依赖该数值步骤。$t=3$ 的 705,934 个图配置和非均匀权重的实验单列复核。
+**总定理采用计算机辅助证明。** 新稿补齐 $t/2<s<9t/4+1$，并处理 $t=2s$ 的取等结构。第 4 至 7 节使用随机排序和有限有理数比较，第 8 节用缺边计数另作一次归纳，配有两种对无界参数的整数多项式检验。第 10 节通过共同度有上限的覆盖子族、叶边删除估计和均匀随机排列，自足地证明 $t>2s$ 的结论。
+
+[Lean 主定理](formal/SplitAll.lean)证明了全部 $t\ge3,\ s\ge1$ 下的精确公式、最优整数的唯一性、原超图的可达性和取等充要条件。此前的未决区间由 [SplitMiddle](formal/SplitMiddle.lean) 处理，内核检验[十二棵树](formal/SplitReplays.lean)的覆盖性和数值比较。高横截数部分见 [SplitHighLift](formal/SplitHighLift.lean) 和[有限区域核验](formal/SplitHighFinite.lean)。两段均不依赖外部程序的结论。$t=3$ 的 705,934 个图配置和非均匀权重的实验另列复核。
 
 ### 前稿与相关结论
 
@@ -135,7 +137,7 @@ $$
 
 ## 机器证明覆盖到哪一步
 
-核验程序逐一重编 178 个 Lean 文件，并检查 661 个声明的公理依赖。所列命题以源文件中的定义和量词为准。
+核验程序逐一重编 330 个 Lean 文件，并检查 1,559 个声明的公理依赖。所列命题以源文件中的定义和量词为准。
 
 | 入口 | 核对范围 | 需要另读书面证明的部分 |
 |---|---|---|
@@ -145,8 +147,9 @@ $$
 | [BatchLimit](formal/BatchLimit.lean)、[CubeGame](formal/CubeGame.lean)、[PortScale](formal/PortScale.lean) | 两批估计、立方体计数、乘积及规模推导等 | 完整图到志愿表的构造及有限案例的枚举证书 |
 | [HitDual](formal/HitDual.lean)、[HitGap](formal/HitGap.lean) | 小击中集与第一侧并集的等价、临界支撑集外的排列重数界 | 有固定子空间的加权不等式、分组压缩后的统一渐近式 |
 | [PlanePairs](formal/PlanePairs.lean) | 用二元插值得到每个二元组与指定点集相交、见证上限可变时的加权不等式 | 任意秩、嵌套子空间的相应结论 |
-| [TripleError](formal/TripleError.lean)、[TripleSharp](formal/TripleSharp.lean) | 三人以内方案的构造值及与临界子族比较的有限误差界 | 外部临界猜想的精确解，带权图的精细概率估计 |
-| [PackSpan](formal/PackSpan.lean) | 正余量下一致超图中覆盖全部顶点且每个少一元子集至多出现 $s+1$ 次的子族 | 精确区间与全部取等构造 |
+| [SplitAll](formal/SplitAll.lean)、[SplitIntrinsic](formal/SplitIntrinsic.lean) | 秩至多三，$t\ge3,\ s\ge1$ 的精确最大值、唯一最优整数、取等分类，以及最小横截集与核心恢复 | 英文稿推论 2.3 的有标号计数公式 |
+| [TripleError](formal/TripleError.lean)、[TripleSharp](formal/TripleSharp.lean) | 三人以内方案的构造值及与临界子族比较的有限误差界 | 外部临界问题的精确解 |
+| [PackSpan](formal/PackSpan.lean) | 正余量下一致超图中覆盖全部顶点且每个少一元子集至多出现 $s+1$ 次的子族 | 更高秩的精确区间与全部取等构造 |
 | [RoutePeak](formal/RoutePeak.lean)、[RouteSharp](formal/RouteSharp.lean) | 三层网络在 $s=0,1$ 时的精确最大值和全参数下的两种下界。从 [Hall 定理](formal/RouteHall.lean) 推出路线打包 | $s\ge2$ 的一般上界及带权志愿实现 |
 | [RouteSupport](formal/RouteSupport.lean) | 极小割之并、最小决定集合、逐人保护路线判据 | 最大流代码和费用流实现 |
 | [TransitionPayers](formal/TransitionPayers.lean)、[TransitionParity](formal/TransitionParity.lean)、[TransitionMix](formal/TransitionMix.lean) 等 | 定理 7.2 中分摊新邻居、局部界、平方和、奇偶损失和给定人数公式后的取整 | 网络到带重数图的转化、具体见证、上下界各步的整体组合 |

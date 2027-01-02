@@ -14,13 +14,23 @@ The development separates the decision game, batches, set pairs and minimal hitt
 
 ## Minimal transversals in rank three
 
-[The paper](../proofs/split.pdf) uses $t$ for the minimum transversal size and $s$ for the slack. [SplitCertified](SplitCertified.lean) gives an independent analytic proof in the window of the theorem `Screening.Split.Recovery.certified`. It requires $s\ge1$ and at least one of
+[SplitAll](SplitAll.lean) gives the complete result of [the paper](../proofs/split.pdf) for every minimum transversal size $t\ge3$ and every slack $s\ge1$. The namespace is `Screening.Split`.
+
+* `full` gives the universal upper bound, a necessary and sufficient condition for equality relative to any given minimum transversal, and a construction on exactly the specified number of points.
+* `greatest` proves that the set of attainable union sizes over finite linearly ordered universes has the claimed greatest member. A finite set can always be ordered.
+* `formula` identifies $M_3(t+s,t)$ with the integer maximum and determines its unique optimizer. `triples_at_three` specializes it to $t=3$.
+* `capped` gives the separate weighted graph theorem for $t\ge3$, $c\ge2$, $2c\le t+2$ with a vertex cover of size at most $t$.
+* [SplitIntrinsic](SplitIntrinsic.lean) recovers the minimum transversals, core and groups from an extremal family. The labelled count in Corollary 2.3 is a separate deduction in the paper.
+
+### Independent analytic ranges
+
+[SplitCertified](SplitCertified.lean) gives an independent analytic proof in the window of the theorem `Screening.Split.Recovery.certified`. It requires $s\ge1$ and at least one of
 
 * $t=3$,
 * $t\ge97$ and $2s\ge t$,
 * $t\ge4$ and $4(s+2)\ge7t$.
 
-The statement quantifies over rank-at-most-three families on arbitrary finite linearly ordered types with a specified minimum transversal. It proves the upper bound, an iff characterization of equality and existence on a universe of that exact size. The general computer-assisted theorem in the paper also uses results beyond this window.
+The statement quantifies over rank-at-most-three families on arbitrary finite linearly ordered types with a specified minimum transversal. It proves the upper bound, an iff characterization of equality and existence on a universe of that exact size.
 
 | Part | Main files |
 |---|---|
@@ -34,13 +44,23 @@ The statement quantifies over rank-at-most-three families on arbitrary finite li
 
 The [finite comparisons](../checks/README.md) are run separately. The Lean theorem above assumes no output from those programs.
 
-The main theorem [SplitMiddle](SplitMiddle.lean) proves the full conclusion for $t\ge3,\ s\ge1$ and either $t=3$ or $2s\ge t$. Its name is `Screening.Split.Direct.middle`. In particular it includes the transition $t=2s$ and the entire former gap $t/2<s<9t/4+1$. The earlier upper bound for $t\ge4,\ t>2s$ uses separate [arithmetic certificates](../checks/README.md).
+### The proof across the former gap
+
+[SplitMiddle](SplitMiddle.lean) proves the full conclusion for $t\ge3,\ s\ge1$ and either $t=3$ or $2s\ge t$. Its name is `Screening.Split.Direct.middle`. In particular it includes the transition $t=2s$ and the entire former gap $t/2<s<9t/4+1$.
 
 The numerical hypothesis in [SplitDirect](SplitDirect.lean) is proved by the theorem `scalar` in [SplitMiddle](SplitMiddle.lean). The stronger theorem `arithmetic` there supplies [Prices](SplitRates.lean) for every $t\ge4,\ 2s\ge t$. [SplitPairCost](SplitPairCost.lean) shows that one orientation comparison suffices, [SplitReceipts](SplitReceipts.lean) totals the costs and [SplitFlat](SplitFlat.lean) excludes the exceptional zero from graph equality.
 
 **How the kernel check works.** [SplitTest](SplitTest.lean) gives the exact integer polynomial and the row rules. [SplitBranches](SplitBranches.lean) proves coverage of the two types of subdivision. The 21 files from [SplitBatch01](SplitBatch01.lean) to [SplitBatch21](SplitBatch21.lean) use `decide +kernel` on subtrees. [SplitReplays](SplitReplays.lean) assembles twelve roots with $6\,949$ leaves. Of these, $36$ have $q<3$, one is the exceptional zero, and $6\,912$ have a strictly positive gap. A leaf represents an entire integer region, which can be unbounded.
 
 [SplitIndices](SplitIndices.lean) verifies distinct addresses for monomials of total degree at most six. [SplitRadix](SplitRadix.lean) and [SplitPacket](SplitPacket.lean) justify the integer sign test by checking bounds and excluding carries. [SplitScopes](SplitScopes.lean) interprets a successful test, and [SplitArithmetic](SplitArithmetic.lean) proves it sufficient for all the prices. The twelve roots are included in the formal sources. No program output is assumed by the theorem.
+
+### Capped weights for the high-transversal range
+
+[SplitHighStart](SplitHighStart.lean) uses the prescribed-cover result at $t=3$ and $t=2c-2$. [SplitHighDrop](SplitHighDrop.lean) shortens surviving tests. [SplitHighLeaves](SplitHighLeaves.lean) proves the strict improvement when one endpoint is a leaf. [SplitHighRivals](SplitHighRivals.lean) and [SplitHighLocal](SplitHighLocal.lean) bound and evaluate the shares of a uniform order. The two numerical obligations are stated in [SplitHighParameters](SplitHighParameters.lean).
+
+[SplitHighRegular](SplitHighRegular.lean) and [SplitHighPendant](SplitHighPendant.lean) discharge both obligations. The unbounded estimates include the [six rational tangents](SplitHighTangents.lean). The finite part uses kernel reduction in [SplitHighFinite](SplitHighFinite.lean), with proofs of [directed rounding](SplitHighRounding.lean), [uniform estimates for all leaf counts](SplitHighProxy.lean) and [coverage](SplitHighSmall.lean). An [external replay](../checks/split_high.py) checks the same bounds independently.
+
+[SplitHighInduction](SplitHighInduction.lean) assembles the graph inequality. [SplitHighMarks](SplitHighMarks.lean) and [SplitHighSupport](SplitHighSupport.lean) obtain capped weights and a cover without assuming that the original transversal avoids the marks. [SplitHighLift](SplitHighLift.lean) returns to rank-at-most-three hypergraphs and combines both ranges.
 
 ## Further finite statements
 
@@ -121,4 +141,4 @@ The 39 declarations of `Screening.TreeMean` use the same neighbourhood tests. [M
 
 ## Audit
 
-The [source audit](Audit.lean) covers 661 declarations in a build of 178 files. The checker accepts Lean's explicit reports of no axioms as well as the three standard axioms above. The general upper bounds for excess at least two, the exact capped-weight inequalities, assignment realizations and the implementations of the flow algorithms have separate written arguments or checks.
+The [source audit](Audit.lean) covers 1,559 declarations in a build of 330 files. The checker accepts Lean's explicit reports of no axioms as well as the three standard axioms above. The general upper bounds for excess at least two, the unrestricted capped graph argument of the earlier paper, assignment realizations and the implementations of the flow algorithms have separate written arguments or checks.

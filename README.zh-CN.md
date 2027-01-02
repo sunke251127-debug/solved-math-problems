@@ -10,7 +10,7 @@
 
 [全部证明索引](problems/refusal-screening/RESULTS.md) · [任意批数的精确界](problems/refusal-screening/proofs/rounds.pdf) · [地集与线性稳定性](problems/refusal-screening/proofs/setpairs.pdf) · [极小阻断名单](problems/refusal-screening/proofs/hitsets.pdf) · [有限证书](problems/refusal-screening/checks/README.md)
 
-[一般三元超图的精确式](problems/refusal-screening/proofs/split-cn.pdf) · [英文证明](problems/refusal-screening/proofs/split.pdf)　若最小横截数 $t\ge3$、余量 $s\ge1$，取 $b=\max(1,\lfloor(2s+7-t)/4\rfloor)$，则所有大小至多 $t+s$ 的极小横截集并集的最大值为 $t+b+(s+2-b)(tb+\binom t2)$。文稿确定了全部取等结构，对 $2s\ge t$ 给出两种证明。全参数结论使用计算机辅助证明，[多项式证书](problems/refusal-screening/checks/split_symbolic.py)覆盖无上界的整数区间。[Lean](problems/refusal-screening/formal/SplitMiddle.lean) 已在 $t=3$ 或 $2s\ge t$ 时完整证明上界、构造和取等分类，覆盖此前的整个缺口。数值步骤由内核复核。$t\ge4,\ t>2s$ 的证明另用计算证书。
+[一般三元超图的精确式](problems/refusal-screening/proofs/split-cn.pdf) · [英文证明](problems/refusal-screening/proofs/split.pdf)　若最小横截数 $t\ge3$、余量 $s\ge1$，取 $b=\max(1,\lfloor(2s+7-t)/4\rfloor)$，则所有大小至多 $t+s$ 的极小横截集并集的最大值为 $t+b+(s+2-b)(tb+\binom t2)$。[Lean](problems/refusal-screening/formal/SplitAll.lean) 对全部这些参数证明了最大值公式、最优整数的唯一性、可达性和取等充要条件。全参数证明使用计算机辅助，[无界整数区域的多项式比较](problems/refusal-screening/formal/SplitReplays.lean)和[有权重上限时的有限检查](problems/refusal-screening/formal/SplitHighFinite.lean)均由内核验证。英文稿推论 2.3 的有标号计数另有书面证明。
 
 本组文稿待同行评阅。[嵌套子空间下的加权集合对不等式](problems/refusal-screening/proofs/hitsets.pdf)允许任意域和有限多层嵌套，要求两侧维数满足第六节的排序条件。一般子空间不等式和改进后的地集门槛是书面证明。[二元集合的插值证明](problems/refusal-screening/formal/PlanePairs.lean)、[三人方案的有限误差界](problems/refusal-screening/formal/TripleError.lean)、[下界构造](problems/refusal-screening/formal/TripleSharp.lean)与[正余量覆盖引理](problems/refusal-screening/formal/PackSpan.lean)已有 Lean 证明。
 

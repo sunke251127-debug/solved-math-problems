@@ -85,7 +85,7 @@ b_*&=\max\left\{1,\left\lfloor\frac{2s+7-t}{4}\right\rfloor\right\}.
 \end{center}
 
 \newpage
-\textbf{证明性质。} 全参数结论为计算机辅助证明。下面详述英文稿第 8 节的直接计数法，它把未决区间归结为一条有界次数、变量无上界的多项式比较。英文稿第 4 至 7 节还给出另一条独立的归纳步骤。两者共用超图归约和三点基例。$t\ge4,\ t>2s$ 用\href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/proofs/above.pdf}{前稿}第 6、7 节的结果。$s=0$ 属于临界问题，不在本定理中。$t=1,2$ 另由前稿第 8 节处理，例如 $(t,s)=(2,1)$ 时答案是十，直接套用本式只能得到九。
+\textbf{证明性质。} 全参数结论采用计算机辅助证明，主定理已在 Lean 中完整形式化。第 5 节对 $t=3$ 给出纯解析证明。第 6、7 节详述英文稿第 8 节的直接计数法，它把原先未决的区间归结为一条次数有界、变量无上界的多项式比较。英文稿第 4 至 7 节还给出另一条归纳证明，两者共用超图归约和三点基例。第 10 节给出 $t>2s$ 的自足证明。$s=0$ 属于临界问题，不在本定理中。$t=1,2$ 另由\href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/proofs/above.pdf}{前稿}第 8 节处理，例如 $(t,s)=(2,1)$ 时答案是十，直接套用本式只能得到九。
 
 \secname{2}{下界与完整的极小横截集清单}
 
@@ -109,6 +109,18 @@ b_*&=\max\left\{1,\left\lfloor\frac{2s+7-t}{4}\right\rfloor\right\}.
 \]
 
 若一个极小横截集含 $z\in Z_e$，它不能含 $e$ 的端点，否则 $z$ 可删。因此必须含整个 $Z_e$。若还漏掉 $X\setminus e$ 中的 $a$ 个点，上述换点法迫使它再含 $a$ 个不同的专属组，大小至少 $K+(m-1)a$，故 $a=0$。只含核心点时，横截集须覆盖全部有专属组的二元组，这也足以命中可选边。其补集须为这张图的极大独立集，只可能是 $S$ 或 $T$ 中的单点。清单共有 $1+t+tb_*+\binom{t}{2}$ 项。
+
+\textbf{如何从超图恢复结构并计数。} 记 $b=b_*$，$N=R(t,s)$，$k=tb+\binom{t}{2}$，$j=\binom{t+b}{3}-\binom{b}{3}$。在给定的 $N$ 个有标号的点上，取等超图的个数为
+
+\[
+ \frac{2^j N!}{(m!)^k}
+ \begin{cases}
+  1/(t+1)! & b=1,\\
+  1/(t!\,b!) & b\ge2 .
+ \end{cases}
+\]
+
+因为 $m\ge2$，度至少为二的点恰好组成核心 $X$。每个专属组也能从边集读出，即 $Z_e=\{z\notin X:e\cup\{z\}\in\mathcal H\}$。由上述清单，当 $b\ge2$ 时最小横截集只有 $T$，因此要区分 $T,S$。当 $b=1$ 时，从 $X$ 删去任一点都给出最小横截集，所选的点不影响配有专属组的二元组或可选三元组，故只需选出整个核心。其余标号分入由二元组确定的 $k$ 个组，每组内部无序。再对 $j$ 条可选核心边逐条决定取舍，即得公式。
 
 \secname{3}{指定覆盖的带权图归约}
 
@@ -418,7 +430,7 @@ b_*&=\max\left\{1,\left\lfloor\frac{2s+7-t}{4}\right\rfloor\right\}.
 
 \textbf{排除最后的零差值。} 它要求 $t=4,\ s=2$，两行均有两个点，且互不相交，$h=q=3$。若因两个正部都为零而曾把 $h<q$ 提到 $q$，对此元组 $B_h$ 必严格增加，故原式不能取等。于是每条缺边两端都没有内部邻点。只要有一条缺边，其中一个端点就与另外三个点都缺边，从而内部图全空。四行必须两两不交，全是叶子，故每条边权至多 $A-2=2$。于是 $F\le4+8+16=28<35=R(4,2)$，矛盾。
 
-这就排除了所有内部图不完全的取等情形。结合第 4 节的完全图、第 5 节的基例与第 3 节的逆推，图定理和原超图在 $t=3$ 或 $2s\ge t$ 下的全部结论得证。余下 $t\ge4,\ t>2s$ 时 $b_*=1$，前稿的完全核心与这里的取等结构相同。主定理证毕。
+这就排除了所有内部图不完全的取等情形。结合第 4 节的完全图、第 5 节的基例与第 3 节的逆推，图定理和原超图在 $t=3$ 或 $2s\ge t$ 下的全部结论得证。余下 $t\ge4,\ t>2s$ 时 $b_*=1$，将在第 10 节用有权重上限的图定理证明。
 
 \secname{8}{另一条证明路线与复核}
 
@@ -479,11 +491,208 @@ b_*&=\max\left\{1,\left\lfloor\frac{2s+7-t}{4}\right\rfloor\right\}.
 
 检索截至 2027 年 1 月 2 日。除上述题名、作者和关键词外，还对 Damaschke 与 Molokov 的期刊及会议记录、Tuza、K\'ezdy 与 Lehel、Iarovikova 等人及 Bai 的相关记录进行 OpenAlex 前向引文筛查，按记录号去重为 92 条。筛查包括题名和对相关条目的进一步核查，不能等同于逐篇全文审读。没有穷尽中文付费数据库、未索引材料和最新未公开成果。当前未在核对的材料中找到同一固定横截数、任意正余量的精确式及完整取等分类的先行证明。可主张的新结果集中在原先的中间区间、过渡点的取等结构、指定覆盖图定理和两种具体上界论证。发表价值与独立优先性仍待同行评议。
 
-\secname{10}{证据层次与复现}
+\secname{10}{横截数较大时的带权图证明}
 
-\textbf{书面证明与计算证书。} 在项目目录中运行 \href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/checks/split_run.py}{split\_run.py}，需要 Python 3.10 或以上版本并启用断言，另两份 C++ 复算需要带有符号 128 位整数的 C++17 编译器。单独复核第 7 节只需分别运行两个 Python 程序，不需要求解器、浮点容差或第三方数学库。前稿 $t>2s$ 的复核另列于第 9 节。
+以下给出 $t>2s$ 的自足证明。与前稿第 7 节相比，这里保留一个大小至多为 $t$ 的覆盖，改用第 3 节的图定理处理边界，并加强了叶边处的删除估计。令 $c=s+1$，$B=t+c-1=K$，$Q=Q(t,c)=t+1+c\binom{t+1}{2}$。
 
-\textbf{Lean 覆盖范围。} \href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/formal/SplitMiddle.lean}{SplitMiddle} 中的 middle 定理已在 $t\ge3,\ s\ge1$ 且 $t=3$ 或 $2s\ge t$ 时证明原超图上界、达到上界的有限实例及取等充要条件。这个定理没有额外数值假设。同文件的 arithmetic 定理对所有 $t\ge4,\ 2s\ge t$ 给出合格的行参数，从而证明了 \href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/formal/SplitDirect.lean}{SplitDirect} 中 \textrm{from\_scalar} 所需的假设。\href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/formal/SplitList.lean}{SplitList} 还确定了全部预算内极小横截集。$t\ge4,\ t>2s$ 的前稿上界仍在这一 Lean 定理之外。
+\textbf{权有上限的图定理。} 设 $t\ge3,\ c\ge2,\ 2c\le t+2$。简单图有大小至多为 $t$ 的顶点覆盖，$V$ 为所有边的端点集。每条边的整数权为 $1\le m_e\le c$，见证 $C_e$ 与该边不交，交遍其余边，且 $|C_e|+m_e\le B$。则
+
+\[
+ |V|+\sum_e m_e\le Q .
+\]
+
+取等当且仅当图在 $t+1$ 个点上完全，每条边的权都是 $c$。本节的图只计入非孤立点。
+
+\textbf{为什么能给权加上限。} 从第 3 节的精简、补点过程所得的三元族出发。对边并集中的任一点 $x$，取含它的一条边 $f$，把 $B_f\cup\{x\}$ 精简为极小横截集。由于 $B_f$ 与 $f$ 不交，$x$ 必保留。这样每个点都属于某个大小至多 $K$ 的极小横截集。下面复述前稿第 2 节的交换论证，它借鉴了 Bai 的打包方法。
+
+在每个二元组至多出现 $c$ 次的限制下，取边并集最大的子族 $\mathcal A_0$。若有未覆盖点 $x_0$，先指定它。任何一步，若当前指定的未覆盖点为 $x$，对任一含它的原三元组 $P\cup\{x\}$，二元组 $P$ 必已出现 $c$ 次，否则可直接加入。任选一条已选边 $P\cup\{y\}$ 换成 $P\cup\{x\}$。由最大性，原先 $y$ 的度必为一，下一步便指定 $y$。
+
+令 $W$ 为经过任意有限次交换能被指定的全部点，含 $x_0$。称某步可用于交换的二元组为活动对。每次只有两个点的度在零和一之间变动。因 $c\ge2$，活动对的端点初始度至少为二，以后保持不变，均不属 $W$。考察指定某个 $W$ 中点时的状态，可见每个与 $W$ 相交的原三元组都由一个活动对和一个 $W$ 中点组成。两个固定点共同出现的次数在交换中不变，所以每个活动对在初始子族中已有 $c$ 个延伸点。它们或已在途中离开，或在该步可以离开，故均属 $W$，初始度为一，在不同的活动对间互不重复，且均不是 $x_0$。
+
+取含 $x_0$ 的预算内极小横截集，设它漏掉 $p$ 个活动对。由极小性 $p\ge1$。这 $p$ 对迫使它除 $x_0$ 外还含 $cp$ 个初始延伸点。把横截集在 $W$ 内的全部点换成每个漏掉的活动对各一个端点，仍交遍所有边，大小至多为 $K-1-cp+p\le t-1$，矛盾。故能覆盖全部点。
+
+将所得子族精简至恰好仍覆盖全部点。每条选中边标记一个只出现一次的点，删去标记后合并相同二元组。权至多为 $c$，第 3 节的见证转换仍然成立，图的分数等于补点后的边并集大小。若 $T$ 漏掉某个二元组，它必含该组所有标记。保留 $T\cap V$，再对每个漏掉的二元组补一个端点，得到大小至多为 $t$ 的覆盖。于是可用本节的图定理。取等时图为完全图，各权为 $c\ge2$，若漏掉任何二元组就得到大小小于 $t$ 的覆盖，矛盾。此时 $T$ 全在 $V$ 内，所有二元组都交 $T$，且 $b_*=1$。沿用第 3 节的取等逆推即可恢复原超图。
+
+\textbf{删除估计。} 固定 $c$ 对 $t$ 归纳。若 $|V|\le t+1$，数边即可，完全图取 $C_e=V\setminus e$ 达到上界。若 $t=3$ 或 $t=2c-2$，必要时在 $V$ 内将覆盖扩至 $t$ 点，用第 3 节的图定理。以下可设
+
+\[
+ t\ge4,\quad 2\le c,\quad 2c\le t+1,\quad |V|>t+1,\quad
+ |V|+\sum_e m_e\ge Q .
+\]
+
+同时删除一条边的两端和新孤立点后，覆盖和每个幸存边的见证都能减去至少一点，因为它们都交被删边。若 $v$ 有邻点 $j$ 满足闭邻域 $N[j]\subseteq N[v]$，称 $v$ 支配 $j$。此时单删 $v$ 和新孤立点也能令各集合缩短。含 $v$ 的删 $v$，不含 $v$ 的必含 $N(v)$，可删 $j$ 而不影响对幸存边的命中。
+
+两种删除造成的分数损失都至少为 $Q(t,c)-Q(t-1,c)=1+ct$。若 $v$ 支配某个邻点，记其度为 $D$、叶邻点数为 $L$，则单点删除给出
+
+\[
+ L\ge c(t-D)+\sum_{e\ni v}(c-m_e).
+\]
+
+由 $L\le D$ 得 $D>t/2$。对一条边 $uv$，令 $d=\deg u\le D=\deg v$，$r=|N(u)\cap N(v)|$，$X=d-1-r$，$Y=D-1-r$。若 $d+D\le t$，同删两端必产生新孤立点，否则损失至多 $2+c(d+D-1)<1+ct$。新孤立点原来的邻点都在 $\{u,v\}$ 中，至少一端支配它，只可能是较大度的一端。若 $X=0$，则 $v$ 支配 $u$。当 $d\ge2$ 时，$v$ 的叶邻点都在它独有的 $Y$ 个邻点中，故
+
+\[
+ (d+D>t\ \text{且}\ X\ge1)\quad\text{或}\quad ct\le cD+Y . \tag{10.1}
+\]
+
+若 $d=1$，有 $D\ge2$，并且
+
+\[
+ cD+L+m_{uv}\ge ct+c+1 . \tag{10.2}
+\]
+
+否则单删 $v$ 的估计取等，其他关联边权均为 $c$，删后的图也取等，依归纳为 $t$ 点完全图。边 $uv$ 的见证须在完全图内取至少 $t-1$ 点，另取其余 $L-1$ 个叶子，故 $L+m_{uv}\le c+1$。若 $D=L$，则 $D\le c\le t-1$，于是 $ct+c=cD+L+m_{uv}\le ct+1$，矛盾。若还有非叶邻点，对应的边权为 $c$，见证须取完全图中至少 $t-1$ 点和全部 $L$ 个叶子，也矛盾。
+
+\textbf{均匀随机排序。} 将不足 $t-1$ 点的见证在 $V\setminus e$ 内补到 $t-1$ 点，因 $m_e\le c$，仍满足预算。对当前边置
+
+\[
+ P_e=e\cup C_e,\quad h=|P_e|,\quad w=B+2-h,\quad Z=h-d-D+r .
+\]
+
+有 $t+1\le h\le B+1$，$m_e\le w\le c$。两端的闭邻域都在 $P_e$ 内，故 $Z$ 是见证内与两端都不相邻的点数，$X+Z+D+1=Y+Z+d+1=h$。每个点的度至多为 $B$。
+
+对 $V$ 作均匀随机排列。对每条边的每个定向 $(a,v)$，按两类事件分配概率。
+
+第一类要求 $a$ 在 $P_e$ 中最先，$v$ 在排除 $a$ 后最先。若 $a$ 是叶子，改为 $a$ 在 $P_e$ 中最先，$v$ 在排除其所有叶邻点后最先。事件发生时计一份。
+
+第二类选 $j\in C_e$ 与 $a$ 不相邻，要求在 $P_e\cup N(j)$ 中最先三点依次为 $a,j,v$ 或 $j,a,v$。若 $j$ 与 $v$ 不相邻，计一份。否则计 $\deg j/(\deg a+\deg j)$ 份，但 $a,j$ 同为叶子时计零。
+
+任何有正份额的事件发生时，$C_e$ 中早于 $v$ 的点在截至 $v$ 的排列中至多与 $v$ 相邻。因为其他边都交 $C_e$，第一条两端到齐的边必以 $v$ 为后到的端点。因此不同事件同时发生时，后到的端点相同。对同一定向至多有一个事件能计入，因为第二类恰有一个早到的见证点，且该点不能是第一类排除的叶子。两个不同的先到端点 $a,j$ 不可能同为叶子，否则各自都要早于对方。于是各自只能是对方第二类事件的唯一早到见证点，两个份额相加为一。记边 $e$ 的总期望份额为 $p_e$，便有 $\sum_e p_e\le1$。
+
+令 $P(x)=x(x-1)(x-2)$，$G=Q(h-1)$，定义
+
+\[
+\begin{aligned}
+ C(x,a)&=\frac{2G(a+1)}{(x+a+1)P(h+a)},&
+ W&=\frac{4G}{P(h+B)},\\
+ J(x,R)&=\min\{C(x,0),C(x,R)\},&
+ J_*(R)&=\min\{C(1,1),C(1,R)\}.
+\end{aligned}
+\]
+
+在 $[0,B]$ 的任意子区间上，要证明 $C(x,a)\ge k$ 或严格大于 $k$，其中 $x,k\ge0$，只需检查端点。清分母后左端是仿射函数，右端是正递增仿射函数的乘积乘以非负常数，故为凸函数。
+
+第二类事件令 $a'=|N(j)\setminus P_e|$，分配前概率是 $2/P(h+a')$。若 $j$ 邻接 $v$，则 $\deg j\ge1+a'$ 且 $a'\le B-\deg v$，因为 $P_{jv}$ 含 $N[v]$ 和这 $a'$ 个点。因此除两叶子情形外，乘份额再乘 $G$ 后至少贡献 $J(\deg a,B-\deg v)$。若 $a$ 为叶子且 $j$ 为非叶邻点，可改用 $J_*(B-\deg v)$。这是因为 $a'=0$ 时 $\deg j\ge2$，$P(h)<P(h+1)$，而 $a'\ge1$ 时区间左端可选一。两端都不邻接的 $Z$ 个点各在两个方向上合计至少贡献 $W$。第一类在第二次选择前排除 $l$ 个点时，概率为 $1/[h(h-l)]$。
+
+置 $\beta=2Q/h-w(h-1)-2$。将差额 $(h-1)(Qp_e-w-1/d-1/D)$ 展开，若 $d\ge2$，下界为
+
+\[
+\begin{aligned}
+ \beta&+X(J(D,B-d)-1/D)+Y(J(d,B-D)-1/d)\\
+      &+Z(W-1/d-1/D).
+\end{aligned} \tag{10.3}
+\]
+
+若 $d=1$，令 $j=L-1$，$R=B-D$，下界为
+
+\[
+ \beta+j\left(\frac{Q}{h(h-L)}-1\right)
+ +(D-L)(J_*(R)-1)+Z(W-1-1/D). \tag{10.4}
+\]
+
+有 $h\beta=(c-w)\{t(t+1)-w(t+h)-2\}$。当 $w<c$ 时，$w(2t+c+1-w)\le(c-1)(2t+2)\le(t-1)(t+1)$。故 $\beta\ge0$，仅在 $w=c$ 时取等。
+
+下文证明式 (10.4) 严格为正，式 (10.3) 在 $X+Y+Z>0$ 时严格为正。若 $X=Y=Z=0$，仅余 $\beta$，取等要求 $w=c$ 且 $d=D=h-1=t$。这样把 $Qp_e\ge m_e+1/d+1/D$ 对边求和，就对每个顶点恰好计数一次。取等时每个点度为 $t$，每条边权为 $c$，故 $|V|(1+ct/2)=Q$，推出 $|V|=t+1$，与当前假设矛盾。
+
+\textbf{无界参数的估计。} 任取 $0<\eta\le Q/B^2$。因 $2(Q-B^2)=(c-2)(t^2-3t-2c)\ge0$，总能取 $\eta=1$。当 $0\le a\le B$ 时，
+
+\[
+ \frac{G}{P(h+a)}>\eta\left(\frac{B}{B+a}\right)^3,\qquad W>\eta/2 . \tag{10.5}
+\]
+
+事实上，令 $u=h-1$，则 $P(h+a)<(u+a)^3$，而 $u\le B\le2u$ 给出
+
+\[
+ u(B+a)^3-B(u+a)^3=(B-u)\{uB(B+u+3a)-a^3\}\ge0 .
+\]
+
+又由 $ct\le cD+D-1$ 可得 $2B\le3D+2$。若 $t\le D+1$ 用 $2c\le t+1$，其余用 $(c-2)(t-D)\ge2(c-2)$。这适用于式 (10.1) 的第二种情形及式 (10.2)。式 (10.1) 的第一种情形给出 $2B\le3D+3d-4$。
+
+\textbf{两端均非叶且 $B\ge16$。} 若 $x\ge4,\ 0\le R\le B-4$，则 $J(x,R)>1/x$。在零点用式 (10.5)，在 $B-4$ 处再用
+
+\[
+ (2B-4)^3\le8(B-4)B^2,\qquad
+ 8(x+B-3)(B-4)\le2x(B-3)B .
+\]
+
+后式的右端减左端为 $2(x-4)(B^2-7B+16)+32$。当 $x\ge8$ 时可放宽到 $R\le B$，在 $a=B$ 处用 $x(B+1)\ge4(x+B+1)$。因此 $d\ge4$ 时式 (10.3) 中 $X,Y,Z$ 的系数全正。
+
+若 $d=3$，有 $D\ge9$ 且 $B-D\le B/2$。在 $a=B/2\ge8$ 处，式 (10.5) 给出 $C(3,a)>2(9/12)(2/3)^3>1/3$，再检查零点即可，且 $1/3+1/D<1/2$。
+
+若 $d=2$，有 $D\ge10$ 且 $B-D\le3B/8$。在 $a=3B/8\ge6$ 处，$C(2,a)>2(7/9)(8/11)^3>23/40$，零点也满足同一下界。故 $Y$ 项多出超过 $3Y/40$，$Z$ 项的损失至多为 $Z/D\le3Y/40$。这里用了 $Z\le B-D\le(D+2)/2$、$Y\ge D-2$ 及 $D\ge10$。
+
+\textbf{有一端为叶且 $B\ge32$。} 此时 $2B\le3D+2$，故 $D\ge20$，$Z\le R\le0.36B$。以下小数均表示精确有理数。由 $h\le B+1$ 得
+
+\[
+ \frac Q{h(h-L)}\ge\frac{32\eta B}{33(B-j)} . \tag{10.6}
+\]
+
+对 $1\le R\le rB$，$1/32\le r\le1$，在 $1$ 和 $rB$ 处用式 (10.5) 并注意 $rB\ge32r$，得 $J_*(R)>\eta f(r)$，其中
+
+\[
+ f(r)=\min\left\{\frac43(32/33)^3,
+                 \frac{2(32r+1)}{32r+2}(1+r)^{-3}\right\}.
+\]
+
+若 $R=0$，由端点零和一得 $J_*(0)>\eta$。
+
+当 $c=3$ 时取 $\eta=25/18,\ r=0.29$。这是因为 $2Q=(B-1)(3B-4)$，式 (10.2) 给出 $4R\le B+5$。当 $c\ge4$ 时取 $\eta=5/3,\ r=0.36$。对 $c=4,5$，将 $t=B+1-c$ 代入即由 $B\ge32$ 得 $3Q\ge5B^2$。若 $c\ge6$，则 $t\ge22$ 且 $12t+8c\le t^2$，故
+
+\[
+ 2(Q-B^2)\ge4(t^2-3t-2c)\ge3t^2\ge4B^2/3 .
+\]
+
+两种选择都满足 $32\eta/33\ge7/6$，$\eta f(r)\ge7/6$，且
+
+\[
+ Z(21/20-\eta/2)\le rB(21/20-\eta/2)<((1-r)B-1)/6\le(D-1)/6 .
+\]
+
+所以式 (10.4) 严格为正。
+
+余下 $c=2$，取 $\eta=1$。若 $R=0$，则 $Z=0$，$J_*(0)>1$，且 $j>0$ 时 $h(h-L)\le(B+1)(B-1)<Q$。由于 $j,D-L$ 至少有一个为正，结论成立。若 $R\ge1$，式 (10.2) 给出 $j\ge2(R-1)$。对任意有理数 $q$，由式 (10.6) 和 $(q(B-j)-B)^2\ge0$ 得
+
+\[
+ j\frac Q{h(h-L)}\ge\frac{32}{33}\left(q^2j-(q-1)^2 B\right).
+\]
+
+按 $l\le R/B\le r$ 选下表的一列，$l$ 为前一列的 $r$，第一列取 $l=0$。
+
+\[
+\begin{array}{c|rrrrrr}
+ r&.150&.170&.190&.215&.260&.360\\
+ k&1.120&1.080&1.035&.985&.900&.730\\
+ q&1.080&1.320&1.390&1.480&1.580&1.840
+\end{array}
+\]
+
+每列都有 $k\le f(r)$ 且 $k<32q^2/33$。式 (10.4) 除以 $B$ 后的一个下界为
+
+\[
+ \left(\frac{32q^2}{33}-k\right)\max(0,2l-1/16)
+ +(k-1)\delta-\frac{32}{33}(q-1)^2-\frac{11r}{20},
+\]
+
+其中 $k\ge1$ 时 $\delta=1-r-1/32$，否则 $\delta=1-l$。这里用了 $j/B\ge\max(0,2l-1/16)$、$Z/B\le r$ 和 $1-r-1/32\le(D-1)/B\le1-l$。逐列代入，这六个下界均大于 $7/1000$。
+
+\textbf{剩余局部不等式的整数证书。} 对两端均非叶的情形取 $5\le B\le15$，对叶边取 $5\le B\le31$。枚举 $2\le c\le\lfloor(B+2)/3\rfloor$，$1\le w\le c$，$t=B+1-c$，$h=B+2-w$，$2\le D\le h-1$。
+
+两端均非叶时枚举 $2\le d\le D$，$0\le X\le\min(d-1,h-1-D)$，置 $Y=X+D-d$，$Z=h-1-D-X$，并要求式 (10.1)。若 $X+Y+Z=0$，直接用 $\beta$ 的精确估计。叶边取 $d=1$，$Z=h-1-D$，枚举 $1\le L\le D$ 且 $cD+L+w\ge ct+c+1$，这是式 (10.2) 和 $w\ge m_{uv}$ 给出的必要条件。
+
+对每个要求严格不等式的情形，令 $N=2^{40}$，把两次第一类事件及第二类各项的概率乘以 $N$。分别将 $N/[h(h-l)]$、$NC(x,a)/G$ 和 $NW/G$ 向下取整，再取较小值、乘出现次数并相加，得到 $Np_e$ 的整数下界 $I$。检验
+
+\[
+ QI dD>N(wdD+d+D).
+\]
+
+共有 8,425 个非叶严格比较、59,874 个叶边比较及 88 个零缺额非叶情形，全部通过。\href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/checks/split_high.py}{独立复核程序}另用有理数逐一检查所有可能的外邻点数，不使用只取区间端点的简化，并复算六列切线参数。
+
+\href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/formal/SplitHighFinite.lean}{Lean 的有限检查}可以对一整段 $L$ 先做一次较弱的检查。将每多一个叶子带来的第一类概率增量下界取成 $1/[h(h-1)^2]$，这是两项第一类概率相减直接得到的。对其余 $D-1$ 个邻点统一取此下界与 $J_*(R)/G$ 的较小值。若这一估计足够，就已覆盖整段。\href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/formal/SplitHighRounding.lean}{取整}、\href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/formal/SplitHighProxy.lean}{整段估计}和\href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/formal/SplitHighSmall.lean}{参数覆盖}均有内核证明。至此本节的图定理和原超图主定理证毕。
+
+\secname{11}{证据层次与复现}
+
+\textbf{书面证明与计算证书。} 在项目目录中运行 \href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/checks/split_run.py}{split\_run.py}，需要 Python 3.10 或以上版本并启用断言，另两份 C++ 复算需要带有符号 128 位整数的 C++17 编译器。单独复核第 7 节只需分别运行两个 Python 程序，不需要求解器、浮点容差或第三方数学库。第 10 节的复核也已纳入总程序。前稿的旧证书另列于第 9 节。
+
+\textbf{Lean 覆盖范围。} \href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/formal/SplitAll.lean}{SplitAll} 对全部 $t\ge3,\ s\ge1$ 给出原超图的上界、达到上界的有限实例和取等充要条件（full），还证明了最大值公式及最优整数的唯一性（formula）。没有额外的图论或数值假设。\href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/formal/SplitMiddle.lean}{SplitMiddle} 处理 $t=3$ 或 $2s\ge t$，包括全部此前未决的区间。\href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/formal/SplitHighLift.lean}{SplitHighLift} 配合\href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/formal/SplitHighRegular.lean}{非叶估计}与\href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/formal/SplitHighPendant.lean}{叶边估计}处理高横截数区间。\href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/formal/SplitList.lean}{SplitList} 和 \href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/formal/SplitIntrinsic.lean}{SplitIntrinsic} 证明了预算内极小横截集清单、最小横截集分类以及核心与专属组的恢复。第 2 节的有标号计数公式是另行给出的书面推论。
 
 \textbf{内核怎样检查无限范围。} 此处另作分区。按第 7 节相同的六种方式取 $\nu$，后两种令 $L=4+i$。每一类都令 $h-1,n$ 自由变化。两行不相交时取非负整数 $x,y$ 为自由变量并令 $u=x+1,v=y+1$。相交时取 $u,v,z$ 为非负自由变量并令 $x=u+z,y=v+z$。这给出十二棵树。每一步把一个变量分成零和正数两支，或比较两个变量并以差为新变量。后者可共享相等边界，也可只在一支保留相等。\href{https://github.com/sunke251127-debug/solved-math-problems/blob/main/problems/refusal-screening/formal/SplitBranches.lean}{SplitBranches} 证明这些划分不会漏解。
 

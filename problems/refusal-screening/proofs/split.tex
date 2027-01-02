@@ -65,8 +65,9 @@ of a first edge pays for its weight. Additional first-edge events pay for
 vertices outside a common core. We give an analytic large-parameter
 estimate and exact finite certificates. A second proof charges missing
 pairs directly and checks one polynomial inequality over unbounded ranges.
-The general proof is computer-assisted. Lean verifies the theorem
-including equality for $t=3$ and for $2s\ge t$.
+The general proof is computer-assisted. A Lean formalization proves
+the full formula, attainment and the equality classification for every
+$t\ge3$, $s\ge1$, with no external certificate assumption.
 \end{abstract}
 
 \section{The result}
@@ -148,6 +149,8 @@ in~\cite{union}. Earlier work in this project~\cite[Sections 6--9]{above}
 settles the value for $t\ge2s$ and for $s\ge9t/4+1$, and describes
 equality in the strict high-transversal range and the large-slack range.
 We close the intervening interval and also obtain rigidity at $t=2s$.
+Section~\ref{sec:high} gives a self-contained proof on the high side.
+Corollary~\ref{cor:recover} counts the labelled extremizers.
 
 At $K=t$ the problem becomes the maximum order of a critical hypergraph,
 as explained in~\cite{union}. That case is excluded here.
@@ -182,12 +185,10 @@ with all pairs meeting $T$ and all weights $A-b_*$.
 Conversely that graph attains the bound.
 \end{theorem}
 
-\begin{proof}[Deduction of Theorem~\ref{thm:main} from Theorem~\ref{thm:graph}]
-For $t\ge4$ and $t>2s$ the result, including equality, follows from
-\cite[Theorem of Section 7 and the recovery in Section 6]{above}.
-For $b_*=1$ every pair and triple of $X$ meets $T$.
-We give the reduction in full for the other cases. It works for
-any rank-at-most-three family $\cH$ with a minimum transversal $T$.
+\begin{proof}[Deduction for $t=3$ or $2s\ge t$]
+For $t\ge4$, $t>2s$ we use the capped graph of Section~\ref{sec:high}.
+The first reduction here and the equality argument below also apply there.
+Start with a rank-at-most-three family $\cH$ and a minimum transversal $T$.
 Choose an inclusion-minimal subfamily $\cG\subseteq\cH$ preserving all
 transversal tests of size at most $K-1$.
 Each $f\in\cG$ has a set $B_f$ of size at most $K-1$ avoiding $f$
@@ -262,6 +263,32 @@ A transversal on $X$ must cover the graph of indexed pairs. Conversely
 each such cover meets the optional triples. Its complement is independent,
 and the maximal independent sets are precisely $S$ and the singletons
 in $T$. All the corresponding covers have size at most $K$.
+\end{proof}
+
+\begin{corollary}[Recovery and labelled count]\label{cor:recover}
+Write $b=b_*$, $N=R(t,s)$, $k=tb+\binom t2$ and
+$j=\binom{t+b}3-\binom b3$. The number of extremal families on
+a fixed set of $N$ labels is
+\[
+       \frac{2^j N!}{(m!)^k}
+       \begin{cases}
+        1/(t+1)!& b=1,\\
+        1/(t!\,b!)& b\ge2 .
+       \end{cases}
+\]
+\end{corollary}
+\begin{proof}
+The vertices of degree at least two are exactly $X$ since $m\ge2$.
+For each indexed pair $e$ we can read off
+$Z_e=\{z\notin X:e\cup\{z\}\in\cH\}$.
+By Corollary~\ref{cor:list}, if $b\ge2$ then $T$ is the unique minimum
+transversal. If $b=1$ then every one-point deletion of $X$ is a minimum
+transversal, and the choice of the omitted point affects neither the
+indexed pairs nor the permitted triples. Thus the labels specify an
+unordered core when $b=1$, or two distinguished blocks when $b\ge2$,
+and $k$ groups uniquely indexed by their pairs. The $j$ optional triples
+are independent binary choices. No isolated vertices are possible
+on exactly $N$ labels.
 \end{proof}
 
 \subsection{The complete internal graph}
@@ -1476,6 +1503,357 @@ Among $1\,680$ trials, $1\,665$ have some feasible budget in
 \eqref{eq:window}, and $1\,638$ of these have unequal optimal weights.
 The tests find no violation. These trials are experimental.
 
+\section{Capped weights and the high-transversal range}\label{sec:high}
+We now complete the proof for $t>2s$. Our second route through the
+high-transversal result of~\cite{above} keeps a cover of size at most
+$t$, uses Theorem~\ref{thm:graph} at the boundary and sharpens a deletion
+estimate at a leaf. We include the details to make the argument
+self-contained and specify what the kernel checks.
+
+\subsection{A spanning family and its graph}
+Put $c=s+1$, $B=t+c-1=K$ and
+\[
+                    Q=Q(t,c)=t+1+c\binom{t+1}{2}.
+\]
+Here we count only endpoints of edges, even if the ambient set is larger.
+\begin{theorem}\label{thm:capped}
+Let $t\ge3$, $c\ge2$, $2c\le t+2$. Suppose a simple graph on its
+support $V$ has a vertex cover of size at most $t$ and integer weights
+$1\le m_e\le c$ with witnesses $C_e$ disjoint from their respective
+edges and satisfying $|C_e|+m_e\le B$. Then
+\[
+                          |V|+\sum_e m_e\le Q.
+\]
+Equality holds exactly for the complete graph on $t+1$ vertices
+with every weight $c$.
+\end{theorem}
+
+To deduce the hypergraph result, start with the reduced family of
+Section~\ref{sec:graph}, padded to triples. Each point $x$ in its support
+lies in a minimal transversal of size at most $K$. For a triple $f$
+containing $x$, trim $B_f\cup\{x\}$ to a minimal transversal.
+The point $x$ must stay. We recall the exchange argument
+of~\cite[Section 2]{above}, based on the packing idea in~\cite{bai}.
+
+Choose a subfamily $\cA_0$ of maximum support subject to each pair
+belonging to at most $c$ selected triples. If a point $x_0$ is missed,
+distinguish it. In any state with distinguished uncovered point $x$,
+for any triple $P\cup\{x\}$ in the padded family, the pair $P$ is
+saturated. Otherwise we could add this triple. Replace any selected
+$P\cup\{y\}$ by $P\cup\{x\}$. The point $y$ had degree one by maximality,
+so we can distinguish $y$ next. Let $W$ be all reachable distinguished
+points, including $x_0$, and call each pair usable in a step active.
+
+Vertices of degree at least two in $\cA_0$ retain their degrees.
+Every active pair consists of two such fixed vertices since $c\ge2$.
+Every triple of the padded family meeting $W$ is an active pair plus
+a point of $W$, by considering a state distinguishing that point.
+No exchange changes the codegree of a pair of fixed vertices. Thus
+each active pair already had $c$ extensions in $\cA_0$. Each of their
+third points lies in $W$, since it either left earlier or could leave
+at the state enabling that step. These third points have initial degree
+one and are distinct across all active pairs, and none is $x_0$.
+
+Let a minimal transversal of size at most $K$ containing $x_0$ miss
+$p$ active pairs. Minimality gives $p\ge1$. It contains the $cp$ original
+extensions of those pairs as well as $x_0$. Replacing its points in
+$W$ by one point from each missed pair still hits every triple and uses
+at most $K-1-cp+p\le t-1$ points. This contradiction proves spanning.
+
+Thin this spanning subfamily to a minimal one preserving its entire support.
+Mark a private point of each remaining triple and delete the marks
+to form pairs. The resulting weights are at most $c$, and the witness
+conversion in Section~\ref{sec:graph} still works. The score on the
+support of the pairs is exactly the padded support size. A pair missed
+by $T$ forces all its marks into $T$. Replace these by one endpoint
+per missed pair and retain $T\cap V$. This gives a cover of size at
+most $t$. Thus Theorem~\ref{thm:capped} applies. In equality the graph
+is a clique with weights $c\ge2$. Missing a pair would give a cover of
+size less than $t$, which is impossible. Hence $T\subseteq V$ and every
+pair meets $T$. Now $b_*=1$ and the recovery argument of
+Section~\ref{sec:graph} applies unchanged, completing the deduction.
+
+\subsection{Deletions and a strict inequality for leaves}
+We prove Theorem~\ref{thm:capped} by induction on $t$ at fixed $c$.
+If $|V|\le t+1$, counting pairs proves the result. The clique realizes
+equality by taking $V\setminus e$ as witness for $e$.
+For $t=3$ or $t=2c-2$ extend a cover to $t$ points in $V$ if necessary
+and apply Theorem~\ref{thm:graph} with $s=c-1$.
+Thus we can assume
+\begin{equation}\label{eq:highframe}
+ t\ge4,\quad 2\le c,\quad 2c\le t+1,\quad |V|>t+1,\quad
+ |V|+\sum_e m_e\ge Q.
+\end{equation}
+Deleting both endpoints of an edge and discarding new isolates
+shortens the cover and every surviving witness by at least one,
+since each meets the deleted edge. Say $v$ dominates a neighbour $j$ if $N[j]\subseteq N[v]$, where brackets denote
+closed neighbourhoods. Deleting just $v$ and discarding isolates also
+works in this case. Any relevant test contains $v$, or it contains
+$N(v)$ and can lose $j$ without affecting the remaining edges it hits.
+
+For either deletion the loss in score is at least
+$Q(t,c)-Q(t-1,c)=1+ct$. If $v$ dominates a neighbour, has degree $D$ and has
+$L$ leaf neighbours, the single deletion gives
+\begin{equation}\label{eq:highloss}
+             L\ge c(t-D)+\sum_{e\ni v}(c-m_e).
+\end{equation}
+In particular $D>t/2$ as $L\le D$. For an edge $uv$ write
+$d=\deg u\le D=\deg v$, $r=|N(u)\cap N(v)|$,
+$X=d-1-r$ and $Y=D-1-r$. If $d+D\le t$, deleting both endpoints
+must create an isolate, since otherwise the loss is at most
+$2+c(d+D-1)<1+ct$. Its former neighbours are among $u,v$.
+At least one endpoint dominates this isolate and only the larger one can do so.
+Also $X=0$ implies $N[u]\subseteq N[v]$. If $d\ge2$, all leaf neighbours
+of $v$ are among the $Y$ neighbours exclusive to $v$. Hence
+\begin{equation}\label{eq:highreg}
+           (d+D>t\ \text{and}\ X\ge1)\quad\text{or}\quad ct\le cD+Y .
+\end{equation}
+
+If $d=1$, $v$ dominates $u$ and $D\ge2$. We claim
+\begin{equation}\label{eq:highleaf}
+                      cD+L+m_{uv}\ge ct+c+1 .
+\end{equation}
+Failure forces equality in~\eqref{eq:highloss}, all other incident
+weights equal to $c$, and equality after deletion. By induction the
+remaining graph is a clique of order $t$. A witness for $uv$ needs
+$t-1$ points there and the other $L-1$ leaves, giving $L+m_{uv}\le c+1$.
+If every neighbour were a leaf then $D=L\le c\le t-1$ and
+$ct+c=cD+L+m_{uv}\le ct+1$, impossible. A nonleaf neighbour gives
+an edge of weight $c$ whose witness needs $t-1$ clique vertices and
+all $L$ leaves, also impossible. This proves the extra unit.
+
+\subsection{A uniform ordering and local lower bounds}
+Enlarge each witness within $V\setminus e$ to have at least $t-1$
+points, using the minimum necessary enlargement. This respects the
+budget since $m_e\le c$. For one edge set
+\[
+ P_e=e\cup C_e,\qquad h=|P_e|,\qquad w=B+2-h,\qquad
+ Z=h-d-D+r .
+\]
+Thus $t+1\le h\le B+1$, $m_e\le w\le c$, and
+$X+Z+D+1=Y+Z+d+1=h$. Indeed $P_e$ contains both closed
+neighbourhoods, so $Z$ counts points of $C_e$ adjacent to neither end.
+All degrees are at most $B$.
+
+Order $V$ uniformly. For each orientation $(a,v)$ of $e$ consider these
+events, counting each with the specified share.
+\begin{enumerate}
+\item Count one if $a$ is first in $P_e$ and $v$ first in
+$P_e\setminus\{a\}$. When $a$ is a leaf, use instead the condition
+that $a$ is first in $P_e$ and $v$ first after excluding all leaf
+neighbours of $v$ from $P_e$.
+\item For $j\in C_e$ nonadjacent to $a$, require $a,j$ in either order
+followed by $v$ as the first three in $P_e\cup N(j)$.
+If $j$ is nonadjacent to $v$ the share is one. Otherwise the share is
+$\deg j/(\deg a+\deg j)$, except that it is zero for two leaves $a,j$.
+\end{enumerate}
+
+For any positive event, an element of $C_e$ preceding $v$ has no
+neighbour up to and including the time of $v$ except possibly $v$
+itself. Thus the first completed edge ends at $v$, since $C_e$ hits
+every other edge. Two positive events must have the same final vertex.
+For a fixed orientation there is at most one, since the second event
+has a unique early witness point and it cannot be one of the leaves
+excluded in the first event. Two different first endpoints $a,j$
+cannot both be leaves, as each would have to precede the other.
+Otherwise each must be the other's early witness point.
+These are the only possible simultaneous events and their shares sum
+to one. If $p_e$ is the total expected share on $e$, then $\sum_e p_e\le1$.
+
+Write $P(x)=x(x-1)(x-2)$, $G=Q(h-1)$, and use the scaled quantities
+\[
+\begin{aligned}
+ C(x,a)&=\frac{2G(a+1)}{(x+a+1)P(h+a)},&
+ W&=\frac{4G}{P(h+B)},\\
+ J(x,R)&=\min\{C(x,0),C(x,R)\},&
+ J_*(R)&=\min\{C(1,1),C(1,R)\}.
+\end{aligned}
+\]
+An inequality $C(x,a)\ge k$ for $k\ge0$ on an interval in $[0,B]$
+follows from the endpoints, and similarly with strict inequality.
+After clearing denominators the left side is affine and the right
+side is a nonnegative multiple of a product of positive increasing
+affine functions, hence convex.
+
+For a second event put $a'=|N(j)\setminus P_e|$. Its probability before
+splitting is $2/P(h+a')$. If $j$ is adjacent to $v$, we have
+$\deg j\ge1+a'$ and $a'\le B-\deg v$ since $P_{jv}$ contains $N[v]$
+and those $a'$ points. Thus, except in the two-leaf case, the event
+times its share and $G$ contributes at least $J(\deg a,B-\deg v)$.
+When the first endpoint is a leaf and $j$ is a nonleaf neighbour of
+$v$, this improves to $J_*(B-\deg v)$. For $a'=0$ use $\deg j\ge2$
+and $P(h)<P(h+1)$, and for $a'\ge1$ use the interval starting at one.
+Each of the $Z$ points contributes in both orientations, together
+at least $W$ after scaling. A first event has probability
+$1/[h(h-l)]$ when $l$ points are excluded from the second choice.
+
+Consequently, with $\beta=2Q/h-w(h-1)-2$, the scaled difference
+\[
+              (h-1)(Qp_e-w-1/d-1/D)
+\]
+is at least the following expression for $d\ge2$,
+\begin{equation}\label{eq:highdual}
+ \beta+X\left(J(D,B-d)-\frac1D\right)
+ +Y\left(J(d,B-D)-\frac1d\right)
+ +Z\left(W-\frac1d-\frac1D\right).
+\end{equation}
+For $d=1$, put $j=L-1$, $R=B-D$. The bound is
+\begin{equation}\label{eq:highone}
+ \beta+j\left(\frac Q{h(h-L)}-1\right)
+ +(D-L)(J_*(R)-1)+Z\left(W-1-\frac1D\right).
+\end{equation}
+Here $\beta\ge0$ with equality only at $w=c$, since
+\[
+ h\beta=(c-w)\{t(t+1)-w(t+h)-2\}.
+\]
+For $w<c$, the product $w(2t+c+1-w)$ is at most
+$(c-1)(2t+2)\le(t-1)(t+1)$.
+
+We prove strict positivity of~\eqref{eq:highone} and of~\eqref{eq:highdual}
+unless $X=Y=Z=0$. In that case we have $\beta$ alone, and equality
+requires $w=c$, $d=D=h-1=t$. These comparisons suffice. Summing
+$Qp_e\ge m_e+1/d+1/D$ over the edges counts each vertex once on the
+right. At equality every degree is $t$ and every weight is $c$.
+Then $|V|(1+ct/2)=Q$ forces $|V|=t+1$, contrary to~\eqref{eq:highframe}.
+
+\subsection{Estimates for unbounded orders}
+Take any $0<\eta\le Q/B^2$. We may always take $\eta=1$, as
+\[
+           2(Q-B^2)=(c-2)(t^2-3t-2c)\ge0
+\]
+by~\eqref{eq:highframe} and integrality (at $t=4$ necessarily $c=2$).
+For $0\le a\le B$ we have
+\begin{equation}\label{eq:highscale}
+ \frac{G}{P(h+a)}>\eta\left(\frac{B}{B+a}\right)^3,\qquad
+ W>\eta/2.
+\end{equation}
+Indeed $P(h+a)<(u+a)^3$ with $u=h-1$, and $u\le B\le2u$ gives
+\[
+ u(B+a)^3-B(u+a)^3=(B-u)\{uB(B+u+3a)-a^3\}\ge0.
+\]
+Also $ct\le cD+D-1$ implies $2B\le3D+2$. If $t\le D+1$ use
+$2c\le t+1$. Otherwise use $(c-2)(t-D)\ge2(c-2)$.
+This applies under the second alternative of~\eqref{eq:highreg}
+and under~\eqref{eq:highleaf}. The first alternative of~\eqref{eq:highreg}
+gives $2B\le3D+3d-4$.
+
+\paragraph{Two nonleaf endpoints, $B\ge16$.}
+For $x\ge4$ and $0\le R\le B-4$, $J(x,R)>1/x$.
+At zero this follows from~\eqref{eq:highscale}. At $B-4$ use
+\[
+ (2B-4)^3\le8(B-4)B^2,\qquad
+ 8(x+B-3)(B-4)\le2x(B-3)B.
+\]
+The second difference, right minus left, is
+$2(x-4)(B^2-7B+16)+32$. For $x\ge8$ even $R\le B$ works,
+by $x(B+1)\ge4(x+B+1)$ at $a=B$.
+Thus for $d\ge4$ all three coefficients in~\eqref{eq:highdual}
+are positive. For $d=3$ we have $D\ge9$ and $B-D\le B/2$.
+At $a=B/2\ge8$,~\eqref{eq:highscale} gives
+$C(3,a)>2(9/12)(2/3)^3>1/3$. This and the endpoint zero suffice,
+and $1/3+1/D<1/2$.
+
+For $d=2$ we have $D\ge10$ and $B-D\le3B/8$. At $a=3B/8\ge6$,
+$C(2,a)>2(7/9)(8/11)^3>23/40$, and the same lower threshold
+holds at zero. The $Y$ term gains more than $3Y/40$, whereas the
+loss on $Z$ is at most $Z/D\le3Y/40$. Here $Z\le B-D\le(D+2)/2$,
+$Y\ge D-2$ and $D\ge10$. This settles the nonleaf case.
+
+\paragraph{One leaf, $B\ge32$.}
+Now $2B\le3D+2$, so $D\ge20$ and $Z\le R\le0.36B$. All decimals
+here denote exact rationals. Since $h\le B+1$,
+\begin{equation}\label{eq:highprice}
+ \frac Q{h(h-L)}\ge\frac{32\eta B}{33(B-j)}.
+\end{equation}
+For $1\le R\le rB$, $1/32\le r\le1$, we have $J_*(R)>\eta f(r)$,
+where
+\[
+ f(r)=\min\left\{\frac43(32/33)^3,
+                 \frac{2(32r+1)}{32r+2}(1+r)^{-3}\right\}.
+\]
+Use~\eqref{eq:highscale} at $1$ and $rB$, with $rB\ge32r$.
+For $R=0$ the endpoints $0,1$ give $J_*(0)>\eta$.
+
+For $c=3$ use $\eta=25/18$, $r=0.29$. Indeed
+$2Q=(B-1)(3B-4)$ and $4R\le B+5$ by~\eqref{eq:highleaf}.
+For $c\ge4$ use $\eta=5/3$, $r=0.36$.
+For $c=4,5$ the estimate $3Q\ge5B^2$ follows by substituting
+$t=B+1-c$ and $B\ge32$. For $c\ge6$, $t\ge22$ and
+$12t+8c\le t^2$, so
+$2(Q-B^2)\ge4(t^2-3t-2c)\ge3t^2\ge4B^2/3$.
+In each case $32\eta/33$ and $\eta f(r)$ are at least $7/6$ and
+\[
+         Z(21/20-\eta/2)\le rB(21/20-\eta/2)
+         < ((1-r)B-1)/6\le(D-1)/6.
+\]
+Thus~\eqref{eq:highone} is positive.
+
+It remains to consider $c=2$, with $\eta=1$. If $R=0$ then $Z=0$,
+$J_*(0)>1$ and $j>0$ implies $h(h-L)\le(B+1)(B-1)<Q$.
+At least one of $j,D-L$ is positive. Otherwise $R\ge1$, and
+\eqref{eq:highleaf} gives $j\ge2(R-1)$. For any rational $q$,
+\eqref{eq:highprice} and $(q(B-j)-B)^2\ge0$ give
+\[
+           j\frac Q{h(h-L)}\ge\frac{32}{33}
+                 \left(q^2j-(q-1)^2 B\right).
+\]
+Use the column with $l\le R/B\le r$, where $l$ is the preceding
+upper endpoint or zero in the first column.
+\[
+\begin{array}{c|rrrrrr}
+ r&.150&.170&.190&.215&.260&.360\\
+ k&1.120&1.080&1.035&.985&.900&.730\\
+ q&1.080&1.320&1.390&1.480&1.580&1.840
+\end{array}
+\]
+In each column $k\le f(r)$ and $k<32q^2/33$. Thus a lower bound for
+\eqref{eq:highone}, divided by $B$, is
+\[
+ \left(\frac{32q^2}{33}-k\right)\max(0,2l-1/16)
+ +(k-1)\delta-\frac{32}{33}(q-1)^2-\frac{11r}{20},
+\]
+where $\delta=1-r-1/32$ if $k\ge1$, and $\delta=1-l$ otherwise.
+Indeed $j/B\ge\max(0,2l-1/16)$, $Z/B\le r$ and
+$1-r-1/32\le(D-1)/B\le1-l$. Direct substitution gives a lower
+bound greater than $7/1000$ in all six columns.
+
+\subsection{Finite verification of the local inequalities}
+The remaining tests are completely specified by the following loops.
+\begin{enumerate}
+\item Use $5\le B\le15$ for two nonleaves and $5\le B\le31$ for a
+leaf. Enumerate $2\le c\le\lfloor(B+2)/3\rfloor$, $1\le w\le c$,
+$t=B+1-c$, $h=B+2-w$, $2\le D\le h-1$.
+These bounds follow from~\eqref{eq:highframe}.
+\item For two nonleaves take $2\le d\le D$,
+$0\le X\le\min(d-1,h-1-D)$,
+$Y=X+D-d$, $Z=h-1-D-X$. Impose~\eqref{eq:highreg}.
+When $X+Y+Z=0$ use the exact $\beta$ argument.
+\item For a leaf set $d=1$, $Z=h-1-D$ and run through $1\le L\le D$
+with $cD+L+w\ge ct+c+1$. This is necessary by~\eqref{eq:highleaf}.
+\end{enumerate}
+For a strict test set $N=2^{40}$ and form a lower integer bound $I$
+on $Np_e$. Use the two first events and the appropriate secondary
+terms with their multiplicities as above. Round each
+$N/[h(h-l)]$, $NC(x,a)/G$ and $NW/G$ down before taking minima or
+multiplying by a count. The test is
+\[
+                         QI dD>N(wdD+d+D).
+\]
+There are $8\,425$ strict nonleaf tests, $59\,874$ leaf tests
+and $88$ zero-deficit nonleaf cases. All pass.
+The independent program \texttt{checks/split\_high.py} also minimizes
+the unrounded rational payments over every possible integer number
+of outside neighbours, without using the endpoint reduction. It checks
+the six columns separately. In \texttt{SplitHighFinite.lean} the kernel
+can skip a whole interval of $L$ if the weaker bound replacing the
+gain per additional leaf by $1/[h(h-1)^2]$ already suffices, using
+the lesser of that rate and $J_*(R)/G$ for each of the $D-1$ other
+neighbours. This follows by subtracting the first-event probabilities.
+The rounding and the domain coverage are proved in
+\texttt{SplitHighRounding}, \texttt{SplitHighProxy} and
+\texttt{SplitHighSmall}. This completes Theorems~\ref{thm:capped}
+and~\ref{thm:main}.
+
 \section{Reproducibility and scope}
 All filenames below are relative to the project
 \texttt{problems/refusal-screening} in the public repository.
@@ -1486,20 +1864,27 @@ the finite cases. The proof of Section~\ref{sec:symbolic} uses the
 polynomial certificate in Section~\ref{sec:polys} instead.
 To reproduce all routes, including the experiments, run
 \texttt{python3 checks/split\_run.py} with a C++17 compiler supporting
-signed 128-bit integers. The earlier upper bound for $t\ge4,t>2s$ uses the
-independent graph result and certificates of~\cite{above}.
-The main theorem as a whole is computer-assisted.
+signed 128-bit integers. Section~\ref{sec:high} includes a separate
+verification for the capped graph. The main theorem as a whole
+is computer-assisted.
 
 \subsection{A separate kernel proof}
-In \texttt{formal/SplitMiddle.lean} the theorem
-\texttt{Screening.Split.Direct.middle} proves the bound, attainment
-and both directions of the equality classification for the original
-hypergraphs when $t\ge3$, $s\ge1$ and either $t=3$ or $2s\ge t$.
-It has no certificate hypothesis. The theorem \texttt{arithmetic}
-there proves the existence of the prices for \emph{all} $t\ge4$ with
-$2s\ge t$. In particular, it discharges the numerical hypothesis of
-\texttt{from\_scalar} in \texttt{SplitDirect.lean}. The earlier argument
-for $t\ge4,\ t>2s$ remains outside this Lean theorem.
+In \texttt{formal/SplitAll.lean}, the theorem
+\texttt{Screening.Split.full} proves the upper bound, attainment and the
+equivalence in the equality classification for the original hypergraphs,
+for all $t\ge3$ and $s\ge1$. The theorem \texttt{formula} gives the
+value as a maximum and proves uniqueness of its optimizing integer.
+The theorem \texttt{triples\_at\_three} gives the stated specialization.
+No numerical hypothesis remains. The proof combines the direct argument
+of \texttt{SplitMiddle.lean} for $t=3$ or $2s\ge t$ with
+\texttt{SplitHighLift.lean} and the local comparisons in
+\texttt{SplitHighRegular.lean} and \texttt{SplitHighPendant.lean}.
+The proof of \texttt{arithmetic} in \texttt{SplitMiddle} discharges
+the scalar hypothesis of \texttt{SplitDirect} over the full range
+$t\ge4$, $2s\ge t$. \texttt{SplitList} and \texttt{SplitIntrinsic}
+give the small transversal list, all minimum transversals and recovery
+of the core and the groups. The factorial count in
+Corollary~\ref{cor:recover} is a separate paper deduction.
 
 Here are details of the third check of~\eqref{eq:polyA}.
 The proof in Lean 4.28.0 with Mathlib uses a different subdivision.
