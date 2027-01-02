@@ -1,0 +1,4 @@
+upper units 1e-18 18250 445 102 1 1
+PASS error 3e-14*(384/k)^22 before parameter derivative costs
+PASS 0 0 32 boxes 37984 calls 75936
+PASS 1 0 32 boxes 171 calls 310

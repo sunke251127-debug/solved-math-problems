@@ -1,0 +1,34 @@
+PASS rational bounds, half weight, strip, truncation and pairing
+NEGATIVE 8 9 leaves 90 attempts 107 skip 117 margin 0.000828235944
+NEGATIVE 9 10 leaves 600 attempts 854 skip 191 margin 4.21481689e-05
+NEGATIVE 10 11 leaves 1962 attempts 3415 skip 376 margin 5.01904465e-05
+NEGATIVE 11 12 leaves 3613 attempts 7077 skip 184 margin 3.63015043e-06
+NEGATIVE 12 13 leaves 3384 attempts 6427 skip 103 margin 2.33530175e-05
+NEGATIVE 13 14 leaves 3502 attempts 6599 skip 122 margin 1.01138747e-05
+NEGATIVE 14 15 leaves 3713 attempts 7055 skip 247 margin 2.44434453e-05
+NEGATIVE 15 16 leaves 4828 attempts 9108 skip 108 margin 6.45797688e-06
+NEGATIVE 16 17 leaves 4842 attempts 9364 skip 20 margin 4.7019864e-06
+NEGATIVE 17 18 leaves 4814 attempts 9310 skip 42 margin 4.92207789e-06
+NEGATIVE 18 19 leaves 4762 attempts 9208 skip 42 margin 1.41965927e-07
+NEGATIVE 19 20 leaves 4778 attempts 9244 skip 42 margin 2.8892427e-07
+NEGATIVE 20 21 leaves 5145 attempts 10025 skip 84 margin 4.0427322e-07
+NEGATIVE 21 22 leaves 5345 attempts 10484 skip 128 margin 8.09191827e-06
+NEGATIVE 22 23 leaves 5747 attempts 11297 skip 113 margin 2.46509462e-06
+NEGATIVE 23 24 leaves 7256 attempts 14337 skip 120 margin 5.27588845e-07
+NEGATIVE 24 25 leaves 10086 attempts 20091 skip 186 margin 1.21461353e-06
+NEGATIVE 25 26 leaves 9636 attempts 19425 skip 391 margin 9.96342017e-07
+NEGATIVE 26 27 leaves 6548 attempts 13239 skip 353 margin 2.25448661e-06
+NEGATIVE 27 28 leaves 4325 attempts 8760 skip 284 margin 3.94777296e-06
+NEGATIVE 28 29 leaves 3179 attempts 6435 skip 224 margin 8.43807779e-07
+NEGATIVE 29 30 leaves 2828 attempts 5709 skip 183 margin 3.74784011e-06
+NEGATIVE 30 31 leaves 2237 attempts 4594 skip 182 margin 2.54243931e-06
+NEGATIVE 31 32 leaves 1590 attempts 3286 skip 164 margin 6.09119715e-06
+NEGATIVE 32 36 leaves 4654 attempts 10381 skip 1160 margin 2.63396163e-07
+NEGATIVE 36 40 leaves 1918 attempts 5409 skip 1628 margin 6.39695026e-06
+NEGATIVE 40 44 leaves 1683 attempts 5183 skip 1872 margin 5.46570836e-05
+NEGATIVE 44 48 leaves 1520 attempts 5271 skip 2286 margin 3.24653642e-05
+NEGATIVE 48 52 leaves 1540 attempts 5884 skip 2859 margin 6.32035494e-06
+NEGATIVE 52 56 leaves 1564 attempts 6056 skip 2983 margin 6.45766233e-05
+NEGATIVE 56 60 leaves 1407 attempts 5351 skip 2592 margin 3.34322788e-05
+NEGATIVE 60 64 leaves 1132 attempts 4088 skip 1879 margin 1.0826806e-05
+NEGATIVE 8..64, panels 32 leaves 120228

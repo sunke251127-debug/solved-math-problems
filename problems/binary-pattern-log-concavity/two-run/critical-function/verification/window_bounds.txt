@@ -1,0 +1,6 @@
+PASS saddles, tilts, column ranges, comparison factors
+PASS complex strip, cancellation and large t enclosures
+PASS Taylor discs, amplitude bounds
+PASS 512 nodes; individual upper bounds in units 1e-10 33 16721 4312 22467
+PASS 848 nodes; individual upper bounds in units 1e-10 195 37172717 1 1
+PASS 512 nodes; individual upper bounds in units 1e-10 33 1 280520 22467

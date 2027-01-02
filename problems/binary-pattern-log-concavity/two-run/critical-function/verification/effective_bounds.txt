@@ -1,0 +1,3 @@
+PASS calculator search and local derivative at bracket endpoints
+PASS overlap and density probes
+PASS rounding error and strict increase for p, k

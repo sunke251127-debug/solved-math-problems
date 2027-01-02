@@ -1,0 +1,13 @@
+p,d,1/t,b 8 1 10 32 beta, prefix, two second-order errors 0.0234617 0.0023169 -0.0779009 -0.0043281
+p,d,1/t,b 8 1 10 64 beta, prefix, two second-order errors 0.0118099 0.0011928 -0.0378032 -0.0020112
+p,d,1/t,b 8 1 10 128 beta, prefix, two second-order errors 0.0059250 0.0006050 -0.0186270 -0.0009676
+p,d,1/t,b 8 1 10 256 beta, prefix, two second-order errors 0.0029676 0.0003047 -0.0092463 -0.0004743
+p,d,1/t,b 16 4 8 32 beta, prefix, two second-order errors 0.0300346 -0.0000040 -0.0802429 -0.0051540
+p,d,1/t,b 16 4 8 64 beta, prefix, two second-order errors 0.0150898 0.0000808 -0.0389310 -0.0024166
+p,d,1/t,b 16 4 8 128 beta, prefix, two second-order errors 0.0075642 0.0000612 -0.0191807 -0.0011684
+p,d,1/t,b 16 4 8 256 beta, prefix, two second-order errors 0.0037871 0.0000358 -0.0095206 -0.0005743
+p,d,1/t,b 24 8 12 32 beta, prefix, two second-order errors 0.0166675 -0.0000309 -0.0752642 -0.0035246
+p,d,1/t,b 24 8 12 64 beta, prefix, two second-order errors 0.0084060 -0.0000051 -0.0365334 -0.0016154
+p,d,1/t,b 24 8 12 128 beta, prefix, two second-order errors 0.0042223 0.0000000 -0.0180036 -0.0007711
+p,d,1/t,b 24 8 12 256 beta, prefix, two second-order errors 0.0021161 0.0000006 -0.0089374 -0.0003764
+PASS original tilings, direction IV comparisons and expansion residuals

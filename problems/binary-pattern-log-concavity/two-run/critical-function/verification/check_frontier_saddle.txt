@@ -1,0 +1,26 @@
+PASS k=384 bracket 2.75183e-06 7.1175e-06 -5.45047e-07
+PASS band 2 calls 127 leaves 64
+PASS band 0 calls 127 leaves 64
+PASS band 1 calls 127 leaves 64
+PASS band 4 calls 127 leaves 64
+PASS band 3 calls 127 leaves 64
+PASS band 6 calls 127 leaves 64
+PASS band 7 calls 127 leaves 64
+PASS band 5 calls 127 leaves 64
+PASS band 8 calls 127 leaves 64
+PASS band 9 calls 149 leaves 75
+PASS band 13 calls 255 leaves 128
+PASS band 14 calls 255 leaves 128
+PASS band 10 calls 233 leaves 117
+PASS band 12 calls 255 leaves 128
+PASS band 11 calls 255 leaves 128
+PASS band 15 calls 255 leaves 128
+PASS band 16 calls 255 leaves 128
+PASS band 17 calls 255 leaves 128
+PASS band 18 calls 255 leaves 128
+PASS band 23 calls 15 leaves 8
+PASS band 22 calls 19 leaves 10
+PASS band 19 calls 255 leaves 128
+PASS band 20 calls 255 leaves 128
+PASS band 21 calls 255 leaves 128
+PASS saddle k>=384 cells 2194

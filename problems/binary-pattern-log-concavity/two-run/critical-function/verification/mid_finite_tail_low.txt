@@ -1,0 +1,6 @@
+symmetric single-step improvement and shifts OK
+density upper ceiling *10^6 191013
+odd-index transfer OK
+mean or negligible sensitivity OK
+interpolated variance and weighted means OK
+strict diagonal comparison and second-order slack OK

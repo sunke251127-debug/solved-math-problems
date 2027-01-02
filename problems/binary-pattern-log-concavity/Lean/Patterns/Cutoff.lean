@@ -47,7 +47,7 @@ theorem odd_sequence_minimum_on_cutoff
     | h k ih =>
       intro hjk hkodd
       by_cases heq : k = j
-      · simpa [heq]
+      · simp [heq]
       · have hjk' : j ≤ k - 2 := by omega
         have hprevOdd : (k - 2) % 2 = 1 := by omega
         have hprev := ih (k - 2) (by omega) hjk' hprevOdd

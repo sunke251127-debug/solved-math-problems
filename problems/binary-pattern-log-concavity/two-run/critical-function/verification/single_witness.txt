@@ -1,0 +1,14 @@
+PASS short: p>=381288, k>=100, n/k<=p/96, K split at 10^20
+upper units 1e-18 18250 445 102 1 1 1
+PASS error 3e-14*(384/k)^22 before parameter derivative costs
+PASS short / saddle constants
+PASS 80..200 density 960 cells, margin units 1e-6 2008
+K 124 144 witness 144 margin units 1e-6 2640
+K 145 180 witness 180 margin units 1e-6 1909
+K 181 224 witness 224 margin units 1e-6 1612
+K 225 286 witness 286 margin units 1e-6 1179
+K 287 383 witness 383 margin units 1e-6 758
+PASS contour 0 cells 774
+PASS contour 1 cells 32
+PASS k>=384 panels 224 G-Q upper -0.000188446
+PASS K>=124, lambda in [73,200]

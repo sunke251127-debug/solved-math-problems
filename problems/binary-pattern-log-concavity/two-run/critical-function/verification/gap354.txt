@@ -1,0 +1,22 @@
+arithmetic FLINT
+progress 0 161
+progress 1 161
+progress 1 168
+progress 0 168
+progress 1 175
+progress 0 175
+progress 1 182
+progress 0 182
+PASS 1 6574092
+PASS 0 6583640
+progress 2 161
+progress 3 161
+progress 2 168
+progress 3 168
+progress 3 175
+progress 2 175
+progress 3 182
+progress 2 182
+PASS 3 6574092
+PASS 2 6583640
+PASS all p4 157..184 26315464

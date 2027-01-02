@@ -1,0 +1,6 @@
+PASS tilt, mean shifts and Cassini comparison for p>P
+PASS reference, low-column cutoffs and common windows
+PASS p=55, z=1187500, density < 0.99999
+PASS saddle positions and the inherited tiny-radius bounds
+PASS bulk quadrature with e>=0.001
+PASS edge, second root and far tail

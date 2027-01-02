@@ -1,0 +1,4 @@
+PASS p >= 250, short tilt, variance, half weight and row thresholds
+PASS log-sinh derivatives and the three finite-mesh remainders
+PASS shifted Fourier estimates, real-axis bounds and derivatives
+PASS strip quadrature, both truncations and endpoint correction

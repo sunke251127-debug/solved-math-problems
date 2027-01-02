@@ -1,0 +1,7 @@
+116 integer clearance times P^3, lower 2003841 at 2929 parameters 378665 changed by higher orders 50
+Jet 116 digits 56 size 32509 relative error units 1e-30 739 42092 2399204
+116 edge 0 -1 initial 4561 worst prefix 4561 leak 480 lower 4081 units 1e-19
+116 edge 0 1 initial 2349 worst prefix 2349 leak 480 lower 1870 units 1e-19
+116 edge 1 -1 initial 4561 worst prefix 4561 leak 480 lower 4081 units 1e-19
+116 edge 1 1 initial 2349 worst prefix 2349 leak 480 lower 1870 units 1e-19
+PASS exact length rule on the whole 116 interval

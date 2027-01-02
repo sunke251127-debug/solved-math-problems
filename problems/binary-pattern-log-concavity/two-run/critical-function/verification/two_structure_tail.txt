@@ -1,0 +1,3 @@
+PASS unrestricted binomial, support and weight bounds
+PASS root, derivative, and tail constants
+PASS Gaussian moments, normalized ratios and curvature

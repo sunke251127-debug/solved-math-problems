@@ -1,0 +1,15 @@
+PASS ordinary 90 711 checked up to 1620
+PASS ordinary 78 615 checked up to 1404
+PASS ordinary 60 472 checked up to 1080
+PASS ordinary 50 392 checked up to 900
+PASS ordinary 40 312 checked up to 720
+PASS ordinary 30 233 checked up to 540
+PASS ordinary 23 177 checked up to 414
+PASS ordinary 16 121 checked up to 288
+PASS ordinary 12 90 checked up to 216
+PASS ordinary 8 58 checked up to 144
+PASS ordinary 4 27 checked up to 72
+PASS ordinary 2 11 checked up to 36
+PASS ordinary 1 4 checked up to 18
+PASS ordinary 132 1045 checked up to 2376
+PASS all p4 ordinary blocks

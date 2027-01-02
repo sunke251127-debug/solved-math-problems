@@ -1,0 +1,7 @@
+automata runs 1008 count comparisons 861840 strict tests 471240
+z=35, p=2, k=5 ('10', '1000') first strict failure n= 461
+z=35, p=2, k=5 ('10', '1100') first strict failure n= 461
+z=35, p=2, k=5 ('10', '1110') first strict failure n= 461
+p=5, z=125, finite failure ('10', '1111110') 11 4 [1830, 55, 1]
+p=5, z=125, finite failure ('01', '0000001') 10 4 [1460, 45, 1]
+p=5, z=125, finite failure ('10', '0000001') 9 3 [751, 36, 1]

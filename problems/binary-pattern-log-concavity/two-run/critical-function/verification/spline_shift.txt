@@ -1,0 +1,1 @@
+PASS smoothing and error 16902 spline inputs, degrees 2..121 for moments

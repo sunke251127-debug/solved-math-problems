@@ -29,6 +29,14 @@ $$
 
 让 $j$ 再增大并对角选取 $z$ 就能逼近 $2/3$。因此固定任何得分截断后，存在一个有限位置，严格胜过这一整类逃向无穷的参数。$p\ge2$ 的情形可用首个保留奇数列的负斜率，见[全权重定理](global-activity.md)。
 
+[Lean 的对角序列](../Lean/Patterns/ThreeBitSharp.lean)对每个截断都构造 $z,k\to\infty$ 和 $-G/z>2/3$、$-G/z\to2/3$。这一构造说明无法降低常数。对三位模式，[统一的有限界](dimer-sign.zh-CN.md#score)和[不限制得分的上确界](../Lean/ThreeBit.zh-CN.md#cap)已写入 Lean。
+
+**与形式化证明的接口。** 本页 (1) 在 $k\to\infty$ 时给出 [`Recovery.Estimate`](../Lean/Patterns/RecoveryTransfer.lean) 所需的上界。保留的起点 $P=1$ 时，按实际 $p=1$ 和 $p\ge2$ 分成两个子序列，统一取上界 $2/3$。由 [Lean 的传递步骤](../Lean/Patterns/ExcessUnbounded.lean)，实际只需保留 $p\ge2$ 的估计为输入。[有界得分的充分必要条件](../Lean/Recovery.zh-CN.md#rule)独立于本页。
+
+[固定中心的大权重斜率](fixed-rate.zh-CN.md)对先固定中心再取极限的问题给出最优常数。对 $p\ge2$，这一极限严格小于 $4/(k+2)$。这里的 (1) 还要求控制权重与得分同时变化的序列。
+
+**四至六位的短证明。** [行列式的二元生成函数](small-pattern-sign.zh-CN.md#kernel)给出 $2\le p\le4$ 上的有限界 $-G/z<4/(k+1)$，对每个 $z>0$ 成立。因此第一行的高分部分若用这条路线，只需在 $p\ge5$ 另证统一估计。下面保留对所有 $p\ge2$ 适用的论证。
+
 下面的组合估计是第一行的关键。隐常数不依赖 $p,k,n,z$。对 $p\ge2$、$k$ 充分大、$z>0$，
 
 $$
@@ -211,6 +219,7 @@ $$
 
 这证明 $R\ll_k 1+z/p^2$。对 $k\to\infty$ 可取子列。若 $z\log^2 k/k^2\to\infty$，直接代入 (3)，得到 $(k+1)R/z\to0$。若这个比有界而 $p\to\infty$，由[全支撑鞍点估计](envelope-saddle.md) (1) 得 $G>0$。若 $p\ge2$ 固定，[单长度临界定理](activity.md)在目标 0、截断 $k$ 时给出某个 $c_p>0$，$z\le c_p k^2/\log^2 k$ 时 $G>0$。其余 $z$ 由 (3) 得 $(k+1)R/z\ll_p \log^2 k/\sqrt k+1/k\to0$。合并即为 (1) 的第一行。
 
+<a name="hermite-rate"></a>
 ## 5. 三位模式的有界余量
 
 设 $p=1$，沿用[三位临界证明](hermite.md)的变量
@@ -240,7 +249,35 @@ $$
 $\binom{n-i}{s-1},(i+1)\binom{n-i-1}{s},\binom{n-i-1}{s+1}$。令 $w=n-i-1-s$，则归一化的负斜率为
 $4w(1+w/(s+1))/((w+1)(w+2))$。取 $w=2$ 即得 (2)。
 
+**式 (11) 在两类方向上的锐界。** 保留边界修正的一次项可以得到更小的常数。设 $m=2h+1+\epsilon$，$h\ge1$。上面用于分母的估计可加强为
+
+$$
+ B_m\ge\frac{a}{h!}\left(1+\frac{2\epsilon}{h+1}\right).
+$$
+
+归一化损失严格小于下列右极限。严格性来自 $B_m/a$ 的正二次项。
+
+$$
+\lim_{a\downarrow0}4a^2\frac{B_{m-3}B_{m+3}-B_m^2}{B_m^2}
+=\begin{cases}
+4h/((h+1)(h+2)),&\epsilon=0,\\
+4h(h+1)/((h+2)(h+3)^2),&\epsilon=1.
+\end{cases}
+$$
+
+在方向 III、IV，上确界为 $2/3$，只对应 $m=3,5$，其余指标至多 $3/5$。在方向 I、II，上确界是 $40/147$，只对应 $m=10$，其余指标至多 $15/56$。上述结论只涉及 (11) 的极限函数。[Lean 推导](../Lean/HermiteRate.zh-CN.md#proof)还给出指标可变时[趋于上确界的充要条件](../Lean/Patterns/HermiteRateSequences.lean)。
+
+**回到原始串计数。** 更强地，固定边界标志和任意余量上界 $M$，记上面对应的锐常数为 $C$。每个 $b>C$ 都有一个[统一的得分下界](../Lean/Patterns/ExcessCut.lean)，对所有 $z>0$ 和 $m\le M$ 保证 $-G/z<b$。这里得分下界可以依赖 $M,b$。当 $k\to\infty$，损失趋于 $C$ [当且仅当](../Lean/Patterns/ExcessBounded.lean) $k/z\to0$ 且余量最终只取对应的最优值。其充分性由 (11) 在零点的连续延拓得到。对必要性，取违背任一条件的子列，固定余量后再令 $\alpha$ 收敛于非负实数或趋于无穷。以上严格比较排除所有不符合条件的极限。同样的子列论证给出统一上界。[有限串的精确归一化](../Lean/Excess.zh-CN.md#proof)将 $r-\epsilon$ 写作 $r$，负余量截到零，此时右邻列仍为零。取 $z=k^2$ 的[正支撑构造](../Lean/Patterns/ExcessSharp.lean)说明各界均锐。
+
 ## 6. 三位模式的增长余量
+
+**有限计数的直接证明。** [逐系数比较](dimer-sign.zh-CN.md#limit)给出更强的不等式。若 $m\ge3$，则在所有 $z>0$ 下
+
+$$
+ -G/z < 4/(k+1)+8/(m+4).
+$$
+
+因此 $k,m$ 同时趋于无穷时，上极限至多为零。[Lean 的统一上界](../Lean/Patterns/DimerSignHigh.lean)给出 (1) 第二行。[次优余量的界](dimer-sign.zh-CN.md#score)配合第 5 节的计算，得到[两类方向逼近各自锐界的充要条件](../Lean/Patterns/DimerSignOptimal.lean)。下文保留另一种证明，其中 (12) 直接控制比值 $R$。
 
 当 $m\to\infty,\ z/k$ 有界时，[三位临界证明第 4 节](hermite.md)已给出 $G>0$。现在设 $z/k\to\infty$。我们证明
 

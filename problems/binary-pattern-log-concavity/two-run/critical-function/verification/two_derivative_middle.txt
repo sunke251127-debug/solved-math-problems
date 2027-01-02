@@ -1,0 +1,24 @@
+common: a>1.8, e<.31, B/e<1.12, 2U/y<2.14/phi
+y<=2 9/5 12/5 margin floor *10^6 37186
+y<=2 12/5 3 margin floor *10^6 126808
+y<=2 3 4 margin floor *10^6 181815
+y<=2 4 5 margin floor *10^6 278689
+y<=2 5 63/10 margin floor *10^6 149724
+parameter boxes 9868 ceilings *10^6
+180925 54711 1936 5367 55544 561920 8281 1510720 235392 607600 483730 5301074
+a>=12: monotone endpoint bounds OK
+main 0..7: scaled 10^6 lower, upper, lower 1144566 1440311 292918
+tails: scaled 10^6 ceilings 5264 4498 109 9870
+principal: 1.12 < Z < 1.45 and gap > .26
+secondary 9/5 5/2 tail ceilings *10^6 2126 0
+secondary 5/2 3 tail ceilings *10^6 7 0
+secondary 3 4 tail ceilings *10^6 495 0
+secondary 4 5 tail ceilings *10^6 2971 0
+secondary 5 6 tail ceilings *10^6 21688 0
+secondary 6 7 tail ceilings *10^6 17424 10024
+secondary 7 8 tail ceilings *10^6 23545 21125
+secondary 8 9 tail ceilings *10^6 30609 43800
+secondary 9 10 tail ceilings *10^6 38614 19834
+secondary 10 12 tail ceilings *10^6 57449 435
+a>=12 secondary tail OK
+final strict margin > .0505/r

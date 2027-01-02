@@ -1,0 +1,7 @@
+Arb y<=2: interval count 9
+Arb adaptive: discarded, certified, depth 53 600 14
+Arb upper bounds x10^6 198915 54966 2170 5478 58867 577917 9467 1558681 249466 615017 490294 5669291
+Arb principal including tails [1.1414176 +/- 5.81e-9] [1.4388054 +/- 3.98e-9] [0.27983185 +/- 2.29e-9]
+Arb secondary: discarded, <.08/r, <.08E 1 13 5
+Integer rows vs two-root DFT: cases, y<2, nodes 32 8 7929
+Absolute difference of all normalized rows <1e-18

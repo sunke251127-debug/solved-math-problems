@@ -1,0 +1,16 @@
+p,k,n,orientation 5 4 10 III all splits 6 positive counts by hits [[210, 10], [45], [1]]
+p,k,n,orientation 6 4 11 III all splits 7 positive counts by hits [[462, 10], [165], [11]]
+p,k,n,orientation 7 4 12 III all splits 8 positive counts by hits [[924, 10], [495], [66]]
+p,k,n,orientation 8 4 14 III all splits 9 positive counts by hits [[3000, 30], [3003, 3], [1001]]
+p,k,n,orientation 9 3 14 I all splits 10 positive counts by hits [[2000, 14], [3432, 2], [2002]]
+p,k,n,orientation 10 3 15 I all splits 11 positive counts by hits [[3001, 14], [6435, 2], [5005]]
+p,k,n,orientation 11 3 17 I all splits 12 positive counts by hits [[6175, 30], [19448, 13], [24310]]
+p,k,n,orientation 12 3 18 I all splits 13 positive counts by hits [[8555, 30], [31824, 13], [48620]]
+p,k,n,orientation 13 3 19 I all splits 14 positive counts by hits [[11615, 30], [50388, 13], [92378]]
+p,k,n,orientation 5 6 14 III all splits 6 positive counts by hits [[1001, 36], [91], [1]]
+p,k,n,orientation 5 7 16 III all splits 6 positive counts by hits [[1820, 55], [120], [1]]
+p,k,n,orientation 5 8 18 III all splits 6 positive counts by hits [[3060, 78], [153], [1]]
+K 6 V(320) -4240/1183 O(320) -24184223473624/7977120681005
+K 7 V(320) -251/90 O(320) -24184223473624/7977120681005
+K 8 V(320) -1537/867 O(320) -46828048711117886/27752499859491055
+PASS counted 7555072 word-split pairs at 12 centers

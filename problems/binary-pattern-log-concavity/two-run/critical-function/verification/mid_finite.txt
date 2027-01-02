@@ -1,0 +1,25 @@
+pair OK: 128 + 1.6 lambda/k^2 for 0<u<=.75r
+normalization, support and prefix bounds OK
+finite y<=2 9/5 12/5 margin floor *10^6 22496
+finite y<=2 12/5 3 margin floor *10^6 103824
+finite y<=2 3 4 margin floor *10^6 138907
+finite y<=2 4 5 margin floor *10^6 208578
+finite y<=2 5 63/10 margin floor *10^6 32301
+finite parameter boxes 9880 ceilings *10^6
+182596 54778 1938 5371 55659 562052 8281 1512034 235841 607600 483730 5307975
+finite a>=12: all derivative and strip bounds OK
+finite 0..7: scaled 10^6 lower, upper, lower 1140520 1439699 292404
+finite tails: ceiling *10^6 10261
+finite principal: 1.12 < Z < 1.45 and gap > .26
+finite secondary 9/5 5/2 tail ceilings *10^6 2175 0
+finite secondary 5/2 3 tail ceilings *10^6 7 0
+finite secondary 3 4 tail ceilings *10^6 508 0
+finite secondary 4 5 tail ceilings *10^6 3037 0
+finite secondary 5 6 tail ceilings *10^6 22099 0
+finite secondary 6 7 tail ceilings *10^6 17769 10244
+finite secondary 7 8 tail ceilings *10^6 24012 21453
+finite secondary 8 9 tail ceilings *10^6 31216 44316
+finite secondary 9 10 tail ceilings *10^6 39380 20244
+finite secondary 10 12 tail ceilings *10^6 58590 449
+finite a>=12 secondary tail OK
+finite strict margin > .0505/r for y>=2

@@ -1,0 +1,69 @@
+abs residual, product rounding in units 1e-22 1 2703814
+lower g in units 1e-7 982767 g norm 78
+Column 114 absolute derivative error in scaled coordinates <= 350623450708 e-20
+G 9835449996 9984495877 units 1e-10
+Gu -10247918 10263751 units 1e-10
+Gl -17905479 -16030386 units 1e-10
+Gv 89028858320 92847955116 units 1e-10
+Guu 68058633 72071858 units 1e-10
+Gul 1463745 1662453 units 1e-10
+Guv -10089994108 -9395968749 units 1e-10
+Gll 294754 353219 units 1e-10
+Gu(-1) -10247918 4637966 units 1e-10
+Gu(1) -4642605 10243280 units 1e-10
+tilted G 9907651987 9912398683 units 1e-10
+tilted Gu -3554437 2998021 units 1e-10
+tilted Gl -17067317 -16304656 units 1e-10
+tilted Gv 90514726711 91632531192 units 1e-10
+tilted Guu 69498540 70953049 units 1e-10
+tilted Gul 1503717 1577301 units 1e-10
+tilted Guv -9897335712 -9647057984 units 1e-10
+tilted Gu(-1) -3554437 -2627764 units 1e-10
+tilted Gu(1) 2078538 2975217 units 1e-10
+PASS unshifted derivative box 114
+abs residual, product rounding in units 1e-22 1 3405336
+lower g in units 1e-7 959160 g norm 81
+Column 116 absolute derivative error in scaled coordinates <= 515848323642 e-20
+G 9837775638 9986829804 units 1e-10
+Gu -10013653 10052783 units 1e-10
+Gl -17904949 -16032218 units 1e-10
+Gv 89058409972 92865727484 units 1e-10
+Guu 65757993 69637405 units 1e-10
+Gul 1438310 1633480 units 1e-10
+Guv -9922385010 -9240998446 units 1e-10
+Gll 294758 353175 units 1e-10
+Gu(-1) -10013653 4617452 units 1e-10
+Gu(1) -4597749 10033356 units 1e-10
+tilted G 9909991191 9914734421 units 1e-10
+tilted Gu -3437488 2911338 units 1e-10
+tilted Gl -17066868 -16306509 units 1e-10
+tilted Gv 90544895772 91650139912 units 1e-10
+tilted Guu 67148047 68558303 units 1e-10
+tilted Gul 1477568 1549851 units 1e-10
+tilted Guv -9733163048 -9487781050 units 1e-10
+tilted Gu(-1) -3437488 -2523993 units 1e-10
+tilted Gu(1) 2005200 2889660 units 1e-10
+PASS unshifted derivative box 116
+abs residual, product rounding in units 1e-22 1 4287180
+lower g in units 1e-7 936137 g norm 85
+Column 118 absolute derivative error in scaled coordinates <= 758346707928 e-20
+G 9840015269 9989092131 units 1e-10
+Gu -9856062 9786864 units 1e-10
+Gl -17906033 -16035394 units 1e-10
+Gv 89096030507 92892609053 units 1e-10
+Guu 63577044 67342081 units 1e-10
+Gul 1413867 1605854 units 1e-10
+Guv -9762952689 -9092425071 units 1e-10
+Gll 294786 353166 units 1e-10
+Gu(-1) -9856062 4531557 units 1e-10
+Gu(1) -4619215 9768404 units 1e-10
+tilted G 9912251389 9916992071 units 1e-10
+tilted Gu -3392140 2764190 units 1e-10
+tilted Gl -17067949 -16309743 units 1e-10
+tilted Gv 90583354210 91676678711 units 1e-10
+tilted Guu 64920156 66300347 units 1e-10
+tilted Gul 1452444 1523681 units 1e-10
+tilted Guv -9577004354 -9335107112 units 1e-10
+tilted Gu(-1) -3392140 -2491116 units 1e-10
+tilted Gu(1) 1870664 2743558 units 1e-10
+PASS unshifted derivative box 118

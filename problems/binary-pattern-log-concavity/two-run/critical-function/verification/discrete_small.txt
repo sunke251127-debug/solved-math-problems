@@ -1,0 +1,2 @@
+PASS short: p>=381288, k>=100, n/k<=p/96, K split at 10^20
+PASS long: p>=10000, lambda<=100, u>=5r/2+4

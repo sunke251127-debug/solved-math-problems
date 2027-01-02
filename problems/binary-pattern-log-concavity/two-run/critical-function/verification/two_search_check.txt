@@ -1,0 +1,8 @@
+PASS smoothing record sizes and three positive-rate bounds 152 90
+PASS two_search cutoffs 64 directions 12
+PASS two_search_more cutoffs 45 directions 16
+PASS two_search_seven cutoffs 73 directions 28
+PASS two_search_bridge cutoffs 40 directions 12
+PASS distinct cutoffs 222 plus legacy (1,2),(1,3)
+PASS distinct finite contacts 39 literal splits 191
+PASS individual, Newton and distinguished counts 1789834 822046 140

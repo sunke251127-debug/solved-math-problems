@@ -1,0 +1,2 @@
+PASS kernel coefficients 1118790 d=0.. 481 m<= 10
+PASS alternating comparisons 24614

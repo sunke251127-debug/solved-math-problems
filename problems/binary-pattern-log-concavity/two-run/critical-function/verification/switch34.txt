@@ -1,0 +1,31 @@
+p,k,base,degree 2 5 12 22 least active length 24 minimum at 35 913
+minimum approximately -2.879836871957093
+short rows and 22 ratio conditions passed. Increasing coefficient runs start at 16
+decimal approximations C,D,length offset,A,B,quadratic,oscillation
+531.3718611946935 9.113575606695406 21.613575606695406 0.47710499519551663 126.76008464116346 0.0004489370157114007 1.589967730349794e-09
+weight 35 unique minimum length 913
+weight 69/2 unique minimum length 5537
+weight 8601/250 unique minimum length 1529099
+switch 24 lower numerator 685996411408111600 step 1e-15
+switch 913 lower numerator 34999466387000722 step 1e-15
+p,k,base,degree 3 7 24 30 least active length 51 minimum at 131 8630
+minimum approximately -3.765692253222037
+short rows and 30 ratio conditions passed. Increasing coefficient runs start at 22
+decimal approximations C,D,length offset,A,B,quadratic,oscillation
+4627.9924625606 24.115600200235136 48.615600200235136 0.2231159203923293 516.2893989264854 2.41050436228328e-05 1.1254407494456583e-12
+weight 131 unique minimum length 8630
+weight 261/2 unique minimum length 117727
+weight 130461/1000 unique minimum length 14131682
+switch 51 lower numerator 4964866713414314790 step 1e-15
+switch 8630 lower numerator 130999947788131763 step 1e-15
+p,k,base,degree 4 9 40 38 least active length 94 minimum at 354 37192
+minimum approximately -4.776918682447386
+short rows and 38 ratio conditions passed. Increasing coefficient runs start at 29
+decimal approximations C,D,length offset,A,B,quadratic,oscillation
+24347.112602587433 51.621982519278895 92.1219825192789 0.12927694102382786 1573.7601200125957 2.654872122497377e-06 4.478666028693951e-15
+weight 354 unique minimum length 37192
+weight 1767/5 unique minimum length 432900
+weight 44168/125 unique minimum length 95910394
+switch 94 lower numerator 65362644001833319977 step 1e-15
+switch 37192 lower numerator 353999995949489845 step 1e-15
+PASS IV 2,3,4 switches

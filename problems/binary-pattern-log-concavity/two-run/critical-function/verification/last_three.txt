@@ -1,0 +1,2 @@
+PASS lower coefficients by finite differences 998
+PASS direct extra coefficient samples 72

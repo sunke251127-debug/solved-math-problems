@@ -1,0 +1,4 @@
+PASS strict gap to all cutoffs below 114
+2 0 1 loss ppm 70483 tail ppb 0
+0 1 -1 loss ppm 0 tail ppb 0
+PASS local convexity and weight slope

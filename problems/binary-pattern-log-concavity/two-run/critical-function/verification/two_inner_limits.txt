@@ -1,0 +1,5 @@
+PASS I node absolute error < 1E-13
+PASS C node absolute error < 4E-12
+PASS S node absolute error < 1E-12
+PASS interpolation errors 1.8e-8 .00009
+PASS integral errors 2E-12 2E-9 1E-10

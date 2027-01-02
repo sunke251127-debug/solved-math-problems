@@ -178,6 +178,148 @@ def check_slopes():
     print("101 finite witnesses above 2/3 and 101 exact corrections at infinity.")
 
 
+def check_hermite_rates():
+    """Extract the removable values from the recurrence, before simplifying."""
+    # Only degrees zero and one are needed in each E_m.
+    rows = [(F(1), F(0))]
+    for m in range(1, 208):
+        c, d = rows[m-2] if m >= 2 else (F(0), F(0))
+        rows.append((2*c/m, (rows[m-1][0]+2*d)/m))
+    for e, best, indices, runner, second in (
+        (0, F(2, 3), [3, 5], F(3, 5), [7]),
+        (1, F(40, 147), [10], F(15, 56), [12]),
+    ):
+        plain = [(F(0), F(0))] + rows
+        values = ([(c, d+2*rows[i][0]) for i, (c, d) in enumerate(plain[:-1])]
+                  if e else rows)
+        peaks = {}
+        for m in range(3, 205):
+            c, d = values[m]
+            det = c*c-values[m-3][0]*values[m+3][0]
+            if c:
+                assert det > 0
+                continue
+            assert d > 0 > det and (m-e) % 2 == 1
+            h = (m-e-1)//2
+            predicted = (F(4*h*(h+1), (h+2)*(h+3)**2) if e
+                         else F(4*h, (h+1)*(h+2)))
+            assert -4*det/d**2 == predicted
+            peaks.setdefault(predicted, []).append(m)
+        assert sorted(peaks, reverse=True)[:2] == [best, runner]
+        assert peaks[best] == indices and peaks[runner] == second
+    print("404 Hermite parity and rate checks from the two-term recurrence.")
+
+
+def check_excess():
+    """Compare all three normalized rows against the original atom formula."""
+    def ordinary(r, s, m, q, x):
+        return sum(comb((r+j)//2, j)*(2*q)**j*comb(s+w, w)*q**w*x**j
+                   for w in range(m//2+1) for j in [m-2*w])
+
+    tests = 0
+    for tag, (e, shift, degree) in TAGS.items():
+        for k in (16, 17, 21):
+            for u, v in ((1, 4), (5, 3), (31, 2)):
+                q, x = F(1, v*v), F(v, 2*u)
+                raw = [atoms(tag, 1, k+h, u*u) for h in (-1, 0, 1)]
+                for m in range(3, 12):
+                    twice = 3*k+2*degree+shift+e+m
+                    if twice % 2:
+                        continue
+                    counts, profiles = [], []
+                    for h, row in zip((-1, 0, 1), raw):
+                        r, s, t = k+shift+h, k+degree+h, m-3*h
+                        assert 0 <= t < r
+                        f = ordinary(r, s, t, q, x)
+                        if e:
+                            f = ordinary(r, s, t-1, q, x) + 2*x*ordinary(r-1, s, t, q, x)
+                        actual = count(row, twice//2)
+                        assert f * u**r * F(v)**(t-e) == actual
+                        counts.append(actual)
+                        profiles.append(f)
+                    a, b, c = counts
+                    l, mid, right = profiles
+                    assert b > 0 and F(a*c, b*b) == l*right/mid**2
+                    tests += 1
+    print(f"{tests} exact three-row excess comparisons in all four orientations.")
+
+
+def check_dimer_signs(limit=54):
+    """Recover every determinant from overlapping hits in the word automaton."""
+    from check_index import literal_rows
+
+    def product(a, b):
+        out = Counter()
+        for i, x in a.items():
+            for j, y in b.items():
+                out[i+j] += x*y
+        return out
+
+    matrices = (
+        ((24, 60, 18, 0), (64, 132, 33, 1), (56, 92, 19, 1), (16, 20, 4, 0)),
+        ((8, 32, 18, 2), (32, 92, 33, 1), (40, 80, 17, 1), (16, 20, 4, 0)),
+    )
+    centers = changes = bounds = edges = 0
+    for tag, (base, first, second) in {
+        "I": ("10", "001", "011"), "II": ("01", "110", "100"),
+        "III": ("01", "001", "011"), "IV": ("10", "110", "100"),
+    }.items():
+        e, shift, degree = TAGS[tag]
+        rows = literal_rows(base, first, limit)
+        assert rows == literal_rows(base, second, limit)
+        for (n, k), b in rows.items():
+            if not k:
+                continue
+            r, s = k+shift, k+degree
+            m = 2*n-2*s-r-e
+            det = product(b, b)
+            det.subtract(product(rows.get((n, k-1), {}), rows.get((n, k+1), {})))
+            assert all(t <= r and (v >= 0 or t == r) for t, v in det.items())
+            assert (det[r] < 0) == bool(r % 2 and m >= 3)
+            centers += 1
+            l = r//2
+            if r % 2 == 0:
+                assert det[r] > 0
+                if e:
+                    w = n-e-s-l
+                    coeff = sum(c*(l-1)**i*w**j for i, row in enumerate(matrices[shift])
+                                for j, c in enumerate(row))
+                    assert w >= 0 and coeff > 0
+                    assert (det[r-1]*(s+w)*(s+1)*(w+1)*(w+2)
+                            == coeff*comb(s+w, w)**2)
+                    edges += 1
+            elif m < 3:
+                assert not rows.get((n, k+1))
+            else:
+                w = n-e-s-l-1
+                h = comb(s+w+1, s-1)*comb(s+w, s+1)
+                assert -det[r] == h > 0 and det[r-1] > 0
+                rate = F((k+1)*h, b[l]**2)
+                assert rate == F((k+1)*s*w*(s+w+1)*(w+1),
+                                 (s+1)*(w+2)*((l+1)*(w+1)+e*(s+w+1))**2)
+                assert rate < F(4, k+1)+F(8, m+4)
+                profile = (F(4*w*(w+1), (w+2)*(w+3)**2) if e
+                           else F(4*w, (w+1)*(w+2)))
+                peak, runner, best = ((F(40, 147), F(15, 56), (10,)) if e
+                                      else (F(2, 3), F(3, 5), (3, 5)))
+                assert m == 2*w+1+e and rate <= profile*(1+F(w, k+1))
+                assert profile*w <= 4 and (profile == peak) == (m in best)
+                assert profile <= (peak if m in best else runner)
+                assert rate <= profile+F(4, k+1)
+                slope = F(4*w*(w+r+2), (w+1)*(w+2)*(r+2))
+                cap = F(4, 3) if r == 1 else (F(24, 25) if r == 3
+                                              else F(2*(r+4), 3*(r+2)))
+                assert rate <= slope <= cap
+                assert (rate == slope) == bool(s == k+1)
+                changes += 1
+                if l:
+                    assert (24*s*(s+w+1)*det[r-2]
+                            >= h*l*(l+1)*(l+2)*(5*l+3)*(w+2))
+                    bounds += 1
+    print(f"{centers} three-bit determinants through length {limit}, both splits. "
+          f"{changes} sign changes, {edges} boundary coefficients, {bounds} root bounds.")
+
+
 def check_candidates():
     tests = 0
     for j in range(3, 30, 2):
@@ -205,4 +347,7 @@ if __name__ == "__main__":
     check_parts()
     check_transfers()
     check_slopes()
+    check_hermite_rates()
+    check_excess()
+    check_dimer_signs()
     check_candidates()

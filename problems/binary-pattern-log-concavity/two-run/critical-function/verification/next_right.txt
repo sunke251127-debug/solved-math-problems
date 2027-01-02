@@ -1,0 +1,2 @@
+Right-hand margin in units 1e-13 17724227 error ceiling in 1e-13 1
+PASS fixed k=118, rounded u=25.139, 70.25+5400v <= lambda <= 76

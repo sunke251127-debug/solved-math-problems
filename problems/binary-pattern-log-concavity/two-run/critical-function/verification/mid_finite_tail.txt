@@ -1,0 +1,6 @@
+one-single gain floor *10^6 31550
+effective log-weight increase <= vt-.058t^2 <= 5v^2 if positive
+D<=.90 implies y<=11P; near rows imply mu<=P^2/800 or a negligible T
+row order: m T decreases faster than |J'| when m sigma>=3
+diagonal mean correction <=8t+2 beta with beta<=2v
+strict log-ratio deficit >=.05 T t^2 in the critical case

@@ -1,0 +1,6 @@
+tilt OK: t<=4.04, e<.065, b/t<.272, c/t<.18
+kernel OK: k2=1.03, k3=1.82, k4=3.20, neighbors k2=1.04, k3=1.86
+small t 0 margin floor *10^6 603481
+small t 101/25 margin floor *10^6 193144
+large t 0 margin floor *10^6 570252
+large t 101/25 margin floor *10^6 57978

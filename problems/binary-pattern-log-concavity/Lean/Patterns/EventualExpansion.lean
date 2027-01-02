@@ -11,7 +11,8 @@ namespace Patterns.Weighted.Eventual
 
 def unitScale (s n : ℕ) : ℝ := (s.factorial : ℝ)/(n : ℝ)^s
 
-private theorem shift_step (s n a : ℕ) (hn : a ≤ n) (hn' : 0 < (n : ℝ)) :
+/-- Exact recursion after scaling the shifted binomial coefficient. -/
+theorem shift_step (s n a : ℕ) (hn : a ≤ n) (hn' : 0 < (n : ℝ)) :
     unitScale (s+1) n * shifted n (s+1) a =
       unitScale s n * shifted n s a * (1-((a : ℝ)+s)/n) := by
   have e := congrArg (Nat.cast : ℕ → ℝ) (Nat.choose_succ_right_eq (n-a) s)

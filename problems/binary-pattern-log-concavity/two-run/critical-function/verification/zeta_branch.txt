@@ -1,0 +1,4 @@
+k,p,N,z 3 306 116 12 Fp,FN,Fzz,Fzp,FzN 144 144 392 492 200 a,b,H 520 79 248 Nsecond 143
+k,p,N,z 114 51 501 307 Fp,FN,Fzz,Fzp,FzN 463 189 299 161 441 a,b,H 185 387 369 Nsecond 395
+k,p,N,z 116 278 108 450 Fp,FN,Fzz,Fzp,FzN 31 363 128 249 435 a,b,H 386 408 43 Nsecond 485
+PASS simple double roots with nonzero branch curvature over F_521

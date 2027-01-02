@@ -1,0 +1,6 @@
+PASS 124<=r<=128 t^3, A<15 and r times excess <0.23
+PASS tilted characteristic function, analytic derivatives and secondary root
+PASS central difference and first difference estimates
+PASS exterior arc, secondary root and Gaussian tails
+PASS low values: scaled derivative of Z0 below -0.31 A/M
+PASS three moment enclosures, three derivatives, logarithmic slope <10

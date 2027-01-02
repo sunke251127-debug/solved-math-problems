@@ -1,0 +1,22 @@
+PASS p 4 leaves 860 attempts 1690 margin 0.03251364
+PASS p 5 leaves 1649 attempts 3242 margin 0.00221669
+PASS p 6 leaves 2143 attempts 4220 margin 1.177816e-05
+PASS p 7 leaves 3136 attempts 6202 margin 0.0002782866
+PASS p 8 leaves 2664 attempts 5279 margin 0.01941681
+PASS p 9 leaves 1565 attempts 3082 margin 0.03135332
+PASS p 10 leaves 1128 attempts 2199 margin 0.003299197
+PASS p 11 leaves 942 attempts 1834 margin 0.001315566
+PASS p 12 leaves 843 attempts 1635 margin 0.0035127
+PASS p 13 leaves 773 attempts 1492 margin 0.009471204
+PASS p 14 leaves 734 attempts 1417 margin 0.05885955
+PASS p 15 leaves 661 attempts 1270 margin 5.430027e-05
+PASS p 16 leaves 574 attempts 1096 margin 0.009163657
+PASS p 17 leaves 543 attempts 1034 margin 0.004382201
+PASS p 18 leaves 522 attempts 991 margin 0.02629805
+PASS p 19 leaves 502 attempts 954 margin 0.008027585
+PASS p 20 leaves 480 attempts 907 margin 0.04053935
+PASS p 21 leaves 462 attempts 875 margin 0.03438855
+PASS p 22 leaves 460 attempts 873 margin 0.002731901
+PASS p 23 leaves 456 attempts 869 margin 0.06035068
+PASS p 24 leaves 441 attempts 841 margin 0.003088297
+PASS 21 modes, both parities, all four directions

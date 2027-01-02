@@ -1,0 +1,5 @@
+Arb y<=2: interval count 9
+Arb adaptive: discarded, certified, depth 51 594 14
+Arb upper bounds x10^6 197742 54997 2169 5478 58850 577781 9466 1558382 249463 620586 499546 6181639
+Arb principal including tails [1.1460408 +/- 1.58e-8] [1.4388033 +/- 2.60e-8] [0.28161524 +/- 1.43e-9]
+Arb secondary: discarded, <.1/r, <.1E 1 13 5

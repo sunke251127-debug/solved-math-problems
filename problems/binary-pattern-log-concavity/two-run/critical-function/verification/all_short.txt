@@ -1,0 +1,6 @@
+p rho 2 0 m=1 differences [640, 662, 376, 108, 12] m>=2 289 minimum 0
+p rho 2 1 m=1 differences [126, 60, 9, 0, 0] m>=2 289 minimum 0
+p rho 3 0 m=1 differences [3300, 2690, 1276, 318, 32] m>=2 441 minimum 0
+p rho 3 1 m=1 differences [420, 160, 20, 0, 0] m>=2 441 minimum 0
+PASS mixed differences 1460
+PASS literal (p, split, direction, n, z, k) checks 6468

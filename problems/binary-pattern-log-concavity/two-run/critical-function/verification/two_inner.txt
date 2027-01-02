@@ -1,0 +1,50 @@
+PASS 0 rho 1.4 A 5.75 goal 0.1 leaves 40426 tries 78548 min 0.100354643
+PASS 1 rho 3.25 A 5.75 goal 0.1 leaves 401480 tries 784528 min 0.10001006
+PASS 2 rho 1.5 A 5.75 goal -0.125 leaves 491118 tries 979932 min -0.125
+PASS 3 rho 1.06 A 5.75 goal 0.05 leaves 21203 tries 40358 min 0.0500118776
+PASS integer coefficients
+PASS panel 0 absolute residuals < 1e-12 1e-7
+PASS panel 1 absolute residuals < 1e-12 1e-7
+PASS panel 2 absolute residuals < 1e-12 1e-7
+PASS panel 3 absolute residuals < 1e-12 1e-7
+PASS panel 4 absolute residuals < 1e-12 1e-7
+PASS panel 5 absolute residuals < 1e-12 1e-7
+PASS panel 6 absolute residuals < 1e-12 1e-7
+PASS panel 7 absolute residuals < 1e-12 1e-7
+PASS panel 8 absolute residuals < 1e-12 1e-7
+PASS panel 9 absolute residuals < 1e-12 1e-7
+PASS panel 10 absolute residuals < 1e-12 1e-7
+PASS panel 11 absolute residuals < 1e-12 1e-7
+PASS panel 12 absolute residuals < 1e-12 1e-7
+PASS panel 13 absolute residuals < 1e-12 1e-7
+PASS panel 14 absolute residuals < 1e-12 1e-7
+PASS panel 15 absolute residuals < 1e-12 1e-7
+PASS panel 16 absolute residuals < 1e-12 1e-7
+PASS panel 17 absolute residuals < 1e-12 1e-7
+PASS panel 18 absolute residuals < 1e-12 1e-7
+PASS panel 19 absolute residuals < 1e-12 1e-7
+PASS panel 20 absolute residuals < 1e-12 1e-7
+PASS panel 21 absolute residuals < 1e-12 1e-7
+PASS panel 22 absolute residuals < 1e-12 1e-7
+PASS panel 23 absolute residuals < 1e-12 1e-7
+PASS panel 24 absolute residuals < 1e-12 1e-7
+PASS panel 25 absolute residuals < 1e-12 1e-7
+PASS panel 26 absolute residuals < 1e-12 1e-7
+PASS panel 27 absolute residuals < 1e-12 1e-7
+PASS panel 28 absolute residuals < 1e-12 1e-7
+PASS panel 29 absolute residuals < 1e-12 1e-7
+PASS panel 30 absolute residuals < 1e-12 1e-7
+PASS panel 31 absolute residuals < 1e-12 1e-7
+PASS panel 32 absolute residuals < 1e-12 1e-7
+PASS panel 33 absolute residuals < 1e-12 1e-7
+PASS panel 34 absolute residuals < 1e-12 1e-7
+PASS panel 35 absolute residuals < 1e-12 1e-7
+PASS panel 36 absolute residuals < 1e-12 1e-7
+PASS panel 37 absolute residuals < 1e-12 1e-7
+PASS panel 38 absolute residuals < 1e-12 1e-7
+PASS panel 39 absolute residuals < 1e-12 1e-7
+PASS 40 x 142 x 412 x 135, four directions
+PASS polynomial panel 0 four directions cells 600142
+PASS polynomial panel 1 four directions cells 76833
+PASS polynomial panel 2 four directions cells 42747
+PASS polynomial panel 3 four directions cells 246

@@ -1,0 +1,23 @@
+p 28 k 161 799 idx 0 75 trials 54845250 bad 0 tight 0 success 54845250 0 0 0 0 0 0
+p 29 k 161 799 idx 0 76 trials 55576520 bad 0 tight 0 success 55576520 0 0 0 0 0 0
+p 26 k 161 799 idx 0 71 trials 51920170 bad 0 tight 0 success 51920170 0 0 0 0 0 0
+p 27 k 161 799 idx 0 73 trials 53382710 bad 0 tight 0 success 53382710 0 0 0 0 0 0
+p 25 k 161 799 idx 0 70 trials 51188900 bad 0 tight 0 success 51188900 0 0 0 0 0 0
+p 24 k 161 799 idx 0 68 trials 49726360 bad 0 tight 0 success 49726360 0 0 0 0 0 0
+p 22 k 161 799 idx 0 64 trials 46801280 bad 0 tight 0 success 46801280 0 0 0 0 0 0
+p 23 k 161 799 idx 0 66 trials 48263820 bad 0 tight 0 success 48263820 0 0 0 0 0 0
+p 21 k 161 799 idx 0 62 trials 45338740 bad 0 tight 0 success 45338740 0 0 0 0 0 0
+p 20 k 161 799 idx 0 60 trials 43876200 bad 0 tight 0 success 43876200 0 0 0 0 0 0
+p 18 k 161 799 idx 0 55 trials 40219850 bad 0 tight 0 success 40219850 0 0 0 0 0 0
+p 19 k 161 799 idx 0 57 trials 41682390 bad 0 tight 0 success 41682390 0 0 0 0 0 0
+p 17 k 161 799 idx 0 52 trials 38026040 bad 0 tight 0 success 38026040 0 0 0 0 0 0
+p 16 k 161 799 idx 0 50 trials 36563500 bad 0 tight 0 success 36563500 0 0 0 0 0 0
+p 14 k 161 799 idx 0 44 trials 32175880 bad 0 tight 0 success 32175880 0 0 0 0 0 0
+p 15 k 161 799 idx 0 47 trials 34369690 bad 0 tight 0 success 34369690 0 0 0 0 0 0
+p 13 k 161 799 idx 0 41 trials 29982070 bad 0 tight 0 success 29982070 0 0 0 0 0 0
+p 12 k 161 799 idx 0 37 trials 27056990 bad 0 tight 0 success 27056978 12 0 0 0 0 0
+p 10 k 161 799 idx 0 29 trials 21206830 bad 0 tight 0 success 20018719 1188111 0 0 0 0 0
+p 11 k 161 799 idx 0 33 trials 24131910 bad 0 tight 0 success 23940189 191721 0 0 0 0 0
+p 8 k 161 799 idx 0 19 trials 13894130 bad 0 tight 0 success 9733332 4160798 0 0 0 0 0
+p 9 k 161 799 idx 0 24 trials 17550480 bad 0 tight 0 success 14607974 2942506 0 0 0 0 0
+PASS short 8 29 857779710 segments

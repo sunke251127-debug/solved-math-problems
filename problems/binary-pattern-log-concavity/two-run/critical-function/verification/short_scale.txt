@@ -1,0 +1,5 @@
+PASS binomial rows, all p >= 55, r >= 34, t >= 64, r <= 26*64^3 exp((t-64)/20)
+PASS common exterior arc, r omega/t^2 > 1487, h < .026
+PASS T, Q, normalized amplitude and phase derivatives
+PASS Gaussian integrals, Z0 > .75, slope > -.62 G
+PASS no low value for lambda <= 1e14 and density witness above 1e14

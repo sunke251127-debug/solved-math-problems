@@ -1,0 +1,4 @@
+PASS mass, relative reference, AM-GM constants
+PASS long rows, r>=11
+PASS middle 11..47 sparse short edge
+PASS 2.6 edge, elementary binomial and integral estimates

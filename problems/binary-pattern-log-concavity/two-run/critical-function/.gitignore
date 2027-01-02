@@ -1,0 +1,6 @@
+/exploration/
+/verification/*.running
+/verification/*.failed
+*.exe
+*.log
+__pycache__/

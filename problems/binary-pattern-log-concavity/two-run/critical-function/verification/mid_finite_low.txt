@@ -1,0 +1,9 @@
+normalization, compact domain and prefix bounds OK
+finite parameter boxes 4039 ceilings *10^6
+182242 52939 2455 4295 67692 484980 8268 1618972 273986 4436403
+0..7: scaled 10^6 lower, upper, lower 1149662 1510018 313953
+weighted principal tail: ceiling *10^6 7345
+principal: 1.14 < Z < 1.52 and gap > .301
+r times secondary: 44/25 5/2 ceilings *10^6 2717 1374
+r times secondary: 5/2 22/5 ceilings *10^6 4856 3530
+G > 1.4 for 50 <= lambda <= 200, r/2 <= u <= 3r/4

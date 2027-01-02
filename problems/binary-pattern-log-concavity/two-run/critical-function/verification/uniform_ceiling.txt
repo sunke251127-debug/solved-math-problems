@@ -1,0 +1,4 @@
+PASS integer shift and interval transform
+PASS density 54, z = 1188000, degree 426 positive cells 8
+PASS density 55, z = 1187800, H < .99999
+PASS uniform saddle, edge and long-word constants

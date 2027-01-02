@@ -1,0 +1,44 @@
+remainder 8 68 15 5 33
+remainder 9 84 17 5 37
+remainder 10 101 17 7 39
+remainder 11 120 19 7 43
+remainder 12 140 20 7 45
+remainder 13 162 20 9 47
+remainder 14 186 22 9 51
+remainder 15 212 23 11 55
+remainder 16 239 24 11 57
+remainder 17 267 26 11 61
+remainder 18 298 26 13 63
+remainder 19 330 28 13 67
+remainder 20 363 29 13 69
+remainder 21 398 30 15 73
+remainder 22 435 32 15 77
+remainder 23 474 32 17 79
+remainder 24 514 34 17 83
+remainder 25 556 35 17 85
+remainder 26 600 36 19 89
+remainder 27 644 37 19 91
+remainder 28 691 38 21 95
+remainder 29 739 40 21 99
+remainder 30 789 41 21 101
+remainder 31 841 41 23 103
+remainder 32 894 43 23 107
+remainder 33 950 44 25 111
+remainder 34 1006 45 25 113
+remainder 35 955 42 25 107
+remainder 36 903 37 27 99
+remainder 37 855 33 29 93
+remainder 38 810 29 29 85
+remainder 39 769 25 31 79
+remainder 40 731 21 33 73
+remainder 41 696 17 35 67
+remainder 42 663 11 39 59
+remainder 43 633 0 0 0
+remainder 44 605 0 0 0
+verified group total 684 bad 0 tests 8297260 margin 2.35341e-05
+verified group total 688 bad 0 tests 8541760 margin 2.28307e-05
+verified group total 688 bad 0 tests 8492560 margin 2.38847e-05
+verified group total 688 bad 0 tests 8324568 margin 2.36013e-05
+verified group total 684 bad 0 tests 8665052 margin 2.27212e-05
+verified group total 684 bad 0 tests 8926644 margin 2.24364e-05
+PASS long tail 1029 pairs 51247844 prefix comparisons

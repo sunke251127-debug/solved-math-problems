@@ -1,0 +1,16 @@
+p>=64 2 0 False coefficient vectors 5049
+p>=64 3 0 False coefficient vectors 11725
+p>=64 2 0 True coefficient vectors 5049
+p>=64 2 1 True coefficient vectors 8001
+p>=64 small 2 0 3339
+p>=64 small 2 1 3339
+p>=64 small 3 0 5451
+p>=64 small 3 1 5451
+p>=64 small 4 0 7925
+p>=64 small 4 1 7925
+p>=64 small 5 0 10773
+p>=64 small 5 1 10773
+p>=64 small 6 0 14007
+p>=64 small 6 1 14007
+p>=64 small 7 0 17639
+p>=64 small 7 1 17639

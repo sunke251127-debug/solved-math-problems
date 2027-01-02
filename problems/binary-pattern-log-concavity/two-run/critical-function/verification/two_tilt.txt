@@ -1,0 +1,11 @@
+PASS 2..2 t 0 1 leaves 42 calls 82 nodes 51456 margin 0.0500215
+PASS 3..24 t 0 1 leaves 46 calls 90 nodes 56064 margin 0.00126477
+PASS 2..2 t 1 2 leaves 20 calls 38 nodes 25088 margin 0.0935721
+PASS 3..24 t 1 2 leaves 39 calls 76 nodes 49152 margin 0.00570614
+PASS 2..2 t 2 3 leaves 23 calls 44 nodes 28928 margin 0.0808134
+PASS 3..24 t 2 3 leaves 55 calls 108 nodes 69632 margin 0.0394334
+PASS 2..2 t 3 4 leaves 29 calls 56 nodes 36608 margin 0.0238543
+PASS 3..24 t 3 4 leaves 78 calls 154 nodes 98560 margin 0.0218869
+PASS 3..24 t 4 5 leaves 93 calls 184 nodes 117760 margin 0.0271159
+PASS 3..24 t 5 6 leaves 134 calls 266 nodes 170240 margin 0.0222058
+PASS both shifted ranges

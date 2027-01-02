@@ -1,0 +1,6 @@
+density witness: p'=1500, t=71.3, H < .129 from z=10^32
+reference: P >= 18, 20 < y < min(64,1.22P), mE < 3
+support and small radii: D_* = 4 k^(1/8), G > 1
+Gaussian: local moments plus Gaussian tails times M < 131180750
+two roots: negative term <= 1.001 exp(-2ke) + k^-2, excess < .28
+long rows: Delta_* <= vt - .0423 t^2, log(R/R0) <= -.05 t^2/s

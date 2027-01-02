@@ -1,0 +1,2 @@
+prime 509 nonsquare 2 elements 259081 removable 5 unresolved 0
+PASS all quadratic length residues

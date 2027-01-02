@@ -1,0 +1,40 @@
+p N_min A B Z reverse pieces & ratio (ppm) direct pieces & ratio (ppm)
+6 100 3/250 65 6800 2242 1000012 2957 1000232
+PASS both sides of Z, moderate-weight rate 1600/1244421
+p last_k groups individual Newton
+6 98 392 79772 39396
+PASS short rows 24318
+p m ordinary
+6 32 514
+6 33 530
+6 34 546
+6 35 562
+6 36 578
+6 37 594
+6 38 610
+6 39 626
+6 40 642
+6 41 658
+6 42 674
+6 43 690
+6 44 706
+6 45 722
+6 46 738
+6 47 754
+6 48 770
+6 49 786
+6 50 802
+6 51 818
+6 52 834
+6 53 850
+6 54 866
+6 55 882
+6 56 898
+6 57 914
+6 58 930
+6 59 946
+6 60 962
+6 61 978
+6 62 994
+6 63 1010
+PASS all ordinary blocks

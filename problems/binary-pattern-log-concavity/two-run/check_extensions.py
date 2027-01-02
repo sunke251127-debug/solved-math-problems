@@ -9,7 +9,9 @@ if __name__ == "__main__":
     if sys.version_info < (3, 10):
         raise SystemExit("Use Python 3.10 or newer.")
     folder = Path(__file__).resolve().parent
-    for script in ("check_index.py", "../verify_matchings.py",
+    for script in ("check_index.py", "critical-function/check_quick.py",
+                   "critical-function/check_alternation.py", "critical-function/check_third_score.py",
+                   "../verify_matchings.py",
                    "verify_transition.py", "exact_transition.py", "verify_kernel.py",
                    "verify_weighted_transition.py", "verify_families.py", "verify_weighted_three.py",
                    "verify_switches.py", "verify_switch_finite.py",
@@ -24,10 +26,11 @@ if __name__ == "__main__":
                    "verify_bessel.py", "verify_parity.py", "verify_four.py", "verify_dimer.py",
                    "verify_strip.py", "verify_wide.py", "verify_density.py", "verify_hermite.py",
                    "verify_activity.py", "verify_envelope_shape.py", "verify_envelope_series.py",
-                   "verify_envelope.py", "verify_envelope_minimum.py", "verify_envelope_steps.py",
+                   "verify_envelope.py", "verify_envelope_minimum.py", "check_score_band.py", "verify_envelope_steps.py",
                    "verify_envelope_low.py", "verify_envelope_endpoint.py",
                    "verify_envelope_endpoint_words.py", "verify_eventual.py",
-                   "verify_global_activity.py",
+                   "verify_global_activity.py", "verify_small_sign.py", "verify_fixed_rate.py",
+                   "verify_many_roots.py",
                    "verify_run_equivalence.py", "verify_fixed_column.py", "verify_edge.py",
                    "verify_bulk.py", "verify_convolution.py", "verify_local_convolution.py",
                    "verify_prior_art.py", "verify_review.py",

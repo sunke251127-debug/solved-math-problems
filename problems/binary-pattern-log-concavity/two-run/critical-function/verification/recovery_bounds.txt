@@ -1,0 +1,3 @@
+PASS reference chord, 116 positive coefficients after translation, three c checks
+PASS conditional kernel, exact rational endpoint checks 104 minimum ratio > 1053796 / 10^6
+PASS pair factors, Fourier tails, ellipses, very large t

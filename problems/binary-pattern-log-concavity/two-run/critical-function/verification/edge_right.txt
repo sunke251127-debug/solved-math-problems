@@ -1,0 +1,12 @@
+PASS density at 381288 lambda < 72.95, deficit > 1/2000
+70151 70451 scaled slope below -1e-10 times 11409
+70451 70751 scaled slope below -1e-10 times 19072
+70751 71051 scaled slope below -1e-10 times 26652
+71051 71351 scaled slope below -1e-10 times 34149
+71351 71651 scaled slope below -1e-10 times 41565
+71651 71951 scaled slope below -1e-10 times 48900
+71951 72251 scaled slope below -1e-10 times 56154
+72251 72551 scaled slope below -1e-10 times 63328
+72551 72851 scaled slope below -1e-10 times 70424
+72851 73151 scaled slope below -1e-10 times 77441
+PASS extending all negative witnesses up to 73

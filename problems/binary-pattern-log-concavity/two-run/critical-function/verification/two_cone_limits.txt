@@ -1,0 +1,6 @@
+PASS long-string constraints for p=3..7
+PASS four density witnesses at integer modes
+PASS compact charts and variance bounds for p=5..24
+PASS secondary-root and coalescence budgets
+PASS p=3 angular bound, omitted root and tails
+PASS outer and small-angle tails

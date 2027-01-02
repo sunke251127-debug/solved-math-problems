@@ -1,0 +1,16 @@
+progress 64 62 pairs 2 26
+progress 128 126 pairs 2 53
+progress 192 190 pairs 2 80
+progress 256 254 pairs 2 107
+progress 320 318 pairs 2 134
+progress 384 382 pairs 2 161
+progress 448 446 pairs 2 189
+progress 512 510 pairs 2 216
+progress 576 574 pairs 2 243
+progress 640 638 pairs 2 270
+progress 704 702 pairs 3 297
+progress 768 766 pairs 3 324
+progress 832 830 pairs 3 351
+progress 896 894 pairs 3 378
+progress 960 958 pairs 3 405
+PASS first/second coefficient nondegeneracy, even m=4..1022, 260610 pairs, negative second 1154 negative next d 110169
