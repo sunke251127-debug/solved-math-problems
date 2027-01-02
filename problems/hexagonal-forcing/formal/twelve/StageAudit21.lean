@@ -1,0 +1,236 @@
+import OrchardCatalog
+import OrchardEdge
+import SkeletonUnion
+import SkeletonDomain
+import CanopyListO15
+import CanopyListO16
+import CanopyListO19
+import CanopyWitnessO20
+import CanopyLowerO20
+import CanopyUpperO20
+import CanopyWitnessO23
+import CanopyLowerO23
+import CanopyUpperO23
+import CanopyWitnessInformedTests
+import CanopyLowerInformedTests
+import CanopyUpperInformedTests
+import CanopyWitnessUninformedTests
+import CanopyLowerUninformedTests
+import CanopyUpperUninformedTests
+
+/-! Each reported constant is checked against the dependency whitelist by verify.py. -/
+
+#print axioms Hex.Honey.Books.Canopy.Survey.informed
+#print axioms Hex.Honey.Books.Canopy.Survey.included
+#print axioms Hex.Honey.Books.Canopy.Survey.full
+#print axioms Hex.Honey.Books.Canopy.Survey.unknown
+#print axioms Hex.Honey.Books.Canopy.forced
+#print axioms Hex.Honey.Books.Canopy.Recovery.membership
+#print axioms Hex.Honey.Books.Canopy.Recovery.total
+#print axioms Hex.Honey.Books.Canopy.Recovery.InformedTests.count
+#print axioms Hex.Honey.Books.Canopy.Recovery.InformedTests.costs
+#print axioms Hex.Honey.Books.Canopy.Recovery.O15.count
+#print axioms Hex.Honey.Books.Canopy.Recovery.O15.costs
+#print axioms Hex.Honey.Books.Canopy.Recovery.O15.checkWitness
+#print axioms Hex.Honey.Books.Canopy.Recovery.O15.checkLower
+#print axioms Hex.Honey.Books.Canopy.Recovery.O15.checkUpper
+#print axioms Hex.Honey.Books.Canopy.Recovery.O16.count
+#print axioms Hex.Honey.Books.Canopy.Recovery.O16.costs
+#print axioms Hex.Honey.Books.Canopy.Recovery.O16.checkWitness
+#print axioms Hex.Honey.Books.Canopy.Recovery.O16.checkLower
+#print axioms Hex.Honey.Books.Canopy.Recovery.O16.checkUpper
+#print axioms Hex.Honey.Books.Canopy.Recovery.O19.count
+#print axioms Hex.Honey.Books.Canopy.Recovery.O19.costs
+#print axioms Hex.Honey.Books.Canopy.Recovery.O19.checkWitness
+#print axioms Hex.Honey.Books.Canopy.Recovery.O19.checkLower
+#print axioms Hex.Honey.Books.Canopy.Recovery.O19.checkUpper
+#print axioms Hex.Honey.Books.Canopy.Recovery.O20.count
+#print axioms Hex.Honey.Books.Canopy.Recovery.O20.costs
+#print axioms Hex.Honey.Books.Canopy.Recovery.O23.count
+#print axioms Hex.Honey.Books.Canopy.Recovery.O23.costs
+#print axioms Hex.Honey.Books.Canopy.Recovery.UninformedTests.count
+#print axioms Hex.Honey.Books.Canopy.Recovery.UninformedTests.costs
+#print axioms Hex.Honey.Books.Canopy.Recovery.InformedTests.checkLower
+#print axioms Hex.Honey.Books.Canopy.Recovery.O20.checkLower
+#print axioms Hex.Honey.Books.Canopy.Recovery.O23.checkLower
+#print axioms Hex.Honey.Books.Canopy.Recovery.UninformedTests.checkLower
+#print axioms Hex.Honey.Books.Canopy.Recovery.InformedTests.checkUpper
+#print axioms Hex.Honey.Books.Canopy.Recovery.O20.checkUpper
+#print axioms Hex.Honey.Books.Canopy.Recovery.O23.checkUpper
+#print axioms Hex.Honey.Books.Canopy.Recovery.UninformedTests.checkUpper
+#print axioms Hex.Honey.Books.Canopy.Recovery.InformedTests.checkWitness
+#print axioms Hex.Honey.Books.Canopy.Recovery.O20.checkWitness
+#print axioms Hex.Honey.Books.Canopy.Recovery.O23.checkWitness
+#print axioms Hex.Honey.Books.Canopy.Recovery.UninformedTests.checkWitness
+#print axioms Hex.Honey.Books.Orchard.raise
+#print axioms Hex.Honey.Books.Orchard.easy
+#print axioms Hex.Honey.Books.Orchard.barrier
+#print axioms Hex.Honey.Books.Orchard.sharp
+#print axioms Hex.Honey.Books.Orchard.allowed
+#print axioms Hex.Honey.Books.Orchard.empty
+#print axioms Hex.Honey.Books.Orchard.small
+#print axioms Hex.Honey.Books.Orchard.answer
+#print axioms Hex.Honey.Books.Orchard.short_test
+#print axioms Hex.Honey.Books.Orchard.reject
+#print axioms Hex.Honey.Books.Orchard.accept
+#print axioms Hex.Honey.Books.Orchard.criterion
+#print axioms Hex.Honey.Books.Orchard.locality
+#print axioms Hex.Honey.Books.Orchard.shrink
+#print axioms Hex.Honey.Books.Orchard.restrict
+#print axioms Hex.Honey.Books.Orchard.read_one
+#print axioms Hex.Honey.Books.Orchard.row
+#print axioms Hex.Honey.Books.Orchard.pick_row
+#print axioms Hex.Honey.Books.Orchard.read_any
+#print axioms Hex.Honey.Books.Orchard.read_all
+#print axioms Hex.Honey.Books.Orchard.vacuous
+#print axioms Hex.Honey.Books.Orchard.restore
+#print axioms Hex.Honey.Books.Orchard.retain
+#print axioms Hex.Honey.Books.Orchard.union
+#print axioms Hex.Honey.Books.Orchard.seven
+#print axioms Hex.Honey.Books.Orchard.top
+#print axioms Hex.Honey.Books.Orchard.pair
+#print axioms Hex.Honey.Books.Orchard.six
+#print axioms Hex.Honey.Books.Orchard.Hidden0.check_low
+#print axioms Hex.Honey.Books.Orchard.Hidden0.check_high0
+#print axioms Hex.Honey.Books.Orchard.Hidden0.check_high
+#print axioms Hex.Honey.Books.Orchard.Hidden0.short
+#print axioms Hex.Honey.Books.Orchard.Hidden0.dual
+#print axioms Hex.Honey.Books.Orchard.Hidden0.solve
+#print axioms Hex.Honey.Books.Orchard.Hidden0.check_low0
+#print axioms Hex.Honey.Books.Orchard.Hidden0.check_low1
+#print axioms Hex.Honey.Books.Orchard.Hidden1.check_low
+#print axioms Hex.Honey.Books.Orchard.Hidden1.check_high
+#print axioms Hex.Honey.Books.Orchard.Hidden1.short
+#print axioms Hex.Honey.Books.Orchard.Hidden1.dual
+#print axioms Hex.Honey.Books.Orchard.Hidden1.solve
+#print axioms Hex.Honey.Books.Orchard.Hidden1.check_high0
+#print axioms Hex.Honey.Books.Orchard.Hidden1.check_high1
+#print axioms Hex.Honey.Books.Orchard.Hidden1.check_low0
+#print axioms Hex.Honey.Books.Orchard.Hidden1.check_low1
+#print axioms Hex.Honey.Books.Orchard.Hidden1.check_low2
+#print axioms Hex.Honey.Books.Orchard.Hidden2.check_low
+#print axioms Hex.Honey.Books.Orchard.Hidden2.check_high
+#print axioms Hex.Honey.Books.Orchard.Hidden2.short
+#print axioms Hex.Honey.Books.Orchard.Hidden2.dual
+#print axioms Hex.Honey.Books.Orchard.Hidden2.solve
+#print axioms Hex.Honey.Books.Orchard.Hidden2.check_high0
+#print axioms Hex.Honey.Books.Orchard.Hidden2.check_high1
+#print axioms Hex.Honey.Books.Orchard.Hidden2.check_high2
+#print axioms Hex.Honey.Books.Orchard.Hidden2.check_high3
+#print axioms Hex.Honey.Books.Orchard.Hidden2.check_low0
+#print axioms Hex.Honey.Books.Orchard.Hidden2.check_low1
+#print axioms Hex.Honey.Books.Orchard.Hidden2.check_low2
+#print axioms Hex.Honey.Books.Orchard.Hidden2.check_low3
+#print axioms Hex.Honey.Books.Orchard.Hidden3.check_low
+#print axioms Hex.Honey.Books.Orchard.Hidden3.check_high
+#print axioms Hex.Honey.Books.Orchard.Hidden3.short
+#print axioms Hex.Honey.Books.Orchard.Hidden3.dual
+#print axioms Hex.Honey.Books.Orchard.Hidden3.solve
+#print axioms Hex.Honey.Books.Orchard.Hidden3.check_high0
+#print axioms Hex.Honey.Books.Orchard.Hidden3.check_high1
+#print axioms Hex.Honey.Books.Orchard.Hidden3.check_high2
+#print axioms Hex.Honey.Books.Orchard.Hidden3.check_high3
+#print axioms Hex.Honey.Books.Orchard.Hidden3.check_low0
+#print axioms Hex.Honey.Books.Orchard.Hidden3.check_low1
+#print axioms Hex.Honey.Books.Orchard.Hidden3.check_low2
+#print axioms Hex.Honey.Books.Orchard.Hidden4.check_low
+#print axioms Hex.Honey.Books.Orchard.Hidden4.check_high
+#print axioms Hex.Honey.Books.Orchard.Hidden4.short
+#print axioms Hex.Honey.Books.Orchard.Hidden4.dual
+#print axioms Hex.Honey.Books.Orchard.Hidden4.solve
+#print axioms Hex.Honey.Books.Orchard.Hidden4.check_high0
+#print axioms Hex.Honey.Books.Orchard.Hidden4.check_high1
+#print axioms Hex.Honey.Books.Orchard.Hidden4.check_high2
+#print axioms Hex.Honey.Books.Orchard.Hidden4.check_high3
+#print axioms Hex.Honey.Books.Orchard.Hidden4.check_high4
+#print axioms Hex.Honey.Books.Orchard.Hidden4.check_high5
+#print axioms Hex.Honey.Books.Orchard.Hidden4.check_high6
+#print axioms Hex.Honey.Books.Orchard.Hidden4.check_low0
+#print axioms Hex.Honey.Books.Orchard.Hidden4.check_low1
+#print axioms Hex.Honey.Books.Orchard.Hidden4.check_low2
+#print axioms Hex.Honey.Books.Orchard.Hidden5.check_low0
+#print axioms Hex.Honey.Books.Orchard.Hidden5.check_low
+#print axioms Hex.Honey.Books.Orchard.Hidden5.check_high0
+#print axioms Hex.Honey.Books.Orchard.Hidden5.check_high
+#print axioms Hex.Honey.Books.Orchard.Hidden5.short
+#print axioms Hex.Honey.Books.Orchard.Hidden5.dual
+#print axioms Hex.Honey.Books.Orchard.Hidden5.solve
+#print axioms Hex.Honey.Books.Orchard.Hidden6.check_low
+#print axioms Hex.Honey.Books.Orchard.Hidden6.check_high0
+#print axioms Hex.Honey.Books.Orchard.Hidden6.check_high
+#print axioms Hex.Honey.Books.Orchard.Hidden6.short
+#print axioms Hex.Honey.Books.Orchard.Hidden6.dual
+#print axioms Hex.Honey.Books.Orchard.Hidden6.solve
+#print axioms Hex.Honey.Books.Orchard.Hidden6.check_low0
+#print axioms Hex.Honey.Books.Orchard.Hidden6.check_low1
+#print axioms Hex.Honey.Books.Orchard.Hidden6.check_low2
+#print axioms Hex.Honey.Books.Orchard.Hidden7.check_low0
+#print axioms Hex.Honey.Books.Orchard.Hidden7.check_low
+#print axioms Hex.Honey.Books.Orchard.Hidden7.check_high0
+#print axioms Hex.Honey.Books.Orchard.Hidden7.check_high
+#print axioms Hex.Honey.Books.Orchard.Hidden7.short
+#print axioms Hex.Honey.Books.Orchard.Hidden7.dual
+#print axioms Hex.Honey.Books.Orchard.Hidden7.solve
+#print axioms Hex.Honey.Books.Orchard.Label0.check_low0
+#print axioms Hex.Honey.Books.Orchard.Label0.check_low
+#print axioms Hex.Honey.Books.Orchard.Label0.check_high0
+#print axioms Hex.Honey.Books.Orchard.Label0.check_high
+#print axioms Hex.Honey.Books.Orchard.Label0.short
+#print axioms Hex.Honey.Books.Orchard.Label0.dual
+#print axioms Hex.Honey.Books.Orchard.Label0.solve
+#print axioms Hex.Honey.Books.Orchard.Label1.check_low0
+#print axioms Hex.Honey.Books.Orchard.Label1.check_low
+#print axioms Hex.Honey.Books.Orchard.Label1.check_high0
+#print axioms Hex.Honey.Books.Orchard.Label1.check_high
+#print axioms Hex.Honey.Books.Orchard.Label1.short
+#print axioms Hex.Honey.Books.Orchard.Label1.dual
+#print axioms Hex.Honey.Books.Orchard.Label1.solve
+#print axioms Hex.Honey.Books.Orchard.Label2.check_low0
+#print axioms Hex.Honey.Books.Orchard.Label2.check_low
+#print axioms Hex.Honey.Books.Orchard.Label2.check_high0
+#print axioms Hex.Honey.Books.Orchard.Label2.check_high
+#print axioms Hex.Honey.Books.Orchard.Label2.short
+#print axioms Hex.Honey.Books.Orchard.Label2.dual
+#print axioms Hex.Honey.Books.Orchard.Label2.solve
+#print axioms Hex.Honey.Books.Orchard.Label3.check_low0
+#print axioms Hex.Honey.Books.Orchard.Label3.check_low
+#print axioms Hex.Honey.Books.Orchard.Label3.check_high0
+#print axioms Hex.Honey.Books.Orchard.Label3.check_high
+#print axioms Hex.Honey.Books.Orchard.Label3.short
+#print axioms Hex.Honey.Books.Orchard.Label3.dual
+#print axioms Hex.Honey.Books.Orchard.Label3.solve
+#print axioms Hex.Honey.Books.Orchard.Label4.check_low0
+#print axioms Hex.Honey.Books.Orchard.Label4.check_low
+#print axioms Hex.Honey.Books.Orchard.Label4.check_high0
+#print axioms Hex.Honey.Books.Orchard.Label4.check_high
+#print axioms Hex.Honey.Books.Orchard.Label4.short
+#print axioms Hex.Honey.Books.Orchard.Label4.dual
+#print axioms Hex.Honey.Books.Orchard.Label4.solve
+#print axioms Hex.Honey.Books.Orchard.Label5.check_low0
+#print axioms Hex.Honey.Books.Orchard.Label5.check_low
+#print axioms Hex.Honey.Books.Orchard.Label5.check_high0
+#print axioms Hex.Honey.Books.Orchard.Label5.check_high
+#print axioms Hex.Honey.Books.Orchard.Label5.short
+#print axioms Hex.Honey.Books.Orchard.Label5.dual
+#print axioms Hex.Honey.Books.Orchard.Label5.solve
+#print axioms Hex.Honey.Books.Orchard.Label6.check_low0
+#print axioms Hex.Honey.Books.Orchard.Label6.check_low
+#print axioms Hex.Honey.Books.Orchard.Label6.check_high0
+#print axioms Hex.Honey.Books.Orchard.Label6.check_high
+#print axioms Hex.Honey.Books.Orchard.Label6.short
+#print axioms Hex.Honey.Books.Orchard.Label6.dual
+#print axioms Hex.Honey.Books.Orchard.Label6.solve
+#print axioms Hex.Honey.Books.Orchard.Label7.check_low0
+#print axioms Hex.Honey.Books.Orchard.Label7.check_low
+#print axioms Hex.Honey.Books.Orchard.Label7.check_high0
+#print axioms Hex.Honey.Books.Orchard.Label7.check_high
+#print axioms Hex.Honey.Books.Orchard.Label7.short
+#print axioms Hex.Honey.Books.Orchard.Label7.dual
+#print axioms Hex.Honey.Books.Orchard.Label7.solve
+#print axioms Hex.Honey.Books.Skeleton.boards
+#print axioms Hex.Honey.Books.Skeleton.complete
+#print axioms Hex.Honey.Books.Skeleton.distinct
+#print axioms Hex.Honey.Books.Skeleton.independent
+#print axioms Hex.Honey.Books.Skeleton.recover_iff
+#print axioms Hex.Honey.Books.Skeleton.exclude
+#print axioms Hex.Honey.Books.Skeleton.global_count
